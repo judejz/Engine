@@ -33,50 +33,52 @@ using std::mutex;
 using std::string;
 using std::vector;
 
-uint32_t GstPluginFw::Register(const vector<string> &canonicalPaths)
-{
-    (void) canonicalPaths;
-    IMAGE_LOGD("register called.");
-    return SUCCESS;
+uint32_t GstPluginFw::Register(const vector<string> &canonicalPaths) {
+  (void)canonicalPaths;
+  IMAGE_LOGD("register called.");
+  return SUCCESS;
 }
 
-PluginClassBase *GstPluginFw::CreateObject(uint16_t interfaceID, const string &className, uint32_t &errorCode)
-{
-    (void) interfaceID;
-    (void) className;
-    IMAGE_LOGD("CreateObject by name called.");
-    errorCode = ERR_MATCHING_PLUGIN;
+PluginClassBase *GstPluginFw::CreateObject(uint16_t interfaceID,
+                                           const string &className,
+                                           uint32_t &errorCode) {
+  (void)interfaceID;
+  (void)className;
+  IMAGE_LOGD("CreateObject by name called.");
+  errorCode = ERR_MATCHING_PLUGIN;
 
-    return nullptr;
+  return nullptr;
 }
 
-PluginClassBase *GstPluginFw::CreateObject(uint16_t interfaceID, uint16_t serviceType,
-                                           const map<string, AttrData> &capabilities,
-                                           const PriorityScheme &priorityScheme, uint32_t &errorCode)
-{
-    (void) interfaceID;
-    (void) serviceType;
-    (void) capabilities;
-    (void) priorityScheme;
-    IMAGE_LOGD("CreateObject by serviceType called.");
-    errorCode = ERR_MATCHING_PLUGIN;
+PluginClassBase *
+GstPluginFw::CreateObject(uint16_t interfaceID, uint16_t serviceType,
+                          const map<string, AttrData> &capabilities,
+                          const PriorityScheme &priorityScheme,
+                          uint32_t &errorCode) {
+  (void)interfaceID;
+  (void)serviceType;
+  (void)capabilities;
+  (void)priorityScheme;
+  IMAGE_LOGD("CreateObject by serviceType called.");
+  errorCode = ERR_MATCHING_PLUGIN;
 
-    return nullptr;
+  return nullptr;
 }
 
-uint32_t GstPluginFw::GstPluginFwGetClassInfo(uint16_t interfaceID, uint16_t serviceType,
-                                              const map<std::string, AttrData> &capabilities,
-                                              vector<ClassInfo> &classesInfo)
-{
-    (void) interfaceID;
-    (void) serviceType;
-    (void) capabilities;
-    (void) classesInfo;
-    IMAGE_LOGD("GetClassInfo by serviceType called.");
-    return ERR_MATCHING_PLUGIN;
+uint32_t GstPluginFw::GstPluginFwGetClassInfo(
+    uint16_t interfaceID, uint16_t serviceType,
+    const map<std::string, AttrData> &capabilities,
+    vector<ClassInfo> &classesInfo) {
+  (void)interfaceID;
+  (void)serviceType;
+  (void)capabilities;
+  (void)classesInfo;
+  IMAGE_LOGD("GetClassInfo by serviceType called.");
+  return ERR_MATCHING_PLUGIN;
 }
 
-// ------------------------------- private method -------------------------------
+// ------------------------------- private method
+// -------------------------------
 GstPluginFw::GstPluginFw() {}
 GstPluginFw::~GstPluginFw() {}
 } // namespace MultimediaPlugin

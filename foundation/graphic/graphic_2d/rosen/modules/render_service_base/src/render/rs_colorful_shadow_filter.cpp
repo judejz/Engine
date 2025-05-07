@@ -14,10 +14,11 @@
  */
 #include "render/rs_colorful_shadow_filter.h"
 
+#include "src/core/SkOpts.h"
+
 #include "common/rs_common_def.h"
 #include "common/rs_optional_trace.h"
 #include "platform/common/rs_log.h"
-#include "src/core/SkOpts.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -35,12 +36,12 @@ std::string RSColorfulShadowFilter::GetDescription()
 
 bool RSColorfulShadowFilter::IsValid() const
 {
-    constexpr float epsilon = 0.999f;  // if blur radius less than 1, do not need to draw
+    constexpr float epsilon = 0.999f; // if blur radius less than 1, do not need to draw
     return blurRadius_ > epsilon;
 }
 
-void RSColorfulShadowFilter::DrawImageRect(Drawing::Canvas &canvas, const std::shared_ptr<Drawing::Image> &image,
-    const Drawing::Rect &src, const Drawing::Rect &dst) const
+void RSColorfulShadowFilter::DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
+    const Drawing::Rect& src, const Drawing::Rect& dst) const
 {
     if (image == nullptr) {
         ROSEN_LOGE("RSColorfulShadowFilter::DrawImageRect error");
@@ -56,5 +57,5 @@ void RSColorfulShadowFilter::DrawImageRect(Drawing::Canvas &canvas, const std::s
     auto samplingOptions = Drawing::SamplingOptions(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::LINEAR);
     canvas.DrawImage(*image, 0.f, 0.f, samplingOptions);
 }
-}  // namespace Rosen
-}  // namespace OHOS
+} // namespace Rosen
+} // namespace OHOS

@@ -16,17 +16,16 @@
 #include "drawing_context.h"
 
 #include "GLES3/gl32.h"
-
 #include "include/core/SkCanvas.h"
 #include "include/core/SkColorSpace.h"
 #include "include/core/SkImageInfo.h"
 #include "include/core/SkSurface.h"
 #include "include/gpu/GrBackendSurface.h"
 #include "include/gpu/gl/GrGLInterface.h"
+#include "render_context_base.h"
 
 #include "render_context/shader_cache.h"
 #include "utils/log.h"
-#include "render_context_base.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -60,7 +59,7 @@ bool DrawingContext::SetUpDrawingContext()
     auto glesVersion = reinterpret_cast<const char*>(glGetString(GL_VERSION));
     auto size = glesVersion ? strlen(glesVersion) : 0;
     bool isUni = false;
-    auto &cache = ShaderCache::Instance();
+    auto& cache = ShaderCache::Instance();
 #if defined(RS_ENABLE_UNI_RENDER)
     isUni = true;
     cache.SetFilePath(UNIRENDER_CACHE_DIR);
@@ -104,8 +103,8 @@ sk_sp<SkSurface> DrawingContext::AcquireSurfaceInGLES(const std::shared_ptr<RSRe
         LOGE("Failed to acquire surface in gles, frameConfig is nullptr");
         return nullptr;
     }
-    GrBackendRenderTarget backendRenderTarget(frameConfig->width, frameConfig->height, 0, STENCIL_BUFFER_SIZE,
-        framebufferInfo);
+    GrBackendRenderTarget backendRenderTarget(
+        frameConfig->width, frameConfig->height, 0, STENCIL_BUFFER_SIZE, framebufferInfo);
 #if defined(NEW_SKIA)
     SkSurfaceProps surfaceProps(0, kRGB_H_SkPixelGeometry);
 #else
@@ -115,8 +114,7 @@ sk_sp<SkSurface> DrawingContext::AcquireSurfaceInGLES(const std::shared_ptr<RSRe
     sk_sp<SkColorSpace> skColorSpace = GetSkColorSpace(frame);
     RSTagTracker tagTracker(grContext, RSTagTracker::TAGTYPE::TAG_ACQUIRE_SURFACE);
     sk_sp<SkSurface> skSurface = SkSurface::MakeFromBackendRenderTarget(
-        grContext, backendRenderTarget, kBottomLeft_GrSurfaceOrigin, colorType,
-        skColorSpace, &surfaceProps);
+        grContext, backendRenderTarget, kBottomLeft_GrSurfaceOrigin, colorType, skColorSpace, &surfaceProps);
     if (skSurface == nullptr) {
         LOGE("Failed to acquire surface in gles, skSurface is nullptr");
         return nullptr;
@@ -205,5 +203,5 @@ sk_sp<SkColorSpace> DrawingContext::GetSkColorSpace(const std::shared_ptr<RSRend
     }
     return skColorSpace;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

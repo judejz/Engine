@@ -21,9 +21,9 @@
 
 namespace OHOS::Ace::NG {
 void CustomDialogControllerModelNG::SetOpenDialog(DialogProperties& dialogProperties,
-    const WeakPtr<AceType>& controller, std::vector<WeakPtr<AceType>>& dialogs,
-    bool& pending, bool& isShown, std::function<void()>&& cancelTask, std::function<void()>&& buildFunc,
-    RefPtr<AceType>& dialogComponent, RefPtr<AceType>& customDialog, std::list<DialogOperation>& dialogOperation)
+    const WeakPtr<AceType>& controller, std::vector<WeakPtr<AceType>>& dialogs, bool& pending, bool& isShown,
+    std::function<void()>&& cancelTask, std::function<void()>&& buildFunc, RefPtr<AceType>& dialogComponent,
+    RefPtr<AceType>& customDialog, std::list<DialogOperation>& dialogOperation)
 {
     auto container = Container::Current();
     auto currentId = Container::CurrentId();
@@ -77,8 +77,8 @@ void CustomDialogControllerModelNG::SetOpenDialog(DialogProperties& dialogProper
     executor->PostTask(task, TaskExecutor::TaskType::UI, "ArkUIDialogShowCustomDialog");
 }
 
-RefPtr<UINode> CustomDialogControllerModelNG::SetOpenDialogWithNode(DialogProperties& dialogProperties,
-    const RefPtr<UINode>& customNode)
+RefPtr<UINode> CustomDialogControllerModelNG::SetOpenDialogWithNode(
+    DialogProperties& dialogProperties, const RefPtr<UINode>& customNode)
 {
     ContainerScope scope(Container::CurrentIdSafely());
     auto container = Container::Current();
@@ -113,9 +113,9 @@ RefPtr<UINode> CustomDialogControllerModelNG::SetOpenDialogWithNode(DialogProper
 }
 
 void CustomDialogControllerModelNG::SetCloseDialog(DialogProperties& dialogProperties,
-    const WeakPtr<AceType>& controller, std::vector<WeakPtr<AceType>>& dialogs,
-    bool& pending, bool& isShown, std::function<void()>&& cancelTask, RefPtr<AceType>& dialogComponent,
-    RefPtr<AceType>& customDialog, std::list<DialogOperation>& dialogOperation)
+    const WeakPtr<AceType>& controller, std::vector<WeakPtr<AceType>>& dialogs, bool& pending, bool& isShown,
+    std::function<void()>&& cancelTask, RefPtr<AceType>& dialogComponent, RefPtr<AceType>& customDialog,
+    std::list<DialogOperation>& dialogOperation)
 {
     TAG_LOGI(AceLogTag::ACE_DIALOG, "CustomDialogController SetCloseDialog enter.");
     auto container = Container::Current();

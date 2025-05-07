@@ -47,7 +47,6 @@ public:
     std::string GetShowTips() const;
     std::string GetSliderDirection() const;
 
-
 private:
     RefPtr<RenderSlider> GetRenderSlider() const;
 };

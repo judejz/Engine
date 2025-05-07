@@ -34,11 +34,13 @@ typedef struct CTrace CTrace;
 #define AUTO_NAME(name) AUTO_NAME_LINE(name, __LINE__)
 
 // must use string length less than 256
-#define AUTO_CTRACE(fmt, args...)                                           \
-    char AUTO_NAME(str)[SPRINTF_STRING_LEN] = {0};                                     \
-    int AUTO_NAME(ret) = sprintf_s(AUTO_NAME(str), SPRINTF_STRING_LEN, fmt, ##args);              \
-    AUTO_CLEAR CTrace *AUTO_NAME(tmpCtrace) = (AUTO_NAME(ret) >= 0 ? GetAndStart(AUTO_NAME(str)) : NULL);    \
-    (void)AUTO_NAME(tmpCtrace)
+#define AUTO_CTRACE(fmt, args...)                                              \
+  char AUTO_NAME(str)[SPRINTF_STRING_LEN] = {0};                               \
+  int AUTO_NAME(ret) =                                                         \
+      sprintf_s(AUTO_NAME(str), SPRINTF_STRING_LEN, fmt, ##args);              \
+  AUTO_CLEAR CTrace *AUTO_NAME(tmpCtrace) =                                    \
+      (AUTO_NAME(ret) >= 0 ? GetAndStart(AUTO_NAME(str)) : NULL);              \
+  (void)AUTO_NAME(tmpCtrace)
 
 // must call with AUTO_CLEAR
 CTrace *GetAndStart(const char *traceName);

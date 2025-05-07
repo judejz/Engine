@@ -17,22 +17,22 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RATING_RATING_MODEL_NG_H
 
 #include "core/components_ng/base/common_configuration.h"
-#include "core/components_ng/pattern/rating/rating_model.h"
 #include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/pattern/rating/rating_model.h"
 
 namespace OHOS::Ace::NG {
 class RatingConfiguration : public CommonConfiguration {
 public:
     RatingConfiguration(int32_t starNum, bool isIndicator, double rating, double stepSize, bool enabled)
-        : CommonConfiguration(enabled), starNum_(starNum), isIndicator_(isIndicator),
-        rating_(rating), stepSize_(stepSize) {}
+        : CommonConfiguration(enabled), starNum_(starNum), isIndicator_(isIndicator), rating_(rating),
+          stepSize_(stepSize)
+    {}
     int32_t starNum_;
     bool isIndicator_;
     double rating_;
     double stepSize_;
 };
-using RatingMakeCallback =
-    std::function<RefPtr<FrameNode>(const RatingConfiguration& ratingConfiguration)>;
+using RatingMakeCallback = std::function<RefPtr<FrameNode>(const RatingConfiguration& ratingConfiguration)>;
 class ACE_EXPORT RatingModelNG : public OHOS::Ace::RatingModel {
 public:
     void Create(double rating = .0, bool indicator = false) override;
@@ -45,7 +45,7 @@ public:
     void SetBackgroundSrc(const std::string& value, bool flag = false) override;
     void SetOnChange(ChangeEvent&& onChange) override;
     void SetOnChangeEvent(ChangeEvent&& onChangeEvent) override;
-    
+
     static void SetStars(FrameNode* frameNode, int32_t value);
     static void SetStepSize(FrameNode* frameNode, double value);
     static void SetForegroundSrc(FrameNode* frameNode, const std::string& value, bool flag = false);

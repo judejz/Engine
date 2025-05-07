@@ -1,4 +1,4 @@
- /*
+/*
  * Copyright (c) 2022-2023 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,6 +18,8 @@
 
 #include <memory>
 
+#include "interfaces/inner_api/ace/ai/image_analyzer.h"
+
 #include "base/geometry/offset.h"
 #include "base/memory/referenced.h"
 #include "core/animation/animator.h"
@@ -25,6 +27,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/declaration/image/image_animator_declaration.h"
 #include "core/components_ng/event/click_event.h"
+#include "core/components_ng/manager/select_overlay/select_overlay_client.h"
 #include "core/components_ng/manager/select_overlay/selection_host.h"
 #include "core/components_ng/pattern/image/image_event_hub.h"
 #include "core/components_ng/pattern/image/image_layout_algorithm.h"
@@ -32,10 +35,8 @@
 #include "core/components_ng/pattern/image/image_overlay_modifier.h"
 #include "core/components_ng/pattern/image/image_render_property.h"
 #include "core/components_ng/pattern/pattern.h"
-#include "core/components_ng/manager/select_overlay/select_overlay_client.h"
 #include "core/components_ng/render/canvas_image.h"
 #include "core/image/image_source_info.h"
-#include "interfaces/inner_api/ace/ai/image_analyzer.h"
 
 namespace OHOS::Ace {
 class ImageAnalyzerManager;
@@ -227,7 +228,7 @@ public:
         isImageAnimator_ = isImageAnimator;
     }
 
-    //animation
+    // animation
     struct CacheImageStruct {
         CacheImageStruct() = default;
         CacheImageStruct(const RefPtr<FrameNode>& imageNode) : imageNode(imageNode) {}
@@ -379,6 +380,7 @@ public:
     {
         isComponentSnapshotNode_ = isComponentSnapshotNode;
     }
+
 protected:
     void RegisterWindowStateChangedCallback();
     void UnregisterWindowStateChangedCallback();
@@ -391,8 +393,7 @@ private:
         void DrawToRSCanvas(
             RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect, const BorderRadiusArray& radiusXY) override
         {}
-        void DrawRect(RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect) override
-        {}
+        void DrawRect(RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect) override {}
         int32_t GetWidth() const override
         {
             return 0;
@@ -478,7 +479,7 @@ private:
     void ClearAltData();
     void UpdateSvgSmoothEdgeValue();
 
-    //animation
+    // animation
     RefPtr<PictureAnimation<int32_t>> CreatePictureAnimation(int32_t size);
     void AdaptSelfSize();
     void SetShowingIndex(int32_t index);
@@ -540,7 +541,7 @@ private:
     bool isImageAnimator_ = false;
     bool hasSizeChanged = false;
 
-    //animation
+    // animation
     ImageType imageType_ = ImageType::BASE;
     RefPtr<Animator> animator_;
     std::vector<ImageProperties> images_;

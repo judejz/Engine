@@ -14,13 +14,13 @@
  */
 #include "cj_ability.h"
 
+#include <cstdlib>
 #include <dlfcn.h>
 #include <regex>
-#include <cstdlib>
 
-#include "hilog.h"
-#include "cj_runtime.h"
 #include "cj_ability_object.h"
+#include "cj_runtime.h"
+#include "hilog.h"
 #include "window_view_adapter.h"
 
 namespace OHOS {
@@ -34,7 +34,7 @@ sptr<OHOS::Rosen::CJWindowStageImpl> CreateCJWindowStage(std::shared_ptr<Rosen::
 }
 } // namespace
 
-std::shared_ptr<Ability> CJAbility::Create(const std::unique_ptr<Runtime> &runtime)
+std::shared_ptr<Ability> CJAbility::Create(const std::unique_ptr<Runtime>& runtime)
 {
     return std::make_shared<CJAbility>(static_cast<CJRuntime&>(*runtime));
 }
@@ -73,8 +73,7 @@ void CJAbility::OnCreate(const Want& want)
             return;
         }
 #ifdef IOS_PLATFORM
-        windowStage_->Init(
-            GetAbilityContext(), WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()));
+        windowStage_->Init(GetAbilityContext(), WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()));
 #else
         windowStage_->Init(GetAbilityContext(), WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()),
             WindowViewAdapter::GetInstance()->GetJniEnv().get());
@@ -96,7 +95,7 @@ void CJAbility::OnForeground(const Want& want)
         OnWindowStageCreated();
         isDispatchOnWindowStageCreated_ = false;
     }
-    
+
     Ability::OnForeground(want);
 
     if (!cjAbilityObj_) {

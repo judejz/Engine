@@ -283,6 +283,7 @@ public:
 
     void UpdateNavBarTitleProperty(const RefPtr<TitleBarNode>& hostNode);
     void UpdateNavDesTitleProperty(const RefPtr<TitleBarNode>& hostNode);
+
 private:
     void TransformScale(float overDragOffset, const RefPtr<FrameNode>& frameNode);
 
@@ -312,7 +313,7 @@ private:
     float GetTitleHeight();
     float GetSubTitleOffsetY();
     void UpdateTitleFontSize(const Dimension& tempTitleFontSize);
-    void UpdateSubTitleOpacity(const double &value);
+    void UpdateSubTitleOpacity(const double& value);
     void UpdateTitleModeChange();
     void MountTitle(const RefPtr<TitleBarNode>& hostNode);
     void MountMenu(const RefPtr<TitleBarNode>& hostNode, bool isWindowSizeChange = false);

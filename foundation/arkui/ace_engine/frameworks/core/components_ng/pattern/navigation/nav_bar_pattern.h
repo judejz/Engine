@@ -49,7 +49,7 @@ public:
     {
         return MakeRefPtr<NavBarLayoutAlgorithm>();
     }
-    
+
     bool CheckCustomAvoidKeyboard() const override
     {
         return !NearZero(avoidKeyboardOffset_);

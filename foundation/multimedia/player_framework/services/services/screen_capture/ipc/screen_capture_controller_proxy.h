@@ -20,16 +20,19 @@
 
 namespace OHOS {
 namespace Media {
-class ScreenCaptureControllerProxy : public IRemoteProxy<IStandardScreenCaptureController>, public NoCopyable {
+class ScreenCaptureControllerProxy
+    : public IRemoteProxy<IStandardScreenCaptureController>,
+      public NoCopyable {
 public:
-    explicit ScreenCaptureControllerProxy(const sptr<IRemoteObject> &impl);
-    virtual ~ScreenCaptureControllerProxy();
+  explicit ScreenCaptureControllerProxy(const sptr<IRemoteObject> &impl);
+  virtual ~ScreenCaptureControllerProxy();
 
-    int32_t ReportAVScreenCaptureUserChoice(int32_t sessionId, std::string choice) override;
-    int32_t DestroyStub() override;
+  int32_t ReportAVScreenCaptureUserChoice(int32_t sessionId,
+                                          std::string choice) override;
+  int32_t DestroyStub() override;
 
 private:
-    static inline BrokerDelegator<ScreenCaptureControllerProxy> delegator_;
+  static inline BrokerDelegator<ScreenCaptureControllerProxy> delegator_;
 };
 } // namespace Media
 } // namespace OHOS

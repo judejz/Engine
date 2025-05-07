@@ -41,11 +41,9 @@ public:
         : paraStyle_(paraStyle), fontCollection_(std::move(fontCollection))
     {}
 
-    TxtParagraph(void* paragraph) : hasExternalParagraph_(true)
-    {}
+    TxtParagraph(void* paragraph) : hasExternalParagraph_(true) {}
 
-    void SetParagraphSymbolAnimation(const RefPtr<FrameNode>& frameNode) override
-    {}
+    void SetParagraphSymbolAnimation(const RefPtr<FrameNode>& frameNode) override {}
 #else
     TxtParagraph(const ParagraphStyle& paraStyle, std::shared_ptr<RSFontCollection> fontCollection)
         : paraStyle_(paraStyle), fontCollection_(std::move(fontCollection))
@@ -64,18 +62,14 @@ public:
         rsSymbolAnimation_ = RSSymbolAnimation();
         rsSymbolAnimation_.SetNode(rsNode);
 
-        std::function<bool(
-            const std::shared_ptr< RSSymbolAnimationConfig>& symbolAnimationConfig)>
-            scaleCallback = std::bind(&RSSymbolAnimation::SetSymbolAnimation,
-            rsSymbolAnimation_,
-            std::placeholders::_1);
+        std::function<bool(const std::shared_ptr<RSSymbolAnimationConfig>& symbolAnimationConfig)> scaleCallback =
+            std::bind(&RSSymbolAnimation::SetSymbolAnimation, rsSymbolAnimation_, std::placeholders::_1);
 
         SetAnimation(scaleCallback);
     }
 
     void SetAnimation(
-        std::function<bool(
-            const std::shared_ptr<Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc)
+        std::function<bool(const std::shared_ptr<Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc)
     {
         if (animationFunc == nullptr) {
             TAG_LOGE(AceLogTag::ACE_TEXT_FIELD, "HmSymbol txt_paragraph::SetAnimation failed ");

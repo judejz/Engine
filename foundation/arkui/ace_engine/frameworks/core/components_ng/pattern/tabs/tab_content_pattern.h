@@ -21,10 +21,10 @@
 #include "base/utils/noncopyable.h"
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/pattern/pattern.h"
-#include "core/components_ng/pattern/tabs/tabs_pattern.h"
 #include "core/components_ng/pattern/tabs/tab_bar_pattern.h"
 #include "core/components_ng/pattern/tabs/tab_content_event_hub.h"
 #include "core/components_ng/pattern/tabs/tab_content_layout_property.h"
+#include "core/components_ng/pattern/tabs/tabs_pattern.h"
 #include "core/components_ng/syntax/shallow_builder.h"
 
 namespace OHOS::Ace::NG {
@@ -97,9 +97,8 @@ public:
         auto tabsLayoutProperty = grandParentNode->GetLayoutProperty<TabsLayoutProperty>();
         CHECK_NULL_VOID(tabsLayoutProperty);
         TabAnimateMode mode = tabsPattern->GetAnimateMode();
-        if (mode == TabAnimateMode::ACTION_FIRST
-            && !tabsLayoutProperty->GetHeightAutoValue(false)
-            && !tabsLayoutProperty->GetWidthAutoValue(false)) {
+        if (mode == TabAnimateMode::ACTION_FIRST && !tabsLayoutProperty->GetHeightAutoValue(false) &&
+            !tabsLayoutProperty->GetWidthAutoValue(false)) {
             ACE_SCOPED_TRACE("TabContentMarkRenderDone");
             /*
              * Set render done only when tab's height&weight is not set to 'auto' and its animateMode
@@ -145,8 +144,8 @@ public:
         return MakeRefPtr<TabContentLayoutProperty>();
     }
 
-    void SetTabBar(const std::string& text, const std::string& icon,
-                   const std::optional<TabBarSymbol>& tabBarSymbol, TabBarBuilderFunc&& builder)
+    void SetTabBar(const std::string& text, const std::string& icon, const std::optional<TabBarSymbol>& tabBarSymbol,
+        TabBarBuilderFunc&& builder)
     {
         tabBarParam_.SetText(text);
         tabBarParam_.SetIcon(icon);

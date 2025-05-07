@@ -774,7 +774,7 @@ HWTEST_F(ImageTestThreeNg, ImagePixelMapListTest0038, TestSize.Level1)
     auto imagePattern = frameNode->GetPattern<ImagePattern>();
     ASSERT_NE(imagePattern, nullptr);
 
-        /**
+    /**
      * @tc.steps: step1. Test images size
      * @tc.expected: 0
      */
@@ -1740,9 +1740,7 @@ void ImagePatternMethods01()
 
     imagePattern->SetDuration(1);
     int testData = 0;
-    std::function onProgress = [&testData](const uint32_t&, const uint32_t&) {
-        testData = 1;
-    };
+    std::function onProgress = [&testData](const uint32_t&, const uint32_t&) { testData = 1; };
     imagePattern->SetOnProgressCallback(std::move(onProgress));
     imagePattern->onProgressCallback_(uint32_t(0), uint32_t(1));
     EXPECT_EQ(testData, 1);
@@ -1752,7 +1750,7 @@ void ImagePatternMethods01()
     eventHub->defaultOnDragStart_(dragEvent, string(""));
     EXPECT_EQ(dragEvent->GetData(), nullptr);
 
-    std::vector<float> matrix = {1.1f};
+    std::vector<float> matrix = { 1.1f };
     ImageModelNG::SetColorFilterMatrix(frameNode, matrix);
     imagePattern->SetColorFilter(frameNodePtr);
     EXPECT_EQ(imageRenderProperty->GetColorFilter().value(), matrix);

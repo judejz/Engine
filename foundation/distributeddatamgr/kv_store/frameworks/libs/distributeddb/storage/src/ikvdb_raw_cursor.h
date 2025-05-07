@@ -16,31 +16,31 @@
 #ifndef I_KV_DB_RAW_CURSOR_H
 #define I_KV_DB_RAW_CURSOR_H
 
-#include "macro_utils.h"
 #include "db_types.h"
+#include "macro_utils.h"
 
 namespace DistributedDB {
 class IKvDBRawCursor {
 public:
-    IKvDBRawCursor() = default;
-    virtual ~IKvDBRawCursor() {}
+  IKvDBRawCursor() = default;
+  virtual ~IKvDBRawCursor() {}
 
-    DISABLE_COPY_ASSIGN_MOVE(IKvDBRawCursor);
+  DISABLE_COPY_ASSIGN_MOVE(IKvDBRawCursor);
 
-    // Open the raw cursor.
-    virtual int Open() = 0;
+  // Open the raw cursor.
+  virtual int Open() = 0;
 
-    // Close the raw cursor before invoking operator delete.
-    virtual void Close() = 0;
+  // Close the raw cursor before invoking operator delete.
+  virtual void Close() = 0;
 
-    // Reload all data.
-    virtual int Reload() = 0;
+  // Reload all data.
+  virtual int Reload() = 0;
 
-    // Get total entries count.
-    virtual int GetCount() const = 0;
+  // Get total entries count.
+  virtual int GetCount() const = 0;
 
-    // Get next entry, return errCode if it fails.
-    virtual int GetNext(Entry &entry, bool isCopy) const = 0;
+  // Get next entry, return errCode if it fails.
+  virtual int GetNext(Entry &entry, bool isCopy) const = 0;
 };
 } // namespace DistributedDB
 

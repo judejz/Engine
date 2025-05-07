@@ -22,12 +22,12 @@
 #include "common/rs_optional_trace.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "platform/common/rs_log.h"
-#include "property/rs_properties_painter.h"
 #include "platform/common/rs_system_properties.h"
+#include "property/rs_properties_painter.h"
 
 #if defined(NEW_SKIA)
-#include "include/effects/SkImageFilters.h"
 #include "include/core/SkTileMode.h"
+#include "include/effects/SkImageFilters.h"
 #else
 #include "include/effects/SkBlurImageFilter.h"
 #endif
@@ -38,40 +38,40 @@ namespace {
 // style to MaterialParam map
 static const std::unordered_map<MATERIAL_BLUR_STYLE, MaterialParam> MATERIAL_PARAM {
     // card blur params
-    { STYLE_CARD_THIN_LIGHT,         { 23.0f,  1.05, 1.05, RSColor(0xFFFFFF33) } },
-    { STYLE_CARD_LIGHT,              { 50.0f,  1.8,  1.0,  RSColor(0xFAFAFA99) } },
-    { STYLE_CARD_THICK_LIGHT,        { 57.0f,  1.2,  1.1,  RSColor(0xFFFFFF8C) } },
-    { STYLE_CARD_THIN_DARK,          { 75.0f,  1.35, 1.0,  RSColor(0x1A1A1A6B) } },
-    { STYLE_CARD_DARK,               { 50.0f,  2.15, 1.0,  RSColor(0x1F1F1FD1) } },
-    { STYLE_CARD_THICK_DARK,         { 75.0f,  2.15, 1.0,  RSColor(0x1F1F1FD1) } },
+    { STYLE_CARD_THIN_LIGHT, { 23.0f, 1.05, 1.05, RSColor(0xFFFFFF33) } },
+    { STYLE_CARD_LIGHT, { 50.0f, 1.8, 1.0, RSColor(0xFAFAFA99) } },
+    { STYLE_CARD_THICK_LIGHT, { 57.0f, 1.2, 1.1, RSColor(0xFFFFFF8C) } },
+    { STYLE_CARD_THIN_DARK, { 75.0f, 1.35, 1.0, RSColor(0x1A1A1A6B) } },
+    { STYLE_CARD_DARK, { 50.0f, 2.15, 1.0, RSColor(0x1F1F1FD1) } },
+    { STYLE_CARD_THICK_DARK, { 75.0f, 2.15, 1.0, RSColor(0x1F1F1FD1) } },
     // background blur params
-    { STYLE_BACKGROUND_SMALL_LIGHT,  { 23.0f,  1.05, 1.0,  RSColor(0x80808033) } },
-    { STYLE_BACKGROUND_MEDIUM_LIGHT, { 29.0f,  1.1,  1.0,  RSColor(0x80808033) } },
-    { STYLE_BACKGROUND_LARGE_LIGHT,  { 57.0f,  1.2,  1.0,  RSColor(0x80808033) } },
-    { STYLE_BACKGROUND_XLARGE_LIGHT, { 120.0f, 1.3,  1.0,  RSColor(0x6666664C) } },
-    { STYLE_BACKGROUND_SMALL_DARK,   { 15.0f,  1.1,  1.0,  RSColor(0x0D0D0D80) } },
-    { STYLE_BACKGROUND_MEDIUM_DARK,  { 55.0f,  1.15, 1.0,  RSColor(0x0D0D0D80) } },
-    { STYLE_BACKGROUND_LARGE_DARK,   { 75.0f,  1.5,  1.0,  RSColor(0x0D0D0D80) } },
-    { STYLE_BACKGROUND_XLARGE_DARK,  { 130.0f, 1.3,  1.0,  RSColor(0x0D0D0D80) } },
+    { STYLE_BACKGROUND_SMALL_LIGHT, { 23.0f, 1.05, 1.0, RSColor(0x80808033) } },
+    { STYLE_BACKGROUND_MEDIUM_LIGHT, { 29.0f, 1.1, 1.0, RSColor(0x80808033) } },
+    { STYLE_BACKGROUND_LARGE_LIGHT, { 57.0f, 1.2, 1.0, RSColor(0x80808033) } },
+    { STYLE_BACKGROUND_XLARGE_LIGHT, { 120.0f, 1.3, 1.0, RSColor(0x6666664C) } },
+    { STYLE_BACKGROUND_SMALL_DARK, { 15.0f, 1.1, 1.0, RSColor(0x0D0D0D80) } },
+    { STYLE_BACKGROUND_MEDIUM_DARK, { 55.0f, 1.15, 1.0, RSColor(0x0D0D0D80) } },
+    { STYLE_BACKGROUND_LARGE_DARK, { 75.0f, 1.5, 1.0, RSColor(0x0D0D0D80) } },
+    { STYLE_BACKGROUND_XLARGE_DARK, { 130.0f, 1.3, 1.0, RSColor(0x0D0D0D80) } },
 };
 
 static const std::unordered_map<MATERIAL_BLUR_STYLE, MaterialParam> KAWASE_MATERIAL_PARAM {
     // card blur params
-    { STYLE_CARD_THIN_LIGHT,         { 23.0f,  1.05, 1.05, RSColor(0xFFFFFF33) } },
-    { STYLE_CARD_LIGHT,              { 50.0f,  1.8,  1.0,  RSColor(0xFAFAFA99) } },
-    { STYLE_CARD_THICK_LIGHT,        { 57.0f,  1.2,  1.1,  RSColor(0xFFFFFF8C) } },
-    { STYLE_CARD_THIN_DARK,          { 75.0f,  1.35, 1.0,  RSColor(0x1A1A1A6B) } },
-    { STYLE_CARD_DARK,               { 50.0f,  2.15, 1.0,  RSColor(0x1F1F1FD1) } },
-    { STYLE_CARD_THICK_DARK,         { 75.0f,  2.15, 1.0,  RSColor(0x1F1F1FD1) } },
+    { STYLE_CARD_THIN_LIGHT, { 23.0f, 1.05, 1.05, RSColor(0xFFFFFF33) } },
+    { STYLE_CARD_LIGHT, { 50.0f, 1.8, 1.0, RSColor(0xFAFAFA99) } },
+    { STYLE_CARD_THICK_LIGHT, { 57.0f, 1.2, 1.1, RSColor(0xFFFFFF8C) } },
+    { STYLE_CARD_THIN_DARK, { 75.0f, 1.35, 1.0, RSColor(0x1A1A1A6B) } },
+    { STYLE_CARD_DARK, { 50.0f, 2.15, 1.0, RSColor(0x1F1F1FD1) } },
+    { STYLE_CARD_THICK_DARK, { 75.0f, 2.15, 1.0, RSColor(0x1F1F1FD1) } },
     // background blur params
-    { STYLE_BACKGROUND_SMALL_LIGHT,  { 12.0f,  1.05, 1.0,  RSColor(0x80808033) } },
-    { STYLE_BACKGROUND_MEDIUM_LIGHT, { 29.0f,  1.1,  1.0,  RSColor(0x80808033) } },
-    { STYLE_BACKGROUND_LARGE_LIGHT,  { 45.0f,  1.2,  1.0,  RSColor(0x80808033) } },
-    { STYLE_BACKGROUND_XLARGE_LIGHT, { 120.0f, 1.3,  1.0,  RSColor(0x6666664C) } },
-    { STYLE_BACKGROUND_SMALL_DARK,   { 15.0f,  1.1,  1.0,  RSColor(0x0D0D0D80) } },
-    { STYLE_BACKGROUND_MEDIUM_DARK,  { 55.0f,  1.15, 1.0,  RSColor(0x0D0D0D80) } },
-    { STYLE_BACKGROUND_LARGE_DARK,   { 75.0f,  1.5,  1.0,  RSColor(0x0D0D0D80) } },
-    { STYLE_BACKGROUND_XLARGE_DARK,  { 130.0f, 1.3,  1.0,  RSColor(0x0D0D0D80) } },
+    { STYLE_BACKGROUND_SMALL_LIGHT, { 12.0f, 1.05, 1.0, RSColor(0x80808033) } },
+    { STYLE_BACKGROUND_MEDIUM_LIGHT, { 29.0f, 1.1, 1.0, RSColor(0x80808033) } },
+    { STYLE_BACKGROUND_LARGE_LIGHT, { 45.0f, 1.2, 1.0, RSColor(0x80808033) } },
+    { STYLE_BACKGROUND_XLARGE_LIGHT, { 120.0f, 1.3, 1.0, RSColor(0x6666664C) } },
+    { STYLE_BACKGROUND_SMALL_DARK, { 15.0f, 1.1, 1.0, RSColor(0x0D0D0D80) } },
+    { STYLE_BACKGROUND_MEDIUM_DARK, { 55.0f, 1.15, 1.0, RSColor(0x0D0D0D80) } },
+    { STYLE_BACKGROUND_LARGE_DARK, { 75.0f, 1.5, 1.0, RSColor(0x0D0D0D80) } },
+    { STYLE_BACKGROUND_XLARGE_DARK, { 130.0f, 1.3, 1.0, RSColor(0x0D0D0D80) } },
 };
 } // namespace
 
@@ -91,9 +91,8 @@ RSMaterialFilter::RSMaterialFilter(int style, float dipScale, BLUR_COLOR_MODE mo
 }
 
 RSMaterialFilter::RSMaterialFilter(MaterialParam materialParam, BLUR_COLOR_MODE mode)
-    : RSDrawingFilterOriginal(nullptr), colorMode_(mode),
-      radius_(materialParam.radius), saturation_(materialParam.saturation),
-      brightness_(materialParam.brightness), maskColor_(materialParam.maskColor)
+    : RSDrawingFilterOriginal(nullptr), colorMode_(mode), radius_(materialParam.radius),
+      saturation_(materialParam.saturation), brightness_(materialParam.brightness), maskColor_(materialParam.maskColor)
 {
     imageFilter_ = RSMaterialFilter::CreateMaterialFilter(
         materialParam.radius, materialParam.saturation, materialParam.brightness);
@@ -135,10 +134,10 @@ std::string RSMaterialFilter::GetDetailedDescription()
     }
     if (sprintf_s(maskColorStr, UINT8_MAX, "%08X", maskColor_.AsArgbInt()) != -1) {
         return "RSMaterialFilterBlur, radius: " + std::to_string(radius_) + " sigma" +
-            ", saturation: " + std::to_string(saturation_) + ", brightness: " + std::to_string(brightness_) +
-            ", greyCoef1: " + std::to_string(greyCoef_ == std::nullopt ? 0.0f : greyCoef_->x_) +
-            ", greyCoef2: " + std::to_string(greyCoef_ == std::nullopt ? 0.0f : greyCoef_->y_) +
-            ", color: " + maskColorStr + ", colorMode: " + std::to_string(colorMode_);
+               ", saturation: " + std::to_string(saturation_) + ", brightness: " + std::to_string(brightness_) +
+               ", greyCoef1: " + std::to_string(greyCoef_ == std::nullopt ? 0.0f : greyCoef_->x_) +
+               ", greyCoef2: " + std::to_string(greyCoef_ == std::nullopt ? 0.0f : greyCoef_->y_) +
+               ", color: " + maskColorStr + ", colorMode: " + std::to_string(colorMode_);
     };
     return "RSMaterialFilterBlur, maskColorStr failed";
 }
@@ -149,7 +148,7 @@ std::shared_ptr<RSDrawingFilterOriginal> RSMaterialFilter::Compose(
     if (other == nullptr) {
         return nullptr;
     }
-    MaterialParam materialParam = {radius_, saturation_, brightness_, maskColor_};
+    MaterialParam materialParam = { radius_, saturation_, brightness_, maskColor_ };
     std::shared_ptr<RSMaterialFilter> result = std::make_shared<RSMaterialFilter>(materialParam, colorMode_);
     result->imageFilter_ = Drawing::ImageFilter::CreateComposeImageFilter(imageFilter_, other->GetImageFilter());
     auto otherHash = other->Hash();
@@ -161,10 +160,26 @@ std::shared_ptr<Drawing::ColorFilter> RSMaterialFilter::GetColorFilter(float sat
 {
     float normalizedDegree = brightness - 1.0;
     const float brightnessMat[] = {
-        1.000000f, 0.000000f, 0.000000f, 0.000000f, normalizedDegree,
-        0.000000f, 1.000000f, 0.000000f, 0.000000f, normalizedDegree,
-        0.000000f, 0.000000f, 1.000000f, 0.000000f, normalizedDegree,
-        0.000000f, 0.000000f, 0.000000f, 1.000000f, 0.000000f,
+        1.000000f,
+        0.000000f,
+        0.000000f,
+        0.000000f,
+        normalizedDegree,
+        0.000000f,
+        1.000000f,
+        0.000000f,
+        0.000000f,
+        normalizedDegree,
+        0.000000f,
+        0.000000f,
+        1.000000f,
+        0.000000f,
+        normalizedDegree,
+        0.000000f,
+        0.000000f,
+        0.000000f,
+        1.000000f,
+        0.000000f,
     };
 
     Drawing::ColorMatrix cm;
@@ -225,8 +240,8 @@ std::shared_ptr<RSFilter> RSMaterialFilter::TransformFilter(float fraction) cons
     materialParam.radius = radius_ * fraction;
     materialParam.saturation = (saturation_ - 1) * fraction + 1.0;
     materialParam.brightness = (brightness_ - 1) * fraction + 1.0;
-    materialParam.maskColor = RSColor(maskColor_.GetRed(), maskColor_.GetGreen(),
-        maskColor_.GetBlue(), maskColor_.GetAlpha() * fraction);
+    materialParam.maskColor =
+        RSColor(maskColor_.GetRed(), maskColor_.GetGreen(), maskColor_.GetBlue(), maskColor_.GetAlpha() * fraction);
     return std::make_shared<RSMaterialFilter>(materialParam, colorMode_);
 }
 

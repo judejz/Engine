@@ -16,6 +16,7 @@
 #include "event_handler.h"
 
 #include <unistd.h>
+
 #include "event_handler_utils.h"
 #ifdef HAS_HICHECKER_NATIVE_PART
 #include "hichecker.h"
@@ -33,8 +34,8 @@
 #endif
 
 #ifdef __gnu_linux__
-#include <sys/types.h>
 #include <sys/syscall.h>
+#include <sys/types.h>
 #define gettid []() -> int32_t { return static_cast<int32_t>(syscall(SYS_gettid)); }
 #endif
 
@@ -52,8 +53,7 @@ std::shared_ptr<EventHandler> EventHandler::Current()
     return currentEventHandler.lock();
 }
 
-EventHandler::EventHandler(const std::shared_ptr<EventRunner> &runner) : eventRunner_(runner)
-{}
+EventHandler::EventHandler(const std::shared_ptr<EventRunner>& runner) : eventRunner_(runner) {}
 
 EventHandler::~EventHandler()
 {
@@ -67,7 +67,7 @@ EventHandler::~EventHandler()
     }
 }
 
-bool EventHandler::SendEvent(InnerEvent::Pointer &event, int64_t delayTime, Priority priority)
+bool EventHandler::SendEvent(InnerEvent::Pointer& event, int64_t delayTime, Priority priority)
 {
     if (!event) {
         HILOGE("SendEvent: Could not send an invalid event");
@@ -94,7 +94,7 @@ bool EventHandler::SendEvent(InnerEvent::Pointer &event, int64_t delayTime, Prio
     return true;
 }
 
-bool EventHandler::SendTimingEvent(InnerEvent::Pointer &event, int64_t taskTime, Priority priority)
+bool EventHandler::SendTimingEvent(InnerEvent::Pointer& event, int64_t taskTime, Priority priority)
 {
     InnerEvent::TimePoint nowSys = InnerEvent::Clock::now();
     auto epoch = nowSys.time_since_epoch();
@@ -108,7 +108,7 @@ bool EventHandler::SendTimingEvent(InnerEvent::Pointer &event, int64_t taskTime,
     return SendEvent(event, delayTime, priority);
 }
 
-bool EventHandler::SendSyncEvent(InnerEvent::Pointer &event, Priority priority)
+bool EventHandler::SendSyncEvent(InnerEvent::Pointer& event, Priority priority)
 {
     if ((!event) || (priority == Priority::IDLE)) {
         HILOGE("SendSyncEvent: Could not send an invalid event or idle event");
@@ -168,7 +168,7 @@ void EventHandler::RemoveEvent(uint32_t innerEventId, int64_t param)
     eventRunner_->GetEventQueue()->Remove(shared_from_this(), innerEventId, param);
 }
 
-void EventHandler::RemoveTask(const std::string &name)
+void EventHandler::RemoveTask(const std::string& name)
 {
     if (!eventRunner_) {
         HILOGE("RemoveTask: MUST Set event runner before removing events by task name");
@@ -179,13 +179,11 @@ void EventHandler::RemoveTask(const std::string &name)
 }
 
 ErrCode EventHandler::AddFileDescriptorListener(
-    int32_t fileDescriptor, uint32_t events, const std::shared_ptr<FileDescriptorListener> &listener)
+    int32_t fileDescriptor, uint32_t events, const std::shared_ptr<FileDescriptorListener>& listener)
 {
     if ((fileDescriptor < 0) || ((events & FILE_DESCRIPTOR_EVENTS_MASK) == 0) || (!listener)) {
-        HILOGE("AddFileDescriptorListener(%{public}d, %{public}u, %{public}s): Invalid parameter",
-            fileDescriptor,
-            events,
-            listener ? "valid" : "null");
+        HILOGE("AddFileDescriptorListener(%{public}d, %{public}u, %{public}s): Invalid parameter", fileDescriptor,
+            events, listener ? "valid" : "null");
         return EVENT_HANDLER_ERR_INVALID_PARAM;
     }
 
@@ -223,7 +221,7 @@ void EventHandler::RemoveFileDescriptorListener(int32_t fileDescriptor)
     eventRunner_->GetEventQueue()->RemoveFileDescriptorListener(fileDescriptor);
 }
 
-void EventHandler::SetEventRunner(const std::shared_ptr<EventRunner> &runner)
+void EventHandler::SetEventRunner(const std::shared_ptr<EventRunner>& runner)
 {
     if (eventRunner_ == runner) {
         return;
@@ -242,7 +240,7 @@ void EventHandler::SetEventRunner(const std::shared_ptr<EventRunner> &runner)
     return;
 }
 
-void EventHandler::DeliveryTimeAction(const InnerEvent::Pointer &event, InnerEvent::TimePoint nowStart)
+void EventHandler::DeliveryTimeAction(const InnerEvent::Pointer& event, InnerEvent::TimePoint nowStart)
 {
 #ifdef HAS_HICHECKER_NATIVE_PART
     if (!HiChecker::NeedCheckSlowEvent()) {
@@ -258,8 +256,8 @@ void EventHandler::DeliveryTimeAction(const InnerEvent::Pointer &event, InnerEve
         std::string deliveryTimeCharacter = std::to_string((deliveryTime).count());
         std::string deliveryTimeoutCharacter = std::to_string(deliveryTimeout);
         std::string handOutTag = "threadId: " + threadIdCharacter + "," + "threadName: " + threadName + "," +
-            "eventName: " + eventName + "," + "deliveryTime: " + deliveryTimeCharacter + "," +
-            "deliveryTimeout: " + deliveryTimeoutCharacter;
+                                 "eventName: " + eventName + "," + "deliveryTime: " + deliveryTimeCharacter + "," +
+                                 "deliveryTimeout: " + deliveryTimeoutCharacter;
         if ((nowStart - std::chrono::milliseconds(deliveryTimeout)) > event->GetHandleTime()) {
             HiChecker::NotifySlowEvent(handOutTag);
             if (deliveryTimeoutCallback_) {
@@ -270,7 +268,7 @@ void EventHandler::DeliveryTimeAction(const InnerEvent::Pointer &event, InnerEve
 #endif // HAS_HICHECKER_NATIVE_PART
 }
 
-void EventHandler::DistributeTimeAction(const InnerEvent::Pointer &event, InnerEvent::TimePoint nowStart)
+void EventHandler::DistributeTimeAction(const InnerEvent::Pointer& event, InnerEvent::TimePoint nowStart)
 {
 #ifdef HAS_HICHECKER_NATIVE_PART
     if (!HiChecker::NeedCheckSlowEvent()) {
@@ -287,8 +285,8 @@ void EventHandler::DistributeTimeAction(const InnerEvent::Pointer &event, InnerE
         std::string distributeTimeCharacter = std::to_string((distributeTime).count());
         std::string distributeTimeoutCharacter = std::to_string(distributeTimeout);
         std::string executeTag = "threadId: " + threadIdCharacter + "," + "threadName: " + threadName + "," +
-            "eventName: " + eventName + "," + "distributeTime: " + distributeTimeCharacter + "," +
-            "distributeTimeout: " + distributeTimeoutCharacter;
+                                 "eventName: " + eventName + "," + "distributeTime: " + distributeTimeCharacter + "," +
+                                 "distributeTimeout: " + distributeTimeoutCharacter;
         if ((nowEnd - std::chrono::milliseconds(distributeTimeout)) > nowStart) {
             HiChecker::NotifySlowEvent(executeTag);
             if (distributeTimeoutCallback_) {
@@ -299,7 +297,7 @@ void EventHandler::DistributeTimeAction(const InnerEvent::Pointer &event, InnerE
 #endif // HAS_HICHECKER_NATIVE_PART
 }
 
-void EventHandler::DistributeEvent(const InnerEvent::Pointer &event)
+void EventHandler::DistributeEvent(const InnerEvent::Pointer& event)
 {
     if (!event) {
         HILOGE("DistributeEvent: Could not distribute an invalid event");
@@ -322,18 +320,18 @@ void EventHandler::DistributeEvent(const InnerEvent::Pointer &event)
     DistributeTimeAction(event, nowStart);
 }
 
-void EventHandler::Dump(Dumper &dumper)
+void EventHandler::Dump(Dumper& dumper)
 {
     auto now = std::chrono::system_clock::now();
     auto tp = std::chrono::time_point_cast<std::chrono::milliseconds>(now);
     auto tt = std::chrono::system_clock::to_time_t(now);
     auto us = tp.time_since_epoch().count() % 1000;
-    struct tm curTime = {0};
+    struct tm curTime = { 0 };
     localtime_r(&tt, &curTime);
     char sysTime[DATETIME_STRING_LENGTH];
     std::strftime(sysTime, sizeof(char) * DATETIME_STRING_LENGTH, "%Y%m%d %I:%M:%S.", &curTime);
-    auto message = dumper.GetTag() + " EventHandler dump begain curTime:" +
-                   std::string(sysTime) + std::to_string(us) + LINE_SEPARATOR;
+    auto message = dumper.GetTag() + " EventHandler dump begain curTime:" + std::string(sysTime) + std::to_string(us) +
+                   LINE_SEPARATOR;
     dumper.Dump(message);
 
     if (eventRunner_ == nullptr) {
@@ -361,7 +359,7 @@ bool EventHandler::HasInnerEvent(int64_t param)
     return eventRunner_->GetEventQueue()->HasInnerEvent(shared_from_this(), param);
 }
 
-std::string EventHandler::GetEventName(const InnerEvent::Pointer &event)
+std::string EventHandler::GetEventName(const InnerEvent::Pointer& event)
 {
     std::string eventName;
     if (!event) {
@@ -381,7 +379,6 @@ bool EventHandler::IsIdle()
     return eventRunner_->GetEventQueue()->IsIdle();
 }
 
-void EventHandler::ProcessEvent(const InnerEvent::Pointer &)
-{}
-}  // namespace AppExecFwk
-}  // namespace OHOS
+void EventHandler::ProcessEvent(const InnerEvent::Pointer&) {}
+} // namespace AppExecFwk
+} // namespace OHOS

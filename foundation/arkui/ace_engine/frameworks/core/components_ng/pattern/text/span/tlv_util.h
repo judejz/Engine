@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_SPAN_TLV_UTIL_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_SPAN_TLV_UTIL_H
 
-#include <string>
 #include <sstream>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -137,20 +137,20 @@ constexpr uint8_t TLV_SPAN_BACKGROUND_BACKGROUNDCOLOR = 0x94;
 constexpr uint8_t TLV_SPAN_BACKGROUND_BACKGROUNDRADIUS = 0x95;
 constexpr uint8_t TLV_SPAN_BACKGROUND_GROUPID = 0x96;
 
-#define TLV_DEFINE_ENUM_TYPE(type, tag) \
-public:                                                                     \
-    static void Write##type(std::vector<uint8_t>& buff, type value)         \
-    {                                                                       \
-        WriteUint8(buff, tag);                                              \
-        WriteInt32(buff, static_cast<int32_t>(value));                      \
-    }                                                                       \
-    static type Read##type(std::vector<uint8_t>& buff, int32_t& cursor)     \
-    {                                                                       \
-        if (ReadUint8(buff, cursor) != (tag)) {                             \
-            return static_cast<type>(0);                                    \
-        }                                                                   \
-        auto val = ReadInt32(buff, cursor);                                 \
-        return static_cast<type>(val);                                      \
+#define TLV_DEFINE_ENUM_TYPE(type, tag)                                 \
+public:                                                                 \
+    static void Write##type(std::vector<uint8_t>& buff, type value)     \
+    {                                                                   \
+        WriteUint8(buff, tag);                                          \
+        WriteInt32(buff, static_cast<int32_t>(value));                  \
+    }                                                                   \
+    static type Read##type(std::vector<uint8_t>& buff, int32_t& cursor) \
+    {                                                                   \
+        if (ReadUint8(buff, cursor) != (tag)) {                         \
+            return static_cast<type>(0);                                \
+        }                                                               \
+        auto val = ReadInt32(buff, cursor);                             \
+        return static_cast<type>(val);                                  \
     }
 
 class TLVUtil {

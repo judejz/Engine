@@ -16,14 +16,12 @@
 #include "surface_ohos_gl.h"
 
 #include <hilog/log.h>
+
 #include "window.h"
 
 namespace OHOS {
 namespace Rosen {
-SurfaceOhosGl::SurfaceOhosGl(const sptr<Surface>& producer)
-    : SurfaceOhos(producer), frame_(nullptr)
-{
-}
+SurfaceOhosGl::SurfaceOhosGl(const sptr<Surface>& producer) : SurfaceOhos(producer), frame_(nullptr) {}
 
 SurfaceOhosGl::~SurfaceOhosGl()
 {

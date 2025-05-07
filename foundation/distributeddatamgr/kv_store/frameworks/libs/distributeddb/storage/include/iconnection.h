@@ -24,16 +24,16 @@
 namespace DistributedDB {
 class IConnection {
 public:
-    IConnection();
-    virtual ~IConnection() {};
+  IConnection();
+  virtual ~IConnection(){};
 
-    DISABLE_COPY_ASSIGN_MOVE(IConnection);
+  DISABLE_COPY_ASSIGN_MOVE(IConnection);
 
 protected:
-    uint64_t GetConnectionId();
+  uint64_t GetConnectionId();
 
-    std::mutex connectionIdLock_;
-    std::atomic<uint64_t> connectionId_;
+  std::mutex connectionIdLock_;
+  std::atomic<uint64_t> connectionId_;
 };
 } // namespace DistributedDB
 

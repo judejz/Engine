@@ -28,6 +28,7 @@
 namespace OHOS::Ace::NG {
 class ListContentModifier : public ContentModifier {
     DECLARE_ACE_TYPE(ListContentModifier, ContentModifier);
+
 public:
     ListContentModifier(const OffsetF& clipOffset, const SizeF& clipSize);
     ~ListContentModifier() override = default;

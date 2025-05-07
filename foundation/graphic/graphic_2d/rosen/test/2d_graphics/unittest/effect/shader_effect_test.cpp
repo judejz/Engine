@@ -248,8 +248,8 @@ HWTEST_F(ShaderEffectTest, CreateTwoPointConical001, TestSize.Level1)
     std::vector<scalar> position;
     TileMode tileMode = TileMode::MIRROR;
     Matrix matrix;
-    auto newShaderEffect = ShaderEffect::CreateTwoPointConical(startPoint, startRadius, endPoint, endRadius, colors,
-        position, tileMode, &matrix);
+    auto newShaderEffect = ShaderEffect::CreateTwoPointConical(
+        startPoint, startRadius, endPoint, endRadius, colors, position, tileMode, &matrix);
     EXPECT_TRUE(newShaderEffect != nullptr);
 }
 
@@ -270,8 +270,8 @@ HWTEST_F(ShaderEffectTest, CreateTwoPointConical002, TestSize.Level1)
     std::vector<scalar> position;
     TileMode tileMode = TileMode::REPEAT;
     Matrix matrix;
-    auto newShaderEffect = ShaderEffect::CreateTwoPointConical(startPoint, startRadius, endPoint, endRadius, colors,
-        position, tileMode, &matrix);
+    auto newShaderEffect = ShaderEffect::CreateTwoPointConical(
+        startPoint, startRadius, endPoint, endRadius, colors, position, tileMode, &matrix);
     EXPECT_TRUE(newShaderEffect != nullptr);
 }
 
@@ -611,9 +611,8 @@ HWTEST_F(ShaderEffectTest, ArgsContructor017, TestSize.Level1)
     scalar endAngle = 55.7f;
     std::vector<ColorQuad> colors;
     std::vector<scalar> position;
-    auto newShaderEffect = std::make_unique<ShaderEffect>(
-        ShaderEffect::ShaderEffectType::BLEND, centerPoint, colors, position, TileMode::REPEAT, startAngle, endAngle,
-        nullptr);
+    auto newShaderEffect = std::make_unique<ShaderEffect>(ShaderEffect::ShaderEffectType::BLEND, centerPoint, colors,
+        position, TileMode::REPEAT, startAngle, endAngle, nullptr);
     ASSERT_TRUE(newShaderEffect != nullptr);
 }
 

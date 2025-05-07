@@ -797,7 +797,7 @@ HWTEST_F(DialogModelTestNg, DialogModelTestNg019, TestSize.Level1)
     /**
      * @tc.steps: step4. Test dialogNode's BuildChild.
      * @tc.expected: Check contentNodeMap_ value.
-    */
+     */
     pattern->BuildChild(props);
     EXPECT_TRUE(pattern->contentNodeMap_.size() > 0);
     pattern->customNode_ = dialogNode;
@@ -805,7 +805,7 @@ HWTEST_F(DialogModelTestNg, DialogModelTestNg019, TestSize.Level1)
     /**
      * @tc.steps: step5. Test dialogNode's ToJsonValue.
      * @tc.expected: Check value.
-    */
+     */
     auto json = JsonUtil::Create(true);
     pattern->ToJsonValue(json, filter);
     EXPECT_EQ(json->GetString("title"), TITLE);
@@ -815,7 +815,7 @@ HWTEST_F(DialogModelTestNg, DialogModelTestNg019, TestSize.Level1)
     /**
      * @tc.steps: step5. Test dialogNode's OnLanguageConfigurationUpdate.
      * @tc.expected: The result is set as expected.
-    */
+     */
     pattern->OnLanguageConfigurationUpdate();
     EXPECT_EQ(pattern->title_, TITLE);
     EXPECT_EQ(pattern->subtitle_, SUBTITLE);

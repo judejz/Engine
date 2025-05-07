@@ -16,8 +16,8 @@
 #ifndef HISTREAMER_PLUGIN_COMMON_BUFFER_H
 #define HISTREAMER_PLUGIN_COMMON_BUFFER_H
 
-#include <memory>
 #include <map>
+#include <memory>
 #include <vector>
 
 #include "plugin/common/plugin_memory.h"
@@ -36,16 +36,16 @@ namespace Plugin {
 #define BUFFER_FLAG_KEY_FRAME 0x00000002
 
 // Align value template
-template <typename T>
-using MakeUnsigned = typename std::make_unsigned<T>::type;
+template <typename T> using MakeUnsigned = typename std::make_unsigned<T>::type;
 
-template <typename T, typename U>
-constexpr T AlignUp(T num, U alignment)
-{
-    return (alignment > 0) ? (static_cast<uint64_t>((static_cast<MakeUnsigned<T>>(num)
-        + static_cast<MakeUnsigned<T>>(alignment) - 1)) &
-        static_cast<uint64_t>((~(static_cast<MakeUnsigned<T>>(alignment) - 1)))) :
-        num;
+template <typename T, typename U> constexpr T AlignUp(T num, U alignment) {
+  return (alignment > 0)
+             ? (static_cast<uint64_t>((static_cast<MakeUnsigned<T>>(num) +
+                                       static_cast<MakeUnsigned<T>>(alignment) -
+                                       1)) &
+                static_cast<uint64_t>(
+                    (~(static_cast<MakeUnsigned<T>>(alignment) - 1))))
+             : num;
 }
 
 /**
@@ -55,8 +55,8 @@ constexpr T AlignUp(T num, U alignment)
  * @version 1.0
  */
 enum struct BufferMetaType : uint32_t {
-    AUDIO,      ///< Meta used to describe audio data
-    VIDEO,      ///< Meta used to describe video data
+  AUDIO, ///< Meta used to describe audio data
+  VIDEO, ///< Meta used to describe video data
 };
 
 /**
@@ -68,30 +68,31 @@ enum struct BufferMetaType : uint32_t {
  */
 class BufferMeta {
 public:
-    /// Destructor
-    virtual ~BufferMeta() = default;
+  /// Destructor
+  virtual ~BufferMeta() = default;
 
-    ValueType GetMeta(Tag tag);
+  ValueType GetMeta(Tag tag);
 
-    void SetMeta(Tag tag, ValueType value);
+  void SetMeta(Tag tag, ValueType value);
 
-    BufferMetaType GetType() const;
+  BufferMetaType GetType() const;
 
-    bool IsExist(Tag tag);
+  bool IsExist(Tag tag);
 
-    void Update(const BufferMeta& bufferMeta);
+  void Update(const BufferMeta &bufferMeta);
 
-    virtual std::shared_ptr<BufferMeta> Clone() = 0;
+  virtual std::shared_ptr<BufferMeta> Clone() = 0;
 
 protected:
-    /// Constructor
-    explicit BufferMeta(BufferMetaType type);
+  /// Constructor
+  explicit BufferMeta(BufferMetaType type);
 
 private:
-    BufferMetaType type_;
+  BufferMetaType type_;
 
-    /// Buffer metadata information of the buffer, which is represented by the key-value pair of the tag.
-    std::shared_ptr<Meta> tags_ {};
+  /// Buffer metadata information of the buffer, which is represented by the
+  /// key-value pair of the tag.
+  std::shared_ptr<Meta> tags_{};
 };
 
 /**
@@ -104,37 +105,37 @@ private:
  */
 class AudioBufferMeta : public BufferMeta {
 public:
-    /// Destructor
-    ~AudioBufferMeta() override = default;
+  /// Destructor
+  ~AudioBufferMeta() override = default;
 
-    std::shared_ptr<BufferMeta> Clone() override;
+  std::shared_ptr<BufferMeta> Clone() override;
 
-    /// the number of valid samples in the buffer
-    size_t samples {0};
+  /// the number of valid samples in the buffer
+  size_t samples{0};
 
-    /// Audio sample formats
-    AudioSampleFormat sampleFormat {AudioSampleFormat::S8};
+  /// Audio sample formats
+  AudioSampleFormat sampleFormat{AudioSampleFormat::S8};
 
-    /// the audio sample rate
-    uint32_t sampleRate {0};
+  /// the audio sample rate
+  uint32_t sampleRate{0};
 
-    /// the number of channels
-    uint32_t channels {0};
+  /// the number of channels
+  uint32_t channels{0};
 
-    /// the number bytes for one frame, this is the size of one sample * channels
-    uint32_t bytesPreFrame {0};
+  /// the number bytes for one frame, this is the size of one sample * channels
+  uint32_t bytesPreFrame{0};
 
-    /// Indicates that the channel order.
-    AudioChannelLayout channelLayout {AudioChannelLayout::MONO};
+  /// Indicates that the channel order.
+  AudioChannelLayout channelLayout{AudioChannelLayout::MONO};
 
-    /// the offsets (in bytes) where each channel plane starts in the buffer.
-    std::vector<size_t> offsets {};
+  /// the offsets (in bytes) where each channel plane starts in the buffer.
+  std::vector<size_t> offsets{};
 
 private:
-    /// Constructor
-    AudioBufferMeta() : BufferMeta(BufferMetaType::AUDIO) {}
+  /// Constructor
+  AudioBufferMeta() : BufferMeta(BufferMetaType::AUDIO) {}
 
-    friend class Buffer;
+  friend class Buffer;
 };
 
 /**
@@ -147,105 +148,110 @@ private:
  */
 class VideoBufferMeta : public BufferMeta {
 public:
-    /// Destructor
-    ~VideoBufferMeta() override = default;
+  /// Destructor
+  ~VideoBufferMeta() override = default;
 
-    std::shared_ptr<BufferMeta> Clone() override;
+  std::shared_ptr<BufferMeta> Clone() override;
 
-    /// describing video formats.
-    VideoPixelFormat videoPixelFormat {VideoPixelFormat::UNKNOWN};
+  /// describing video formats.
+  VideoPixelFormat videoPixelFormat{VideoPixelFormat::UNKNOWN};
 
-    /// identifier of the frame。
-    uint32_t id {0};
+  /// identifier of the frame。
+  uint32_t id{0};
 
-    /// the video width.
-    uint32_t width {0};
+  /// the video width.
+  uint32_t width{0};
 
-    /// the video height.
-    uint32_t height {0};
+  /// the video height.
+  uint32_t height{0};
 
-    /// the number of planes in the image.
-    uint32_t planes {0};
+  /// the number of planes in the image.
+  uint32_t planes{0};
 
-    /// array of strides for the planes.
-    std::vector<uint32_t> stride {};
+  /// array of strides for the planes.
+  std::vector<uint32_t> stride{};
 
-    /// array of offsets for the planes.
-    std::vector<uint32_t> offset {};
+  /// array of offsets for the planes.
+  std::vector<uint32_t> offset{};
 
 private:
-    /// Constructor
-    VideoBufferMeta() : BufferMeta(BufferMetaType::VIDEO) {}
+  /// Constructor
+  VideoBufferMeta() : BufferMeta(BufferMetaType::VIDEO) {}
 
-    friend class Buffer;
+  friend class Buffer;
 };
 
 /**
-* @brief Buffer base class.
-* Contains the data storage and metadata information of the buffer (buffer description information).
-*
-* @since 1.0
-* @version 1.0
-*/
+ * @brief Buffer base class.
+ * Contains the data storage and metadata information of the buffer (buffer
+ * description information).
+ *
+ * @since 1.0
+ * @version 1.0
+ */
 class Buffer {
 public:
-    /// Construct an empty buffer.
-    explicit Buffer(BufferMetaType type = BufferMetaType::AUDIO);
+  /// Construct an empty buffer.
+  explicit Buffer(BufferMetaType type = BufferMetaType::AUDIO);
 
-    /// Destructor
-    ~Buffer() = default;
+  /// Destructor
+  ~Buffer() = default;
 
-    static std::shared_ptr<Buffer> CreateDefaultBuffer(BufferMetaType type, size_t capacity,
-                                                       std::shared_ptr<Allocator> allocator = nullptr,
-                                                       size_t align = 1);
+  static std::shared_ptr<Buffer>
+  CreateDefaultBuffer(BufferMetaType type, size_t capacity,
+                      std::shared_ptr<Allocator> allocator = nullptr,
+                      size_t align = 1);
 
-    std::shared_ptr<Memory> WrapMemory(uint8_t* data, size_t capacity, size_t size);
+  std::shared_ptr<Memory> WrapMemory(uint8_t *data, size_t capacity,
+                                     size_t size);
 
-    std::shared_ptr<Memory> WrapMemoryPtr(std::shared_ptr<uint8_t> data, size_t capacity, size_t size);
+  std::shared_ptr<Memory> WrapMemoryPtr(std::shared_ptr<uint8_t> data,
+                                        size_t capacity, size_t size);
 
-    std::shared_ptr<Memory> AllocMemory(std::shared_ptr<Allocator> allocator, size_t capacity, size_t align = 1);
+  std::shared_ptr<Memory> AllocMemory(std::shared_ptr<Allocator> allocator,
+                                      size_t capacity, size_t align = 1);
 
 #if !defined(OHOS_LITE) && defined(VIDEO_SUPPORT)
-    std::shared_ptr<Memory> WrapSurfaceMemory(sptr<SurfaceBuffer> surfaceBuffer);
+  std::shared_ptr<Memory> WrapSurfaceMemory(sptr<SurfaceBuffer> surfaceBuffer);
 #endif
 
-    uint32_t GetMemoryCount();
+  uint32_t GetMemoryCount();
 
-    std::shared_ptr<Memory> GetMemory(uint32_t index = 0);
+  std::shared_ptr<Memory> GetMemory(uint32_t index = 0);
 
-    std::shared_ptr<BufferMeta> GetBufferMeta();
+  std::shared_ptr<BufferMeta> GetBufferMeta();
 
-    void UpdateBufferMeta(const BufferMeta& bufferMeta);
+  void UpdateBufferMeta(const BufferMeta &bufferMeta);
 
-    void Reset();
+  void Reset();
 
-    /// no memory in the buffer.
-    bool IsEmpty();
+  /// no memory in the buffer.
+  bool IsEmpty();
 
-    void ChangeBufferMetaType(BufferMetaType type);
+  void ChangeBufferMetaType(BufferMetaType type);
 
-    /// track index.
-    uint32_t trackID;
+  /// track index.
+  uint32_t trackID;
 
-    /// presentation timestamp of the buffer based on {@link HST_TIME_BASE}.
-    int64_t pts;
+  /// presentation timestamp of the buffer based on {@link HST_TIME_BASE}.
+  int64_t pts;
 
-    /// decoding timestamp of the buffer based on {@link HST_TIME_BASE}.
-    int64_t dts;
+  /// decoding timestamp of the buffer based on {@link HST_TIME_BASE}.
+  int64_t dts;
 
-    /// duration in time of the buffer data based on {@link HST_TIME_BASE}.
-    int64_t duration;
+  /// duration in time of the buffer data based on {@link HST_TIME_BASE}.
+  int64_t duration;
 
-    /// flag of the buffer, which is used to record extra information.
-    /// @see BUFFER_FLAG_EOS
-    uint64_t flag;
+  /// flag of the buffer, which is used to record extra information.
+  /// @see BUFFER_FLAG_EOS
+  uint64_t flag;
 
 private:
-    /// Data described by this buffer.
-    std::vector<std::shared_ptr<Memory>> data {};
+  /// Data described by this buffer.
+  std::vector<std::shared_ptr<Memory>> data{};
 
-    /// The buffer meta information.
-    std::shared_ptr<BufferMeta> meta;
+  /// The buffer meta information.
+  std::shared_ptr<BufferMeta> meta;
 };
 } // namespace Plugin
 } // namespace Media

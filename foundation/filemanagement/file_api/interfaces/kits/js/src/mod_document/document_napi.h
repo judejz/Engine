@@ -20,8 +20,7 @@
 
 namespace OHOS {
 namespace DistributedFS {
-namespace ModuleDocument {
-} // namespace ModuleDocument
+namespace ModuleDocument {} // namespace ModuleDocument
 } // namespace DistributedFS
 } // namespace OHOS
 #endif // DOCUMENT_NAPI_H

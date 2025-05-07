@@ -18,8 +18,7 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectPopup::InspectPopup(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectPopup::InspectPopup(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {}
 
 void InspectPopup::PackAttrAndStyle()
 {

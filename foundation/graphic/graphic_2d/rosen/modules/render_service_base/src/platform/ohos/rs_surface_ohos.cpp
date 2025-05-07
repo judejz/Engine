@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "rs_surface_frame_ohos.h"
 #include "rs_surface_ohos.h"
+
+#include "rs_surface_frame_ohos.h"
 namespace OHOS {
 namespace Rosen {
 RenderContext* RSSurfaceOhos::GetRenderContext()

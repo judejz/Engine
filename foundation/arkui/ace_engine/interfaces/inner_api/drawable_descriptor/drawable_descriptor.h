@@ -41,9 +41,8 @@
 #include "image/bitmap.h"
 #include "image/image_info.h"
 #endif
-#include "resource_manager.h"
-
 #include "drawable_descriptor_log.h"
+#include "resource_manager.h"
 
 namespace OHOS::Ace::Napi {
 using OptionalPixelMap = std::optional<std::shared_ptr<Media::PixelMap>>;
@@ -126,8 +125,8 @@ public:
     std::shared_ptr<Media::PixelMap> GetPixelMap() override;
     DrawableType GetDrawableType() override;
     static std::string GetStaticMaskClipPath();
-    void InitLayeredParam(std::pair<std::unique_ptr<uint8_t[]>, size_t> &foregroundInfo,
-        std::pair<std::unique_ptr<uint8_t[]>, size_t> &backgroundInfo);
+    void InitLayeredParam(std::pair<std::unique_ptr<uint8_t[]>, size_t>& foregroundInfo,
+        std::pair<std::unique_ptr<uint8_t[]>, size_t>& backgroundInfo);
     void SetForeground(std::shared_ptr<Media::PixelMap> foreground)
     {
         foreground_ = foreground;
@@ -154,10 +153,8 @@ public:
     void InitialMask(const std::shared_ptr<Global::Resource::ResourceManager>& resourceMgr);
     bool GetDefaultMask();
 
-    bool GetCompositePixelMapWithBadge(
-        const std::shared_ptr<Media::PixelMap> layeredPixelMap,
-        const std::shared_ptr<Media::PixelMap> badgedPixelMap,
-        std::shared_ptr<Media::PixelMap> &compositePixelMap);
+    bool GetCompositePixelMapWithBadge(const std::shared_ptr<Media::PixelMap> layeredPixelMap,
+        const std::shared_ptr<Media::PixelMap> badgedPixelMap, std::shared_ptr<Media::PixelMap>& compositePixelMap);
 
 private:
     friend class ImageConverter;
@@ -209,8 +206,9 @@ private:
 
 class ACE_EXPORT AnimatedDrawableDescriptor : public DrawableDescriptor {
 public:
-    AnimatedDrawableDescriptor(std::vector<std::shared_ptr<Media::PixelMap>> pixelMaps, int32_t duration,
-        int32_t iterations): pixelMapList_(std::move(pixelMaps)), duration_(duration), iterations_(iterations) {};
+    AnimatedDrawableDescriptor(
+        std::vector<std::shared_ptr<Media::PixelMap>> pixelMaps, int32_t duration, int32_t iterations)
+        : pixelMapList_(std::move(pixelMaps)), duration_(duration), iterations_(iterations) {};
     ~AnimatedDrawableDescriptor() override = default;
     std::shared_ptr<Media::PixelMap> GetPixelMap() override;
     DrawableType GetDrawableType() override;
@@ -219,6 +217,7 @@ public:
     int32_t GetIterations();
     void SetDuration(int32_t duration);
     void SetIterations(int32_t iterations);
+
 private:
     std::vector<std::shared_ptr<Media::PixelMap>> pixelMapList_;
     int32_t duration_ = -1;
@@ -311,9 +310,8 @@ public:
         if (type == "json") {
             HILOGD("Create LayeredDrawableDescriptor object");
             drawableType = DrawableDescriptor::DrawableType::LAYERED;
-            auto layeredDrawableDescriptor =
-                std::make_unique<LayeredDrawableDescriptor>(std::move(jsonBuf), len, resourceMgr,
-                    path, iconType, density);
+            auto layeredDrawableDescriptor = std::make_unique<LayeredDrawableDescriptor>(
+                std::move(jsonBuf), len, resourceMgr, path, iconType, density);
             return layeredDrawableDescriptor;
         }
         if (type == "png" || type == "jpg" || type == "bmp" || type == "svg" || type == "gif" || type == "webp" ||
@@ -362,8 +360,8 @@ public:
         return nullptr;
     }
 
-    static std::unique_ptr<DrawableDescriptor> Create(std::pair<std::unique_ptr<uint8_t[]>, size_t> &foregroundInfo,
-        std::pair<std::unique_ptr<uint8_t[]>, size_t> &backgroundInfo, std::string &path, DrawableType& drawableType,
+    static std::unique_ptr<DrawableDescriptor> Create(std::pair<std::unique_ptr<uint8_t[]>, size_t>& foregroundInfo,
+        std::pair<std::unique_ptr<uint8_t[]>, size_t>& backgroundInfo, std::string& path, DrawableType& drawableType,
         const std::shared_ptr<ResourceManager>& resourceMgr)
     {
         std::unique_ptr<uint8_t[]> jsonBuf;

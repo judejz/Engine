@@ -16,46 +16,48 @@
 #include "relational_remote_query_continue_token.h"
 
 namespace DistributedDB {
-RelationalRemoteQueryContinueToken::RelationalRemoteQueryContinueToken(std::vector<std::string> &&colNames,
-    std::vector<RelationalRowData *> &&data) : colNames_(std::move(colNames)), data_(std::move(data)) {}
+RelationalRemoteQueryContinueToken::RelationalRemoteQueryContinueToken(
+    std::vector<std::string> &&colNames,
+    std::vector<RelationalRowData *> &&data)
+    : colNames_(std::move(colNames)), data_(std::move(data)) {}
 
-RelationalRemoteQueryContinueToken::~RelationalRemoteQueryContinueToken()
-{
-    RelationalRowData::Release(data_);
-}
-
-// Check the magic number at the beginning and end of the RelationalRemoteQueryContinueToken.
-bool RelationalRemoteQueryContinueToken::CheckValid() const
-{
-    bool isValid = (magicBegin_ == MAGIC_BEGIN && magicEnd_ == MAGIC_END);
-    if (!isValid) {
-        LOGE("Invalid continue token.");
-    }
-    return isValid;
+RelationalRemoteQueryContinueToken::~RelationalRemoteQueryContinueToken() {
+  RelationalRowData::Release(data_);
 }
 
-// if succeed, return E_UNFINISHED, E_OK; if error happened, return other errCode
-int RelationalRemoteQueryContinueToken::GetData(int packetSize, RelationalRowDataSet &dataSet)
-{
-    bool isEmpty = true;
-    if (!colNames_.empty()) {
-        dataSet.SetColNames(std::move(colNames_));
-        isEmpty = false;
-    }
-    while (!data_.empty()) {
-        if (isEmpty) {  // at least get one data
-            dataSet.Insert(data_.at(0));
-            data_.erase(data_.begin());
-            isEmpty = false;
-            continue;
-        }
-        if (dataSet.CalcLength() + data_.at(0)->CalcLength() > packetSize) {
-            return -E_UNFINISHED;
-        }
-        dataSet.Insert(data_.at(0));
-        data_.erase(data_.begin());
-    }
-    return E_OK;
+// Check the magic number at the beginning and end of the
+// RelationalRemoteQueryContinueToken.
+bool RelationalRemoteQueryContinueToken::CheckValid() const {
+  bool isValid = (magicBegin_ == MAGIC_BEGIN && magicEnd_ == MAGIC_END);
+  if (!isValid) {
+    LOGE("Invalid continue token.");
+  }
+  return isValid;
 }
+
+// if succeed, return E_UNFINISHED, E_OK; if error happened, return other
+// errCode
+int RelationalRemoteQueryContinueToken::GetData(int packetSize,
+                                                RelationalRowDataSet &dataSet) {
+  bool isEmpty = true;
+  if (!colNames_.empty()) {
+    dataSet.SetColNames(std::move(colNames_));
+    isEmpty = false;
+  }
+  while (!data_.empty()) {
+    if (isEmpty) { // at least get one data
+      dataSet.Insert(data_.at(0));
+      data_.erase(data_.begin());
+      isEmpty = false;
+      continue;
+    }
+    if (dataSet.CalcLength() + data_.at(0)->CalcLength() > packetSize) {
+      return -E_UNFINISHED;
+    }
+    dataSet.Insert(data_.at(0));
+    data_.erase(data_.begin());
+  }
+  return E_OK;
 }
+} // namespace DistributedDB
 #endif

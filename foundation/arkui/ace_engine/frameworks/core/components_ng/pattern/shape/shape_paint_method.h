@@ -28,8 +28,7 @@ class ACE_EXPORT ShapePaintMethod : public NodePaintMethod {
 public:
     ShapePaintMethod() = default;
     ShapePaintMethod(
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
-        const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
+        const RefPtr<ShapePaintProperty>& shapePaintProperty, const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
         : propertiesFromAncestor_(shapePaintProperty), shapeOverlayModifier_(shapeOverlayModifier)
     {}
     ~ShapePaintMethod() override = default;

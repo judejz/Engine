@@ -14,14 +14,14 @@
  */
 
 #ifdef LOGGER_ENABLE_SCOPE
-#include "texgine/utils/trace.h"
-
 #include <hitrace_meter.h>
+
+#include "texgine/utils/trace.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-void Trace::Start(const std::string &proc)
+void Trace::Start(const std::string& proc)
 {
     StartTrace(HITRACE_TAG_GRAPHIC_AGP, proc);
 }
@@ -31,14 +31,12 @@ void Trace::Finish()
     FinishTrace(HITRACE_TAG_GRAPHIC_AGP);
 }
 
-void Trace::Count(const std::string &key, int val)
+void Trace::Count(const std::string& key, int val)
 {
     CountTrace(HITRACE_TAG_GRAPHIC_AGP, key, val);
 }
 
-void Trace::Disable()
-{
-}
+void Trace::Disable() {}
 } // namespace TextEngine
 } // namespace Rosen
 } // namespace OHOS

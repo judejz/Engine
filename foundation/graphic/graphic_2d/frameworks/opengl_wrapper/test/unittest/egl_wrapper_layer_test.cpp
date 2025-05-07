@@ -16,7 +16,6 @@
 #include <gtest/gtest.h>
 
 #include "EGL/egl_wrapper_layer.h"
-
 #include "egl_defs.h"
 
 using namespace testing;
@@ -96,4 +95,4 @@ HWTEST_F(EglWrapperLayerTest, InitBundleInfo001, Level1)
     bool result = EglWrapperLayer::GetInstance().InitBundleInfo();
     ASSERT_FALSE(result);
 }
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

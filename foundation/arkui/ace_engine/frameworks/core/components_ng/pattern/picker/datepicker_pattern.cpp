@@ -63,7 +63,7 @@ std::unordered_map<uint32_t, std::string> DatePickerPattern::solarMonths_; // so
 std::unordered_map<uint32_t, std::string> DatePickerPattern::solarDays_;   // solar day from 1 to 31, count is 31
 std::unordered_map<uint32_t, std::string> DatePickerPattern::lunarMonths_; // lunar month from 1 to 24, count is 24
 std::unordered_map<uint32_t, std::string> DatePickerPattern::lunarDays_;   // lunar day from 1 to 30, count is 30
-std::vector<std::string> DatePickerPattern::tagOrder_;    // order of year month day
+std::vector<std::string> DatePickerPattern::tagOrder_;                     // order of year month day
 std::vector<std::string> DatePickerPattern::localizedMonths_;
 
 void DatePickerPattern::OnAttachToFrameNode()
@@ -776,16 +776,15 @@ void DatePickerPattern::HandleSolarDayChange(bool isAdd, uint32_t index)
     }
     auto getOptionCount = GetOptionCount(dayNode);
     getOptionCount = getOptionCount > 0 ? getOptionCount - 1 : 0;
-    if (!isAdd &&
-        dayDatePickerColumnPattern->GetCurrentIndex() == getOptionCount) { // last index is count - 1
+    if (!isAdd && dayDatePickerColumnPattern->GetCurrentIndex() == getOptionCount) { // last index is count - 1
         auto getMonth = date.GetMonth();
         getMonth = getMonth > 0 ? getMonth - 1 : 0;
-        date.SetMonth(getMonth);                                             // reduce to previous month
-        if (date.GetMonth() == 0) {                                                     // min month is 1, invalidate
-            date.SetMonth(12);                                                          // set to be the last month
+        date.SetMonth(getMonth);    // reduce to previous month
+        if (date.GetMonth() == 0) { // min month is 1, invalidate
+            date.SetMonth(12);      // set to be the last month
             auto getYear = date.GetYear();
             getYear = getYear > 0 ? getYear - 1 : 0;
-            date.SetYear(getYear);                                           // reduce to previous year
+            date.SetYear(getYear); // reduce to previous year
             if (date.GetYear() < startDateSolar_.GetYear()) {
                 date.SetYear(endDateSolar_.GetYear());
             }
@@ -883,8 +882,8 @@ void DatePickerPattern::HandleAddLunarDayChange(uint32_t index)
     if (index == 0) {
         auto getOptionCount = GetOptionCount(monthNode);
         getOptionCount = getOptionCount > 0 ? getOptionCount - 1 : 0;
-        if (monthDatePickerColumnPattern->GetCurrentIndex() == getOptionCount) {     // max index is count - 1
-            lunarDate.year = lunarDate.year + 1; // add to next year
+        if (monthDatePickerColumnPattern->GetCurrentIndex() == getOptionCount) { // max index is count - 1
+            lunarDate.year = lunarDate.year + 1;                                 // add to next year
             if (lunarDate.year > endDateLunar_.year) {
                 lunarDate.year = startDateLunar_.year;
             }
@@ -1117,7 +1116,7 @@ void DatePickerPattern::HandleSolarMonthChange(bool isAdd, uint32_t index)
     if (!isAdd && date.GetMonth() == 12) { // the last month is 12
         auto getYear = date.GetYear();
         getYear = getYear > 0 ? getYear - 1 : 0;
-        date.SetYear(getYear);  // reduce 1 year, the previous year
+        date.SetYear(getYear); // reduce 1 year, the previous year
         if (date.GetYear() < startDateSolar_.GetYear()) {
             date.SetYear(endDateSolar_.GetYear());
         }
@@ -1454,7 +1453,6 @@ LunarDate DatePickerPattern::GetCurrentLunarDateByMonthDaysColumn(uint32_t lunar
     auto yearDatePickerColumnPattern = yearDaysNode->GetPattern<DatePickerColumnPattern>();
     CHECK_NULL_RETURN(monthDaysDatePickerColumnPattern, lunarResult);
     CHECK_NULL_RETURN(yearDatePickerColumnPattern, lunarResult);
-
 
     uint32_t lunarLeapMonth = 0;
     bool hasLeapMonth = GetLunarLeapMonth(lunarYear, lunarLeapMonth);

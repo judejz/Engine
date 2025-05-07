@@ -42,9 +42,7 @@ MeasureLayoutParam::MeasureLayoutParam(LayoutWrapper* layoutWrapper) : layoutWra
     }
 }
 
-MeasureLayoutParam::~MeasureLayoutParam()
-{
-}
+MeasureLayoutParam::~MeasureLayoutParam() {}
 
 RefPtr<LayoutWrapper> MeasureLayoutParam::GetChildByIndex(int32_t index)
 {

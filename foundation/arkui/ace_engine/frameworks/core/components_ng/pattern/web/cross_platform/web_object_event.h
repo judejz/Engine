@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WEB_CORS_WEB_OBJECT_EVENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WEB_CORS_WEB_OBJECT_EVENT_H
 
+#include <map>
 #include <string>
 #include <unordered_map>
-#include <map>
 
 #include "base/json/json_util.h"
 #include "base/log/log.h"
@@ -159,8 +159,8 @@ public:
 class WebObjectEventManager : public Singleton<WebObjectEventManager> {
     DECLARE_SINGLETON(WebObjectEventManager)
 public:
-    using EventObJectCallback = std::function<void(const std::string&, void *object)>;
-    using EventObjectWithBoolReturnCallback = std::function<bool(const std::string&, void *object)>;
+    using EventObJectCallback = std::function<void(const std::string&, void* object)>;
+    using EventObjectWithBoolReturnCallback = std::function<bool(const std::string&, void* object)>;
 
     void RegisterObjectEvent(const std::string& eventId, const EventObJectCallback&& eventCallback)
     {
@@ -168,7 +168,7 @@ public:
     }
 
     void RegisterObjectEventWithBoolReturn(
-		const std::string& eventId, const EventObjectWithBoolReturnCallback&& eventCallback)
+        const std::string& eventId, const EventObjectWithBoolReturnCallback&& eventCallback)
     {
         TAG_LOGI(AceLogTag::ACE_WEB, "RegisterObjectEventWithBoolReturn %{public}s", eventId.c_str());
         eventObjectWithBoolReturnMap_[eventId] = std::move(eventCallback);
@@ -184,7 +184,7 @@ public:
         eventObjectWithBoolReturnMap_.erase(eventId);
     }
 
-    void OnObjectEvent(const std::string& eventId, const std::string& param, void *jObject)
+    void OnObjectEvent(const std::string& eventId, const std::string& param, void* jObject)
     {
         auto event = eventObjectMap_.find(eventId);
         if (event != eventObjectMap_.end() && event->second) {
@@ -194,7 +194,7 @@ public:
         }
     }
 
-    bool OnObjectEventWithBoolReturn(const std::string& eventId, const std::string& param, void *jObject)
+    bool OnObjectEventWithBoolReturn(const std::string& eventId, const std::string& param, void* jObject)
     {
         TAG_LOGI(AceLogTag::ACE_WEB, "OnObjectEventWithBoolReturn %{public}s", eventId.c_str());
         auto event = eventObjectWithBoolReturnMap_.find(eventId);

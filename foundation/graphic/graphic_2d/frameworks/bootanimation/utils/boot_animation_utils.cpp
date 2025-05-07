@@ -14,14 +14,14 @@
  */
 
 #include "boot_animation_utils.h"
+
 #include "log.h"
 #include "parameters.h"
 
 namespace OHOS {
 bool BootAnimationUtils::GetBootAnimationSoundEnabled()
 {
-    static bool soundEnabled =
-        std::atoi((system::GetParameter("persist.graphic.bootsound.enabled", "1")).c_str()) != 0;
+    static bool soundEnabled = std::atoi((system::GetParameter("persist.graphic.bootsound.enabled", "1")).c_str()) != 0;
     LOGI("BootAnimationUtils::GetBootAnimationSoundEnabled is %d", soundEnabled);
     return soundEnabled;
 }

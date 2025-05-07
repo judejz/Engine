@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include "common_utils.h"
-#include "image_native.h"
-#include "image_receiver_native.h"
 #include "image_kits.h"
+#include "image_native.h"
 #include "image_receiver.h"
+#include "image_receiver_native.h"
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 namespace OHOS {
@@ -26,8 +26,8 @@ namespace Media {
 
 class ImageNativeTest : public testing::Test {
 public:
-    ImageNativeTest() {}
-    ~ImageNativeTest() {}
+  ImageNativeTest() {}
+  ~ImageNativeTest() {}
 };
 
 /**
@@ -35,13 +35,12 @@ public:
  * @tc.desc: OH_ImageNative_Release
  * @tc.type: FUNC
  */
-HWTEST_F(ImageNativeTest, OH_ImageNative_ReleaseTest, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_ReleaseTest start";
-    OH_ImageNative* pImg = nullptr;
-    Image_ErrorCode nRst = OH_ImageNative_Release(pImg);
-    ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_ReleaseTest end";
+HWTEST_F(ImageNativeTest, OH_ImageNative_ReleaseTest, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_ReleaseTest start";
+  OH_ImageNative *pImg = nullptr;
+  Image_ErrorCode nRst = OH_ImageNative_Release(pImg);
+  ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
+  GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_ReleaseTest end";
 }
 
 /**
@@ -49,14 +48,13 @@ HWTEST_F(ImageNativeTest, OH_ImageNative_ReleaseTest, TestSize.Level3)
  * @tc.desc: OH_ImageNative_GetByteBuffer
  * @tc.type: FUNC
  */
-HWTEST_F(ImageNativeTest, OH_ImageNative_GetByteBufferTest, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetByteBufferTest start";
-    OH_ImageNative* pImg = nullptr;
-    OH_NativeBuffer* pBuffer = nullptr;
-    Image_ErrorCode nRst = OH_ImageNative_GetByteBuffer(pImg, 0, &pBuffer);
-    ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetByteBufferTest end";
+HWTEST_F(ImageNativeTest, OH_ImageNative_GetByteBufferTest, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetByteBufferTest start";
+  OH_ImageNative *pImg = nullptr;
+  OH_NativeBuffer *pBuffer = nullptr;
+  Image_ErrorCode nRst = OH_ImageNative_GetByteBuffer(pImg, 0, &pBuffer);
+  ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
+  GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetByteBufferTest end";
 }
 
 /**
@@ -64,14 +62,13 @@ HWTEST_F(ImageNativeTest, OH_ImageNative_GetByteBufferTest, TestSize.Level3)
  * @tc.desc: OH_ImageNative_GetBufferSize
  * @tc.type: FUNC
  */
-HWTEST_F(ImageNativeTest, OH_ImageNative_GetBufferSizeTest, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetBufferSizeTest start";
-    OH_ImageNative* pImg = nullptr;
-    size_t nSize = 0;
-    Image_ErrorCode nRst = OH_ImageNative_GetBufferSize(pImg, 0, &nSize);
-    ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetBufferSizeTest end";
+HWTEST_F(ImageNativeTest, OH_ImageNative_GetBufferSizeTest, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetBufferSizeTest start";
+  OH_ImageNative *pImg = nullptr;
+  size_t nSize = 0;
+  Image_ErrorCode nRst = OH_ImageNative_GetBufferSize(pImg, 0, &nSize);
+  ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
+  GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetBufferSizeTest end";
 }
 
 /**
@@ -79,15 +76,18 @@ HWTEST_F(ImageNativeTest, OH_ImageNative_GetBufferSizeTest, TestSize.Level3)
  * @tc.desc: OH_ImageNative_GetComponentTypes
  * @tc.type: FUNC
  */
-HWTEST_F(ImageNativeTest, OH_ImageNative_GetComponentTypesTest, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetComponentTypesTest start";
-    OH_ImageNative* pImg = nullptr;
-    uint32_t* pTypes = nullptr;
-    size_t nTypeSize = 0;
-    Image_ErrorCode nRst = OH_ImageNative_GetComponentTypes(pImg, &pTypes, &nTypeSize);
-    ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetComponentTypesTest end";
+HWTEST_F(ImageNativeTest, OH_ImageNative_GetComponentTypesTest,
+         TestSize.Level3) {
+  GTEST_LOG_(INFO)
+      << "ImageNativeTest: OH_ImageNative_GetComponentTypesTest start";
+  OH_ImageNative *pImg = nullptr;
+  uint32_t *pTypes = nullptr;
+  size_t nTypeSize = 0;
+  Image_ErrorCode nRst =
+      OH_ImageNative_GetComponentTypes(pImg, &pTypes, &nTypeSize);
+  ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
+  GTEST_LOG_(INFO)
+      << "ImageNativeTest: OH_ImageNative_GetComponentTypesTest end";
 }
 
 /**
@@ -95,14 +95,13 @@ HWTEST_F(ImageNativeTest, OH_ImageNative_GetComponentTypesTest, TestSize.Level3)
  * @tc.desc: OH_ImageNative_GetRowStride
  * @tc.type: FUNC
  */
-HWTEST_F(ImageNativeTest, OH_ImageNative_GetRowStrideTest, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetRowStrideTest start";
-    OH_ImageNative* pImg = nullptr;
-    int32_t nRowStride = 0;
-    Image_ErrorCode nRst = OH_ImageNative_GetRowStride(pImg, 0, &nRowStride);
-    ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetRowStrideTest end";
+HWTEST_F(ImageNativeTest, OH_ImageNative_GetRowStrideTest, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetRowStrideTest start";
+  OH_ImageNative *pImg = nullptr;
+  int32_t nRowStride = 0;
+  Image_ErrorCode nRst = OH_ImageNative_GetRowStride(pImg, 0, &nRowStride);
+  ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
+  GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetRowStrideTest end";
 }
 
 /**
@@ -110,14 +109,14 @@ HWTEST_F(ImageNativeTest, OH_ImageNative_GetRowStrideTest, TestSize.Level3)
  * @tc.desc: OH_ImageNative_GetPixelStride
  * @tc.type: FUNC
  */
-HWTEST_F(ImageNativeTest, OH_ImageNative_GetPixelStrideTest, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetPixelStrideTest start";
-    OH_ImageNative* pImg = nullptr;
-    int32_t nPixelStride = 0;
-    Image_ErrorCode nRst = OH_ImageNative_GetPixelStride(pImg, 0, &nPixelStride);
-    ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetPixelStrideTest end";
+HWTEST_F(ImageNativeTest, OH_ImageNative_GetPixelStrideTest, TestSize.Level3) {
+  GTEST_LOG_(INFO)
+      << "ImageNativeTest: OH_ImageNative_GetPixelStrideTest start";
+  OH_ImageNative *pImg = nullptr;
+  int32_t nPixelStride = 0;
+  Image_ErrorCode nRst = OH_ImageNative_GetPixelStride(pImg, 0, &nPixelStride);
+  ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
+  GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetPixelStrideTest end";
 }
 
 /**
@@ -125,14 +124,13 @@ HWTEST_F(ImageNativeTest, OH_ImageNative_GetPixelStrideTest, TestSize.Level3)
  * @tc.desc: OH_ImageNative_GetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(ImageNativeTest, OH_ImageNative_GetImageSizeTest, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetImageSizeTest start";
-    OH_ImageNative* pImg = nullptr;
-    Image_Size szImg = { 0 };
-    Image_ErrorCode nRst = OH_ImageNative_GetImageSize(pImg, &szImg);
-    ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetImageSizeTest end";
+HWTEST_F(ImageNativeTest, OH_ImageNative_GetImageSizeTest, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetImageSizeTest start";
+  OH_ImageNative *pImg = nullptr;
+  Image_Size szImg = {0};
+  Image_ErrorCode nRst = OH_ImageNative_GetImageSize(pImg, &szImg);
+  ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
+  GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetImageSizeTest end";
 }
 
 /**
@@ -140,31 +138,34 @@ HWTEST_F(ImageNativeTest, OH_ImageNative_GetImageSizeTest, TestSize.Level3)
 @tc.desc: OH_ImageNative_GetComponentTypes
 @tc.type: FUNC
 */
-HWTEST_F(ImageNativeTest, OH_ImageNative_GetComponentTypesTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetComponentTypesTest002 start";
-    struct OH_ImageNative imageNative;
-    OH_ImageNative* pImg = &imageNative;
-    sptr<SurfaceBuffer> buffer = SurfaceBuffer::Create();
-    std::shared_ptr<IBufferProcessor> releaser = nullptr;
-    NativeImage imgNative(buffer, releaser);
-    pImg->imgNative = &imgNative;
-    uint32_t data = 0;
-    uint32_t* pTypes = &data;
-    size_t nTypeSize = 0;
-    Image_ErrorCode nRst = OH_ImageNative_GetComponentTypes(pImg, &pTypes, &nTypeSize);
-    ASSERT_EQ(nRst, IMAGE_SUCCESS);
-    uint32_t componentType = 128;
-    size_t* size = (size_t *)&data;
-    nRst = OH_ImageNative_GetBufferSize(pImg, componentType, size);
-    ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    int32_t* rowStride = (int32_t *)&data;
-    nRst = OH_ImageNative_GetRowStride(pImg, componentType, rowStride);
-    ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    int32_t* pixelStride = (int32_t *)&data;
-    nRst = OH_ImageNative_GetPixelStride(pImg, componentType, pixelStride);
-    ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetComponentTypesTest002 end";
+HWTEST_F(ImageNativeTest, OH_ImageNative_GetComponentTypesTest002,
+         TestSize.Level3) {
+  GTEST_LOG_(INFO)
+      << "ImageNativeTest: OH_ImageNative_GetComponentTypesTest002 start";
+  struct OH_ImageNative imageNative;
+  OH_ImageNative *pImg = &imageNative;
+  sptr<SurfaceBuffer> buffer = SurfaceBuffer::Create();
+  std::shared_ptr<IBufferProcessor> releaser = nullptr;
+  NativeImage imgNative(buffer, releaser);
+  pImg->imgNative = &imgNative;
+  uint32_t data = 0;
+  uint32_t *pTypes = &data;
+  size_t nTypeSize = 0;
+  Image_ErrorCode nRst =
+      OH_ImageNative_GetComponentTypes(pImg, &pTypes, &nTypeSize);
+  ASSERT_EQ(nRst, IMAGE_SUCCESS);
+  uint32_t componentType = 128;
+  size_t *size = (size_t *)&data;
+  nRst = OH_ImageNative_GetBufferSize(pImg, componentType, size);
+  ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
+  int32_t *rowStride = (int32_t *)&data;
+  nRst = OH_ImageNative_GetRowStride(pImg, componentType, rowStride);
+  ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
+  int32_t *pixelStride = (int32_t *)&data;
+  nRst = OH_ImageNative_GetPixelStride(pImg, componentType, pixelStride);
+  ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
+  GTEST_LOG_(INFO)
+      << "ImageNativeTest: OH_ImageNative_GetComponentTypesTest002 end";
 }
 } // namespace Media
 } // namespace OHOS

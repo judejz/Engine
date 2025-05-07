@@ -16,11 +16,11 @@
 #ifndef HISTREAMER_AUDIO_FFMPEG_DECODER_PLUGIN_H
 #define HISTREAMER_AUDIO_FFMPEG_DECODER_PLUGIN_H
 
-#include <functional>
-#include <map>
 #include "foundation/osal/thread/task.h"
 #include "foundation/utils/blocking_queue.h"
 #include "plugin/interface/codec_plugin.h"
+#include <functional>
+#include <map>
 
 #ifdef __cplusplus
 extern "C" {
@@ -36,91 +36,90 @@ namespace Plugin {
 namespace Ffmpeg {
 class AudioFfmpegDecoderPlugin : public CodecPlugin {
 public:
-    explicit AudioFfmpegDecoderPlugin(std::string name);
+  explicit AudioFfmpegDecoderPlugin(std::string name);
 
-    ~AudioFfmpegDecoderPlugin() override;
+  ~AudioFfmpegDecoderPlugin() override;
 
-    Status Init() override;
+  Status Init() override;
 
-    Status Deinit() override;
+  Status Deinit() override;
 
-    Status Prepare() override;
+  Status Prepare() override;
 
-    Status Reset() override;
+  Status Reset() override;
 
-    Status Start() override;
+  Status Start() override;
 
-    Status Stop() override;
+  Status Stop() override;
 
-    Status GetParameter(Tag tag, ValueType& value) override;
+  Status GetParameter(Tag tag, ValueType &value) override;
 
-    Status SetParameter(Tag tag, const ValueType& value) override;
+  Status SetParameter(Tag tag, const ValueType &value) override;
 
-    std::shared_ptr<Allocator> GetAllocator() override;
+  std::shared_ptr<Allocator> GetAllocator() override;
 
-    Status SetCallback(Callback* cb) override
-    {
-        return Status::OK;
-    }
+  Status SetCallback(Callback *cb) override { return Status::OK; }
 
-    Status QueueInputBuffer(const std::shared_ptr<Buffer>& inputBuffer, int32_t timeoutMs) override;
+  Status QueueInputBuffer(const std::shared_ptr<Buffer> &inputBuffer,
+                          int32_t timeoutMs) override;
 
-    Status QueueOutputBuffer(const std::shared_ptr<Buffer>& outputBuffer, int32_t timeoutMs) override;
+  Status QueueOutputBuffer(const std::shared_ptr<Buffer> &outputBuffer,
+                           int32_t timeoutMs) override;
 
-    Status Flush() override;
+  Status Flush() override;
 
-    Status SetDataCallback(DataCallback* dataCallback) override
-    {
-        dataCallback_ = dataCallback;
-        return Status::OK;
-    }
+  Status SetDataCallback(DataCallback *dataCallback) override {
+    dataCallback_ = dataCallback;
+    return Status::OK;
+  }
 
 private:
-    Status AssignExtraDataIfExistsLocked(const std::shared_ptr<AVCodecContext>& ctx);
+  Status
+  AssignExtraDataIfExistsLocked(const std::shared_ptr<AVCodecContext> &ctx);
 
-    Status OpenCtxLocked();
+  Status OpenCtxLocked();
 
-    Status CloseCtxLocked();
+  Status CloseCtxLocked();
 
-    Status StopLocked();
+  Status StopLocked();
 
-    Status ResetLocked();
+  Status ResetLocked();
 
-    Status DeInitLocked();
+  Status DeInitLocked();
 
-    template <typename T>
-    Status FindInParameterMapThenAssignLocked(Tag tag, T& assign);
+  template <typename T>
+  Status FindInParameterMapThenAssignLocked(Tag tag, T &assign);
 
-    Status SendBufferLocked(const std::shared_ptr<Buffer>& inputBuffer);
+  Status SendBufferLocked(const std::shared_ptr<Buffer> &inputBuffer);
 
-    Status ReceiveFrameSucc(const std::shared_ptr<Buffer>& ioInfo);
+  Status ReceiveFrameSucc(const std::shared_ptr<Buffer> &ioInfo);
 
-    Status ReceiveBuffer();
+  Status ReceiveBuffer();
 
-    Status ReceiveBufferLocked(const std::shared_ptr<Buffer>& ioInfo);
+  Status ReceiveBufferLocked(const std::shared_ptr<Buffer> &ioInfo);
 
-    Status SendOutputBuffer();
+  Status SendOutputBuffer();
 
-    mutable OSAL::Mutex parameterMutex_ {};
-    std::map<Tag, ValueType> audioParameter_ {};
+  mutable OSAL::Mutex parameterMutex_{};
+  std::map<Tag, ValueType> audioParameter_{};
 
-    mutable OSAL::Mutex avMutex_ {};
-    std::shared_ptr<const AVCodec> avCodec_ {};
-    std::shared_ptr<AVCodecContext> avCodecContext_ {};
-    std::shared_ptr<AVFrame> cachedFrame_ {};
-    std::shared_ptr<AVPacket> avPacket_ {};
+  mutable OSAL::Mutex avMutex_{};
+  std::shared_ptr<const AVCodec> avCodec_{};
+  std::shared_ptr<AVCodecContext> avCodecContext_{};
+  std::shared_ptr<AVFrame> cachedFrame_{};
+  std::shared_ptr<AVPacket> avPacket_{};
 
-    std::vector<uint8_t> paddedBuffer_ {};
-    size_t paddedBufferSize_ {0};
-    std::shared_ptr<Buffer> outBuffer_ {nullptr};
-    DataCallback* dataCallback_ {nullptr};
-    int64_t preBufferGroupPts_ {0};
-    int64_t curBufferGroupPts_ {0};
-    int32_t bufferNum_ {1};
-    int32_t bufferIndex_ {1};
-    int64_t bufferGroupPtsDistance {0};
-    mutable OSAL::Mutex bufferMetaMutex_ {};
-    std::shared_ptr<BufferMeta> bufferMeta_ {nullptr};
+  std::vector<uint8_t> paddedBuffer_{};
+  size_t paddedBufferSize_{0};
+  std::shared_ptr<Buffer> outBuffer_{nullptr};
+  DataCallback *dataCallback_{nullptr};
+  int64_t preBufferGroupPts_{0};
+  int64_t curBufferGroupPts_{0};
+  int32_t bufferNum_{1};
+  int32_t bufferIndex_{1};
+  int64_t bufferGroupPtsDistance{0};
+  mutable OSAL::Mutex bufferMetaMutex_{};
+  std::shared_ptr<BufferMeta> bufferMeta_{nullptr};
 };
 } // namespace Ffmpeg
 } // namespace Plugin

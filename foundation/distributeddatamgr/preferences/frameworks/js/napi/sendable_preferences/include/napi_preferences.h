@@ -21,9 +21,9 @@
 #include <list>
 #include <set>
 
+#include "js_common_utils.h"
 #include "js_observer.h"
 #include "js_proxy.h"
-#include "js_common_utils.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 #include "napi/native_node_api.h"
@@ -36,58 +36,65 @@ using RegisterMode = NativePreferences::PreferencesObserver::RegisterMode;
 using JSPreferencesObserver = PreferencesJsKit::JSPreferencesObserver;
 using UvQueue = PreferencesJsKit::UvQueue;
 using Preferences = NativePreferences::Preferences;
-template<typename T>
-using JSProxy = OHOS::JSProxy::JSProxy<T>;
+template <typename T> using JSProxy = OHOS::JSProxy::JSProxy<T>;
 class PreferencesProxy : public JSProxy<Preferences> {
 public:
-    static void Init(napi_env env, napi_value exports);
-    static napi_value New(napi_env env, napi_callback_info info);
-    static napi_status NewInstance(napi_env env, std::shared_ptr<Preferences> value, napi_value *instance);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+  static void Init(napi_env env, napi_value exports);
+  static napi_value New(napi_env env, napi_callback_info info);
+  static napi_status NewInstance(napi_env env,
+                                 std::shared_ptr<Preferences> value,
+                                 napi_value *instance);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
 
 private:
-    static constexpr char STR_CHANGE[] = "change";
-    static constexpr char STR_MULTI_PRECESS_CHANGE[] = "multiProcessChange";
-    static constexpr const char *STR_DATA_CHANGE = "dataChange";
-    using Observer = NativePreferences::PreferencesObserver;
-    using JSObserverImpl = JSPreferencesObserver;
-    explicit PreferencesProxy();
-    ~PreferencesProxy();
+  static constexpr char STR_CHANGE[] = "change";
+  static constexpr char STR_MULTI_PRECESS_CHANGE[] = "multiProcessChange";
+  static constexpr const char *STR_DATA_CHANGE = "dataChange";
+  using Observer = NativePreferences::PreferencesObserver;
+  using JSObserverImpl = JSPreferencesObserver;
+  explicit PreferencesProxy();
+  ~PreferencesProxy();
 
-    static napi_value GetValue(napi_env env, napi_callback_info info);
-    static napi_value SetValue(napi_env env, napi_callback_info info);
-    static napi_value HasKey(napi_env env, napi_callback_info info);
-    static napi_value Delete(napi_env env, napi_callback_info info);
-    static napi_value Flush(napi_env env, napi_callback_info info);
-    static napi_value Clear(napi_env env, napi_callback_info info);
-    static napi_value RegisterObserver(napi_env env, napi_callback_info info);
-    static napi_value UnregisterObserver(napi_env env, napi_callback_info info);
-    static napi_value GetAll(napi_env env, napi_callback_info info);
+  static napi_value GetValue(napi_env env, napi_callback_info info);
+  static napi_value SetValue(napi_env env, napi_callback_info info);
+  static napi_value HasKey(napi_env env, napi_callback_info info);
+  static napi_value Delete(napi_env env, napi_callback_info info);
+  static napi_value Flush(napi_env env, napi_callback_info info);
+  static napi_value Clear(napi_env env, napi_callback_info info);
+  static napi_value RegisterObserver(napi_env env, napi_callback_info info);
+  static napi_value UnregisterObserver(napi_env env, napi_callback_info info);
+  static napi_value GetAll(napi_env env, napi_callback_info info);
 
-    static std::pair<PreferencesProxy *, std::weak_ptr<Preferences>> GetSelfInstance(napi_env env, napi_value self);
+  static std::pair<PreferencesProxy *, std::weak_ptr<Preferences>>
+  GetSelfInstance(napi_env env, napi_value self);
 
-    static RegisterMode ConvertToRegisterMode(const std::string &mode);
+  static RegisterMode ConvertToRegisterMode(const std::string &mode);
 
-    int RegisteredObserver(napi_env env, napi_value callback, RegisterMode mode, const std::vector<std::string> &keys);
-    int UnregisteredObserver(
-        napi_env env, napi_value callback, RegisterMode mode, const std::vector<std::string> &keys);
+  int RegisteredObserver(napi_env env, napi_value callback, RegisterMode mode,
+                         const std::vector<std::string> &keys);
+  int UnregisteredObserver(napi_env env, napi_value callback, RegisterMode mode,
+                           const std::vector<std::string> &keys);
 
-    class JSObservers {
-    public:
-        JSObservers(napi_env env, PreferencesProxy *proxy);
-        ~JSObservers();
-        int Subscribe(napi_value callback, RegisterMode mode, const std::vector<std::string> &keys);
-        int Unsubscribe(napi_value callback, RegisterMode mode, const std::vector<std::string> &keys);
-    private:
-        static void CleanEnv(void *obj);
+  class JSObservers {
+  public:
+    JSObservers(napi_env env, PreferencesProxy *proxy);
+    ~JSObservers();
+    int Subscribe(napi_value callback, RegisterMode mode,
+                  const std::vector<std::string> &keys);
+    int Unsubscribe(napi_value callback, RegisterMode mode,
+                    const std::vector<std::string> &keys);
 
-        std::shared_ptr<UvQueue> uvQueue_;
-        std::list<std::shared_ptr<JSObserverImpl>> observers_[Observer::CHANGE_BUTT];
-        napi_env env_ = nullptr;
-        PreferencesProxy *proxy_ = nullptr;
-    };
-    std::mutex mutex_{};
-    std::map<napi_env, JSObservers> observers_;
+  private:
+    static void CleanEnv(void *obj);
+
+    std::shared_ptr<UvQueue> uvQueue_;
+    std::list<std::shared_ptr<JSObserverImpl>>
+        observers_[Observer::CHANGE_BUTT];
+    napi_env env_ = nullptr;
+    PreferencesProxy *proxy_ = nullptr;
+  };
+  std::mutex mutex_{};
+  std::map<napi_env, JSObservers> observers_;
 };
-} // namespace OHOS::Sendable::Preferences
+} // namespace OHOS::Sendable::JSPreferences
 #endif // PREFERENCES_JSKIT_NAPI_PREFERENCE_H

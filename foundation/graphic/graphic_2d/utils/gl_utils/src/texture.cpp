@@ -17,13 +17,10 @@
 
 #include <EGL/egl.h>
 #include <GLES2/gl2.h>
-
 #include <GLES2/gl2ext.h>
-
 #include <gslogger.h>
 
-Texture::Texture(void *buffer, int32_t width, int32_t height)
-    : buffer_(buffer), width_(width), height_(height)
+Texture::Texture(void* buffer, int32_t width, int32_t height) : buffer_(buffer), width_(width), height_(height)
 {
     glGenTextures(1, &rendererID_);
     glBindTexture(GL_TEXTURE_2D, rendererID_);

@@ -23,10 +23,11 @@ namespace OHOS {
 namespace DrmStandard {
 class DrmListenerProxy : public IRemoteProxy<IDrmListener>, public NoCopyable {
 public:
-    explicit DrmListenerProxy(const sptr<IRemoteObject> &impl);
-    virtual ~DrmListenerProxy();
+  explicit DrmListenerProxy(const sptr<IRemoteObject> &impl);
+  virtual ~DrmListenerProxy();
+
 private:
-    static inline BrokerDelegator<DrmListenerProxy> delegator_;
+  static inline BrokerDelegator<DrmListenerProxy> delegator_;
 };
 } // namespace DrmStandard
 } // namespace OHOS

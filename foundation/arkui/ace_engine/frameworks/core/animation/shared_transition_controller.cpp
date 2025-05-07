@@ -45,9 +45,7 @@ RefPtr<SharedTransitionEffect> GetSharedEffect(const ShareId& shareId, const Wea
 
 } // namespace
 
-SharedTransitionController::SharedTransitionController(const WeakPtr<PipelineContext>& context) : context_(context)
-{
-};
+SharedTransitionController::SharedTransitionController(const WeakPtr<PipelineContext>& context) : context_(context) {};
 
 void SharedTransitionController::RegisterTransitionListener()
 {

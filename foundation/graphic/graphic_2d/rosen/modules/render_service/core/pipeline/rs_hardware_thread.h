@@ -28,8 +28,8 @@
 #endif
 
 namespace OHOS::Rosen {
-using UniFallbackCallback = std::function<void(const sptr<Surface>& surface, const std::vector<LayerInfoPtr>& layers,
-    uint32_t screenId)>;
+using UniFallbackCallback =
+    std::function<void(const sptr<Surface>& surface, const std::vector<LayerInfoPtr>& layers, uint32_t screenId)>;
 using OutputPtr = std::shared_ptr<HdiOutput>;
 using LayerPtr = std::shared_ptr<HdiLayer>;
 class ScheduledTask;
@@ -60,6 +60,7 @@ public:
     int GetHardwareTid() const;
     GSError ClearFrameBuffers(OutputPtr output);
     void OnScreenVBlankIdleCallback(ScreenId screenId, uint64_t timestamp);
+
 private:
     RSHardwareThread() = default;
     ~RSHardwareThread() = default;
@@ -83,13 +84,13 @@ private:
 #ifdef USE_VIDEO_PROCESSING_ENGINE
     static GraphicColorGamut ComputeTargetColorGamut(const std::vector<LayerInfoPtr>& layers);
     static GraphicPixelFormat ComputeTargetPixelFormat(const std::vector<LayerInfoPtr>& layers);
-    static bool ConvertColorGamutToSpaceType(const GraphicColorGamut& colorGamut,
-        HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceType& colorSpaceInfo);
+    static bool ConvertColorGamutToSpaceType(
+        const GraphicColorGamut& colorGamut, HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceType& colorSpaceInfo);
 #endif
 
     std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
     std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
-    HdiBackend *hdiBackend_ = nullptr;
+    HdiBackend* hdiBackend_ = nullptr;
     std::shared_ptr<RSBaseRenderEngine> uniRenderEngine_;
     UniFallbackCallback redrawCb_;
     std::mutex mutex_;
@@ -107,5 +108,5 @@ private:
     friend class RSUniRenderThread;
     friend class RSUifirstManager;
 };
-}
+} // namespace OHOS::Rosen
 #endif // RS_HARDWARE_THREAD_H

@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_ADAPTER_OHOS_OSAL_IMAGE_ANALYZER_ADAPTER_IMPL_H
 #define FOUNDATION_ACE_ADAPTER_OHOS_OSAL_IMAGE_ANALYZER_ADAPTER_IMPL_H
 
-#include "napi/native_api.h"
 #include "image_analyzer_adapter.h"
+#include "napi/native_api.h"
 
 namespace OHOS::Ace {
 class ImageAnalyzerAdapterImpl : public ImageAnalyzerAdapter {
@@ -28,10 +28,11 @@ public:
     void* GetImageAnalyzerConfig() override;
     void* ConvertPixmapNapi(const RefPtr<PixelMap>& pixelMap) override;
     bool HasImageAnalyzerConfig() override;
+
 private:
     napi_env env_ = nullptr;
     napi_ref analyzerConfigRef_ = nullptr;
     bool hasOptions_ = false;
 };
-}
+} // namespace OHOS::Ace
 #endif

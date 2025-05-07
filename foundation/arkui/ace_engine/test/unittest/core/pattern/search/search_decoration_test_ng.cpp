@@ -14,18 +14,23 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "core/common/ime/text_input_action.h"
 
 #define protected public
 #define private public
 #include "test/mock/base/mock_task_executor.h"
 #include "test/mock/core/common/mock_container.h"
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+#include "test/mock/core/rosen/mock_canvas.h"
 
 #include "core/animation/curves.h"
 #include "core/components/button/button_theme.h"
-#include "core/components/common/properties/edge.h"
-#include "core/components/search/search_theme.h"
 #include "core/components/common/layout/constants.h"
+#include "core/components/common/properties/edge.h"
+#include "core/components/common/properties/text_style_parser.h"
+#include "core/components/search/search_theme.h"
 #include "core/components/text_field/textfield_theme.h"
 #include "core/components/theme/icon_theme.h"
 #include "core/components_ng/base/geometry_node.h"
@@ -47,11 +52,7 @@
 #include "core/components_ng/pattern/text_field/text_field_layout_property.h"
 #include "core/components_ng/pattern/text_field/text_field_paint_property.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
-#include "test/mock/core/rosen/mock_canvas.h"
-#include "test/mock/core/common/mock_theme_manager.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
-#include "core/components/common/properties/text_style_parser.h"
 #undef protected
 #undef private
 
@@ -78,6 +79,7 @@ class SearchDecorationTestNg : public testing::Test {
 public:
     static void SetUpTestSuite();
     static void TearDownTestSuite();
+
 protected:
     std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> CreateColumn();
     PaddingProperty CreatePadding(float left, float top, float right, float bottom);

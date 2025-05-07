@@ -40,8 +40,7 @@ void PopupElementV2::PerformBuild()
     }
 
     if (!popupComponentV2->GetChangeEvent().IsEmpty()) {
-        changeEvent_ =
-            AceAsyncEvent<void(const std::string&)>::Create(popupComponentV2->GetChangeEvent(), context_);
+        changeEvent_ = AceAsyncEvent<void(const std::string&)>::Create(popupComponentV2->GetChangeEvent(), context_);
     }
 
     if (IsDeclarative()) {
@@ -71,8 +70,7 @@ void PopupElementV2::HandleDeclarativePerformBuild()
             auto targetSize_ = targetRender->GetLayoutSize();
             auto targetOffset_ = targetRender->GetGlobalOffset();
             popup_->GetPopupParam()->SetTargetSize(targetSize_);
-            popup_->GetPopupParam()->SetTargetOffset(
-                targetOffset_ + context->GetDisplayWindowRectInfo().GetOffset());
+            popup_->GetPopupParam()->SetTargetOffset(targetOffset_ + context->GetDisplayWindowRectInfo().GetOffset());
         }
     }
     if (popup_->GetPopupParam()->IsShowInSubWindow()) {

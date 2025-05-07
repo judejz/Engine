@@ -16,42 +16,52 @@
 #ifndef SQLITE_RELATIONAL_UTILS_H
 #define SQLITE_RELATIONAL_UTILS_H
 
-#include <vector>
 #include "cloud/cloud_store_types.h"
 #include "data_value.h"
 #include "sqlite_import.h"
 #include "table_info.h"
+#include <vector>
 
 namespace DistributedDB {
 class SQLiteRelationalUtils {
 public:
-    static int GetDataValueByType(sqlite3_stmt *statement, int cid, DataValue &value);
+  static int GetDataValueByType(sqlite3_stmt *statement, int cid,
+                                DataValue &value);
 
-    static std::vector<DataValue> GetSelectValues(sqlite3_stmt *stmt);
+  static std::vector<DataValue> GetSelectValues(sqlite3_stmt *stmt);
 
-    static int GetCloudValueByType(sqlite3_stmt *statement, int type, int cid, Type &cloudValue);
+  static int GetCloudValueByType(sqlite3_stmt *statement, int type, int cid,
+                                 Type &cloudValue);
 
-    static void CalCloudValueLen(Type &cloudValue, uint32_t &totalSize);
+  static void CalCloudValueLen(Type &cloudValue, uint32_t &totalSize);
 
-    static int BindStatementByType(sqlite3_stmt *statement, int cid, Type &typeVal);
+  static int BindStatementByType(sqlite3_stmt *statement, int cid,
+                                 Type &typeVal);
 
-    static int GetSelectVBucket(sqlite3_stmt *stmt, VBucket &bucket);
+  static int GetSelectVBucket(sqlite3_stmt *stmt, VBucket &bucket);
 
-    static bool GetDbFileName(sqlite3 *db, std::string &fileName);
+  static bool GetDbFileName(sqlite3 *db, std::string &fileName);
 
-    static int SelectServerObserver(sqlite3 *db, const std::string &tableName, bool isChanged);
+  static int SelectServerObserver(sqlite3 *db, const std::string &tableName,
+                                  bool isChanged);
 
-    static void AddUpgradeSqlToList(const TableInfo &tableInfo,
-        const std::vector<std::pair<std::string, std::string>> &fieldList, std::vector<std::string> &sqlList);
+  static void AddUpgradeSqlToList(
+      const TableInfo &tableInfo,
+      const std::vector<std::pair<std::string, std::string>> &fieldList,
+      std::vector<std::string> &sqlList);
 
-    static int AnalysisTrackerTable(sqlite3 *db, const TrackerTable &trackerTable, TableInfo &tableInfo);
+  static int AnalysisTrackerTable(sqlite3 *db, const TrackerTable &trackerTable,
+                                  TableInfo &tableInfo);
 
-    static int QueryCount(sqlite3 *db, const std::string &tableName, int64_t &count);
+  static int QueryCount(sqlite3 *db, const std::string &tableName,
+                        int64_t &count);
+
 private:
-    static int BindExtendStatementByType(sqlite3_stmt *statement, int cid, Type &typeVal);
+  static int BindExtendStatementByType(sqlite3_stmt *statement, int cid,
+                                       Type &typeVal);
 
-    static int GetTypeValByStatement(sqlite3_stmt *stmt, int cid, Type &typeVal);
-    static int GetBlobByStatement(sqlite3_stmt *stmt, int cid, Type &typeVal);
+  static int GetTypeValByStatement(sqlite3_stmt *stmt, int cid, Type &typeVal);
+  static int GetBlobByStatement(sqlite3_stmt *stmt, int cid, Type &typeVal);
 };
 } // namespace DistributedDB
 #endif // SQLITE_RELATIONAL_UTILS_H

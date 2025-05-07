@@ -14,13 +14,13 @@
  */
 
 #include "recordersetaudiosource_fuzzer.h"
-#include <iostream>
-#include <cmath>
 #include "aw_common.h"
-#include "string_ex.h"
-#include "media_errors.h"
 #include "directory_ex.h"
+#include "media_errors.h"
 #include "recorder.h"
+#include "string_ex.h"
+#include <cmath>
+#include <iostream>
 
 using namespace std;
 using namespace OHOS;
@@ -30,70 +30,65 @@ using namespace RecorderTestParam;
 
 namespace OHOS {
 namespace Media {
-RecorderSetAudioSourceFuzzer::RecorderSetAudioSourceFuzzer()
-{
+RecorderSetAudioSourceFuzzer::RecorderSetAudioSourceFuzzer() {}
+
+RecorderSetAudioSourceFuzzer::~RecorderSetAudioSourceFuzzer() {}
+
+bool RecorderSetAudioSourceFuzzer::FuzzRecorderSetAudioSource(uint8_t *data,
+                                                              size_t size) {
+  constexpr int32_t audioSourceTypesList = 3;
+  constexpr uint32_t recorderTime = 5;
+  RETURN_IF(TestRecorder::CreateRecorder(), false);
+
+  static VideoRecorderConfig_ g_videoRecorderConfig;
+  g_videoRecorderConfig.outputFd =
+      open("/data/test/media/recorder_setAudioSource.m4a", O_RDWR);
+
+  AudioSourceType AudioSourceType[audioSourceTypesList]{
+      AUDIO_SOURCE_INVALID,
+      AUDIO_SOURCE_DEFAULT,
+      AUDIO_MIC,
+  };
+
+  int32_t sourcesubscript =
+      *reinterpret_cast<int32_t *>(data) % (audioSourceTypesList);
+
+  g_videoRecorderConfig.aSource = AudioSourceType[sourcesubscript];
+
+  if (g_videoRecorderConfig.outputFd > 0) {
+    TestRecorder::SetAudioSource(g_videoRecorderConfig);
+    TestRecorder::SetOutputFormat(g_videoRecorderConfig);
+    TestRecorder::CameraServicesForAudio(g_videoRecorderConfig);
+    TestRecorder::SetMaxDuration(g_videoRecorderConfig);
+    TestRecorder::SetOutputFile(g_videoRecorderConfig);
+    TestRecorder::SetRecorderCallback(g_videoRecorderConfig);
+    TestRecorder::Prepare(g_videoRecorderConfig);
+    TestRecorder::Start(g_videoRecorderConfig);
+    sleep(recorderTime);
+    TestRecorder::Stop(false, g_videoRecorderConfig);
+    TestRecorder::Release(g_videoRecorderConfig);
+  }
+  close(g_videoRecorderConfig.outputFd);
+  return true;
 }
+} // namespace Media
 
-RecorderSetAudioSourceFuzzer::~RecorderSetAudioSourceFuzzer()
-{
-}
-
-bool RecorderSetAudioSourceFuzzer::FuzzRecorderSetAudioSource(uint8_t *data, size_t size)
-{
-    constexpr int32_t audioSourceTypesList = 3;
-    constexpr uint32_t recorderTime = 5;
-    RETURN_IF(TestRecorder::CreateRecorder(), false);
-
-    static VideoRecorderConfig_ g_videoRecorderConfig;
-    g_videoRecorderConfig.outputFd = open("/data/test/media/recorder_setAudioSource.m4a", O_RDWR);
-
-    AudioSourceType AudioSourceType[audioSourceTypesList] {
-        AUDIO_SOURCE_INVALID,
-        AUDIO_SOURCE_DEFAULT,
-        AUDIO_MIC,
-    };
-
-    int32_t sourcesubscript = *reinterpret_cast<int32_t *>(data) % (audioSourceTypesList);
-
-    g_videoRecorderConfig.aSource = AudioSourceType[sourcesubscript];
-    
-    if (g_videoRecorderConfig.outputFd > 0) {
-        TestRecorder::SetAudioSource(g_videoRecorderConfig);
-        TestRecorder::SetOutputFormat(g_videoRecorderConfig);
-        TestRecorder::CameraServicesForAudio(g_videoRecorderConfig);
-        TestRecorder::SetMaxDuration(g_videoRecorderConfig);
-        TestRecorder::SetOutputFile(g_videoRecorderConfig);
-        TestRecorder::SetRecorderCallback(g_videoRecorderConfig);
-        TestRecorder::Prepare(g_videoRecorderConfig);
-        TestRecorder::Start(g_videoRecorderConfig);
-        sleep(recorderTime);
-        TestRecorder::Stop(false, g_videoRecorderConfig);
-        TestRecorder::Release(g_videoRecorderConfig);
-    }
-    close(g_videoRecorderConfig.outputFd);
+bool FuzzTestRecorderSetAudioSource(uint8_t *data, size_t size) {
+  if (data == nullptr) {
     return true;
-}
-}
+  }
 
-bool FuzzTestRecorderSetAudioSource(uint8_t *data, size_t size)
-{
-    if (data == nullptr) {
-        return true;
-    }
-
-    if (size < sizeof(int32_t)) {
-        return true;
-    }
-    RecorderSetAudioSourceFuzzer testRecorder;
-    return testRecorder.FuzzRecorderSetAudioSource(data, size);
+  if (size < sizeof(int32_t)) {
+    return true;
+  }
+  RecorderSetAudioSourceFuzzer testRecorder;
+  return testRecorder.FuzzRecorderSetAudioSource(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::FuzzTestRecorderSetAudioSource(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::FuzzTestRecorderSetAudioSource(data, size);
+  return 0;
 }
-

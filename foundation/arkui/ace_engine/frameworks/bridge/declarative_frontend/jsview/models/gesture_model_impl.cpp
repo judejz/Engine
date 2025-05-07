@@ -18,9 +18,9 @@
 #include "core/gestures/gesture_group.h"
 #include "core/gestures/gesture_processor.h"
 #include "core/gestures/long_press_gesture.h"
-#include "core/gestures/rotation_gesture.h"
 #include "core/gestures/pan_gesture.h"
 #include "core/gestures/pinch_gesture.h"
+#include "core/gestures/rotation_gesture.h"
 #include "core/gestures/slide_gesture.h"
 #include "core/gestures/tap_gesture.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
@@ -157,8 +157,7 @@ void GestureModelImpl::SetOnGestureEvent(const GestureEventNoParameter& gestureE
     });
 }
 
-void GestureModelImpl::SetOnActionFunc(const GestureEventFunc& gestureEventFunc,
-    const Ace::GestureEventAction& action)
+void GestureModelImpl::SetOnActionFunc(const GestureEventFunc& gestureEventFunc, const Ace::GestureEventAction& action)
 {
     RefPtr<GestureProcessor> gestureProcessor;
     gestureProcessor = ViewStackProcessor::GetInstance()->GetGestureComponent();

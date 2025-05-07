@@ -35,21 +35,25 @@ const std::string DBConstant::SINGLE_VER_CACHE_STORE = "cache";
 
 const std::string DBConstant::SQLITE_URL_PRE = "file:";
 const std::string DBConstant::DB_EXTENSION = ".db";
-const std::string DBConstant::SQLITE_MEMDB_IDENTIFY = "?mode=memory&cache=shared";
+const std::string DBConstant::SQLITE_MEMDB_IDENTIFY =
+    "?mode=memory&cache=shared";
 
 const std::string DBConstant::SCHEMA_KEY = "schemaKey";
 const std::string DBConstant::RELATIONAL_SCHEMA_KEY = "relational_schema";
-const std::string DBConstant::RELATIONAL_TRACKER_SCHEMA_KEY = "relational_tracker_schema";
+const std::string DBConstant::RELATIONAL_TRACKER_SCHEMA_KEY =
+    "relational_tracker_schema";
 
 const std::string DBConstant::RD_KV_COLLECTION_MODE = "{\"mode\" : \"kv\"}";
-const std::string DBConstant::RD_KV_HASH_COLLECTION_MODE = "{\"mode\" : \"kv\",\"indextype\" : \"hash\"}";
+const std::string DBConstant::RD_KV_HASH_COLLECTION_MODE =
+    "{\"mode\" : \"kv\",\"indextype\" : \"hash\"}";
 
 const std::string DBConstant::PATH_POSTFIX_UNPACKED = "_unpacked";
 const std::string DBConstant::PATH_POSTFIX_IMPORT_BACKUP = "_import_bak";
 const std::string DBConstant::PATH_POSTFIX_IMPORT_ORIGIN = "_import_ori";
 const std::string DBConstant::PATH_POSTFIX_IMPORT_DUP = "_import_dup";
 const std::string DBConstant::PATH_POSTFIX_EXPORT_BACKUP = "_export_bak";
-const std::string DBConstant::PATH_POSTFIX_DB_INCOMPLETE = "_db_incomplete.lock";
+const std::string DBConstant::PATH_POSTFIX_DB_INCOMPLETE =
+    "_db_incomplete.lock";
 
 const std::string DBConstant::REKEY_FILENAME_POSTFIX_PRE = "_ctrl_pre";
 const std::string DBConstant::REKEY_FILENAME_POSTFIX_OK = "_ctrl_ok";
@@ -80,9 +84,10 @@ const std::string DBConstant::LOG_TABLE_VERSION_CURRENT = LOG_TABLE_VERSION_5_8;
 
 const std::string DBConstant::LOG_TABLE_VERSION_KEY = "log_table_version";
 
-const std::string DBConstant::REMOTE_DEVICE_SCHEMA_KEY_PREFIX = "remote_device_schema_";
+const std::string DBConstant::REMOTE_DEVICE_SCHEMA_KEY_PREFIX =
+    "remote_device_schema_";
 
 const std::string DBConstant::DEVICEID_PREFIX_KEY = "deviceId";
 const std::string DBConstant::QUERY_SYNC_PREFIX_KEY = "querySync";
 const std::string DBConstant::DELETE_SYNC_PREFIX_KEY = "deleteSync";
-}
+} // namespace DistributedDB

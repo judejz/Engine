@@ -16,37 +16,39 @@
 #ifndef CAPTURE_RENDERER_INTERRUPT_UNIT_TEST_H
 #define CAPTURE_RENDERER_INTERRUPT_UNIT_TEST_H
 
-#include <functional>
-#include "gtest/gtest.h"
-#include "audio_renderer.h"
 #include "audio_capturer.h"
+#include "audio_renderer.h"
 #include "audio_stream_info.h"
+#include "gtest/gtest.h"
+#include <functional>
 
 namespace OHOS {
 namespace AudioStandard {
 class AudioRendererCallbackTest : public AudioRendererCallback {
 public:
-    void OnInterrupt(const InterruptEvent &interruptEvent) override;
-    void OnStateChange(const RendererState state, const StateChangeCmdType cmdType) override {}
+  void OnInterrupt(const InterruptEvent &interruptEvent) override;
+  void OnStateChange(const RendererState state,
+                     const StateChangeCmdType cmdType) override {}
 };
 
 class AudioCaptureRendererUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
-    // Init Renderer
-    static AudioRendererOptions UTCreateAudioRenderer(StreamUsage streamUsage);
-    // Init Capturer
-    static AudioCapturerOptions UTCreateAudioCapturer(SourceType sourceType);
-    // Define interrupt func
-    static void AudioInterruptUnitTestFunc(SourceType sourceType, StreamUsage streamUsage);
-    static InterruptEvent RendererinterruptEventTest_;
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
+  // Init Renderer
+  static AudioRendererOptions UTCreateAudioRenderer(StreamUsage streamUsage);
+  // Init Capturer
+  static AudioCapturerOptions UTCreateAudioCapturer(SourceType sourceType);
+  // Define interrupt func
+  static void AudioInterruptUnitTestFunc(SourceType sourceType,
+                                         StreamUsage streamUsage);
+  static InterruptEvent RendererinterruptEventTest_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

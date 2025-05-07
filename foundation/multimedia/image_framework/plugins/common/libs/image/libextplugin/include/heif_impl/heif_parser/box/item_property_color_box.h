@@ -22,69 +22,80 @@ namespace OHOS {
 namespace ImagePlugin {
 class HeifColorProfile {
 public:
-    virtual ~HeifColorProfile() = default;
+  virtual ~HeifColorProfile() = default;
 
-    virtual uint32_t GetProfileType() const = 0;
+  virtual uint32_t GetProfileType() const = 0;
 
-    virtual heif_error Write(HeifStreamWriter& writer) const = 0;
+  virtual heif_error Write(HeifStreamWriter &writer) const = 0;
 };
 
 class HeifRawColorProfile : public HeifColorProfile {
 public:
-    HeifRawColorProfile(uint32_t type, const std::vector<uint8_t>& data) : profileType_(type), data_(data) {}
+  HeifRawColorProfile(uint32_t type, const std::vector<uint8_t> &data)
+      : profileType_(type), data_(data) {}
 
-    uint32_t GetProfileType() const override { return profileType_; }
+  uint32_t GetProfileType() const override { return profileType_; }
 
-    const std::vector<uint8_t>& GetData() const { return data_; }
+  const std::vector<uint8_t> &GetData() const { return data_; }
 
-    heif_error Write(HeifStreamWriter& writer) const override;
+  heif_error Write(HeifStreamWriter &writer) const override;
 
 private:
-    uint32_t profileType_;
-    std::vector<uint8_t> data_;
+  uint32_t profileType_;
+  std::vector<uint8_t> data_;
 };
-
 
 class HeifNclxColorProfile : public HeifColorProfile {
 public:
-    HeifNclxColorProfile(uint16_t colorPrimaries, uint16_t transferCharacteristics,
-        uint16_t matrixCoefficients, uint8_t fullRangeFlag)
-        : colorPrimaries_(colorPrimaries), transferCharacteristics_(transferCharacteristics),
-        matrixCoefficients_(matrixCoefficients), fullRangeFlag_(fullRangeFlag) {};
+  HeifNclxColorProfile(uint16_t colorPrimaries,
+                       uint16_t transferCharacteristics,
+                       uint16_t matrixCoefficients, uint8_t fullRangeFlag)
+      : colorPrimaries_(colorPrimaries),
+        transferCharacteristics_(transferCharacteristics),
+        matrixCoefficients_(matrixCoefficients),
+        fullRangeFlag_(fullRangeFlag){};
 
-    uint32_t GetProfileType() const override { return BOX_TYPE_NCLX; }
+  uint32_t GetProfileType() const override { return BOX_TYPE_NCLX; }
 
-    heif_error Write(HeifStreamWriter& writer) const override;
-    uint16_t GetColorPrimaries() const { return colorPrimaries_; };
-    uint16_t GetTransferCharacteristics() const { return transferCharacteristics_; };
-    uint16_t GetMatrixCoefficients() const { return matrixCoefficients_; };
-    uint8_t GetFullRangeFlag() const { return fullRangeFlag_; };
+  heif_error Write(HeifStreamWriter &writer) const override;
+  uint16_t GetColorPrimaries() const { return colorPrimaries_; };
+  uint16_t GetTransferCharacteristics() const {
+    return transferCharacteristics_;
+  };
+  uint16_t GetMatrixCoefficients() const { return matrixCoefficients_; };
+  uint8_t GetFullRangeFlag() const { return fullRangeFlag_; };
 
 private:
-    const static uint16_t NCLX_DATA_UNSPECIFIED = 2;
-    uint16_t colorPrimaries_ = NCLX_DATA_UNSPECIFIED;
-    uint16_t transferCharacteristics_ = NCLX_DATA_UNSPECIFIED;
-    uint16_t matrixCoefficients_ = NCLX_DATA_UNSPECIFIED;
-    uint8_t fullRangeFlag_ = 1;
+  const static uint16_t NCLX_DATA_UNSPECIFIED = 2;
+  uint16_t colorPrimaries_ = NCLX_DATA_UNSPECIFIED;
+  uint16_t transferCharacteristics_ = NCLX_DATA_UNSPECIFIED;
+  uint16_t matrixCoefficients_ = NCLX_DATA_UNSPECIFIED;
+  uint8_t fullRangeFlag_ = 1;
 };
 
 class HeifColrBox : public HeifBox {
 public:
-    HeifColrBox() : HeifBox(BOX_TYPE_COLR) {}
+  HeifColrBox() : HeifBox(BOX_TYPE_COLR) {}
 
-    uint32_t GetColorProfileType() const { return colorProfile_->GetProfileType(); }
+  uint32_t GetColorProfileType() const {
+    return colorProfile_->GetProfileType();
+  }
 
-    const std::shared_ptr<const HeifColorProfile>& GetColorProfile() const { return colorProfile_; }
+  const std::shared_ptr<const HeifColorProfile> &GetColorProfile() const {
+    return colorProfile_;
+  }
 
-    void SetColorProfile(const std::shared_ptr<const HeifColorProfile>& prof) { colorProfile_ = prof; }
+  void SetColorProfile(const std::shared_ptr<const HeifColorProfile> &prof) {
+    colorProfile_ = prof;
+  }
 
-    heif_error Write(HeifStreamWriter& writer) const override;
+  heif_error Write(HeifStreamWriter &writer) const override;
 
 protected:
-    heif_error ParseContent(HeifStreamReader& reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 
 private:
-    std::shared_ptr<const HeifColorProfile> colorProfile_;
+  std::shared_ptr<const HeifColorProfile> colorProfile_;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

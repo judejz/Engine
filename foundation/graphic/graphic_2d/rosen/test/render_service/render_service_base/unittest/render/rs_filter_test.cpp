@@ -50,7 +50,7 @@ HWTEST_F(RSFilterTest, CreateBlurFilter, TestSize.Level1)
     float ratio = 1.0f;
     auto filter2 = RSFilter::CreateMaterialFilter(0, dipScale, BLUR_COLOR_MODE::DEFAULT, ratio);
     ASSERT_NE(filter2, nullptr);
-    
+
     float radius = 1.0f;
     float saturation = 1.0f;
     float brightness = 1.0f;

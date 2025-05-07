@@ -22,6 +22,7 @@
 #include <vector>
 
 #include "interfaces/inner_api/ace/ui_event_observer.h"
+
 #include "base/utils/noncopyable.h"
 #include "core/common/recorder/event_config.h"
 

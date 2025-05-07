@@ -16,8 +16,8 @@
 #ifndef NATIVE_AVFORMAT_H
 #define NATIVE_AVFORMAT_H
 
-#include <stdint.h>
 #include <stdbool.h>
+#include <stdint.h>
 #include <stdio.h>
 
 #ifdef __cplusplus
@@ -33,26 +33,26 @@ typedef struct OH_AVFormat OH_AVFormat;
  * @version 1.0
  */
 typedef enum OH_AVPixelFormat {
-    /**
-     * yuv 420 planar.
-     */
-    AV_PIXEL_FORMAT_YUVI420 = 1,
-    /**
-     *  NV12. yuv 420 semiplanar.
-     */
-    AV_PIXEL_FORMAT_NV12 = 2,
-    /**
-     *  NV21. yvu 420 semiplanar.
-     */
-    AV_PIXEL_FORMAT_NV21 = 3,
-    /**
-     * format from surface.
-     */
-    AV_PIXEL_FORMAT_SURFACE_FORMAT = 4,
-    /**
-     * RGBA8888
-     */
-    AV_PIXEL_FORMAT_RGBA = 5,
+  /**
+   * yuv 420 planar.
+   */
+  AV_PIXEL_FORMAT_YUVI420 = 1,
+  /**
+   *  NV12. yuv 420 semiplanar.
+   */
+  AV_PIXEL_FORMAT_NV12 = 2,
+  /**
+   *  NV21. yvu 420 semiplanar.
+   */
+  AV_PIXEL_FORMAT_NV21 = 3,
+  /**
+   * format from surface.
+   */
+  AV_PIXEL_FORMAT_SURFACE_FORMAT = 4,
+  /**
+   * RGBA8888
+   */
+  AV_PIXEL_FORMAT_RGBA = 5,
 } OH_AVPixelFormat;
 
 /**
@@ -123,7 +123,8 @@ bool OH_AVFormat_Copy(struct OH_AVFormat *to, struct OH_AVFormat *from);
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_SetIntValue(struct OH_AVFormat *format, const char *key, int32_t value);
+bool OH_AVFormat_SetIntValue(struct OH_AVFormat *format, const char *key,
+                             int32_t value);
 
 /**
  * @brief Write Long data to OH_AVFormat
@@ -135,7 +136,8 @@ bool OH_AVFormat_SetIntValue(struct OH_AVFormat *format, const char *key, int32_
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_SetLongValue(struct OH_AVFormat *format, const char *key, int64_t value);
+bool OH_AVFormat_SetLongValue(struct OH_AVFormat *format, const char *key,
+                              int64_t value);
 
 /**
  * @brief Write Float data to OH_AVFormat
@@ -147,7 +149,8 @@ bool OH_AVFormat_SetLongValue(struct OH_AVFormat *format, const char *key, int64
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_SetFloatValue(struct OH_AVFormat *format, const char *key, float value);
+bool OH_AVFormat_SetFloatValue(struct OH_AVFormat *format, const char *key,
+                               float value);
 
 /**
  * @brief Write Double data to OH_AVFormat
@@ -159,7 +162,8 @@ bool OH_AVFormat_SetFloatValue(struct OH_AVFormat *format, const char *key, floa
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_SetDoubleValue(struct OH_AVFormat *format, const char *key, double value);
+bool OH_AVFormat_SetDoubleValue(struct OH_AVFormat *format, const char *key,
+                                double value);
 
 /**
  * @brief Write String data to OH_AVFormat
@@ -171,7 +175,8 @@ bool OH_AVFormat_SetDoubleValue(struct OH_AVFormat *format, const char *key, dou
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_SetStringValue(struct OH_AVFormat *format, const char *key, const char *value);
+bool OH_AVFormat_SetStringValue(struct OH_AVFormat *format, const char *key,
+                                const char *value);
 
 /**
  * @brief Write a block of data of a specified length to OH_AVFormat
@@ -184,7 +189,8 @@ bool OH_AVFormat_SetStringValue(struct OH_AVFormat *format, const char *key, con
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_SetBuffer(struct OH_AVFormat *format, const char *key, const uint8_t *addr, size_t size);
+bool OH_AVFormat_SetBuffer(struct OH_AVFormat *format, const char *key,
+                           const uint8_t *addr, size_t size);
 
 /**
  * @brief Read Int data from OH_AVFormat
@@ -196,7 +202,8 @@ bool OH_AVFormat_SetBuffer(struct OH_AVFormat *format, const char *key, const ui
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_GetIntValue(struct OH_AVFormat *format, const char *key, int32_t *out);
+bool OH_AVFormat_GetIntValue(struct OH_AVFormat *format, const char *key,
+                             int32_t *out);
 
 /**
  * @brief Read Long data from OH_AVFormat
@@ -208,7 +215,8 @@ bool OH_AVFormat_GetIntValue(struct OH_AVFormat *format, const char *key, int32_
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_GetLongValue(struct OH_AVFormat *format, const char *key, int64_t *out);
+bool OH_AVFormat_GetLongValue(struct OH_AVFormat *format, const char *key,
+                              int64_t *out);
 
 /**
  * @brief Read Float data from OH_AVFormat
@@ -220,7 +228,8 @@ bool OH_AVFormat_GetLongValue(struct OH_AVFormat *format, const char *key, int64
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_GetFloatValue(struct OH_AVFormat *format, const char *key, float *out);
+bool OH_AVFormat_GetFloatValue(struct OH_AVFormat *format, const char *key,
+                               float *out);
 
 /**
  * @brief Read Double data from OH_AVFormat
@@ -232,34 +241,39 @@ bool OH_AVFormat_GetFloatValue(struct OH_AVFormat *format, const char *key, floa
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_GetDoubleValue(struct OH_AVFormat *format, const char *key, double *out);
+bool OH_AVFormat_GetDoubleValue(struct OH_AVFormat *format, const char *key,
+                                double *out);
 
 /**
  * @brief Read String data from OH_AVFormat
  * @syscap SystemCapability.Multimedia.Media.Core
  * @param format pointer to an OH_AVFormat instance
  * @param key read key value
- * @param out The read string pointer, the data life cycle pointed to is updated with GetString,
- * and Format is destroyed. If the caller needs to hold it for a long time, it must copy the memory
+ * @param out The read string pointer, the data life cycle pointed to is updated
+ * with GetString, and Format is destroyed. If the caller needs to hold it for a
+ * long time, it must copy the memory
  * @return The return value is TRUE for success, FALSE for failure
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_GetStringValue(struct OH_AVFormat *format, const char *key, const char **out);
+bool OH_AVFormat_GetStringValue(struct OH_AVFormat *format, const char *key,
+                                const char **out);
 
 /**
  * @brief Read a block of data of specified length from OH_AVFormat
  * @syscap SystemCapability.Multimedia.Media.Core
  * @param format pointer to an OH_AVFormat instance
  * @param key Key value for reading and writing data
- * @param addr The life cycle is held by the format, with the destruction of the format,
- * if the caller needs to hold it for a long time, it must copy the memory
+ * @param addr The life cycle is held by the format, with the destruction of the
+ * format, if the caller needs to hold it for a long time, it must copy the
+ * memory
  * @param size Length of read and write data
  * @return The return value is TRUE for success, FALSE for failure
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_GetBuffer(struct OH_AVFormat *format, const char *key, uint8_t **addr, size_t *size);
+bool OH_AVFormat_GetBuffer(struct OH_AVFormat *format, const char *key,
+                           uint8_t **addr, size_t *size);
 
 /**
  * @brief Output the information contained in OH_AVFormat as a string.

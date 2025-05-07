@@ -24,36 +24,37 @@ namespace OHOS {
 namespace Rosen {
 class RSSurfaceFrameIOS : public RSSurfaceFrame {
 public:
-    RSSurfaceFrameIOS(int32_t width, int32_t height);
-    ~RSSurfaceFrameIOS() override = default;
+  RSSurfaceFrameIOS(int32_t width, int32_t height);
+  ~RSSurfaceFrameIOS() override = default;
 
-    void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) override;
-    int32_t GetBufferAge() const override;
+  void SetDamageRegion(int32_t left, int32_t top, int32_t width,
+                       int32_t height) override;
+  int32_t GetBufferAge() const override;
 #ifndef USE_ROSEN_DRAWING
-    SkCanvas* GetCanvas() override;
-    sk_sp<SkSurface> GetSurface() override;
+  SkCanvas *GetCanvas() override;
+  sk_sp<SkSurface> GetSurface() override;
 #else
-    Drawing::Canvas* GetCanvas() override;
-    std::shared_ptr<Drawing::Surface> GetSurface() override;
+  Drawing::Canvas *GetCanvas() override;
+  std::shared_ptr<Drawing::Surface> GetSurface() override;
 #endif
-    void SetRenderContext(RenderContext* context) override;
+  void SetRenderContext(RenderContext *context) override;
 
 private:
 #ifdef USE_GPU
-    friend class RSSurfaceGPU;
+  friend class RSSurfaceGPU;
 #else
-    friend class RSSurfaceCPU;
+  friend class RSSurfaceCPU;
 #endif
-    void CreateSurface();
-    int32_t width_ = 0;
-    int32_t height_ = 0;
-    int32_t bpp_ = 0;
+  void CreateSurface();
+  int32_t width_ = 0;
+  int32_t height_ = 0;
+  int32_t bpp_ = 0;
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkSurface> surface_ = nullptr;
+  sk_sp<SkSurface> surface_ = nullptr;
 #else
-    std::shared_ptr<Drawing::Surface> surface_ = nullptr;
+  std::shared_ptr<Drawing::Surface> surface_ = nullptr;
 #endif
-    RenderContext* context_ = nullptr;
+  RenderContext *context_ = nullptr;
 };
 
 } // namespace Rosen

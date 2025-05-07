@@ -33,8 +33,8 @@
 
 #include "clat_utils.h"
 #include "ffrt.h"
-#include "netmanager_base_common_utils.h"
 #include "net_manager_constants.h"
+#include "netmanager_base_common_utils.h"
 #include "netnative_log_wrapper.h"
 #include "securec.h"
 
@@ -113,7 +113,7 @@ int32_t SelectIpv4Address(const std::string &initV4AddrStr, int prefixLen, std::
     in_addr v4Addr = {GetAvailableIpv4Address(initV4Addr, prefixLen)};
     if (v4Addr.s_addr == INADDR_NONE) {
         NETNATIVE_LOGW("No free IPv4 address in %{public}s/%{public}d",
-            CommonUtils::ToAnonymousIp(initV4AddrStr).c_str(), prefixLen);
+                       CommonUtils::ToAnonymousIp(initV4AddrStr).c_str(), prefixLen);
         return NETMANAGER_ERR_OPERATION_FAILED;
     }
 

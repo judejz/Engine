@@ -12,12 +12,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef COMMUNICATIONNETMANAGERBASE_NET_HANDLE_INTERFACE_H
 #define COMMUNICATIONNETMANAGERBASE_NET_HANDLE_INTERFACE_H
-    
+
 #include <napi/native_api.h>
- 
+
 namespace OHOS {
 namespace NetManagerStandard {
 class NetHandleInterface final {
@@ -26,12 +26,12 @@ public:
     static constexpr const char *FUNCTION_GET_ADDRESSES_BY_NAME = "getAddressesByName";
     static constexpr const char *FUNCTION_GET_ADDRESS_BY_NAME = "getAddressByName";
     static constexpr const char *FUNCTION_BIND_SOCKET = "bindSocket";
- 
+
     static napi_value GetAddressesByName(napi_env env, napi_callback_info info);
     static napi_value GetAddressByName(napi_env env, napi_callback_info info);
     static napi_value BindSocket(napi_env env, napi_callback_info info);
 };
- 
+
 } // namespace NetManagerStandard
 } // namespace OHOS
 #endif /* COMMUNICATIONNETMANAGERBASE_NET_HANDLE_INTERFACE_H */

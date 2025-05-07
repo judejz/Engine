@@ -19,17 +19,17 @@
 #include <array>
 
 namespace JpegMarker {
-    constexpr unsigned int MARKER_LEN = 2;
-    constexpr uint16_t MIN_MARKER = 0xFF01;
-    constexpr uint16_t MAX_MARKER = 0xFFFE;
-    constexpr uint16_t SOS = 0xFFDA;
-    constexpr unsigned int STAND_ALONE_MARKER_LEN = 11;
-    constexpr std::array<uint16_t, STAND_ALONE_MARKER_LEN> STAND_ALONE_MARKER = {
-        0xFF01, // TEM
-        0xFFD0, 0xFFD1, 0xFFD2, 0xFFD3, 0xFFD4, 0xFFD5, 0xFFD6, 0xFFD7, // RST
-        0xFFD8, // SOI
-        0xFFD9 // EOI
-    };
-} // JpegMarker
+constexpr unsigned int MARKER_LEN = 2;
+constexpr uint16_t MIN_MARKER = 0xFF01;
+constexpr uint16_t MAX_MARKER = 0xFFFE;
+constexpr uint16_t SOS = 0xFFDA;
+constexpr unsigned int STAND_ALONE_MARKER_LEN = 11;
+constexpr std::array<uint16_t, STAND_ALONE_MARKER_LEN> STAND_ALONE_MARKER = {
+    0xFF01,                                                         // TEM
+    0xFFD0, 0xFFD1, 0xFFD2, 0xFFD3, 0xFFD4, 0xFFD5, 0xFFD6, 0xFFD7, // RST
+    0xFFD8,                                                         // SOI
+    0xFFD9                                                          // EOI
+};
+} // namespace JpegMarker
 
 #endif // JPEG_MARKER_H

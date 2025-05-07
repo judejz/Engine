@@ -16,8 +16,8 @@
 #ifndef DASH_ADAPTATION_SET_NODE_H
 #define DASH_ADAPTATION_SET_NODE_H
 
-#include "i_dash_mpd_node.h"
 #include "dash_com_attrs_elements.h"
+#include "i_dash_mpd_node.h"
 
 namespace OHOS {
 namespace Media {
@@ -25,42 +25,44 @@ namespace Plugins {
 namespace HttpPlugin {
 class DashAdptSetNode : public IDashMpdNode {
 public:
-    DashAdptSetNode();
-    ~DashAdptSetNode() override;
+  DashAdptSetNode();
+  ~DashAdptSetNode() override;
 
-    void ParseNode(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement) override;
-    void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
-    void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
-    void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
-    void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
-    void GetAttr(const std::string &attrName, double &dAttrVal) override;
+  void ParseNode(std::shared_ptr<XmlParser> xmlParser,
+                 std::shared_ptr<XmlElement> rootElement) override;
+  void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
+  void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
+  void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
+  void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
+  void GetAttr(const std::string &attrName, double &dAttrVal) override;
 
 private:
-    static constexpr int32_t DASH_ADAPTATION_SET_ATTR_NUM = 19;
-    static constexpr const char *adptSetAttrs_[DASH_ADAPTATION_SET_ATTR_NUM] = {"id",
-                                                                                "group",
-                                                                                "lang",
-                                                                                "contentType",
-                                                                                "par",
-                                                                                "minBandwidth",
-                                                                                "maxBandwidth",
-                                                                                "minWidth",
-                                                                                "maxWidth",
-                                                                                "minHeight",
-                                                                                "maxHeight",
-                                                                                "minFrameRate",
-                                                                                "maxFrameRate",
-                                                                                "segmentAlignment",
-                                                                                "bitstreamSwitching",
-                                                                                "subsegmentAlignment",
-                                                                                "subsegmentStartsWithSAP",
-                                                                                "cameraIndex",
-                                                                                "videoType"};
-    NodeAttr adptSetAttr_[DASH_ADAPTATION_SET_ATTR_NUM];
-    DashComAttrsElements comAttrsElements_;
+  static constexpr int32_t DASH_ADAPTATION_SET_ATTR_NUM = 19;
+  static constexpr const char *adptSetAttrs_[DASH_ADAPTATION_SET_ATTR_NUM] = {
+      "id",
+      "group",
+      "lang",
+      "contentType",
+      "par",
+      "minBandwidth",
+      "maxBandwidth",
+      "minWidth",
+      "maxWidth",
+      "minHeight",
+      "maxHeight",
+      "minFrameRate",
+      "maxFrameRate",
+      "segmentAlignment",
+      "bitstreamSwitching",
+      "subsegmentAlignment",
+      "subsegmentStartsWithSAP",
+      "cameraIndex",
+      "videoType"};
+  NodeAttr adptSetAttr_[DASH_ADAPTATION_SET_ATTR_NUM];
+  DashComAttrsElements comAttrsElements_;
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_ADAPTATION_SET_NODE_H

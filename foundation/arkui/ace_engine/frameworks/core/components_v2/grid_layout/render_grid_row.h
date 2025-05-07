@@ -25,11 +25,11 @@ namespace OHOS::Ace::V2 {
 class RenderGridRow : public RenderNode {
     DECLARE_ACE_TYPE(RenderGridRow, RenderNode);
 
-struct NewLineOffset {
-    bool isValid = false;
-    int32_t newLineCount = 0;
-    int32_t offset = 0;
-};
+    struct NewLineOffset {
+        bool isValid = false;
+        int32_t newLineCount = 0;
+        int32_t offset = 0;
+    };
 
 public:
     ~RenderGridRow() override = default;
@@ -40,8 +40,8 @@ public:
 
     void Update(const RefPtr<Component>& component) override;
     void PerformLayout() override;
-    void LayoutEachChild(double childWidthLimit, double childHeightLimit, double xGetter, GridSizeType sizeType,
-        int32_t columnNum);
+    void LayoutEachChild(
+        double childWidthLimit, double childHeightLimit, double xGetter, GridSizeType sizeType, int32_t columnNum);
 
     void CalculateOffsetOfNewline(const RefPtr<RenderNode>& node, int32_t currentChildSpan, int32_t restColumnNum,
         int32_t totalColumnNum, GridSizeType sizeType, NewLineOffset& newLineOffset) const;

@@ -45,10 +45,8 @@ std::optional<SizeF> LineLayoutAlgorithm::MeasureContent(
     PointF endPoint = PointF(
         paintProperty->GetEndPointValue().first.ConvertToPx(), paintProperty->GetEndPointValue().second.ConvertToPx());
 
-    auto width = startPoint.GetX() > endPoint.GetX() ? startPoint.GetX()
-                                                     : endPoint.GetX();
-    auto height = startPoint.GetY() > endPoint.GetY() ? startPoint.GetY()
-                                                      : endPoint.GetY();
+    auto width = startPoint.GetX() > endPoint.GetX() ? startPoint.GetX() : endPoint.GetX();
+    auto height = startPoint.GetY() > endPoint.GetY() ? startPoint.GetY() : endPoint.GetY();
     if (NearZero(width)) {
         width = strokewidth;
     }
@@ -59,4 +57,3 @@ std::optional<SizeF> LineLayoutAlgorithm::MeasureContent(
     return SizeF(width, height);
 }
 } // namespace OHOS::Ace::NG
-

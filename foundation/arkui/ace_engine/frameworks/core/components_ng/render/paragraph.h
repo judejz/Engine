@@ -21,19 +21,16 @@
 #include "base/memory/ace_type.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/alignment.h"
+#include "core/components/common/properties/text_layout_info.h"
 #include "core/components/common/properties/text_style.h"
 #include "core/components_ng/render/drawing_forward.h"
 #include "core/components_ng/render/font_collection.h"
 #include "core/components_v2/inspector/utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "core/components/common/properties/text_layout_info.h"
 
 namespace OHOS::Ace::NG {
 
-enum RectHeightPolicy {
-    COVER_TEXT,
-    COVER_LINE
-};
+enum RectHeightPolicy { COVER_TEXT, COVER_LINE };
 
 class LeadingMarginSize {
 public:

@@ -14,9 +14,9 @@
  */
 #ifndef RS_TAG_TRACKER
 #define RS_TAG_TRACKER
-#include "image/gpu_context.h"
 #include "common/rs_common_def.h"
 #include "common/rs_macros.h"
+#include "image/gpu_context.h"
 #include "platform/common/rs_system_properties.h"
 
 namespace OHOS {
@@ -36,13 +36,14 @@ public:
         TAG_CAPTURE,
     };
     RSTagTracker(Drawing::GPUContext* gpuContext, RSTagTracker::TAGTYPE tagType);
-    RSTagTracker(Drawing::GPUContext* gpuContext, NodeId nodeId,
-        RSTagTracker::TAGTYPE tagType, const std::string& name);
+    RSTagTracker(
+        Drawing::GPUContext* gpuContext, NodeId nodeId, RSTagTracker::TAGTYPE tagType, const std::string& name);
     RSTagTracker(Drawing::GPUContext* gpuContext, Drawing::GPUResourceTag& tag);
     void SetTagEnd();
     ~RSTagTracker();
     static void UpdateReleaseResourceEnabled(bool releaseResEnabled);
     static std::string TagType2String(TAGTYPE type);
+
 private:
     bool isSetTagEnd_ = false;
     Drawing::GPUContext* gpuContext_ = nullptr;

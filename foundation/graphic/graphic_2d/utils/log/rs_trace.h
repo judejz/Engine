@@ -44,6 +44,6 @@
 #define RS_TRACE_INT(name, value)
 #define RS_TRACE_NAME(name)
 #define RS_TRACE_FUNC()
-#endif //ROSEN_TRACE_DISABLE
+#endif // ROSEN_TRACE_DISABLE
 
 #endif // GRAPHIC_RS_TRACE_H

@@ -16,68 +16,78 @@
 #ifndef FRAME_RETAINER_H
 #define FRAME_RETAINER_H
 
-#include <map>
-#include <list>
-#include <mutex>
-#include <cstdint>
 #include "macro_utils.h"
 #include "runtime_context.h"
+#include <cstdint>
+#include <list>
+#include <map>
+#include <mutex>
 
 namespace DistributedDB {
 class SerialBuffer; // Forward Declarations
 
 struct FrameInfo {
-    SerialBuffer *buffer = nullptr;
-    std::string srcTarget;
-    LabelType commLabel;
-    uint32_t frameId = 0u;
+  SerialBuffer *buffer = nullptr;
+  std::string srcTarget;
+  LabelType commLabel;
+  uint32_t frameId = 0u;
 };
 
 struct RetainWork {
-    SerialBuffer *buffer = nullptr;
-    uint32_t frameId = 0u;
-    uint32_t remainTime = 0u; // in second
+  SerialBuffer *buffer = nullptr;
+  uint32_t frameId = 0u;
+  uint32_t remainTime = 0u; // in second
 };
 
 class FrameRetainer {
 public:
-    FrameRetainer() = default; // Default constructor must be explicitly provided due to DISABLE_COPY_ASSIGN_MOVE
-    ~FrameRetainer() = default; // Since constructor must be provided, codedex demand deconstructor be provided as well
-    DISABLE_COPY_ASSIGN_MOVE(FrameRetainer);
+  FrameRetainer() = default;  // Default constructor must be explicitly provided
+                              // due to DISABLE_COPY_ASSIGN_MOVE
+  ~FrameRetainer() = default; // Since constructor must be provided, codedex
+                              // demand deconstructor be provided as well
+  DISABLE_COPY_ASSIGN_MOVE(FrameRetainer);
 
-    // Start the timer to clear up overtime frames
-    void Initialize();
+  // Start the timer to clear up overtime frames
+  void Initialize();
 
-    // Stop the timer and clear the RetainWorkPool
-    void Finalize();
+  // Stop the timer and clear the RetainWorkPool
+  void Finalize();
 
-    // Always accept the frame, which may be retained actually or perhaps discarded immediately.
-    void RetainFrame(const FrameInfo &inFrame);
+  // Always accept the frame, which may be retained actually or perhaps
+  // discarded immediately.
+  void RetainFrame(const FrameInfo &inFrame);
 
-    // Out frames will be in the order of retention. The retainer no longer in charge of the returned frames.
-    std::list<FrameInfo> FetchFramesForSpecificCommunicator(const LabelType &inCommLabel);
+  // Out frames will be in the order of retention. The retainer no longer in
+  // charge of the returned frames.
+  std::list<FrameInfo>
+  FetchFramesForSpecificCommunicator(const LabelType &inCommLabel);
 
 private:
-    void DecreaseRemainTimeAndDiscard(const LabelType &label,
-        std::pair<const std::string, std::map<uint64_t, RetainWork>> &eachTarget, std::set<uint64_t> &frameToDiscard);
+  void DecreaseRemainTimeAndDiscard(
+      const LabelType &label,
+      std::pair<const std::string, std::map<uint64_t, RetainWork>> &eachTarget,
+      std::set<uint64_t> &frameToDiscard);
 
-    // This methed called from timer, it has overallMutex_ protect itself inside the method
-    void PeriodicalSurveillance();
+  // This methed called from timer, it has overallMutex_ protect itself inside
+  // the method
+  void PeriodicalSurveillance();
 
-    // Following method should be called under protection of overallMutex_ outside the method
-    void DiscardObsoleteFramesIfNeed();
-    void ShrinkRetainWorkPool();
+  // Following method should be called under protection of overallMutex_ outside
+  // the method
+  void DiscardObsoleteFramesIfNeed();
+  void ShrinkRetainWorkPool();
 
-    mutable std::mutex overallMutex_;
+  mutable std::mutex overallMutex_;
 
-    TimerId timerId_ = 0; // 0 is invalid timerId
-    bool isTimerWork_ = false;
+  TimerId timerId_ = 0; // 0 is invalid timerId
+  bool isTimerWork_ = false;
 
-    uint32_t totalSizeByByte_ = 0;
-    uint32_t totalRetainFrames_ = 0;
+  uint32_t totalSizeByByte_ = 0;
+  uint32_t totalRetainFrames_ = 0;
 
-    uint64_t incRetainOrder_ = 0;
-    std::map<LabelType, std::map<std::string, std::map<uint64_t, RetainWork>>> retainWorkPool_;
+  uint64_t incRetainOrder_ = 0;
+  std::map<LabelType, std::map<std::string, std::map<uint64_t, RetainWork>>>
+      retainWorkPool_;
 };
 } // namespace DistributedDB
 

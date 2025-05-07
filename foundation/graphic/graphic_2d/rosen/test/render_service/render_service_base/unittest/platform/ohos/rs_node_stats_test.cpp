@@ -13,13 +13,12 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-
-#include "platform/ohos/rs_node_stats.h"
-
 #include <chrono>
+#include <gtest/gtest.h>
 #include <sys/time.h>
 #include <unistd.h>
+
+#include "platform/ohos/rs_node_stats.h"
 
 using namespace testing;
 using namespace testing::ext;

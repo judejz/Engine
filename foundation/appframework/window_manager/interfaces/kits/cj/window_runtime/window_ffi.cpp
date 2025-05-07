@@ -28,7 +28,8 @@ extern "C" {
 const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 
 // [TODO]
-// RetDataI64 FfiOHOSCreateWindow(char* name, uint32_t windowType, OHOS::AbilityRuntime::Context* context,
+// RetDataI64 FfiOHOSCreateWindow(char* name, uint32_t windowType,
+// OHOS::AbilityRuntime::Context* context,
 //     int64_t displayId, int64_t parentId)
 // {
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] CreateWindow start");
@@ -77,8 +78,8 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] Hide start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->Hide();
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] Hide success");
@@ -90,8 +91,8 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] HideWithAnimation start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->HideWithAnimation();
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] HideWithAnimation success");
@@ -103,8 +104,8 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] ShowWindow start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->ShowWindow();
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] ShowWindow success");
@@ -116,8 +117,8 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] ShowWithAnimation start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->ShowWithAnimation();
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] ShowWithAnimation success");
@@ -129,8 +130,8 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] DestroyWindow start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->DestroyWindow();
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] DestroyWindow success");
@@ -142,8 +143,8 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] MoveWindowTo start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->MoveWindowTo(x, y);
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] MoveWindowTo success");
@@ -155,8 +156,8 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] Resize start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->Resize(width, height);
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] Resize success");
@@ -168,40 +169,41 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowMode start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetWindowMode(mode);
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowMode success");
 //     return res;
 // }
 
-// CWindowProperties FfiOHOSWindowGetWindowProperties(int64_t id, int32_t* errCode)
+// CWindowProperties FfiOHOSWindowGetWindowProperties(int64_t id, int32_t*
+// errCode)
 // {
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] GetWindowProperties start");
 //     CWindowProperties res;
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         *errCode = WM_ERROR_STATE_ABNORMALLY;
-//         return res;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); *errCode = WM_ERROR_STATE_ABNORMALLY; return res;
 //     }
 //     res = instance->GetWindowProperties(errCode);
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] GetWindowProperties success");
 //     return res;
 // }
 
-// int32_t FfiOHOSWindowSetWindowLayoutFullScreen(int64_t id, bool isLayoutFullScreen)
+// int32_t FfiOHOSWindowSetWindowLayoutFullScreen(int64_t id, bool
+// isLayoutFullScreen)
 // {
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowLayoutFullScreen start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetWindowLayoutFullScreen(isLayoutFullScreen);
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowLayoutFullScreen success");
-//     return res;
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowLayoutFullScreen
+//     success"); return res;
 // }
 
 // int32_t FfiOHOSSetWindowBackgroundColor(int64_t id, const char* color)
@@ -209,12 +211,12 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowBackgroundColor start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t ret = instance->SetWindowBackgroundColor(color);
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowBackgroundColor success");
-//     return ret;
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowBackgroundColor
+//     success"); return ret;
 // }
 
 // int32_t FfiOHOSWindowSetWindowBrightness(int64_t id, float brightness)
@@ -222,8 +224,8 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowBrightness start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetWindowBrightness(brightness);
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowBrightness success");
@@ -235,8 +237,8 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowFocusable start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetWindowFocusable(focusable);
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowFocusable success");
@@ -248,8 +250,8 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowKeepScreenOn start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetWindowKeepScreenOn(keepScreenOn);
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowKeepScreenOn success");
@@ -261,8 +263,8 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowPrivacyMode start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetWindowPrivacyMode(isPrivacyMode);
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowPrivacyMode success");
@@ -274,8 +276,8 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowTouchable start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetWindowTouchable(touchable);
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowTouchable success");
@@ -287,8 +289,8 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetForbidSplitMove start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         return WM_ERROR_STATE_ABNORMALLY;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetForbidSplitMove(isForbidSplitMove);
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetForbidSplitMove success");
@@ -301,13 +303,12 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     bool res = false;
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         *errCode = WM_ERROR_STATE_ABNORMALLY;
-//         return res;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); *errCode = WM_ERROR_STATE_ABNORMALLY; return res;
 //     }
 //     res = instance->IsWindowSupportWideGamut(errCode);
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] IsWindowSupportWideGamut success");
-//     return res;
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] IsWindowSupportWideGamut
+//     success"); return res;
 // }
 
 // bool FfiOHOSWindowIsWindowShowing(int64_t id, int32_t* errCode)
@@ -316,9 +317,8 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     bool res = false;
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
 //     if (instance == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}" PRId64, id);
-//         *errCode = WM_ERROR_STATE_ABNORMALLY;
-//         return res;
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] instance not exist %{public}"
+//         PRId64, id); *errCode = WM_ERROR_STATE_ABNORMALLY; return res;
 //     }
 //     res = instance->IsWindowShowing(errCode);
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] IsWindowShowing success");
@@ -336,180 +336,196 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 
 // int32_t FFiOHOSWindowToggleShownStateForAllAppWindows()
 // {
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowToggleShownStateForAllAppWindows start");
-//     WmErrorCode ret = WM_JS_TO_ERROR_CODE_MAP.at(
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window]
+//     FFiOHOSWindowToggleShownStateForAllAppWindows start"); WmErrorCode ret =
+//     WM_JS_TO_ERROR_CODE_MAP.at(
 //         SingletonContainer::Get<WindowManager>().ToggleShownStateForAllAppWindows());
 //     if (ret != WmErrorCode::WM_OK) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowToggleShownStateForAllAppWindows error %{public}d", ret);
-//         return static_cast<int32_t>(ret);
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window]
+//         FFiOHOSWindowToggleShownStateForAllAppWindows error %{public}d",
+//         ret); return static_cast<int32_t>(ret);
 //     }
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowToggleShownStateForAllAppWindows success");
-//     return SUCCESS_CODE;
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window]
+//     FFiOHOSWindowToggleShownStateForAllAppWindows success"); return
+//     SUCCESS_CODE;
 // }
 
 // int32_t FFiOHOSWindowSetGestureNavigationEnabled(bool enable)
 // {
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetGestureNavigationEnabled start");
-//     WmErrorCode ret = WM_JS_TO_ERROR_CODE_MAP.at(
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window]
+//     FFiOHOSWindowSetGestureNavigationEnabled start"); WmErrorCode ret =
+//     WM_JS_TO_ERROR_CODE_MAP.at(
 //         SingletonContainer::Get<WindowManager>().SetGestureNavigaionEnabled(enable));
 //     if (ret != WmErrorCode::WM_OK) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetGestureNavigationEnabled error %{public}d", ret);
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[Window]
+//         FFiOHOSWindowSetGestureNavigationEnabled error %{public}d", ret);
 //         return static_cast<int32_t>(ret);
 //     }
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetGestureNavigationEnabled success");
-//     return SUCCESS_CODE;
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window]
+//     FFiOHOSWindowSetGestureNavigationEnabled success"); return SUCCESS_CODE;
 // }
 
 // int32_t FFiOHOSWindowSetWaterMarkImage(int64_t pixelMapId, bool enable)
 // {
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetWaterMarkImage start");
-//     auto pixelMapImpl = FFIData::GetData<PixelMapImpl>(pixelMapId);
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetWaterMarkImage
+//     start"); auto pixelMapImpl = FFIData::GetData<PixelMapImpl>(pixelMapId);
 //     if (pixelMapImpl == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     auto pixelMap = pixelMapImpl->GetRealPixelMap();
 //     RSInterfaces::GetInstance().ShowWatermark(pixelMap, enable);
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetWaterMarkImage success");
-//     return SUCCESS_CODE;
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetWaterMarkImage
+//     success"); return SUCCESS_CODE;
 // }
 
 // int32_t FFiOHOSWindowSetBackdropBlurStyle(int64_t id, uint32_t blurStyle)
 // {
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetBackdropBlurStyle start");
-//     auto instance = FFIData::GetData<CJWindowImpl>(id);
-//     if (instance == nullptr) {
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetBackdropBlurStyle
+//     start"); auto instance = FFIData::GetData<CJWindowImpl>(id); if (instance
+//     == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetBackdropBlurStyle(blurStyle);
 //     if (res == SUCCESS_CODE) {
-//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetBackdropBlurStyle success");
+//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window]
+//         FFiOHOSWindowSetBackdropBlurStyle success");
 //     }
 //     return res;
 // }
 
-// int32_t FFiOHOSWindowSetPreferredOrientation(int64_t id, uint32_t orientation)
+// int32_t FFiOHOSWindowSetPreferredOrientation(int64_t id, uint32_t
+// orientation)
 // {
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetPreferredOrientation start");
-//     auto instance = FFIData::GetData<CJWindowImpl>(id);
-//     if (instance == nullptr) {
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window]
+//     FFiOHOSWindowSetPreferredOrientation start"); auto instance =
+//     FFIData::GetData<CJWindowImpl>(id); if (instance == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetPreferredOrientation(orientation);
 //     if (res == SUCCESS_CODE) {
-//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetPreferredOrientation success");
+//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window]
+//         FFiOHOSWindowSetPreferredOrientation success");
 //     }
 //     return res;
 // }
 
-// int32_t FFiOHOSWindowGetWindowAvoidArea(int64_t id, uint32_t areaType,  OHOS::Rosen::CAvoidArea *retPtr)
+// int32_t FFiOHOSWindowGetWindowAvoidArea(int64_t id, uint32_t areaType,
+// OHOS::Rosen::CAvoidArea *retPtr)
 // {
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowGetWindowAvoidArea start");
-//     auto instance = FFIData::GetData<CJWindowImpl>(id);
-//     if (instance == nullptr) {
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowGetWindowAvoidArea
+//     start"); auto instance = FFIData::GetData<CJWindowImpl>(id); if (instance
+//     == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->GetWindowAvoidArea(areaType, retPtr);
 //     if (res == SUCCESS_CODE) {
-//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowGetWindowAvoidArea success");
+//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window]
+//         FFiOHOSWindowGetWindowAvoidArea success");
 //     }
 //     return res;
 // }
 
 // int32_t FFiOHOSWindowSetWaterMarkFlag(int64_t id, bool enable)
 // {
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetWaterMarkFlag start");
-//     auto instance = FFIData::GetData<CJWindowImpl>(id);
-//     if (instance == nullptr) {
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetWaterMarkFlag
+//     start"); auto instance = FFIData::GetData<CJWindowImpl>(id); if (instance
+//     == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetWaterMarkFlag(enable);
 //     if (res == SUCCESS_CODE) {
-//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetWaterMarkFlag success");
+//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetWaterMarkFlag
+//         success");
 //     }
 //     return res;
 // }
 
 // int32_t FFiOHOSWindowSetAspectRatio(int64_t id, double ratio)
 // {
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetAspectRatio start");
-//     auto instance = FFIData::GetData<CJWindowImpl>(id);
-//     if (instance == nullptr) {
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetAspectRatio
+//     start"); auto instance = FFIData::GetData<CJWindowImpl>(id); if (instance
+//     == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetAspectRatio(ratio);
 //     if (res == SUCCESS_CODE) {
-//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetAspectRatio success");
+//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetAspectRatio
+//         success");
 //     }
 //     return res;
 // }
 
 // int32_t FFiOHOSWindowSetShadowRadius(int64_t id, double radius)
 // {
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowRadius start");
-//     auto instance = FFIData::GetData<CJWindowImpl>(id);
-//     if (instance == nullptr) {
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowRadius
+//     start"); auto instance = FFIData::GetData<CJWindowImpl>(id); if (instance
+//     == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetShadowRadius(radius);
 //     if (res == SUCCESS_CODE) {
-//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowRadius success");
+//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowRadius
+//         success");
 //     }
 //     return res;
 // }
 
 // int32_t FFiOHOSWindowSetShadowColor(int64_t id, char* color)
 // {
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowColor start");
-//     std::string windowColor = color;
-//     auto instance = FFIData::GetData<CJWindowImpl>(id);
-//     if (instance == nullptr) {
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowColor
+//     start"); std::string windowColor = color; auto instance =
+//     FFIData::GetData<CJWindowImpl>(id); if (instance == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetShadowColor(windowColor);
 //     if (res == SUCCESS_CODE) {
-//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowColor success");
+//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowColor
+//         success");
 //     }
 //     return res;
 // }
 
 // int32_t FFiOHOSWindowSetShadowOffsetX(int64_t id, double offsetX)
 // {
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowOffsetX start");
-//     auto instance = FFIData::GetData<CJWindowImpl>(id);
-//     if (instance == nullptr) {
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowOffsetX
+//     start"); auto instance = FFIData::GetData<CJWindowImpl>(id); if (instance
+//     == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetShadowOffsetX(offsetX);
 //     if (res == SUCCESS_CODE) {
-//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowOffsetX success");
+//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowOffsetX
+//         success");
 //     }
 //     return res;
 // }
 
 // int32_t FFiOHOSWindowSetShadowOffsetY(int64_t id, double offsetY)
 // {
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowOffsetY start");
-//     auto instance = FFIData::GetData<CJWindowImpl>(id);
-//     if (instance == nullptr) {
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowOffsetY
+//     start"); auto instance = FFIData::GetData<CJWindowImpl>(id); if (instance
+//     == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetShadowOffsetY(offsetY);
 //     if (res == SUCCESS_CODE) {
-//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowOffsetY success");
+//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetShadowOffsetY
+//         success");
 //     }
 //     return res;
 // }
 
 // int32_t FFiOHOSWindowSetBackdropBlur(int64_t id, double radius)
 // {
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetBackdropBlur start");
-//     auto instance = FFIData::GetData<CJWindowImpl>(id);
-//     if (instance == nullptr) {
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetBackdropBlur
+//     start"); auto instance = FFIData::GetData<CJWindowImpl>(id); if (instance
+//     == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->SetBackdropBlur(radius);
 //     if (res == SUCCESS_CODE) {
-//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetBackdropBlur success");
+//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetBackdropBlur
+//         success");
 //     }
 //     return res;
 // }
@@ -523,21 +539,23 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     }
 //     int32_t res = instance->SetBlur(radius);
 //     if (res == SUCCESS_CODE) {
-//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetBlur success");
+//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowSetBlur
+//         success");
 //     }
 //     return res;
 // }
 
 // int32_t FFiOHOSWindowResetAspectRatio(int64_t id)
 // {
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowResetAspectRatio start");
-//     auto instance = FFIData::GetData<CJWindowImpl>(id);
-//     if (instance == nullptr) {
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowResetAspectRatio
+//     start"); auto instance = FFIData::GetData<CJWindowImpl>(id); if (instance
+//     == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     int32_t res = instance->ResetAspectRatio();
 //     if (res == SUCCESS_CODE) {
-//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowResetAspectRatio success");
+//         TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowResetAspectRatio
+//         success");
 //     }
 //     return res;
 // }
@@ -650,7 +668,8 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //         *errCode = WM_ERROR_STATE_ABNORMALLY;
 //         return 0;
 //     }
-//     int32_t res = static_cast<int32_t>(instance->GetWindowColorSpace(errCode));
+//     int32_t res =
+//     static_cast<int32_t>(instance->GetWindowColorSpace(errCode));
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] GetWindowColorSpace success");
 //     return res;
 // }
@@ -686,12 +705,13 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     if (instance == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
-//     int32_t res = instance->Rotate(window.x, window.y, window.z, window.pivotX, window.pivotY);
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] Rotate success");
-//     return res;
+//     int32_t res = instance->Rotate(window.x, window.y, window.z,
+//     window.pivotX, window.pivotY); TLOGI(WmsLogTag::WMS_DIALOG, "[Window]
+//     Rotate success"); return res;
 // }
 
-// int32_t FFiOHOSWindowScale(int64_t id, double x, double y, double pivotX, double pivotY)
+// int32_t FFiOHOSWindowScale(int64_t id, double x, double y, double pivotX,
+// double pivotY)
 // {
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] Scale start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
@@ -743,16 +763,17 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     if (instance == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
-//     int32_t res = instance->SetWindowSystemBarEnable(arr.head, (uint32_t)arr.size);
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowSystemBarEnable success");
-//     return res;
+//     int32_t res = instance->SetWindowSystemBarEnable(arr.head,
+//     (uint32_t)arr.size); TLOGI(WmsLogTag::WMS_DIALOG, "[Window]
+//     SetWindowSystemBarEnable success"); return res;
 // }
 
-// int32_t FFiOHOSWindowSetWindowSystemBarProperties(int64_t id, CJBarProperties properties)
+// int32_t FFiOHOSWindowSetWindowSystemBarProperties(int64_t id, CJBarProperties
+// properties)
 // {
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowSystemBarProperties start");
-//     auto instance = FFIData::GetData<CJWindowImpl>(id);
-//     if (instance == nullptr) {
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowSystemBarProperties
+//     start"); auto instance = FFIData::GetData<CJWindowImpl>(id); if (instance
+//     == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
 //     CBarProperties cProperties;
@@ -760,11 +781,13 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     cProperties.isStatusBarLightIcon = properties.isStatusBarLightIcon;
 //     cProperties.statusBarContentColor = properties.statusBarContentColor;
 //     cProperties.navigationBarColor = properties.navigationBarColor;
-//     cProperties.navigationBarContentColor = properties.navigationBarContentColor;
-//     cProperties.isNavigationBarLightIcon = properties.isNavigationBarLightIcon;
-//     int32_t res = instance->SetWindowSystemBarProperties(cProperties);
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowSystemBarProperties success");
-//     return res;
+//     cProperties.navigationBarContentColor =
+//     properties.navigationBarContentColor;
+//     cProperties.isNavigationBarLightIcon =
+//     properties.isNavigationBarLightIcon; int32_t res =
+//     instance->SetWindowSystemBarProperties(cProperties);
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowSystemBarProperties
+//     success"); return res;
 // }
 
 // int32_t FfiOHOSOnKeyboardHeightChange(int64_t id, int64_t callbackId)
@@ -774,9 +797,9 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     if (instance == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
-//     int32_t ret = instance->OnRegisterWindowCallback("keyboardHeightChange", callbackId);
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] OnKeyboardHeightChange success");
-//     return ret;
+//     int32_t ret = instance->OnRegisterWindowCallback("keyboardHeightChange",
+//     callbackId); TLOGI(WmsLogTag::WMS_DIALOG, "[Window]
+//     OnKeyboardHeightChange success"); return ret;
 // }
 
 // int32_t FfiOHOSOffKeyboardHeightChange(int64_t id)
@@ -786,25 +809,25 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     if (instance == nullptr) {
 //         return WM_ERROR_STATE_ABNORMALLY;
 //     }
-//     int32_t ret = instance->UnregisterWindowCallback("keyboardHeightChange", (-1));
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] OffKeyboardHeightChange success");
-//     return ret;
+//     int32_t ret = instance->UnregisterWindowCallback("keyboardHeightChange",
+//     (-1)); TLOGI(WmsLogTag::WMS_DIALOG, "[Window] OffKeyboardHeightChange
+//     success"); return ret;
 // }
 
 // WindowStage
-RetDataI64 FfiOHOSBindWindowStage(int64_t windowStageImplPtr)
-{
-    WLOGI("WmsLogTag::WMS_DIALOG, [FfiOHOSBindWindowStage] bind to created WindowStage");
-    RetDataI64 ret;
-    auto actualWs = reinterpret_cast<CJWindowStageImpl*>(windowStageImplPtr);
-    if (actualWs == nullptr) {
-        WLOGI("WmsLogTag::WMS_DIALOG, [FfiOHOSBindWindowStage] Bind null obj");
-        ret.code = static_cast<int32_t>(WMError::WM_ERROR_NULLPTR);
-        return ret;
-    }
-    ret.code = static_cast<int32_t>(WMError::WM_OK);
-    ret.data = actualWs->GetID();
+RetDataI64 FfiOHOSBindWindowStage(int64_t windowStageImplPtr) {
+  WLOGI("WmsLogTag::WMS_DIALOG, [FfiOHOSBindWindowStage] bind to created "
+        "WindowStage");
+  RetDataI64 ret;
+  auto actualWs = reinterpret_cast<CJWindowStageImpl *>(windowStageImplPtr);
+  if (actualWs == nullptr) {
+    WLOGI("WmsLogTag::WMS_DIALOG, [FfiOHOSBindWindowStage] Bind null obj");
+    ret.code = static_cast<int32_t>(WMError::WM_ERROR_NULLPTR);
     return ret;
+  }
+  ret.code = static_cast<int32_t>(WMError::WM_OK);
+  ret.data = actualWs->GetID();
+  return ret;
 }
 
 // [TODO]
@@ -846,16 +869,15 @@ RetDataI64 FfiOHOSBindWindowStage(int64_t windowStageImplPtr)
 //     return ret;
 // }
 
-int32_t FfiOHOSLoadContent(int64_t id, char* path)
-{
-    WLOGI("WmsLogTag::WMS_DIALOG, [FfiOHOSLoadContent] loadContent start");
-    std::string url = path;
-    std::string storageJson = " ";
-    auto instance = FFIData::GetData<CJWindowStageImpl>(id);
-    if (instance == nullptr) {
-        return WM_ERROR_STATE_ABNORMALLY;
-    }
-    return instance->OnLoadContent(url, storageJson, false);
+int32_t FfiOHOSLoadContent(int64_t id, char *path) {
+  WLOGI("WmsLogTag::WMS_DIALOG, [FfiOHOSLoadContent] loadContent start");
+  std::string url = path;
+  std::string storageJson = " ";
+  auto instance = FFIData::GetData<CJWindowStageImpl>(id);
+  if (instance == nullptr) {
+    return WM_ERROR_STATE_ABNORMALLY;
+  }
+  return instance->OnLoadContent(url, storageJson, false);
 }
 
 // [TODO]

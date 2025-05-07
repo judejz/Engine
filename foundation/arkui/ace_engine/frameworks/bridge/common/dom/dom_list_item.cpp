@@ -161,18 +161,20 @@ bool DOMListItem::SetSpecializedStyle(const std::pair<std::string, std::string>&
 {
     static const LinearMapNode<void (*)(const std::string&, DOMListItem&)> listItemStyleOperators[] = {
         { DOM_ALIGN_ITEMS, [](const std::string& val,
-                           DOMListItem& listItem) { listItem.flexCrossAlign_ = ConvertStrToFlexAlign(val); } },
-        { DOM_ALIGN_SELF, [](const std::string& val,
-                         DOMListItem& listItem) { listItem.alignSelf_ = ConvertStrToFlexAlign(val); } },
+                               DOMListItem& listItem) { listItem.flexCrossAlign_ = ConvertStrToFlexAlign(val); } },
+        { DOM_ALIGN_SELF,
+            [](const std::string& val, DOMListItem& listItem) { listItem.alignSelf_ = ConvertStrToFlexAlign(val); } },
         { DOM_LISTITEM_CLICK_COLOR,
             [](const std::string& val, DOMListItem& listItem) { listItem.clickColor_ = listItem.ParseColor(val); } },
-        { DOM_FLEX_DIRECTION, [](const std::string& val,
-                              DOMListItem& listItem) { listItem.flexDirection_ = ConvertStrToFlexDirection(val); } },
+        { DOM_FLEX_DIRECTION,
+            [](const std::string& val, DOMListItem& listItem) {
+                listItem.flexDirection_ = ConvertStrToFlexDirection(val);
+            } },
         { DOM_JUSTIFY_CONTENT, [](const std::string& val,
-                               DOMListItem& listItem) { listItem.flexMainAlign_ = ConvertStrToFlexAlign(val); } },
+                                   DOMListItem& listItem) { listItem.flexMainAlign_ = ConvertStrToFlexAlign(val); } },
     };
-    auto operatorIter = BinarySearchFindIndex(listItemStyleOperators,
-        ArraySize(listItemStyleOperators), style.first.c_str());
+    auto operatorIter =
+        BinarySearchFindIndex(listItemStyleOperators, ArraySize(listItemStyleOperators), style.first.c_str());
     if (operatorIter != -1) {
         listItemStyleOperators[operatorIter].value(style.second, *this);
         return true;
@@ -204,8 +206,8 @@ bool DOMListItem::SetSpecializedStyle(const std::pair<std::string, std::string>&
             } },
     };
     // The radius still needs to be set to the radius of the box component, so return false.
-    auto radiusIter = BinarySearchFindIndex(listItemRadiusStyleOperators,
-        ArraySize(listItemRadiusStyleOperators), style.first.c_str());
+    auto radiusIter = BinarySearchFindIndex(
+        listItemRadiusStyleOperators, ArraySize(listItemRadiusStyleOperators), style.first.c_str());
     if (radiusIter != -1) {
         listItemRadiusStyleOperators[radiusIter].value(style.second, *this);
         return false;

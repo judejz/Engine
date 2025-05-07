@@ -22,7 +22,7 @@ namespace OHOS::Ace::NG {
 namespace {
 const std::vector<Axis> AXIS = { Axis::VERTICAL, Axis::HORIZONTAL, Axis::NONE };
 const std::vector<DisplayMode> DISPLAY_MODE = { DisplayMode::OFF, DisplayMode::AUTO, DisplayMode::ON };
-}
+} // namespace
 RefPtr<ScrollProxy> ScrollBarModelNG::GetScrollBarProxy(const RefPtr<ScrollProxy>& scrollProxy)
 {
     auto proxy = AceType::DynamicCast<NG::ScrollBarProxy>(scrollProxy);
@@ -33,8 +33,8 @@ RefPtr<ScrollProxy> ScrollBarModelNG::GetScrollBarProxy(const RefPtr<ScrollProxy
     return proxy;
 }
 
-void ScrollBarModelNG::Create(const RefPtr<ScrollProxy>& proxy, bool infoflag, bool proxyFlag,
-    int directionValue, int stateValue)
+void ScrollBarModelNG::Create(
+    const RefPtr<ScrollProxy>& proxy, bool infoflag, bool proxyFlag, int directionValue, int stateValue)
 {
     CHECK_NULL_VOID(proxy);
     auto* stack = ViewStackProcessor::GetInstance();

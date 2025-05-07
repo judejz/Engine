@@ -37,84 +37,84 @@ namespace Plugins {
  * @version 1.0
  */
 enum class SourceType : int32_t {
-    /** Local file path or network address */
-    SOURCE_TYPE_URI = 0,
-    /** Local file descriptor */
-    SOURCE_TYPE_FD,
-    /** Stream data */
-    SOURCE_TYPE_STREAM,
+  /** Local file path or network address */
+  SOURCE_TYPE_URI = 0,
+  /** Local file descriptor */
+  SOURCE_TYPE_FD,
+  /** Stream data */
+  SOURCE_TYPE_STREAM,
 };
 
 typedef struct PlayStrategy {
-    uint32_t width;
-    uint32_t height;
-    uint32_t duration;
-    bool preferHDR;
+  uint32_t width;
+  uint32_t height;
+  uint32_t duration;
+  bool preferHDR;
 } PlayStrategy;
 
 class AVMimeTypes {
 public:
-    static constexpr std::string_view APPLICATION_M3U8 = "application/m3u8";
+  static constexpr std::string_view APPLICATION_M3U8 = "application/m3u8";
 };
 
 typedef struct DownloadInfo {
-    int32_t avgDownloadRate {0};
-    int32_t avgDownloadSpeed {0};
-    uint64_t totalDownLoadBits {0};
-    bool isTimeOut {false};
+  int32_t avgDownloadRate{0};
+  int32_t avgDownloadSpeed{0};
+  uint64_t totalDownLoadBits{0};
+  bool isTimeOut{false};
 } DownloadInfo;
 
 typedef struct PlaybackInfo {
-    std::string serverIpAddress {};
-    int64_t averageDownloadRate = 0;
-    int64_t downloadRate = 0;
-    bool isDownloading = false;
-    int64_t bufferDuration = 0;
+  std::string serverIpAddress{};
+  int64_t averageDownloadRate = 0;
+  int64_t downloadRate = 0;
+  bool isDownloading = false;
+  int64_t bufferDuration = 0;
 } PlaybackInfo;
 
 class MediaSource {
 public:
-    /// Construct an a specified URI.
-    explicit MediaSource(std::string uri);
+  /// Construct an a specified URI.
+  explicit MediaSource(std::string uri);
 
 #ifndef OHOS_LITE
-    explicit MediaSource(std::shared_ptr<IMediaDataSource> dataSrc);
+  explicit MediaSource(std::shared_ptr<IMediaDataSource> dataSrc);
 #endif
 
-    MediaSource(std::string uri, std::map<std::string, std::string> header);
+  MediaSource(std::string uri, std::map<std::string, std::string> header);
 
-    /// Destructor
-    virtual ~MediaSource() = default;
+  /// Destructor
+  virtual ~MediaSource() = default;
 
-    /// Obtains the source type.
-    SourceType GetSourceType() const;
+  /// Obtains the source type.
+  SourceType GetSourceType() const;
 
-    /// Obtains the media source URI.
-    const std::string &GetSourceUri() const;
+  /// Obtains the media source URI.
+  const std::string &GetSourceUri() const;
 
-    const std::map<std::string, std::string> &GetSourceHeader() const;
+  const std::map<std::string, std::string> &GetSourceHeader() const;
 
-    void SetPlayStrategy(const std::shared_ptr<PlayStrategy>& playStrategy);
+  void SetPlayStrategy(const std::shared_ptr<PlayStrategy> &playStrategy);
 
-    std::shared_ptr<PlayStrategy> GetPlayStrategy() const;
+  std::shared_ptr<PlayStrategy> GetPlayStrategy() const;
 
-    void SetMimeType(const std::string& mimeType);
+  void SetMimeType(const std::string &mimeType);
 
-    std::string GetMimeType() const;
+  std::string GetMimeType() const;
 
-    //std::shared_ptr<DataConsumer> GetDataConsumer() const;
+  // std::shared_ptr<DataConsumer> GetDataConsumer() const;
 #ifndef OHOS_LITE
-    std::shared_ptr<IMediaDataSource> GetDataSrc() const;
+  std::shared_ptr<IMediaDataSource> GetDataSrc() const;
 #endif
 private:
-    std::string uri_ {};
-    std::string mimeType_ {};
-    SourceType type_ {};
-    std::map<std::string, std::string> header_ {};
-    std::shared_ptr<PlayStrategy> playStrategy_ {};
-    //std::shared_ptr<DataConsumer> dataConsumer_ {};
+  std::string uri_{};
+  std::string mimeType_{};
+  SourceType type_{};
+  std::map<std::string, std::string> header_{};
+  std::shared_ptr<PlayStrategy> playStrategy_{};
+  // std::shared_ptr<DataConsumer> dataConsumer_ {};
 #ifndef OHOS_LITE
-    std::shared_ptr<IMediaDataSource> dataSrc_ {};
+  std::shared_ptr<IMediaDataSource> dataSrc_{};
 #endif
 };
 } // namespace Plugins

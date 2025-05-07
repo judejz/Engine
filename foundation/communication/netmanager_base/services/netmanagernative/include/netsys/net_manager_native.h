@@ -26,12 +26,12 @@
 #include "firewall_manager.h"
 #include "interface_manager.h"
 #include "interface_type.h"
+#include "net_all_capabilities.h"
 #include "route_manager.h"
-#include "vnic_manager.h"
 #include "route_type.h"
 #include "sharing_manager.h"
 #include "uid_range.h"
-#include "net_all_capabilities.h"
+#include "vnic_manager.h"
 
 namespace OHOS {
 namespace nmd {
@@ -149,6 +149,7 @@ public:
     int32_t DeleteNetworkAccessPolicy(uint32_t uid);
     int32_t NotifyNetBearerTypeChange(std::set<NetBearType> bearerTypes);
     int32_t ClearFirewallAllRules();
+
 private:
     std::shared_ptr<BandwidthManager> bandwidthManager_ = nullptr;
     std::shared_ptr<ConnManager> connManager_ = nullptr;

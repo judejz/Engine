@@ -16,38 +16,38 @@
 #ifndef IMAGE_CODEC_STATE_H
 #define IMAGE_CODEC_STATE_H
 
+#include "msg_handle_loop.h"
 #include <memory>
 #include <string>
 #include <utility>
-#include "msg_handle_loop.h"
 
 namespace OHOS::ImagePlugin {
 class State {
 public:
-    explicit State(std::string stateName) : stateName_(std::move(stateName)) {}
-    const std::string GetName() const { return stateName_; }
+  explicit State(std::string stateName) : stateName_(std::move(stateName)) {}
+  const std::string GetName() const { return stateName_; }
 
 protected:
-    virtual ~State() = default;
-    virtual void OnStateEntered() {};
-    virtual void OnStateExited() {};
-    virtual void OnMsgReceived(const MsgInfo &info) = 0;
+  virtual ~State() = default;
+  virtual void OnStateEntered(){};
+  virtual void OnStateExited(){};
+  virtual void OnMsgReceived(const MsgInfo &info) = 0;
 
-    friend class StateMachine;
+  friend class StateMachine;
 
-    std::string stateName_;
+  std::string stateName_;
 };
 
 class StateMachine : public MsgHandleLoop {
 public:
-    StateMachine() = default;
+  StateMachine() = default;
 
 protected:
-    virtual ~StateMachine() = default;
-    void ChangeStateTo(const std::shared_ptr<State> &targetState);
-    void OnMsgReceived(const MsgInfo &info) override;
+  virtual ~StateMachine() = default;
+  void ChangeStateTo(const std::shared_ptr<State> &targetState);
+  void OnMsgReceived(const MsgInfo &info) override;
 
-    std::shared_ptr<State> currState_;
+  std::shared_ptr<State> currState_;
 };
 } // namespace OHOS::ImagePlugin
 #endif // IMAGE_CODEC_STATE_H

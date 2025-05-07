@@ -19,24 +19,21 @@
 #include <string>
 
 namespace OHOS::ImagePlugin {
-enum class UserColorFormat {
-    YUV = 1,
-    RGB = 2
-};
+enum class UserColorFormat { YUV = 1, RGB = 2 };
 
 struct CommandOpt {
-    uint32_t width = 0;
-    uint32_t height = 0;
-    UserColorFormat colorFmt = UserColorFormat::YUV;
-    uint32_t sampleSize = 1;
-    std::string inputFile;
-    std::string outputPath = "/storage/media/100/local/files/jpegdecdump";
+  uint32_t width = 0;
+  uint32_t height = 0;
+  UserColorFormat colorFmt = UserColorFormat::YUV;
+  uint32_t sampleSize = 1;
+  std::string inputFile;
+  std::string outputPath = "/storage/media/100/local/files/jpegdecdump";
 
-    void Print() const;
+  void Print() const;
 };
 
 CommandOpt Parse(int argc, char *argv[]);
 void ShowUsage();
-} // OHOS::ImagePlugin
+} // namespace OHOS::ImagePlugin
 
 #endif // JPEG_COMMAND_PARSER_H

@@ -16,47 +16,42 @@
 #ifndef OHOS_DRM_COMMON_NAPI_H
 #define OHOS_DRM_COMMON_NAPI_H
 
-#include <iostream>
-#include <string>
-#include <map>
-#include <refbase.h>
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 #include "napi/native_node_api.h"
+#include <iostream>
+#include <map>
+#include <refbase.h>
+#include <string>
 
 namespace OHOS {
 namespace DrmStandard {
 class CallBackPair : public RefBase {
 public:
-    CallBackPair(napi_env env, napi_ref callback) : env_(env), callback_(callback) {}
+  CallBackPair(napi_env env, napi_ref callback)
+      : env_(env), callback_(callback) {}
 
-    ~CallBackPair()
-    {
-        if (env_ != nullptr && callback_ != nullptr) {
-            (void)napi_delete_reference(env_, callback_);
-        }
+  ~CallBackPair() {
+    if (env_ != nullptr && callback_ != nullptr) {
+      (void)napi_delete_reference(env_, callback_);
     }
+  }
 
-    napi_env GetEnv()
-    {
-        return env_;
-    }
+  napi_env GetEnv() { return env_; }
 
-    napi_ref GetCallback()
-    {
-        return callback_;
-    }
+  napi_ref GetCallback() { return callback_; }
 
 private:
-    napi_env env_;
-    napi_ref callback_;
+  napi_env env_;
+  napi_ref callback_;
 };
 
 class NapiDrmError {
 public:
-    static napi_status ThrowError(napi_env env, const char *napiMessage, int32_t napiCode);
-    static void ThrowError(napi_env env, int32_t code);
-    static std::string GetMessageByCode(int32_t &code);
+  static napi_status ThrowError(napi_env env, const char *napiMessage,
+                                int32_t napiCode);
+  static void ThrowError(napi_env env, int32_t code);
+  static std::string GetMessageByCode(int32_t &code);
 };
 } // namespace DrmStandard
 } // namespace OHOS

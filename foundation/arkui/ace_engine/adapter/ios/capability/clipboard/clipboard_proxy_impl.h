@@ -27,8 +27,8 @@ public:
     ~ClipboardProxyImpl() = default;
 
     RefPtr<Clipboard> GetClipboard(const RefPtr<TaskExecutor>& taskEexcutor) const override;
-private:
 
+private:
     ACE_DISALLOW_COPY_AND_MOVE(ClipboardProxyImpl);
 };
 

@@ -51,7 +51,7 @@ public:
     NativeAsyncWork(NativeEngine* engine,
                     NativeAsyncExecuteCallback execute,
                     NativeAsyncCompleteCallback complete,
-                    const std::string &asyncResourceName,
+                    const std::string& asyncResourceName,
                     void* data);
 
     virtual ~NativeAsyncWork();

@@ -20,6 +20,7 @@
 #include <securec.h>
 
 #include "get_object.h"
+
 #include "draw/surface.h"
 
 namespace OHOS {
@@ -155,7 +156,7 @@ bool SurfaceFuzzTest003(const uint8_t* data, size_t size)
     size_t rowBytes = GetObject<size_t>();
     std::shared_ptr<Surface> surfaceOne = Surface::MakeRasterDirect(imageInfo, pixels, rowBytes);
     if (pixels != nullptr) {
-        delete[]  pixels;
+        delete[] pixels;
         pixels = nullptr;
     }
     return true;

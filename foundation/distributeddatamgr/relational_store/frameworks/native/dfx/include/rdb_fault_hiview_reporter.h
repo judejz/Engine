@@ -16,40 +16,40 @@
 #ifndef DISTRIBUTEDDATAMGR_RDB_FAULT_HIVIEW_REPORTER_H
 #define DISTRIBUTEDDATAMGR_RDB_FAULT_HIVIEW_REPORTER_H
 
-#include <sys/stat.h>
 #include <ctime>
 #include <string>
+#include <sys/stat.h>
 
 #include "rdb_store_config.h"
 
 namespace OHOS::NativeRdb {
 
 struct RdbCorruptedEvent {
-    std::string bundleName;
-    std::string moduleName;
-    std::string storeType;
-    std::string storeName;
-    uint32_t securityLevel;
-    uint32_t pathArea;
-    uint32_t encryptStatus;
-    uint32_t integrityCheck;
-    uint32_t errorCode;
-    int32_t systemErrorNo;
-    std::string appendix;
-    time_t errorOccurTime;
-    int dbFileStatRet;
-    struct stat dbFileStat;
-    int walFileStatRet;
-    struct stat walFileStat;
+  std::string bundleName;
+  std::string moduleName;
+  std::string storeType;
+  std::string storeName;
+  uint32_t securityLevel;
+  uint32_t pathArea;
+  uint32_t encryptStatus;
+  uint32_t integrityCheck;
+  uint32_t errorCode;
+  int32_t systemErrorNo;
+  std::string appendix;
+  time_t errorOccurTime;
+  int dbFileStatRet;
+  struct stat dbFileStat;
+  int walFileStatRet;
+  struct stat walFileStat;
 };
 
 class RdbFaultHiViewReporter {
 public:
-    static void ReportRdbCorruptedFault(RdbCorruptedEvent &eventInfo);
+  static void ReportRdbCorruptedFault(RdbCorruptedEvent &eventInfo);
 
 private:
-    static std::string GetFileStatInfo(const struct stat &fileStat);
-    static std::string GetDateInfo(time_t time);
+  static std::string GetFileStatInfo(const struct stat &fileStat);
+  static std::string GetDateInfo(time_t time);
 };
 } // namespace OHOS::NativeRdb
-#endif //DISTRIBUTEDDATAMGR_RDB_FAULT_HIVIEW_REPORTER_H
+#endif // DISTRIBUTEDDATAMGR_RDB_FAULT_HIVIEW_REPORTER_H

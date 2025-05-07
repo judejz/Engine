@@ -18,19 +18,14 @@
 
 using namespace DistributedDB;
 
-void KvStoreSnapshotCallback::Callback(DBStatus status, const std::vector<Entry> &entriesVec)
-{
-    this->status_ = status;
-    this->entriesVec_ = entriesVec;
-    MST_LOG("KvStoreSnapshotCallback status: %d, entriesVec.size(): %zu", status, entriesVec.size());
+void KvStoreSnapshotCallback::Callback(DBStatus status,
+                                       const std::vector<Entry> &entriesVec) {
+  this->status_ = status;
+  this->entriesVec_ = entriesVec;
+  MST_LOG("KvStoreSnapshotCallback status: %d, entriesVec.size(): %zu", status,
+          entriesVec.size());
 }
 
-DBStatus KvStoreSnapshotCallback::GetStatus()
-{
-    return status_;
-}
+DBStatus KvStoreSnapshotCallback::GetStatus() { return status_; }
 
-std::vector<Entry> KvStoreSnapshotCallback::GetEntries()
-{
-    return entriesVec_;
-}
+std::vector<Entry> KvStoreSnapshotCallback::GetEntries() { return entriesVec_; }

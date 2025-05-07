@@ -19,6 +19,7 @@
 #include "base/utils/date_util.h"
 #include "core/components/calendar/calendar_data_adapter.h"
 #include "core/components/dialog/dialog_theme.h"
+#include "core/components_ng/pattern/button/button_layout_property.h"
 #include "core/components_ng/pattern/calendar/calendar_model_ng.h"
 #include "core/components_ng/pattern/calendar/calendar_month_pattern.h"
 #include "core/components_ng/pattern/calendar_picker/calendar_dialog_view.h"
@@ -26,7 +27,6 @@
 #include "core/components_ng/pattern/dialog/dialog_layout_property.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
-#include "core/components_ng/pattern/button/button_layout_property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
@@ -407,8 +407,7 @@ void CalendarDialogPattern::InitOnKeyEvent()
             CHECK_NULL_RETURN(entryPattern, false);
             entryPattern->HandleNumberKeyEvent(event);
         }
-        if (pattern->isFocused_ && !pattern->isCalendarFirstFocused_ &&
-            pattern->focusAreaID_ == CALENDAR_NODE_INDEX) {
+        if (pattern->isFocused_ && !pattern->isCalendarFirstFocused_ && pattern->focusAreaID_ == CALENDAR_NODE_INDEX) {
             pattern->isCalendarFirstFocused_ = true;
             pattern->FocusedLastFocusedDay();
             return true;
@@ -611,8 +610,8 @@ bool CalendarDialogPattern::HandleCalendarNodeKeyEvent(const KeyEvent& event)
             break;
         }
         case KeyCode::KEY_MOVE_HOME: {
-            auto it = std::find_if(currentMonthData.days.begin(), currentMonthData.days.end(),
-                [currentMonthData](const CalendarDay& day) {
+            auto it = std::find_if(
+                currentMonthData.days.begin(), currentMonthData.days.end(), [currentMonthData](const CalendarDay& day) {
                     return day.month.year == currentMonthData.year && day.month.month == currentMonthData.month;
                 });
             if (it != currentMonthData.days.end()) {
@@ -714,11 +713,9 @@ void CalendarDialogPattern::FocusedLastFocusedDay()
     ObtainedMonth monthData;
     GetCalendarMonthData(focusedDay_.month.year, focusedDay_.month.month, monthData);
     auto isPrev = currentMonthData.year > focusedDay_.month.year ||
-        (currentMonthData.year == focusedDay_.month.year && currentMonthData.month > focusedDay_.month.month);
+                  (currentMonthData.year == focusedDay_.month.year && currentMonthData.month > focusedDay_.month.month);
     auto it = std::find_if(monthData.days.begin(), monthData.days.end(),
-        [this](CalendarDay day) {
-            return day.day == focusedDay_.day && day.month == focusedDay_.month;
-        });
+        [this](CalendarDay day) { return day.day == focusedDay_.day && day.month == focusedDay_.month; });
     if (it != monthData.days.end()) {
         focusedDay_ = *it;
         it->isKeyFocused = true;
@@ -770,9 +767,7 @@ void CalendarDialogPattern::UpdateSwiperNodeFocusedDay(const CalendarDay& focuse
     }
 
     auto it = std::find_if(targetMonthData.days.begin(), targetMonthData.days.end(),
-        [focusedDay](CalendarDay day) {
-            return day.day == focusedDay.day && day.month == focusedDay.month;
-        });
+        [focusedDay](CalendarDay day) { return day.day == focusedDay.day && day.month == focusedDay.month; });
     if (it != targetMonthData.days.end()) {
         focusedDay_ = *it;
         it->isKeyFocused = true;
@@ -811,8 +806,8 @@ void CalendarDialogPattern::PaintCurrentMonthFocusState()
     ObtainedMonth currentMonthData = calendarPattern->GetCurrentMonthData();
     for (auto& day : currentMonthData.days) {
         day.isKeyFocused = currentMonthData.year == focusedDay_.month.year &&
-            currentMonthData.month == focusedDay_.month.month &&
-            day.month == focusedDay_.month && day.day == focusedDay_.day;
+                           currentMonthData.month == focusedDay_.month.month && day.month == focusedDay_.month &&
+                           day.day == focusedDay_.day;
     }
     calendarPattern->SetCurrentMonthData(currentMonthData);
     calendarFrameNode->MarkModifyDone();
@@ -1092,10 +1087,9 @@ void CalendarDialogPattern::AddHotZoneRect()
     CHECK_NULL_VOID(entryNode);
     auto rect = entryNode->GetPaintRectWithTransform();
     DimensionRect hotZoneRegion;
-    hotZoneRegion.SetSize(DimensionSize(
-        Dimension(rect.Width()), Dimension(rect.Height())));
-    hotZoneRegion.SetOffset(DimensionOffset(
-        Dimension(rect.Left() - dialogOffset_.GetX()), Dimension(rect.Top() - dialogOffset_.GetY())));
+    hotZoneRegion.SetSize(DimensionSize(Dimension(rect.Width()), Dimension(rect.Height())));
+    hotZoneRegion.SetOffset(
+        DimensionOffset(Dimension(rect.Left() - dialogOffset_.GetX()), Dimension(rect.Top() - dialogOffset_.GetY())));
 
     auto host = GetHost();
     CHECK_NULL_VOID(host);
@@ -1154,9 +1148,7 @@ int32_t CalendarDialogPattern::GetIndexByFocusedDay()
     ObtainedMonth monthData;
     GetCalendarMonthData(focusedDay_.month.year, focusedDay_.month.month, monthData);
     auto it = std::find_if(monthData.days.begin(), monthData.days.end(),
-        [this](CalendarDay day) {
-            return day.day == focusedDay_.day && day.month == focusedDay_.month;
-        });
+        [this](CalendarDay day) { return day.day == focusedDay_.day && day.month == focusedDay_.month; });
     if (it != monthData.days.end()) {
         return it->index;
     }
@@ -1203,8 +1195,7 @@ void CalendarDialogPattern::HandleEntryChange(const std::string& info)
 
         GetCalendarMonthData(entryYear, entryMonth, calendarData.currentData);
         calendarPattern->SetCurrentMonthData(calendarData.currentData);
-        GetCalendarMonthData(
-            GetLastMonth(calendarMonth).year, GetLastMonth(calendarMonth).month, calendarData.preData);
+        GetCalendarMonthData(GetLastMonth(calendarMonth).year, GetLastMonth(calendarMonth).month, calendarData.preData);
         calendarPattern->SetPreMonthData(calendarData.preData);
         GetCalendarMonthData(
             GetNextMonth(calendarMonth).year, GetNextMonth(calendarMonth).month, calendarData.nextData);
@@ -1253,7 +1244,7 @@ RefPtr<SwiperPattern> CalendarDialogPattern::GetSwiperPattern()
 void CalendarDialogPattern::OnEnterKeyEvent(const KeyEvent& event)
 {
     bool checkKeyCode = (event.code == KeyCode::KEY_ENTER || event.code == KeyCode::KEY_NUMPAD_ENTER ||
-        event.code == KeyCode::KEY_SPACE);
+                         event.code == KeyCode::KEY_SPACE);
     if (!checkKeyCode) {
         return;
     }

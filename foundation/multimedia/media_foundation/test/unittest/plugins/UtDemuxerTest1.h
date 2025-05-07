@@ -23,31 +23,30 @@ namespace Media {
 namespace Plugin {
 class UtDemuxerTest1 : public DemuxerPlugin {
 public:
-    explicit UtDemuxerTest1(std::string name) : DemuxerPlugin(std::move(name))
-    {
-    }
+  explicit UtDemuxerTest1(std::string name) : DemuxerPlugin(std::move(name)) {}
 
-    ~UtDemuxerTest1() override = default;
+  ~UtDemuxerTest1() override = default;
 
-    Status SetDataSource(const std::shared_ptr<DataSource> &source) override;
+  Status SetDataSource(const std::shared_ptr<DataSource> &source) override;
 
-    Status GetMediaInfo(MediaInfo &mediaInfo) override;
+  Status GetMediaInfo(MediaInfo &mediaInfo) override;
 
-    size_t GetTrackCount() override;
+  size_t GetTrackCount() override;
 
-    Status SelectTrack(int32_t trackId) override;
+  Status SelectTrack(int32_t trackId) override;
 
-    Status UnselectTrack(int32_t trackId) override;
+  Status UnselectTrack(int32_t trackId) override;
 
-    Status GetSelectedTracks(std::vector<int32_t> &trackIds) override;
+  Status GetSelectedTracks(std::vector<int32_t> &trackIds) override;
 
-    Status ReadFrame(Buffer &buffer, int32_t timeOutMs) override;
+  Status ReadFrame(Buffer &buffer, int32_t timeOutMs) override;
 
-    Status SeekTo(int32_t trackId, int64_t seekTime, SeekMode mode, int64_t& realSeekTime) override;
+  Status SeekTo(int32_t trackId, int64_t seekTime, SeekMode mode,
+                int64_t &realSeekTime) override;
 
-    std::shared_ptr<Allocator> GetAllocator() override;
+  std::shared_ptr<Allocator> GetAllocator() override;
 
-    Status SetCallback(Callback* cb) override;
+  Status SetCallback(Callback *cb) override;
 };
 } // namespace Plugin
 } // namespace Media

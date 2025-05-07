@@ -19,15 +19,16 @@
 #include "conn_ipc_interface_code.h"
 #include "iremote_broker.h"
 
-#include "net_specifier.h"
-#include "net_link_info.h"
 #include "net_handle.h"
+#include "net_link_info.h"
+#include "net_specifier.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 class INetConnCallback : public IRemoteBroker {
 public:
     virtual ~INetConnCallback() = default;
+
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetConnCallback");
 
@@ -43,6 +44,7 @@ public:
 class IPreAirplaneCallback : public IRemoteBroker {
 public:
     virtual ~IPreAirplaneCallback() = default;
+
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.IPreAirplaneCallback");
 

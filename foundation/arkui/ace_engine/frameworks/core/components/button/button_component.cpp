@@ -308,32 +308,32 @@ void ButtonComponent::SetDeclaration(const RefPtr<ButtonDeclaration>& declaratio
 
 void ButtonComponent::ApplyTheme(const RefPtr<ButtonTheme>& theme)
 {
-        height_ = theme->GetHeight();
-        SetLayoutFlag(LAYOUT_FLAG_EXTEND_TO_PARENT);
-        SetBackgroundColor(theme->GetBgColor());
-        SetFocusColor(theme->GetBgColor());
-        SetFocusAnimationColor(theme->GetBgFocusColor());
-        SetHoverColor(theme->GetHoverColor());
-        auto padding = AceType::DynamicCast<PaddingComponent>(GetChildren().front());
-        if (!padding) {
-            return;
-        }
-        padding->SetPadding(theme->GetPadding());
-        auto text = AceType::DynamicCast<TextComponent>(padding->GetChild());
-        if (!text) {
-            return;
-        }
-        auto textStyle = theme->GetTextStyle();
-        textStyle.SetAdaptTextSize(textStyle.GetFontSize(), theme->GetMinFontSize());
-        textStyle.SetTextAlign(TextAlign::CENTER);
-        textStyle.SetMaxLines(theme->GetTextMaxLines());
-        textStyle.SetTextOverflow(TextOverflow::ELLIPSIS);
-        if (SystemProperties::GetDeviceType() == DeviceType::WATCH) {
+    height_ = theme->GetHeight();
+    SetLayoutFlag(LAYOUT_FLAG_EXTEND_TO_PARENT);
+    SetBackgroundColor(theme->GetBgColor());
+    SetFocusColor(theme->GetBgColor());
+    SetFocusAnimationColor(theme->GetBgFocusColor());
+    SetHoverColor(theme->GetHoverColor());
+    auto padding = AceType::DynamicCast<PaddingComponent>(GetChildren().front());
+    if (!padding) {
+        return;
+    }
+    padding->SetPadding(theme->GetPadding());
+    auto text = AceType::DynamicCast<TextComponent>(padding->GetChild());
+    if (!text) {
+        return;
+    }
+    auto textStyle = theme->GetTextStyle();
+    textStyle.SetAdaptTextSize(textStyle.GetFontSize(), theme->GetMinFontSize());
+    textStyle.SetTextAlign(TextAlign::CENTER);
+    textStyle.SetMaxLines(theme->GetTextMaxLines());
+    textStyle.SetTextOverflow(TextOverflow::ELLIPSIS);
+    if (SystemProperties::GetDeviceType() == DeviceType::WATCH) {
         SetBackgroundColor(Color(WATCH_BACKGROUND_COLOR));
         textStyle.SetTextColor(Color(WATCH_TEXT_COLOR));
         text->SetFocusColor(Color(WATCH_TEXT_COLOR));
-        }
-        text->SetTextStyle(textStyle);
+    }
+    text->SetTextStyle(textStyle);
 }
 
 void ButtonComponent::FitTextHeight(AnimatableDimension& height)
@@ -363,36 +363,42 @@ uint32_t ButtonComponent::Compare(const RefPtr<Component>& component) const
         return static_cast<uint32_t>(UpdateRenderType::LAYOUT);
     }
     uint32_t updateType = static_cast<uint32_t>(UpdateRenderType::NONE);
-    updateType |= static_cast<uint32_t>(button->GetWidth() == width_ ? UpdateRenderType::NONE :
-        UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(button->GetHeight() == height_ ? UpdateRenderType::NONE :
-        UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(button->GetMinWidth() == declaration_->GetMinWidth() ? UpdateRenderType::NONE :
-        UpdateRenderType::LAYOUT);
+    updateType |=
+        static_cast<uint32_t>(button->GetWidth() == width_ ? UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
+    updateType |=
+        static_cast<uint32_t>(button->GetHeight() == height_ ? UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
+    updateType |= static_cast<uint32_t>(
+        button->GetMinWidth() == declaration_->GetMinWidth() ? UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
     updateType |= static_cast<uint32_t>(button->GetType() == type_ ? UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(button->GetRadiusState() == declaration_->GetRadiusState() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(button->GetStateEffect() == stateEffect_ ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
+    updateType |= static_cast<uint32_t>(
+        button->GetRadiusState() == declaration_->GetRadiusState() ? UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
+    updateType |= static_cast<uint32_t>(
+        button->GetStateEffect() == stateEffect_ ? UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
     if (updateType == static_cast<uint32_t>(UpdateRenderType::LAYOUT)) {
         return updateType;
     }
-    updateType |= static_cast<uint32_t>(button->GetBackgroundColor() == declaration_->GetBackgroundColor() ?
-        UpdateRenderType::NONE : UpdateRenderType::PAINT);
-    updateType |= static_cast<uint32_t>(button->GetClickedColor() == declaration_->GetClickedColor() ?
-        UpdateRenderType::NONE : UpdateRenderType::PAINT);
-    updateType |= static_cast<uint32_t>(button->GetDisabledColor() == declaration_->GetDisabledColor() ?
-        UpdateRenderType::NONE : UpdateRenderType::PAINT);
-    updateType |= static_cast<uint32_t>(button->GetFocusColor() == declaration_->GetFocusColor() ?
-        UpdateRenderType::NONE : UpdateRenderType::PAINT);
-    updateType |= static_cast<uint32_t>(button->GetHoverColor() == declaration_->GetHoverColor() ?
-        UpdateRenderType::NONE : UpdateRenderType::PAINT);
-    updateType |= static_cast<uint32_t>(button->GetProgressColor() == declaration_->GetProgressColor() ?
-        UpdateRenderType::NONE : UpdateRenderType::PAINT);
-    updateType |= static_cast<uint32_t>(button->GetProgressFocusColor() == declaration_->GetProgressFocusColor() ?
-        UpdateRenderType::NONE : UpdateRenderType::PAINT);
-    updateType |= static_cast<uint32_t>(button->GetFocusAnimationColor() == declaration_->GetFocusAnimationColor() ?
-        UpdateRenderType::NONE : UpdateRenderType::PAINT);
+    updateType |= static_cast<uint32_t>(button->GetBackgroundColor() == declaration_->GetBackgroundColor()
+                                            ? UpdateRenderType::NONE
+                                            : UpdateRenderType::PAINT);
+    updateType |=
+        static_cast<uint32_t>(button->GetClickedColor() == declaration_->GetClickedColor() ? UpdateRenderType::NONE
+                                                                                           : UpdateRenderType::PAINT);
+    updateType |=
+        static_cast<uint32_t>(button->GetDisabledColor() == declaration_->GetDisabledColor() ? UpdateRenderType::NONE
+                                                                                             : UpdateRenderType::PAINT);
+    updateType |= static_cast<uint32_t>(
+        button->GetFocusColor() == declaration_->GetFocusColor() ? UpdateRenderType::NONE : UpdateRenderType::PAINT);
+    updateType |= static_cast<uint32_t>(
+        button->GetHoverColor() == declaration_->GetHoverColor() ? UpdateRenderType::NONE : UpdateRenderType::PAINT);
+    updateType |=
+        static_cast<uint32_t>(button->GetProgressColor() == declaration_->GetProgressColor() ? UpdateRenderType::NONE
+                                                                                             : UpdateRenderType::PAINT);
+    updateType |= static_cast<uint32_t>(button->GetProgressFocusColor() == declaration_->GetProgressFocusColor()
+                                            ? UpdateRenderType::NONE
+                                            : UpdateRenderType::PAINT);
+    updateType |= static_cast<uint32_t>(button->GetFocusAnimationColor() == declaration_->GetFocusAnimationColor()
+                                            ? UpdateRenderType::NONE
+                                            : UpdateRenderType::PAINT);
     return updateType;
 }
 

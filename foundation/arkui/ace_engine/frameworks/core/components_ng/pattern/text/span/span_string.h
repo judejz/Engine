@@ -22,8 +22,8 @@
 #include <vector>
 
 #include "base/memory/referenced.h"
-#include "core/components_ng/pattern/text/span/tlv_util.h"
 #include "core/components_ng/pattern/text/span/span_object.h"
+#include "core/components_ng/pattern/text/span/tlv_util.h"
 #include "core/components_ng/pattern/text/text_model.h"
 
 namespace OHOS::Ace {
@@ -65,6 +65,7 @@ public:
     void ChangeStartAndEndToCorrectNum(int32_t& start, int32_t& end);
     void ChangeStartToCorrectNum(int32_t& start);
     void ChangeEndToCorrectNum(int32_t& end);
+
 protected:
     RefPtr<SpanBase> GetSpan(int32_t start, int32_t length, SpanType spanType) const;
     std::list<RefPtr<SpanBase>> GetSubSpanList(

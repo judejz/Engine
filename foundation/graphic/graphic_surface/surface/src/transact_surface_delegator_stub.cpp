@@ -13,41 +13,35 @@
  * limitations under the License.
  */
 
-#include <message_option.h>
-#include <message_parcel.h>
 #include "transact_surface_delegator_stub.h"
 #include "buffer_log.h"
 #include "sync_fence.h"
+#include <message_option.h>
+#include <message_parcel.h>
 
 namespace OHOS {
-void TransactSurfaceDelegatorStub::SetSurface(sptr<Surface> surface)
-{
+void TransactSurfaceDelegatorStub::SetSurface(sptr<Surface> surface) {}
+
+bool TransactSurfaceDelegatorStub::SetClient(sptr<IRemoteObject> surface) {
+  return true;
 }
 
-bool TransactSurfaceDelegatorStub::SetClient(sptr<IRemoteObject> surface)
-{
-    return true;
+int32_t TransactSurfaceDelegatorStub::SendSelfProxy() { return ERR_NONE; }
+
+int32_t TransactSurfaceDelegatorStub::SendMessage(int32_t code,
+                                                  MessageParcel &data,
+                                                  MessageParcel &reply,
+                                                  MessageOption &option) {
+  return ERR_NONE;
 }
 
-
-int32_t TransactSurfaceDelegatorStub::SendSelfProxy()
-{
-    return ERR_NONE;
+NativeHandleT *
+TransactSurfaceDelegatorStub::ReadNativeHandle(MessageParcel &input) {
+  return nullptr;
 }
 
-int32_t TransactSurfaceDelegatorStub::SendMessage(int32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
-{
-    return ERR_NONE;
-}
-
-NativeHandleT *TransactSurfaceDelegatorStub::ReadNativeHandle(MessageParcel &input)
-{
-    return nullptr;
-}
-
-NativeHandleT *TransactSurfaceDelegatorStub::ReadNativeHandleWithoutVersion(MessageParcel &input)
-{
-    return nullptr;
+NativeHandleT *TransactSurfaceDelegatorStub::ReadNativeHandleWithoutVersion(
+    MessageParcel &input) {
+  return nullptr;
 }
 } // namespace OHOS

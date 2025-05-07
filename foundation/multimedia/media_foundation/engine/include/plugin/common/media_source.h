@@ -16,11 +16,11 @@
 #ifndef HISTREAMER_PLUGIN_MEDIA_SOURCE_H
 #define HISTREAMER_PLUGIN_MEDIA_SOURCE_H
 
-#include <map>
-#include <memory>
+#include "data_stream.h"
 #include "plugin/common/plugin_buffer.h"
 #include "plugin/common/plugin_types.h" // NOLINT: used it
-#include "data_stream.h"
+#include <map>
+#include <memory>
 
 namespace OHOS {
 namespace Media {
@@ -32,51 +32,52 @@ namespace Plugin {
  * @version 1.0
  */
 enum class SourceType : int32_t {
-    /** Local file path or network address */
-    SOURCE_TYPE_URI = 0,
-    /** Local file descriptor */
-    SOURCE_TYPE_FD,
-    /** Stream data */
-    SOURCE_TYPE_STREAM,
+  /** Local file path or network address */
+  SOURCE_TYPE_URI = 0,
+  /** Local file descriptor */
+  SOURCE_TYPE_FD,
+  /** Stream data */
+  SOURCE_TYPE_STREAM,
 };
 
 typedef struct PlayStrategy {
-    uint32_t width {0};
-    uint32_t height {0};
-    uint32_t duration {0};
-    bool preferHDR {false};
+  uint32_t width{0};
+  uint32_t height{0};
+  uint32_t duration{0};
+  bool preferHDR{false};
 } PlayStrategy;
 
 class MediaSource {
 public:
-    /// Construct an a specified URI.
-    explicit MediaSource(std::string uri);
+  /// Construct an a specified URI.
+  explicit MediaSource(std::string uri);
 
-    explicit MediaSource(std::shared_ptr<DataConsumer> dataStream);
+  explicit MediaSource(std::shared_ptr<DataConsumer> dataStream);
 
-    MediaSource(std::string uri, std::map<std::string, std::string> header);
+  MediaSource(std::string uri, std::map<std::string, std::string> header);
 
-    /// Destructor
-    virtual ~MediaSource() = default;
+  /// Destructor
+  virtual ~MediaSource() = default;
 
-    /// Obtains the source type.
-    SourceType GetSourceType() const;
+  /// Obtains the source type.
+  SourceType GetSourceType() const;
 
-    /// Obtains the media source URI.
-    const std::string &GetSourceUri() const;
+  /// Obtains the media source URI.
+  const std::string &GetSourceUri() const;
 
-    const std::map<std::string, std::string> &GetSourceHeader() const;
+  const std::map<std::string, std::string> &GetSourceHeader() const;
 
-    std::shared_ptr<DataConsumer> GetDataConsumer() const;
+  std::shared_ptr<DataConsumer> GetDataConsumer() const;
 
-    void SetPlayStrategy(const std::shared_ptr<PlayStrategy>& playStrategy);
+  void SetPlayStrategy(const std::shared_ptr<PlayStrategy> &playStrategy);
 
-    std::shared_ptr<PlayStrategy> GetPlayStrategy() const;
+  std::shared_ptr<PlayStrategy> GetPlayStrategy() const;
+
 private:
-    std::string uri_ {};
-    SourceType type_ {};
-    std::map<std::string, std::string> header_ {};
-    std::shared_ptr<DataConsumer> dataConsumer_ {};
+  std::string uri_{};
+  SourceType type_{};
+  std::map<std::string, std::string> header_{};
+  std::shared_ptr<DataConsumer> dataConsumer_{};
 };
 } // namespace Plugin
 } // namespace Media

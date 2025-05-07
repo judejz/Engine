@@ -77,13 +77,13 @@ ViewPartialUpdateModel* ViewPartialUpdateModel::GetInstance()
     static NG::ViewPartialUpdateModelNG instance;
     return &instance;
 #else
-  if (Container::IsCurrentUseNewPipeline()) {
-      static NG::ViewPartialUpdateModelNG instance;
-      return &instance;
-  } else {
-      static Framework::ViewPartialUpdateModelImpl instance;
-      return &instance;
-  }
+    if (Container::IsCurrentUseNewPipeline()) {
+        static NG::ViewPartialUpdateModelNG instance;
+        return &instance;
+    } else {
+        static Framework::ViewPartialUpdateModelImpl instance;
+        return &instance;
+    }
 #endif
 }
 } // namespace OHOS::Ace
@@ -157,7 +157,6 @@ void JSView::JsGetCardId(const JSCallbackInfo& info)
 {
     info.SetReturnValue(JSRef<JSVal>::Make(ToJSValue(cardId_)));
 }
-
 
 JSViewFullUpdate::JSViewFullUpdate(const std::string& viewId, JSRef<JSObject> jsObject, JSRef<JSFunc> jsRenderFunction)
 {
@@ -746,14 +745,15 @@ RefPtr<AceType> JSViewPartialUpdate::CreateViewNode(bool isTitleNode)
     if (isTitleNode) {
         info.isCustomTitle = true;
     }
-    
+
     JSRef<JSObject> jsViewExtraInfo = jsViewObject_->GetProperty("extraInfo_");
     if (!jsViewExtraInfo->IsUndefined()) {
         JSRef<JSVal> jsPage = jsViewExtraInfo->GetProperty("page");
         JSRef<JSVal> jsLine = jsViewExtraInfo->GetProperty("line");
         JSRef<JSVal> jsColumn = jsViewExtraInfo->GetProperty("col");
-        info.extraInfo = {.page = jsPage->ToString(), .line = jsLine->ToNumber<int32_t>(),
-            .col = jsColumn->ToNumber<int32_t>()};
+        info.extraInfo = {
+            .page = jsPage->ToString(), .line = jsLine->ToNumber<int32_t>(), .col = jsColumn->ToNumber<int32_t>()
+        };
     }
 
     auto node = ViewPartialUpdateModel::GetInstance()->CreateNode(std::move(info));
@@ -1000,7 +1000,7 @@ void JSViewPartialUpdate::JSGetUniqueId(const JSCallbackInfo& info)
     if (node) {
         nodeId = node->GetId();
     }
-    
+
     info.SetReturnValue(JSRef<JSVal>::Make(ToJSValue(nodeId)));
 }
 
@@ -1054,10 +1054,8 @@ void JSViewPartialUpdate::JSBind(BindingTarget object)
         "resetRecycleCustomNode", &JSViewPartialUpdate::JSResetRecycleCustomNode);
     JSClass<JSViewPartialUpdate>::CustomMethod(
         "queryNavDestinationInfo", &JSViewPartialUpdate::JSGetNavDestinationInfo);
-    JSClass<JSViewPartialUpdate>::CustomMethod(
-        "queryNavigationInfo", &JSViewPartialUpdate::JSGetNavigationInfo);
-    JSClass<JSViewPartialUpdate>::CustomMethod(
-        "queryRouterPageInfo", &JSViewPartialUpdate::JSGetRouterPageInfo);
+    JSClass<JSViewPartialUpdate>::CustomMethod("queryNavigationInfo", &JSViewPartialUpdate::JSGetNavigationInfo);
+    JSClass<JSViewPartialUpdate>::CustomMethod("queryRouterPageInfo", &JSViewPartialUpdate::JSGetRouterPageInfo);
     JSClass<JSViewPartialUpdate>::CustomMethod("getUIContext", &JSViewPartialUpdate::JSGetUIContext);
     JSClass<JSViewPartialUpdate>::Method("sendStateInfo", &JSViewPartialUpdate::JSSendStateInfo);
     JSClass<JSViewPartialUpdate>::CustomMethod("getUniqueId", &JSViewPartialUpdate::JSGetUniqueId);

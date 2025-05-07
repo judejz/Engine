@@ -16,8 +16,8 @@
 #define RELATIONAL_STORE_INSTANCE_H
 #ifdef RELATIONAL_STORE
 
-#include <string>
 #include <mutex>
+#include <string>
 
 #include "irelational_store.h"
 #include "relationaldb_properties.h"
@@ -25,37 +25,41 @@
 namespace DistributedDB {
 class RelationalStoreInstance final {
 public:
-    RelationalStoreInstance();
-    ~RelationalStoreInstance() = default;
+  RelationalStoreInstance();
+  ~RelationalStoreInstance() = default;
 
-    static RelationalStoreConnection *GetDatabaseConnection(const RelationalDBProperties &properties, int &errCode);
-    static RelationalStoreInstance *GetInstance();
+  static RelationalStoreConnection *
+  GetDatabaseConnection(const RelationalDBProperties &properties, int &errCode);
+  static RelationalStoreInstance *GetInstance();
 
-    static int ReleaseDataBaseConnection(RelationalStoreConnection *connection);
+  static int ReleaseDataBaseConnection(RelationalStoreConnection *connection);
 
-    // public for test mock
-    static IRelationalStore *GetDataBase(const RelationalDBProperties &properties, int &errCode);
+  // public for test mock
+  static IRelationalStore *GetDataBase(const RelationalDBProperties &properties,
+                                       int &errCode);
 
-    void Dump(int fd);
+  void Dump(int fd);
+
 private:
+  IRelationalStore *OpenDatabase(const RelationalDBProperties &properties,
+                                 int &errCode);
 
-    IRelationalStore *OpenDatabase(const RelationalDBProperties &properties, int &errCode);
+  void RemoveKvDBFromCache(const RelationalDBProperties &properties);
+  void SaveRelationalDBToCache(IRelationalStore *store,
+                               const RelationalDBProperties &properties);
 
-    void RemoveKvDBFromCache(const RelationalDBProperties &properties);
-    void SaveRelationalDBToCache(IRelationalStore *store, const RelationalDBProperties &properties);
+  void EnterDBOpenCloseProcess(const std::string &identifier);
+  void ExitDBOpenCloseProcess(const std::string &identifier);
 
-    void EnterDBOpenCloseProcess(const std::string &identifier);
-    void ExitDBOpenCloseProcess(const std::string &identifier);
+  static RelationalStoreInstance *instance_;
+  static std::mutex instanceLock_;
 
-    static RelationalStoreInstance *instance_;
-    static std::mutex instanceLock_;
+  std::string appId_;
+  std::string userId_;
 
-    std::string appId_;
-    std::string userId_;
-
-    std::mutex relationalDBOpenMutex_;
-    std::condition_variable relationalDBOpenCondition_;
-    std::set<std::string> relationalDBOpenSet_;
+  std::mutex relationalDBOpenMutex_;
+  std::condition_variable relationalDBOpenCondition_;
+  std::set<std::string> relationalDBOpenSet_;
 };
 } // namespace DistributedDB
 

@@ -20,12 +20,12 @@
 #include "base/log/dump_log.h"
 #include "base/utils/utils.h"
 #include "core/components_ng/base/inspector_filter.h"
-#include "core/components_ng/pattern/scrollable/scrollable.h"
 #include "core/components_ng/pattern/scroll/scroll_edge_effect.h"
 #include "core/components_ng/pattern/scroll/scroll_event_hub.h"
 #include "core/components_ng/pattern/scroll/scroll_layout_algorithm.h"
 #include "core/components_ng/pattern/scroll/scroll_layout_property.h"
 #include "core/components_ng/pattern/scroll/scroll_spring_effect.h"
+#include "core/components_ng/pattern/scrollable/scrollable.h"
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_ng/property/property.h"
@@ -142,7 +142,7 @@ bool ScrollPattern::SetScrollProperties(const RefPtr<LayoutWrapper>& dirty)
         CheckScrollToEdge();
         AddScrollLayoutInfo();
     }
-    
+
     if (LessNotEqual(scrollableDistance_, oldScrollableDistance)) {
         CheckRestartSpring(true);
     }
@@ -266,7 +266,7 @@ OverScrollOffset ScrollPattern::GetOverScrollOffset(double delta) const
 
     auto endPos = currentOffset_;
     auto newEndPos = endPos + delta;
-    auto endRefences =  GreatOrEqual(scrollableDistance_, 0.0f) ? -scrollableDistance_ : 0;
+    auto endRefences = GreatOrEqual(scrollableDistance_, 0.0f) ? -scrollableDistance_ : 0;
     if (endPos < endRefences && newEndPos < endRefences) {
         offset.end = delta;
     }
@@ -551,8 +551,8 @@ void ScrollPattern::ScrollToEdge(ScrollEdgeType scrollEdgeType, bool smooth)
     if (LessOrEqual(scrollableDistance_, 0.0)) {
         return;
     }
-    float distance = scrollEdgeType == ScrollEdgeType::SCROLL_TOP ? -currentOffset_ :
-        (-scrollableDistance_ - currentOffset_);
+    float distance =
+        scrollEdgeType == ScrollEdgeType::SCROLL_TOP ? -currentOffset_ : (-scrollableDistance_ - currentOffset_);
     auto host = GetHost();
     CHECK_NULL_VOID(host);
     ACE_SCOPED_TRACE("Scroll ScrollToEdge scrollEdgeType:%zu, offset:%f, id:%d", scrollEdgeType, distance,
@@ -867,8 +867,8 @@ void ScrollPattern::CaleSnapOffsetsByInterval(ScrollSnapAlign scrollSnapAlign)
     auto end = -scrollableDistance_;
     auto snapOffset = 0.0f;
     auto sizeDelta = 0.0f;
-    auto intervalSize = intervalSize_.Unit() == DimensionUnit::PERCENT ?
-                        intervalSize_.Value() * mainSize : intervalSize_.ConvertToPx();
+    auto intervalSize =
+        intervalSize_.Unit() == DimensionUnit::PERCENT ? intervalSize_.Value() * mainSize : intervalSize_.ConvertToPx();
     float temp = static_cast<int32_t>(extentMainSize / intervalSize) * intervalSize;
     switch (scrollSnapAlign) {
         case ScrollSnapAlign::START:
@@ -1036,7 +1036,7 @@ float ScrollPattern::GetSelectScrollWidth()
     return finalWidth;
 }
 
-float ScrollPattern::GetPagingOffset(float delta, float dragDistance, float velocity)  const
+float ScrollPattern::GetPagingOffset(float delta, float dragDistance, float velocity) const
 {
     // handle last page
     auto currentOffset = currentOffset_;
@@ -1056,11 +1056,11 @@ float ScrollPattern::GetPagingOffset(float delta, float dragDistance, float velo
     auto pagingPosition = currentOffset - dragDistance + GetPagingDelta(dragDistance, velocity, viewPortLength_);
     auto finalPosition = currentOffset + delta;
     auto useFinalPosition = (GreatOrEqual(pagingPosition, head) && !GreatOrEqual(finalPosition, head)) ||
-                      (LessOrEqual(pagingPosition, tail) && !LessOrEqual(finalPosition, tail));
+                            (LessOrEqual(pagingPosition, tail) && !LessOrEqual(finalPosition, tail));
     return useFinalPosition ? finalPosition : pagingPosition;
 }
 
-float ScrollPattern::GetPagingDelta(float dragDistance, float velocity, float pageLength)  const
+float ScrollPattern::GetPagingDelta(float dragDistance, float velocity, float pageLength) const
 {
     auto dragDistanceThreshold = pageLength * 0.5f;
     // dragDistance and velocity have not reached the threshold
@@ -1186,8 +1186,9 @@ void ScrollPattern::DumpAdvanceInfo()
         snapOffsetsStr = snapOffsetsStr.append(iter.ToString()).append(" ");
     }
     DumpLog::GetInstance().AddDesc(snapOffsetsStr.append("]"));
-    initialOffset_.has_value() ? DumpLog::GetInstance().AddDesc(std::string("initialOffset: ")
-        .append(initialOffset_->GetMainOffset(GetAxis()).ToString()))
+    initialOffset_.has_value()
+        ? DumpLog::GetInstance().AddDesc(
+              std::string("initialOffset: ").append(initialOffset_->GetMainOffset(GetAxis()).ToString()))
         : DumpLog::GetInstance().AddDesc("initialOffset: None");
     auto onScrollEdge = hub->GetScrollEdgeEvent();
     onScrollEdge ? DumpLog::GetInstance().AddDesc("hasOnScrollEdge: true")

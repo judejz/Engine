@@ -19,6 +19,7 @@
 #include <cstdint>
 
 #include "get_object.h"
+
 #include "effect/color_matrix.h"
 
 namespace OHOS {

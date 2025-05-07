@@ -19,38 +19,32 @@
 
 namespace DistributedDB {
 SQLiteLocalKvDBSnapshot::SQLiteLocalKvDBSnapshot(IKvDBConnection *connect)
-    : connect_(connect)
-{}
+    : connect_(connect) {}
 
-SQLiteLocalKvDBSnapshot::~SQLiteLocalKvDBSnapshot()
-{
+SQLiteLocalKvDBSnapshot::~SQLiteLocalKvDBSnapshot() { connect_ = nullptr; }
+
+int SQLiteLocalKvDBSnapshot::Get(const Key &key, Value &value) const {
+  if (connect_ == nullptr) {
+    return -E_INVALID_DB;
+  }
+  IOption option;
+  return connect_->Get(option, key, value);
+}
+
+int SQLiteLocalKvDBSnapshot::GetEntries(const Key &keyPrefix,
+                                        std::vector<Entry> &entries) const {
+  if (connect_ == nullptr) {
+    return -E_INVALID_DB;
+  }
+  IOption option;
+  return connect_->GetEntries(option, keyPrefix, entries);
+}
+
+void SQLiteLocalKvDBSnapshot::Close() {
+  if (connect_ != nullptr) {
+    connect_->Close();
     connect_ = nullptr;
-}
-
-int SQLiteLocalKvDBSnapshot::Get(const Key &key, Value &value) const
-{
-    if (connect_ == nullptr) {
-        return -E_INVALID_DB;
-    }
-    IOption option;
-    return connect_->Get(option, key, value);
-}
-
-int SQLiteLocalKvDBSnapshot::GetEntries(const Key &keyPrefix, std::vector<Entry> &entries) const
-{
-    if (connect_ == nullptr) {
-        return -E_INVALID_DB;
-    }
-    IOption option;
-    return connect_->GetEntries(option, keyPrefix, entries);
-}
-
-void SQLiteLocalKvDBSnapshot::Close()
-{
-    if (connect_ != nullptr) {
-        connect_->Close();
-        connect_ = nullptr;
-    }
+  }
 }
 } // namespace DistributedDB
 #endif // OMIT_MULTI_VER

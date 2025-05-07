@@ -1346,7 +1346,8 @@ static napi_value GetMaxClientWaitTimeoutWebgl(napi_env env, napi_callback_info 
 bool WebGL2RenderingContext::Export(napi_env env, napi_value exports)
 {
     LOGD("WebGL WebGL2RenderingContext::Export env %{public}p mContextRef %{public}p", env, contextRef_);
-    napi_value instanceValue = GetContextInstance(env, GetClassName(),
+    napi_value instanceValue = GetContextInstance(
+        env, GetClassName(),
         [](napi_env env, napi_callback_info info) -> napi_value {
             napi_value thisVar = nullptr;
             napi_get_cb_info(env, info, nullptr, nullptr, &thisVar, nullptr);
@@ -1360,8 +1361,7 @@ bool WebGL2RenderingContext::Export(napi_env env, napi_value exports)
                 napi_delete_reference(env, entity->contextRef_);
             }
             delete entity;
-        }
-    );
+        });
     if (instanceValue == nullptr) {
         LOGE("Failed to create instance");
         return false;
@@ -1423,11 +1423,11 @@ bool WebGL2RenderingContext::Export(napi_env env, napi_value exports)
         NVal::DeclareNapiFunction("blitFramebuffer", WebGL2RenderingContextBase::BlitFramebuffer),
         NVal::DeclareNapiFunction("framebufferTextureLayer", WebGL2RenderingContextBase::FramebufferTextureLayer),
         NVal::DeclareNapiFunction("readBuffer", WebGL2RenderingContextBase::ReadBuffer),
-        NVal::DeclareNapiFunction("renderbufferStorageMultisample",
-            WebGL2RenderingContextBase::RenderbufferStorageMultisample),
+        NVal::DeclareNapiFunction(
+            "renderbufferStorageMultisample", WebGL2RenderingContextBase::RenderbufferStorageMultisample),
         NVal::DeclareNapiFunction("texStorage2D", WebGL2RenderingContextBase::TexStorage2D),
-        NVal::DeclareNapiFunction("getTransformFeedbackVarying",
-            WebGL2RenderingContextBase::GetTransformFeedbackVarying),
+        NVal::DeclareNapiFunction(
+            "getTransformFeedbackVarying", WebGL2RenderingContextBase::GetTransformFeedbackVarying),
         NVal::DeclareNapiFunction("pauseTransformFeedback", WebGL2RenderingContextBase::PauseTransformFeedback),
         NVal::DeclareNapiFunction("resumeTransformFeedback", ResumeTransformFeedback),
         NVal::DeclareNapiFunction("bindBufferBase", WebGL2RenderingContextBase::BindBufferBase),
@@ -1451,8 +1451,8 @@ bool WebGL2RenderingContext::Export(napi_env env, napi_value exports)
         NVal::DeclareNapiFunction("deleteVertexArray", WebGL2RenderingContextBase::DeleteVertexArray),
         NVal::DeclareNapiFunction("isVertexArray", WebGL2RenderingContextBase::IsVertexArray),
         NVal::DeclareNapiFunction("bindVertexArray", WebGL2RenderingContextBase::BindVertexArray),
-        NVal::DeclareNapiFunction("getActiveUniformBlockParameter",
-            WebGL2RenderingContextBase::GetActiveUniformBlockParameter),
+        NVal::DeclareNapiFunction(
+            "getActiveUniformBlockParameter", WebGL2RenderingContextBase::GetActiveUniformBlockParameter),
         NVal::DeclareNapiFunction("bufferData", WebGLRenderingContextOverloads::BufferData),
         NVal::DeclareNapiFunction("bufferSubData", WebGLRenderingContextOverloads::BufferSubData),
         NVal::DeclareNapiFunction("texImage2D", WebGLRenderingContextOverloads::TexImage2D),
@@ -1572,17 +1572,15 @@ bool WebGL2RenderingContext::Export(napi_env env, napi_value exports)
         NVal::DeclareNapiGetter("RGB9_E5", GetRgb9E5),
         NVal::DeclareNapiGetter("UNSIGNED_INT_5_9_9_9_REV", GetUnsignedInt5999Rev),
         NVal::DeclareNapiGetter("TRANSFORM_FEEDBACK_BUFFER_MODE", GetTransformFeedbackBufferMode),
-        NVal::DeclareNapiGetter("MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS",
-            GeMaxTransformFeedbackSeparateComponents),
+        NVal::DeclareNapiGetter("MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS", GeMaxTransformFeedbackSeparateComponents),
         NVal::DeclareNapiGetter("TRANSFORM_FEEDBACK_VARYINGS", GetTransformFeedbackVaryings),
         NVal::DeclareNapiGetter("TRANSFORM_FEEDBACK_BUFFER_START", GetTransformFeedbackBufferStart),
         NVal::DeclareNapiGetter("TRANSFORM_FEEDBACK_BUFFER_SIZE", GetTransformFeedbackBufferSize),
         NVal::DeclareNapiGetter("TRANSFORM_FEEDBACK_PRIMITIVES_WRITTEN", GetTransformFeedbackPrimitivesWritten),
         NVal::DeclareNapiGetter("RASTERIZER_DISCARD", GetRasterizerDiscard),
-        NVal::DeclareNapiGetter("MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS",
-            GetMaxTransformFeedbackInterLeavedComponents),
-        NVal::DeclareNapiGetter("MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS",
-            GetMaxTransformFeedbackSeparateAttribs),
+        NVal::DeclareNapiGetter(
+            "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS", GetMaxTransformFeedbackInterLeavedComponents),
+        NVal::DeclareNapiGetter("MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS", GetMaxTransformFeedbackSeparateAttribs),
         NVal::DeclareNapiGetter("INTERLEAVED_ATTRIBS", GetInterleavedAttribs),
         NVal::DeclareNapiGetter("SEPARATE_ATTRIBS", GetSeparateAttribs),
         NVal::DeclareNapiGetter("TRANSFORM_FEEDBACK_BUFFER", GetTransformFeedbackBuffer),
@@ -1696,8 +1694,7 @@ bool WebGL2RenderingContext::Export(napi_env env, napi_value exports)
         NVal::DeclareNapiGetter("MAX_UNIFORM_BUFFER_BINDINGS", GetUniformBufferBinfings),
         NVal::DeclareNapiGetter("MAX_UNIFORM_BLOCK_SIZE", GetUniformBlockSize),
         NVal::DeclareNapiGetter("MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS", GetMaxCombinedVertexUniformComponents),
-        NVal::DeclareNapiGetter("MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS",
-            GetMaxCombinedFragmentUniformComponents),
+        NVal::DeclareNapiGetter("MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS", GetMaxCombinedFragmentUniformComponents),
         NVal::DeclareNapiGetter("UNIFORM_BUFFER_OFFSET_ALIGNMENT", GetUniformBufferOffsetAlignment),
         NVal::DeclareNapiGetter("ACTIVE_UNIFORM_BLOCKS", GetActiveUniformBlocks),
         NVal::DeclareNapiGetter("UNIFORM_TYPE", GetUniformType),
@@ -1711,10 +1708,9 @@ bool WebGL2RenderingContext::Export(napi_env env, napi_value exports)
         NVal::DeclareNapiGetter("UNIFORM_BLOCK_DATA_SIZE", GetUniformBlockDataSize),
         NVal::DeclareNapiGetter("UNIFORM_BLOCK_ACTIVE_UNIFORMS", GetUniformBlockActiveUniforms),
         NVal::DeclareNapiGetter("UNIFORM_BLOCK_ACTIVE_UNIFORM_INDICES", GetUniformBlockActiveUniformIndices),
-        NVal::DeclareNapiGetter("UNIFORM_BLOCK_REFERENCED_BY_VERTEX_SHADER",
-            GetUniformBlockReferencedByVertexShader),
-        NVal::DeclareNapiGetter("UNIFORM_BLOCK_REFERENCED_BY_FRAGMENT_SHADER",
-            GetUniformBlockReferencedByFragmentShader),
+        NVal::DeclareNapiGetter("UNIFORM_BLOCK_REFERENCED_BY_VERTEX_SHADER", GetUniformBlockReferencedByVertexShader),
+        NVal::DeclareNapiGetter(
+            "UNIFORM_BLOCK_REFERENCED_BY_FRAGMENT_SHADER", GetUniformBlockReferencedByFragmentShader),
         NVal::DeclareNapiGetter("INVALID_INDEX", GetInvalidIndex),
         NVal::DeclareNapiGetter("MAX_VERTEX_OUTPUT_COMPONENTS", GetMaxVertexOutputComponents),
         NVal::DeclareNapiGetter("MAX_FRAGMENT_INPUT_COMPONENTS", GetMaxFragmentInputComponents),
@@ -1753,8 +1749,8 @@ bool WebGL2RenderingContext::Export(napi_env env, napi_value exports)
         NVal::DeclareNapiFunction("renderbufferStorage", WebGL2RenderingContextBase::RenderbufferStorage),
         NVal::DeclareNapiFunction("getParameter", WebGL2RenderingContextBase::GetParameter),
         NVal::DeclareNapiFunction("getTexParameter", WebGL2RenderingContextBase::GetTexParameter),
-        NVal::DeclareNapiFunction("getFramebufferAttachmentParameter",
-            WebGL2RenderingContextBase::GetFramebufferAttachmentParameter),
+        NVal::DeclareNapiFunction(
+            "getFramebufferAttachmentParameter", WebGL2RenderingContextBase::GetFramebufferAttachmentParameter),
         NVal::DeclareNapiProperty("WebGLRenderingContext", instanceValue),
     };
     std::vector<napi_property_descriptor> properties = {};

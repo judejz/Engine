@@ -16,18 +16,18 @@
 #ifndef AVCODEC_AUDIO_AVBUFFER_LBVC_DECODER_INNER_DEMO_H
 #define AVCODEC_AUDIO_AVBUFFER_LBVC_DECODER_INNER_DEMO_H
 
-#include <atomic>
-#include <fstream>
-#include <thread>
-#include <queue>
-#include <string>
-#include "avcodec_common.h"
 #include "avcodec_audio_codec.h"
+#include "avcodec_common.h"
 #include "buffer/avbuffer.h"
 #include "buffer/avbuffer_queue.h"
 #include "buffer/avbuffer_queue_consumer.h"
 #include "buffer/avbuffer_queue_define.h"
 #include "nocopyable.h"
+#include <atomic>
+#include <fstream>
+#include <queue>
+#include <string>
+#include <thread>
 
 namespace OHOS {
 namespace MediaAVCodec {
@@ -35,34 +35,34 @@ namespace InnerAudioDecoderLbvcDemo {
 
 class AudioDecInnerAvBufferLbvcDemo {
 public:
-    AudioDecInnerAvBufferLbvcDemo() = default;
-    virtual ~AudioDecInnerAvBufferLbvcDemo() = default;
-    void RunCase();
-    void InputFunc();
-    void OutputFunc();
+  AudioDecInnerAvBufferLbvcDemo() = default;
+  virtual ~AudioDecInnerAvBufferLbvcDemo() = default;
+  void RunCase();
+  void InputFunc();
+  void OutputFunc();
 
 private:
-    int32_t GetInputBufferSize();
-    int32_t fileSize_ = 0;
-    std::atomic<int32_t> bufferConsumerAvailableCount_ = 0;
-    std::atomic<bool> isRunning_ = false;
-    std::unique_ptr<std::ifstream> testFile_;
-    std::shared_ptr<AVCodecAudioCodec> audiocodec_;
-    std::shared_ptr<Media::AVBufferQueue> innerBufferQueue_;
-    sptr<Media::AVBufferQueueConsumer> implConsumer_;
-    sptr<Media::AVBufferQueueProducer> mediaCodecProducer_;
-    std::unique_ptr<std::ifstream> inputFile_;
-    std::unique_ptr<std::ofstream> outputFile_;
+  int32_t GetInputBufferSize();
+  int32_t fileSize_ = 0;
+  std::atomic<int32_t> bufferConsumerAvailableCount_ = 0;
+  std::atomic<bool> isRunning_ = false;
+  std::unique_ptr<std::ifstream> testFile_;
+  std::shared_ptr<AVCodecAudioCodec> audiocodec_;
+  std::shared_ptr<Media::AVBufferQueue> innerBufferQueue_;
+  sptr<Media::AVBufferQueueConsumer> implConsumer_;
+  sptr<Media::AVBufferQueueProducer> mediaCodecProducer_;
+  std::unique_ptr<std::ifstream> inputFile_;
+  std::unique_ptr<std::ofstream> outputFile_;
 };
 
 class AudioCodecConsumerListener : public OHOS::Media::IConsumerListener {
 public:
-    explicit AudioCodecConsumerListener(AudioDecInnerAvBufferLbvcDemo *demo);
+  explicit AudioCodecConsumerListener(AudioDecInnerAvBufferLbvcDemo *demo);
 
-    void OnBufferAvailable() override;
+  void OnBufferAvailable() override;
 
 private:
-    AudioDecInnerAvBufferLbvcDemo *demo_;
+  AudioDecInnerAvBufferLbvcDemo *demo_;
 };
 
 } // namespace InnerAudioDecoderLbvcDemo

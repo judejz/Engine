@@ -22,39 +22,41 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-class AudioFFMpegVorbisDecoderPlugin : public AudioBaseCodec::CodecRegister<AudioFFMpegVorbisDecoderPlugin> {
+class AudioFFMpegVorbisDecoderPlugin
+    : public AudioBaseCodec::CodecRegister<AudioFFMpegVorbisDecoderPlugin> {
 public:
-    AudioFFMpegVorbisDecoderPlugin();
-    ~AudioFFMpegVorbisDecoderPlugin() override;
+  AudioFFMpegVorbisDecoderPlugin();
+  ~AudioFFMpegVorbisDecoderPlugin() override;
 
-    int32_t Init(const Format &format) override;
-    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) override;
-    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) override;
-    int32_t Reset() override;
-    int32_t Release() override;
-    int32_t Flush() override;
-    int32_t GetInputBufferSize() const override;
-    int32_t GetOutputBufferSize() const override;
-    Format GetFormat() const noexcept override;
-    std::string_view GetCodecType() const noexcept override;
+  int32_t Init(const Format &format) override;
+  int32_t
+  ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) override;
+  int32_t
+  ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) override;
+  int32_t Reset() override;
+  int32_t Release() override;
+  int32_t Flush() override;
+  int32_t GetInputBufferSize() const override;
+  int32_t GetOutputBufferSize() const override;
+  Format GetFormat() const noexcept override;
+  std::string_view GetCodecType() const noexcept override;
 
-    const static std::string Identify()
-    {
-        return std::string(AVCodecCodecName::AUDIO_DECODER_VORBIS_NAME);
-    }
+  const static std::string Identify() {
+    return std::string(AVCodecCodecName::AUDIO_DECODER_VORBIS_NAME);
+  }
 
 private:
-    bool CheckFormat(const Format &format);
-    void GetExtradataSize(size_t idSize, size_t setupSize) const;
-    int PutHeaderLength(uint8_t *p, size_t value) const;
-    void PutCommentHeader(int offset) const;
-    int32_t GenExtradata(const Format &format) const;
-    bool CheckSampleFormat(const Format &format);
-    bool CheckChannelCount(const Format &format);
-    bool CheckSampleRate(const Format &format) const;
+  bool CheckFormat(const Format &format);
+  void GetExtradataSize(size_t idSize, size_t setupSize) const;
+  int PutHeaderLength(uint8_t *p, size_t value) const;
+  void PutCommentHeader(int offset) const;
+  int32_t GenExtradata(const Format &format) const;
+  bool CheckSampleFormat(const Format &format);
+  bool CheckChannelCount(const Format &format);
+  bool CheckSampleRate(const Format &format) const;
 
-    std::unique_ptr<AudioFfmpegDecoderPlugin> basePlugin;
-    int32_t channels_;
+  std::unique_ptr<AudioFfmpegDecoderPlugin> basePlugin;
+  int32_t channels_;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

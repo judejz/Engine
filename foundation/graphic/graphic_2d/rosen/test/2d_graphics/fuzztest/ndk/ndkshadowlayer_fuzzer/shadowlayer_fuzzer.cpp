@@ -18,9 +18,8 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "get_object.h"
-
 #include "drawing_shadow_layer.h"
+#include "get_object.h"
 
 namespace OHOS {
 namespace Rosen {

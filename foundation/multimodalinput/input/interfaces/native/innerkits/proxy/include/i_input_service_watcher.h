@@ -20,10 +20,10 @@ namespace OHOS {
 namespace MMI {
 class IInputServiceWatcher {
 public:
-    IInputServiceWatcher() = default;
-    virtual ~IInputServiceWatcher() = default;
+  IInputServiceWatcher() = default;
+  virtual ~IInputServiceWatcher() = default;
 
-    virtual void OnServiceDied() = 0;
+  virtual void OnServiceDied() = 0;
 };
 } // namespace MMI
 } // namespace OHOS

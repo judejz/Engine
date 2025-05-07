@@ -28,133 +28,141 @@
 namespace DistributedDB {
 class RdSingleVerNaturalStore : public SingleVerNaturalStore {
 public:
-    RdSingleVerNaturalStore();
-    ~RdSingleVerNaturalStore() override;
+  RdSingleVerNaturalStore();
+  ~RdSingleVerNaturalStore() override;
 
-    // Delete the copy and assign constructors
-    DISABLE_COPY_ASSIGN_MOVE(RdSingleVerNaturalStore);
+  // Delete the copy and assign constructors
+  DISABLE_COPY_ASSIGN_MOVE(RdSingleVerNaturalStore);
 
-    // Open the database
-    int Open(const KvDBProperties &kvDBProp) override;
+  // Open the database
+  int Open(const KvDBProperties &kvDBProp) override;
 
-    // Invoked automatically when connection count is zero
-    void Close() override;
+  // Invoked automatically when connection count is zero
+  void Close() override;
 
-    // Create a connection object.
-    GenericKvDBConnection *NewConnection(int &errCode) override;
+  // Create a connection object.
+  GenericKvDBConnection *NewConnection(int &errCode) override;
 
-    // Get interface type of this kvdb.
-    int GetInterfaceType() const override;
+  // Get interface type of this kvdb.
+  int GetInterfaceType() const override;
 
-    // Get the interface ref-count, in order to access asynchronously.
-    void IncRefCount() override;
+  // Get the interface ref-count, in order to access asynchronously.
+  void IncRefCount() override;
 
-    // Drop the interface ref-count.
-    void DecRefCount() override;
+  // Drop the interface ref-count.
+  void DecRefCount() override;
 
-    // Get the identifier of this kvdb.
-    std::vector<uint8_t> GetIdentifier() const override;
+  // Get the identifier of this kvdb.
+  std::vector<uint8_t> GetIdentifier() const override;
 
-    // Get interface for syncer.
-    IKvDBSyncInterface *GetSyncInterface() override;
+  // Get interface for syncer.
+  IKvDBSyncInterface *GetSyncInterface() override;
 
-    int GetMetaData(const Key &key, Value &value) const override;
+  int GetMetaData(const Key &key, Value &value) const override;
 
-    int PutMetaData(const Key &key, const Value &value, bool isInTransaction) override;
+  int PutMetaData(const Key &key, const Value &value,
+                  bool isInTransaction) override;
 
-    // Delete multiple meta data records in a transaction.
-    int DeleteMetaData(const std::vector<Key> &keys) override;
+  // Delete multiple meta data records in a transaction.
+  int DeleteMetaData(const std::vector<Key> &keys) override;
 
-    // Delete multiple meta data records with key prefix in a transaction.
-    int DeleteMetaDataByPrefixKey(const Key &keyPrefix) const override;
+  // Delete multiple meta data records with key prefix in a transaction.
+  int DeleteMetaDataByPrefixKey(const Key &keyPrefix) const override;
 
-    int GetAllMetaKeys(std::vector<Key> &keys) const override;
+  int GetAllMetaKeys(std::vector<Key> &keys) const override;
 
-    void GetMaxTimestamp(Timestamp &stamp) const override;
+  void GetMaxTimestamp(Timestamp &stamp) const override;
 
-    void SetMaxTimestamp(Timestamp timestamp);
+  void SetMaxTimestamp(Timestamp timestamp);
 
-    int Rekey(const CipherPassword &passwd) override;
+  int Rekey(const CipherPassword &passwd) override;
 
-    int Export(const std::string &filePath, const CipherPassword &passwd) override;
+  int Export(const std::string &filePath,
+             const CipherPassword &passwd) override;
 
-    int Import(const std::string &filePath, const CipherPassword &passwd) override;
+  int Import(const std::string &filePath,
+             const CipherPassword &passwd) override;
 
-    RdSingleVerStorageExecutor *GetHandle(bool isWrite, int &errCode,
-        OperatePerm perm = OperatePerm::NORMAL_PERM) const;
+  RdSingleVerStorageExecutor *
+  GetHandle(bool isWrite, int &errCode,
+            OperatePerm perm = OperatePerm::NORMAL_PERM) const;
 
-    void ReleaseHandle(RdSingleVerStorageExecutor *&handle) const;
+  void ReleaseHandle(RdSingleVerStorageExecutor *&handle) const;
 
-    int TransObserverTypeToRegisterFunctionType(int observerType, RegisterFuncType &type) const override;
+  int TransObserverTypeToRegisterFunctionType(
+      int observerType, RegisterFuncType &type) const override;
 
-    SchemaObject GetSchemaInfo() const override;
+  SchemaObject GetSchemaInfo() const override;
 
-    bool CheckCompatible(const std::string &schema, uint8_t type) const override;
+  bool CheckCompatible(const std::string &schema, uint8_t type) const override;
 
-    Timestamp GetCurrentTimestamp();
+  Timestamp GetCurrentTimestamp();
 
-    SchemaObject GetSchemaObject() const;
+  SchemaObject GetSchemaObject() const;
 
-    const SchemaObject &GetSchemaObjectConstRef() const;
+  const SchemaObject &GetSchemaObjectConstRef() const;
 
-    const KvDBProperties &GetDbProperties() const override;
+  const KvDBProperties &GetDbProperties() const override;
 
-    int GetKvDBSize(const KvDBProperties &properties, uint64_t &size) const override;
+  int GetKvDBSize(const KvDBProperties &properties,
+                  uint64_t &size) const override;
 
-    KvDBProperties &GetDbPropertyForUpdate();
+  KvDBProperties &GetDbPropertyForUpdate();
 
-    int InitDatabaseContext(const KvDBProperties &kvDBProp);
+  int InitDatabaseContext(const KvDBProperties &kvDBProp);
 
-    int RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier &notifier);
+  int RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier &notifier);
 
-    int SetAutoLifeCycleTime(uint32_t time);
+  int SetAutoLifeCycleTime(uint32_t time);
 
-    bool IsDataMigrating() const override;
+  bool IsDataMigrating() const override;
 
-    int TriggerToMigrateData() const;
+  int TriggerToMigrateData() const;
 
-    int CheckReadDataControlled() const;
+  int CheckReadDataControlled() const;
 
-    bool IsCacheDBMode() const;
+  bool IsCacheDBMode() const;
 
-    bool IsExtendedCacheDBMode() const;
+  bool IsExtendedCacheDBMode() const;
 
-    void IncreaseCacheRecordVersion() const;
+  void IncreaseCacheRecordVersion() const;
 
-    uint64_t GetCacheRecordVersion() const;
+  uint64_t GetCacheRecordVersion() const;
 
-    uint64_t GetAndIncreaseCacheRecordVersion() const;
+  uint64_t GetAndIncreaseCacheRecordVersion() const;
 
-    int CheckIntegrity() const override;
+  int CheckIntegrity() const override;
 
-    int GetCompressionAlgo(std::set<CompressAlgorithm> &algorithmSet) const override;
+  int GetCompressionAlgo(
+      std::set<CompressAlgorithm> &algorithmSet) const override;
 
-    void SetSendDataInterceptor(const PushDataInterceptor &interceptor) override;
+  void SetSendDataInterceptor(const PushDataInterceptor &interceptor) override;
 
-    int SetMaxLogSize(uint64_t limit);
+  int SetMaxLogSize(uint64_t limit);
 
-    uint64_t GetMaxLogSize() const;
+  uint64_t GetMaxLogSize() const;
 
-    void Dump(int fd) override;
+  void Dump(int fd) override;
 
-    void WakeUpSyncer() override;
+  void WakeUpSyncer() override;
 
-    void CommitNotify(int notifyEvent, KvDBCommitNotifyFilterAbleData *data) override;
+  void CommitNotify(int notifyEvent,
+                    KvDBCommitNotifyFilterAbleData *data) override;
 
-    void SetReceiveDataInterceptor(const DataInterceptor &interceptor) override;
+  void SetReceiveDataInterceptor(const DataInterceptor &interceptor) override;
 
 private:
+  int GetAndInitStorageEngine(const KvDBProperties &kvDBProp);
 
-    int GetAndInitStorageEngine(const KvDBProperties &kvDBProp);
+  int RegisterNotification();
 
-    int RegisterNotification();
+  void ReleaseResources();
 
-    void ReleaseResources();
-
-    void InitDataBaseOption(const KvDBProperties &kvDBProp, OpenDbProperties &option);
-    mutable std::shared_mutex engineMutex_;
-    RdSingleVerStorageEngine *storageEngine_;
-    bool notificationEventsRegistered_;
+  void InitDataBaseOption(const KvDBProperties &kvDBProp,
+                          OpenDbProperties &option);
+  mutable std::shared_mutex engineMutex_;
+  RdSingleVerStorageEngine *storageEngine_;
+  bool notificationEventsRegistered_;
 };
 } // namespace DistributedDB
 #endif // RD_SINGLE_VER_NATURAL_STORE_H

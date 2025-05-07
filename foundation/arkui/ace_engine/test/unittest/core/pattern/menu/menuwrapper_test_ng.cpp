@@ -14,6 +14,7 @@
  */
 
 #include <type_traits>
+
 #include "gtest/gtest.h"
 
 #define private public
@@ -84,11 +85,11 @@ constexpr float MENU_ITEM_SIZE_WIDTH = 100.0f;
 constexpr float MENU_ITEM_SIZE_HEIGHT = 50.0f;
 
 const SizeF FULL_SCREEN_SIZE(FULL_SCREEN_WIDTH, FULL_SCREEN_HEIGHT);
-const std::vector<std::string> FONT_FAMILY_VALUE = {"cursive"};
-const std::vector<SelectParam> CREATE_VALUE = { { "content1", "icon1" }, { "content2", "" },
-    { "", "icon3" }, { "", "" } };
-const std::vector<SelectParam> CREATE_VALUE_NEW = { { "content1_new", "" }, { "", "icon4_new" },
-    { "", "" }, { "", "icon4_new" } };
+const std::vector<std::string> FONT_FAMILY_VALUE = { "cursive" };
+const std::vector<SelectParam> CREATE_VALUE = { { "content1", "icon1" }, { "content2", "" }, { "", "icon3" },
+    { "", "" } };
+const std::vector<SelectParam> CREATE_VALUE_NEW = { { "content1_new", "" }, { "", "icon4_new" }, { "", "" },
+    { "", "icon4_new" } };
 } // namespace
 class MenuWrapperTestNg : public testing::Test {
 public:
@@ -800,8 +801,7 @@ HWTEST_F(MenuWrapperTestNg, MenuWrapperPatternTestNg015, TestSize.Level1)
     auto menu2 = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
     ASSERT_NE(menu2, nullptr);
     auto mainMenu = FrameNode::CreateFrameNode("", 1, AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::MENU));
-    auto subMenu = FrameNode::CreateFrameNode(
-        "", 11, AceType::MakeRefPtr<MenuPattern>(11, "", MenuType::SUB_MENU));
+    auto subMenu = FrameNode::CreateFrameNode("", 11, AceType::MakeRefPtr<MenuPattern>(11, "", MenuType::SUB_MENU));
 
     mainMenu->MountToParent(wrapperNode);
     subMenu->MountToParent(wrapperNode);

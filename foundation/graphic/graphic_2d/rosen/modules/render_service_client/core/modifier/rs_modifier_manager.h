@@ -20,10 +20,11 @@
 #include <set>
 #include <unordered_map>
 
+#include "render_service_base/include/pipeline/rs_render_display_sync.h"
+
 #include "animation/rs_animation_rate_decider.h"
 #include "common/rs_common_def.h"
 #include "common/rs_macros.h"
-#include "render_service_base/include/pipeline/rs_render_display_sync.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -70,7 +71,7 @@ private:
     std::unordered_map<AnimationId, std::shared_ptr<RSRenderDisplaySync>> displaySyncs_;
     bool isDisplaySyncEnabled_ = false;
 
-    template <typename T>
+    template<typename T>
     friend class RSAnimatableProperty;
 };
 } // namespace Rosen

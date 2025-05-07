@@ -22,32 +22,33 @@ namespace OHOS {
 namespace AudioStandard {
 class LinearPosTimeModel {
 public:
-    LinearPosTimeModel();
+  LinearPosTimeModel();
 
-    bool ConfigSampleRate(int32_t sampleRate);
+  bool ConfigSampleRate(int32_t sampleRate);
 
-    void ResetFrameStamp(uint64_t frame, int64_t nanoTime);
+  void ResetFrameStamp(uint64_t frame, int64_t nanoTime);
 
-    bool UpdataFrameStamp(uint64_t frame, int64_t nanoTime);
+  bool UpdataFrameStamp(uint64_t frame, int64_t nanoTime);
 
-    bool GetFrameStamp(uint64_t &frame, int64_t &nanoTime);
+  bool GetFrameStamp(uint64_t &frame, int64_t &nanoTime);
 
-    void SetSpanCount(uint64_t spanCountInFrame);
+  void SetSpanCount(uint64_t spanCountInFrame);
 
-    int64_t GetTimeOfPos(uint64_t posInFrame);
+  int64_t GetTimeOfPos(uint64_t posInFrame);
 
-    virtual ~LinearPosTimeModel() = default;
-private:
-    bool IsReasonable(uint64_t frame, int64_t nanoTime);
+  virtual ~LinearPosTimeModel() = default;
 
 private:
-    bool isConfiged = false;
-    int32_t sampleRate_ = 0;
-    int64_t nanoTimePerFrame_ = 0;
-    uint64_t spanCountInFrame_ = 0;
+  bool IsReasonable(uint64_t frame, int64_t nanoTime);
 
-    uint64_t stampFrame_ = 0;
-    int64_t stampNanoTime_ = 0;
+private:
+  bool isConfiged = false;
+  int32_t sampleRate_ = 0;
+  int64_t nanoTimePerFrame_ = 0;
+  uint64_t spanCountInFrame_ = 0;
+
+  uint64_t stampFrame_ = 0;
+  int64_t stampNanoTime_ = 0;
 };
 } // namespace AudioStandard
 } // namespace OHOS

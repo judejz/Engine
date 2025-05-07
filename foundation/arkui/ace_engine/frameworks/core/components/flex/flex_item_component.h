@@ -29,13 +29,17 @@ class FlexItemComponent : public SoleChildComponent {
 
 public:
     FlexItemComponent(double flexGrow, double flexShrink, double flexBasis)
-        : flexGrow_(flexGrow), flexShrink_(flexShrink), flexBasis_(Dimension(flexBasis)) {}
+        : flexGrow_(flexGrow), flexShrink_(flexShrink), flexBasis_(Dimension(flexBasis))
+    {}
     FlexItemComponent(double flexGrow, double flexShrink, const Dimension& flexBasis)
-        : flexGrow_(flexGrow), flexShrink_(flexShrink), flexBasis_(flexBasis) {}
+        : flexGrow_(flexGrow), flexShrink_(flexShrink), flexBasis_(flexBasis)
+    {}
     FlexItemComponent(double flexGrow, double flexShrink, double flexBasis, const RefPtr<Component>& child)
-        : SoleChildComponent(child), flexGrow_(flexGrow), flexShrink_(flexShrink), flexBasis_(Dimension(flexBasis)) {}
+        : SoleChildComponent(child), flexGrow_(flexGrow), flexShrink_(flexShrink), flexBasis_(Dimension(flexBasis))
+    {}
     FlexItemComponent(double flexGrow, double flexShrink, const Dimension& flexBasis, const RefPtr<Component>& child)
-        : SoleChildComponent(child), flexGrow_(flexGrow), flexShrink_(flexShrink), flexBasis_(flexBasis) {}
+        : SoleChildComponent(child), flexGrow_(flexGrow), flexShrink_(flexShrink), flexBasis_(flexBasis)
+    {}
     FlexItemComponent() : FlexItemComponent(0.0, 1.0, -1.0) {}
     ~FlexItemComponent() override = default;
 

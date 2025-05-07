@@ -51,7 +51,7 @@ PaContainer::PaContainer(int32_t instanceId, void* paAbility, const PaContainerO
     ACE_DCHECK(callback);
     type_ = options.type;
     hapPath_ = options.hapPath;
-    workerPath_ =  options.workerPath;
+    workerPath_ = options.workerPath;
     InitializeBackend(options.language);
     platformEventCallback_ = std::move(callback);
 }
@@ -451,7 +451,7 @@ void PaContainer::OnDisConnect(int32_t instanceId, const OHOS::AAFwk::Want& want
     paBackend->OnDisConnect(want);
 }
 
-void PaContainer::OnCommand(const OHOS::AAFwk::Want &want, int startId, int32_t instanceId)
+void PaContainer::OnCommand(const OHOS::AAFwk::Want& want, int startId, int32_t instanceId)
 {
     LOGI("OnCommand with id %{private}d", instanceId);
     auto container = AceEngine::Get().GetContainer(instanceId);
@@ -464,7 +464,7 @@ void PaContainer::OnCommand(const OHOS::AAFwk::Want &want, int startId, int32_t 
     paBackend->OnCommand(want, startId);
 }
 
-bool PaContainer::OnShare(int32_t instanceId, int64_t formId, OHOS::AAFwk::WantParams &wantParams)
+bool PaContainer::OnShare(int32_t instanceId, int64_t formId, OHOS::AAFwk::WantParams& wantParams)
 {
     auto container = AceEngine::Get().GetContainer(instanceId);
     CHECK_NULL_RETURN(container, false);
@@ -475,8 +475,8 @@ bool PaContainer::OnShare(int32_t instanceId, int64_t formId, OHOS::AAFwk::WantP
     return paBackend->OnShare(formId, wantParams);
 }
 
-std::shared_ptr<AppExecFwk::PacMap> PaContainer::Call(int32_t instanceId, const Uri& uri,
-    const std::string& method, const std::string& arg, const AppExecFwk::PacMap& pacMap)
+std::shared_ptr<AppExecFwk::PacMap> PaContainer::Call(int32_t instanceId, const Uri& uri, const std::string& method,
+    const std::string& arg, const AppExecFwk::PacMap& pacMap)
 {
     std::shared_ptr<AppExecFwk::PacMap> ret = nullptr;
     auto container = AceEngine::Get().GetContainer(instanceId);

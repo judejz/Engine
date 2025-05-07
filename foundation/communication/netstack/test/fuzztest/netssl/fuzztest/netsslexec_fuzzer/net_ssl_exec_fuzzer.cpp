@@ -26,48 +26,46 @@ namespace {
 const uint8_t *g_netstackFuzzData = nullptr;
 size_t g_netstackFuzzSize = 0;
 size_t g_netstackFuzzPos = 0;
-template <class T> T GetData()
-{
-    T object{};
-    size_t objectSize = sizeof(object);
-    if (g_netstackFuzzData == nullptr || objectSize > g_netstackFuzzSize - g_netstackFuzzPos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_netstackFuzzData + g_netstackFuzzPos, objectSize);
-    if (ret != EOK) {
-        return object;
-    }
-    g_netstackFuzzPos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_netstackFuzzData == nullptr ||
+      objectSize > g_netstackFuzzSize - g_netstackFuzzPos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize,
+                         g_netstackFuzzData + g_netstackFuzzPos, objectSize);
+  if (ret != EOK) {
+    return object;
+  }
+  g_netstackFuzzPos += objectSize;
+  return object;
 }
 
-inline void SetGlobalFuzzData(const uint8_t *data, size_t size)
-{
-    g_netstackFuzzData = data;
-    g_netstackFuzzSize = size;
-    g_netstackFuzzPos = 0;
+inline void SetGlobalFuzzData(const uint8_t *data, size_t size) {
+  g_netstackFuzzData = data;
+  g_netstackFuzzSize = size;
+  g_netstackFuzzPos = 0;
 }
 } // namespace
 
-void ExecVerifyFuzzTest(const uint8_t *data, size_t size)
-{
-    if ((data == nullptr) || (size == 0)) {
-        return;
-    }
-    SetGlobalFuzzData(data, size);
-    napi_env env(GetData<napi_env>());
-    CertContext context(env, nullptr);
+void ExecVerifyFuzzTest(const uint8_t *data, size_t size) {
+  if ((data == nullptr) || (size == 0)) {
+    return;
+  }
+  SetGlobalFuzzData(data, size);
+  napi_env env(GetData<napi_env>());
+  CertContext context(env, nullptr);
 
-    SslExec::ExecVerify(&context);
+  SslExec::ExecVerify(&context);
 }
 } // namespace Ssl
 } // namespace NetStack
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::NetStack::Ssl::ExecVerifyFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::NetStack::Ssl::ExecVerifyFuzzTest(data, size);
+  return 0;
 }

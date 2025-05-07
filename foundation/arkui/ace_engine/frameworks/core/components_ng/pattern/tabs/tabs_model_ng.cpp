@@ -94,8 +94,8 @@ void TabsModelNG::Create(BarPosition barPosition, int32_t index, const RefPtr<Ta
     }
 }
 
-RefPtr<SwiperController> TabsModelNG::GetSwiperController(const RefPtr<FrameNode>& swiperNode,
-    const RefPtr<SwiperController>& swiperController)
+RefPtr<SwiperController> TabsModelNG::GetSwiperController(
+    const RefPtr<FrameNode>& swiperNode, const RefPtr<SwiperController>& swiperController)
 {
     auto swiperPaintProperty = swiperNode->GetPaintProperty<SwiperPaintProperty>();
     swiperPaintProperty->UpdateEdgeEffect(EdgeEffect::SPRING);

@@ -19,10 +19,11 @@
 #include <string>
 #include <vector>
 
+#include "foundation/arkui/ace_engine/frameworks/base/memory/referenced.h"
 #include "nweb_javascript_result_callback.h"
 #include "nweb_value.h"
+
 #include "core/components/web/resource/web_javascript_value.h"
-#include "foundation/arkui/ace_engine/frameworks/base/memory/referenced.h"
 
 namespace OHOS::Ace {
 using namespace OHOS::NWeb;
@@ -40,8 +41,8 @@ public:
         const std::string& method, const std::string& object_name, int32_t routing_id, int32_t object_id) override;
 
     std::shared_ptr<NWebValue> GetJavaScriptResultFlowbuf(std::vector<std::shared_ptr<NWebValue>> args,
-        const std::string& method, const std::string& object_name,
-        int fd, int32_t routing_id, int32_t object_id) override;
+        const std::string& method, const std::string& object_name, int fd, int32_t routing_id,
+        int32_t object_id) override;
 
     bool HasJavaScriptObjectMethods(int32_t object_id, const std::string& method_name) override;
 
@@ -51,10 +52,8 @@ public:
 
     void RemoveTransientJavaScriptObject() override;
 
-    using JavaScriptCallBackImpl = std::function<std::shared_ptr<WebJSValue>(
-        const std::string& objectName,
-        const std::string& objectMethod,
-        const std::vector<std::shared_ptr<WebJSValue>>& args)>;
+    using JavaScriptCallBackImpl = std::function<std::shared_ptr<WebJSValue>(const std::string& objectName,
+        const std::string& objectMethod, const std::vector<std::shared_ptr<WebJSValue>>& args)>;
 
     void SetJavaScriptCallBack(const JavaScriptCallBackImpl&& javaScriptCallBackImpl)
     {

@@ -90,7 +90,7 @@ public:
         eCode = errorCode;
     }
 
-    private:
+private:
     int eCode = 0;
 };
 
@@ -111,7 +111,10 @@ void NetPolicyCallbackProxyTest::SetUpTestCase()
     remoteObj_ = new (std::nothrow) MockNetIRemoteObject();
 }
 
-void NetPolicyCallbackProxyTest::TearDownTestCase() { remoteObj_ = nullptr;}
+void NetPolicyCallbackProxyTest::TearDownTestCase()
+{
+    remoteObj_ = nullptr;
+}
 
 void NetPolicyCallbackProxyTest::SetUp() {}
 

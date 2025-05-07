@@ -24,29 +24,35 @@ using namespace testing;
 using namespace testing::ext;
 using namespace OHOS::ConcurrentTask;
 
-
 class ConcurrentTaskServiceAbilityTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
-void ConcurrentTaskServiceAbilityTest::SetUpTestCase()
-{
-}
+void ConcurrentTaskServiceAbilityTest::SetUpTestCase() {}
 
-void ConcurrentTaskServiceAbilityTest::TearDownTestCase()
-{
-}
+void ConcurrentTaskServiceAbilityTest::TearDownTestCase() {}
 
-void ConcurrentTaskServiceAbilityTest::SetUp()
-{
-}
+void ConcurrentTaskServiceAbilityTest::SetUp() {}
 
-void ConcurrentTaskServiceAbilityTest::TearDown()
-{
+void ConcurrentTaskServiceAbilityTest::TearDown() {}
+
+/**
+ * @tc.name: PushTaskTest
+ * @tc.desc: Test whether the PushTask interface are normal.
+ * @tc.type: FUNC
+ */
+HWTEST_F(ConcurrentTaskServiceAbilityTest, OnStartTest, TestSize.Level1) {
+  int32_t sysAbilityId = 8745;
+  bool runOnCreate = true;
+  ConcurrentTaskServiceAbility concurrenttaskserviceability =
+      ConcurrentTaskServiceAbility(sysAbilityId, runOnCreate);
+  concurrenttaskserviceability.OnStart();
+  concurrenttaskserviceability.OnStart();
+  concurrenttaskserviceability.OnStop();
 }
 
 /**
@@ -54,32 +60,18 @@ void ConcurrentTaskServiceAbilityTest::TearDown()
  * @tc.desc: Test whether the PushTask interface are normal.
  * @tc.type: FUNC
  */
-HWTEST_F(ConcurrentTaskServiceAbilityTest, OnStartTest, TestSize.Level1)
-{
-    int32_t sysAbilityId = 8745;
-    bool runOnCreate = true;
-    ConcurrentTaskServiceAbility concurrenttaskserviceability = ConcurrentTaskServiceAbility(sysAbilityId, runOnCreate);
-    concurrenttaskserviceability.OnStart();
-    concurrenttaskserviceability.OnStart();
-    concurrenttaskserviceability.OnStop();
+HWTEST_F(ConcurrentTaskServiceAbilityTest, OnAddSystemAbilityTest,
+         TestSize.Level1) {
+  int32_t sysAbilityId = 8745;
+  bool runOnCreate = true;
+  int32_t systemAbilityId = 6587;
+  std::string deviceId = "test";
+  ConcurrentTaskServiceAbility concurrenttaskserviceability =
+      ConcurrentTaskServiceAbility(sysAbilityId, runOnCreate);
+  concurrenttaskserviceability.OnStart();
+  concurrenttaskserviceability.OnAddSystemAbility(systemAbilityId, deviceId);
+  concurrenttaskserviceability.OnRemoveSystemAbility(systemAbilityId, deviceId);
+  concurrenttaskserviceability.OnStop();
 }
-
-/**
- * @tc.name: PushTaskTest
- * @tc.desc: Test whether the PushTask interface are normal.
- * @tc.type: FUNC
- */
-HWTEST_F(ConcurrentTaskServiceAbilityTest, OnAddSystemAbilityTest, TestSize.Level1)
-{
-    int32_t sysAbilityId = 8745;
-    bool runOnCreate = true;
-    int32_t systemAbilityId = 6587;
-    std::string deviceId = "test";
-    ConcurrentTaskServiceAbility concurrenttaskserviceability = ConcurrentTaskServiceAbility(sysAbilityId, runOnCreate);
-    concurrenttaskserviceability.OnStart();
-    concurrenttaskserviceability.OnAddSystemAbility(systemAbilityId, deviceId);
-    concurrenttaskserviceability.OnRemoveSystemAbility(systemAbilityId, deviceId);
-    concurrenttaskserviceability.OnStop();
-}
-}
-}
+} // namespace FFRT_TEST
+} // namespace OHOS

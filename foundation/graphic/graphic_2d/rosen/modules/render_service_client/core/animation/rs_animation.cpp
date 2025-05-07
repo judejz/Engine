@@ -15,6 +15,8 @@
 
 #include "animation/rs_animation.h"
 
+#include "sandbox_utils.h"
+
 #include "animation/rs_animation_callback.h"
 #include "animation/rs_animation_common.h"
 #include "animation/rs_animation_trace_utils.h"
@@ -25,7 +27,6 @@
 #include "platform/common/rs_log.h"
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_node.h"
-#include "sandbox_utils.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -76,8 +77,7 @@ void RSAnimation::SetRepeatCallback(const std::shared_ptr<AnimationRepeatCallbac
     repeatCallback_ = repeatCallback;
 }
 
-void RSAnimation::SetInteractiveFinishCallback(
-    const std::shared_ptr<InteractiveAnimatorFinishCallback>& finishCallback)
+void RSAnimation::SetInteractiveFinishCallback(const std::shared_ptr<InteractiveAnimatorFinishCallback>& finishCallback)
 {
     interactiveFinishCallback_ = finishCallback;
 }
@@ -206,8 +206,7 @@ void RSAnimation::OnPause()
     if (transactionProxy != nullptr) {
         transactionProxy->AddCommand(command, target->IsRenderServiceNode(), target->GetFollowType(), target->GetId());
         if (target->NeedForcedSendToRemote()) {
-            std::unique_ptr<RSCommand> commandForRemote =
-                std::make_unique<RSAnimationPause>(target->GetId(), id_);
+            std::unique_ptr<RSCommand> commandForRemote = std::make_unique<RSAnimationPause>(target->GetId(), id_);
             transactionProxy->AddCommand(commandForRemote, true, target->GetFollowType(), target->GetId());
         }
     }
@@ -353,8 +352,7 @@ void RSAnimation::OnResume()
     if (transactionProxy != nullptr) {
         transactionProxy->AddCommand(command, target->IsRenderServiceNode(), target->GetFollowType(), target->GetId());
         if (target->NeedForcedSendToRemote()) {
-            std::unique_ptr<RSCommand> commandForRemote =
-                std::make_unique<RSAnimationResume>(target->GetId(), id_);
+            std::unique_ptr<RSCommand> commandForRemote = std::make_unique<RSAnimationResume>(target->GetId(), id_);
             transactionProxy->AddCommand(commandForRemote, true, target->GetFollowType(), target->GetId());
         }
     }
@@ -395,8 +393,7 @@ void RSAnimation::OnFinish()
     if (transactionProxy != nullptr) {
         transactionProxy->AddCommand(command, target->IsRenderServiceNode(), target->GetFollowType(), target->GetId());
         if (target->NeedForcedSendToRemote()) {
-            std::unique_ptr<RSCommand> commandForRemote =
-                std::make_unique<RSAnimationFinish>(target->GetId(), id_);
+            std::unique_ptr<RSCommand> commandForRemote = std::make_unique<RSAnimationFinish>(target->GetId(), id_);
             transactionProxy->AddCommand(commandForRemote, true, target->GetFollowType(), target->GetId());
         }
     }
@@ -528,8 +525,8 @@ void RSAnimation::StartCustomAnimation(const std::shared_ptr<RSRenderAnimation>&
 {
     auto modifierManager = RSModifierManagerMap::Instance()->GetModifierManager(gettid());
     if (modifierManager == nullptr || animation == nullptr) {
-        ROSEN_LOGE("Failed to start custom animation, modifier manager is null  animationId: %{public}" PRIu64 "!",
-            GetId());
+        ROSEN_LOGE(
+            "Failed to start custom animation, modifier manager is null  animationId: %{public}" PRIu64 "!", GetId());
         return;
     }
 

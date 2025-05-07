@@ -16,37 +16,44 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_STREAM_INCLUDE_INCREMENTAL_SOURCE_STREAM_H
 #define FRAMEWORKS_INNERKITSIMPL_STREAM_INCLUDE_INCREMENTAL_SOURCE_STREAM_H
 
-#include <cstdint>
-#include <memory>
-#include <vector>
 #include "image/input_data_stream.h"
 #include "image_type.h"
 #include "source_stream.h"
+#include <cstdint>
+#include <memory>
+#include <vector>
 
 namespace OHOS {
 namespace Media {
 class IncrementalSourceStream : public SourceStream {
 public:
-    static std::unique_ptr<IncrementalSourceStream> CreateSourceStream(IncrementalMode mode);
-    explicit IncrementalSourceStream(IncrementalMode mode);
-    ~IncrementalSourceStream() = default;
-    bool Read(uint32_t desiredSize, ImagePlugin::DataStreamBuffer &outData) override;
-    bool Read(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize) override;
-    bool Peek(uint32_t desiredSize, ImagePlugin::DataStreamBuffer &outData) override;
-    bool Peek(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize) override;
-    uint32_t Tell() override;
-    bool Seek(uint32_t position) override;
+  static std::unique_ptr<IncrementalSourceStream>
+  CreateSourceStream(IncrementalMode mode);
+  explicit IncrementalSourceStream(IncrementalMode mode);
+  ~IncrementalSourceStream() = default;
+  bool Read(uint32_t desiredSize,
+            ImagePlugin::DataStreamBuffer &outData) override;
+  bool Read(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize,
+            uint32_t &readSize) override;
+  bool Peek(uint32_t desiredSize,
+            ImagePlugin::DataStreamBuffer &outData) override;
+  bool Peek(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize,
+            uint32_t &readSize) override;
+  uint32_t Tell() override;
+  bool Seek(uint32_t position) override;
 
-    uint32_t UpdateData(const uint8_t *data, uint32_t size, bool isCompleted) override;
-    bool IsStreamCompleted() override;
-    size_t GetStreamSize() override;
-    uint8_t *GetDataPtr() override;
+  uint32_t UpdateData(const uint8_t *data, uint32_t size,
+                      bool isCompleted) override;
+  bool IsStreamCompleted() override;
+  size_t GetStreamSize() override;
+  uint8_t *GetDataPtr() override;
+
 private:
-    IncrementalMode incrementalMode_;
-    bool isFinalize_;
-    std::vector<uint8_t> sourceData_;
-    size_t dataSize_ = 0;
-    size_t dataOffset_ = 0;
+  IncrementalMode incrementalMode_;
+  bool isFinalize_;
+  std::vector<uint8_t> sourceData_;
+  size_t dataSize_ = 0;
+  size_t dataOffset_ = 0;
 };
 } // namespace Media
 } // namespace OHOS

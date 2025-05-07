@@ -16,29 +16,33 @@
 #ifndef RECORDERPROFILES_SERVICE_CLIENT_H
 #define RECORDERPROFILES_SERVICE_CLIENT_H
 
-#include <mutex>
 #include "i_recorder_profiles_service.h"
 #include "i_standard_recorder_profiles_service.h"
+#include <mutex>
 
 namespace OHOS {
 namespace Media {
 class RecorderProfilesClient : public IRecorderProfilesService {
 public:
-    static std::shared_ptr<RecorderProfilesClient> Create(const sptr<IStandardRecorderProfilesService> &ipcProxy);
-    explicit RecorderProfilesClient(const sptr<IStandardRecorderProfilesService> &ipcProxy);
-    ~RecorderProfilesClient();
-    void MediaServerDied();
+  static std::shared_ptr<RecorderProfilesClient>
+  Create(const sptr<IStandardRecorderProfilesService> &ipcProxy);
+  explicit RecorderProfilesClient(
+      const sptr<IStandardRecorderProfilesService> &ipcProxy);
+  ~RecorderProfilesClient();
+  void MediaServerDied();
 
-    bool IsAudioRecorderConfigSupported(const RecorderProfilesData &profile) override;
-    bool HasVideoRecorderProfile(int32_t sourceId, int32_t qualityLevel) override;
-    std::vector<RecorderProfilesData> GetAudioRecorderCapsInfo() override;
-    std::vector<RecorderProfilesData> GetVideoRecorderCapsInfo() override;
-    RecorderProfilesData GetVideoRecorderProfileInfo(int32_t sourceId, int32_t qualityLevel) override;
+  bool
+  IsAudioRecorderConfigSupported(const RecorderProfilesData &profile) override;
+  bool HasVideoRecorderProfile(int32_t sourceId, int32_t qualityLevel) override;
+  std::vector<RecorderProfilesData> GetAudioRecorderCapsInfo() override;
+  std::vector<RecorderProfilesData> GetVideoRecorderCapsInfo() override;
+  RecorderProfilesData
+  GetVideoRecorderProfileInfo(int32_t sourceId, int32_t qualityLevel) override;
 
 private:
-    sptr<IStandardRecorderProfilesService> recorderProfilesProxy_ = nullptr;
-    std::mutex mutex_;
+  sptr<IStandardRecorderProfilesService> recorderProfilesProxy_ = nullptr;
+  std::mutex mutex_;
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // RECORDERPROFILES_SERVICE_CLIENT_H
+} // namespace Media
+} // namespace OHOS
+#endif // RECORDERPROFILES_SERVICE_CLIENT_H

@@ -16,22 +16,24 @@
 #ifndef MANAGE_INJECT_DEVICE_H
 #define MANAGE_INJECT_DEVICE_H
 
-#include "get_device_object.h"
 #include "get_device_node.h"
+#include "get_device_object.h"
 
 namespace OHOS {
 namespace MMI {
 class ManageInjectDevice {
 public:
-    ManageInjectDevice() = default;
-    DISALLOW_COPY_AND_MOVE(ManageInjectDevice);
-    ~ManageInjectDevice() = default;
-    int32_t TransformJsonData(const DeviceItems &configData);
+  ManageInjectDevice() = default;
+  DISALLOW_COPY_AND_MOVE(ManageInjectDevice);
+  ~ManageInjectDevice() = default;
+  int32_t TransformJsonData(const DeviceItems &configData);
+
 private:
-    int32_t SendEvent(const InputEventArray &inputEventArray);
-    int32_t SendEventToDeviceNode(const InputEventArray &inputEventArray);
+  int32_t SendEvent(const InputEventArray &inputEventArray);
+  int32_t SendEventToDeviceNode(const InputEventArray &inputEventArray);
+
 private:
-    GetDeviceNode getDeviceNodeObject_;
+  GetDeviceNode getDeviceNodeObject_;
 };
 } // namespace MMI
 } // namespace OHOS

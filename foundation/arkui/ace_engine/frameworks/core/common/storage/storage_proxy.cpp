@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "base/utils/utils.h"
 #include "core/common/storage/storage_proxy.h"
+
+#include "base/utils/utils.h"
 
 namespace OHOS::Ace {
 

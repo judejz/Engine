@@ -15,43 +15,44 @@
 #ifndef VOLUME_RAMP_H
 #define VOLUME_RAMP_H
 
+#include "audio_info.h"
+#include <cmath>
 #include <cstdint>
-#include <string>
 #include <map>
 #include <mutex>
-#include <cmath>
-#include "audio_info.h"
+#include <string>
 
 namespace OHOS {
 namespace AudioStandard {
 
 enum RampDirection {
-    RAMP_UP = 0,
-    RAMP_DOWN = 1,
+  RAMP_UP = 0,
+  RAMP_DOWN = 1,
 };
 
 class VolumeRamp {
 public:
-    VolumeRamp();
-    ~VolumeRamp() = default;
-    void SetVolumeRampConfig(float targetVolume, float currStreamVolume, int32_t duration);
-    float GetRampVolume();
-    bool IsActive();
-    void Terminate();
+  VolumeRamp();
+  ~VolumeRamp() = default;
+  void SetVolumeRampConfig(float targetVolume, float currStreamVolume,
+                           int32_t duration);
+  float GetRampVolume();
+  bool IsActive();
+  void Terminate();
 
 private:
-    void SetVolumeCurve(std::vector<float> &volumes);
-    float GetScaledTime(int64_t currentTime);
-    float FindRampVolume(float time);
+  void SetVolumeCurve(std::vector<float> &volumes);
+  float GetScaledTime(int64_t currentTime);
+  float FindRampVolume(float time);
 
-    int32_t duration_ = 0;
-    RampDirection rampDirection_ = RAMP_UP;
-    std::mutex curveMapMutex_;
-    std::map<float, float> curvePoints_;
-    int64_t initTime_ = 0;
-    float scale_ = 0.0f;
-    bool isVolumeRampActive_ = false;
-    float rampVolume_ = 0.0f;
+  int32_t duration_ = 0;
+  RampDirection rampDirection_ = RAMP_UP;
+  std::mutex curveMapMutex_;
+  std::map<float, float> curvePoints_;
+  int64_t initTime_ = 0;
+  float scale_ = 0.0f;
+  bool isVolumeRampActive_ = false;
+  float rampVolume_ = 0.0f;
 };
 } // namespace AudioStandard
 } // namespace OHOS

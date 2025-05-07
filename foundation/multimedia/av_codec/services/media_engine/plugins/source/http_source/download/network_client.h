@@ -16,12 +16,12 @@
 #ifndef HISTREAMER_NETWORK_CLIENT_H
 #define HISTREAMER_NETWORK_CLIENT_H
 
-#include <string>
-#include <map>
+#include "common/status.h"
+#include "meta/media_types.h"
 #include "network_typs.h"
 #include "plugin/plugin_event.h"
-#include "meta/media_types.h"
-#include "common/status.h"
+#include <map>
+#include <string>
 
 namespace OHOS {
 namespace Media {
@@ -29,20 +29,21 @@ namespace Plugins {
 namespace HttpPlugin {
 class NetworkClient {
 public:
-    virtual ~NetworkClient() = default;
-    virtual Status Init() = 0;
-    virtual Status Open(const std::string& url, const std::map<std::string, std::string>& httpHeader,
-                        int32_t timeoutMs) = 0;
-    virtual Status RequestData(long startPos, int len, NetworkServerErrorCode& serverCode,
-                               NetworkClientErrorCode& clientCode) = 0;
-    virtual Status Close(bool isAsync) = 0;
-    virtual Status Deinit() = 0;
-    virtual Status GetIp(std::string &ip) = 0;
+  virtual ~NetworkClient() = default;
+  virtual Status Init() = 0;
+  virtual Status Open(const std::string &url,
+                      const std::map<std::string, std::string> &httpHeader,
+                      int32_t timeoutMs) = 0;
+  virtual Status RequestData(long startPos, int len,
+                             NetworkServerErrorCode &serverCode,
+                             NetworkClientErrorCode &clientCode) = 0;
+  virtual Status Close(bool isAsync) = 0;
+  virtual Status Deinit() = 0;
+  virtual Status GetIp(std::string &ip) = 0;
 };
-}
-}
-}
-}
-
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 
 #endif

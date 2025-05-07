@@ -20,49 +20,43 @@ KvStoreNbConflictDataImpl::KvStoreNbConflictDataImpl() {}
 
 KvStoreNbConflictDataImpl::~KvStoreNbConflictDataImpl() {}
 
-KvStoreNbConflictType KvStoreNbConflictDataImpl::GetType() const
-{
-    return static_cast<KvStoreNbConflictType>(data_.type);
+KvStoreNbConflictType KvStoreNbConflictDataImpl::GetType() const {
+  return static_cast<KvStoreNbConflictType>(data_.type);
 }
 
-void KvStoreNbConflictDataImpl::GetKey(Key &key) const
-{
-    key = data_.key;
+void KvStoreNbConflictDataImpl::GetKey(Key &key) const { key = data_.key; }
+
+DBStatus KvStoreNbConflictDataImpl::GetValue(ValueType type,
+                                             Value &value) const {
+  if (IsDeleted(type)) {
+    return DB_ERROR;
+  }
+
+  if (type == ValueType::OLD_VALUE) {
+    value = data_.oldData.value;
+  } else {
+    value = data_.newData.value;
+  }
+
+  return OK;
 }
 
-DBStatus KvStoreNbConflictDataImpl::GetValue(ValueType type, Value &value) const
-{
-    if (IsDeleted(type)) {
-        return DB_ERROR;
-    }
-
-    if (type == ValueType::OLD_VALUE) {
-        value = data_.oldData.value;
-    } else {
-        value = data_.newData.value;
-    }
-
-    return OK;
+bool KvStoreNbConflictDataImpl::IsDeleted(ValueType type) const {
+  if (type == ValueType::OLD_VALUE) {
+    return data_.oldData.isDeleted;
+  }
+  return data_.newData.isDeleted;
 }
 
-bool KvStoreNbConflictDataImpl::IsDeleted(ValueType type) const
-{
-    if (type == ValueType::OLD_VALUE) {
-        return data_.oldData.isDeleted;
-    }
-    return data_.newData.isDeleted;
+bool KvStoreNbConflictDataImpl::IsNative(ValueType type) const {
+  if (type == ValueType::OLD_VALUE) {
+    return data_.oldData.isLocal;
+  }
+  return data_.newData.isLocal;
 }
 
-bool KvStoreNbConflictDataImpl::IsNative(ValueType type) const
-{
-    if (type == ValueType::OLD_VALUE) {
-        return data_.oldData.isLocal;
-    }
-    return data_.newData.isLocal;
+void KvStoreNbConflictDataImpl::SetConflictData(
+    const KvDBConflictEntry &conflictData) {
+  data_ = conflictData;
 }
-
-void KvStoreNbConflictDataImpl::SetConflictData(const KvDBConflictEntry &conflictData)
-{
-    data_ = conflictData;
-}
-}
+} // namespace DistributedDB

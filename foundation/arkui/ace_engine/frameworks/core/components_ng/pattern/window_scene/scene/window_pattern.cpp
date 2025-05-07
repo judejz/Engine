@@ -20,10 +20,10 @@
 
 #include "adapter/ohos/entrance/mmi_event_convertor.h"
 #include "base/utils/system_properties.h"
-#include "core/components_ng/pattern/text/text_pattern.h"
-#include "core/components_ng/pattern/text/text_styles.h"
 #include "core/components_ng/image_provider/image_utils.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
+#include "core/components_ng/pattern/text/text_pattern.h"
+#include "core/components_ng/pattern/text/text_styles.h"
 #include "core/components_ng/pattern/window_scene/scene/window_event_process.h"
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 #include "core/components_v2/inspector/inspector_constants.h"
@@ -139,14 +139,16 @@ void WindowPattern::OnAttachToFrameNode()
     auto host = GetHost();
     CHECK_NULL_VOID(host);
     auto state = session_->GetSessionState();
-    TAG_LOGI(AceLogTag::ACE_WINDOW_SCENE, "[WMSMain]OnAttachToFrameNode id: %{public}d, node id: %{public}d, "
-        "name: %{public}s, state: %{public}u, in recents: %{public}d", session_->GetPersistentId(), host->GetId(),
-        session_->GetSessionInfo().bundleName_.c_str(), state, session_->GetShowRecent());
+    TAG_LOGI(AceLogTag::ACE_WINDOW_SCENE,
+        "[WMSMain]OnAttachToFrameNode id: %{public}d, node id: %{public}d, "
+        "name: %{public}s, state: %{public}u, in recents: %{public}d",
+        session_->GetPersistentId(), host->GetId(), session_->GetSessionInfo().bundleName_.c_str(), state,
+        session_->GetShowRecent());
     if (state == Rosen::SessionState::STATE_DISCONNECT) {
         CHECK_EQUAL_VOID(HasStartingPage(), false);
         if (session_->GetShowRecent() && session_->GetScenePersistence() &&
             (session_->GetScenePersistence()->IsSnapshotExisted() ||
-            session_->GetScenePersistence()->IsSavingSnapshot())) {
+                session_->GetScenePersistence()->IsSavingSnapshot())) {
             CreateSnapshotWindow();
             AddChild(host, snapshotWindow_, snapshotWindowName_);
             return;
@@ -253,8 +255,7 @@ RefPtr<FrameNode> WindowPattern::BuildAnimateNode(const std::string& base64Resou
 {
     CHECK_NULL_RETURN(session_, nullptr);
     const auto& sessionInfo = session_->GetSessionInfo();
-    auto testImageSource = ImageSourceInfo(
-        base64Resource, sessionInfo.bundleName_, sessionInfo.moduleName_);
+    auto testImageSource = ImageSourceInfo(base64Resource, sessionInfo.bundleName_, sessionInfo.moduleName_);
     auto animateNode = FrameNode::CreateFrameNode(
         V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<ImagePattern>());
     CHECK_NULL_RETURN(animateNode, nullptr);
@@ -284,9 +285,8 @@ RefPtr<FrameNode> WindowPattern::BuildAnimateNode(const std::string& base64Resou
     animateContext->UpdateTransformRotate(Vector5F(0.0f, 0.0f, 1.0f, 0.0f, 0.0f));
     protocol.SetDuration(ANIMATION_DURATION);
     protocol.SetRepeatCount(-1);
-    Rosen::RSNode::Animate(protocol, NODE_ANIMATION_TIMING_CURVE, [animateContext] {
-        animateContext->UpdateTransformRotate(Vector5F(0.0f, 0.0f, 1.0f, ROTATION_ANGLE, 0.0f));
-    });
+    Rosen::RSNode::Animate(protocol, NODE_ANIMATION_TIMING_CURVE,
+        [animateContext] { animateContext->UpdateTransformRotate(Vector5F(0.0f, 0.0f, 1.0f, ROTATION_ANGLE, 0.0f)); });
     animateNode->MarkModifyDone();
     return animateNode;
 }
@@ -295,8 +295,7 @@ RefPtr<FrameNode> WindowPattern::BuildStaticImageNode(const std::string& base64R
 {
     CHECK_NULL_RETURN(session_, nullptr);
     const auto& sessionInfo = session_->GetSessionInfo();
-    auto testImageSource = ImageSourceInfo(
-        base64Resource, sessionInfo.bundleName_, sessionInfo.moduleName_);
+    auto testImageSource = ImageSourceInfo(base64Resource, sessionInfo.bundleName_, sessionInfo.moduleName_);
     auto staticNode = FrameNode::CreateFrameNode(
         V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<ImagePattern>());
     CHECK_NULL_RETURN(staticNode, nullptr);
@@ -329,13 +328,13 @@ void WindowPattern::CreateASStartingWindow()
     auto host = GetHost();
     CHECK_NULL_VOID(host);
     ACE_SCOPED_TRACE("CreateASStartingWindow[id:%d][self:%d]", session_->GetPersistentId(), host->GetId());
-    
+
     CHECK_NULL_VOID(session_);
     const auto& sessionInfo = session_->GetSessionInfo();
     // get atomic service resources
     OHOS::AppExecFwk::AtomicserviceEcologicalRuleManager::AtomicserviceIconInfo atomicserviceIconInfo;
-    OHOS::AppExecFwk::AtomicserviceEcologicalRuleManager::HagServiceablityClient::GetInstance()->
-        GetAtomicserviceIconInfo(sessionInfo.bundleName_, atomicserviceIconInfo);
+    OHOS::AppExecFwk::AtomicserviceEcologicalRuleManager::HagServiceablityClient::GetInstance()
+        ->GetAtomicserviceIconInfo(sessionInfo.bundleName_, atomicserviceIconInfo);
     const auto& appNameInfo = atomicserviceIconInfo.GetAppName();
     const auto& eyelashRingIcon = atomicserviceIconInfo.GetEyelashRingIcon();
     const auto& circleIcon = atomicserviceIconInfo.GetCircleIcon();
@@ -618,10 +617,10 @@ void WindowPattern::FilterInvalidPointerItem(const std::shared_ptr<MMI::PointerE
 bool WindowPattern::IsFilterTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent)
 {
     return (pointerEvent->GetSourceType() == MMI::PointerEvent::SOURCE_TYPE_MOUSE &&
-        (pointerEvent->GetPointerAction() == MMI::PointerEvent::POINTER_ACTION_BUTTON_DOWN ||
-        pointerEvent->GetButtonId() == MMI::PointerEvent::BUTTON_NONE)) ||
-        (pointerEvent->GetPointerAction() == MMI::PointerEvent::POINTER_ACTION_PULL_MOVE ||
-        pointerEvent->GetPointerAction() == MMI::PointerEvent::POINTER_ACTION_PULL_UP);
+               (pointerEvent->GetPointerAction() == MMI::PointerEvent::POINTER_ACTION_BUTTON_DOWN ||
+                   pointerEvent->GetButtonId() == MMI::PointerEvent::BUTTON_NONE)) ||
+           (pointerEvent->GetPointerAction() == MMI::PointerEvent::POINTER_ACTION_PULL_MOVE ||
+               pointerEvent->GetPointerAction() == MMI::PointerEvent::POINTER_ACTION_PULL_UP);
 }
 
 void WindowPattern::HandleMouseEvent(const MouseInfo& info)
@@ -636,8 +635,7 @@ void WindowPattern::HandleMouseEvent(const MouseInfo& info)
     auto selfGlobalOffset = host->GetTransformRelativeOffset();
     auto scale = host->GetTransformScale();
     Platform::CalculateWindowCoordinate(selfGlobalOffset, pointerEvent, scale);
-    DelayedSingleton<WindowEventProcess>::GetInstance()->ProcessWindowMouseEvent(
-        host->GetId(), session_, pointerEvent);
+    DelayedSingleton<WindowEventProcess>::GetInstance()->ProcessWindowMouseEvent(host->GetId(), session_, pointerEvent);
     int32_t action = pointerEvent->GetPointerAction();
     if (action == MMI::PointerEvent::POINTER_ACTION_PULL_MOVE) {
         DelayedSingleton<WindowEventProcess>::GetInstance()->ProcessWindowDragEvent(
@@ -664,8 +662,8 @@ bool WindowPattern::IsFilterMouseEvent(const std::shared_ptr<MMI::PointerEvent>&
         return true;
     }
     return pointerEvent->GetButtonId() == MMI::PointerEvent::MOUSE_BUTTON_LEFT &&
-        (pointerAction == MMI::PointerEvent::POINTER_ACTION_MOVE ||
-        pointerAction == MMI::PointerEvent::POINTER_ACTION_BUTTON_UP);
+           (pointerAction == MMI::PointerEvent::POINTER_ACTION_MOVE ||
+               pointerAction == MMI::PointerEvent::POINTER_ACTION_BUTTON_UP);
 }
 
 void WindowPattern::TransferFocusState(bool focusState)
@@ -690,24 +688,23 @@ void WindowPattern::SetWindowSceneConsumed(int32_t action)
             action == MMI::PointerEvent::POINTER_ACTION_BUTTON_DOWN) {
             pipeline->SetWindowSceneConsumed(true);
         }
-        if (action == MMI::PointerEvent::POINTER_ACTION_UP ||
-            action == MMI::PointerEvent::POINTER_ACTION_BUTTON_UP ||
+        if (action == MMI::PointerEvent::POINTER_ACTION_UP || action == MMI::PointerEvent::POINTER_ACTION_BUTTON_UP ||
             action == MMI::PointerEvent::POINTER_ACTION_PULL_UP) {
             pipeline->SetWindowSceneConsumed(false);
         }
     }
 }
 
-void WindowPattern::AddChild(const RefPtr<FrameNode>& host, const RefPtr<FrameNode>& child,
-    const std::string& nodeType, int32_t index)
+void WindowPattern::AddChild(
+    const RefPtr<FrameNode>& host, const RefPtr<FrameNode>& child, const std::string& nodeType, int32_t index)
 {
     ACE_SCOPED_TRACE("WindowScene::AddChild[%s][self:%d]", nodeType.c_str(), host->GetId());
     host->AddChild(child, index);
     TAG_LOGI(AceLogTag::ACE_WINDOW_SCENE, "AddChild %{public}s, %{public}d", nodeType.c_str(), host->GetId());
 }
 
-void WindowPattern::RemoveChild(const RefPtr<FrameNode>& host, const RefPtr<FrameNode>& child,
-    const std::string& nodeType, bool allowTransition)
+void WindowPattern::RemoveChild(
+    const RefPtr<FrameNode>& host, const RefPtr<FrameNode>& child, const std::string& nodeType, bool allowTransition)
 {
     ACE_SCOPED_TRACE("WindowScene::RemoveChild[%s][self:%d]", nodeType.c_str(), host->GetId());
     host->RemoveChild(child, allowTransition);

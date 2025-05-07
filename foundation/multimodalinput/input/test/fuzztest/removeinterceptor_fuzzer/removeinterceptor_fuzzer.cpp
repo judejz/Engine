@@ -23,29 +23,26 @@
 
 namespace OHOS {
 namespace MMI {
-void RemoveInterceptorFuzzTest(const uint8_t* data, size_t /* size */)
-{
-    if (data == nullptr) {
-        return;
-    }
-    MMI_HILOGD("RemoveInterceptorFuzzTest");
+void RemoveInterceptorFuzzTest(const uint8_t *data, size_t /* size */) {
+  if (data == nullptr) {
+    return;
+  }
+  MMI_HILOGD("RemoveInterceptorFuzzTest");
 
-    int32_t interceptorId = *(reinterpret_cast<const int32_t*>(data));
-    InputManager::GetInstance()->RemoveInterceptor(interceptorId);
+  int32_t interceptorId = *(reinterpret_cast<const int32_t *>(data));
+  InputManager::GetInstance()->RemoveInterceptor(interceptorId);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return 0;
-    }
-    if (size < sizeof(int32_t)) {
-        return 0;
-    }
-    OHOS::MMI::RemoveInterceptorFuzzTest(data, size);
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
     return 0;
+  }
+  if (size < sizeof(int32_t)) {
+    return 0;
+  }
+  OHOS::MMI::RemoveInterceptorFuzzTest(data, size);
+  return 0;
 }
-

@@ -15,17 +15,18 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_rating_ffi.h"
 
-#include "base/log/ace_scoring_log.h"
 #include "cj_lambda.h"
+
+#include "base/log/ace_scoring_log.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/components_ng/pattern/rating/rating_model_ng.h"
 
 namespace {
-    constexpr double RATING_SCORE_DEFAULT = 0;
-    constexpr int32_t STARS_DEFAULT = 5;
-    constexpr double STEPS_DEFAULT = 0.5;
-}
+constexpr double RATING_SCORE_DEFAULT = 0;
+constexpr int32_t STARS_DEFAULT = 5;
+constexpr double STEPS_DEFAULT = 0.5;
+} // namespace
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
@@ -33,7 +34,7 @@ using namespace OHOS::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkRatingCreate(double rating, bool indicator)
 {
-    double ratnum = rating <= 0 ?  RATING_SCORE_DEFAULT : rating;
+    double ratnum = rating <= 0 ? RATING_SCORE_DEFAULT : rating;
     RatingModel::GetInstance()->Create(ratnum, indicator);
 }
 
@@ -63,9 +64,7 @@ void FfiOHOSAceFrameworkRatingSetStarStyle(
 
 void FfiOHOSAceFrameworkRatingSetOnChange(void (*callback)(double))
 {
-    auto onChange = [lambda = CJLambda::Create(callback)](const std::string& value) {
-        lambda(std::stod(value));
-    };
+    auto onChange = [lambda = CJLambda::Create(callback)](const std::string& value) { lambda(std::stod(value)); };
     RatingModel::GetInstance()->SetOnChange(onChange);
 }
 }

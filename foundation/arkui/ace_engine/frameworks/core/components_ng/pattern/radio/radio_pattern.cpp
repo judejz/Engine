@@ -651,7 +651,7 @@ CalcSize RadioPattern::GetChildContentSize()
 {
     auto host = GetHost();
     auto layoutProperty = host->GetLayoutProperty<LayoutProperty>();
-    auto &&layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
+    auto&& layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
     if (layoutConstraint && layoutConstraint->selfIdealSize) {
         auto selfIdealSize = layoutConstraint->selfIdealSize;
         if (selfIdealSize->IsValid()) {

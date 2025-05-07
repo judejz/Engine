@@ -17,11 +17,11 @@
 #define FRAMEWORKS_SURFACE_INCLUDE_BUFFER_CLIENT_PRODUCER_H
 
 #include <map>
-#include <vector>
 #include <mutex>
+#include <vector>
 
-#include <iremote_proxy.h>
 #include <iremote_object.h>
+#include <iremote_proxy.h>
 
 #include <ibuffer_producer.h>
 
@@ -30,97 +30,115 @@
 namespace OHOS {
 class BufferClientProducer : public IRemoteProxy<IBufferProducer> {
 public:
-    BufferClientProducer(const sptr<IRemoteObject>& impl);
-    virtual ~BufferClientProducer();
+  BufferClientProducer(const sptr<IRemoteObject> &impl);
+  virtual ~BufferClientProducer();
 
-    GSError GetProducerInitInfo(ProducerInitInfo &info) override;
+  GSError GetProducerInitInfo(ProducerInitInfo &info) override;
 
-    GSError RequestBuffer(const BufferRequestConfig &config, sptr<BufferExtraData> &bedata,
-                          RequestBufferReturnValue &retval) override;
-    GSError RequestBuffers(const BufferRequestConfig &config, std::vector<sptr<BufferExtraData>> &bedata,
-        std::vector<RequestBufferReturnValue> &retvalues) override;
+  GSError RequestBuffer(const BufferRequestConfig &config,
+                        sptr<BufferExtraData> &bedata,
+                        RequestBufferReturnValue &retval) override;
+  GSError
+  RequestBuffers(const BufferRequestConfig &config,
+                 std::vector<sptr<BufferExtraData>> &bedata,
+                 std::vector<RequestBufferReturnValue> &retvalues) override;
 
-    GSError CancelBuffer(uint32_t sequence, sptr<BufferExtraData> bedata) override;
+  GSError CancelBuffer(uint32_t sequence,
+                       sptr<BufferExtraData> bedata) override;
 
-    GSError FlushBuffer(uint32_t sequence, sptr<BufferExtraData> bedata,
-                        sptr<SyncFence> fence, BufferFlushConfigWithDamages &config) override;
+  GSError FlushBuffer(uint32_t sequence, sptr<BufferExtraData> bedata,
+                      sptr<SyncFence> fence,
+                      BufferFlushConfigWithDamages &config) override;
 
-    GSError FlushBuffers(const std::vector<uint32_t> &sequences,
-        const std::vector<sptr<BufferExtraData>> &bedata,
-        const std::vector<sptr<SyncFence>> &fences,
-        const std::vector<BufferFlushConfigWithDamages> &configs) override;
+  GSError FlushBuffers(
+      const std::vector<uint32_t> &sequences,
+      const std::vector<sptr<BufferExtraData>> &bedata,
+      const std::vector<sptr<SyncFence>> &fences,
+      const std::vector<BufferFlushConfigWithDamages> &configs) override;
 
-    GSError GetLastFlushedBuffer(sptr<SurfaceBuffer>& buffer,
-        sptr<SyncFence>& fence, float matrix[16], bool isUseNewMatrix) override;
-    uint32_t GetQueueSize() override;
-    GSError SetQueueSize(uint32_t queueSize) override;
+  GSError GetLastFlushedBuffer(sptr<SurfaceBuffer> &buffer,
+                               sptr<SyncFence> &fence, float matrix[16],
+                               bool isUseNewMatrix) override;
+  uint32_t GetQueueSize() override;
+  GSError SetQueueSize(uint32_t queueSize) override;
 
-    GSError GetName(std::string &name) override;
-    uint64_t GetUniqueId() override;
-    GSError GetNameAndUniqueId(std::string& name, uint64_t& uniqueId) override;
+  GSError GetName(std::string &name) override;
+  uint64_t GetUniqueId() override;
+  GSError GetNameAndUniqueId(std::string &name, uint64_t &uniqueId) override;
 
-    int32_t GetDefaultWidth() override;
-    int32_t GetDefaultHeight() override;
-    GSError SetDefaultUsage(uint64_t usage) override;
-    uint64_t GetDefaultUsage() override;
-    GSError SetTransform(GraphicTransformType transform) override;
+  int32_t GetDefaultWidth() override;
+  int32_t GetDefaultHeight() override;
+  GSError SetDefaultUsage(uint64_t usage) override;
+  uint64_t GetDefaultUsage() override;
+  GSError SetTransform(GraphicTransformType transform) override;
 
-    GSError AttachBuffer(sptr<SurfaceBuffer>& buffer) override;
-    GSError AttachBuffer(sptr<SurfaceBuffer>& buffer, int32_t timeOut) override;
-    GSError DetachBuffer(sptr<SurfaceBuffer>& buffer) override;
-    GSError RegisterReleaseListener(sptr<IProducerListener> listener) override;
-    GSError UnRegisterReleaseListener() override;
+  GSError AttachBuffer(sptr<SurfaceBuffer> &buffer) override;
+  GSError AttachBuffer(sptr<SurfaceBuffer> &buffer, int32_t timeOut) override;
+  GSError DetachBuffer(sptr<SurfaceBuffer> &buffer) override;
+  GSError RegisterReleaseListener(sptr<IProducerListener> listener) override;
+  GSError UnRegisterReleaseListener() override;
 
-    GSError IsSupportedAlloc(const std::vector<BufferVerifyAllocInfo> &infos, std::vector<bool> &supporteds) override;
+  GSError IsSupportedAlloc(const std::vector<BufferVerifyAllocInfo> &infos,
+                           std::vector<bool> &supporteds) override;
 
-    // Call carefully. This interface will empty all caches of the current process
-    GSError CleanCache(bool cleanAll) override;
-    GSError Connect() override;
-    GSError Disconnect() override;
-    GSError GoBackground() override;
+  // Call carefully. This interface will empty all caches of the current process
+  GSError CleanCache(bool cleanAll) override;
+  GSError Connect() override;
+  GSError Disconnect() override;
+  GSError GoBackground() override;
 
-    GSError SetScalingMode(uint32_t sequence, ScalingMode scalingMode) override;
-    GSError SetBufferHold(bool hold) override;
-    GSError SetMetaData(uint32_t sequence, const std::vector<GraphicHDRMetaData> &metaData) override;
-    GSError SetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey key,
-                           const std::vector<uint8_t> &metaData) override;
-    GSError SetTunnelHandle(const GraphicExtDataHandle *handle) override;
-    GSError GetPresentTimestamp(uint32_t sequence, GraphicPresentTimestampType type, int64_t &time) override;
+  GSError SetScalingMode(uint32_t sequence, ScalingMode scalingMode) override;
+  GSError SetBufferHold(bool hold) override;
+  GSError SetMetaData(uint32_t sequence,
+                      const std::vector<GraphicHDRMetaData> &metaData) override;
+  GSError SetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey key,
+                         const std::vector<uint8_t> &metaData) override;
+  GSError SetTunnelHandle(const GraphicExtDataHandle *handle) override;
+  GSError GetPresentTimestamp(uint32_t sequence,
+                              GraphicPresentTimestampType type,
+                              int64_t &time) override;
 
-    sptr<NativeSurface> GetNativeSurface() override;
+  sptr<NativeSurface> GetNativeSurface() override;
 
-    GSError GetTransform(GraphicTransformType &transform) override;
-    GSError AttachBufferToQueue(sptr<SurfaceBuffer> buffer) override;
-    GSError DetachBufferFromQueue(sptr<SurfaceBuffer> buffer) override;
+  GSError GetTransform(GraphicTransformType &transform) override;
+  GSError AttachBufferToQueue(sptr<SurfaceBuffer> buffer) override;
+  GSError DetachBufferFromQueue(sptr<SurfaceBuffer> buffer) override;
 
-    GSError GetTransformHint(GraphicTransformType &transformHint) override;
-    GSError SetTransformHint(GraphicTransformType transformHint) override;
-    GSError SetScalingMode(ScalingMode scalingMode) override;
+  GSError GetTransformHint(GraphicTransformType &transformHint) override;
+  GSError SetTransformHint(GraphicTransformType transformHint) override;
+  GSError SetScalingMode(ScalingMode scalingMode) override;
 
-    GSError SetSurfaceSourceType(OHSurfaceSource sourceType) override;
-    GSError GetSurfaceSourceType(OHSurfaceSource &sourceType) override;
+  GSError SetSurfaceSourceType(OHSurfaceSource sourceType) override;
+  GSError GetSurfaceSourceType(OHSurfaceSource &sourceType) override;
 
-    GSError SetSurfaceAppFrameworkType(std::string appFrameworkType) override;
-    GSError GetSurfaceAppFrameworkType(std::string &appFrameworkType) override;
+  GSError SetSurfaceAppFrameworkType(std::string appFrameworkType) override;
+  GSError GetSurfaceAppFrameworkType(std::string &appFrameworkType) override;
 
-    GSError SetHdrWhitePointBrightness(float brightness) override;
-    GSError SetSdrWhitePointBrightness(float brightness) override;
+  GSError SetHdrWhitePointBrightness(float brightness) override;
+  GSError SetSdrWhitePointBrightness(float brightness) override;
 
-    GSError AcquireLastFlushedBuffer(sptr<SurfaceBuffer> &buffer, sptr<SyncFence> &fence,
-        float matrix[16], uint32_t matrixSize, bool isUseNewMatrix) override;
-    GSError ReleaseLastFlushedBuffer(uint32_t sequence) override;
+  GSError AcquireLastFlushedBuffer(sptr<SurfaceBuffer> &buffer,
+                                   sptr<SyncFence> &fence, float matrix[16],
+                                   uint32_t matrixSize,
+                                   bool isUseNewMatrix) override;
+  GSError ReleaseLastFlushedBuffer(uint32_t sequence) override;
+
 private:
-    GSError MessageVariables(MessageParcel &arg);
-    GSError SendRequest(uint32_t command, MessageParcel &arg, MessageParcel &reply, MessageOption &opt);
-    GSError CheckRetval(MessageParcel &reply);
-    GSError GetLastFlushedBufferCommon(sptr<SurfaceBuffer>& buffer,
-        sptr<SyncFence>& fence, float matrix[16], uint32_t matrixSize, bool isUseNewMatrix, uint32_t command);
-    static inline BrokerDelegator<BufferClientProducer> delegator_;
-    std::string name_ = "not init";
-    uint64_t uniqueId_ = 0;
-    std::mutex mutex_;
-    sptr<IBufferProducerToken> token_;
-    GraphicTransformType lastSetTransformType_ = GraphicTransformType::GRAPHIC_ROTATE_BUTT;
+  GSError MessageVariables(MessageParcel &arg);
+  GSError SendRequest(uint32_t command, MessageParcel &arg,
+                      MessageParcel &reply, MessageOption &opt);
+  GSError CheckRetval(MessageParcel &reply);
+  GSError GetLastFlushedBufferCommon(sptr<SurfaceBuffer> &buffer,
+                                     sptr<SyncFence> &fence, float matrix[16],
+                                     uint32_t matrixSize, bool isUseNewMatrix,
+                                     uint32_t command);
+  static inline BrokerDelegator<BufferClientProducer> delegator_;
+  std::string name_ = "not init";
+  uint64_t uniqueId_ = 0;
+  std::mutex mutex_;
+  sptr<IBufferProducerToken> token_;
+  GraphicTransformType lastSetTransformType_ =
+      GraphicTransformType::GRAPHIC_ROTATE_BUTT;
 };
 }; // namespace OHOS
 

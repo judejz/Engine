@@ -21,6 +21,7 @@
 
 #include "get_object.h"
 #include "skia_adapter/skia_canvas.h"
+
 #include "utils/memory_stream.h"
 
 namespace OHOS {
@@ -50,7 +51,7 @@ void MemoryStreamFuzzTest000(const uint8_t* data, size_t size)
     MemoryStream mem1 = MemoryStream(dataStr, str_size);
     MemoryStream mem2 = MemoryStream(dataStr, str_size, static_cast<bool>(copyData));
     if (dataStr != nullptr) {
-        delete [] dataStr;
+        delete[] dataStr;
         dataStr = nullptr;
     }
 }

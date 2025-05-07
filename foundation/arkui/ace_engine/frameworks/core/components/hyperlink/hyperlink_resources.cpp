@@ -72,13 +72,15 @@ std::string HyperlinkResources::CallResRegisterMethod(const std::string& method,
     auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
     auto weakRes = AceType::WeakClaim(AceType::RawPtr(resRegister));
 
-    platformTaskExecutor.PostTask([method, param, weakRes] {
-        auto resRegister = weakRes.Upgrade();
-        if (resRegister != nullptr) {
-            std::string result;
-            resRegister->OnMethodCall(method, param, result);
-        }
-    }, "ArkUIHyperlinkCallResRegisterMethod");
+    platformTaskExecutor.PostTask(
+        [method, param, weakRes] {
+            auto resRegister = weakRes.Upgrade();
+            if (resRegister != nullptr) {
+                std::string result;
+                resRegister->OnMethodCall(method, param, result);
+            }
+        },
+        "ArkUIHyperlinkCallResRegisterMethod");
     return "";
 }
 
@@ -109,17 +111,19 @@ void HyperlinkResources::CreatePluginResource(const WeakPtr<PipelineContext>& co
         SingleTaskExecutor::Make(pipelineContext->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
     auto resRegister = pipelineContext->GetPlatformResRegister();
     auto weakRes = AceType::WeakClaim(AceType::RawPtr(resRegister));
-    platformTaskExecutor.PostTask([weak = WeakClaim(this), weakRes] {
-        auto hyperlinkResource = weak.Upgrade();
-        if (!hyperlinkResource) {
-            return;
-        }
-        auto resRegister = weakRes.Upgrade();
-        if (!resRegister) {
-            return;
-        }
-        hyperlinkResource->id_ = resRegister->CreateResource(HYPERLINK_PARAM, HYPER_CREATE_PARAM);
-    }, "ArkUIHyperlinkCreatePluginResource");
+    platformTaskExecutor.PostTask(
+        [weak = WeakClaim(this), weakRes] {
+            auto hyperlinkResource = weak.Upgrade();
+            if (!hyperlinkResource) {
+                return;
+            }
+            auto resRegister = weakRes.Upgrade();
+            if (!resRegister) {
+                return;
+            }
+            hyperlinkResource->id_ = resRegister->CreateResource(HYPERLINK_PARAM, HYPER_CREATE_PARAM);
+        },
+        "ArkUIHyperlinkCreatePluginResource");
 }
 
 void HyperlinkResources::ReleasePluginResource()

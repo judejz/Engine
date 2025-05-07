@@ -15,41 +15,40 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_navigation_ffi.h"
 
+#include "cj_lambda.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_collection_ffi.h"
+#include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/navigation/navigation_declaration.h"
 #include "core/components_ng/pattern/navigation/navigation_model.h"
-#include "core/components_ng/base/view_stack_processor.h"
-#include "cj_lambda.h"
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 namespace OHOS::Ace {
 
-void ParseBarItems(const std::vector<NavigationItem> &items, std::vector<NG::BarItem>& barItems)
+void ParseBarItems(const std::vector<NavigationItem>& items, std::vector<NG::BarItem>& barItems)
 {
     for (size_t i = 0; i < items.size(); i++) {
         NG::BarItem toolBarItem;
         toolBarItem.text = items[i].value;
         toolBarItem.icon = items[i].icon;
         auto builderFunc = items[i].builder;
-        auto onItemClick = [func = std::move(builderFunc)]() {
-            func();
-        };
+        auto onItemClick = [func = std::move(builderFunc)]() { func(); };
         LOGD("ParseBarItems text: %{public}s, icon: %{public}s", toolBarItem.text->c_str(), toolBarItem.icon->c_str());
         toolBarItem.action = onItemClick;
         barItems.push_back(toolBarItem);
     }
 }
 
-}
+} // namespace OHOS::Ace
 extern "C" {
 void FfiOHOSAceFrameworkNavigationCreate()
 {
     NavigationModel::GetInstance()->Create();
 }
 
-void FfiOHOSAceFrameworkNavigationSetTitle(const char *title)
+void FfiOHOSAceFrameworkNavigationSetTitle(const char* title)
 {
     NavigationModel::GetInstance()->SetTitle(title);
 }
@@ -66,14 +65,14 @@ void FfiOHOSAceFrameworkNavigationSetTitleWithBuilder(void (*builder)())
     NavigationModel::GetInstance()->SetCustomTitle(customNode);
 }
 
-void FfiOHOSAceFrameworkNavigationSetSubTitle(const char *subTitle)
+void FfiOHOSAceFrameworkNavigationSetSubTitle(const char* subTitle)
 {
     NavigationModel::GetInstance()->SetSubtitle(subTitle);
 }
 
 void FfiOHOSAceFrameworkNavigationSetMenus(VectorNavigationItemHandle menus)
 {
-    const auto &menuVector = *reinterpret_cast<std::vector<NavigationItem> *>(menus);
+    const auto& menuVector = *reinterpret_cast<std::vector<NavigationItem>*>(menus);
     std::vector<NG::BarItem> menuItems;
     ParseBarItems(menuVector, menuItems);
     NavigationModel::GetInstance()->SetMenuItems(std::move(menuItems));
@@ -98,7 +97,7 @@ void FfiOHOSAceFrameworkNavigationSetTitleMode(int32_t titleMode)
 
 void FfiOHOSAceFrameworkNavigationSetToolBar(VectorNavigationItemHandle toolBars)
 {
-    const auto &toolBarVector = *reinterpret_cast<std::vector<NavigationItem> *>(toolBars);
+    const auto& toolBarVector = *reinterpret_cast<std::vector<NavigationItem>*>(toolBars);
     std::vector<NG::BarItem> toolBarItems;
     ParseBarItems(toolBarVector, toolBarItems);
     NavigationModel::GetInstance()->SetToolBarItems(std::move(toolBarItems));
@@ -134,9 +133,8 @@ void FfiOHOSAceFrameworkNavigationSetHideBackButton(bool isHide)
 void FfiOHOSAceFrameworkNavigationSetOnTitleModeChanged(void (*callback)(int32_t))
 {
     auto onChange = CJLambda::Create(callback);
-    auto onTitleModeChange = [func = std::move(onChange)](NG::NavigationTitleMode mode) {
-        func(static_cast<int32_t>(mode));
-    };
+    auto onTitleModeChange = [func = std::move(onChange)](
+                                 NG::NavigationTitleMode mode) { func(static_cast<int32_t>(mode)); };
     NavigationModel::GetInstance()->SetOnTitleModeChange(std::move(onTitleModeChange), [](auto) {});
 }
 }

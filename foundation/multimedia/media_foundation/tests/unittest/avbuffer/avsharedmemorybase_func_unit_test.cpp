@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include "buffer/avsharedmemory.h"
 #include "buffer/avsharedmemorybase.h"
 #include "common/status.h"
+#include <gtest/gtest.h>
 
 constexpr int SIZE = 15;
 
@@ -29,13 +29,13 @@ namespace Media {
 namespace AvsharedmemorybaseUnitTest {
 class AvsharedmemorybaseUnitTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp(void);
+  void SetUp(void);
 
-    void TearDown(void);
+  void TearDown(void);
 };
 
 void AvsharedmemorybaseUnitTest::SetUpTestCase(void) {}
@@ -51,11 +51,11 @@ void AvsharedmemorybaseUnitTest::TearDown(void) {}
  * @tc.desc: Test AVSharedMemoryBase::Read interface, set readSize to 0.
  * @tc.type: FUNC
  */
-HWTEST_F(AvsharedmemorybaseUnitTest, Read_Test_001, TestSize.Level0)
-{
-    std::shared_ptr<AVSharedMemoryBase> memory =
-        std::make_shared<AVSharedMemoryBase>(SIZE, AVSharedMemory::Flags::FLAGS_READ_WRITE, "test");
-    EXPECT_EQ(memory->Read(nullptr, 0, 0), 0);
+HWTEST_F(AvsharedmemorybaseUnitTest, Read_Test_001, TestSize.Level0) {
+  std::shared_ptr<AVSharedMemoryBase> memory =
+      std::make_shared<AVSharedMemoryBase>(
+          SIZE, AVSharedMemory::Flags::FLAGS_READ_WRITE, "test");
+  EXPECT_EQ(memory->Read(nullptr, 0, 0), 0);
 }
 
 /**
@@ -63,26 +63,26 @@ HWTEST_F(AvsharedmemorybaseUnitTest, Read_Test_001, TestSize.Level0)
  * @tc.desc: Test Read interface, read data from memory.
  * @tc.type: FUNC
  */
-HWTEST_F(AvsharedmemorybaseUnitTest, Read, TestSize.Level0)
-{
-    // 1. Set up the test environment
-    std::shared_ptr<AVSharedMemoryBase> memory =
-        std::make_shared<AVSharedMemoryBase>(SIZE, AVSharedMemory::Flags::FLAGS_READ_WRITE, "test");
-    ASSERT_TRUE(memory != nullptr);
-    int32_t ret = memory->Init();
-    ASSERT_TRUE(ret == static_cast<int32_t>(Status::OK));
+HWTEST_F(AvsharedmemorybaseUnitTest, Read, TestSize.Level0) {
+  // 1. Set up the test environment
+  std::shared_ptr<AVSharedMemoryBase> memory =
+      std::make_shared<AVSharedMemoryBase>(
+          SIZE, AVSharedMemory::Flags::FLAGS_READ_WRITE, "test");
+  ASSERT_TRUE(memory != nullptr);
+  int32_t ret = memory->Init();
+  ASSERT_TRUE(ret == static_cast<int32_t>(Status::OK));
 
-    // 2. Call the function to be tested
-    uint8_t buffer[SIZE] = {0};
-    ret = memory->Write(buffer, SIZE);
-    ASSERT_TRUE(ret == SIZE);
+  // 2. Call the function to be tested
+  uint8_t buffer[SIZE] = {0};
+  ret = memory->Write(buffer, SIZE);
+  ASSERT_TRUE(ret == SIZE);
 
-    // 3. Verify the result
-    uint8_t readBuffer[SIZE] = {0};
-    ret = memory->Read(readBuffer, SIZE);
-    ASSERT_TRUE(ret == SIZE);
-    ASSERT_TRUE(memcmp(buffer, readBuffer, SIZE) == 0);
+  // 3. Verify the result
+  uint8_t readBuffer[SIZE] = {0};
+  ret = memory->Read(readBuffer, SIZE);
+  ASSERT_TRUE(ret == SIZE);
+  ASSERT_TRUE(memcmp(buffer, readBuffer, SIZE) == 0);
 }
-}  // namespace AvsharedmemorybaseUnitTest
-}  // namespace Media
-}  // namespace OHOS
+} // namespace AvsharedmemorybaseUnitTest
+} // namespace Media
+} // namespace OHOS

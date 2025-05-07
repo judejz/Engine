@@ -18,12 +18,7 @@
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 
-enum TestEnum {
-    ONE = 1,
-    TWO,
-    THREE,
-    FOUR
-};
+enum TestEnum { ONE = 1, TWO, THREE, FOUR };
 
 /*
  * Constructor
@@ -58,7 +53,7 @@ static napi_value Export(napi_env env, napi_value exports)
 
     napi_value result = nullptr;
     napi_define_class(env, "Number", NAPI_AUTO_LENGTH, NumberConstructor, nullptr,
-        sizeof(descriptors) / sizeof(*descriptors), descriptors, &result);
+                      sizeof(descriptors) / sizeof(*descriptors), descriptors, &result);
 
     napi_set_named_property(env, exports, "Number", result);
     return exports;

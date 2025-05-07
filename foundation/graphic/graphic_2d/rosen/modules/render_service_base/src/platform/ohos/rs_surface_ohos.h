@@ -25,9 +25,7 @@ namespace Rosen {
 class RenderContext;
 class RSSurfaceOhos : public RSSurface {
 public:
-    RSSurfaceOhos(const sptr<Surface>& producer) : producer_(producer)
-    {
-    }
+    RSSurfaceOhos(const sptr<Surface>& producer) : producer_(producer) {}
 
     sptr<Surface> GetSurface() const
     {
@@ -45,6 +43,7 @@ public:
     virtual sptr<SurfaceBuffer> GetCurrentBuffer() = 0;
     void ClearAllBuffer() override;
     virtual void SetTimeOut(int32_t timeOut);
+
 protected:
     sptr<Surface> producer_;
     RenderContext* context_ = nullptr;

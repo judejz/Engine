@@ -25,27 +25,26 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 class WatcherHandleDeleter {
 public:
-    void operator()(uv_fs_event_t *ptr)
-    {
-        if (ptr == nullptr) {
-            return;
-        }
-
-        uv_fs_event_stop(ptr);
-        uv_handle_t *handle = reinterpret_cast<uv_handle_t *>(ptr);
-        uv_close(handle, [](uv_handle_t *handle) { delete handle; });
+  void operator()(uv_fs_event_t *ptr) {
+    if (ptr == nullptr) {
+      return;
     }
+
+    uv_fs_event_stop(ptr);
+    uv_handle_t *handle = reinterpret_cast<uv_handle_t *>(ptr);
+    uv_close(handle, [](uv_handle_t *handle) { delete handle; });
+  }
 };
 
 struct WatcherInforArg {
-    int events = 0;
-    napi_env env = nullptr;
-    napi_ref ref = nullptr;
+  int events = 0;
+  napi_env env = nullptr;
+  napi_ref ref = nullptr;
 };
 
 struct WatcherEntity {
-    std::unique_ptr<WatcherInforArg> data_;
-    std::unique_ptr<uv_fs_event_t, WatcherHandleDeleter> fsEventReq_;
+  std::unique_ptr<WatcherInforArg> data_;
+  std::unique_ptr<uv_fs_event_t, WatcherHandleDeleter> fsEventReq_;
 };
 } // namespace ModuleFileIO
 } // namespace DistributedFS

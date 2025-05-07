@@ -16,6 +16,7 @@
 #ifndef MOCK_FROM_RENDERER_DISPATCHER_STUB_H
 #define MOCK_FROM_RENDERER_DISPATCHER_STUB_H
 #include <gmock/gmock.h>
+
 #include "form_renderer_dispatcher_stub.h"
 
 namespace OHOS {
@@ -40,6 +41,6 @@ public:
     }
     bool SendRequest_called = false;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 #endif // MOCK_FROM_RENDERER_DISPATCHER_STUB_H

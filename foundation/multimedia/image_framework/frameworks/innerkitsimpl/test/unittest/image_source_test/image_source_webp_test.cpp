@@ -13,8 +13,6 @@
  * limitations under the License.
  */
 #define private public
-#include <gtest/gtest.h>
-#include <fstream>
 #include "directory_ex.h"
 #include "image_log.h"
 #include "image_packer.h"
@@ -25,6 +23,8 @@
 #include "incremental_pixel_map.h"
 #include "media_errors.h"
 #include "pixel_map.h"
+#include <fstream>
+#include <gtest/gtest.h>
 
 #undef LOG_DOMAIN
 #define LOG_DOMAIN LOG_TAG_DOMAIN_ID_IMAGE
@@ -38,27 +38,41 @@ using namespace OHOS::ImageSourceUtil;
 
 namespace OHOS {
 namespace Multimedia {
-static constexpr uint32_t DEFAULT_DELAY_UTIME = 10000;  // 10 ms.
-static const std::string IMAGE_INPUT_WEBP_PATH = "/data/local/tmp/image/test_large.webp";
-static const std::string IMAGE_INPUT_HW_JPEG_PATH = "/data/local/tmp/image/test_hw.jpg";
-static const std::string IMAGE_OUTPUT_JPEG_FILE_PATH = "/data/test/test_webp_file.jpg";
-static const std::string IMAGE_OUTPUT_JPEG_BUFFER_PATH = "/data/test/test_webp_buffer.jpg";
-static const std::string IMAGE_OUTPUT_JPEG_ISTREAM_PATH = "/data/test/test_webp_istream.jpg";
-static const std::string IMAGE_OUTPUT_JPEG_INC_PATH = "/data/test/test_webp_inc.jpg";
-static const std::string IMAGE_OUTPUT_JPEG_MULTI_FILE1_PATH = "/data/test/test_webp_file1.jpg";
-static const std::string IMAGE_OUTPUT_JPEG_MULTI_FILE2_PATH = "/data/test/test_webp_file2.jpg";
-static const std::string IMAGE_OUTPUT_JPEG_MULTI_INC1_PATH = "/data/test/test_webp_inc1.jpg";
-static const std::string IMAGE_OUTPUT_JPEG_MULTI_ONETIME1_PATH = "/data/test/test_webp_onetime1.jpg";
-static const std::string IMAGE_OUTPUT_JPEG_MULTI_INC2_PATH = "/data/test/test_webp_inc2.jpg";
-static const std::string IMAGE_OUTPUT_JPEG_MULTI_ONETIME2_PATH = "/data/test/test_webp_onetime2.jpg";
-static const std::string TEST_FILE_SINGLE_FRAME_WEBP = "/data/local/tmp/image/test_single_frame.webp";
-static const std::string TEST_FILE_MULTI_FRAME_WEBP = "/data/local/tmp/image/test_multi_frame.webp";
+static constexpr uint32_t DEFAULT_DELAY_UTIME = 10000; // 10 ms.
+static const std::string IMAGE_INPUT_WEBP_PATH =
+    "/data/local/tmp/image/test_large.webp";
+static const std::string IMAGE_INPUT_HW_JPEG_PATH =
+    "/data/local/tmp/image/test_hw.jpg";
+static const std::string IMAGE_OUTPUT_JPEG_FILE_PATH =
+    "/data/test/test_webp_file.jpg";
+static const std::string IMAGE_OUTPUT_JPEG_BUFFER_PATH =
+    "/data/test/test_webp_buffer.jpg";
+static const std::string IMAGE_OUTPUT_JPEG_ISTREAM_PATH =
+    "/data/test/test_webp_istream.jpg";
+static const std::string IMAGE_OUTPUT_JPEG_INC_PATH =
+    "/data/test/test_webp_inc.jpg";
+static const std::string IMAGE_OUTPUT_JPEG_MULTI_FILE1_PATH =
+    "/data/test/test_webp_file1.jpg";
+static const std::string IMAGE_OUTPUT_JPEG_MULTI_FILE2_PATH =
+    "/data/test/test_webp_file2.jpg";
+static const std::string IMAGE_OUTPUT_JPEG_MULTI_INC1_PATH =
+    "/data/test/test_webp_inc1.jpg";
+static const std::string IMAGE_OUTPUT_JPEG_MULTI_ONETIME1_PATH =
+    "/data/test/test_webp_onetime1.jpg";
+static const std::string IMAGE_OUTPUT_JPEG_MULTI_INC2_PATH =
+    "/data/test/test_webp_inc2.jpg";
+static const std::string IMAGE_OUTPUT_JPEG_MULTI_ONETIME2_PATH =
+    "/data/test/test_webp_onetime2.jpg";
+static const std::string TEST_FILE_SINGLE_FRAME_WEBP =
+    "/data/local/tmp/image/test_single_frame.webp";
+static const std::string TEST_FILE_MULTI_FRAME_WEBP =
+    "/data/local/tmp/image/test_multi_frame.webp";
 static const std::string TEST_FILE_JPG = "/data/local/tmp/image/test.jpg";
 
 class ImageSourceWebpTest : public testing::Test {
 public:
-    ImageSourceWebpTest() {}
-    ~ImageSourceWebpTest() {}
+  ImageSourceWebpTest() {}
+  ~ImageSourceWebpTest() {}
 };
 
 /**
@@ -66,46 +80,51 @@ public:
  * @tc.desc: Decode webp image from file source stream
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, WebpImageDecode001, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by correct webp file path and jpeg format hit.
-     * @tc.expected: step1. create image source success.
-     */
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    opts.formatHint = "image/webp";
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_WEBP_PATH, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. get support decode image format.
-     * @tc.expected: step2. get support format info success.
-     */
-    std::set<string> formats;
-    uint32_t ret = imageSource->GetSupportedFormats(formats);
-    ASSERT_EQ(ret, SUCCESS);
-    /**
-     * @tc.steps: step3. decode image source to pixel map by default decode options.
-     * @tc.expected: step3. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap.get(), nullptr);
-    /**
-     * @tc.steps: step4. get image source information.
-     * @tc.expected: step4. get image source information success and source state is parsed.
-     */
-    SourceInfo sourceInfo = imageSource->GetSourceInfo(errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_EQ(sourceInfo.state, SourceInfoState::FILE_INFO_PARSED);
-    /**
-     * @tc.steps: step5. compress the pixel map to jpeg file.
-     * @tc.expected: step5. pack pixel map success and the jpeg compress file.
-     */
-    int64_t packSize = PackImage(IMAGE_OUTPUT_JPEG_FILE_PATH, std::move(pixelMap));
-    ASSERT_NE(packSize, 0);
+HWTEST_F(ImageSourceWebpTest, WebpImageDecode001, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by correct webp file path and jpeg
+   * format hit.
+   * @tc.expected: step1. create image source success.
+   */
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  opts.formatHint = "image/webp";
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(IMAGE_INPUT_WEBP_PATH, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. get support decode image format.
+   * @tc.expected: step2. get support format info success.
+   */
+  std::set<string> formats;
+  uint32_t ret = imageSource->GetSupportedFormats(formats);
+  ASSERT_EQ(ret, SUCCESS);
+  /**
+   * @tc.steps: step3. decode image source to pixel map by default decode
+   * options.
+   * @tc.expected: step3. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  std::unique_ptr<PixelMap> pixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap.get(), nullptr);
+  /**
+   * @tc.steps: step4. get image source information.
+   * @tc.expected: step4. get image source information success and source state
+   * is parsed.
+   */
+  SourceInfo sourceInfo = imageSource->GetSourceInfo(errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_EQ(sourceInfo.state, SourceInfoState::FILE_INFO_PARSED);
+  /**
+   * @tc.steps: step5. compress the pixel map to jpeg file.
+   * @tc.expected: step5. pack pixel map success and the jpeg compress file.
+   */
+  int64_t packSize =
+      PackImage(IMAGE_OUTPUT_JPEG_FILE_PATH, std::move(pixelMap));
+  ASSERT_NE(packSize, 0);
 }
 
 /**
@@ -113,27 +132,28 @@ HWTEST_F(ImageSourceWebpTest, WebpImageDecode001, TestSize.Level3)
  * @tc.desc: Create image source by correct webp file path and wrong format hit.
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, WebpImageDecode002, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by correct webp file path and default format hit.
-     * @tc.expected: step1. create image source success.
-     */
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_WEBP_PATH, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. get image info from input image.
-     * @tc.expected: step2. get image info success.
-     */
-    ImageInfo imageInfo;
-    uint32_t ret = imageSource->GetImageInfo(0, imageInfo);
-    ASSERT_EQ(ret, SUCCESS);
-    ret = imageSource->GetImageInfo(imageInfo);
-    ASSERT_EQ(imageInfo.size.width, 588);
-    ASSERT_EQ(imageInfo.size.height, 662);
+HWTEST_F(ImageSourceWebpTest, WebpImageDecode002, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by correct webp file path and default
+   * format hit.
+   * @tc.expected: step1. create image source success.
+   */
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(IMAGE_INPUT_WEBP_PATH, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. get image info from input image.
+   * @tc.expected: step2. get image info success.
+   */
+  ImageInfo imageInfo;
+  uint32_t ret = imageSource->GetImageInfo(0, imageInfo);
+  ASSERT_EQ(ret, SUCCESS);
+  ret = imageSource->GetImageInfo(imageInfo);
+  ASSERT_EQ(imageInfo.size.width, 588);
+  ASSERT_EQ(imageInfo.size.height, 662);
 }
 
 /**
@@ -141,18 +161,19 @@ HWTEST_F(ImageSourceWebpTest, WebpImageDecode002, TestSize.Level3)
  * @tc.desc: Create image source by correct webp file path and wrong format hit.
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, WebpImageDecode003, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by correct webp file path and wrong format hit.
-     * @tc.expected: step1. create image source success.
-     */
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    opts.formatHint = "image/png";
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_WEBP_PATH, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
+HWTEST_F(ImageSourceWebpTest, WebpImageDecode003, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by correct webp file path and wrong
+   * format hit.
+   * @tc.expected: step1. create image source success.
+   */
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  opts.formatHint = "image/png";
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(IMAGE_INPUT_WEBP_PATH, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
 }
 
 /**
@@ -160,17 +181,18 @@ HWTEST_F(ImageSourceWebpTest, WebpImageDecode003, TestSize.Level3)
  * @tc.desc: Create image source by wrong webp file path and default format hit.
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, WebpImageDecode004, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by wrong webp file path and default format hit.
-     * @tc.expected: step1. create image source error.
-     */
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource("/data/jpeg/test.webp", opts, errorCode);
-    ASSERT_EQ(errorCode, ERR_IMAGE_SOURCE_DATA);
-    ASSERT_EQ(imageSource.get(), nullptr);
+HWTEST_F(ImageSourceWebpTest, WebpImageDecode004, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by wrong webp file path and default
+   * format hit.
+   * @tc.expected: step1. create image source error.
+   */
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource("/data/jpeg/test.webp", opts, errorCode);
+  ASSERT_EQ(errorCode, ERR_IMAGE_SOURCE_DATA);
+  ASSERT_EQ(imageSource.get(), nullptr);
 }
 
 /**
@@ -178,49 +200,56 @@ HWTEST_F(ImageSourceWebpTest, WebpImageDecode004, TestSize.Level3)
  * @tc.desc: Decode webp image from buffer source stream
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, WebpImageDecode005, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by buffer source stream and default format hit
-     * @tc.expected: step1. create image source success.
-     */
-    size_t bufferSize = 0;
-    bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_WEBP_PATH, bufferSize);
-    ASSERT_EQ(ret, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
-    ASSERT_NE(buffer, nullptr);
-    ret = ReadFileToBuffer(IMAGE_INPUT_WEBP_PATH, buffer, bufferSize);
-    ASSERT_EQ(ret, true);
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(buffer, bufferSize, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. decode image source to pixel map by default decode options
-     * @tc.expected: step2. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap.get(), nullptr);
+HWTEST_F(ImageSourceWebpTest, WebpImageDecode005, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by buffer source stream and default
+   * format hit
+   * @tc.expected: step1. create image source success.
+   */
+  size_t bufferSize = 0;
+  bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_WEBP_PATH, bufferSize);
+  ASSERT_EQ(ret, true);
+  uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+  ASSERT_NE(buffer, nullptr);
+  ret = ReadFileToBuffer(IMAGE_INPUT_WEBP_PATH, buffer, bufferSize);
+  ASSERT_EQ(ret, true);
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(buffer, bufferSize, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. decode image source to pixel map by default decode
+   * options
+   * @tc.expected: step2. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  std::unique_ptr<PixelMap> pixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap.get(), nullptr);
 
-    ImageInfo imageInfo;
-    pixelMap->GetImageInfo(imageInfo);
-    decodeOpts.CropRect = { imageInfo.size.width - 1, imageInfo.size.height - 1, 1, 1 };
-    std::unique_ptr<PixelMap> cropPixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_NE(pixelMap.get(), nullptr);
-    cropPixelMap->GetImageInfo(imageInfo);
-    ASSERT_EQ(imageInfo.size.width, 1);
-    ASSERT_EQ(imageInfo.size.height, 1);
-    /**
-     * @tc.steps: step3. compress the pixel map to jpeg file.
-     * @tc.expected: step3. pack pixel map success and the jpeg compress file size.
-     */
-    ImagePacker imagePacker;
-    int64_t packSize = PackImage(IMAGE_OUTPUT_JPEG_BUFFER_PATH, std::move(pixelMap));
-    ASSERT_NE(packSize, 0);
-    free(buffer);
+  ImageInfo imageInfo;
+  pixelMap->GetImageInfo(imageInfo);
+  decodeOpts.CropRect = {imageInfo.size.width - 1, imageInfo.size.height - 1, 1,
+                         1};
+  std::unique_ptr<PixelMap> cropPixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_NE(pixelMap.get(), nullptr);
+  cropPixelMap->GetImageInfo(imageInfo);
+  ASSERT_EQ(imageInfo.size.width, 1);
+  ASSERT_EQ(imageInfo.size.height, 1);
+  /**
+   * @tc.steps: step3. compress the pixel map to jpeg file.
+   * @tc.expected: step3. pack pixel map success and the jpeg compress file
+   * size.
+   */
+  ImagePacker imagePacker;
+  int64_t packSize =
+      PackImage(IMAGE_OUTPUT_JPEG_BUFFER_PATH, std::move(pixelMap));
+  ASSERT_NE(packSize, 0);
+  free(buffer);
 }
 
 /**
@@ -228,34 +257,39 @@ HWTEST_F(ImageSourceWebpTest, WebpImageDecode005, TestSize.Level3)
  * @tc.desc: Decode webp image from istream source stream
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, WebpImageDecode006, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by istream source stream and default format hit
-     * @tc.expected: step1. create image source success.
-     */
-    std::unique_ptr<std::fstream> fs = std::make_unique<std::fstream>();
-    fs->open(IMAGE_INPUT_WEBP_PATH, std::fstream::binary | std::fstream::in);
-    bool isOpen = fs->is_open();
-    ASSERT_EQ(isOpen, true);
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(std::move(fs), opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. decode image source to pixel map by default decode options
-     * @tc.expected: step2. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    /**
-     * @tc.steps: step3. compress the pixel map to jpeg file.
-     * @tc.expected: step3. pack pixel map success and the jpeg compress file size.
-     */
-    int64_t packSize = PackImage(IMAGE_OUTPUT_JPEG_ISTREAM_PATH, std::move(pixelMap));
-    ASSERT_NE(packSize, 0);
+HWTEST_F(ImageSourceWebpTest, WebpImageDecode006, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by istream source stream and default
+   * format hit
+   * @tc.expected: step1. create image source success.
+   */
+  std::unique_ptr<std::fstream> fs = std::make_unique<std::fstream>();
+  fs->open(IMAGE_INPUT_WEBP_PATH, std::fstream::binary | std::fstream::in);
+  bool isOpen = fs->is_open();
+  ASSERT_EQ(isOpen, true);
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(std::move(fs), opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. decode image source to pixel map by default decode
+   * options
+   * @tc.expected: step2. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  std::unique_ptr<PixelMap> pixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  /**
+   * @tc.steps: step3. compress the pixel map to jpeg file.
+   * @tc.expected: step3. pack pixel map success and the jpeg compress file
+   * size.
+   */
+  int64_t packSize =
+      PackImage(IMAGE_OUTPUT_JPEG_ISTREAM_PATH, std::move(pixelMap));
+  ASSERT_NE(packSize, 0);
 }
 
 /**
@@ -263,60 +297,65 @@ HWTEST_F(ImageSourceWebpTest, WebpImageDecode006, TestSize.Level3)
  * @tc.desc: Decode webp image from incremental source stream
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, WebpImageDecode007, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by incremental source stream and default format hit
-     * @tc.expected: step1. create image source success.
-     */
-    size_t bufferSize = 0;
-    bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_WEBP_PATH, bufferSize);
-    ASSERT_EQ(fileRet, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
-    ASSERT_NE(buffer, nullptr);
-    fileRet = ReadFileToBuffer(IMAGE_INPUT_WEBP_PATH, buffer, bufferSize);
-    ASSERT_EQ(fileRet, true);
-    uint32_t errorCode = 0;
-    IncrementalSourceOptions incOpts;
-    incOpts.incrementalMode = IncrementalMode::INCREMENTAL_DATA;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateIncrementalImageSource(incOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. update incremental stream every 10 ms with random data size and promote decode
-     * image to pixel map by default decode options
-     * @tc.expected: step2. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    decodeOpts.desiredSize.height = 1024;
-    decodeOpts.desiredSize.width = 512;
-    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
-    uint32_t updateSize = 0;
-    srand(time(nullptr));
-    bool isCompleted = false;
-    while (updateSize < bufferSize) {
-        uint32_t updateOnceSize = rand() % 1024;
-        if (updateSize + updateOnceSize > bufferSize) {
-            updateOnceSize = bufferSize - updateSize;
-            isCompleted = true;
-        }
-        uint32_t ret = imageSource->UpdateData(buffer + updateSize, updateOnceSize, isCompleted);
-        ASSERT_EQ(ret, SUCCESS);
-        uint8_t decodeProgress = 0;
-        incPixelMap->PromoteDecoding(decodeProgress);
-        updateSize += updateOnceSize;
-        usleep(DEFAULT_DELAY_UTIME);
+HWTEST_F(ImageSourceWebpTest, WebpImageDecode007, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by incremental source stream and
+   * default format hit
+   * @tc.expected: step1. create image source success.
+   */
+  size_t bufferSize = 0;
+  bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_WEBP_PATH, bufferSize);
+  ASSERT_EQ(fileRet, true);
+  uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+  ASSERT_NE(buffer, nullptr);
+  fileRet = ReadFileToBuffer(IMAGE_INPUT_WEBP_PATH, buffer, bufferSize);
+  ASSERT_EQ(fileRet, true);
+  uint32_t errorCode = 0;
+  IncrementalSourceOptions incOpts;
+  incOpts.incrementalMode = IncrementalMode::INCREMENTAL_DATA;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateIncrementalImageSource(incOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. update incremental stream every 10 ms with random data
+   * size and promote decode image to pixel map by default decode options
+   * @tc.expected: step2. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  decodeOpts.desiredSize.height = 1024;
+  decodeOpts.desiredSize.width = 512;
+  std::unique_ptr<IncrementalPixelMap> incPixelMap =
+      imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
+  uint32_t updateSize = 0;
+  srand(time(nullptr));
+  bool isCompleted = false;
+  while (updateSize < bufferSize) {
+    uint32_t updateOnceSize = rand() % 1024;
+    if (updateSize + updateOnceSize > bufferSize) {
+      updateOnceSize = bufferSize - updateSize;
+      isCompleted = true;
     }
-    incPixelMap->DetachFromDecoding();
-    IncrementalDecodingStatus status = incPixelMap->GetDecodingStatus();
-    ASSERT_EQ(status.decodingProgress, 100);
-    /**
-     * @tc.steps: step3. compress the pixel map to jpeg file.
-     * @tc.expected: step3. pack pixel map success and the jpeg compress file size.
-     */
-    int64_t packSize = PackImage(IMAGE_OUTPUT_JPEG_INC_PATH, std::move(incPixelMap));
-    ASSERT_NE(packSize, 0);
-    free(buffer);
+    uint32_t ret = imageSource->UpdateData(buffer + updateSize, updateOnceSize,
+                                           isCompleted);
+    ASSERT_EQ(ret, SUCCESS);
+    uint8_t decodeProgress = 0;
+    incPixelMap->PromoteDecoding(decodeProgress);
+    updateSize += updateOnceSize;
+    usleep(DEFAULT_DELAY_UTIME);
+  }
+  incPixelMap->DetachFromDecoding();
+  IncrementalDecodingStatus status = incPixelMap->GetDecodingStatus();
+  ASSERT_EQ(status.decodingProgress, 100);
+  /**
+   * @tc.steps: step3. compress the pixel map to jpeg file.
+   * @tc.expected: step3. pack pixel map success and the jpeg compress file
+   * size.
+   */
+  int64_t packSize =
+      PackImage(IMAGE_OUTPUT_JPEG_INC_PATH, std::move(incPixelMap));
+  ASSERT_NE(packSize, 0);
+  free(buffer);
 }
 
 /**
@@ -324,181 +363,208 @@ HWTEST_F(ImageSourceWebpTest, WebpImageDecode007, TestSize.Level3)
  * @tc.desc: Decode webp image multiple times from one ImageSource
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, WebpImageDecode008, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by webp file path.
-     * @tc.expected: step1. create image source success.
-     */
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_WEBP_PATH, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. decode image source to pixel map by default decode options.
-     * @tc.expected: step2. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    std::unique_ptr<PixelMap> pixelMap1 = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap1.get(), nullptr);
-    /**
-     * @tc.steps: step3. decode image source to pixel map by default decode options again.
-     * @tc.expected: step3. decode image source to pixel map success.
-     */
-    std::unique_ptr<PixelMap> pixelMap2 = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap1.get(), nullptr);
-    /**
-     * @tc.steps: step4. compress the pixel map to jpeg file.
-     * @tc.expected: step4. pack pixel map success and the jpeg compress file size.
-     */
-    int64_t packSize = PackImage(IMAGE_OUTPUT_JPEG_MULTI_FILE1_PATH, std::move(pixelMap1));
-    ASSERT_NE(packSize, 0);
-    packSize = PackImage(IMAGE_OUTPUT_JPEG_MULTI_FILE2_PATH, std::move(pixelMap2));
-    ASSERT_NE(packSize, 0);
+HWTEST_F(ImageSourceWebpTest, WebpImageDecode008, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by webp file path.
+   * @tc.expected: step1. create image source success.
+   */
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(IMAGE_INPUT_WEBP_PATH, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. decode image source to pixel map by default decode
+   * options.
+   * @tc.expected: step2. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  std::unique_ptr<PixelMap> pixelMap1 =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap1.get(), nullptr);
+  /**
+   * @tc.steps: step3. decode image source to pixel map by default decode
+   * options again.
+   * @tc.expected: step3. decode image source to pixel map success.
+   */
+  std::unique_ptr<PixelMap> pixelMap2 =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap1.get(), nullptr);
+  /**
+   * @tc.steps: step4. compress the pixel map to jpeg file.
+   * @tc.expected: step4. pack pixel map success and the jpeg compress file
+   * size.
+   */
+  int64_t packSize =
+      PackImage(IMAGE_OUTPUT_JPEG_MULTI_FILE1_PATH, std::move(pixelMap1));
+  ASSERT_NE(packSize, 0);
+  packSize =
+      PackImage(IMAGE_OUTPUT_JPEG_MULTI_FILE2_PATH, std::move(pixelMap2));
+  ASSERT_NE(packSize, 0);
 }
 
 /**
  * @tc.name: WebpImageDecode009
- * @tc.desc: Decode webp image by incremental mode and then decode again by one-time mode.
+ * @tc.desc: Decode webp image by incremental mode and then decode again by
+ * one-time mode.
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, WebpImageDecode009, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by incremental source stream and default format hit
-     * @tc.expected: step1. create image source success.
-     */
-    size_t bufferSize = 0;
-    bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_WEBP_PATH, bufferSize);
-    ASSERT_EQ(fileRet, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
-    ASSERT_NE(buffer, nullptr);
-    fileRet = ReadFileToBuffer(IMAGE_INPUT_WEBP_PATH, buffer, bufferSize);
-    ASSERT_EQ(fileRet, true);
-    uint32_t errorCode = 0;
-    IncrementalSourceOptions incOpts;
-    incOpts.incrementalMode = IncrementalMode::INCREMENTAL_DATA;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateIncrementalImageSource(incOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. update incremental stream every 10 ms with random data size and promote decode
-     * image to pixel map by default decode options
-     * @tc.expected: step2. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    decodeOpts.desiredPixelFormat = PixelFormat::BGRA_8888;
-    decodeOpts.rotateDegrees = 180;
-    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
-    uint32_t updateSize = 0;
-    srand(time(nullptr));
-    bool isCompleted = false;
-    while (updateSize < bufferSize) {
-        uint32_t updateOnceSize = rand() % 1024;
-        if (updateSize + updateOnceSize > bufferSize) {
-            updateOnceSize = bufferSize - updateSize;
-            isCompleted = true;
-        }
-        uint32_t ret = imageSource->UpdateData(buffer + updateSize, updateOnceSize, isCompleted);
-        ASSERT_EQ(ret, SUCCESS);
-        uint8_t decodeProgress = 0;
-        incPixelMap->PromoteDecoding(decodeProgress);
-        updateSize += updateOnceSize;
-        usleep(DEFAULT_DELAY_UTIME);
+HWTEST_F(ImageSourceWebpTest, WebpImageDecode009, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by incremental source stream and
+   * default format hit
+   * @tc.expected: step1. create image source success.
+   */
+  size_t bufferSize = 0;
+  bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_WEBP_PATH, bufferSize);
+  ASSERT_EQ(fileRet, true);
+  uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+  ASSERT_NE(buffer, nullptr);
+  fileRet = ReadFileToBuffer(IMAGE_INPUT_WEBP_PATH, buffer, bufferSize);
+  ASSERT_EQ(fileRet, true);
+  uint32_t errorCode = 0;
+  IncrementalSourceOptions incOpts;
+  incOpts.incrementalMode = IncrementalMode::INCREMENTAL_DATA;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateIncrementalImageSource(incOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. update incremental stream every 10 ms with random data
+   * size and promote decode image to pixel map by default decode options
+   * @tc.expected: step2. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  decodeOpts.desiredPixelFormat = PixelFormat::BGRA_8888;
+  decodeOpts.rotateDegrees = 180;
+  std::unique_ptr<IncrementalPixelMap> incPixelMap =
+      imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
+  uint32_t updateSize = 0;
+  srand(time(nullptr));
+  bool isCompleted = false;
+  while (updateSize < bufferSize) {
+    uint32_t updateOnceSize = rand() % 1024;
+    if (updateSize + updateOnceSize > bufferSize) {
+      updateOnceSize = bufferSize - updateSize;
+      isCompleted = true;
     }
-    incPixelMap->DetachFromDecoding();
-    IncrementalDecodingStatus status = incPixelMap->GetDecodingStatus();
-    ASSERT_EQ(status.decodingProgress, 100);
-    /**
-     * @tc.steps: step3. decode image source to pixel map by default decode options again.
-     * @tc.expected: step3. decode image source to pixel map success.
-     */
-    std::unique_ptr<PixelMap> pixelMap1 = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap1.get(), nullptr);
-    /**
-     * @tc.steps: step4. compress the pixel map to jpeg file.
-     * @tc.expected: step4. pack pixel map success and the jpeg compress file size.
-     */
-    int64_t packSize = PackImage(IMAGE_OUTPUT_JPEG_MULTI_INC1_PATH, std::move(incPixelMap));
-    ASSERT_NE(packSize, 0);
-    packSize = PackImage(IMAGE_OUTPUT_JPEG_MULTI_ONETIME1_PATH, std::move(pixelMap1));
-    ASSERT_NE(packSize, 0);
-    free(buffer);
+    uint32_t ret = imageSource->UpdateData(buffer + updateSize, updateOnceSize,
+                                           isCompleted);
+    ASSERT_EQ(ret, SUCCESS);
+    uint8_t decodeProgress = 0;
+    incPixelMap->PromoteDecoding(decodeProgress);
+    updateSize += updateOnceSize;
+    usleep(DEFAULT_DELAY_UTIME);
+  }
+  incPixelMap->DetachFromDecoding();
+  IncrementalDecodingStatus status = incPixelMap->GetDecodingStatus();
+  ASSERT_EQ(status.decodingProgress, 100);
+  /**
+   * @tc.steps: step3. decode image source to pixel map by default decode
+   * options again.
+   * @tc.expected: step3. decode image source to pixel map success.
+   */
+  std::unique_ptr<PixelMap> pixelMap1 =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap1.get(), nullptr);
+  /**
+   * @tc.steps: step4. compress the pixel map to jpeg file.
+   * @tc.expected: step4. pack pixel map success and the jpeg compress file
+   * size.
+   */
+  int64_t packSize =
+      PackImage(IMAGE_OUTPUT_JPEG_MULTI_INC1_PATH, std::move(incPixelMap));
+  ASSERT_NE(packSize, 0);
+  packSize =
+      PackImage(IMAGE_OUTPUT_JPEG_MULTI_ONETIME1_PATH, std::move(pixelMap1));
+  ASSERT_NE(packSize, 0);
+  free(buffer);
 }
 
 /**
  * @tc.name: WebpImageDecode010
- * @tc.desc: Decode webp image by one-time mode and then decode again by incremental mode.
+ * @tc.desc: Decode webp image by one-time mode and then decode again by
+ * incremental mode.
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, WebpImageDecode010, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by incremental source stream and default format hit
-     * @tc.expected: step1. create image source success.
-     */
-    size_t bufferSize = 0;
-    bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_WEBP_PATH, bufferSize);
-    ASSERT_EQ(fileRet, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
-    ASSERT_NE(buffer, nullptr);
-    fileRet = ReadFileToBuffer(IMAGE_INPUT_WEBP_PATH, buffer, bufferSize);
-    ASSERT_EQ(fileRet, true);
-    uint32_t errorCode = 0;
-    IncrementalSourceOptions incOpts;
-    incOpts.incrementalMode = IncrementalMode::INCREMENTAL_DATA;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateIncrementalImageSource(incOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. update incremental stream every 10 ms with random data size.
-     * @tc.expected: step2. update success.
-     */
-    uint32_t updateSize = 0;
-    bool isCompleted = false;
-    while (updateSize < bufferSize) {
-        uint32_t updateOnceSize = rand() % 1024;
-        if (updateSize + updateOnceSize > bufferSize) {
-            updateOnceSize = bufferSize - updateSize;
-            isCompleted = true;
-        }
-        uint32_t ret = imageSource->UpdateData(buffer + updateSize, updateOnceSize, isCompleted);
-        ASSERT_EQ(ret, SUCCESS);
-        updateSize += updateOnceSize;
+HWTEST_F(ImageSourceWebpTest, WebpImageDecode010, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by incremental source stream and
+   * default format hit
+   * @tc.expected: step1. create image source success.
+   */
+  size_t bufferSize = 0;
+  bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_WEBP_PATH, bufferSize);
+  ASSERT_EQ(fileRet, true);
+  uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+  ASSERT_NE(buffer, nullptr);
+  fileRet = ReadFileToBuffer(IMAGE_INPUT_WEBP_PATH, buffer, bufferSize);
+  ASSERT_EQ(fileRet, true);
+  uint32_t errorCode = 0;
+  IncrementalSourceOptions incOpts;
+  incOpts.incrementalMode = IncrementalMode::INCREMENTAL_DATA;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateIncrementalImageSource(incOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. update incremental stream every 10 ms with random data
+   * size.
+   * @tc.expected: step2. update success.
+   */
+  uint32_t updateSize = 0;
+  bool isCompleted = false;
+  while (updateSize < bufferSize) {
+    uint32_t updateOnceSize = rand() % 1024;
+    if (updateSize + updateOnceSize > bufferSize) {
+      updateOnceSize = bufferSize - updateSize;
+      isCompleted = true;
     }
+    uint32_t ret = imageSource->UpdateData(buffer + updateSize, updateOnceSize,
+                                           isCompleted);
+    ASSERT_EQ(ret, SUCCESS);
+    updateSize += updateOnceSize;
+  }
 
-    /**
-     * @tc.steps: step3. decode image source to pixel map by default decode options.
-     * @tc.expected: step3. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    std::unique_ptr<PixelMap> pixelMap1 = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap1.get(), nullptr);
+  /**
+   * @tc.steps: step3. decode image source to pixel map by default decode
+   * options.
+   * @tc.expected: step3. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  std::unique_ptr<PixelMap> pixelMap1 =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap1.get(), nullptr);
 
-    /**
-     * @tc.steps: step4. decode image source to pixel map by incremental mode again.
-     * @tc.expected: step4. decode image source to pixel map success.
-     */
-    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
-    uint8_t decodeProgress = 0;
-    incPixelMap->PromoteDecoding(decodeProgress);
-    incPixelMap->DetachFromDecoding();
-    IncrementalDecodingStatus status = incPixelMap->GetDecodingStatus();
-    ASSERT_EQ(status.decodingProgress, 100);
-    /**
-     * @tc.steps: step4. compress the pixel map to jpeg file.
-     * @tc.expected: step4. pack pixel map success and the jpeg compress file size.
-     */
-    int64_t packSize = PackImage(IMAGE_OUTPUT_JPEG_MULTI_INC2_PATH, std::move(incPixelMap));
-    ASSERT_NE(packSize, 0);
-    packSize = PackImage(IMAGE_OUTPUT_JPEG_MULTI_ONETIME2_PATH, std::move(pixelMap1));
-    ASSERT_NE(packSize, 0);
-    free(buffer);
+  /**
+   * @tc.steps: step4. decode image source to pixel map by incremental mode
+   * again.
+   * @tc.expected: step4. decode image source to pixel map success.
+   */
+  std::unique_ptr<IncrementalPixelMap> incPixelMap =
+      imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
+  uint8_t decodeProgress = 0;
+  incPixelMap->PromoteDecoding(decodeProgress);
+  incPixelMap->DetachFromDecoding();
+  IncrementalDecodingStatus status = incPixelMap->GetDecodingStatus();
+  ASSERT_EQ(status.decodingProgress, 100);
+  /**
+   * @tc.steps: step4. compress the pixel map to jpeg file.
+   * @tc.expected: step4. pack pixel map success and the jpeg compress file
+   * size.
+   */
+  int64_t packSize =
+      PackImage(IMAGE_OUTPUT_JPEG_MULTI_INC2_PATH, std::move(incPixelMap));
+  ASSERT_NE(packSize, 0);
+  packSize =
+      PackImage(IMAGE_OUTPUT_JPEG_MULTI_ONETIME2_PATH, std::move(pixelMap1));
+  ASSERT_NE(packSize, 0);
+  free(buffer);
 }
 
 /**
@@ -506,15 +572,15 @@ HWTEST_F(ImageSourceWebpTest, WebpImageDecode010, TestSize.Level3)
  * @tc.desc: Get the delay time list for a single frame webp image.
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, GetDelayTime001, TestSize.Level3)
-{
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    auto imageSource = ImageSource::CreateImageSource(TEST_FILE_SINGLE_FRAME_WEBP, opts, errorCode);
-    auto delayTimes = imageSource->GetDelayTime(errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(delayTimes, nullptr);
-    ASSERT_EQ(delayTimes->size(), 0);
+HWTEST_F(ImageSourceWebpTest, GetDelayTime001, TestSize.Level3) {
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  auto imageSource = ImageSource::CreateImageSource(TEST_FILE_SINGLE_FRAME_WEBP,
+                                                    opts, errorCode);
+  auto delayTimes = imageSource->GetDelayTime(errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(delayTimes, nullptr);
+  ASSERT_EQ(delayTimes->size(), 0);
 }
 
 /**
@@ -522,20 +588,20 @@ HWTEST_F(ImageSourceWebpTest, GetDelayTime001, TestSize.Level3)
  * @tc.desc: Get the delay time list for a multi frames webp image.
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, GetDelayTime002, TestSize.Level3)
-{
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    auto imageSource = ImageSource::CreateImageSource(TEST_FILE_MULTI_FRAME_WEBP, opts, errorCode);
+HWTEST_F(ImageSourceWebpTest, GetDelayTime002, TestSize.Level3) {
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  auto imageSource = ImageSource::CreateImageSource(TEST_FILE_MULTI_FRAME_WEBP,
+                                                    opts, errorCode);
 
-    auto delayTimes = imageSource->GetDelayTime(errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(delayTimes, nullptr);
-    ASSERT_EQ(delayTimes->size(), 3);
+  auto delayTimes = imageSource->GetDelayTime(errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(delayTimes, nullptr);
+  ASSERT_EQ(delayTimes->size(), 3);
 
-    for (auto delayTime : *delayTimes) {
-        IMAGE_LOGD("delay time is %{public}u.", delayTime);
-    }
+  for (auto delayTime : *delayTimes) {
+    IMAGE_LOGD("delay time is %{public}u.", delayTime);
+  }
 }
 
 /**
@@ -543,15 +609,15 @@ HWTEST_F(ImageSourceWebpTest, GetDelayTime002, TestSize.Level3)
  * @tc.desc: Get the delay time list for a non webp format image.
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, GetDelayTime003, TestSize.Level3)
-{
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    auto imageSource = ImageSource::CreateImageSource(TEST_FILE_JPG, opts, errorCode);
+HWTEST_F(ImageSourceWebpTest, GetDelayTime003, TestSize.Level3) {
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  auto imageSource =
+      ImageSource::CreateImageSource(TEST_FILE_JPG, opts, errorCode);
 
-    auto delayTimes = imageSource->GetDelayTime(errorCode);
-    ASSERT_NE(errorCode, SUCCESS);
-    ASSERT_EQ(delayTimes, nullptr);
+  auto delayTimes = imageSource->GetDelayTime(errorCode);
+  ASSERT_NE(errorCode, SUCCESS);
+  ASSERT_EQ(delayTimes, nullptr);
 }
 
 /**
@@ -559,39 +625,42 @@ HWTEST_F(ImageSourceWebpTest, GetDelayTime003, TestSize.Level3)
  * @tc.desc: Crop webp image from istream source stream
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, WebpImageCrop001, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create webp image source by istream source stream and default format hit
-     * @tc.expected: step1. create webp image source success.
-     */
-    std::unique_ptr<std::fstream> fs = std::make_unique<std::fstream>();
-    fs->open("/data/local/tmp/image/test_large.webp", std::fstream::binary | std::fstream::in);
-    bool isOpen = fs->is_open();
-    ASSERT_EQ(isOpen, true);
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(std::move(fs), opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. crop jpg image source to pixel map crop options
-     * @tc.expected: step2. crop jpg image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    decodeOpts.CropRect.top = 3;
-    decodeOpts.CropRect.width = 151;
-    decodeOpts.CropRect.left = 3;
-    decodeOpts.CropRect.height = 183;
-    decodeOpts.desiredSize.width = 200;
-    decodeOpts.desiredSize.height = 300;
-    decodeOpts.rotateDegrees = 90;
-    std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    IMAGE_LOGD("create pixel map error code=%{public}u.", errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap.get(), nullptr);
-    EXPECT_EQ(200, pixelMap->GetWidth());
-    EXPECT_EQ(300, pixelMap->GetHeight());
+HWTEST_F(ImageSourceWebpTest, WebpImageCrop001, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create webp image source by istream source stream and
+   * default format hit
+   * @tc.expected: step1. create webp image source success.
+   */
+  std::unique_ptr<std::fstream> fs = std::make_unique<std::fstream>();
+  fs->open("/data/local/tmp/image/test_large.webp",
+           std::fstream::binary | std::fstream::in);
+  bool isOpen = fs->is_open();
+  ASSERT_EQ(isOpen, true);
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(std::move(fs), opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. crop jpg image source to pixel map crop options
+   * @tc.expected: step2. crop jpg image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  decodeOpts.CropRect.top = 3;
+  decodeOpts.CropRect.width = 151;
+  decodeOpts.CropRect.left = 3;
+  decodeOpts.CropRect.height = 183;
+  decodeOpts.desiredSize.width = 200;
+  decodeOpts.desiredSize.height = 300;
+  decodeOpts.rotateDegrees = 90;
+  std::unique_ptr<PixelMap> pixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  IMAGE_LOGD("create pixel map error code=%{public}u.", errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap.get(), nullptr);
+  EXPECT_EQ(200, pixelMap->GetWidth());
+  EXPECT_EQ(300, pixelMap->GetHeight());
 }
 
 /**
@@ -599,29 +668,30 @@ HWTEST_F(ImageSourceWebpTest, WebpImageCrop001, TestSize.Level3)
  * @tc.desc: PromoteDecoding
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, PromoteDecoding001, TestSize.Level3)
-{
-    uint32_t errorCode = 0;
-    IncrementalSourceOptions incOpt;
-    incOpt.incrementalMode = IncrementalMode::INCREMENTAL_DATA;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateIncrementalImageSource(incOpt, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    DecodeOptions decodeOpts;
-    decodeOpts.desiredPixelFormat = PixelFormat::BGRA_8888;
-    decodeOpts.rotateDegrees = 180;
-    std::unique_ptr<IncrementalPixelMap> incOpts = imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
-    incOpts->imageSource_ = nullptr;
-    incOpts->decodingStatus_.state = IncrementalDecodingState::BASE_INFO_ERROR;
-    uint8_t decodeProgress = 10;
-    uint32_t ret = incOpts->PromoteDecoding(decodeProgress);
-    ASSERT_EQ(ret, incOpts->decodingStatus_.errorDetail);
-    incOpts->decodingStatus_.state = IncrementalDecodingState::IMAGE_ERROR;
-    ret = incOpts->PromoteDecoding(decodeProgress);
-    ASSERT_EQ(ret, incOpts->decodingStatus_.errorDetail);
-    incOpts->decodingStatus_.state = IncrementalDecodingState::IMAGE_DECODED;
-    ret = incOpts->PromoteDecoding(decodeProgress);
-    ASSERT_EQ(ret, ERR_IMAGE_SOURCE_DATA);
+HWTEST_F(ImageSourceWebpTest, PromoteDecoding001, TestSize.Level3) {
+  uint32_t errorCode = 0;
+  IncrementalSourceOptions incOpt;
+  incOpt.incrementalMode = IncrementalMode::INCREMENTAL_DATA;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateIncrementalImageSource(incOpt, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  DecodeOptions decodeOpts;
+  decodeOpts.desiredPixelFormat = PixelFormat::BGRA_8888;
+  decodeOpts.rotateDegrees = 180;
+  std::unique_ptr<IncrementalPixelMap> incOpts =
+      imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
+  incOpts->imageSource_ = nullptr;
+  incOpts->decodingStatus_.state = IncrementalDecodingState::BASE_INFO_ERROR;
+  uint8_t decodeProgress = 10;
+  uint32_t ret = incOpts->PromoteDecoding(decodeProgress);
+  ASSERT_EQ(ret, incOpts->decodingStatus_.errorDetail);
+  incOpts->decodingStatus_.state = IncrementalDecodingState::IMAGE_ERROR;
+  ret = incOpts->PromoteDecoding(decodeProgress);
+  ASSERT_EQ(ret, incOpts->decodingStatus_.errorDetail);
+  incOpts->decodingStatus_.state = IncrementalDecodingState::IMAGE_DECODED;
+  ret = incOpts->PromoteDecoding(decodeProgress);
+  ASSERT_EQ(ret, ERR_IMAGE_SOURCE_DATA);
 }
 
 /**
@@ -629,20 +699,21 @@ HWTEST_F(ImageSourceWebpTest, PromoteDecoding001, TestSize.Level3)
  * @tc.desc: OnPeerDestory
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, OnPeerDestory001, TestSize.Level3)
-{
-    uint32_t errorCode = 0;
-    IncrementalSourceOptions incOpt;
-    incOpt.incrementalMode = IncrementalMode::INCREMENTAL_DATA;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateIncrementalImageSource(incOpt, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    DecodeOptions decodeOpts;
-    decodeOpts.desiredPixelFormat = PixelFormat::BGRA_8888;
-    decodeOpts.rotateDegrees = 180;
-    std::unique_ptr<IncrementalPixelMap> incOpts = imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
-    incOpts->OnPeerDestory();
-    ASSERT_EQ(incOpts->imageSource_, nullptr);
+HWTEST_F(ImageSourceWebpTest, OnPeerDestory001, TestSize.Level3) {
+  uint32_t errorCode = 0;
+  IncrementalSourceOptions incOpt;
+  incOpt.incrementalMode = IncrementalMode::INCREMENTAL_DATA;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateIncrementalImageSource(incOpt, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  DecodeOptions decodeOpts;
+  decodeOpts.desiredPixelFormat = PixelFormat::BGRA_8888;
+  decodeOpts.rotateDegrees = 180;
+  std::unique_ptr<IncrementalPixelMap> incOpts =
+      imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
+  incOpts->OnPeerDestory();
+  ASSERT_EQ(incOpts->imageSource_, nullptr);
 }
 
 /**
@@ -650,44 +721,51 @@ HWTEST_F(ImageSourceWebpTest, OnPeerDestory001, TestSize.Level3)
  * @tc.desc: Decode webp image from file source stream
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWebpTest, WebpGetEncodedFormat001, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by correct webp file path and jpeg format hit.
-     * @tc.expected: step1. create image source success.
-     */
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    std::string IMAGE_ENCODEDFORMAT = "image/webp";
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_WEBP_PATH, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. decode image source to pixel map by default decode options.
-     * @tc.expected: step2. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap.get(), nullptr);
+HWTEST_F(ImageSourceWebpTest, WebpGetEncodedFormat001, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by correct webp file path and jpeg
+   * format hit.
+   * @tc.expected: step1. create image source success.
+   */
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  std::string IMAGE_ENCODEDFORMAT = "image/webp";
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(IMAGE_INPUT_WEBP_PATH, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. decode image source to pixel map by default decode
+   * options.
+   * @tc.expected: step2. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  std::unique_ptr<PixelMap> pixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap.get(), nullptr);
 
-    /**
-     * @tc.steps: step3. get imageinfo encodedformat from imagesource.
-     * @tc.expected: step3. get imageinfo encodedformat success.
-     */
-    ImageInfo imageinfo1;
-    uint32_t ret1 = imageSource->GetImageInfo(imageinfo1);
-    ASSERT_EQ(ret1, SUCCESS);
-    EXPECT_EQ(imageinfo1.encodedFormat.empty(), false);
-    GTEST_LOG_(INFO) << "ImageSourceWebpTest: WebpGetEncodedFormat001 imageinfo1: " << imageinfo1.encodedFormat;
-    /**
-     * @tc.steps: step4. get imageinfo encodedformat pixelmap.
-     * @tc.expected: step4. get imageinfo encodedformat success.
-     */
-    ImageInfo imageinfo2;
-    pixelMap->GetImageInfo(imageinfo2);
-    EXPECT_EQ(imageinfo2.encodedFormat.empty(), false);
-    GTEST_LOG_(INFO) << "ImageSourceWebpTest: WebpGetEncodedFormat001 imageinfo2: " << imageinfo2.encodedFormat;
+  /**
+   * @tc.steps: step3. get imageinfo encodedformat from imagesource.
+   * @tc.expected: step3. get imageinfo encodedformat success.
+   */
+  ImageInfo imageinfo1;
+  uint32_t ret1 = imageSource->GetImageInfo(imageinfo1);
+  ASSERT_EQ(ret1, SUCCESS);
+  EXPECT_EQ(imageinfo1.encodedFormat.empty(), false);
+  GTEST_LOG_(INFO)
+      << "ImageSourceWebpTest: WebpGetEncodedFormat001 imageinfo1: "
+      << imageinfo1.encodedFormat;
+  /**
+   * @tc.steps: step4. get imageinfo encodedformat pixelmap.
+   * @tc.expected: step4. get imageinfo encodedformat success.
+   */
+  ImageInfo imageinfo2;
+  pixelMap->GetImageInfo(imageinfo2);
+  EXPECT_EQ(imageinfo2.encodedFormat.empty(), false);
+  GTEST_LOG_(INFO)
+      << "ImageSourceWebpTest: WebpGetEncodedFormat001 imageinfo2: "
+      << imageinfo2.encodedFormat;
 }
 } // namespace Multimedia
 } // namespace OHOS

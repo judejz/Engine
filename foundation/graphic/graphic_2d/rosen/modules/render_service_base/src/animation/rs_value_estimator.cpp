@@ -16,14 +16,13 @@
 #include "animation/rs_value_estimator.h"
 
 #include "common/rs_common_def.h"
-#include "platform/common/rs_log.h"
 #include "modifier/rs_render_property.h"
+#include "platform/common/rs_log.h"
 #include "render/rs_material_filter.h"
 
 namespace OHOS {
 namespace Rosen {
-Quaternion RSValueEstimator::Estimate(float fraction,
-    const Quaternion& startValue, const Quaternion& endValue)
+Quaternion RSValueEstimator::Estimate(float fraction, const Quaternion& startValue, const Quaternion& endValue)
 {
     auto value = startValue;
     return value.Slerp(endValue, fraction);
@@ -46,8 +45,7 @@ std::shared_ptr<RSFilter> RSValueEstimator::Estimate(
 
     if (endValue == nullptr || !endValue->IsValid()) {
         if (startValue->GetFilterType() == RSFilter::MATERIAL) {
-            auto material =
-                std::static_pointer_cast<RSMaterialFilter>(startValue)->TransformFilter(1.0f - fraction);
+            auto material = std::static_pointer_cast<RSMaterialFilter>(startValue)->TransformFilter(1.0f - fraction);
             return material;
         }
         return startValue * (1.0f - fraction);

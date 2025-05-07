@@ -44,8 +44,8 @@ namespace OHOS::Ace {
 namespace {
 constexpr int32_t MAXIMUM_WAITING_PERIOD = 2800;
 
-#define PRINT_LOG(level, fmt, ...)                                                                               \
-    HILOG_IMPL(LOG_CORE, LOG_##level, 0xD00393A, "DownloadManager", "[%{public}d]" fmt, __LINE__, ##__VA_ARGS__) \
+#define PRINT_LOG(level, fmt, ...) \
+    HILOG_IMPL(LOG_CORE, LOG_##level, 0xD00393A, "DownloadManager", "[%{public}d]" fmt, __LINE__, ##__VA_ARGS__)
 
 #define LOGE(fmt, ...) PRINT_LOG(ERROR, fmt, ##__VA_ARGS__)
 #define LOGW(fmt, ...) PRINT_LOG(WARN, fmt, ##__VA_ARGS__)
@@ -267,11 +267,11 @@ public:
             downloadCondition->cv.notify_all();
         });
         task->OnFail([downloadCondition](const NetStackRequest& request, const NetStackResponse& response,
-                        const NetStackError& error) { OnFail(downloadCondition, request, response, error); });
+                         const NetStackError& error) { OnFail(downloadCondition, request, response, error); });
         if (downloadCallback.onProgressCallback) {
             task->OnProgress([onProgressCallback = downloadCallback.onProgressCallback, instanceId](
-                                const NetStackRequest& request, u_long dlTotal, u_long dlNow, u_long ulTotal,
-                                u_long ulNow) { onProgressCallback(dlTotal, dlNow, false, instanceId); });
+                                 const NetStackRequest& request, u_long dlTotal, u_long dlNow, u_long ulTotal,
+                                 u_long ulNow) { onProgressCallback(dlTotal, dlNow, false, instanceId); });
         }
         AddDownloadTask(url, task, nodeId);
         auto result = task->Start();
@@ -281,8 +281,7 @@ public:
     static void OnFail(std::shared_ptr<DownloadCondition> downloadCondition, const NetStackRequest& request,
         const NetStackResponse& response, const NetStackError& error)
     {
-        LOGI(
-            "Sync Http task of url [%{private}s] failed, response code %{public}d, msg from netStack: [%{public}s]",
+        LOGI("Sync Http task of url [%{private}s] failed, response code %{public}d, msg from netStack: [%{public}s]",
             request.GetURL().c_str(), response.GetResponseCode(), error.GetErrorMessage().c_str());
         {
             std::unique_lock<std::mutex> taskLock(downloadCondition->downloadMutex);

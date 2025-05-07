@@ -16,18 +16,18 @@
 #ifndef AVCODEC_DATA_SINK_H
 #define AVCODEC_DATA_SINK_H
 
-#include <cstdint>  // NOLINT: used it
+#include <cstdint> // NOLINT: used it
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
 class DataSink {
 public:
-    virtual int32_t Read(uint8_t *buf, int32_t bufSize) = 0;
-    virtual int32_t Write(const uint8_t *buf, int32_t bufSize) = 0;
-    virtual int64_t Seek(int64_t offset, int whence) = 0;
-    virtual int64_t GetCurrentPosition() const = 0;
-    virtual bool CanRead() = 0;
+  virtual int32_t Read(uint8_t *buf, int32_t bufSize) = 0;
+  virtual int32_t Write(const uint8_t *buf, int32_t bufSize) = 0;
+  virtual int64_t Seek(int64_t offset, int whence) = 0;
+  virtual int64_t GetCurrentPosition() const = 0;
+  virtual bool CanRead() = 0;
 };
 } // namespace Plugins
 } // namespace Media

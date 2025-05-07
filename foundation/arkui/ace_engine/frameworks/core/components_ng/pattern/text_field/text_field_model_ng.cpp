@@ -928,23 +928,23 @@ void TextFieldModelNG::SetPasswordIcon(FrameNode* frameNode, const PasswordIcon&
     CHECK_NULL_VOID(pattern);
     if (passwordIcon.showResult != "") {
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextFieldLayoutProperty, ShowPasswordSourceInfo,
-            ImageSourceInfo(passwordIcon.showResult,
-                passwordIcon.showBundleName, passwordIcon.showModuleName), frameNode);
+            ImageSourceInfo(passwordIcon.showResult, passwordIcon.showBundleName, passwordIcon.showModuleName),
+            frameNode);
     } else {
         ImageSourceInfo showSystemSourceInfo;
         showSystemSourceInfo.SetResourceId(InternalResource::ResourceId::SHOW_PASSWORD_SVG);
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextFieldLayoutProperty, ShowPasswordSourceInfo,
-            showSystemSourceInfo, frameNode);
+        ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+            TextFieldLayoutProperty, ShowPasswordSourceInfo, showSystemSourceInfo, frameNode);
     }
     if (passwordIcon.hideResult != "") {
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextFieldLayoutProperty, HidePasswordSourceInfo,
-            ImageSourceInfo(passwordIcon.hideResult,
-                passwordIcon.hideBundleName, passwordIcon.hideModuleName), frameNode);
+            ImageSourceInfo(passwordIcon.hideResult, passwordIcon.hideBundleName, passwordIcon.hideModuleName),
+            frameNode);
     } else {
         ImageSourceInfo hideSystemSourceInfo;
         hideSystemSourceInfo.SetResourceId(InternalResource::ResourceId::HIDE_PASSWORD_SVG);
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextFieldLayoutProperty, HidePasswordSourceInfo,
-            hideSystemSourceInfo, frameNode);
+        ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+            TextFieldLayoutProperty, HidePasswordSourceInfo, hideSystemSourceInfo, frameNode);
     }
 }
 
@@ -1618,8 +1618,8 @@ void TextFieldModelNG::SetOnEditChange(FrameNode* frameNode, std::function<void(
     eventHub->SetOnEditChanged(std::move(func));
 }
 
-void TextFieldModelNG::SetInputFilter(FrameNode* frameNode,
-    const std::string& value, const std::function<void(const std::string&)>& onError)
+void TextFieldModelNG::SetInputFilter(
+    FrameNode* frameNode, const std::string& value, const std::function<void(const std::string&)>& onError)
 {
     CHECK_NULL_VOID(frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextFieldLayoutProperty, InputFilter, value, frameNode);
@@ -1942,8 +1942,8 @@ PaddingProperty TextFieldModelNG::GetMargin(FrameNode* frameNode)
     return margins;
 }
 
-void TextFieldModelNG::SetOnWillInsertValueEvent(FrameNode* frameNode,
-    std::function<bool(const InsertValueInfo&)>&& func)
+void TextFieldModelNG::SetOnWillInsertValueEvent(
+    FrameNode* frameNode, std::function<bool(const InsertValueInfo&)>&& func)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<TextFieldEventHub>();
@@ -1951,8 +1951,8 @@ void TextFieldModelNG::SetOnWillInsertValueEvent(FrameNode* frameNode,
     eventHub->SetOnWillInsertValueEvent(std::move(func));
 }
 
-void TextFieldModelNG::SetOnDidInsertValueEvent(FrameNode* frameNode,
-    std::function<void(const InsertValueInfo&)>&& func)
+void TextFieldModelNG::SetOnDidInsertValueEvent(
+    FrameNode* frameNode, std::function<void(const InsertValueInfo&)>&& func)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<TextFieldEventHub>();
@@ -1960,8 +1960,7 @@ void TextFieldModelNG::SetOnDidInsertValueEvent(FrameNode* frameNode,
     eventHub->SetOnDidInsertValueEvent(std::move(func));
 }
 
-void TextFieldModelNG::SetOnWillDeleteEvent(FrameNode* frameNode,
-    std::function<bool(const DeleteValueInfo&)>&& func)
+void TextFieldModelNG::SetOnWillDeleteEvent(FrameNode* frameNode, std::function<bool(const DeleteValueInfo&)>&& func)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<TextFieldEventHub>();
@@ -1969,8 +1968,7 @@ void TextFieldModelNG::SetOnWillDeleteEvent(FrameNode* frameNode,
     eventHub->SetOnWillDeleteEvent(std::move(func));
 }
 
-void TextFieldModelNG::SetOnDidDeleteEvent(FrameNode* frameNode,
-    std::function<void(const DeleteValueInfo&)>&& func)
+void TextFieldModelNG::SetOnDidDeleteEvent(FrameNode* frameNode, std::function<void(const DeleteValueInfo&)>&& func)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<TextFieldEventHub>();

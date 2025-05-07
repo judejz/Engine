@@ -57,8 +57,7 @@ void MemoryGraphic::SetGpuMemorySize(float gpuMemSize)
 
 bool MemoryGraphic::Marshalling(Parcel& parcel) const
 {
-    return parcel.WriteInt32(pid_) && parcel.WriteFloat(cpuMemSize_) &&
-        parcel.WriteFloat(gpuMemSize_);
+    return parcel.WriteInt32(pid_) && parcel.WriteFloat(cpuMemSize_) && parcel.WriteFloat(gpuMemSize_);
 }
 
 MemoryGraphic* MemoryGraphic::Unmarshalling(Parcel& parcel)
@@ -91,5 +90,5 @@ void MemoryGraphic::IncreaseGpuMemory(float gpuMemSize)
     gpuMemSize_ += gpuMemSize;
 }
 
-}
-}
+} // namespace Rosen
+} // namespace OHOS

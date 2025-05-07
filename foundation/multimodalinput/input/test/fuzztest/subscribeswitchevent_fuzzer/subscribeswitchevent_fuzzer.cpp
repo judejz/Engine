@@ -26,22 +26,19 @@
 namespace OHOS {
 namespace MMI {
 
-void SubscribeSwitchEventFuzzTest(const uint8_t* data, size_t size)
-{
-    auto fun = [](std::shared_ptr<SwitchEvent> event) {
-        MMI_HILOGD("Subscribe SwitchEvent success");
-    };
-    int32_t subscribeId = InputManager::GetInstance()->SubscribeSwitchEvent(fun);
-    InputManager::GetInstance()->UnsubscribeSwitchEvent(subscribeId);
+void SubscribeSwitchEventFuzzTest(const uint8_t *data, size_t size) {
+  auto fun = [](std::shared_ptr<SwitchEvent> event) {
+    MMI_HILOGD("Subscribe SwitchEvent success");
+  };
+  int32_t subscribeId = InputManager::GetInstance()->SubscribeSwitchEvent(fun);
+  InputManager::GetInstance()->UnsubscribeSwitchEvent(subscribeId);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::MMI::SubscribeSwitchEventFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::MMI::SubscribeSwitchEventFuzzTest(data, size);
+  return 0;
 }
-

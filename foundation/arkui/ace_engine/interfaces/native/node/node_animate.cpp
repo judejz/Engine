@@ -29,14 +29,14 @@ extern "C" {
 ArkUI_AnimateOption* OH_ArkUI_AnimateOption_Create()
 {
     ArkUI_AnimateOption* option = new ArkUI_AnimateOption;
-    //duration default 1000
+    // duration default 1000
     option->duration = 1000;
-    //tempo default 1.0
+    // tempo default 1.0
     option->tempo = 1.0f;
     option->curve = ArkUI_AnimationCurve::ARKUI_CURVE_EASE_IN_OUT;
-    //delay default 0
+    // delay default 0
     option->delay = 0;
-    //iterations default 1
+    // iterations default 1
     option->iterations = 1;
     option->playMode = ArkUI_AnimationPlayMode::ARKUI_ANIMATION_PLAY_MODE_NORMAL;
     option->expectedFrameRateRange = nullptr;
@@ -184,7 +184,7 @@ ArkUI_KeyframeAnimateOption* OH_ArkUI_KeyframeAnimateOption_Create(int32_t size)
     animateOption->userData = nullptr;
 
     for (int32_t i = 0; i < size; ++i) {
-        //duration default 1000
+        // duration default 1000
         animateOption->keyframes[i].duration = 1000;
         animateOption->keyframes[i].curve = nullptr;
         animateOption->keyframes[i].event = nullptr;
@@ -300,7 +300,7 @@ ArkUI_AnimatorOption* OH_ArkUI_AnimatorOption_Create(int32_t keyframeSize)
     if (keyframeSize < 0) {
         return nullptr;
     }
-    
+
     ArkUI_AnimatorOption* option = new ArkUI_AnimatorOption;
     option->keyframes.resize(keyframeSize);
     for (int32_t i = 0; i < keyframeSize; i++) {

@@ -14,10 +14,12 @@
  */
 
 #include "display_info.h"
-#include "display_info_jni.h"
 
 #include <new>
 #include <parcel.h>
+
+#include "display_info_jni.h"
+
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
@@ -72,8 +74,7 @@ DisplayInfo::DisplayInfo()
     SetDisplayOrientation(arkOrientation);
 }
 
-DisplayInfo::~DisplayInfo()
-{}
+DisplayInfo::~DisplayInfo() {}
 
 DisplayId DisplayInfo::GetDisplayId() const
 {

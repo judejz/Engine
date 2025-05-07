@@ -18,12 +18,6 @@
 
 #include <EGL/egl.h>
 
-#include "base/geometry/animatable_float.h"
-#include "base/geometry/quaternion.h"
-#include "base/geometry/vec3.h"
-#include "core/components/scene_viewer/scene_viewer_component.h"
-#include "core/components/scene_viewer/scene_viewer_touch_handler.h"
-#include "core/pipeline/base/render_node.h"
 #include "foundation/graphic/graphic_3d/3d_widget_adapter/include/custom/custom_render_descriptor.h"
 #include "foundation/graphic/graphic_3d/3d_widget_adapter/include/data_type/constants.h"
 #include "foundation/graphic/graphic_3d/3d_widget_adapter/include/data_type/geometry/geometry.h"
@@ -32,6 +26,13 @@
 #include "foundation/graphic/graphic_3d/3d_widget_adapter/include/scene_viewer_adapter.h"
 #include "graphics_manager.h"
 #include "texture_layer.h"
+
+#include "base/geometry/animatable_float.h"
+#include "base/geometry/quaternion.h"
+#include "base/geometry/vec3.h"
+#include "core/components/scene_viewer/scene_viewer_component.h"
+#include "core/components/scene_viewer/scene_viewer_touch_handler.h"
+#include "core/pipeline/base/render_node.h"
 
 namespace OHOS::Ace {
 
@@ -50,8 +51,7 @@ public:
 
     void OnAttachContext() override
     {
-        cameraPosition_.SetContextAndCallbacks(
-            context_, std::bind(&RenderSceneViewer::PerformCameraUpdate, this));
+        cameraPosition_.SetContextAndCallbacks(context_, std::bind(&RenderSceneViewer::PerformCameraUpdate, this));
         // Lights animation callbacks are added when lights are added.
 
         auto pipelineContext = GetContext().Upgrade();
@@ -62,8 +62,8 @@ public:
 
         surfaceChangeCallbackId_ = pipelineContext->RegisterSurfaceChangedCallback(
             [&](int32_t width, int32_t height, int32_t oldWidth, int32_t oldHeight, WindowSizeChangeReason type) {
-            OnSurfaceChanged();
-        });
+                OnSurfaceChanged();
+            });
 
 #if MULTI_ECS_UPDATE_AT_ONCE
         OHOS::Render3D::GraphicsManager::GetInstance().AttachContext(context_);
@@ -109,7 +109,7 @@ protected:
     OHOS::Render3D::TextureInfo textureInfo_;
     std::shared_future<void> renderFinished_;
 
- private:
+private:
     void PerformClick();
     void PerformCameraUpdate();
     void PerformLightUpdate();

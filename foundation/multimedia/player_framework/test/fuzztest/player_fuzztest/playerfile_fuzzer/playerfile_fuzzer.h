@@ -23,13 +23,13 @@ namespace OHOS {
 namespace Media {
 class PlayerFileFuzzer : public TestPlayer {
 public:
-    PlayerFileFuzzer();
-    ~PlayerFileFuzzer();
-    bool FuzzFile(const uint8_t* data, size_t size);
+  PlayerFileFuzzer();
+  ~PlayerFileFuzzer();
+  bool FuzzFile(const uint8_t *data, size_t size);
 };
-}
-int32_t WriteDataToFile(const std::string &path, const uint8_t* data, size_t size);
-bool FuzzPlayerFile(const uint8_t* data, size_t size);
-}
+} // namespace Media
+int32_t WriteDataToFile(const std::string &path, const uint8_t *data,
+                        size_t size);
+bool FuzzPlayerFile(const uint8_t *data, size_t size);
+} // namespace OHOS
 #endif
-

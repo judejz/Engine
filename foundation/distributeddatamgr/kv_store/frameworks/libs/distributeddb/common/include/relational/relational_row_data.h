@@ -16,35 +16,34 @@
 #ifndef RELATIONAL_ROW_DATA_H
 #define RELATIONAL_ROW_DATA_H
 
-#include "parcel.h"
 #include "db_types.h"
+#include "parcel.h"
 
 namespace DistributedDB {
 class RelationalRowData {
 public:
-    RelationalRowData() = default;
-    virtual ~RelationalRowData() = default;
+  RelationalRowData() = default;
+  virtual ~RelationalRowData() = default;
 
-    virtual std::size_t GetColSize() = 0;
+  virtual std::size_t GetColSize() = 0;
 
-    virtual int CalcLength() const = 0;
-    virtual int Serialize(Parcel &parcel) const = 0;
-    virtual int DeSerialize(Parcel &parcel) = 0;
+  virtual int CalcLength() const = 0;
+  virtual int Serialize(Parcel &parcel) const = 0;
+  virtual int DeSerialize(Parcel &parcel) = 0;
 
-    virtual int GetType(int index, StorageType &type) const = 0;
-    virtual int Get(int index, int64_t &value) const = 0;
-    virtual int Get(int index, double &value) const = 0;
-    virtual int Get(int index, std::string &value) const = 0;
-    virtual int Get(int index, std::vector<uint8_t> &value) const = 0;
+  virtual int GetType(int index, StorageType &type) const = 0;
+  virtual int Get(int index, int64_t &value) const = 0;
+  virtual int Get(int index, double &value) const = 0;
+  virtual int Get(int index, std::string &value) const = 0;
+  virtual int Get(int index, std::vector<uint8_t> &value) const = 0;
 
-    static void Release(std::vector<RelationalRowData *> &entries)
-    {
-        for (auto &entry : entries) {
-            delete entry;
-            entry = nullptr;
-        }
-        entries.clear();
-    };
+  static void Release(std::vector<RelationalRowData *> &entries) {
+    for (auto &entry : entries) {
+      delete entry;
+      entry = nullptr;
+    }
+    entries.clear();
+  };
 };
-}  // namespace DistributedDB
-#endif  // RELATIONAL_ROW_DATA_H
+} // namespace DistributedDB
+#endif // RELATIONAL_ROW_DATA_H

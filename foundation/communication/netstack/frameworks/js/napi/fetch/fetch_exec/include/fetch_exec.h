@@ -27,45 +27,49 @@
 namespace OHOS::NetStack::Fetch {
 class FetchExec final {
 public:
-    DISALLOW_COPY_AND_MOVE(FetchExec);
+  DISALLOW_COPY_AND_MOVE(FetchExec);
 
-    FetchExec() = default;
+  FetchExec() = default;
 
-    ~FetchExec() = default;
+  ~FetchExec() = default;
 
-    static bool ExecFetch(FetchContext *context);
+  static bool ExecFetch(FetchContext *context);
 
-    static napi_value FetchCallback(FetchContext *context);
+  static napi_value FetchCallback(FetchContext *context);
 
-    static std::string MakeUrl(const std::string &url, std::string param, const std::string &extraParam);
+  static std::string MakeUrl(const std::string &url, std::string param,
+                             const std::string &extraParam);
 
-    static bool MethodForGet(const std::string &method);
+  static bool MethodForGet(const std::string &method);
 
-    static bool MethodForPost(const std::string &method);
+  static bool MethodForPost(const std::string &method);
 
-    static bool EncodeUrlParam(std::string &str);
+  static bool EncodeUrlParam(std::string &str);
 
-    static bool Initialize();
-
-private:
-    static bool SetOption(CURL *curl, FetchContext *context, struct curl_slist *requestHeader);
-
-    static size_t OnWritingMemoryBody(const void *data, size_t size, size_t memBytes, void *userData);
-
-    static size_t OnWritingMemoryHeader(const void *data, size_t size, size_t memBytes, void *userData);
-
-    static struct curl_slist *MakeHeaders(const std::vector<std::string> &vec);
-
-    static napi_value MakeResponseHeader(FetchContext *context);
-
-    static bool IsUnReserved(unsigned char in);
-
-    static napi_value MakeResponse(FetchContext *context);
+  static bool Initialize();
 
 private:
-    static std::mutex mutex_;
+  static bool SetOption(CURL *curl, FetchContext *context,
+                        struct curl_slist *requestHeader);
 
-    static bool initialized_;
+  static size_t OnWritingMemoryBody(const void *data, size_t size,
+                                    size_t memBytes, void *userData);
+
+  static size_t OnWritingMemoryHeader(const void *data, size_t size,
+                                      size_t memBytes, void *userData);
+
+  static struct curl_slist *MakeHeaders(const std::vector<std::string> &vec);
+
+  static napi_value MakeResponseHeader(FetchContext *context);
+
+  static bool IsUnReserved(unsigned char in);
+
+  static napi_value MakeResponse(FetchContext *context);
+
+private:
+  static std::mutex mutex_;
+
+  static bool initialized_;
 };
 } // namespace OHOS::NetStack::Fetch
 

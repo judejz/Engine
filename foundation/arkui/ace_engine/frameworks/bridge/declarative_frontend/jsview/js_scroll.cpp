@@ -19,6 +19,7 @@
 #endif
 
 #include "base/utils/utils.h"
+#include "bridge/declarative_frontend/ark_theme/theme_apply/js_scroll_theme.h"
 #include "bridge/declarative_frontend/jsview/js_scrollable.h"
 #include "bridge/declarative_frontend/jsview/js_scroller.h"
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
@@ -28,7 +29,6 @@
 #include "core/components/scroll/scrollable.h"
 #include "core/components_ng/pattern/scroll/inner/scroll_bar.h"
 #include "core/components_ng/pattern/scroll/scroll_model_ng.h"
-#include "bridge/declarative_frontend/ark_theme/theme_apply/js_scroll_theme.h"
 
 namespace OHOS::Ace {
 

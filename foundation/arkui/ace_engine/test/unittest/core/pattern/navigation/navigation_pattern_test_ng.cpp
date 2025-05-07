@@ -22,6 +22,10 @@
 #define protected public
 #define private public
 #include "test/mock/base/mock_task_executor.h"
+#include "test/mock/core/common/mock_container.h"
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "core/components/button/button_theme.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/ui_node.h"
@@ -37,9 +41,6 @@
 #include "core/components_ng/pattern/navigation/tool_bar_pattern.h"
 #include "core/components_ng/pattern/scroll/scroll_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "test/mock/core/common/mock_theme_manager.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
-#include "test/mock/core/common/mock_container.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -914,8 +915,8 @@ HWTEST_F(NavigationPatternTestNg, NavigationLayoutAlgorithm001, TestSize.Level1)
     navigation->navBarNode_ = navBarNode;
     auto geometryNode = navigation->geometryNode_;
     auto navigationLayoutProperty = navigation->GetLayoutProperty<NavigationLayoutProperty>();
-    auto layoutWrapper = AceType::MakeRefPtr<LayoutWrapperNode>(
-        AceType::WeakClaim(navigation), geometryNode, navigationLayoutProperty);
+    auto layoutWrapper =
+        AceType::MakeRefPtr<LayoutWrapperNode>(AceType::WeakClaim(navigation), geometryNode, navigationLayoutProperty);
 
     auto algorithm = AceType::MakeRefPtr<NavigationLayoutAlgorithm>();
     /**
@@ -1150,8 +1151,7 @@ HWTEST_F(NavigationPatternTestNg, NavigationModelNG006, TestSize.Level1)
     NavigationModelNG model;
     model.Create();
     model.SetNavigationStack();
-    auto navigation = AceType::DynamicCast<NavigationGroupNode>(
-        ViewStackProcessor::GetInstance()->GetMainFrameNode());
+    auto navigation = AceType::DynamicCast<NavigationGroupNode>(ViewStackProcessor::GetInstance()->GetMainFrameNode());
     ASSERT_NE(navigation, nullptr);
     auto navigationPattern = navigation->GetPattern<NavigationPattern>();
     ASSERT_NE(navigationPattern, nullptr);
@@ -1832,7 +1832,7 @@ HWTEST_F(NavigationPatternTestNg, NavDestinationDialogTest002, TestSize.Level1)
 {
     /**
      * @tc.steps: step1.create navigation stack
-    */
+     */
     NavigationModelNG navigationModel;
     navigationModel.Create();
     auto navigationStack = AceType::MakeRefPtr<MockNavigationStack>();
@@ -1850,7 +1850,7 @@ HWTEST_F(NavigationPatternTestNg, NavDestinationDialogTest002, TestSize.Level1)
 
     /**
      * @tc.steps: step2. add pageA and pageB to navDestination
-    */
+     */
     auto navDestinationA = NavDestinationGroupNode::GetOrCreateGroupNode(V2::NAVDESTINATION_VIEW_ETS_TAG,
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     navDestinationA->SetNavDestinationMode(NavDestinationMode::DIALOG);
@@ -1892,9 +1892,7 @@ HWTEST_F(NavigationPatternTestNg, NavigationInterceptionTest005, TestSize.Level1
      */
     NavigationModelNG navigationModel;
     navigationModel.Create();
-    auto stackCreator = []() -> RefPtr<MockNavigationStack> {
-        return AceType::MakeRefPtr<MockNavigationStack>();
-    };
+    auto stackCreator = []() -> RefPtr<MockNavigationStack> { return AceType::MakeRefPtr<MockNavigationStack>(); };
     auto stackUpdater = [&navigationModel](RefPtr<NG::NavigationStack> stack) {
         navigationModel.SetNavigationStackProvided(false);
         auto mockStack = AceType::DynamicCast<MockNavigationStack>(stack);
@@ -1906,16 +1904,14 @@ HWTEST_F(NavigationPatternTestNg, NavigationInterceptionTest005, TestSize.Level1
      * @tc.steps: step2.set navigation mode change callback and set navigation width 700
      * @tc.expected: step2. trigger navigation mode callback and current mode is split
      */
-    auto navigationNode = AceType::DynamicCast<NavigationGroupNode>(
-            ViewStackProcessor::GetInstance()->GetMainElementNode());
+    auto navigationNode =
+        AceType::DynamicCast<NavigationGroupNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
     auto navigationPattern = AceType::DynamicCast<NavigationPattern>(navigationNode->GetPattern());
     EXPECT_NE(navigationPattern, nullptr);
     auto mockStack = AceType::DynamicCast<MockNavigationStack>(navigationPattern->GetNavigationStack());
     EXPECT_NE(mockStack, nullptr);
 
-    mockStack->SetInterceptionModeCallback([](NavigationMode mode) {
-        EXPECT_EQ(mode, NavigationMode::SPLIT);
-    });
+    mockStack->SetInterceptionModeCallback([](NavigationMode mode) { EXPECT_EQ(mode, NavigationMode::SPLIT); });
     auto layoutWrapper = navigationNode->CreateLayoutWrapper();
     ASSERT_NE(layoutWrapper, nullptr);
     const int32_t maxWidth = 700;
@@ -1925,9 +1921,7 @@ HWTEST_F(NavigationPatternTestNg, NavigationInterceptionTest005, TestSize.Level1
      * @tc.steps:step3. set navigation mode callback and set navigation width is 500
      * @tc.expected: step3.trigger current navigation mode is stack
      */
-    mockStack->SetInterceptionModeCallback([](NavigationMode mode) {
-        EXPECT_EQ(mode, NavigationMode::STACK);
-    });
+    mockStack->SetInterceptionModeCallback([](NavigationMode mode) { EXPECT_EQ(mode, NavigationMode::STACK); });
     const int32_t stackWidth = 500;
     NavigationPatternTestNg::RunMeasureAndLayout(layoutWrapper, stackWidth);
 }

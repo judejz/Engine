@@ -17,11 +17,12 @@
 
 #include <hilog/log.h>
 #include <iostream>
+
 #include "filter/include/filter.h"
 #include "filter/include/filter_blur_para.h"
+#include "filter/include/filter_fly_out_para.h"
 #include "filter/include/filter_pixel_stretch_para.h"
 #include "filter/include/filter_water_ripple_para.h"
-#include "filter/include/filter_fly_out_para.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 

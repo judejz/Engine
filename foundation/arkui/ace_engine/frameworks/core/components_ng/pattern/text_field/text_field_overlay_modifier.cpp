@@ -179,8 +179,8 @@ void TextFieldOverlayModifier::PaintUnderline(RSCanvas& canvas) const
     pen.SetWidth(underlineWidth_->Get());
     pen.SetAntiAlias(true);
     canvas.AttachPen(pen);
-    canvas.DrawLine(ToRSPoint(PointF(leftPoint.GetX(), leftPoint.GetY())),
-        ToRSPoint(PointF(rightPoint.GetX(), rightPoint.GetY())));
+    canvas.DrawLine(
+        ToRSPoint(PointF(leftPoint.GetX(), leftPoint.GetY())), ToRSPoint(PointF(rightPoint.GetX(), rightPoint.GetY())));
     canvas.DetachPen();
 }
 
@@ -222,13 +222,10 @@ void TextFieldOverlayModifier::PaintSelection(DrawingContext& context) const
     // for default style, selection height is equal to the content height
     for (const auto& textBox : textBoxes) {
         canvas.DrawRect(RSRect(textBox.Left() + (isTextArea ? contentOffset_->Get().GetX() : textRect.GetX()),
-            defaultStyle
-                ? (textBox.Top() + (isTextArea ? textRect.GetY() : contentOffset_->Get().GetY()))
-                : 0.0f,
+            defaultStyle ? (textBox.Top() + (isTextArea ? textRect.GetY() : contentOffset_->Get().GetY())) : 0.0f,
             textBox.Right() + (isTextArea ? contentOffset_->Get().GetX() : textRect.GetX()),
-            defaultStyle
-                ? (textBox.Bottom() + (isTextArea ? textRect.GetY() : contentOffset_->Get().GetY()))
-                : textFieldPattern->GetFrameRect().Height()));
+            defaultStyle ? (textBox.Bottom() + (isTextArea ? textRect.GetY() : contentOffset_->Get().GetY()))
+                         : textFieldPattern->GetFrameRect().Height()));
     }
     canvas.DetachBrush();
     canvas.Restore();
@@ -269,8 +266,7 @@ void TextFieldOverlayModifier::PaintCursor(DrawingContext& context) const
     float startPosY = caretRect.GetY();
     float endPosY = caretRect.GetY() + caretRect.Height();
     float roundCapRadius = static_cast<float>(cursorWidth_->Get()) / 2;
-    canvas.DrawLine(RSPoint(midPosX, startPosY + roundCapRadius),
-        RSPoint(midPosX, endPosY - roundCapRadius));
+    canvas.DrawLine(RSPoint(midPosX, startPosY + roundCapRadius), RSPoint(midPosX, endPosY - roundCapRadius));
     canvas.DetachPen();
     canvas.Restore();
 }
@@ -293,8 +289,7 @@ void TextFieldOverlayModifier::PaintScrollBar(DrawingContext& context)
 
 void TextFieldOverlayModifier::PaintPreviewTextDecoration(DrawingContext& context) const
 {
-    if (previewTextStyle_ != PreviewTextStyle::UNDERLINE ||
-        (!showPreviewText_->Get() && !needPaintPreviewText)) {
+    if (previewTextStyle_ != PreviewTextStyle::UNDERLINE || (!showPreviewText_->Get() && !needPaintPreviewText)) {
         return;
     }
 
@@ -338,8 +333,8 @@ void TextFieldOverlayModifier::PaintPreviewTextDecoration(DrawingContext& contex
     brush.SetColor(ToRSColor(previewTextDecorationColor_->Get()));
     canvas.AttachBrush(brush);
     for (const auto& drawRect : previewTextRect) {
-        RSRect rect(drawRect.Left() + offsetX, drawRect.Bottom() + offsetY - underlineWidth,
-                drawRect.Right() + offsetX, drawRect.Bottom() + offsetY);
+        RSRect rect(drawRect.Left() + offsetX, drawRect.Bottom() + offsetY - underlineWidth, drawRect.Right() + offsetX,
+            drawRect.Bottom() + offsetY);
         canvas.DrawRoundRect(RSRoundRect(rect, underlineWidth / 2, underlineWidth / 2));
     }
     canvas.DetachBrush();

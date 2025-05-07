@@ -18,15 +18,14 @@
 #include <memory>
 #include <optional>
 
-#include "utils/matrix.h"
-#include "utils/matrix44.h"
-#include "utils/point.h"
-
 #include "common/rs_macros.h"
 #include "common/rs_matrix3.h"
 #include "common/rs_obj_geometry.h"
 #include "common/rs_rect.h"
 #include "common/rs_vector2.h"
+#include "utils/matrix.h"
+#include "utils/matrix44.h"
+#include "utils/point.h"
 
 namespace OHOS {
 namespace Rosen {

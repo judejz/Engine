@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-#include <fstream>
 #include "image_creator_manager.h"
+#include <fstream>
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 using namespace OHOS::Media;
@@ -23,8 +23,8 @@ namespace OHOS {
 namespace Multimedia {
 class ImageCreatorManagerTest : public testing::Test {
 public:
-    ImageCreatorManagerTest() {}
-    ~ImageCreatorManagerTest() {}
+  ImageCreatorManagerTest() {}
+  ~ImageCreatorManagerTest() {}
 };
 
 /**
@@ -32,17 +32,16 @@ public:
  * @tc.desc: test SaveImageCreator
  * @tc.type: FUNC
  */
-HWTEST_F(ImageCreatorManagerTest, SaveImageCreator001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageCreatorManagerTest: SaveImageCreator001 start";
-    ImageCreatorManager& imageCreatorManager = ImageCreatorManager::getInstance();
-    shared_ptr<ImageCreator> imageCreator;
-    string id = "1";
-    shared_ptr<ImageCreator> bki = imageCreatorManager.GetImageCreatorByKeyId(id);
-    ASSERT_EQ(bki, nullptr);
-    string saveimagecreate = imageCreatorManager.SaveImageCreator(imageCreator);
-    ASSERT_EQ(saveimagecreate, "0");
-    GTEST_LOG_(INFO) << "ImageCreatorManagerTest: SaveImageCreator001 end";
+HWTEST_F(ImageCreatorManagerTest, SaveImageCreator001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageCreatorManagerTest: SaveImageCreator001 start";
+  ImageCreatorManager &imageCreatorManager = ImageCreatorManager::getInstance();
+  shared_ptr<ImageCreator> imageCreator;
+  string id = "1";
+  shared_ptr<ImageCreator> bki = imageCreatorManager.GetImageCreatorByKeyId(id);
+  ASSERT_EQ(bki, nullptr);
+  string saveimagecreate = imageCreatorManager.SaveImageCreator(imageCreator);
+  ASSERT_EQ(saveimagecreate, "0");
+  GTEST_LOG_(INFO) << "ImageCreatorManagerTest: SaveImageCreator001 end";
 }
 
 /**
@@ -50,16 +49,15 @@ HWTEST_F(ImageCreatorManagerTest, SaveImageCreator001, TestSize.Level3)
  * @tc.desc: test SaveImageCreator
  * @tc.type: FUNC
  */
-HWTEST_F(ImageCreatorManagerTest, SaveImageCreator002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageCreatorManagerTest: SaveImageCreator002 start";
-    ImageCreatorManager& imageCreatorManager = ImageCreatorManager::getInstance();
-    shared_ptr<ImageCreator> imageCreator;
-    string id = "1";
-    shared_ptr<ImageCreator> bki = imageCreatorManager.GetImageCreatorByKeyId(id);
-    ASSERT_EQ(bki, nullptr);
-    string saveimagecreate = imageCreatorManager.SaveImageCreator(imageCreator);
-    GTEST_LOG_(INFO) << "ImageCreatorManagerTest: SaveImageCreator002 end";
+HWTEST_F(ImageCreatorManagerTest, SaveImageCreator002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageCreatorManagerTest: SaveImageCreator002 start";
+  ImageCreatorManager &imageCreatorManager = ImageCreatorManager::getInstance();
+  shared_ptr<ImageCreator> imageCreator;
+  string id = "1";
+  shared_ptr<ImageCreator> bki = imageCreatorManager.GetImageCreatorByKeyId(id);
+  ASSERT_EQ(bki, nullptr);
+  string saveimagecreate = imageCreatorManager.SaveImageCreator(imageCreator);
+  GTEST_LOG_(INFO) << "ImageCreatorManagerTest: SaveImageCreator002 end";
 }
 
 /**
@@ -67,15 +65,14 @@ HWTEST_F(ImageCreatorManagerTest, SaveImageCreator002, TestSize.Level3)
  * @tc.desc: test GetSurfaceByKeyId
  * @tc.type: FUNC
  */
-HWTEST_F(ImageCreatorManagerTest, GetSurfaceByKeyId001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageCreatorManagerTest: GetSurfaceByKeyId001 start";
-    ImageCreatorManager& imageCreatorManager = ImageCreatorManager::getInstance();
-    string keyId = "";
-    shared_ptr<ImageCreator> imageCreator;
-    sptr<IConsumerSurface> getsurf = imageCreatorManager.GetSurfaceByKeyId(keyId);
-    ASSERT_EQ(getsurf, nullptr);
-    GTEST_LOG_(INFO) << "ImageCreatorManagerTest: GetSurfaceByKeyId001 end";
+HWTEST_F(ImageCreatorManagerTest, GetSurfaceByKeyId001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageCreatorManagerTest: GetSurfaceByKeyId001 start";
+  ImageCreatorManager &imageCreatorManager = ImageCreatorManager::getInstance();
+  string keyId = "";
+  shared_ptr<ImageCreator> imageCreator;
+  sptr<IConsumerSurface> getsurf = imageCreatorManager.GetSurfaceByKeyId(keyId);
+  ASSERT_EQ(getsurf, nullptr);
+  GTEST_LOG_(INFO) << "ImageCreatorManagerTest: GetSurfaceByKeyId001 end";
 }
 
 /**
@@ -83,15 +80,14 @@ HWTEST_F(ImageCreatorManagerTest, GetSurfaceByKeyId001, TestSize.Level3)
  * @tc.desc: test GetSurfaceByKeyId
  * @tc.type: FUNC
  */
-HWTEST_F(ImageCreatorManagerTest, GetSurfaceByKeyId002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageCreatorManagerTest: GetSurfaceByKeyId002 start";
-    ImageCreatorManager& imageCreatorManager = ImageCreatorManager::getInstance();
-    string keyId = "";
-    shared_ptr<ImageCreator> imageCreator = nullptr;
-    sptr<IConsumerSurface> getsurf = imageCreatorManager.GetSurfaceByKeyId(keyId);
-    ASSERT_EQ(getsurf, nullptr);
-    GTEST_LOG_(INFO) << "ImageCreatorManagerTest: GetSurfaceByKeyId002 end";
+HWTEST_F(ImageCreatorManagerTest, GetSurfaceByKeyId002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageCreatorManagerTest: GetSurfaceByKeyId002 start";
+  ImageCreatorManager &imageCreatorManager = ImageCreatorManager::getInstance();
+  string keyId = "";
+  shared_ptr<ImageCreator> imageCreator = nullptr;
+  sptr<IConsumerSurface> getsurf = imageCreatorManager.GetSurfaceByKeyId(keyId);
+  ASSERT_EQ(getsurf, nullptr);
+  GTEST_LOG_(INFO) << "ImageCreatorManagerTest: GetSurfaceByKeyId002 end";
 }
 
 /**
@@ -99,14 +95,15 @@ HWTEST_F(ImageCreatorManagerTest, GetSurfaceByKeyId002, TestSize.Level3)
  * @tc.desc: test GetImageCreatorByKeyId
  * @tc.type: FUNC
  */
-HWTEST_F(ImageCreatorManagerTest, GetImageCreatorByKeyId001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageCreatorManagerTest: GetImageCreatorByKeyId001 start";
-    ImageCreatorManager& imageCreatorManager = ImageCreatorManager::getInstance();
-    string keyId = "";
-    shared_ptr<ImageCreator> getimagec = imageCreatorManager.GetImageCreatorByKeyId(keyId);
-    ASSERT_EQ(getimagec, nullptr);
-    GTEST_LOG_(INFO) << "ImageCreatorManagerTest: GetImageCreatorByKeyId001 end";
+HWTEST_F(ImageCreatorManagerTest, GetImageCreatorByKeyId001, TestSize.Level3) {
+  GTEST_LOG_(INFO)
+      << "ImageCreatorManagerTest: GetImageCreatorByKeyId001 start";
+  ImageCreatorManager &imageCreatorManager = ImageCreatorManager::getInstance();
+  string keyId = "";
+  shared_ptr<ImageCreator> getimagec =
+      imageCreatorManager.GetImageCreatorByKeyId(keyId);
+  ASSERT_EQ(getimagec, nullptr);
+  GTEST_LOG_(INFO) << "ImageCreatorManagerTest: GetImageCreatorByKeyId001 end";
 }
 } // namespace Multimedia
 } // namespace OHOS

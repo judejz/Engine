@@ -14,8 +14,9 @@
  */
 
 #include "gtest/gtest.h"
-#include "core/components_ng/manager/frame_rate/frame_rate_manager.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
+
+#include "core/components_ng/manager/frame_rate/frame_rate_manager.h"
 
 using namespace testing;
 using namespace testing::ext;

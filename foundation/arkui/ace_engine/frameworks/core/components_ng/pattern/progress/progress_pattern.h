@@ -48,7 +48,7 @@ public:
         CHECK_NULL_RETURN(progressLayoutProperty, nullptr);
         progressType_ = progressLayoutProperty->GetType().value_or(ProgressType::LINEAR);
         if (!progressModifier_) {
-            ProgressAnimatableProperty progressAnimatableProperty{};
+            ProgressAnimatableProperty progressAnimatableProperty {};
             InitAnimatableProperty(progressAnimatableProperty);
             progressModifier_ = AceType::MakeRefPtr<ProgressModifier>(progressAnimatableProperty);
         }

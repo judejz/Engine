@@ -14,6 +14,7 @@
  */
 
 #include "core/components_v2/list/list_item_group_element.h"
+
 #include "core/components_v2/list/render_list_item_group.h"
 namespace OHOS::Ace::V2 {
 
@@ -77,8 +78,8 @@ void ListItemGroupElement::OnPostFlush()
     ReleaseRedundantComposeIds();
 }
 
-RefPtr<Element> ListItemGroupElement::OnUpdateElement(const RefPtr<Element>& element,
-    const RefPtr<Component>& component)
+RefPtr<Element> ListItemGroupElement::OnUpdateElement(
+    const RefPtr<Element>& element, const RefPtr<Component>& component)
 {
     return UpdateChild(element, component);
 }

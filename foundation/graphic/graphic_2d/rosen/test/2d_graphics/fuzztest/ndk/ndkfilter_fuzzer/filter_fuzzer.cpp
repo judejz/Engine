@@ -18,12 +18,11 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "get_object.h"
-
 #include "drawing_color_filter.h"
 #include "drawing_filter.h"
 #include "drawing_image_filter.h"
 #include "drawing_mask_filter.h"
+#include "get_object.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -48,16 +47,16 @@ void FilterTest(const uint8_t* data, size_t size)
     float sigmaX = GetObject<float>();
     float sigmaY = GetObject<float>();
     uint32_t tileMode = GetObject<uint32_t>();
-    OH_Drawing_ImageFilter* imageFilter = OH_Drawing_ImageFilterCreateBlur(sigmaX, sigmaY,
-        static_cast<OH_Drawing_TileMode>(tileMode % TYPE_ENUM_SIZE), nullptr);
+    OH_Drawing_ImageFilter* imageFilter = OH_Drawing_ImageFilterCreateBlur(
+        sigmaX, sigmaY, static_cast<OH_Drawing_TileMode>(tileMode % TYPE_ENUM_SIZE), nullptr);
     OH_Drawing_FilterSetImageFilter(filter, imageFilter);
     OH_Drawing_FilterSetImageFilter(nullptr, imageFilter);
     OH_Drawing_FilterSetImageFilter(filter, nullptr);
     uint32_t blurType = GetObject<uint32_t>();
     float sigma = GetObject<float>();
     bool respectCTM = GetObject<bool>();
-    OH_Drawing_MaskFilter* maskFilter = OH_Drawing_MaskFilterCreateBlur(
-        static_cast<OH_Drawing_BlurType>(blurType % TYPE_ENUM_SIZE), sigma, respectCTM);
+    OH_Drawing_MaskFilter* maskFilter =
+        OH_Drawing_MaskFilterCreateBlur(static_cast<OH_Drawing_BlurType>(blurType % TYPE_ENUM_SIZE), sigma, respectCTM);
     OH_Drawing_FilterSetMaskFilter(filter, maskFilter);
     OH_Drawing_FilterSetMaskFilter(nullptr, maskFilter);
     OH_Drawing_FilterSetMaskFilter(filter, nullptr);

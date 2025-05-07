@@ -21,6 +21,10 @@
 #define protected public
 #define private public
 #include "test/mock/base/mock_task_executor.h"
+#include "test/mock/core/common/mock_container.h"
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "core/components/button/button_theme.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/ui_node.h"
@@ -28,9 +32,6 @@
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
 #include "core/components_ng/pattern/scroll/scroll_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "test/mock/core/common/mock_theme_manager.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
-#include "test/mock/core/common/mock_container.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -120,8 +121,8 @@ RefPtr<NavigationGroupNode> NavigationAnimationTest::InitNavigation()
     auto stack = AceType::MakeRefPtr<MockNavigationStack>();
     navigationModel.SetNavigationStack(stack);
     navigationModel.SetTitle("navigationModel", false);
-    RefPtr<NavigationGroupNode> navigationNode = AceType::DynamicCast<NavigationGroupNode>(
-        ViewStackProcessor::GetInstance()->Finish());
+    RefPtr<NavigationGroupNode> navigationNode =
+        AceType::DynamicCast<NavigationGroupNode>(ViewStackProcessor::GetInstance()->Finish());
     return navigationNode;
 }
 
@@ -134,23 +135,24 @@ HWTEST_F(NavigationAnimationTest, NavigationInteractiveTest001, TestSize.Level1)
 {
     /**
      * @tc.steps:step1.create navigation and navigation stack
-    */
+     */
     auto navigationNode = InitNavigation();
     ASSERT_NE(navigationNode, nullptr);
 
     /**
      * @tc.steps.step2.create navDestination node pageA
-    */
+     */
     auto navigationPattern = AceType::DynamicCast<NavigationPattern>(navigationNode->GetPattern());
     ASSERT_NE(navigationPattern, nullptr);
-    navigationPattern->SetNavigationTransition([](const RefPtr<NavDestinationContext>& preContext,
-        const RefPtr<NavDestinationContext>& topContext, NavigationOperation operation) ->NavigationTransition {
-        NavigationTransition transition;
-        transition.isValid = true;
-        transition.interactive = true;
-        transition.transition = [](const RefPtr<NavigationTransitionProxy>& proxy) {};
-        return transition;
-    });
+    navigationPattern->SetNavigationTransition(
+        [](const RefPtr<NavDestinationContext>& preContext, const RefPtr<NavDestinationContext>& topContext,
+            NavigationOperation operation) -> NavigationTransition {
+            NavigationTransition transition;
+            transition.isValid = true;
+            transition.interactive = true;
+            transition.transition = [](const RefPtr<NavigationTransitionProxy>& proxy) {};
+            return transition;
+        });
 
     /**
      * @tc.steps: step3. add pageA and sync navigation stack
@@ -170,11 +172,12 @@ HWTEST_F(NavigationAnimationTest, NavigationInteractiveTest001, TestSize.Level1)
 
     /**
      * @tc.steps: step3. set navigation transition callback, set interactive value false
-    */
+     */
     navigationPattern->currentProxy_->hasFinished_ = true;
     navigationPattern->isFinishInteractiveAnimation_ = true;
-    navigationPattern->SetNavigationTransition([](const RefPtr<NavDestinationContext>& preContext,
-        const RefPtr<NavDestinationContext>& topContext, NavigationOperation operation) -> NavigationTransition {
+    navigationPattern->SetNavigationTransition(
+        [](const RefPtr<NavDestinationContext>& preContext, const RefPtr<NavDestinationContext>& topContext,
+            NavigationOperation operation) -> NavigationTransition {
             NavigationTransition transition;
             transition.isValid = true;
             transition.interactive = false;
@@ -185,7 +188,7 @@ HWTEST_F(NavigationAnimationTest, NavigationInteractiveTest001, TestSize.Level1)
     /**
      * @tc.steps: step4. add pageA and sync navigation stack
      * @tc.expected: step4. current interactive value is false
-    */
+     */
     auto destinationB = CreateDestination("pageB");
     stack->Add("pageB", destinationB);
     navigationPattern->isCustomAnimation_ = true;
@@ -205,7 +208,7 @@ HWTEST_F(NavigationAnimationTest, NavigationFinishAnimation002, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. create navigation and navigation stack
-    */
+     */
     auto navigationNode = InitNavigation();
     ASSERT_NE(navigationNode, nullptr);
 
@@ -214,21 +217,22 @@ HWTEST_F(NavigationAnimationTest, NavigationFinishAnimation002, TestSize.Level1)
 
     /**
      * @tc.steps: step2. set interactive false
-    */
-    pattern->SetNavigationTransition([](const RefPtr<NavDestinationContext>& preContext,
-        const RefPtr<NavDestinationContext>& topContext, NavigationOperation operation) -> NavigationTransition {
-        NavigationTransition transition;
-        transition.isValid = true;
-        transition.interactive = false;
-        transition.transition = [](const RefPtr<NavigationTransitionProxy>& proxy) {};
-        return transition;
-    });
+     */
+    pattern->SetNavigationTransition(
+        [](const RefPtr<NavDestinationContext>& preContext, const RefPtr<NavDestinationContext>& topContext,
+            NavigationOperation operation) -> NavigationTransition {
+            NavigationTransition transition;
+            transition.isValid = true;
+            transition.interactive = false;
+            transition.transition = [](const RefPtr<NavigationTransitionProxy>& proxy) {};
+            return transition;
+        });
     pattern->isCustomAnimation_ = true;
 
     /**
      * @tc.steps: step2. push pageA, and sync navigation stack, adn fire cancelAnimation
      * @tc.expected: step3. current top stack is pageA
-    */
+     */
     auto navDestinationA = CreateDestination("pageA");
     ASSERT_NE(navDestinationA, nullptr);
     auto stack = pattern->GetNavigationStack();
@@ -252,29 +256,29 @@ HWTEST_F(NavigationAnimationTest, NavigationCancelAnimation003, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. create navigation node and init navigation stack
-    */
+     */
     auto navigationNode = InitNavigation();
     ASSERT_NE(navigationNode, nullptr);
 
     /**
      * @tc.steps: step2. set interactive value true
-    */
+     */
     auto pattern = AceType::DynamicCast<NavigationPattern>(navigationNode->GetPattern());
     CHECK_NULL_VOID(pattern);
-    pattern->SetNavigationTransition([](const RefPtr<NavDestinationContext>& preContext,
-        const RefPtr<NavDestinationContext> topContext,
-        NavigationOperation operation) -> NavigationTransition {
+    pattern->SetNavigationTransition(
+        [](const RefPtr<NavDestinationContext>& preContext, const RefPtr<NavDestinationContext> topContext,
+            NavigationOperation operation) -> NavigationTransition {
             NavigationTransition transition;
             transition.interactive = true;
             transition.isValid = true;
-            transition.transition = [] (const RefPtr<NavigationTransitionProxy>& proxy) {};
+            transition.transition = [](const RefPtr<NavigationTransitionProxy>& proxy) {};
             return transition;
-    });
+        });
     pattern->isCustomAnimation_ = true;
 
     /**
      * @tc.steps: step3. create destination A and sync navigation
-    */
+     */
     auto stack = pattern->GetNavigationStack();
     EXPECT_NE(stack, nullptr);
     stack->UpdateRecoveryList();
@@ -296,7 +300,7 @@ HWTEST_F(NavigationAnimationTest, NavigationFinishAnimation004, TestSize.Level1)
 {
     /**
      * @tc.steps:step1. create navigation and init navigation stack
-    */
+     */
     auto navigationNode = InitNavigation();
     ASSERT_NE(navigationNode, nullptr);
 
@@ -305,25 +309,24 @@ HWTEST_F(NavigationAnimationTest, NavigationFinishAnimation004, TestSize.Level1)
      */
     auto pattern = AceType::DynamicCast<NavigationPattern>(navigationNode->GetPattern());
     EXPECT_NE(pattern, nullptr);
-    pattern->SetNavigationTransition([](const RefPtr<NavDestinationContext>& preContext,
-        const RefPtr<NavDestinationContext>& topContext,
-        NavigationOperation operation) -> NavigationTransition {
-        NavigationTransition transition;
-        transition.isValid = true;
-        transition.interactive = true;
-        transition.timeout = 0;
-        auto onTransition = [](const RefPtr<NavigationTransitionProxy>& proxy) {
-        };
-        transition.transition = std::move(onTransition);
-        transition.endCallback = [](bool isSuccess) {};
-        return transition;
-    });
+    pattern->SetNavigationTransition(
+        [](const RefPtr<NavDestinationContext>& preContext, const RefPtr<NavDestinationContext>& topContext,
+            NavigationOperation operation) -> NavigationTransition {
+            NavigationTransition transition;
+            transition.isValid = true;
+            transition.interactive = true;
+            transition.timeout = 0;
+            auto onTransition = [](const RefPtr<NavigationTransitionProxy>& proxy) {};
+            transition.transition = std::move(onTransition);
+            transition.endCallback = [](bool isSuccess) {};
+            return transition;
+        });
     pattern->isCustomAnimation_ = true;
 
     /**
      * @tc.steps:step3. create navDestination node, and push node to stack
      * @tc.expected: step3. get sync stack
-    */
+     */
     auto navDestinationA = CreateDestination("pageA");
     ASSERT_NE(navDestinationA, nullptr);
     auto stack = pattern->GetNavigationStack();
@@ -343,4 +346,4 @@ HWTEST_F(NavigationAnimationTest, NavigationFinishAnimation004, TestSize.Level1)
     ASSERT_NE(navDestinationAProperty, nullptr);
     ASSERT_EQ(navDestinationAProperty->GetVisibilityValue(), VisibleType::VISIBLE);
 }
-};
+}; // namespace OHOS::Ace::NG

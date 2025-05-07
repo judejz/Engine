@@ -18,9 +18,10 @@
 
 #include <cstdint>
 #include <hilog/log.h>
-#include <memory>
 #include <map>
+#include <memory>
 #include <string>
+
 #include "color_space.h"
 
 #define FFI_EXPORT __attribute__((visibility("default")))
@@ -31,11 +32,9 @@ namespace ColorManager {
 #define TITLE __func__
 #endif
 
-constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = {LOG_CORE, 0xD001400, "CjColorSpace"};
-#define CMLOGE(fmt, args...) \
-    (void)OHOS::HiviewDFX::HiLog::Error(LOG_LABEL, "%{public}s: " fmt, TITLE, ##args)
-#define CMLOGI(fmt, args...) \
-    (void)OHOS::HiviewDFX::HiLog::Info(LOG_LABEL, "%{public}s: " fmt, TITLE, ##args)
+constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0xD001400, "CjColorSpace" };
+#define CMLOGE(fmt, args...) (void)OHOS::HiviewDFX::HiLog::Error(LOG_LABEL, "%{public}s: " fmt, TITLE, ##args)
+#define CMLOGI(fmt, args...) (void)OHOS::HiviewDFX::HiLog::Info(LOG_LABEL, "%{public}s: " fmt, TITLE, ##args)
 
 enum class ApiColorSpaceType : uint32_t {
     UNKNOWN = 0,
@@ -149,9 +148,9 @@ enum class CMError : int32_t {
 
 enum class CMErrorCode : int32_t {
     CM_OK = 0,
-    CM_ERROR_NO_PERMISSION = 201, // the value do not change. It is defined on all system
-    CM_ERROR_INVALID_PARAM = 401, // the value do not change. It is defined on all system
-    CM_ERROR_DEVICE_NOT_SUPPORT = 801, // the value do not change. It is defined on all system
+    CM_ERROR_NO_PERMISSION = 201,             // the value do not change. It is defined on all system
+    CM_ERROR_INVALID_PARAM = 401,             // the value do not change. It is defined on all system
+    CM_ERROR_DEVICE_NOT_SUPPORT = 801,        // the value do not change. It is defined on all system
     CM_ERROR_ABNORMAL_PARAM_VALUE = 18600001, // the value do not change. It is defined on color manager system
 };
 
@@ -161,8 +160,8 @@ const std::map<CMError, CMErrorCode> CJ_TO_ERROR_CODE_MAP {
     { CMError::CM_ERROR_INVALID_PARAM, CMErrorCode::CM_ERROR_INVALID_PARAM },
     { CMError::CM_ERROR_INVALID_ENUM_USAGE, CMErrorCode::CM_ERROR_ABNORMAL_PARAM_VALUE },
 };
-}
-}
+} // namespace ColorManager
+} // namespace OHOS
 
 class FFI_EXPORT Utils {
 public:

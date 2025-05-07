@@ -21,13 +21,13 @@
 namespace DistributedDB {
 class ISyncPacket {
 public:
-    virtual ~ISyncPacket() {}
+  virtual ~ISyncPacket() {}
 
-    virtual uint32_t CalculateLen() const = 0;
+  virtual uint32_t CalculateLen() const = 0;
 
-    virtual int Serialization(Parcel &parcel) const = 0;
+  virtual int Serialization(Parcel &parcel) const = 0;
 
-    virtual int DeSerialization(Parcel &parcel) = 0;
+  virtual int DeSerialization(Parcel &parcel) = 0;
 };
-}
+} // namespace DistributedDB
 #endif // ISYNC_PACKET_H

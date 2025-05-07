@@ -28,8 +28,8 @@
 #include "core/event/key_event_recognizer.h"
 #include "core/event/touch_event.h"
 #ifdef ENABLE_ROSEN_BACKEND
-#include "core/common/thread_model_impl.h"
 #include "adapter/android/entrance/java/jni/virtual_rs_window.h"
+#include "core/common/thread_model_impl.h"
 #endif
 
 namespace OHOS::Ace::Platform {

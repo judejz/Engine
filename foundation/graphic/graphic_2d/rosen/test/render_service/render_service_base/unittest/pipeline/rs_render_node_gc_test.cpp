@@ -14,8 +14,8 @@
  */
 #include "gtest/gtest.h"
 
-#include "pipeline/rs_render_node_gc.h"
 #include "drawable/rs_render_node_shadow_drawable.h"
+#include "pipeline/rs_render_node_gc.h"
 
 using namespace testing;
 using namespace testing::ext;

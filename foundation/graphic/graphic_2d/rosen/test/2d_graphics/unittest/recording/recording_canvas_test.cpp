@@ -14,8 +14,8 @@
  */
 
 #include "gtest/gtest.h"
-
 #include "recording/recording_canvas.h"
+
 #include "draw/path.h"
 
 using namespace testing;
@@ -94,7 +94,7 @@ HWTEST_F(RecordingCanvasTest, DrawPoints001, TestSize.Level1)
     auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
     EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
 
-    std::vector<Point> points = {{CANAS_WIDTH, CANAS_WIDTH}, {CANAS_HEIGHT, CANAS_HEIGHT}};
+    std::vector<Point> points = { { CANAS_WIDTH, CANAS_WIDTH }, { CANAS_HEIGHT, CANAS_HEIGHT } };
     recordingCanvas1->DrawPoints(PointMode::LINES_POINTMODE, points.size(), points.data());
     recordingCanvas2->DrawPoints(PointMode::LINES_POINTMODE, points.size(), points.data());
 
@@ -114,7 +114,7 @@ HWTEST_F(RecordingCanvasTest, DrawPoints001, TestSize.Level1)
     recordingCanvas2->DetachBrush();
     recordingCanvas1->DrawPoints(PointMode::LINES_POINTMODE, points.size(), points.data());
     recordingCanvas2->DrawPoints(PointMode::LINES_POINTMODE, points.size(), points.data());
-    
+
     auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
     auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
     EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
@@ -908,7 +908,7 @@ HWTEST_F(RecordingCanvasTest, ClipRoundRect002, TestSize.Level1)
     auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
     EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
     Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
-    std::vector<Point> radii = { {RADIUS, RADIUS}, {RADIUS, RADIUS}, {RADIUS, RADIUS}, {RADIUS, RADIUS} };
+    std::vector<Point> radii = { { RADIUS, RADIUS }, { RADIUS, RADIUS }, { RADIUS, RADIUS }, { RADIUS, RADIUS } };
     recordingCanvas1->ClipRoundRect(rect, radii, true);
     recordingCanvas2->ClipRoundRect(rect, radii, true);
     auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();

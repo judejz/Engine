@@ -16,8 +16,8 @@
 #ifndef RS_OFFSCREEN_RENDER_THREAD_H
 #define RS_OFFSCREEN_RENDER_THREAD_H
 
-#include <functional>
 #include <event_handler.h>
+#include <functional>
 #include <map>
 #include <mutex>
 #include <sched.h>
@@ -54,5 +54,5 @@ private:
 #endif
     std::map<NodeId, std::function<void()>> taskMap_;
 };
-}
+} // namespace OHOS::Rosen
 #endif // RS_OFFSCREEN_RENDER_THREAD_H

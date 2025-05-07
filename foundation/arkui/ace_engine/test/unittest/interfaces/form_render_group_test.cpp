@@ -12,12 +12,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include <thread>
 #include <chrono>
-#include "test/mock/interfaces/mock_uicontent.h"
-#include "ui_content.h"
+#include <thread>
+
 #include "interfaces/inner_api/form_render/include/form_renderer.h"
 #include "interfaces/inner_api/form_render/include/form_renderer_delegate_impl.h"
+#include "test/mock/interfaces/mock_uicontent.h"
+#include "ui_content.h"
 #define private public
 #include "interfaces/inner_api/form_render/include/form_renderer_group.h"
 #undef private
@@ -303,7 +304,7 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_023, TestSize.Level1)
     std::vector<FormRequest> requests;
     group->RecoverRenderer(requests, 0);
     EXPECT_EQ(true, group->GetAllRendererFormRequests().empty());
-    for (auto compId: compIdPair.first) {
+    for (auto compId : compIdPair.first) {
         FormRequest formRequest;
         formRequest.compId = compId;
         requests.emplace_back(formRequest);
@@ -316,4 +317,4 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_023, TestSize.Level1)
     EXPECT_EQ(compId2, compIdPair.second);
     GTEST_LOG_(INFO) << "FormRenderGroupTest_023 end";
 }
-}
+} // namespace OHOS::Ace

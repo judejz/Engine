@@ -24,9 +24,10 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+#include "native_module_manager.h"
+
 #include "base/log/log.h"
 #include "base/utils/string_utils.h"
-#include "native_module_manager.h"
 
 namespace OHOS {
 namespace AbilityRuntime {
@@ -681,8 +682,7 @@ void StageAssetProvider::CopyNativeLibToAppDataModuleDir(const std::string& bund
     }
 }
 
-void StageAssetProvider::SetNativeLibPaths(
-    const std::string& bundleName, const std::vector<std::string>& moduleNames)
+void StageAssetProvider::SetNativeLibPaths(const std::string& bundleName, const std::vector<std::string>& moduleNames)
 {
     std::map<std::string, std::vector<std::string>> nativeLibPaths;
     for (const auto& moduleName : moduleNames) {
@@ -716,12 +716,12 @@ bool StageAssetProvider::IsDirectoryEmpty(const std::string& path) const
         LOGI("Path is Empty");
         return true;
     }
-    DIR *directory = opendir(path.c_str());
+    DIR* directory = opendir(path.c_str());
     if (directory == nullptr) {
         LOGE("Cannot open dir, path is %{public}s", path.c_str());
         return true;
     }
-    struct dirent *entry;
+    struct dirent* entry;
     bool isEmpty = true;
     while ((entry = readdir(directory)) != nullptr) {
         if (strcmp(entry->d_name, ".") != 0 && strcmp(entry->d_name, "..") != 0) {
@@ -733,7 +733,7 @@ bool StageAssetProvider::IsDirectoryEmpty(const std::string& path) const
     return isEmpty;
 }
 
-std::vector<uint8_t> StageAssetProvider::GetAotBuffer(const std::string &fileName)
+std::vector<uint8_t> StageAssetProvider::GetAotBuffer(const std::string& fileName)
 {
     LOGI("Called.");
     std::vector<uint8_t> buffer;

@@ -30,7 +30,7 @@ BufferDrawParam RSDividedRenderUtil::CreateBufferDrawParam(
     BufferDrawParam params;
 #ifdef RS_ENABLE_EGLIMAGE
     params.useCPU = forceCPU;
-#else // RS_ENABLE_EGLIMAGE
+#else  // RS_ENABLE_EGLIMAGE
     (void)(forceCPU); // unused param.
     params.useCPU = true;
 #endif // RS_ENABLE_EGLIMAGE
@@ -49,10 +49,9 @@ BufferDrawParam RSDividedRenderUtil::CreateBufferDrawParam(
     backgroundColor.SetAlpha(finalBackgroundAlpha);
     params.backgroundColor = static_cast<Drawing::ColorQuad>(backgroundColor.AsArgbInt());
 
-    const RectF absBounds = {
-        node.GetTotalMatrix().Get(Drawing::Matrix::TRANS_X), node.GetTotalMatrix().Get(Drawing::Matrix::TRANS_Y),
-        property.GetBoundsWidth(), property.GetBoundsHeight()};
-    RectF localBounds = {0.0f, 0.0f, absBounds.GetWidth(), absBounds.GetHeight()};
+    const RectF absBounds = { node.GetTotalMatrix().Get(Drawing::Matrix::TRANS_X),
+        node.GetTotalMatrix().Get(Drawing::Matrix::TRANS_Y), property.GetBoundsWidth(), property.GetBoundsHeight() };
+    RectF localBounds = { 0.0f, 0.0f, absBounds.GetWidth(), absBounds.GetHeight() };
 
     // calculate clipRect and clipRRect(if has cornerRadius) for canvas.
     CalculateSurfaceNodeClipRects(node, absBounds, localBounds, inLocalCoordinate, params);
@@ -78,18 +77,14 @@ BufferDrawParam RSDividedRenderUtil::CreateBufferDrawParam(
     params.buffer = buffer;
     params.acquireFence = surfaceHandler->GetAcquireFence();
     params.srcRect = Drawing::Rect(0, 0, buffer->GetSurfaceBufferWidth(), buffer->GetSurfaceBufferHeight());
-    RSBaseRenderUtil::DealWithSurfaceRotationAndGravity(surface->GetTransform(), property.GetFrameGravity(),
-        localBounds, params);
+    RSBaseRenderUtil::DealWithSurfaceRotationAndGravity(
+        surface->GetTransform(), property.GetFrameGravity(), localBounds, params);
     RSBaseRenderUtil::FlipMatrix(surface->GetTransform(), params);
     return params;
 }
 
-void RSDividedRenderUtil::CalculateSurfaceNodeClipRects(
-    const RSSurfaceRenderNode& node,
-    const RectF& absBounds,
-    const RectF& localBounds,
-    bool inLocalCoordinate,
-    BufferDrawParam& params)
+void RSDividedRenderUtil::CalculateSurfaceNodeClipRects(const RSSurfaceRenderNode& node, const RectF& absBounds,
+    const RectF& localBounds, bool inLocalCoordinate, BufferDrawParam& params)
 {
     const RSProperties& property = node.GetRenderProperties();
     params.cornerRadius = property.GetCornerRadius();
@@ -102,8 +97,8 @@ void RSDividedRenderUtil::CalculateSurfaceNodeClipRects(
         // in logical screen's coordinate system.
         auto clipRect = node.GetDstRect();
         clipRect = clipRect.Offset(node.GetOffSetX() * -1, node.GetOffSetY() * -1);
-        params.clipRect = Drawing::Rect(clipRect.GetLeft(), clipRect.GetTop(),
-            clipRect.GetWidth() + clipRect.GetLeft(), clipRect.GetHeight() + clipRect.GetTop());
+        params.clipRect = Drawing::Rect(clipRect.GetLeft(), clipRect.GetTop(), clipRect.GetWidth() + clipRect.GetLeft(),
+            clipRect.GetHeight() + clipRect.GetTop());
         params.clipRRect = RRect(absBounds, params.cornerRadius);
     }
 }

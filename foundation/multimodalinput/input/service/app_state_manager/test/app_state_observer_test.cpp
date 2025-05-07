@@ -25,11 +25,11 @@ using namespace testing::ext;
 
 class ApplicationStateObserverTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 
-    void SetUp() {}
-    void TearDown() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -38,26 +38,28 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(ApplicationStateObserverTest, ApplicationStateObserverTest_ForegroundAppData_001, TestSize.Level1)
-{
-    std::vector<AppExecFwk::AppStateData> appDatas {};
-    APP_OBSERVER_MGR->SetForegroundAppData(appDatas);
-    auto result = APP_OBSERVER_MGR->GetForegroundAppData();
-    EXPECT_EQ(appDatas.size(), result.size());
+HWTEST_F(ApplicationStateObserverTest,
+         ApplicationStateObserverTest_ForegroundAppData_001, TestSize.Level1) {
+  std::vector<AppExecFwk::AppStateData> appDatas{};
+  APP_OBSERVER_MGR->SetForegroundAppData(appDatas);
+  auto result = APP_OBSERVER_MGR->GetForegroundAppData();
+  EXPECT_EQ(appDatas.size(), result.size());
 }
 
 /**
  * @tc.name: ApplicationStateObserverTest_InitAppStateObserver_001
- * @tc.desc: Verify the action of the InitAppStateObserver function when hasInit_ is true and false respectively
+ * @tc.desc: Verify the action of the InitAppStateObserver function when
+ * hasInit_ is true and false respectively
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(ApplicationStateObserverTest, ApplicationStateObserverTest_InitAppStateObserver_001, TestSize.Level1)
-{
-    APP_OBSERVER_MGR->hasInit_ = true;
-    ASSERT_NO_FATAL_FAILURE(APP_OBSERVER_MGR->InitAppStateObserver());
-    APP_OBSERVER_MGR->hasInit_ = false;
-    ASSERT_NO_FATAL_FAILURE(APP_OBSERVER_MGR->InitAppStateObserver());
+HWTEST_F(ApplicationStateObserverTest,
+         ApplicationStateObserverTest_InitAppStateObserver_001,
+         TestSize.Level1) {
+  APP_OBSERVER_MGR->hasInit_ = true;
+  ASSERT_NO_FATAL_FAILURE(APP_OBSERVER_MGR->InitAppStateObserver());
+  APP_OBSERVER_MGR->hasInit_ = false;
+  ASSERT_NO_FATAL_FAILURE(APP_OBSERVER_MGR->InitAppStateObserver());
 }
 
 /**
@@ -66,13 +68,13 @@ HWTEST_F(ApplicationStateObserverTest, ApplicationStateObserverTest_InitAppState
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(ApplicationStateObserverTest, ApplicationStateObserverTest_GetAppMgr_001, TestSize.Level1)
-{
-    ApplicationStateObserver obsever;
-    auto appManager = obsever.GetAppMgr();
-    EXPECT_NE(appManager, nullptr);
-    appManager = obsever.GetAppMgr();
-    EXPECT_NE(appManager, nullptr);
+HWTEST_F(ApplicationStateObserverTest,
+         ApplicationStateObserverTest_GetAppMgr_001, TestSize.Level1) {
+  ApplicationStateObserver obsever;
+  auto appManager = obsever.GetAppMgr();
+  EXPECT_NE(appManager, nullptr);
+  appManager = obsever.GetAppMgr();
+  EXPECT_NE(appManager, nullptr);
 }
 
 /**
@@ -81,18 +83,19 @@ HWTEST_F(ApplicationStateObserverTest, ApplicationStateObserverTest_GetAppMgr_00
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(ApplicationStateObserverTest, ApplicationStateObserverTest_GetForegroundApplicationInfo_001, TestSize.Level1)
-{
-    ApplicationStateObserver obsever;
-    std::vector<AppExecFwk::AppStateData> appDatas {};
-    int32_t ret = obsever.GetForegroundApplicationInfo(appDatas);
-    EXPECT_EQ(ret, RET_OK);
-    EXPECT_FALSE(appDatas.empty());
-    auto appManager = obsever.GetAppMgr();
-    EXPECT_NE(appManager, nullptr);
-    std::vector<AppExecFwk::AppStateData> appStateDatas {};
-    ret = obsever.GetForegroundApplicationInfo(appStateDatas);
-    EXPECT_EQ(ret, RET_OK);
+HWTEST_F(ApplicationStateObserverTest,
+         ApplicationStateObserverTest_GetForegroundApplicationInfo_001,
+         TestSize.Level1) {
+  ApplicationStateObserver obsever;
+  std::vector<AppExecFwk::AppStateData> appDatas{};
+  int32_t ret = obsever.GetForegroundApplicationInfo(appDatas);
+  EXPECT_EQ(ret, RET_OK);
+  EXPECT_FALSE(appDatas.empty());
+  auto appManager = obsever.GetAppMgr();
+  EXPECT_NE(appManager, nullptr);
+  std::vector<AppExecFwk::AppStateData> appStateDatas{};
+  ret = obsever.GetForegroundApplicationInfo(appStateDatas);
+  EXPECT_EQ(ret, RET_OK);
 }
 } // namespace MMI
 } // namespace OHOS

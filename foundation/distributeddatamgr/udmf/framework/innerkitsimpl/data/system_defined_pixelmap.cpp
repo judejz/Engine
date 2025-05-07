@@ -17,38 +17,33 @@
 
 namespace OHOS {
 namespace UDMF {
-SystemDefinedPixelMap::SystemDefinedPixelMap()
-{
-    this->dataType_ = SYSTEM_DEFINED_PIXEL_MAP;
+SystemDefinedPixelMap::SystemDefinedPixelMap() {
+  this->dataType_ = SYSTEM_DEFINED_PIXEL_MAP;
 }
 
-SystemDefinedPixelMap::SystemDefinedPixelMap(std::vector<uint8_t> &data)
-{
-    this->dataType_ = SYSTEM_DEFINED_PIXEL_MAP;
-    this->rawData_ = std::move(data);
+SystemDefinedPixelMap::SystemDefinedPixelMap(std::vector<uint8_t> &data) {
+  this->dataType_ = SYSTEM_DEFINED_PIXEL_MAP;
+  this->rawData_ = std::move(data);
 }
 
-SystemDefinedPixelMap::SystemDefinedPixelMap(UDType type, ValueType value) : SystemDefinedRecord(type, value)
-{
-    this->dataType_ = SYSTEM_DEFINED_PIXEL_MAP;
-    if (std::holds_alternative<std::vector<uint8_t>>(value)) {
-        rawData_ = std::get<std::vector<uint8_t>>(value);
-    }
+SystemDefinedPixelMap::SystemDefinedPixelMap(UDType type, ValueType value)
+    : SystemDefinedRecord(type, value) {
+  this->dataType_ = SYSTEM_DEFINED_PIXEL_MAP;
+  if (std::holds_alternative<std::vector<uint8_t>>(value)) {
+    rawData_ = std::get<std::vector<uint8_t>>(value);
+  }
 }
 
-int64_t SystemDefinedPixelMap::GetSize()
-{
-    return UnifiedDataUtils::GetDetailsSize(this->details_) + rawData_.size();
+int64_t SystemDefinedPixelMap::GetSize() {
+  return UnifiedDataUtils::GetDetailsSize(this->details_) + rawData_.size();
 }
 
-std::vector<uint8_t> SystemDefinedPixelMap::GetRawData() const
-{
-    return this->rawData_;
+std::vector<uint8_t> SystemDefinedPixelMap::GetRawData() const {
+  return this->rawData_;
 }
 
-void SystemDefinedPixelMap::SetRawData(const std::vector<uint8_t> &rawData)
-{
-    this->rawData_ = rawData;
+void SystemDefinedPixelMap::SetRawData(const std::vector<uint8_t> &rawData) {
+  this->rawData_ = rawData;
 }
 } // namespace UDMF
 } // namespace OHOS

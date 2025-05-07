@@ -275,7 +275,7 @@ HWTEST_F(VideoPropertyTestNg, VideoEventTest003, TestSize.Level1)
     video.SetOnStop(videoEvent);
     video.SetOnFullScreenChange(videoEvent);
 
-    auto frameNode =ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::VIDEO_ETS_TAG);
     auto videoEventHub = frameNode->GetEventHub<VideoEventHub>();
     EXPECT_TRUE(videoEventHub != nullptr);
@@ -320,7 +320,7 @@ HWTEST_F(VideoPropertyTestNg, VideoMeasureContentTest004, TestSize.Level1)
     EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(videoPatternTemp->mediaPlayer_)), IsMediaPlayerValid())
         .WillRepeatedly(Return(false));
 
-    auto frameNode =AceType::Claim(ViewStackProcessor::GetInstance()->GetMainFrameNode());
+    auto frameNode = AceType::Claim(ViewStackProcessor::GetInstance()->GetMainFrameNode());
     ASSERT_NE(frameNode, nullptr);
     EXPECT_EQ(frameNode->GetTag(), V2::VIDEO_ETS_TAG);
     auto videoLayoutProperty = frameNode->GetLayoutProperty<VideoLayoutProperty>();
@@ -889,7 +889,7 @@ HWTEST_F(VideoPropertyTestNg, VideoFullScreenTest001, TestSize.Level1)
     MockPipelineContext::GetCurrent()->SetRootSize(SCREEN_WIDTH_MEDIUM, SCREEN_HEIGHT_MEDIUM);
     VideoModelNG video;
     video.Create(AceType::MakeRefPtr<VideoControllerV2>());
-    auto videoNode =ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    auto videoNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     ASSERT_NE(videoNode, nullptr);
     auto videoPattern = videoNode->GetPattern<VideoPattern>();
     ASSERT_NE(videoPattern, nullptr);
@@ -940,7 +940,7 @@ HWTEST_F(VideoPropertyTestNg, VideoPatternTest021, TestSize.Level1)
      */
     VideoModelNG video;
     video.Create(AceType::MakeRefPtr<VideoControllerV2>());
-    auto videoNode =ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    auto videoNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     ASSERT_NE(videoNode, nullptr);
     auto videoPattern = videoNode->GetPattern<VideoPattern>();
     ASSERT_NE(videoPattern, nullptr);
@@ -976,7 +976,7 @@ HWTEST_F(VideoPropertyTestNg, VideoPatternTest022, TestSize.Level1)
      */
     VideoModelNG video;
     video.Create(AceType::MakeRefPtr<VideoControllerV2>());
-    auto videoNode =ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    auto videoNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     ASSERT_NE(videoNode, nullptr);
     auto videoPattern = videoNode->GetPattern<VideoPattern>();
     ASSERT_NE(videoPattern, nullptr);

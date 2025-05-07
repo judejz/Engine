@@ -20,16 +20,16 @@
 
 namespace DistributedDB {
 struct ConflictData {
-    Value value;
-    bool isDeleted = false;
-    bool isLocal = false;
+  Value value;
+  bool isDeleted = false;
+  bool isLocal = false;
 };
 
 struct KvDBConflictEntry {
-    int type = 1;
-    Key key;
-    ConflictData oldData;
-    ConflictData newData;
+  int type = 1;
+  Key key;
+  ConflictData oldData;
+  ConflictData newData;
 };
 } // namespace DistributedDB
 

@@ -26,10 +26,11 @@ namespace OHOS {
 namespace MMI {
 struct IInputEventFilter {
 public:
-    IInputEventFilter() = default;
-    virtual ~IInputEventFilter() = default;
-    virtual bool OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const = 0;
-    virtual bool OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) const = 0;
+  IInputEventFilter() = default;
+  virtual ~IInputEventFilter() = default;
+  virtual bool OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const = 0;
+  virtual bool
+  OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) const = 0;
 };
 } // namespace MMI
 } // namespace OHOS

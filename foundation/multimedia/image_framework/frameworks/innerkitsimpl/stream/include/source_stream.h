@@ -16,18 +16,18 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_STREAM_INCLUDE_SOURCE_STREAM_H
 #define FRAMEWORKS_INNERKITSIMPL_STREAM_INCLUDE_SOURCE_STREAM_H
 
-#include <cinttypes>
 #include "image/input_data_stream.h"
 #include "media_errors.h"
+#include <cinttypes>
 
 namespace OHOS {
 namespace Media {
 class SourceStream : public ImagePlugin::InputDataStream {
 public:
-    virtual uint32_t UpdateData(const uint8_t *data, uint32_t size, bool isCompleted)
-    {
-        return ERR_IMAGE_DATA_UNSUPPORT;
-    }
+  virtual uint32_t UpdateData(const uint8_t *data, uint32_t size,
+                              bool isCompleted) {
+    return ERR_IMAGE_DATA_UNSUPPORT;
+  }
 };
 } // namespace Media
 } // namespace OHOS

@@ -44,9 +44,8 @@ napi_value CreateJsAbilityInfo(napi_env env, const AppExecFwk::AbilityInfo& abil
     napi_set_named_property(env, object, "iconId", CreateJsValue(env, abilityInfo.iconId));
     napi_set_named_property(env, object, "type", CreateJsValue(env, abilityInfo.type));
     napi_set_named_property(env, object, "launchType", CreateJsValue(env, abilityInfo.launchMode));
-    napi_set_named_property(
-        env, object, "applicationInfo", CreateJsApplicationInfo(env, abilityInfo.applicationInfo));
-        
+    napi_set_named_property(env, object, "applicationInfo", CreateJsApplicationInfo(env, abilityInfo.applicationInfo));
+
     napi_value metadataArray = nullptr;
     napi_create_array_with_length(env, abilityInfo.metadata.size(), &metadataArray);
 
@@ -70,7 +69,7 @@ napi_value CreateJsAbilityInfo(napi_env env, const AppExecFwk::AbilityInfo& abil
     return object;
 }
 
-napi_value CreateJsApplicationInfo(napi_env env, const AppExecFwk::ApplicationInfo &applicationInfo)
+napi_value CreateJsApplicationInfo(napi_env env, const AppExecFwk::ApplicationInfo& applicationInfo)
 {
     napi_value object = nullptr;
     napi_create_object(env, &object);
@@ -108,10 +107,10 @@ napi_value CreateJsHapModuleInfo(napi_env env, const AppExecFwk::HapModuleInfo& 
     napi_set_named_property(env, object, "description", CreateJsValue(env, hapModuleInfo.description));
     napi_set_named_property(env, object, "descriptionId", CreateJsValue(env, hapModuleInfo.descriptionId));
     napi_set_named_property(env, object, "mainElementName", CreateJsValue(env, hapModuleInfo.mainElementName));
-    
+
     napi_value abilityInfoArray = nullptr;
     napi_create_array_with_length(env, hapModuleInfo.abilityInfos.size(), &abilityInfoArray);
-    
+
     uint32_t index = 0;
     for (const auto& abilityInfo : hapModuleInfo.abilityInfos) {
         napi_value abilityObject = CreateJsAbilityInfo(env, abilityInfo);
@@ -119,7 +118,7 @@ napi_value CreateJsHapModuleInfo(napi_env env, const AppExecFwk::HapModuleInfo& 
     }
 
     napi_set_named_property(env, object, "abilitiesInfo", abilityInfoArray);
-    
+
     napi_value metadataArray = nullptr;
     napi_create_array_with_length(env, hapModuleInfo.metadata.size(), &metadataArray);
 
@@ -148,24 +147,25 @@ napi_value CreateJsConfiguration(napi_env env, const Platform::Configuration& co
         HILOG_ERROR("Native object is nullptr.");
         return nullptr;
     }
-    
-    napi_set_named_property(env, object, "colorMode", CreateJsValue(env,
-        configuration.ConvertColorMode(configuration.GetItem(Platform::ConfigurationInner::SYSTEM_COLORMODE))));
-    napi_set_named_property(env, object, "direction", CreateJsValue(env,
-        configuration.ConvertDirection(configuration.GetItem(Platform::ConfigurationInner::APPLICATION_DIRECTION))));
-        
+
+    napi_set_named_property(env, object, "colorMode",
+        CreateJsValue(env,
+            configuration.ConvertColorMode(configuration.GetItem(Platform::ConfigurationInner::SYSTEM_COLORMODE))));
+    napi_set_named_property(env, object, "direction",
+        CreateJsValue(env, configuration.ConvertDirection(
+                               configuration.GetItem(Platform::ConfigurationInner::APPLICATION_DIRECTION))));
+
     return object;
 }
 
-napi_value CreateJsResourceManager(napi_env env,
-    const std::shared_ptr<Global::Resource::ResourceManager>& resMgr, const std::shared_ptr<Platform::Context>& context)
+napi_value CreateJsResourceManager(napi_env env, const std::shared_ptr<Global::Resource::ResourceManager>& resMgr,
+    const std::shared_ptr<Platform::Context>& context)
 {
     napi_value result = Global::Resource::ResourceManagerAddon::Create(env, "", resMgr, context);
     return result;
 }
 
-napi_value CreateJsProcessRunningInfoArray(
-    napi_env env, const std::vector<Platform::RunningProcessInfo>& infos)
+napi_value CreateJsProcessRunningInfoArray(napi_env env, const std::vector<Platform::RunningProcessInfo>& infos)
 {
     napi_value array = nullptr;
     napi_create_array_with_length(env, infos.size(), &array);

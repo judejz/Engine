@@ -21,46 +21,41 @@
 using namespace OHOS;
 using namespace OHOS::Media::VideoProcessingEngine;
 
-AlgoErrorCode DetailEnhancer::Initialize()
-{
-    std::lock_guard<std::mutex> lock(lock_);
-    if (isInitialized_) {
-        VPE_LOGW("Already init!");
-        return ALGO_ERROR_OPERATION_NOT_PERMITTED;
-    }
+AlgoErrorCode DetailEnhancer::Initialize() {
+  std::lock_guard<std::mutex> lock(lock_);
+  if (isInitialized_) {
+    VPE_LOGW("Already init!");
+    return ALGO_ERROR_OPERATION_NOT_PERMITTED;
+  }
 
-    isInitialized_ = true;
-    return ALGO_SUCCESS;
+  isInitialized_ = true;
+  return ALGO_SUCCESS;
 }
 
-AlgoErrorCode DetailEnhancer::Deinitialize()
-{
-    std::lock_guard<std::mutex> lock(lock_);
-    if (!isInitialized_) {
-        VPE_LOGW("Already deinit!");
-        return ALGO_ERROR_OPERATION_NOT_PERMITTED;
-    }
+AlgoErrorCode DetailEnhancer::Deinitialize() {
+  std::lock_guard<std::mutex> lock(lock_);
+  if (!isInitialized_) {
+    VPE_LOGW("Already deinit!");
+    return ALGO_ERROR_OPERATION_NOT_PERMITTED;
+  }
 
-    isInitialized_ = false;
-    return ALGO_SUCCESS;
+  isInitialized_ = false;
+  return ALGO_SUCCESS;
 }
 
-AlgoErrorCode DetailEnhancer::SetParameter(const Level& level)
-{
-    std::lock_guard<std::mutex> lock(lock_);
-    level_ = level;
-    return ALGO_SUCCESS;
+AlgoErrorCode DetailEnhancer::SetParameter(const Level &level) {
+  std::lock_guard<std::mutex> lock(lock_);
+  level_ = level;
+  return ALGO_SUCCESS;
 }
 
-AlgoErrorCode DetailEnhancer::GetParameter(Level& level)
-{
-    std::lock_guard<std::mutex> lock(lock_);
-    level = level_;
-    return ALGO_SUCCESS;
+AlgoErrorCode DetailEnhancer::GetParameter(Level &level) {
+  std::lock_guard<std::mutex> lock(lock_);
+  level = level_;
+  return ALGO_SUCCESS;
 }
 
-AlgoErrorCode DetailEnhancer::Process(const sptr<SurfaceBuffer>& sourceImage,
-    sptr<SurfaceBuffer>& destinationImage)
-{
-    return Skia::Process(sourceImage, destinationImage);
+AlgoErrorCode DetailEnhancer::Process(const sptr<SurfaceBuffer> &sourceImage,
+                                      sptr<SurfaceBuffer> &destinationImage) {
+  return Skia::Process(sourceImage, destinationImage);
 }

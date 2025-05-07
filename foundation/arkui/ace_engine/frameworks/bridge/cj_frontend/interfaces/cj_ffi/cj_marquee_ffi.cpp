@@ -16,6 +16,7 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_marquee_ffi.h"
 
 #include "cj_lambda.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/common/utils/utils.h"
@@ -71,25 +72,19 @@ void FfiOHOSAceFrameworkMarqueeSetFontFamily(const char* fontFamily)
 
 void FfiOHOSAceFrameworkMarqueeOnStart(void (*callback)())
 {
-    auto onStart = [lambda = CJLambda::Create(callback)]() {
-        lambda();
-    };
+    auto onStart = [lambda = CJLambda::Create(callback)]() { lambda(); };
     MarqueeModel::GetInstance()->SetOnStart(std::move(onStart));
 }
 
 void FfiOHOSAceFrameworkMarqueeOnBounce(void (*callback)())
 {
-    auto onBounce = [lambda = CJLambda::Create(callback)]() {
-        lambda();
-    };
+    auto onBounce = [lambda = CJLambda::Create(callback)]() { lambda(); };
     MarqueeModel::GetInstance()->SetOnBounce(std::move(onBounce));
 }
 
 void FfiOHOSAceFrameworkMarqueeOnFinish(void (*callback)())
 {
-    auto onFinish = [lambda = CJLambda::Create(callback)]() {
-        lambda();
-    };
+    auto onFinish = [lambda = CJLambda::Create(callback)]() { lambda(); };
     MarqueeModel::GetInstance()->SetOnFinish(std::move(onFinish));
 }
 }

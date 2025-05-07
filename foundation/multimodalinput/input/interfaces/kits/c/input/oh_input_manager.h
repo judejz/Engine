@@ -49,16 +49,16 @@ extern "C" {
  * @since 12
  */
 enum Input_KeyStateAction {
-    /** Default */
-    KEY_DEFAULT = -1,
-    /** Pressing of a key */
-    KEY_PRESSED = 0,
-    /** Release of a key */
-    KEY_RELEASED = 1,
-    /** Key switch enabled */
-    KEY_SWITCH_ON = 2,
-    /** Key switch disabled */
-    KEY_SWITCH_OFF = 3
+  /** Default */
+  KEY_DEFAULT = -1,
+  /** Pressing of a key */
+  KEY_PRESSED = 0,
+  /** Release of a key */
+  KEY_RELEASED = 1,
+  /** Key switch enabled */
+  KEY_SWITCH_ON = 2,
+  /** Key switch disabled */
+  KEY_SWITCH_OFF = 3
 };
 
 /**
@@ -67,12 +67,12 @@ enum Input_KeyStateAction {
  * @since 12
  */
 typedef enum {
-    /** Cancellation of a key action. */
-    KEY_ACTION_CANCEL = 0,
-    /** Pressing of a key. */
-    KEY_ACTION_DOWN = 1,
-    /** Release of a key. */
-    KEY_ACTION_UP = 2,
+  /** Cancellation of a key action. */
+  KEY_ACTION_CANCEL = 0,
+  /** Pressing of a key. */
+  KEY_ACTION_DOWN = 1,
+  /** Release of a key. */
+  KEY_ACTION_UP = 2,
 } Input_KeyEventAction;
 
 /**
@@ -81,20 +81,20 @@ typedef enum {
  * @since 12
  */
 typedef enum {
-    /** Cancel. */
-    MOUSE_ACTION_CANCEL = 0,
-    /** Moving of the mouse pointer. */
-    MOUSE_ACTION_MOVE = 1,
-    /** Pressing down of the mouse. */
-    MOUSE_ACTION_BUTTON_DOWN = 2,
-    /** Lifting of the mouse button. */
-    MOUSE_ACTION_BUTTON_UP = 3,
-    /** Beginning of the mouse axis event */
-    MOUSE_ACTION_AXIS_BEGIN = 4,
-    /** Updating of the mouse axis event */
-    MOUSE_ACTION_AXIS_UPDATE = 5,
-    /** End of the mouse axis event */
-    MOUSE_ACTION_AXIS_END = 6,
+  /** Cancel. */
+  MOUSE_ACTION_CANCEL = 0,
+  /** Moving of the mouse pointer. */
+  MOUSE_ACTION_MOVE = 1,
+  /** Pressing down of the mouse. */
+  MOUSE_ACTION_BUTTON_DOWN = 2,
+  /** Lifting of the mouse button. */
+  MOUSE_ACTION_BUTTON_UP = 3,
+  /** Beginning of the mouse axis event */
+  MOUSE_ACTION_AXIS_BEGIN = 4,
+  /** Updating of the mouse axis event */
+  MOUSE_ACTION_AXIS_UPDATE = 5,
+  /** End of the mouse axis event */
+  MOUSE_ACTION_AXIS_END = 6,
 } Input_MouseEventAction;
 
 /**
@@ -103,10 +103,10 @@ typedef enum {
  * @since 12
  */
 typedef enum {
-    /** Vertical scroll axis */
-    MOUSE_AXIS_SCROLL_VERTICAL = 0,
-    /** Horizontal scroll axis */
-    MOUSE_AXIS_SCROLL_HORIZONTAL = 1,
+  /** Vertical scroll axis */
+  MOUSE_AXIS_SCROLL_VERTICAL = 0,
+  /** Horizontal scroll axis */
+  MOUSE_AXIS_SCROLL_HORIZONTAL = 1,
 } InputEvent_MouseAxis;
 
 /**
@@ -115,18 +115,18 @@ typedef enum {
  * @since 12
  */
 typedef enum {
-    /** Invalid button */
-    MOUSE_BUTTON_NONE = -1,
-    /** Left button on the mouse. */
-    MOUSE_BUTTON_LEFT = 0,
-    /** Middle button on the mouse. */
-    MOUSE_BUTTON_MIDDLE = 1,
-    /** Right button on the mouse. */
-    MOUSE_BUTTON_RIGHT = 2,
-    /** Forward button on the mouse. */
-    MOUSE_BUTTON_FORWARD = 3,
-    /** Back button on the mouse. */
-    MOUSE_BUTTON_BACK = 4,
+  /** Invalid button */
+  MOUSE_BUTTON_NONE = -1,
+  /** Left button on the mouse. */
+  MOUSE_BUTTON_LEFT = 0,
+  /** Middle button on the mouse. */
+  MOUSE_BUTTON_MIDDLE = 1,
+  /** Right button on the mouse. */
+  MOUSE_BUTTON_RIGHT = 2,
+  /** Forward button on the mouse. */
+  MOUSE_BUTTON_FORWARD = 3,
+  /** Back button on the mouse. */
+  MOUSE_BUTTON_BACK = 4,
 } Input_MouseEventButton;
 
 /**
@@ -135,14 +135,14 @@ typedef enum {
  * @since 12
  */
 typedef enum {
-    /** Touch cancelled. */
-    TOUCH_ACTION_CANCEL = 0,
-    /** Touch pressed. */
-    TOUCH_ACTION_DOWN = 1,
-    /** Touch moved. */
-    TOUCH_ACTION_MOVE = 2,
-    /** Touch lifted. */
-    TOUCH_ACTION_UP = 3,
+  /** Touch cancelled. */
+  TOUCH_ACTION_CANCEL = 0,
+  /** Touch pressed. */
+  TOUCH_ACTION_DOWN = 1,
+  /** Touch moved. */
+  TOUCH_ACTION_MOVE = 2,
+  /** Touch lifted. */
+  TOUCH_ACTION_UP = 3,
 } Input_TouchEventAction;
 
 /**
@@ -180,36 +180,36 @@ struct Input_TouchEvent;
  * @since 12
  */
 typedef enum {
-    /** Success */
-    INPUT_SUCCESS = 0,
-    /** Permission verification failed */
-    INPUT_PERMISSION_DENIED = 201,
-    /** Non-system application */
-    INPUT_NOT_SYSTEM_APPLICATION = 202,
-    /** Parameter check failed */
-    INPUT_PARAMETER_ERROR = 401
+  /** Success */
+  INPUT_SUCCESS = 0,
+  /** Permission verification failed */
+  INPUT_PERMISSION_DENIED = 201,
+  /** Non-system application */
+  INPUT_NOT_SYSTEM_APPLICATION = 202,
+  /** Parameter check failed */
+  INPUT_PARAMETER_ERROR = 401
 } Input_Result;
 
 /**
  * @brief Queries the key state.
  *
  * @param keyState Key state.
- * @HTTP4O4 Returns {@Link Input_Result#INPUT_SUCCESS} if the operation is successful;
- * returns an error code defined in {@Link Input_Result} otherwise.
+ * @HTTP4O4 Returns {@Link Input_Result#INPUT_SUCCESS} if the operation is
+ * successful; returns an error code defined in {@Link Input_Result} otherwise.
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-Input_Result OH_Input_GetKeyState(struct Input_KeyState* keyState);
+Input_Result OH_Input_GetKeyState(struct Input_KeyState *keyState);
 
 /**
  * @brief Creates a key status enumeration object.
  *
- * @return Returns an {@link Input_KeyState} pointer object if the operation is successful.
- * returns a null pointer otherwise.
+ * @return Returns an {@link Input_KeyState} pointer object if the operation is
+ * successful. returns a null pointer otherwise.
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-struct Input_KeyState* OH_Input_CreateKeyState();
+struct Input_KeyState *OH_Input_CreateKeyState();
 
 /**
  * @brief Destroys a key status enumeration object.
@@ -218,7 +218,7 @@ struct Input_KeyState* OH_Input_CreateKeyState();
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_DestroyKeyState(struct Input_KeyState** keyState);
+void OH_Input_DestroyKeyState(struct Input_KeyState **keyState);
 
 /**
  * @brief Sets the key value of a key status enumeration object.
@@ -228,7 +228,7 @@ void OH_Input_DestroyKeyState(struct Input_KeyState** keyState);
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetKeyCode(struct Input_KeyState* keyState, int32_t keyCode);
+void OH_Input_SetKeyCode(struct Input_KeyState *keyState, int32_t keyCode);
 
 /**
  * @brief Obtains the key value of a key status enumeration object.
@@ -238,27 +238,29 @@ void OH_Input_SetKeyCode(struct Input_KeyState* keyState, int32_t keyCode);
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_GetKeyCode(const struct Input_KeyState* keyState);
+int32_t OH_Input_GetKeyCode(const struct Input_KeyState *keyState);
 
 /**
- * @brief Sets whether the key specific to a key status enumeration object is pressed.
+ * @brief Sets whether the key specific to a key status enumeration object is
+ * pressed.
  *
  * @param keyState Key status enumeration object.
  * @param keyAction Whether the key is pressed.
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetKeyPressed(struct Input_KeyState* keyState, int32_t keyAction);
+void OH_Input_SetKeyPressed(struct Input_KeyState *keyState, int32_t keyAction);
 
 /**
- * @brief Checks whether the key specific to a key status enumeration object is pressed.
+ * @brief Checks whether the key specific to a key status enumeration object is
+ * pressed.
  *
  * @param keyState Key status enumeration object.
  * @return Key pressing status of the key status enumeration object.
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_GetKeyPressed(const struct Input_KeyState* keyState);
+int32_t OH_Input_GetKeyPressed(const struct Input_KeyState *keyState);
 
 /**
  * @brief Sets the key switch of the key status enumeration object.
@@ -268,7 +270,7 @@ int32_t OH_Input_GetKeyPressed(const struct Input_KeyState* keyState);
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetKeySwitch(struct Input_KeyState* keyState, int32_t keySwitch);
+void OH_Input_SetKeySwitch(struct Input_KeyState *keyState, int32_t keySwitch);
 
 /**
  * @brief Obtains the key switch of the key status enumeration object.
@@ -278,7 +280,7 @@ void OH_Input_SetKeySwitch(struct Input_KeyState* keyState, int32_t keySwitch);
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_GetKeySwitch(const struct Input_KeyState* keyState);
+int32_t OH_Input_GetKeySwitch(const struct Input_KeyState *keyState);
 
 /**
  * @brief Inject system keys.
@@ -290,17 +292,17 @@ int32_t OH_Input_GetKeySwitch(const struct Input_KeyState* keyState);
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_InjectKeyEvent(const struct Input_KeyEvent* keyEvent);
+int32_t OH_Input_InjectKeyEvent(const struct Input_KeyEvent *keyEvent);
 
 /**
  * @brief Creates a key event object.
  *
- * @return Returns an {@link Input_KeyEvent} pointer object if the operation is successful.
- * returns a null pointer otherwise.
+ * @return Returns an {@link Input_KeyEvent} pointer object if the operation is
+ * successful. returns a null pointer otherwise.
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-struct Input_KeyEvent* OH_Input_CreateKeyEvent();
+struct Input_KeyEvent *OH_Input_CreateKeyEvent();
 
 /**
  * @brief Destroys a key event object.
@@ -309,7 +311,7 @@ struct Input_KeyEvent* OH_Input_CreateKeyEvent();
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_DestroyKeyEvent(struct Input_KeyEvent** keyEvent);
+void OH_Input_DestroyKeyEvent(struct Input_KeyEvent **keyEvent);
 
 /**
  * @brief Sets the key event type.
@@ -319,7 +321,8 @@ void OH_Input_DestroyKeyEvent(struct Input_KeyEvent** keyEvent);
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetKeyEventAction(struct Input_KeyEvent* keyEvent, int32_t action);
+void OH_Input_SetKeyEventAction(struct Input_KeyEvent *keyEvent,
+                                int32_t action);
 
 /**
  * @brief Obtains the key event type.
@@ -329,7 +332,7 @@ void OH_Input_SetKeyEventAction(struct Input_KeyEvent* keyEvent, int32_t action)
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_GetKeyEventAction(const struct Input_KeyEvent* keyEvent);
+int32_t OH_Input_GetKeyEventAction(const struct Input_KeyEvent *keyEvent);
 
 /**
  * @brief Sets the key value for a key event.
@@ -339,7 +342,8 @@ int32_t OH_Input_GetKeyEventAction(const struct Input_KeyEvent* keyEvent);
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetKeyEventKeyCode(struct Input_KeyEvent* keyEvent, int32_t keyCode);
+void OH_Input_SetKeyEventKeyCode(struct Input_KeyEvent *keyEvent,
+                                 int32_t keyCode);
 
 /**
  * @brief Obtains the key value of a key event.
@@ -349,7 +353,7 @@ void OH_Input_SetKeyEventKeyCode(struct Input_KeyEvent* keyEvent, int32_t keyCod
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_GetKeyEventKeyCode(const struct Input_KeyEvent* keyEvent);
+int32_t OH_Input_GetKeyEventKeyCode(const struct Input_KeyEvent *keyEvent);
 
 /**
  * @brief Sets the time when a key event occurs.
@@ -359,7 +363,8 @@ int32_t OH_Input_GetKeyEventKeyCode(const struct Input_KeyEvent* keyEvent);
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetKeyEventActionTime(struct Input_KeyEvent* keyEvent, int64_t actionTime);
+void OH_Input_SetKeyEventActionTime(struct Input_KeyEvent *keyEvent,
+                                    int64_t actionTime);
 
 /**
  * @brief Obtains the time when a key event occurs.
@@ -369,7 +374,7 @@ void OH_Input_SetKeyEventActionTime(struct Input_KeyEvent* keyEvent, int64_t act
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int64_t OH_Input_GetKeyEventActionTime(const struct Input_KeyEvent* keyEvent);
+int64_t OH_Input_GetKeyEventActionTime(const struct Input_KeyEvent *keyEvent);
 
 /**
  * @brief Inject mouse event.
@@ -381,17 +386,17 @@ int64_t OH_Input_GetKeyEventActionTime(const struct Input_KeyEvent* keyEvent);
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_InjectMouseEvent(const struct Input_MouseEvent* mouseEvent);
+int32_t OH_Input_InjectMouseEvent(const struct Input_MouseEvent *mouseEvent);
 
 /**
  * @brief Creates a mouse event object.
  *
- * @return Returns an {@link Input_MouseEvent} pointer object if the operation is successful.
- * returns a null pointer otherwise.
+ * @return Returns an {@link Input_MouseEvent} pointer object if the operation
+ * is successful. returns a null pointer otherwise.
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-struct Input_MouseEvent* OH_Input_CreateMouseEvent();
+struct Input_MouseEvent *OH_Input_CreateMouseEvent();
 
 /**
  * @brief Destroys a mouse event object.
@@ -400,7 +405,7 @@ struct Input_MouseEvent* OH_Input_CreateMouseEvent();
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_DestroyMouseEvent(struct Input_MouseEvent** mouseEvent);
+void OH_Input_DestroyMouseEvent(struct Input_MouseEvent **mouseEvent);
 
 /**
  * @brief Sets the action for a mouse event.
@@ -410,7 +415,8 @@ void OH_Input_DestroyMouseEvent(struct Input_MouseEvent** mouseEvent);
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetMouseEventAction(struct Input_MouseEvent* mouseEvent, int32_t action);
+void OH_Input_SetMouseEventAction(struct Input_MouseEvent *mouseEvent,
+                                  int32_t action);
 
 /**
  * @brief Obtains the action of a mouse event.
@@ -420,7 +426,7 @@ void OH_Input_SetMouseEventAction(struct Input_MouseEvent* mouseEvent, int32_t a
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_GetMouseEventAction(const struct Input_MouseEvent* mouseEvent);
+int32_t OH_Input_GetMouseEventAction(const struct Input_MouseEvent *mouseEvent);
 
 /**
  * @brief Sets the X coordinate for a mouse event.
@@ -430,7 +436,8 @@ int32_t OH_Input_GetMouseEventAction(const struct Input_MouseEvent* mouseEvent);
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetMouseEventDisplayX(struct Input_MouseEvent* mouseEvent, int32_t displayX);
+void OH_Input_SetMouseEventDisplayX(struct Input_MouseEvent *mouseEvent,
+                                    int32_t displayX);
 
 /**
  * @brief Obtains the X coordinate of a mouse event.
@@ -440,7 +447,8 @@ void OH_Input_SetMouseEventDisplayX(struct Input_MouseEvent* mouseEvent, int32_t
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_GetMouseEventDisplayX(const struct Input_MouseEvent* mouseEvent);
+int32_t
+OH_Input_GetMouseEventDisplayX(const struct Input_MouseEvent *mouseEvent);
 
 /**
  * @brief Sets the Y coordinate for a mouse event.
@@ -450,7 +458,8 @@ int32_t OH_Input_GetMouseEventDisplayX(const struct Input_MouseEvent* mouseEvent
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetMouseEventDisplayY(struct Input_MouseEvent* mouseEvent, int32_t displayY);
+void OH_Input_SetMouseEventDisplayY(struct Input_MouseEvent *mouseEvent,
+                                    int32_t displayY);
 
 /**
  * @brief Obtains the Y coordinate of a mouse event.
@@ -460,7 +469,8 @@ void OH_Input_SetMouseEventDisplayY(struct Input_MouseEvent* mouseEvent, int32_t
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_GetMouseEventDisplayY(const struct Input_MouseEvent* mouseEvent);
+int32_t
+OH_Input_GetMouseEventDisplayY(const struct Input_MouseEvent *mouseEvent);
 
 /**
  * @brief Sets the button for a mouse event.
@@ -470,7 +480,8 @@ int32_t OH_Input_GetMouseEventDisplayY(const struct Input_MouseEvent* mouseEvent
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetMouseEventButton(struct Input_MouseEvent* mouseEvent, int32_t button);
+void OH_Input_SetMouseEventButton(struct Input_MouseEvent *mouseEvent,
+                                  int32_t button);
 
 /**
  * @brief Obtains the button of a mouse event.
@@ -480,7 +491,7 @@ void OH_Input_SetMouseEventButton(struct Input_MouseEvent* mouseEvent, int32_t b
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_GetMouseEventButton(const struct Input_MouseEvent* mouseEvent);
+int32_t OH_Input_GetMouseEventButton(const struct Input_MouseEvent *mouseEvent);
 
 /**
  * @brief Sets the axis type for mouse event.
@@ -490,7 +501,8 @@ int32_t OH_Input_GetMouseEventButton(const struct Input_MouseEvent* mouseEvent);
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetMouseEventAxisType(struct Input_MouseEvent* mouseEvent, int32_t axisType);
+void OH_Input_SetMouseEventAxisType(struct Input_MouseEvent *mouseEvent,
+                                    int32_t axisType);
 
 /**
  * @brief Obtains the axis type of a mouse event.
@@ -500,17 +512,20 @@ void OH_Input_SetMouseEventAxisType(struct Input_MouseEvent* mouseEvent, int32_t
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_GetMouseEventAxisType(const struct Input_MouseEvent* mouseEvent);
+int32_t
+OH_Input_GetMouseEventAxisType(const struct Input_MouseEvent *mouseEvent);
 
 /**
  * @brief Sets the axis value for a mouse axis event.
  *
  * @param mouseEvent Mouse event object.
- * @param axisType Axis value. A positive value means scrolling forward, and a negative number means scrolling backward.
+ * @param axisType Axis value. A positive value means scrolling forward, and a
+ * negative number means scrolling backward.
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetMouseEventAxisValue(struct Input_MouseEvent* mouseEvent, float axisValue);
+void OH_Input_SetMouseEventAxisValue(struct Input_MouseEvent *mouseEvent,
+                                     float axisValue);
 
 /**
  * @brief Obtains the axis value of a mouse event.
@@ -520,7 +535,8 @@ void OH_Input_SetMouseEventAxisValue(struct Input_MouseEvent* mouseEvent, float 
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-float OH_Input_GetMouseEventAxisValue(const struct Input_MouseEvent* mouseEvent);
+float OH_Input_GetMouseEventAxisValue(
+    const struct Input_MouseEvent *mouseEvent);
 
 /**
  * @brief Sets the time when a mouse event occurs.
@@ -530,7 +546,8 @@ float OH_Input_GetMouseEventAxisValue(const struct Input_MouseEvent* mouseEvent)
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetMouseEventActionTime(struct Input_MouseEvent* mouseEvent, int64_t actionTime);
+void OH_Input_SetMouseEventActionTime(struct Input_MouseEvent *mouseEvent,
+                                      int64_t actionTime);
 
 /**
  * @brief Obtains the time when a mouse event occurs.
@@ -540,7 +557,8 @@ void OH_Input_SetMouseEventActionTime(struct Input_MouseEvent* mouseEvent, int64
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int64_t OH_Input_GetMouseEventActionTime(const struct Input_MouseEvent* mouseEvent);
+int64_t
+OH_Input_GetMouseEventActionTime(const struct Input_MouseEvent *mouseEvent);
 
 /**
  * @brief Inject touch event.
@@ -552,17 +570,17 @@ int64_t OH_Input_GetMouseEventActionTime(const struct Input_MouseEvent* mouseEve
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_InjectTouchEvent(const struct Input_TouchEvent* touchEvent);
+int32_t OH_Input_InjectTouchEvent(const struct Input_TouchEvent *touchEvent);
 
 /**
  * @brief Creates a touch event object.
  *
- * @return Returns an {@link Input_TouchEvent} pointer object if the operation is successful.
- * returns a null pointer otherwise.
+ * @return Returns an {@link Input_TouchEvent} pointer object if the operation
+ * is successful. returns a null pointer otherwise.
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-struct Input_TouchEvent* OH_Input_CreateTouchEvent();
+struct Input_TouchEvent *OH_Input_CreateTouchEvent();
 
 /**
  * @brief Destroys a touch event object.
@@ -571,7 +589,7 @@ struct Input_TouchEvent* OH_Input_CreateTouchEvent();
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_DestroyTouchEvent(struct Input_TouchEvent** touchEvent);
+void OH_Input_DestroyTouchEvent(struct Input_TouchEvent **touchEvent);
 
 /**
  * @brief Sets the action for a touch event.
@@ -581,7 +599,8 @@ void OH_Input_DestroyTouchEvent(struct Input_TouchEvent** touchEvent);
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetTouchEventAction(struct Input_TouchEvent* touchEvent, int32_t action);
+void OH_Input_SetTouchEventAction(struct Input_TouchEvent *touchEvent,
+                                  int32_t action);
 
 /**
  * @brief Obtains the action of a touch event.
@@ -591,7 +610,7 @@ void OH_Input_SetTouchEventAction(struct Input_TouchEvent* touchEvent, int32_t a
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_GetTouchEventAction(const struct Input_TouchEvent* touchEvent);
+int32_t OH_Input_GetTouchEventAction(const struct Input_TouchEvent *touchEvent);
 
 /**
  * @brief Sets the finger ID for the touch event.
@@ -601,7 +620,8 @@ int32_t OH_Input_GetTouchEventAction(const struct Input_TouchEvent* touchEvent);
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetTouchEventFingerId(struct Input_TouchEvent* touchEvent, int32_t id);
+void OH_Input_SetTouchEventFingerId(struct Input_TouchEvent *touchEvent,
+                                    int32_t id);
 
 /**
  * @brief Obtains the finger ID of a touch event.
@@ -611,7 +631,8 @@ void OH_Input_SetTouchEventFingerId(struct Input_TouchEvent* touchEvent, int32_t
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_GetTouchEventFingerId(const struct Input_TouchEvent* touchEvent);
+int32_t
+OH_Input_GetTouchEventFingerId(const struct Input_TouchEvent *touchEvent);
 
 /**
  * @brief Sets the X coordinate for a touch event.
@@ -621,7 +642,8 @@ int32_t OH_Input_GetTouchEventFingerId(const struct Input_TouchEvent* touchEvent
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetTouchEventDisplayX(struct Input_TouchEvent* touchEvent, int32_t displayX);
+void OH_Input_SetTouchEventDisplayX(struct Input_TouchEvent *touchEvent,
+                                    int32_t displayX);
 
 /**
  * @brief Obtains the X coordinate of a touch event.
@@ -631,7 +653,8 @@ void OH_Input_SetTouchEventDisplayX(struct Input_TouchEvent* touchEvent, int32_t
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_GetTouchEventDisplayX(const struct Input_TouchEvent* touchEvent);
+int32_t
+OH_Input_GetTouchEventDisplayX(const struct Input_TouchEvent *touchEvent);
 
 /**
  * @brief Sets the Y coordinate for a touch event.
@@ -641,7 +664,8 @@ int32_t OH_Input_GetTouchEventDisplayX(const struct Input_TouchEvent* touchEvent
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetTouchEventDisplayY(struct Input_TouchEvent* touchEvent, int32_t displayY);
+void OH_Input_SetTouchEventDisplayY(struct Input_TouchEvent *touchEvent,
+                                    int32_t displayY);
 
 /**
  * @brief Obtains the Y coordinate of a touch event.
@@ -651,7 +675,8 @@ void OH_Input_SetTouchEventDisplayY(struct Input_TouchEvent* touchEvent, int32_t
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int32_t OH_Input_GetTouchEventDisplayY(const struct Input_TouchEvent* touchEvent);
+int32_t
+OH_Input_GetTouchEventDisplayY(const struct Input_TouchEvent *touchEvent);
 
 /**
  * @brief Sets the time when a touch event occurs.
@@ -661,7 +686,8 @@ int32_t OH_Input_GetTouchEventDisplayY(const struct Input_TouchEvent* touchEvent
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-void OH_Input_SetTouchEventActionTime(struct Input_TouchEvent* touchEvent, int64_t actionTime);
+void OH_Input_SetTouchEventActionTime(struct Input_TouchEvent *touchEvent,
+                                      int64_t actionTime);
 
 /**
  * @brief Obtains the time when a touch event occurs.
@@ -671,7 +697,8 @@ void OH_Input_SetTouchEventActionTime(struct Input_TouchEvent* touchEvent, int64
  * @syscap SystemCapability.MultimodalInput.Input.Core
  * @since 12
  */
-int64_t OH_Input_GetTouchEventActionTime(const struct Input_TouchEvent* touchEvent);
+int64_t
+OH_Input_GetTouchEventActionTime(const struct Input_TouchEvent *touchEvent);
 
 /**
  * @brief Cancels event injection and revokes authorization.

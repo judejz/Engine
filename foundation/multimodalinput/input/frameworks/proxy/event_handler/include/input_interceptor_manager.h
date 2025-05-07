@@ -26,22 +26,25 @@
 namespace OHOS {
 namespace MMI {
 class InputInterceptorManager final : public InputHandlerManager {
-    DECLARE_DELAYED_SINGLETON(InputInterceptorManager);
+  DECLARE_DELAYED_SINGLETON(InputInterceptorManager);
+
 public:
-    DISALLOW_COPY_AND_MOVE(InputInterceptorManager);
-    int32_t AddInterceptor(std::shared_ptr<IInputEventConsumer> interceptor, HandleEventType eventType);
-    int32_t AddInterceptor(std::shared_ptr<IInputEventConsumer> interceptor, HandleEventType eventType,
-        int32_t priority, uint32_t deviceTags);
-    void RemoveInterceptor(int32_t interceptorId);
-    InputHandlerType GetHandlerType() const override;
+  DISALLOW_COPY_AND_MOVE(InputInterceptorManager);
+  int32_t AddInterceptor(std::shared_ptr<IInputEventConsumer> interceptor,
+                         HandleEventType eventType);
+  int32_t AddInterceptor(std::shared_ptr<IInputEventConsumer> interceptor,
+                         HandleEventType eventType, int32_t priority,
+                         uint32_t deviceTags);
+  void RemoveInterceptor(int32_t interceptorId);
+  InputHandlerType GetHandlerType() const override;
 };
 
-inline InputHandlerType InputInterceptorManager::GetHandlerType() const
-{
-    return InputHandlerType::INTERCEPTOR;
+inline InputHandlerType InputInterceptorManager::GetHandlerType() const {
+  return InputHandlerType::INTERCEPTOR;
 }
 
-#define InputInterMgr ::OHOS::DelayedSingleton<InputInterceptorManager>::GetInstance()
+#define InputInterMgr                                                          \
+  ::OHOS::DelayedSingleton<InputInterceptorManager>::GetInstance()
 } // namespace MMI
 } // namespace OHOS
 #endif // INPUT_INTERCEPTOR_MANAGER_H

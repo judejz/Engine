@@ -24,6 +24,9 @@
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/button/button_pattern.h"
+#include "core/components_ng/pattern/divider/divider_layout_property.h"
+#include "core/components_ng/pattern/divider/divider_pattern.h"
+#include "core/components_ng/pattern/divider/divider_render_property.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_ng/pattern/search/search_pattern.h"
 #include "core/components_ng/pattern/search/search_text_field.h"
@@ -31,9 +34,6 @@
 #include "core/components_ng/pattern/text_field/text_field_event_hub.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "core/components_ng/pattern/divider/divider_pattern.h"
-#include "core/components_ng/pattern/divider/divider_layout_property.h"
-#include "core/components_ng/pattern/divider/divider_render_property.h"
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -186,7 +186,7 @@ void SearchModelNG::SetSearchDefaultIcon()
     pattern->CreateSearchIcon("");
 }
 
-void SearchModelNG::SetSearchImageIcon(IconOptions &iconOptions)
+void SearchModelNG::SetSearchImageIcon(IconOptions& iconOptions)
 {
     auto pattern = ViewStackProcessor::GetInstance()->GetMainFrameNodePattern<SearchPattern>();
     CHECK_NULL_VOID(pattern);
@@ -245,7 +245,7 @@ void SearchModelNG::SetCancelDefaultIcon()
     pattern->CreateCancelIcon();
 }
 
-void SearchModelNG::SetCancelImageIcon(IconOptions &iconOptions)
+void SearchModelNG::SetCancelImageIcon(IconOptions& iconOptions)
 {
     auto pattern = ViewStackProcessor::GetInstance()->GetMainFrameNodePattern<SearchPattern>();
     CHECK_NULL_VOID(pattern);
@@ -497,8 +497,8 @@ void SearchModelNG::SetOnChange(std::function<void(const std::string&, PreviewTe
     CHECK_NULL_VOID(frameNode);
     auto pattern = frameNode->GetPattern<SearchPattern>();
     CHECK_NULL_VOID(pattern);
-    auto searchChangeFunc = [weak = AceType::WeakClaim(AceType::RawPtr(pattern)),
-        onChange](const std::string& value, PreviewText& previewText) {
+    auto searchChangeFunc = [weak = AceType::WeakClaim(AceType::RawPtr(pattern)), onChange](
+                                const std::string& value, PreviewText& previewText) {
         if (onChange) {
             onChange(value, previewText);
         }
@@ -712,7 +712,7 @@ void SearchModelNG::CreateTextField(const RefPtr<SearchNode>& parentNode, const 
     auto textFieldPaintProperty = frameNode->GetPaintProperty<TextFieldPaintProperty>();
     std::set<std::string> allowDropSet({ DROP_TYPE_PLAIN_TEXT, DROP_TYPE_HYPERLINK, DROP_TYPE_STYLED_STRING });
     frameNode->SetAllowDrop(allowDropSet);
-    
+
     auto pattern = frameNode->GetPattern<TextFieldPattern>();
     auto textValue = pattern->GetTextValue();
     if (textFieldLayoutProperty) {
@@ -1100,7 +1100,7 @@ void SearchModelNG::SetSearchIconColor(FrameNode* frameNode, const Color& color)
     pattern->SetSearchIconColor(color);
 }
 
-void SearchModelNG::SetSearchImageIcon(FrameNode *frameNode, IconOptions &iconOptions)
+void SearchModelNG::SetSearchImageIcon(FrameNode* frameNode, IconOptions& iconOptions)
 {
     CHECK_NULL_VOID(frameNode);
     auto pattern = ViewStackProcessor::GetInstance()->GetMainFrameNodePattern<SearchPattern>(frameNode);
@@ -1301,7 +1301,7 @@ void SearchModelNG::SetRightIconSrcPath(FrameNode* frameNode, const std::string&
     pattern->SetRightIconSrcPath(src);
 }
 
-void SearchModelNG::SetCancelImageIcon(FrameNode *frameNode, IconOptions &iconOptions)
+void SearchModelNG::SetCancelImageIcon(FrameNode* frameNode, IconOptions& iconOptions)
 {
     CHECK_NULL_VOID(frameNode);
     auto pattern = ViewStackProcessor::GetInstance()->GetMainFrameNodePattern<SearchPattern>(frameNode);
@@ -1533,8 +1533,8 @@ void SearchModelNG::SetOnChange(FrameNode* frameNode, std::function<void(const s
     CHECK_NULL_VOID(eventHub);
     auto pattern = frameNode->GetPattern<SearchPattern>();
     CHECK_NULL_VOID(pattern);
-    auto searchChangeFunc = [weak = AceType::WeakClaim(AceType::RawPtr(pattern)),
-        onChange](const std::string& value, PreviewText& previewText) {
+    auto searchChangeFunc = [weak = AceType::WeakClaim(AceType::RawPtr(pattern)), onChange](
+                                const std::string& value, PreviewText& previewText) {
         if (onChange) {
             onChange(value, previewText);
         }
@@ -1577,8 +1577,8 @@ void SearchModelNG::SetOnCut(FrameNode* frameNode, std::function<void(const std:
     eventHub->SetOnCut(std::move(searchPasteFunc));
 }
 
-void SearchModelNG::SetOnPasteWithEvent(FrameNode* frameNode,
-    std::function<void(const std::string&, NG::TextCommonEvent&)>&& func)
+void SearchModelNG::SetOnPasteWithEvent(
+    FrameNode* frameNode, std::function<void(const std::string&, NG::TextCommonEvent&)>&& func)
 {
     CHECK_NULL_VOID(frameNode);
     auto searchTextField = AceType::DynamicCast<FrameNode>(frameNode->GetChildren().front());

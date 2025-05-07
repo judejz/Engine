@@ -31,30 +31,25 @@ namespace ImagePlugin {
 using namespace MultimediaPlugin;
 
 static const std::string FORMAT_TYPE = "image/png";
-static constexpr uint8_t PNG_HEADER[] = { 137, 80, 78, 71, 13, 10, 26, 10 };
+static constexpr uint8_t PNG_HEADER[] = {137, 80, 78, 71, 13, 10, 26, 10};
 
-std::string PngFormatAgent::GetFormatType()
-{
-    return FORMAT_TYPE;
-}
+std::string PngFormatAgent::GetFormatType() { return FORMAT_TYPE; }
 
-uint32_t PngFormatAgent::GetHeaderSize()
-{
-    return (sizeof(PNG_HEADER));
-}
+uint32_t PngFormatAgent::GetHeaderSize() { return (sizeof(PNG_HEADER)); }
 
-bool PngFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
-{
-    if (headerData == nullptr || dataSize == 0) {
-        IMAGE_LOGE("check format input parameter abnormal.");
-        return false;
-    }
-    uint32_t headerSize = sizeof(PNG_HEADER);
-    if (dataSize < headerSize) {
-        IMAGE_LOGE("read head size:[%{public}u] less than header size:[%{public}u].", dataSize, headerSize);
-        return false;
-    }
-    return !memcmp(headerData, PNG_HEADER, headerSize);
+bool PngFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize) {
+  if (headerData == nullptr || dataSize == 0) {
+    IMAGE_LOGE("check format input parameter abnormal.");
+    return false;
+  }
+  uint32_t headerSize = sizeof(PNG_HEADER);
+  if (dataSize < headerSize) {
+    IMAGE_LOGE(
+        "read head size:[%{public}u] less than header size:[%{public}u].",
+        dataSize, headerSize);
+    return false;
+  }
+  return !memcmp(headerData, PNG_HEADER, headerSize);
 }
 } // namespace ImagePlugin
 } // namespace OHOS

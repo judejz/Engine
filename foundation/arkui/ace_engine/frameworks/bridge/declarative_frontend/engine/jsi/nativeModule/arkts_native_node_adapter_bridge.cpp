@@ -155,7 +155,7 @@ void SetUpdateChildCallback(EcmaVM* vm, UINodeAdapter* adapter, const panda::Loc
     auto updateChildObj = argRef->ToObject(vm);
     panda::Local<panda::FunctionRef> updateChildFunc = updateChildObj;
     auto onUpdateChild = [vm, func = JsWeak(panda::CopyableGlobal(vm, updateChildFunc)),
-                              thisRef = JsWeak(panda::CopyableGlobal(vm, thisRef))](ArkUINodeHandle node, int32_t id) {
+                             thisRef = JsWeak(panda::CopyableGlobal(vm, thisRef))](ArkUINodeHandle node, int32_t id) {
         panda::LocalScope pandaScope(vm);
         panda::TryCatch trycatch(vm);
         auto function = func.Lock();

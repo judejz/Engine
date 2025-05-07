@@ -16,8 +16,9 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_TRANSACTION_RS_RENDER_SERVICE_SECURITY_UTILS_H
 #define ROSEN_RENDER_SERVICE_BASE_TRANSACTION_RS_RENDER_SERVICE_SECURITY_UTILS_H
 
-#include <unordered_map>
 #include <mutex>
+#include <unordered_map>
+
 #include "ipc_security/rs_ipc_interface_code_underlying_type.h"
 namespace OHOS {
 namespace Rosen {

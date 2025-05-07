@@ -15,10 +15,10 @@
 #ifndef AV_COMMOM_H
 #define AV_COMMOM_H
 
-#include <vector>
-#include <string>
-#include "meta/format.h"
 #include "media_core.h"
+#include "meta/format.h"
+#include <string>
+#include <vector>
 
 namespace OHOS {
 namespace Media {
@@ -29,26 +29,26 @@ namespace Media {
  * @version 3.1
  */
 enum VideoPixelFormat {
-    /**
-     * yuv 420 planar.
-     */
-    YUVI420 = 1,
-    /**
-     *  NV12. yuv 420 semiplanar.
-     */
-    NV12 = 2,
-    /**
-     *  NV21. yvu 420 semiplanar.
-     */
-    NV21 = 3,
-    /**
-     * format from surface.
-     */
-    SURFACE_FORMAT = 4,
-    /**
-     * RGBA.
-     */
-    RGBA = 5,
+  /**
+   * yuv 420 planar.
+   */
+  YUVI420 = 1,
+  /**
+   *  NV12. yuv 420 semiplanar.
+   */
+  NV12 = 2,
+  /**
+   *  NV21. yvu 420 semiplanar.
+   */
+  NV21 = 3,
+  /**
+   * format from surface.
+   */
+  SURFACE_FORMAT = 4,
+  /**
+   * RGBA.
+   */
+  RGBA = 5,
 };
 
 /**
@@ -58,27 +58,27 @@ enum VideoPixelFormat {
  * @version 3.2
  */
 enum VideoRotation : uint32_t {
-    /**
-    * Video without rotation
-    */
-    VIDEO_ROTATION_0 = 0,
-    /**
-    * Video rotated 90 degrees
-    */
-    VIDEO_ROTATION_90 = 90,
-    /**
-    * Video rotated 180 degrees
-    */
-    VIDEO_ROTATION_180 = 180,
-    /**
-    * Video rotated 270 degrees
-    */
-    VIDEO_ROTATION_270 = 270,
+  /**
+   * Video without rotation
+   */
+  VIDEO_ROTATION_0 = 0,
+  /**
+   * Video rotated 90 degrees
+   */
+  VIDEO_ROTATION_90 = 90,
+  /**
+   * Video rotated 180 degrees
+   */
+  VIDEO_ROTATION_180 = 180,
+  /**
+   * Video rotated 270 degrees
+   */
+  VIDEO_ROTATION_270 = 270,
 };
 
 class AVMimeType {
 public:
-    static constexpr std::string_view APPLICATION_M3U8 = "application/m3u8";
+  static constexpr std::string_view APPLICATION_M3U8 = "application/m3u8";
 };
 } // namespace Media
 } // namespace OHOS

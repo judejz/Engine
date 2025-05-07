@@ -54,13 +54,9 @@ void RSInnovation::GetParallelCompositionFunc()
         _s_assignTask = dlsym(innovationHandle, "AssignTask");
         _s_removeStoppedThreads = dlsym(innovationHandle, "RemoveStoppedThreads");
         _s_checkForSerialForced = dlsym(innovationHandle, "CheckForSerialForced");
-        _s_parallelCompositionLoaded =
-            (_s_createParallelSyncSignal != nullptr) &&
-            (_s_signalCountDown != nullptr) &&
-            (_s_signalAwait != nullptr) &&
-            (_s_assignTask != nullptr) &&
-            (_s_removeStoppedThreads != nullptr) &&
-            (_s_checkForSerialForced != nullptr);
+        _s_parallelCompositionLoaded = (_s_createParallelSyncSignal != nullptr) && (_s_signalCountDown != nullptr) &&
+                                       (_s_signalAwait != nullptr) && (_s_assignTask != nullptr) &&
+                                       (_s_removeStoppedThreads != nullptr) && (_s_checkForSerialForced != nullptr);
     }
 }
 

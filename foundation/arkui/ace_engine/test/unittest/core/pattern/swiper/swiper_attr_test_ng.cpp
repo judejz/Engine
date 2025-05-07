@@ -207,9 +207,7 @@ HWTEST_F(SwiperAttrTestNg, AttrIndicator002, TestSize.Level1)
     swiperParameters.maskValue = std::make_optional<bool>(true);
     swiperParameters.colorVal = std::make_optional<Color>(Color::RED);
     swiperParameters.selectedColorVal = std::make_optional<Color>(Color::GREEN);
-    CreateWithItem([=](SwiperModelNG model) {
-        model.SetDotIndicatorStyle(swiperParameters);
-    });
+    CreateWithItem([=](SwiperModelNG model) { model.SetDotIndicatorStyle(swiperParameters); });
     EXPECT_TRUE(pattern_->IsShowIndicator());
     EXPECT_EQ(pattern_->GetIndicatorType(), SwiperIndicatorType::DOT);
     EXPECT_EQ(frameNode_->GetTotalChildCount(), 5); // 4 items and indicator
@@ -547,8 +545,8 @@ HWTEST_F(SwiperAttrTestNg, AttrDisplayCount003, TestSize.Level1)
     CreateWithItem([](SwiperModelNG model) { model.SetDisplayCount(ITEM_NUMBER + 1); });
     EXPECT_EQ(pattern_->GetDisplayCount(), 5);
     EXPECT_EQ(pattern_->TotalCount(), ITEM_NUMBER); // child number still is 4
-    EXPECT_GT(GetChildWidth(frameNode_, 3), 0.f); // item size > 0
-    EXPECT_GT(GetChildWidth(frameNode_, 4), 0.f); // placeholder child
+    EXPECT_GT(GetChildWidth(frameNode_, 3), 0.f);   // item size > 0
+    EXPECT_GT(GetChildWidth(frameNode_, 4), 0.f);   // placeholder child
 }
 
 /**
@@ -757,9 +755,7 @@ HWTEST_F(SwiperAttrTestNg, AttrMargin005, TestSize.Level1)
     /**
      * @tc.cases: Only set nextMargin
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetNextMargin(Dimension(NEXT_MARGIN), false);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetNextMargin(Dimension(NEXT_MARGIN), false); });
     EXPECT_EQ(pattern_->GetNextMargin(), NEXT_MARGIN);
     EXPECT_EQ(pattern_->GetPrevMargin(), 0.f);
 }
@@ -774,9 +770,7 @@ HWTEST_F(SwiperAttrTestNg, AttrMargin006, TestSize.Level1)
     /**
      * @tc.cases: Only set preMargin
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetPreviousMargin(Dimension(PRE_MARGIN), false);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetPreviousMargin(Dimension(PRE_MARGIN), false); });
     EXPECT_EQ(pattern_->GetNextMargin(), 0.f);
     EXPECT_EQ(pattern_->GetPrevMargin(), PRE_MARGIN);
 }

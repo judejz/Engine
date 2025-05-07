@@ -15,19 +15,19 @@
 
 #ifndef MEDIA_SOUND_MANAGER_UNIT_TEST_H
 #define MEDIA_SOUND_MANAGER_UNIT_TEST_H
-#include <gtest/gtest.h>
 #include "../../../system_sound_manager_impl.h"
 #include "context_impl.h"
 #include "tone_attrs.h"
+#include <gtest/gtest.h>
 
 namespace OHOS {
 namespace Media {
 class SystemSoundManagerUnitTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
 } // namespace Media

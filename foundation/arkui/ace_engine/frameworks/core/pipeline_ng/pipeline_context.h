@@ -38,10 +38,10 @@
 #include "core/components_ng/manager/drag_drop/drag_drop_manager.h"
 #include "core/components_ng/manager/frame_rate/frame_rate_manager.h"
 #include "core/components_ng/manager/full_screen/full_screen_manager.h"
+#include "core/components_ng/manager/navigation/navigation_manager.h"
 #include "core/components_ng/manager/post_event/post_event_manager.h"
 #include "core/components_ng/manager/privacy_sensitive/privacy_sensitive_manager.h"
 #include "core/components_ng/manager/safe_area/safe_area_manager.h"
-#include "core/components_ng/manager/navigation/navigation_manager.h"
 #include "core/components_ng/manager/select_overlay/select_overlay_manager.h"
 #include "core/components_ng/manager/shared_overlay/shared_overlay_manager.h"
 #include "core/components_ng/pattern/custom/custom_node.h"
@@ -89,9 +89,8 @@ public:
     static RefPtr<PipelineContext> GetCurrentContextSafelyWithCheck();
 
     static PipelineContext* GetCurrentContextPtrSafely();
-    
-    static PipelineContext* GetCurrentContextPtrSafelyWithCheck();
 
+    static PipelineContext* GetCurrentContextPtrSafelyWithCheck();
 
     static RefPtr<PipelineContext> GetMainPipelineContext();
 
@@ -171,8 +170,8 @@ public:
         return false;
     }
 
-    void OnDragEvent(const PointerEvent& pointerEvent, DragEventAction action,
-        const RefPtr<NG::FrameNode>& node = nullptr) override;
+    void OnDragEvent(
+        const PointerEvent& pointerEvent, DragEventAction action, const RefPtr<NG::FrameNode>& node = nullptr) override;
 
     // Called by view when idle event.
     void OnIdle(int64_t deadline) override;
@@ -204,9 +203,8 @@ public:
     // Just register notification, no need to update callback.
     void AddVisibleAreaChangeNode(const int32_t nodeId);
 
-    void AddVisibleAreaChangeNode(const RefPtr<FrameNode>& node,
-        const std::vector<double>& ratio, const VisibleRatioCallback& callback, bool isUserCallback = true,
-        bool isCalculateInnerClip = false);
+    void AddVisibleAreaChangeNode(const RefPtr<FrameNode>& node, const std::vector<double>& ratio,
+        const VisibleRatioCallback& callback, bool isUserCallback = true, bool isCalculateInnerClip = false);
     void RemoveVisibleAreaChangeNode(int32_t nodeId);
 
     void HandleVisibleAreaChangeEvent(uint64_t nanoTimestamp);
@@ -335,8 +333,7 @@ public:
 
     RefPtr<AccessibilityManagerNG> GetAccessibilityManagerNG();
 
-    void SendEventToAccessibilityWithNode(
-        const AccessibilityEvent& accessibilityEvent, const RefPtr<FrameNode>& node);
+    void SendEventToAccessibilityWithNode(const AccessibilityEvent& accessibilityEvent, const RefPtr<FrameNode>& node);
 
     const RefPtr<StageManager>& GetStageManager();
 
@@ -592,8 +589,8 @@ public:
     bool CheckNeedAutoSave();
     bool CheckOverlayFocus();
     void NotifyFillRequestSuccess(AceAutoFillType autoFillType, RefPtr<ViewDataWrap> viewDataWrap);
-    void NotifyFillRequestFailed(RefPtr<FrameNode> node, int32_t errCode,
-        const std::string& fillContent = "", bool isPopup = false);
+    void NotifyFillRequestFailed(
+        RefPtr<FrameNode> node, int32_t errCode, const std::string& fillContent = "", bool isPopup = false);
 
     std::shared_ptr<NavigationController> GetNavigationController(const std::string& id) override;
     void AddOrReplaceNavigationNode(const std::string& id, const WeakPtr<FrameNode>& node);
@@ -717,7 +714,8 @@ public:
         onceVsyncListener_ = std::move(vsync);
     }
 
-    bool HasOnceVsyncListener() {
+    bool HasOnceVsyncListener()
+    {
         return onceVsyncListener_ != nullptr;
     }
 
@@ -741,8 +739,7 @@ public:
 
     std::vector<Ace::RectF> GetOverlayNodePositions();
 
-    void RegisterOverlayNodePositionsUpdateCallback(
-        const std::function<void(std::vector<Ace::RectF>)>&& callback);
+    void RegisterOverlayNodePositionsUpdateCallback(const std::function<void(std::vector<Ace::RectF>)>&& callback);
 
     void TriggerOverlayNodePositionsUpdateCallback(std::vector<Ace::RectF> rects);
 
@@ -794,7 +791,7 @@ public:
     void CheckAndLogLastReceivedAxisEventInfo(int32_t eventId, AxisAction action) override;
 
     void CheckAndLogLastConsumedAxisEventInfo(int32_t eventId, AxisAction action) override;
-    
+
     void SetVsyncListener(VsyncCallbackFun vsync)
     {
         vsyncListener_ = std::move(vsync);
@@ -813,8 +810,8 @@ public:
         predictNode_.Reset();
     }
 
-    void AddFrameCallback(FrameCallbackFunc&& frameCallbackFunc, FrameCallbackFunc&& idleCallbackFunc,
-        int64_t delayMillis);
+    void AddFrameCallback(
+        FrameCallbackFunc&& frameCallbackFunc, FrameCallbackFunc&& idleCallbackFunc, int64_t delayMillis);
 
     void FlushFrameCallback(uint64_t nanoTimestamp);
 
@@ -826,7 +823,6 @@ public:
     {
         return isDensityChanged_;
     }
-
 
     void AddFrameNodeChangeListener(const WeakPtr<FrameNode>& node);
     void RemoveFrameNodeChangeListener(int32_t nodeId);
@@ -865,13 +861,14 @@ public:
     void SyncSafeArea(SafeAreaSyncType syncType = SafeAreaSyncType::SYNC_TYPE_NONE);
 
     bool CheckThreadSafe() const;
-    
+
     void AnimateOnSafeAreaUpdate();
+
 protected:
     void StartWindowSizeChangeAnimate(int32_t width, int32_t height, WindowSizeChangeReason type,
         const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr);
-    void StartWindowMaximizeAnimation(int32_t width, int32_t height,
-        const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr);
+    void StartWindowMaximizeAnimation(
+        int32_t width, int32_t height, const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr);
     void StartFullToMultWindowAnimation(int32_t width, int32_t height, WindowSizeChangeReason type,
         const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr);
 
@@ -983,7 +980,7 @@ private:
 
     std::unordered_map<uint32_t, WeakPtr<ScheduleTask>> scheduleTasks_;
 
-    std::list<WeakPtr<FrameNode>> dirtyFreezeNode_; // used in freeze feature.
+    std::list<WeakPtr<FrameNode>> dirtyFreezeNode_;                                  // used in freeze feature.
     std::set<RefPtr<FrameNode>, NodeCompare<RefPtr<FrameNode>>> dirtyPropertyNodes_; // used in node api.
     std::set<RefPtr<UINode>, NodeCompare<RefPtr<UINode>>> dirtyNodes_;
     std::list<std::function<void()>> buildFinishCallbacks_;

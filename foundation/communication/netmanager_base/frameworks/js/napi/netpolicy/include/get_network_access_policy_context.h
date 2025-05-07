@@ -35,6 +35,7 @@ public:
 public:
     AccessPolicyParameter policy_parmeter_;
     AccessPolicySave policy_save_{{false, false}};
+
 private:
     bool CheckParamsType(napi_env env, napi_value *params, size_t paramsCount);
 };

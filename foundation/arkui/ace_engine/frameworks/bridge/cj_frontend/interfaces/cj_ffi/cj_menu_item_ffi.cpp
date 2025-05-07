@@ -14,16 +14,18 @@
  */
 
 #include "cj_menu_item_ffi.h"
-#include "core/components_ng/base/view_stack_model.h"
-#include "core/components_ng/base/view_stack_processor.h"
+
 #include "cj_lambda.h"
+
 #include "bridge/common/utils/utils.h"
 #include "bridge/declarative_frontend/jsview/models/menu_item_model_impl.h"
+#include "core/components_ng/base/view_stack_model.h"
+#include "core/components_ng/base/view_stack_processor.h"
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void FfiOHOSAceFrameworkMenuItemCreateByBuilder(void(*builder)())
+void FfiOHOSAceFrameworkMenuItemCreateByBuilder(void (*builder)())
 {
     auto builderFunc = CJLambda::Create(builder);
     RefPtr<NG::UINode> customNode;
@@ -35,8 +37,8 @@ void FfiOHOSAceFrameworkMenuItemCreateByBuilder(void(*builder)())
     MenuItemModel::GetInstance()->Create(customNode);
 }
 
-void FfiOHOSAceFrameworkMenuItemCreateByOption(const char* startIcon,
-    const char* content, const char* endIcon, const char* labelInfo, void(*builder)())
+void FfiOHOSAceFrameworkMenuItemCreateByOption(
+    const char* startIcon, const char* content, const char* endIcon, const char* labelInfo, void (*builder)())
 {
     std::string startIconPath = startIcon;
     std::string contentStr = content;

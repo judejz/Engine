@@ -20,6 +20,7 @@
 
 #include "rosen_text/properties/font_collection_base.h"
 #include "rosen_text/properties/font_collection_txt_base.h"
+
 #include "utils/drawing_macros.h"
 
 namespace rosen {

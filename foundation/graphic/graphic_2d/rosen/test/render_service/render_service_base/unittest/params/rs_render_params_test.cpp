@@ -14,8 +14,9 @@
  */
 
 #include "gtest/gtest.h"
-#include "params/rs_render_params.h"
 #include "limit_number.h"
+
+#include "params/rs_render_params.h"
 
 using namespace testing;
 using namespace testing::ext;

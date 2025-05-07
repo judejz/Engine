@@ -30,7 +30,7 @@ public:
     virtual void SetOnResize(std::function<void(const NG::SizeF& size)>&& resizeFunc) = 0;
     virtual void SetOnAppear(std::function<void()>&& onAppearCallback) = 0;
     virtual void SetOnDisAppear(std::function<void()>&& onDisAppearCallback) = 0;
-    virtual void SetOnTouchEvent(TouchEventFunc &&touchEventFunc) = 0;
+    virtual void SetOnTouchEvent(TouchEventFunc&& touchEventFunc) = 0;
     virtual void BindController(std::function<void()>&& resetFunc) = 0;
     virtual void ResetController() = 0;
     virtual void FireMakeNode() = 0;

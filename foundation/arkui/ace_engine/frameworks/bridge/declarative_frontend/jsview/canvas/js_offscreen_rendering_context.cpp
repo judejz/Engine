@@ -162,8 +162,7 @@ void JSOffscreenRenderingContext::Constructor(const JSCallbackInfo& args)
         jsRenderContext->SetHeight(height);
         auto renderingContext =
             AceType::DynamicCast<OffscreenCanvasRenderingContext2DModel>(jsRenderContext->renderingContext2DModel_);
-        auto offscreenPattern =
-            renderingContext->CreateOffscreenPattern(round(width), round(height));
+        auto offscreenPattern = renderingContext->CreateOffscreenPattern(round(width), round(height));
         CHECK_NULL_VOID(offscreenPattern);
         size_t bitmapSize = renderingContext->GetBitmapSize(offscreenPattern);
         args.SetSize(bitmapSize);

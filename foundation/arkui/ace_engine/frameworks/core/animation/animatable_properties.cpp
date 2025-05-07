@@ -190,21 +190,20 @@ void AnimatableProperties::UpdatePropAnimation(const PropAnimationMap& propAnima
                 break;
             }
             case AnimatableType::PROPERTY_FILTER_BLUR: {
-                animation->AddListener(
-                    [weak = AceType::WeakClaim(this), weakAnimation](const RefPtr<Animatable>& data) {
-                        auto animation = weakAnimation.Upgrade();
-                        auto animatableProperties = weak.Upgrade();
-                        auto radius = AceType::DynamicCast<AnimatableData<float>>(data);
-                        if (animatableProperties && radius) {
-                            if (animation && animation->GetInit() == nullptr) {
-                                auto init = AceType::MakeRefPtr<AnimatableData<float>>(
-                                    animatableProperties->GetBlurRadius().Value());
-                                animation->SetInit(init);
-                            }
-                            animatableProperties->SetBlurRadius(
-                                AnimatableDimension(radius->GetValue(), DimensionUnit::PX));
+                animation->AddListener([weak = AceType::WeakClaim(this), weakAnimation](
+                                           const RefPtr<Animatable>& data) {
+                    auto animation = weakAnimation.Upgrade();
+                    auto animatableProperties = weak.Upgrade();
+                    auto radius = AceType::DynamicCast<AnimatableData<float>>(data);
+                    if (animatableProperties && radius) {
+                        if (animation && animation->GetInit() == nullptr) {
+                            auto init = AceType::MakeRefPtr<AnimatableData<float>>(
+                                animatableProperties->GetBlurRadius().Value());
+                            animation->SetInit(init);
                         }
-                    });
+                        animatableProperties->SetBlurRadius(AnimatableDimension(radius->GetValue(), DimensionUnit::PX));
+                    }
+                });
                 break;
             }
             case AnimatableType::PROPERTY_BACKDROP_FILTER_BLUR: {

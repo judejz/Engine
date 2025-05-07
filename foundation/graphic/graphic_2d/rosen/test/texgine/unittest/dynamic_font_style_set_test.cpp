@@ -13,9 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-
 #include <dynamic_font_style_set.h>
+#include <gtest/gtest.h>
 
 #include "param_test_macros.h"
 
@@ -31,7 +30,6 @@ struct Mockvars {
     std::shared_ptr<TextEngine::DynamicFontStyleSet> normalSet = nullptr;
 } g_dfssMockVars;
 
-
 auto Init(struct Mockvars vars)
 {
     return [vars = std::move(vars)] {
@@ -40,7 +38,6 @@ auto Init(struct Mockvars vars)
         g_dfssMockVars.normalSet = std::make_shared<DynamicFontStyleSet>(std::move(typeface));
     };
 }
-
 
 Typeface::Typeface(std::shared_ptr<TexgineTypeface> tf)
 {
@@ -58,17 +55,17 @@ HWTEST_F(DynamicFontStyleSetTest, Count, TestSize.Level1)
     DEFINE_TESTINFO0();
 
     DynamicFontStyleSet nullset(nullptr);
-    RUN_TESTINFO0(nullset, {.checkFunc = CreateChecker(0)});
+    RUN_TESTINFO0(nullset, { .checkFunc = CreateChecker(0) });
 
     DynamicFontStyleSet normset(std::make_unique<Typeface>(g_dfssMockVars.typeface));
-    RUN_TESTINFO0(normset, {.checkFunc = CreateChecker(1)});
+    RUN_TESTINFO0(normset, { .checkFunc = CreateChecker(1) });
 }
 #undef PARAMFUNC
 
 #define PARAMFUNC GetStyle
 auto CreateStyleChecker(std::shared_ptr<TexgineFontStyle> s)
 {
-    return [s] (int, std::shared_ptr<TexgineFontStyle> style, std::shared_ptr<TexgineString>, DynamicFontStyleSet &) {
+    return [s](int, std::shared_ptr<TexgineFontStyle> style, std::shared_ptr<TexgineString>, DynamicFontStyleSet&) {
         return *s->GetFontStyle() == *style->GetFontStyle();
     };
 }
@@ -89,16 +86,16 @@ HWTEST_F(DynamicFontStyleSetTest, GetStyle, TestSize.Level1)
     auto s2 = std::make_shared<TexgineFontStyle>(100, 100, slant);
     DynamicFontStyleSet nullset(nullptr);
 
-#define CORE_TEST(obj, mock, a1, expect)               \
-    {                                                  \
-        std::shared_ptr<TexgineFontStyle> style = s1;  \
-        RUN_VOID_TESTINFO3(obj, {                      \
-            .init = Init({.fontStyle = mock}),        \
-            .arg1 = a1, .arg2 = style,                 \
-            .checkFunc = CreateStyleChecker(expect)}); \
+#define CORE_TEST(obj, mock, a1, expect)                                        \
+    {                                                                           \
+        std::shared_ptr<TexgineFontStyle> style = s1;                           \
+        RUN_VOID_TESTINFO3(obj, { .init = Init({ .fontStyle = mock }),          \
+                                    .arg1 = a1,                                 \
+                                    .arg2 = style,                              \
+                                    .checkFunc = CreateStyleChecker(expect) }); \
     }
 
-    RUN_VOID_TESTINFO3(nullset, {.arg2 = nullptr, .exception = ExceptionType::INVALID_ARGUMENT});
+    RUN_VOID_TESTINFO3(nullset, { .arg2 = nullptr, .exception = ExceptionType::INVALID_ARGUMENT });
 
     // -1 is the parameter of GetStyle, index
     CORE_TEST(nullset, s2, -1, s1);
@@ -109,9 +106,9 @@ HWTEST_F(DynamicFontStyleSetTest, GetStyle, TestSize.Level1)
 #undef CORE_TEST
 
     auto style = s1;
-    auto initfunc = Init({.typeface = nullptr, .fontStyle = s2});
+    auto initfunc = Init({ .typeface = nullptr, .fontStyle = s2 });
     auto checkfunc = CreateStyleChecker(s1);
-    RUN_VOID_TESTINFO3(*g_dfssMockVars.normalSet, {.init = initfunc, .arg2 = style, .checkFunc = checkfunc});
+    RUN_VOID_TESTINFO3(*g_dfssMockVars.normalSet, { .init = initfunc, .arg2 = style, .checkFunc = checkfunc });
 }
 #undef PARAMFUNC
 
@@ -129,13 +126,13 @@ HWTEST_F(DynamicFontStyleSetTest, CreateTypeface, TestSize.Level1)
     DynamicFontStyleSet nullset(nullptr);
     DynamicFontStyleSet normset(std::make_unique<Typeface>(g_dfssMockVars.typeface));
     // arg1 is the parameter of CreateTypeface, index
-    RUN_TESTINFO1(nullset, {.arg1 = -1, .checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(nullptr)});
-    RUN_TESTINFO1(nullset, {.arg1 = 0, .checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(nullptr)});
-    RUN_TESTINFO1(nullset, {.arg1 = 1, .checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(nullptr)});
-    RUN_TESTINFO1(normset, {.arg1 = -1, .checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(nullptr)});
-    RUN_TESTINFO1(normset, {.arg1 = 0,
-        .checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(g_dfssMockVars.typeface)});
-    RUN_TESTINFO1(normset, {.arg1 = 1, .checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(nullptr)});
+    RUN_TESTINFO1(nullset, { .arg1 = -1, .checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(nullptr) });
+    RUN_TESTINFO1(nullset, { .arg1 = 0, .checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(nullptr) });
+    RUN_TESTINFO1(nullset, { .arg1 = 1, .checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(nullptr) });
+    RUN_TESTINFO1(normset, { .arg1 = -1, .checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(nullptr) });
+    RUN_TESTINFO1(
+        normset, { .arg1 = 0, .checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(g_dfssMockVars.typeface) });
+    RUN_TESTINFO1(normset, { .arg1 = 1, .checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(nullptr) });
 }
 #undef PARAMFUNC
 
@@ -152,8 +149,8 @@ HWTEST_F(DynamicFontStyleSetTest, MatchStyle, TestSize.Level1)
     Init({})();
     DynamicFontStyleSet nullset(nullptr);
     DynamicFontStyleSet normset(std::make_unique<Typeface>(g_dfssMockVars.typeface));
-    RUN_TESTINFO1(nullset, {.checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(nullptr)});
-    RUN_TESTINFO1(normset, {.checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(g_dfssMockVars.typeface)});
+    RUN_TESTINFO1(nullset, { .checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(nullptr) });
+    RUN_TESTINFO1(normset, { .checkFunc = CreateChecker<std::shared_ptr<TexgineTypeface>>(g_dfssMockVars.typeface) });
 }
 #undef PARAMFUNC
 } // namespace TextEngine

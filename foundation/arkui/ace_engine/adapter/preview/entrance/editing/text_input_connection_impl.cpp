@@ -13,24 +13,20 @@
  * limitations under the License.
  */
 
-
 #include "adapter/preview/entrance/editing/text_input_connection_impl.h"
 
 #include "adapter/preview/entrance/editing/text_input_client_mgr.h"
 
 namespace OHOS::Ace::Platform {
 
-void TextInputConnectionImpl::Show(bool isFocusViewChanged, int32_t instanceId)
-{}
+void TextInputConnectionImpl::Show(bool isFocusViewChanged, int32_t instanceId) {}
 
 void TextInputConnectionImpl::SetEditingState(
     const TextEditingValue& value, int32_t instanceId, bool needFireChangeEvent)
 {
     if (taskExecutor_ && Attached()) {
         taskExecutor_->PostTask(
-            [value, instanceId, needFireChangeEvent] {
-                TextInputClientMgr::GetInstance().SetTextEditingValue(value);
-            },
+            [value, instanceId, needFireChangeEvent] { TextInputClientMgr::GetInstance().SetTextEditingValue(value); },
             TaskExecutor::TaskType::PLATFORM, "ArkUITextEditingSetValue");
     }
 }

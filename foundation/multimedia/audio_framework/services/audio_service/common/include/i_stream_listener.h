@@ -21,24 +21,24 @@
 namespace OHOS {
 namespace AudioStandard {
 enum Operation : int32_t {
-    START_STREAM = 0,
-    PAUSE_STREAM,
-    STOP_STREAM,
-    RELEASE_STREAM,
-    FLUSH_STREAM,
-    DRAIN_STREAM,
-    UPDATE_STREAM, // when server notify client index update
-    BUFFER_UNDERRUN,
-    BUFFER_OVERFLOW,
-    SET_OFFLOAD_ENABLE,
-    UNDERFLOW_COUNT_ADD, // notify client underflow count increment
-    MAX_OPERATION_CODE // in plan add underrun overflow
+  START_STREAM = 0,
+  PAUSE_STREAM,
+  STOP_STREAM,
+  RELEASE_STREAM,
+  FLUSH_STREAM,
+  DRAIN_STREAM,
+  UPDATE_STREAM, // when server notify client index update
+  BUFFER_UNDERRUN,
+  BUFFER_OVERFLOW,
+  SET_OFFLOAD_ENABLE,
+  UNDERFLOW_COUNT_ADD, // notify client underflow count increment
+  MAX_OPERATION_CODE   // in plan add underrun overflow
 };
 class IStreamListener {
 public:
-    virtual ~IStreamListener() = default;
+  virtual ~IStreamListener() = default;
 
-    virtual int32_t OnOperationHandled(Operation operation, int64_t result) = 0;
+  virtual int32_t OnOperationHandled(Operation operation, int64_t result) = 0;
 };
 } // namespace AudioStandard
 } // namespace OHOS

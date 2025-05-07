@@ -16,11 +16,11 @@
 #include "fwmark_network.h"
 
 #include <cerrno>
+#include <pthread.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/un.h>
 #include <thread>
-#include <pthread.h>
 #include <unistd.h>
 
 #include "fwmark.h"

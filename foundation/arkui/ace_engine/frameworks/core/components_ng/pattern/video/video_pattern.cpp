@@ -337,13 +337,15 @@ void VideoPattern::PrepareMediaPlayer()
     auto context = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
     auto platformTask = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::BACKGROUND);
-    platformTask.PostTask([weak = WeakClaim(this)] {
-        auto video = weak.Upgrade();
-        CHECK_NULL_VOID(video);
-        auto targetPattern = video->GetTargetVideoPattern();
-        CHECK_NULL_VOID(targetPattern);
-        targetPattern->ResetMediaPlayer();
-    }, "ArkUIVideoMediaPlayerReset");
+    platformTask.PostTask(
+        [weak = WeakClaim(this)] {
+            auto video = weak.Upgrade();
+            CHECK_NULL_VOID(video);
+            auto targetPattern = video->GetTargetVideoPattern();
+            CHECK_NULL_VOID(targetPattern);
+            targetPattern->ResetMediaPlayer();
+        },
+        "ArkUIVideoMediaPlayerReset");
 }
 
 bool VideoPattern::SetSourceForMediaPlayer()
@@ -367,49 +369,59 @@ void VideoPattern::RegisterMediaPlayerEvent()
     auto videoPattern = WeakClaim(this);
 
     auto&& positionUpdatedEvent = [videoPattern, uiTaskExecutor](uint32_t currentPos) {
-        uiTaskExecutor.PostSyncTask([&videoPattern, currentPos] {
-            auto video = videoPattern.Upgrade();
-            CHECK_NULL_VOID(video);
-            ContainerScope scope(video->instanceId_);
-            video->OnCurrentTimeChange(currentPos);
-            video->StartUpdateImageAnalyzer();
-        }, "ArkUIVideoCurrentTimeChange");
+        uiTaskExecutor.PostSyncTask(
+            [&videoPattern, currentPos] {
+                auto video = videoPattern.Upgrade();
+                CHECK_NULL_VOID(video);
+                ContainerScope scope(video->instanceId_);
+                video->OnCurrentTimeChange(currentPos);
+                video->StartUpdateImageAnalyzer();
+            },
+            "ArkUIVideoCurrentTimeChange");
     };
 
     auto&& stateChangedEvent = [videoPattern, uiTaskExecutor](PlaybackStatus status) {
-        uiTaskExecutor.PostTask([videoPattern, status] {
-            auto video = videoPattern.Upgrade();
-            CHECK_NULL_VOID(video);
-            ContainerScope scope(video->instanceId_);
-            video->OnPlayerStatus(status);
-        }, "ArkUIVideoPlayerStatusChange");
+        uiTaskExecutor.PostTask(
+            [videoPattern, status] {
+                auto video = videoPattern.Upgrade();
+                CHECK_NULL_VOID(video);
+                ContainerScope scope(video->instanceId_);
+                video->OnPlayerStatus(status);
+            },
+            "ArkUIVideoPlayerStatusChange");
     };
 
     auto&& errorEvent = [videoPattern, uiTaskExecutor]() {
-        uiTaskExecutor.PostTask([videoPattern] {
-            auto video = videoPattern.Upgrade();
-            CHECK_NULL_VOID(video);
-            ContainerScope scope(video->instanceId_);
-            video->OnError("");
-        }, "ArkUIVideoError");
+        uiTaskExecutor.PostTask(
+            [videoPattern] {
+                auto video = videoPattern.Upgrade();
+                CHECK_NULL_VOID(video);
+                ContainerScope scope(video->instanceId_);
+                video->OnError("");
+            },
+            "ArkUIVideoError");
     };
 
     auto&& resolutionChangeEvent = [videoPattern, uiTaskExecutor]() {
-        uiTaskExecutor.PostSyncTask([&videoPattern] {
-            auto video = videoPattern.Upgrade();
-            CHECK_NULL_VOID(video);
-            ContainerScope scope(video->instanceId_);
-            video->OnResolutionChange();
-        }, "ArkUIVideoResolutionChange");
+        uiTaskExecutor.PostSyncTask(
+            [&videoPattern] {
+                auto video = videoPattern.Upgrade();
+                CHECK_NULL_VOID(video);
+                ContainerScope scope(video->instanceId_);
+                video->OnResolutionChange();
+            },
+            "ArkUIVideoResolutionChange");
     };
 
     auto&& startRenderFrameEvent = [videoPattern, uiTaskExecutor]() {
-        uiTaskExecutor.PostSyncTask([&videoPattern] {
-            auto video = videoPattern.Upgrade();
-            CHECK_NULL_VOID(video);
-            ContainerScope scope(video->instanceId_);
-            video->OnStartRenderFrameCb();
-        }, "ArkUIVideoStartRenderFrame");
+        uiTaskExecutor.PostSyncTask(
+            [&videoPattern] {
+                auto video = videoPattern.Upgrade();
+                CHECK_NULL_VOID(video);
+                ContainerScope scope(video->instanceId_);
+                video->OnStartRenderFrameCb();
+            },
+            "ArkUIVideoStartRenderFrame");
     };
 
     mediaPlayer_->RegisterMediaPlayerEvent(
@@ -430,16 +442,18 @@ void VideoPattern::RegisterMediaPlayerEvent()
 
 #ifdef RENDER_EXTRACT_SUPPORTED
     auto&& textureRefreshEvent = [videoPattern, uiTaskExecutor](int32_t instanceId, int64_t textureId) {
-        uiTaskExecutor.PostSyncTask([&videoPattern, instanceId, textureId] {
-            auto video = videoPattern.Upgrade();
-            CHECK_NULL_VOID(video);
-            void* nativeWindow = video->GetNativeWindow(instanceId, textureId);
-            if (!nativeWindow) {
-                LOGE("the native window is nullptr.");
-                return;
-            }
-            video->OnTextureRefresh(nativeWindow);
-            }, "ArkUIVideoTextureRefresh");
+        uiTaskExecutor.PostSyncTask(
+            [&videoPattern, instanceId, textureId] {
+                auto video = videoPattern.Upgrade();
+                CHECK_NULL_VOID(video);
+                void* nativeWindow = video->GetNativeWindow(instanceId, textureId);
+                if (!nativeWindow) {
+                    LOGE("the native window is nullptr.");
+                    return;
+                }
+                video->OnTextureRefresh(nativeWindow);
+            },
+            "ArkUIVideoTextureRefresh");
     };
     mediaPlayer_->RegisterTextureEvent(textureRefreshEvent);
 #endif
@@ -739,11 +753,13 @@ void VideoPattern::UpdateLooping()
         auto context = PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(context);
         auto platformTask = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::BACKGROUND);
-        platformTask.PostTask([weak = WeakClaim(RawPtr(mediaPlayer_)), loop = loop_] {
-            auto mediaPlayer = weak.Upgrade();
-            CHECK_NULL_VOID(mediaPlayer);
-            mediaPlayer->SetLooping(loop);
-        }, "ArkUIVideoUpdateLooping");
+        platformTask.PostTask(
+            [weak = WeakClaim(RawPtr(mediaPlayer_)), loop = loop_] {
+                auto mediaPlayer = weak.Upgrade();
+                CHECK_NULL_VOID(mediaPlayer);
+                mediaPlayer->SetLooping(loop);
+            },
+            "ArkUIVideoUpdateLooping");
     }
 }
 
@@ -754,11 +770,13 @@ void VideoPattern::UpdateSpeed()
         auto context = PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(context);
         auto platformTask = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::BACKGROUND);
-        platformTask.PostTask([weak = WeakClaim(RawPtr(mediaPlayer_)), progress = progressRate_] {
-            auto mediaPlayer = weak.Upgrade();
-            CHECK_NULL_VOID(mediaPlayer);
-            mediaPlayer->SetPlaybackSpeed(static_cast<float>(progress));
-        }, "ArkUIVideoUpdateSpeed");
+        platformTask.PostTask(
+            [weak = WeakClaim(RawPtr(mediaPlayer_)), progress = progressRate_] {
+                auto mediaPlayer = weak.Upgrade();
+                CHECK_NULL_VOID(mediaPlayer);
+                mediaPlayer->SetPlaybackSpeed(static_cast<float>(progress));
+            },
+            "ArkUIVideoUpdateSpeed");
     }
 }
 
@@ -770,16 +788,18 @@ void VideoPattern::UpdateMuted()
         auto context = PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(context);
         auto platformTask = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::BACKGROUND);
-        platformTask.PostTask([weak = WeakClaim(RawPtr(mediaPlayer_)), videoVolume = volume] {
-            auto mediaPlayer = weak.Upgrade();
-            CHECK_NULL_VOID(mediaPlayer);
-            if (NearZero(videoVolume)) {
-                mediaPlayer->SetMediaMuted(MEDIA_TYPE_AUD, true);
-            } else {
-                mediaPlayer->SetMediaMuted(MEDIA_TYPE_AUD, false);
-                mediaPlayer->SetVolume(videoVolume, videoVolume);
-            }
-        }, "ArkUIVideoUpdateMuted");
+        platformTask.PostTask(
+            [weak = WeakClaim(RawPtr(mediaPlayer_)), videoVolume = volume] {
+                auto mediaPlayer = weak.Upgrade();
+                CHECK_NULL_VOID(mediaPlayer);
+                if (NearZero(videoVolume)) {
+                    mediaPlayer->SetMediaMuted(MEDIA_TYPE_AUD, true);
+                } else {
+                    mediaPlayer->SetMediaMuted(MEDIA_TYPE_AUD, false);
+                    mediaPlayer->SetVolume(videoVolume, videoVolume);
+                }
+            },
+            "ArkUIVideoUpdateMuted");
     }
 }
 
@@ -851,16 +871,15 @@ void VideoPattern::OnAttachToFrameNode()
     pipeline->AddWindowStateChangedCallback(host->GetId());
     auto renderContext = host->GetRenderContext();
     CHECK_NULL_VOID(renderContext);
- 
+
 #ifdef RENDER_EXTRACT_SUPPORTED
     CHECK_NULL_VOID(renderSurface_);
-    auto contextType = renderSurface_->IsTexture() ?
-        RenderContext::ContextType::HARDWARE_TEXTURE : RenderContext::ContextType::HARDWARE_SURFACE;
-    static RenderContext::ContextParam param = { contextType, "MediaPlayerSurface",
-                                                 RenderContext::PatternType::VIDEO };
+    auto contextType = renderSurface_->IsTexture() ? RenderContext::ContextType::HARDWARE_TEXTURE
+                                                   : RenderContext::ContextType::HARDWARE_SURFACE;
+    static RenderContext::ContextParam param = { contextType, "MediaPlayerSurface", RenderContext::PatternType::VIDEO };
 #else
     static RenderContext::ContextParam param = { RenderContext::ContextType::HARDWARE_SURFACE, "MediaPlayerSurface",
-                                                 RenderContext::PatternType::VIDEO };
+        RenderContext::PatternType::VIDEO };
 #endif
     renderContextForMediaPlayer_->InitContext(false, param);
 
@@ -946,12 +965,14 @@ void VideoPattern::OnModifyDone()
         auto pipelineContext = PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(pipelineContext);
         auto uiTaskExecutor = SingleTaskExecutor::Make(pipelineContext->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-        uiTaskExecutor.PostTask([weak = WeakClaim(this)]() {
-            auto videoPattern = weak.Upgrade();
-            CHECK_NULL_VOID(videoPattern);
-            ContainerScope scope(videoPattern->instanceId_);
-            videoPattern->UpdateMediaPlayerOnBg();
-        }, "ArkUIVideoUpdateMediaPlayer");
+        uiTaskExecutor.PostTask(
+            [weak = WeakClaim(this)]() {
+                auto videoPattern = weak.Upgrade();
+                CHECK_NULL_VOID(videoPattern);
+                ContainerScope scope(videoPattern->instanceId_);
+                videoPattern->UpdateMediaPlayerOnBg();
+            },
+            "ArkUIVideoUpdateMediaPlayer");
     }
 
     if (SystemProperties::GetExtSurfaceEnabled()) {
@@ -1154,11 +1175,11 @@ bool VideoPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, 
 
     if (IsSupportImageAnalyzer()) {
         Rect tmpRect;
-        auto padding  = layoutProperty->CreatePaddingAndBorder();
+        auto padding = layoutProperty->CreatePaddingAndBorder();
         auto imageFit = layoutProperty->GetObjectFitValue(ImageFit::COVER);
         if (imageFit == ImageFit::COVER || imageFit == ImageFit::NONE) {
-            tmpRect = Rect(padding.left.value_or(0), padding.top.value_or(0),
-                           videoNodeSize.Width(), videoNodeSize.Height());
+            tmpRect =
+                Rect(padding.left.value_or(0), padding.top.value_or(0), videoNodeSize.Width(), videoNodeSize.Height());
         } else {
             tmpRect = Rect((videoNodeSize.Width() - videoFrameSize.Width()) / AVERAGE_VALUE + padding.left.value_or(0),
                 (videoNodeSize.Height() - videoFrameSize.Height()) / AVERAGE_VALUE + padding.top.value_or(0),
@@ -1412,61 +1433,71 @@ void VideoPattern::SetMethodCall()
     CHECK_NULL_VOID(context);
     auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
     videoController->SetStartImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-        uiTaskExecutor.PostTask([weak]() {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            ContainerScope scope(pattern->instanceId_);
-            auto targetPattern = pattern->GetTargetVideoPattern();
-            CHECK_NULL_VOID(targetPattern);
-            targetPattern->Start();
-        }, "ArkUIVideoStart");
+        uiTaskExecutor.PostTask(
+            [weak]() {
+                auto pattern = weak.Upgrade();
+                CHECK_NULL_VOID(pattern);
+                ContainerScope scope(pattern->instanceId_);
+                auto targetPattern = pattern->GetTargetVideoPattern();
+                CHECK_NULL_VOID(targetPattern);
+                targetPattern->Start();
+            },
+            "ArkUIVideoStart");
     });
     videoController->SetPausetImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-        uiTaskExecutor.PostTask([weak]() {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            ContainerScope scope(pattern->instanceId_);
-            auto targetPattern = pattern->GetTargetVideoPattern();
-            CHECK_NULL_VOID(targetPattern);
-            targetPattern->Pause();
-        }, "ArkUIVideoPause");
+        uiTaskExecutor.PostTask(
+            [weak]() {
+                auto pattern = weak.Upgrade();
+                CHECK_NULL_VOID(pattern);
+                ContainerScope scope(pattern->instanceId_);
+                auto targetPattern = pattern->GetTargetVideoPattern();
+                CHECK_NULL_VOID(targetPattern);
+                targetPattern->Pause();
+            },
+            "ArkUIVideoPause");
     });
     videoController->SetStopImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-        uiTaskExecutor.PostTask([weak]() {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            ContainerScope scope(pattern->instanceId_);
-            auto targetPattern = pattern->GetTargetVideoPattern();
-            CHECK_NULL_VOID(targetPattern);
-            targetPattern->Stop();
-        }, "ArkUIVideoStop");
+        uiTaskExecutor.PostTask(
+            [weak]() {
+                auto pattern = weak.Upgrade();
+                CHECK_NULL_VOID(pattern);
+                ContainerScope scope(pattern->instanceId_);
+                auto targetPattern = pattern->GetTargetVideoPattern();
+                CHECK_NULL_VOID(targetPattern);
+                targetPattern->Stop();
+            },
+            "ArkUIVideoStop");
     });
     videoController->SetSeekToImpl([weak = WeakClaim(this), uiTaskExecutor](float pos, SeekMode seekMode) {
-        uiTaskExecutor.PostTask([weak, pos, seekMode]() {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            ContainerScope scope(pattern->instanceId_);
-            auto targetPattern = pattern->GetTargetVideoPattern();
-            CHECK_NULL_VOID(targetPattern);
-            targetPattern->SetCurrentTime(pos, seekMode);
-        }, "ArkUIVideoSetCurrentTime");
+        uiTaskExecutor.PostTask(
+            [weak, pos, seekMode]() {
+                auto pattern = weak.Upgrade();
+                CHECK_NULL_VOID(pattern);
+                ContainerScope scope(pattern->instanceId_);
+                auto targetPattern = pattern->GetTargetVideoPattern();
+                CHECK_NULL_VOID(targetPattern);
+                targetPattern->SetCurrentTime(pos, seekMode);
+            },
+            "ArkUIVideoSetCurrentTime");
     });
     videoController->SetRequestFullscreenImpl([weak = WeakClaim(this), uiTaskExecutor](bool isFullScreen) {
-        uiTaskExecutor.PostTask([weak, isFullScreen]() {
-            auto videoPattern = weak.Upgrade();
-            CHECK_NULL_VOID(videoPattern);
-            ContainerScope scope(videoPattern->instanceId_);
-            if (isFullScreen) {
-                videoPattern->FullScreen();
-            } else {
-                videoPattern->ResetLastBoundsRect();
-                auto targetPattern = videoPattern->GetTargetVideoPattern();
-                CHECK_NULL_VOID(targetPattern);
-                auto fullScreenPattern = AceType::DynamicCast<VideoFullScreenPattern>(targetPattern);
-                CHECK_NULL_VOID(fullScreenPattern);
-                fullScreenPattern->ExitFullScreen();
-            }
-        }, "ArkUIVideoFullScreen");
+        uiTaskExecutor.PostTask(
+            [weak, isFullScreen]() {
+                auto videoPattern = weak.Upgrade();
+                CHECK_NULL_VOID(videoPattern);
+                ContainerScope scope(videoPattern->instanceId_);
+                if (isFullScreen) {
+                    videoPattern->FullScreen();
+                } else {
+                    videoPattern->ResetLastBoundsRect();
+                    auto targetPattern = videoPattern->GetTargetVideoPattern();
+                    CHECK_NULL_VOID(targetPattern);
+                    auto fullScreenPattern = AceType::DynamicCast<VideoFullScreenPattern>(targetPattern);
+                    CHECK_NULL_VOID(fullScreenPattern);
+                    fullScreenPattern->ExitFullScreen();
+                }
+            },
+            "ArkUIVideoFullScreen");
     });
     videoController->SetExitFullscreenImpl([weak = WeakClaim(this), uiTaskExecutor](bool isSync) {
         if (isSync) {
@@ -1479,26 +1510,30 @@ void VideoPattern::SetMethodCall()
             fullScreenPattern->ExitFullScreen();
             return;
         }
-        uiTaskExecutor.PostTask([weak]() {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            ContainerScope scope(pattern->instanceId_);
-            pattern->ResetLastBoundsRect();
-            auto targetPattern = pattern->GetTargetVideoPattern();
-            CHECK_NULL_VOID(targetPattern);
-            auto fullScreenPattern = AceType::DynamicCast<VideoFullScreenPattern>(targetPattern);
-            CHECK_NULL_VOID(fullScreenPattern);
-            fullScreenPattern->ExitFullScreen();
-        }, "ArkUIVideoExitFullScreen");
+        uiTaskExecutor.PostTask(
+            [weak]() {
+                auto pattern = weak.Upgrade();
+                CHECK_NULL_VOID(pattern);
+                ContainerScope scope(pattern->instanceId_);
+                pattern->ResetLastBoundsRect();
+                auto targetPattern = pattern->GetTargetVideoPattern();
+                CHECK_NULL_VOID(targetPattern);
+                auto fullScreenPattern = AceType::DynamicCast<VideoFullScreenPattern>(targetPattern);
+                CHECK_NULL_VOID(fullScreenPattern);
+                fullScreenPattern->ExitFullScreen();
+            },
+            "ArkUIVideoExitFullScreen");
     });
     videoController->SetResetImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-        uiTaskExecutor.PostTask([weak]() {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            auto targetPattern = pattern->GetTargetVideoPattern();
-            CHECK_NULL_VOID(targetPattern);
-            targetPattern->ResetMediaPlayer();
-        }, "ArkUIVideoReset");
+        uiTaskExecutor.PostTask(
+            [weak]() {
+                auto pattern = weak.Upgrade();
+                CHECK_NULL_VOID(pattern);
+                auto targetPattern = pattern->GetTargetVideoPattern();
+                CHECK_NULL_VOID(targetPattern);
+                targetPattern->ResetMediaPlayer();
+            },
+            "ArkUIVideoReset");
     });
     CHECK_NULL_VOID(videoControllerV2_);
     videoControllerV2_->AddVideoController(videoController);
@@ -1522,12 +1557,14 @@ void VideoPattern::Start()
     isPaused_ = false;
 
     auto platformTask = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::BACKGROUND);
-    platformTask.PostTask([weak = WeakClaim(RawPtr(mediaPlayer_))] {
-        auto mediaPlayer = weak.Upgrade();
-        CHECK_NULL_VOID(mediaPlayer);
-        TAG_LOGI(AceLogTag::ACE_VIDEO, "trigger mediaPlayer play");
-        mediaPlayer->Play();
-    }, "ArkUIVideoPlay");
+    platformTask.PostTask(
+        [weak = WeakClaim(RawPtr(mediaPlayer_))] {
+            auto mediaPlayer = weak.Upgrade();
+            CHECK_NULL_VOID(mediaPlayer);
+            TAG_LOGI(AceLogTag::ACE_VIDEO, "trigger mediaPlayer play");
+            mediaPlayer->Play();
+        },
+        "ArkUIVideoPlay");
 }
 
 void VideoPattern::Pause()
@@ -1562,12 +1599,14 @@ void VideoPattern::FireError()
 
     // OnError function must be excuted on ui, so get the uiTaskExecutor.
     auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-    uiTaskExecutor.PostTask([weak = WeakClaim(this)] {
-        auto videoPattern = weak.Upgrade();
-        CHECK_NULL_VOID(videoPattern);
-        ContainerScope scope(videoPattern->instanceId_);
-        videoPattern->OnError("");
-    }, "ArkUIVideoError");
+    uiTaskExecutor.PostTask(
+        [weak = WeakClaim(this)] {
+            auto videoPattern = weak.Upgrade();
+            CHECK_NULL_VOID(videoPattern);
+            ContainerScope scope(videoPattern->instanceId_);
+            videoPattern->OnError("");
+        },
+        "ArkUIVideoError");
 }
 
 void VideoPattern::ChangePlayButtonTag()
@@ -1735,8 +1774,7 @@ void VideoPattern::EnableDrag()
     auto host = GetHost();
     CHECK_NULL_VOID(host);
     auto layoutProperty = GetLayoutProperty<VideoLayoutProperty>();
-    auto dragEnd = [wp = WeakClaim(this)](
-                       const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) {
+    auto dragEnd = [wp = WeakClaim(this)](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) {
         auto videoPattern = wp.Upgrade();
         CHECK_NULL_VOID(videoPattern);
         auto videoLayoutProperty = videoPattern->GetLayoutProperty<VideoLayoutProperty>();
@@ -1943,11 +1981,13 @@ void VideoPattern::StartImageAnalyzer()
     auto context = host->GetContext();
     CHECK_NULL_VOID(context);
     auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-    uiTaskExecutor.PostDelayedTask([weak = WeakClaim(this)] {
-        auto pattern = weak.Upgrade();
-        CHECK_NULL_VOID(pattern);
-        pattern->CreateAnalyzerOverlay();
-        }, ANALYZER_DELAY_TIME, "ArkUIVideoCreateAnalyzerOverlay");
+    uiTaskExecutor.PostDelayedTask(
+        [weak = WeakClaim(this)] {
+            auto pattern = weak.Upgrade();
+            CHECK_NULL_VOID(pattern);
+            pattern->CreateAnalyzerOverlay();
+        },
+        ANALYZER_DELAY_TIME, "ArkUIVideoCreateAnalyzerOverlay");
 }
 
 void VideoPattern::CreateAnalyzerOverlay()
@@ -1963,9 +2003,9 @@ void VideoPattern::CreateAnalyzerOverlay()
     CHECK_NULL_VOID(pixelMap);
     auto layoutProperty = GetLayoutProperty<VideoLayoutProperty>();
     CHECK_NULL_VOID(layoutProperty);
-    auto padding  = layoutProperty->CreatePaddingAndBorder();
+    auto padding = layoutProperty->CreatePaddingAndBorder();
     OffsetF contentOffset = { contentRect_.Left() - padding.left.value_or(0),
-                              contentRect_.Top() - padding.top.value_or(0) };
+        contentRect_.Top() - padding.top.value_or(0) };
     CHECK_NULL_VOID(imageAnalyzerManager_);
     imageAnalyzerManager_->CreateAnalyzerOverlay(pixelMap, contentOffset);
 }
@@ -1984,15 +2024,17 @@ void VideoPattern::StartUpdateImageAnalyzer()
     auto context = host->GetContext();
     CHECK_NULL_VOID(context);
     auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-    uiTaskExecutor.PostDelayedTask([weak = WeakClaim(this)] {
-        auto pattern = weak.Upgrade();
-        CHECK_NULL_VOID(pattern);
-        if (!pattern->isContentSizeChanged_) {
-            return;
-        }
-        pattern->UpdateAnalyzerOverlay();
-        pattern->isContentSizeChanged_ = false;
-        }, ANALYZER_CAPTURE_DELAY_TIME, "ArkUIVideoUpdateAnalyzerOverlay");
+    uiTaskExecutor.PostDelayedTask(
+        [weak = WeakClaim(this)] {
+            auto pattern = weak.Upgrade();
+            CHECK_NULL_VOID(pattern);
+            if (!pattern->isContentSizeChanged_) {
+                return;
+            }
+            pattern->UpdateAnalyzerOverlay();
+            pattern->isContentSizeChanged_ = false;
+        },
+        ANALYZER_CAPTURE_DELAY_TIME, "ArkUIVideoUpdateAnalyzerOverlay");
     isContentSizeChanged_ = true;
 }
 
@@ -2010,9 +2052,9 @@ void VideoPattern::UpdateAnalyzerOverlay()
 
     auto layoutProperty = GetLayoutProperty<VideoLayoutProperty>();
     CHECK_NULL_VOID(layoutProperty);
-    auto padding  = layoutProperty->CreatePaddingAndBorder();
+    auto padding = layoutProperty->CreatePaddingAndBorder();
     OffsetF contentOffset = { contentRect_.Left() - padding.left.value_or(0),
-                              contentRect_.Top() - padding.top.value_or(0) };
+        contentRect_.Top() - padding.top.value_or(0) };
     CHECK_NULL_VOID(imageAnalyzerManager_);
     imageAnalyzerManager_->UpdateAnalyzerOverlay(pixelMap, contentOffset);
 }
@@ -2022,9 +2064,9 @@ void VideoPattern::UpdateAnalyzerUIConfig(const RefPtr<NG::GeometryNode>& geomet
     if (IsSupportImageAnalyzer()) {
         auto layoutProperty = GetLayoutProperty<VideoLayoutProperty>();
         CHECK_NULL_VOID(layoutProperty);
-        auto padding  = layoutProperty->CreatePaddingAndBorder();
+        auto padding = layoutProperty->CreatePaddingAndBorder();
         OffsetF contentOffset = { contentRect_.Left() - padding.left.value_or(0),
-                                  contentRect_.Top() - padding.top.value_or(0) };
+            contentRect_.Top() - padding.top.value_or(0) };
         PixelMapInfo info = { contentRect_.GetSize().Width(), contentRect_.GetSize().Height(), contentOffset };
         CHECK_NULL_VOID(imageAnalyzerManager_);
         imageAnalyzerManager_->UpdateAnalyzerUIConfig(geometryNode, info);

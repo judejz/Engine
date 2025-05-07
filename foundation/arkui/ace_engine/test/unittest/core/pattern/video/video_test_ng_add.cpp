@@ -413,8 +413,7 @@ HWTEST_F(VideoTestAddNg, OnPlayerStatusTest003, TestSize.Level1)
     // will call pattern3->Pause()
     EXPECT_TRUE(pattern3->isPlaying_);
     // case1: MediaPlayer is valid & isPlaying = true
-    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern3->mediaPlayer_)),
-                  Pause()).Times(1).WillOnce(Return(0));
+    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern3->mediaPlayer_)), Pause()).Times(1).WillOnce(Return(0));
     auto flag = playBtnGestureEventHub->ActClick();
     EXPECT_TRUE(flag);
 
@@ -494,8 +493,7 @@ HWTEST_F(VideoTestAddNg, OnPlayerStatusTest004, TestSize.Level1)
     // will call pattern4->Pause()
     EXPECT_TRUE(pattern4->isPlaying_);
     // case1: MediaPlayer is valid & isPlaying = true
-    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern4->mediaPlayer_)),
-                  Pause()).Times(1).WillOnce(Return(0));
+    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern4->mediaPlayer_)), Pause()).Times(1).WillOnce(Return(0));
     auto flag = playBtnGestureEventHub->ActClick();
     EXPECT_TRUE(flag);
 
@@ -619,7 +617,7 @@ HWTEST_F(VideoTestAddNg, OnPlayerStatusTest006, TestSize.Level1)
     auto themeManager6 = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager6);
     EXPECT_CALL(*themeManager6, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<VideoTheme>()));
-    
+
     /**
      * @tc.steps: step1. Create Video
      * @tc.expected: step1. Create Video successfully
@@ -748,8 +746,7 @@ HWTEST_F(VideoTestAddNg, OnPlayerStatusTest007, TestSize.Level1)
     auto flag = playBtnGestureEventHub->ActClick();
     EXPECT_TRUE(flag);
     // case2: MediaPlayer is valid & isPlaying = true
-    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern7->mediaPlayer_)),
-                  Pause()).Times(2).WillOnce(Return(0));
+    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern7->mediaPlayer_)), Pause()).Times(2).WillOnce(Return(0));
     flag = playBtnGestureEventHub->ActClick();
     EXPECT_TRUE(flag);
     // case3: MediaPlayer is valid & isPlaying = false
@@ -832,8 +829,7 @@ HWTEST_F(VideoTestAddNg, OnPlayerStatusTest008, TestSize.Level1)
     auto flag = playBtnGestureEventHub->ActClick();
     EXPECT_TRUE(flag);
     // case2: MediaPlayer is valid & isPlaying = true
-    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern8->mediaPlayer_)),
-                  Pause()).Times(1).WillOnce(Return(0));
+    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern8->mediaPlayer_)), Pause()).Times(1).WillOnce(Return(0));
     // case3: MediaPlayer is valid & isPlaying = false
     pattern8->isPlaying_ = false;
     flag = playBtnGestureEventHub->ActClick();
@@ -1443,7 +1439,7 @@ HWTEST_F(VideoTestAddNg, OnPlayerStatusTest016, TestSize.Level1)
     auto frameNode = CreateVideoNode(g_testProperty);
     EXPECT_EQ(frameNode->GetTag(), V2::VIDEO_ETS_TAG);
     auto pattern16 = frameNode->GetPattern<VideoPattern>();
-    
+
     /**
      * @tc.steps: step2. Prepare the childNode & videoEvent
      */
@@ -1560,8 +1556,9 @@ HWTEST_F(VideoTestAddNg, OnPlayerStatusTest017, TestSize.Level1)
     // will call pattern17->Pause()
     EXPECT_TRUE(pattern17->isPlaying_);
     // case1: MediaPlayer is valid & isPlaying = true
-    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern17->mediaPlayer_)),
-                  Pause()).Times(1).WillOnce(Return(0));
+    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern17->mediaPlayer_)), Pause())
+        .Times(1)
+        .WillOnce(Return(0));
     auto flag = playBtnGestureEventHub->ActClick();
     EXPECT_TRUE(flag);
 
@@ -1648,8 +1645,9 @@ HWTEST_F(VideoTestAddNg, OnPlayerStatusTest018, TestSize.Level1)
     // will call pattern18->Pause()
     EXPECT_TRUE(pattern18->isPlaying_);
     // case1: MediaPlayer is valid & isPlaying = true
-    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern18->mediaPlayer_)),
-                  Pause()).Times(1).WillOnce(Return(0));
+    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern18->mediaPlayer_)), Pause())
+        .Times(1)
+        .WillOnce(Return(0));
     auto flag = playBtnGestureEventHub->ActClick();
     EXPECT_TRUE(flag);
 
@@ -1734,8 +1732,9 @@ HWTEST_F(VideoTestAddNg, OnPlayerStatusTest019, TestSize.Level1)
     // will call pattern19->Pause()
     EXPECT_TRUE(pattern19->isPlaying_);
     // case1: MediaPlayer is valid & isPlaying = true
-    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern19->mediaPlayer_)),
-                  Pause()).Times(1).WillOnce(Return(0));
+    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern19->mediaPlayer_)), Pause())
+        .Times(1)
+        .WillOnce(Return(0));
     auto flag = playBtnGestureEventHub->ActClick();
     EXPECT_TRUE(flag);
 
@@ -1765,7 +1764,7 @@ HWTEST_F(VideoTestAddNg, OnPlayerStatusTest019, TestSize.Level1)
  */
 HWTEST_F(VideoTestAddNg, OnPlayerStatusTest020, TestSize.Level1)
 {
-auto themeManager20 = AceType::MakeRefPtr<MockThemeManager>();
+    auto themeManager20 = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager20);
     EXPECT_CALL(*themeManager20, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<VideoTheme>()));
     /**
@@ -1808,8 +1807,9 @@ auto themeManager20 = AceType::MakeRefPtr<MockThemeManager>();
     // will call pattern20->Pause()
     EXPECT_TRUE(pattern20->isPlaying_);
     // case1: MediaPlayer is valid & isPlaying = true
-    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern20->mediaPlayer_)),
-                  Pause()).Times(1).WillOnce(Return(0));
+    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern20->mediaPlayer_)), Pause())
+        .Times(1)
+        .WillOnce(Return(0));
     auto flag = playBtnGestureEventHub->ActClick();
     EXPECT_TRUE(flag);
 
@@ -1891,8 +1891,9 @@ HWTEST_F(VideoTestAddNg, OnPlayerStatusTest021, TestSize.Level1)
     auto flag = playBtnGestureEventHub->ActClick();
     EXPECT_TRUE(flag);
     // case2: MediaPlayer is valid & isPlaying = true
-    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern21->mediaPlayer_)),
-                  Pause()).Times(2).WillOnce(Return(0));
+    EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern21->mediaPlayer_)), Pause())
+        .Times(2)
+        .WillOnce(Return(0));
     flag = playBtnGestureEventHub->ActClick();
     EXPECT_TRUE(flag);
     // case3: MediaPlayer is valid & isPlaying = false

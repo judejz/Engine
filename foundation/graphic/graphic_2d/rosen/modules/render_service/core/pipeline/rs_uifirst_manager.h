@@ -50,8 +50,7 @@ public:
     };
 
     void AddProcessDoneNode(NodeId id);
-    void AddPendingPostNode(NodeId id, std::shared_ptr<RSSurfaceRenderNode>& node,
-        MultiThreadCacheType cacheType);
+    void AddPendingPostNode(NodeId id, std::shared_ptr<RSSurfaceRenderNode>& node, MultiThreadCacheType cacheType);
     void AddPendingResetNode(NodeId id, std::shared_ptr<RSSurfaceRenderNode>& node);
     void AddReuseNode(NodeId id);
 
@@ -61,7 +60,7 @@ public:
     void UpdateUIFirstNodeUseDma(RSSurfaceRenderNode& node, const std::vector<RectI>& rects);
     void PostUifistSubTasks();
     void ProcessSubDoneNode();
-    bool CollectSkipSyncNode(const std::shared_ptr<RSRenderNode> &node);
+    bool CollectSkipSyncNode(const std::shared_ptr<RSRenderNode>& node);
     void ForceClearSubthreadRes();
     void ProcessForceUpdateNode();
 
@@ -84,7 +83,7 @@ public:
 
     void UpdateUIFirstLayerInfo(const ScreenInfo& screenInfo, float zOrder);
     void CreateUIFirstLayer(std::shared_ptr<RSProcessor>& processor);
-    
+
     void SetUiFirstSwitch(bool uiFirstSwitch)
     {
         isUiFirstOn_ = uiFirstSwitch;
@@ -181,8 +180,8 @@ private:
     bool CheckVisibleDirtyRegionIsEmpty(std::shared_ptr<RSSurfaceRenderNode> node);
     void DoPurgePendingPostNodes(std::unordered_map<NodeId, std::shared_ptr<RSSurfaceRenderNode>>& pendingNode);
     void PurgePendingPostNodes();
-    void SetNodePriorty(std::list<NodeId>& result,
-        std::unordered_map<NodeId, std::shared_ptr<RSSurfaceRenderNode>>& pendingNode);
+    void SetNodePriorty(
+        std::list<NodeId>& result, std::unordered_map<NodeId, std::shared_ptr<RSSurfaceRenderNode>>& pendingNode);
     void SortSubThreadNodesPriority();
     static bool IsArkTsCardCache(RSSurfaceRenderNode& node, bool animation);
     static bool IsLeashWindowCache(RSSurfaceRenderNode& node, bool animation);
@@ -200,7 +199,7 @@ private:
     void CheckCurrentFrameHasCardNodeReCreate(const RSSurfaceRenderNode& node);
     void ResetCurrentFrameDeletedCardNodes();
     bool IsPreFirstLevelNodeDoing(std::shared_ptr<RSRenderNode> node);
-    SkipSyncState CollectSkipSyncNodeWithDrawableState(const std::shared_ptr<RSRenderNode> &node);
+    SkipSyncState CollectSkipSyncNodeWithDrawableState(const std::shared_ptr<RSRenderNode>& node);
     CacheProcessStatus& GetUifirstCachedState(NodeId id);
 
     // only use in mainThread & RT onsync
@@ -240,21 +239,21 @@ private:
     std::vector<EventInfo> globalFrameEvent_; // <time, data>
     std::vector<EventInfo> currentFrameEvent_;
     std::atomic<bool> currentFrameCanSkipFirstWait_ = false;
-    NodeId entryViewNodeId_ = INVALID_NODEID; // desktop surfaceNode ID
+    NodeId entryViewNodeId_ = INVALID_NODEID;      // desktop surfaceNode ID
     NodeId negativeScreenNodeId_ = INVALID_NODEID; // negativeScreen surfaceNode ID
     int32_t scbPid_ = 0;
     RSMainThread* mainThread_ = nullptr;
     // scene in scb
     const std::vector<std::string> cardCanSkipFirstWaitScene_ = {
-        { "INTO_HOME_ANI" }, // unlock to desktop
-        { "FINGERPRINT_UNLOCK_ANI" }, // finger unlock to desktop
-        { "PASSWORD_UNLOCK_ANI" }, // password unlock to desktop
+        { "INTO_HOME_ANI" },           // unlock to desktop
+        { "FINGERPRINT_UNLOCK_ANI" },  // finger unlock to desktop
+        { "PASSWORD_UNLOCK_ANI" },     // password unlock to desktop
         { "FACIAL_FLING_UNLOCK_ANI" }, // facial unlock to desktop
-        { "FACIAL_UNLOCK_ANI" }, // facial unlock to desktop
-        { "APP_SWIPER_SCROLL" }, // desktop swipe
-        { "APP_SWIPER_FLING" }, // desktop swipe
-        { "LAUNCHER_SCROLL" }, // desktop swipe
-        { "SCROLL_2_AA" }, // desktop to negativeScreen
+        { "FACIAL_UNLOCK_ANI" },       // facial unlock to desktop
+        { "APP_SWIPER_SCROLL" },       // desktop swipe
+        { "APP_SWIPER_FLING" },        // desktop swipe
+        { "LAUNCHER_SCROLL" },         // desktop swipe
+        { "SCROLL_2_AA" },             // desktop to negativeScreen
     };
     const std::vector<std::string> screenshotAnimation_ = {
         { "SCREENSHOT_SCALE_ANIMATION" },
@@ -309,6 +308,7 @@ public:
         notifyCv_.notify_all();
     }
     static bool CheckMatchAndWaitNotify(const RSRenderParams& params, bool checkMatch = true);
+
 private:
     static bool IsCurFirstLevelMatch(const RSRenderParams& params);
     static bool CheckAndWaitPreFirstLevelDrawableNotify(const RSRenderParams& params);
@@ -322,5 +322,5 @@ private:
     bool isCurUifirstRootNodeId_ = false;
     bool isCurFirsLevelNodeId_ = false;
 };
-}
+} // namespace OHOS::Rosen
 #endif // RS_UIFIRST_MANAGER_H

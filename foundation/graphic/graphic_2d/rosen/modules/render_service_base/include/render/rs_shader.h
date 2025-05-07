@@ -16,9 +16,8 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_RENDER_RS_SHADER_H
 #define RENDER_SERVICE_CLIENT_CORE_RENDER_RS_SHADER_H
 
-#include "effect/shader_effect.h"
-
 #include "common/rs_macros.h"
+#include "effect/shader_effect.h"
 
 namespace OHOS {
 namespace Rosen {

@@ -29,7 +29,7 @@ void TextOverlayElement::PerformBuild()
     }
     const auto& child = children_.empty() ? nullptr : children_.front();
     UpdateChild(child, overlayComponent_->BuildChild(overlayComponent_->GetIsSingleHandle(),
-        !overlayComponent_->GetIsSingleHandle(), false, !overlayComponent_->GetIsSingleHandle()));
+                           !overlayComponent_->GetIsSingleHandle(), false, !overlayComponent_->GetIsSingleHandle()));
 
     auto renderTextOverlay = AceType::DynamicCast<RenderTextOverlay>(renderNode_);
     if (!renderTextOverlay) {

@@ -24,10 +24,10 @@
 namespace OHOS::Ace::Framework {
 
 struct BadgeConfig {
-    std::pair<Color, bool> badgeColor { Color::RED, false};
-    std::pair<Color, bool> textColor{ Color::WHITE, false};
-    std::pair<Dimension, bool> badgeSize { 0.0_px, false};
-    std::pair<Dimension, bool> textSize { 0.0_px, false};
+    std::pair<Color, bool> badgeColor { Color::RED, false };
+    std::pair<Color, bool> textColor { Color::WHITE, false };
+    std::pair<Dimension, bool> badgeSize { 0.0_px, false };
+    std::pair<Dimension, bool> textSize { 0.0_px, false };
 };
 
 class DOMBadge final : public DOMNode {

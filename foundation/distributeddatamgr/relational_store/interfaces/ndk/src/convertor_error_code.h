@@ -17,11 +17,11 @@
 namespace OHOS::RdbNdk {
 class ConvertorErrorCode final {
 private:
-    ConvertorErrorCode() = default;
-    ~ConvertorErrorCode() = default;
+  ConvertorErrorCode() = default;
+  ~ConvertorErrorCode() = default;
 
 public:
-    static int NativeToNdk(int nativeErrCode);
+  static int NativeToNdk(int nativeErrCode);
 };
 } // namespace OHOS::RdbNdk
 #endif // CONVERATOR_ERROR_CODE_H

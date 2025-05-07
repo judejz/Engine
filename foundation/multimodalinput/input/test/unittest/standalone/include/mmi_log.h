@@ -22,31 +22,32 @@
 namespace OHOS {
 namespace HiviewDFX {
 struct HiLogLabel {
-    int32_t log;
-    int32_t domain;
-    const char* tag;
+  int32_t log;
+  int32_t domain;
+  const char *tag;
 };
 } // namespace HiviewDFX
 } // namespace OHOS
 
-inline void ReplaceAll(std::string& str, const std::string& what, const std::string& with)
-{
-    for (size_t pos = 0; str.npos != (pos = str.find(what, pos)); pos += with.size()) {
-        str.replace(pos, what.size(), with);
-    }
+inline void ReplaceAll(std::string &str, const std::string &what,
+                       const std::string &with) {
+  for (size_t pos = 0; str.npos != (pos = str.find(what, pos));
+       pos += with.size()) {
+    str.replace(pos, what.size(), with);
+  }
 }
 
-inline void PrintLog(const OHOS::HiviewDFX::HiLogLabel& label, const char* type, const char* fmt, ...)
-{
-    std::string fmts{fmt};
-    ReplaceAll(fmts, "{public}", "");
-    ReplaceAll(fmts, "{private}", "");
-    fmts.append("\n");
-    va_list args;
-    va_start(args, fmt);
-    std::printf("%s/%s: ", label.tag, type);
-    std::vprintf(fmts.c_str(), args);
-    va_end(args);
+inline void PrintLog(const OHOS::HiviewDFX::HiLogLabel &label, const char *type,
+                     const char *fmt, ...) {
+  std::string fmts{fmt};
+  ReplaceAll(fmts, "{public}", "");
+  ReplaceAll(fmts, "{private}", "");
+  fmts.append("\n");
+  va_list args;
+  va_start(args, fmt);
+  std::printf("%s/%s: ", label.tag, type);
+  std::vprintf(fmts.c_str(), args);
+  va_end(args);
 }
 
 #define MMI_HILOGD(fmt, ...) PrintLog(LABEL, "D", fmt, ##__VA_ARGS__)

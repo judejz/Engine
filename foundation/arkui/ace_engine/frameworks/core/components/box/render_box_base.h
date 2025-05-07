@@ -287,7 +287,7 @@ public:
         return rect;
     }
 
-    const  WeakPtr<BoxComponent> GetBoxComponent() const
+    const WeakPtr<BoxComponent> GetBoxComponent() const
     {
         return boxComponent_;
     }

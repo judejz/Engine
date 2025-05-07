@@ -16,18 +16,20 @@
 #ifndef PLUGIN_EXPORT_H
 #define PLUGIN_EXPORT_H
 
-#include <string>
-#include "plugin_class_base.h"
 #include "image_type.h"
+#include "plugin_class_base.h"
+#include <string>
 
-// The .so of plugin exports C form interface, so we use extern "C" here for consistent
+// The .so of plugin exports C form interface, so we use extern "C" here for
+// consistent
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 NATIVEEXPORT bool PluginExternalStart();
 NATIVEEXPORT void PluginExternalStop();
-NATIVEEXPORT OHOS::MultimediaPlugin::PluginClassBase *PluginExternalCreate(const std::string &className);
+NATIVEEXPORT OHOS::MultimediaPlugin::PluginClassBase *
+PluginExternalCreate(const std::string &className);
 
 // function pointer for plugin interface "PluginExternalStart"
 typedef decltype(PluginExternalStart) *PluginStartFunc;

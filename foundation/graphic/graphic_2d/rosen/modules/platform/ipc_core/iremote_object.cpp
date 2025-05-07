@@ -14,6 +14,7 @@
  */
 
 #include "iremote_object.h"
+
 #include "iremote_broker.h"
 
 namespace OHOS {
@@ -22,17 +23,17 @@ bool IRemoteObject::CheckObjectLegality() const
     return false;
 }
 
-bool IRemoteObject::Marshalling(Parcel &parcel) const
+bool IRemoteObject::Marshalling(Parcel& parcel) const
 {
     return false;
 }
 
-bool IRemoteObject::Marshalling(Parcel &parcel, const sptr<IRemoteObject> &object)
+bool IRemoteObject::Marshalling(Parcel& parcel, const sptr<IRemoteObject>& object)
 {
     return false;
 }
 
-sptr<IRemoteObject> IRemoteObject::Unmarshalling(Parcel &parcel)
+sptr<IRemoteObject> IRemoteObject::Unmarshalling(Parcel& parcel)
 {
     return nullptr;
 }
@@ -52,7 +53,5 @@ bool IRemoteObject::IsProxyObject() const
     return true;
 }
 
-IRemoteObject::IRemoteObject(const std::u16string &descriptor) : descriptor_(descriptor)
-{
-}
+IRemoteObject::IRemoteObject(const std::u16string& descriptor) : descriptor_(descriptor) {}
 } // namespace OHOS

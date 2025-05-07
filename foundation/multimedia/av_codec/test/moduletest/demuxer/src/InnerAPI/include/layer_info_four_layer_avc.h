@@ -365,4 +365,4 @@ auto FrameLayerInfoFourLayerAvc = R"([
     {"frameId": 329, "dts": 10966666, "layer": 0, "discardable": true}
 ])"_json;
 
-#endif //LAYER_INFO_FOUR_LAYER_AVC_H
+#endif // LAYER_INFO_FOUR_LAYER_AVC_H

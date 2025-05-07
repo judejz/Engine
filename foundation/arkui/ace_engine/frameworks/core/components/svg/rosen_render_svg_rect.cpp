@@ -150,8 +150,7 @@ void RosenRenderSvgRect::GetPath(RSPath& path)
     path.addRRect(rrect);
 #else
     RSRoundRect rrect = RSRoundRect(
-        RSRect(ConvertDimensionToPx(x_, LengthType::HORIZONTAL),
-            ConvertDimensionToPx(y_, LengthType::VERTICAL),
+        RSRect(ConvertDimensionToPx(x_, LengthType::HORIZONTAL), ConvertDimensionToPx(y_, LengthType::VERTICAL),
             ConvertDimensionToPx(width_ + x_, LengthType::HORIZONTAL),
             ConvertDimensionToPx(height_ + y_, LengthType::VERTICAL)),
         rx, ry);

@@ -19,7 +19,7 @@
 
 namespace OHOS::Ace {
 
-void RenderSvgFeGaussianBlur::Update(const RefPtr<Component> &component)
+void RenderSvgFeGaussianBlur::Update(const RefPtr<Component>& component)
 {
     const RefPtr<SvgFeGaussianBlurComponent> feComponent = AceType::DynamicCast<SvgFeGaussianBlurComponent>(component);
     if (!feComponent) {

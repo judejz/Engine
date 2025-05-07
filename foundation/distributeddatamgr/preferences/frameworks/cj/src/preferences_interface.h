@@ -24,48 +24,46 @@ namespace OHOS {
 namespace Preferences {
 
 struct CArrBool {
-    bool* head;
-    int64_t size;
+  bool *head;
+  int64_t size;
 };
 
 struct CArrStr {
-    char** head;
-    int64_t size;
+  char **head;
+  int64_t size;
 };
 
 struct CArrDouble {
-    double* head;
-    int64_t size;
+  double *head;
+  int64_t size;
 };
 
 struct ValueType {
-    int64_t integer;
-    double float64;
-    char* string;
-    bool boolean;
-    CArrBool boolArray;
-    CArrDouble doubleArray;
-    CArrStr stringArray;
-    uint8_t tag;
+  int64_t integer;
+  double float64;
+  char *string;
+  bool boolean;
+  CArrBool boolArray;
+  CArrDouble doubleArray;
+  CArrStr stringArray;
+  uint8_t tag;
 };
 
 struct ValueTypes {
-    char** key;
-    ValueType* head;
-    int64_t size;
+  char **key;
+  ValueType *head;
+  int64_t size;
 };
 
 struct HelperAysncContext {
-    std::string path;
-    std::string name;
-    std::string bundleName;
-    std::string dataGroupId;
-    std::shared_ptr<NativePreferences::Preferences> proxy;
+  std::string path;
+  std::string name;
+  std::string bundleName;
+  std::string dataGroupId;
+  std::shared_ptr<NativePreferences::Preferences> proxy;
 
-    HelperAysncContext()
-    {
-    }
-    virtual ~HelperAysncContext(){};
+  HelperAysncContext() {}
+  virtual ~HelperAysncContext(){};
 };
 
 } // namespace Preferences

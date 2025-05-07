@@ -16,12 +16,12 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SECURITY_COMPONENT_SECURITY_COMPONENT_MODEL_NG_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SECURITY_COMPONENT_SECURITY_COMPONENT_MODEL_NG_H
 
+#include "core/components/common/layout/constants.h"
+#include "core/components/common/properties/text_style.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_abstract_model.h"
 #include "core/components_ng/pattern/security_component/security_component_common.h"
 #include "core/components_ng/pattern/security_component/security_component_theme.h"
-#include "core/components/common/layout/constants.h"
-#include "core/components/common/properties/text_style.h"
 
 namespace OHOS::Ace::NG {
 struct SecurityComponentElementStyle {
@@ -33,13 +33,10 @@ struct SecurityComponentElementStyle {
 class ACE_EXPORT SecurityComponentModelNG {
 public:
     virtual ~SecurityComponentModelNG() = default;
-    virtual void Create(int32_t text, int32_t icon,
-        int32_t backgroundType, bool isArkuiComponent) = 0;
-    void CreateCommon(const std::string& tag, int32_t text, int32_t icon,
-        int32_t backgroundType,
+    virtual void Create(int32_t text, int32_t icon, int32_t backgroundType, bool isArkuiComponent) = 0;
+    void CreateCommon(const std::string& tag, int32_t text, int32_t icon, int32_t backgroundType,
         const std::function<RefPtr<Pattern>(void)>& patternCreator, bool isArkuiComponent);
-    RefPtr<FrameNode> CreateNode(const std::string& tag, int32_t nodeId,
-        SecurityComponentElementStyle& style,
+    RefPtr<FrameNode> CreateNode(const std::string& tag, int32_t nodeId, SecurityComponentElementStyle& style,
         const std::function<RefPtr<Pattern>(void)>& patternCreator, bool isArkuiComponent);
     static void SetIconSize(const Dimension& value);
     static void SetIconColor(const Color& value);
@@ -64,7 +61,7 @@ public:
         return false;
     }
 
-    virtual bool GetTextResource(int32_t textStyle,  std::string& text)
+    virtual bool GetTextResource(int32_t textStyle, std::string& text)
     {
         return false;
     }
@@ -74,8 +71,8 @@ public:
 #ifdef SECURITY_COMPONENT_ENABLE
         auto secEventValue = info.GetSecCompHandleEvent();
         if (secEventValue != nullptr) {
-            if (secEventValue->GetInt("handleRes",
-                static_cast<int32_t>(SecurityComponentHandleResult::CLICK_SUCCESS)) ==
+            if (secEventValue->GetInt(
+                    "handleRes", static_cast<int32_t>(SecurityComponentHandleResult::CLICK_SUCCESS)) ==
                 static_cast<int32_t>(SecurityComponentHandleResult::DROP_CLICK)) {
                 return false;
             }
@@ -88,18 +85,16 @@ protected:
     static RefPtr<SecurityComponentTheme> GetTheme();
 
 private:
-    static void SetDefaultIconStyle(const RefPtr<FrameNode>& imageNode, InternalResource::ResourceId id,
-        bool isButtonVisible);
+    static void SetDefaultIconStyle(
+        const RefPtr<FrameNode>& imageNode, InternalResource::ResourceId id, bool isButtonVisible);
     static void SetInvisibleBackgroundButton(const RefPtr<FrameNode>& buttonNode);
     static bool IsBackgroundVisible();
     static bool IsArkuiComponent();
     static bool IsBelowThreshold(const Color& value);
     static bool IsInReleaseList(uint32_t value);
-    static void SetDefaultBackgroundButton(const RefPtr<FrameNode>& buttonNode,
-        int32_t type);
+    static void SetDefaultBackgroundButton(const RefPtr<FrameNode>& buttonNode, int32_t type);
     static void SetDefaultTextStyle(const RefPtr<FrameNode>& textNode, const std::string& text, bool isButtonVisible);
-    static void InitLayoutProperty(RefPtr<FrameNode>& node, int32_t text, int32_t icon,
-        int32_t backgroundType);
+    static void InitLayoutProperty(RefPtr<FrameNode>& node, int32_t text, int32_t icon, int32_t backgroundType);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SECURITY_COMPONENT_SECURITY_COMPONENT_MODEL_NG_H

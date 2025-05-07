@@ -53,7 +53,7 @@ enum class CaretMoveIntent {
 struct PreviewRange {
     int32_t start = INVALID_VALUE;
     int32_t end = INVALID_VALUE;
-    bool operator==(const PreviewRange &range) const
+    bool operator==(const PreviewRange& range) const
     {
         return start == range.start && end == range.end;
     }
@@ -185,7 +185,7 @@ public:
     }
 
     virtual void FinishTextPreview() {}
-    virtual void ReceivePreviewTextStyle (const std::string& style) {}
+    virtual void ReceivePreviewTextStyle(const std::string& style) {}
 
     virtual int32_t CheckPreviewTextValidate(const std::string& previewValue, const PreviewRange range)
     {

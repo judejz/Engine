@@ -16,14 +16,14 @@
 #ifndef SCREENCAPTURESETMICROPHONEENABLED_FUZZER
 #define SCREENCAPTURESETMICROPHONEENABLED_FUZZER
 
+#include "test_screen_capture.h"
+#include <climits>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <fcntl.h>
 #include <securec.h>
 #include <unistd.h>
-#include <cstdint>
-#include <climits>
-#include <cstdio>
-#include <cstdlib>
-#include "test_screen_capture.h"
 
 #define FUZZ_PROJECT_NAME "screencapturesetmicrophoneenabled_fuzzer"
 
@@ -31,10 +31,10 @@ namespace OHOS {
 namespace Media {
 class ScreenCaptureSetMicrophoneEnabledFuzzer : public TestScreenCapture {
 public:
-    ScreenCaptureSetMicrophoneEnabledFuzzer();
-    ~ScreenCaptureSetMicrophoneEnabledFuzzer();
-    bool FuzzScreenCaptureSetMicrophoneEnabled(uint8_t *data, size_t size);
-    std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
+  ScreenCaptureSetMicrophoneEnabledFuzzer();
+  ~ScreenCaptureSetMicrophoneEnabledFuzzer();
+  bool FuzzScreenCaptureSetMicrophoneEnabled(uint8_t *data, size_t size);
+  std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
 };
 } // namespace Media
 bool FuzzTestScreenCaptureSetMicrophoneEnabled(uint8_t *data, size_t size);

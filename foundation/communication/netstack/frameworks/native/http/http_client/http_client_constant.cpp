@@ -14,8 +14,8 @@
  */
 
 #include "http_client_constant.h"
-#include <unistd.h>
 #include <string>
+#include <unistd.h>
 
 namespace OHOS {
 namespace NetStack {
@@ -69,16 +69,21 @@ const char *const HttpConstant::HTTP_DEFAULT_USER_AGENT = "libcurl-agent/1.0";
 
 #ifdef HTTP_MULTIPATH_CERT_ENABLE
 const int32_t HttpConstant::UID_TRANSFORM_DIVISOR = 200000;
-const std::string HttpConstant::USER_CERT_BASE_PATH = "/data/certificates/user_cacerts/";
-const std::string HttpConstant::USER_CERT_ROOT_PATH = "/data/certificates/user_cacerts/0/";
+const std::string HttpConstant::USER_CERT_BASE_PATH =
+    "/data/certificates/user_cacerts/";
+const std::string HttpConstant::USER_CERT_ROOT_PATH =
+    "/data/certificates/user_cacerts/0/";
 #endif
 
 const char *const HttpConstant::HTTP_CONTENT_TYPE = "content-type";
-const char *const HttpConstant::HTTP_CONTENT_TYPE_URL_ENCODE = "application/x-www-form-urlencoded";
+const char *const HttpConstant::HTTP_CONTENT_TYPE_URL_ENCODE =
+    "application/x-www-form-urlencoded";
 const char *const HttpConstant::HTTP_CONTENT_TYPE_JSON = "application/json";
-const char *const HttpConstant::HTTP_CONTENT_TYPE_OCTET_STREAM = "application/octet-stream";
+const char *const HttpConstant::HTTP_CONTENT_TYPE_OCTET_STREAM =
+    "application/octet-stream";
 const char *const HttpConstant::HTTP_CONTENT_TYPE_IMAGE = "image";
-const char *const HttpConstant::HTTP_PREPARE_CA_PATH = "/etc/security/certificates";
+const char *const HttpConstant::HTTP_PREPARE_CA_PATH =
+    "/etc/security/certificates";
 
 const char *const HttpConstant::HTTP_CONTENT_ENCODING_GZIP = "gzip";
 

@@ -24,27 +24,27 @@
 namespace DistributedDB {
 class KvStoreChangedDataImpl : public KvStoreChangedData {
 public:
-    explicit KvStoreChangedDataImpl(const KvDBCommitNotifyData *observerData) : observerData_(observerData) {}
-    virtual ~KvStoreChangedDataImpl();
+  explicit KvStoreChangedDataImpl(const KvDBCommitNotifyData *observerData)
+      : observerData_(observerData) {}
+  virtual ~KvStoreChangedDataImpl();
 
-    DISABLE_COPY_ASSIGN_MOVE(KvStoreChangedDataImpl);
+  DISABLE_COPY_ASSIGN_MOVE(KvStoreChangedDataImpl);
 
-    const std::list<Entry> &GetEntriesInserted() const override;
+  const std::list<Entry> &GetEntriesInserted() const override;
 
-    const std::list<Entry> &GetEntriesUpdated() const override;
+  const std::list<Entry> &GetEntriesUpdated() const override;
 
-    const std::list<Entry> &GetEntriesDeleted() const override;
+  const std::list<Entry> &GetEntriesDeleted() const override;
 
-    bool IsCleared() const override;
+  bool IsCleared() const override;
 
 private:
-    const KvDBCommitNotifyData *observerData_;
-    mutable std::mutex mutex_;
-    mutable std::list<Entry> insertedEntries_;
-    mutable std::list<Entry> updatedEntries_;
-    mutable std::list<Entry> deletedEntries_;
+  const KvDBCommitNotifyData *observerData_;
+  mutable std::mutex mutex_;
+  mutable std::list<Entry> insertedEntries_;
+  mutable std::list<Entry> updatedEntries_;
+  mutable std::list<Entry> deletedEntries_;
 };
 } // namespace DistributedDB
 
 #endif // KV_STORE_CHANGED_DATA_IMPL_H
-

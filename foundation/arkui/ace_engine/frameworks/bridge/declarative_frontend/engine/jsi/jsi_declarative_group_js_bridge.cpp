@@ -112,8 +112,8 @@ shared_ptr<JsValue> JsiDeclarativeGroupJsBridge::ProcessJsRequest(const shared_p
     }
     int32_t callbackId = groupJsBridge->GetPendingCallbackIdAndIncrement();
     // the third and fourth parameters are resolve and reject callback function
-    if (!groupJsBridge->SetModuleGroupCallbackFuncs(argv,
-        PLUGIN_REQUEST_ARG_RESOLVE_INDEX, PLUGIN_REQUEST_ARG_REJECT_INDEX, callbackId)) {
+    if (!groupJsBridge->SetModuleGroupCallbackFuncs(
+            argv, PLUGIN_REQUEST_ARG_RESOLVE_INDEX, PLUGIN_REQUEST_ARG_REJECT_INDEX, callbackId)) {
         return res;
     }
 
@@ -430,7 +430,7 @@ void JsiDeclarativeGroupJsBridge::TriggerModulePluginGetErrorCallback(
         auto resultJson = JsonUtil::Create(true);
         resultJson->Put(std::string("code").c_str(), errorCode);
         resultJson->Put(std::string("data").c_str(), errorMessage.c_str());
-        shared_ptr<JsValue> emptyReplyCallback = runtime_-> NewString(resultJson->ToString().c_str());
+        shared_ptr<JsValue> emptyReplyCallback = runtime_->NewString(resultJson->ToString().c_str());
         std::vector<shared_ptr<JsValue>> argv;
         argv.push_back(emptyReplyCallback);
         int32_t len = 1;
@@ -514,30 +514,27 @@ void JsiDeclarativeGroupJsBridge::TriggerModuleJsCallbackPreview(
         callBackResult = runtime_->NewString(resultString);
     } else {
         code = PLUGIN_REQUEST_FAIL;
-        callBackResult = runtime_->NewString(std::string("{\"code\":").append(std::to_string(code)).append(",")
-            .append("\"data\":\"invalid response data\"}"));
+        callBackResult = runtime_->NewString(std::string("{\"code\":")
+                                                 .append(std::to_string(code))
+                                                 .append(",")
+                                                 .append("\"data\":\"invalid response data\"}"));
     }
 
     CallModuleJsCallback(callbackId, code, callBackResult);
 }
 
 const LinearMapNode<void (*)(const char*, RequestData&)> JsiDeclarativeGroupJsBridge::fetchRequestDataMap1[] = {
-    { "data",
-        [](const char* valStr, OHOS::Ace::RequestData& requestData) { requestData.SetData(valStr); } },
-    { "method",
-        [](const char* valStr, OHOS::Ace::RequestData& requestData) {
-            requestData.SetMethod(valStr);
-        } },
-    { "responseType", [](const char* valStr,
-                        OHOS::Ace::RequestData& requestData) { requestData.SetResponseType(valStr); } },
+    { "data", [](const char* valStr, OHOS::Ace::RequestData& requestData) { requestData.SetData(valStr); } },
+    { "method", [](const char* valStr, OHOS::Ace::RequestData& requestData) { requestData.SetMethod(valStr); } },
+    { "responseType",
+        [](const char* valStr, OHOS::Ace::RequestData& requestData) { requestData.SetResponseType(valStr); } },
     { "url", [](const char* valStr, RequestData& requestData) { requestData.SetUrl(valStr); } },
 };
 
 const LinearMapNode<void (*)(shared_ptr<JsRuntime>, const shared_ptr<JsValue>&, RequestData&)>
     JsiDeclarativeGroupJsBridge::fetchRequestDataMap2[] = {
         { "data",
-            [](shared_ptr<JsRuntime> runtime,
-                    const shared_ptr<JsValue>& val, OHOS::Ace::RequestData& requestData) {
+            [](shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& val, OHOS::Ace::RequestData& requestData) {
                 std::string objStr = SerializationObjectToString(runtime, val);
                 if (objStr.empty()) {
                     return;
@@ -545,8 +542,7 @@ const LinearMapNode<void (*)(shared_ptr<JsRuntime>, const shared_ptr<JsValue>&, 
                 requestData.SetData(objStr.c_str());
             } },
         { "header",
-            [](shared_ptr<JsRuntime> runtime,
-                const shared_ptr<JsValue>& val, OHOS::Ace::RequestData& requestData) {
+            [](shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& val, OHOS::Ace::RequestData& requestData) {
                 if (!val->IsObject(runtime)) {
                     return;
                 }
@@ -601,7 +597,6 @@ void JsiDeclarativeGroupJsBridge::GetRequestData(const shared_ptr<JsValue>& valO
 ParseJsDataResult JsiDeclarativeGroupJsBridge::ParseRequestData(
     int32_t argc, const std::vector<shared_ptr<JsValue>>& argv, RequestData& requestData, int32_t requestId)
 {
-
     if (argc < PLUGIN_REQUEST_ARG_APP_PARAMS_INDEX) {
         return ParseJsDataResult::PARSE_JS_SUCCESS;
     }

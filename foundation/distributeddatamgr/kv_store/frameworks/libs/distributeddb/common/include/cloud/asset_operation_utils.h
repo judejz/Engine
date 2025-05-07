@@ -20,38 +20,50 @@
 namespace DistributedDB {
 class AssetOperationUtils {
 public:
-    enum class AssetOpType {
-        HANDLE,
-        NOT_HANDLE,
-    };
-    enum class CloudSyncAction : uint16_t {
-        START_DOWNLOAD = 0,
-        START_UPLOAD,
-        END_DOWNLOAD,
-        END_UPLOAD,
-        DEFAULT_ACTION
-    };
-    using RecordAssetOpType = std::map<std::string, std::map<std::string, AssetOperationUtils::AssetOpType>>;
-    static RecordAssetOpType CalAssetOperation(const VBucket &cacheAssets, const VBucket &dbAssets,
-        const CloudSyncAction &action);
-    static AssetOperationUtils::AssetOpType CalAssetOperation(const std::string &colName, const Asset &cacheAsset,
-        const VBucket &dbAssets, const CloudSyncAction &action);
-    static uint32_t EraseBitMask(uint32_t status);
-    static void UpdateAssetsFlag(std::vector<VBucket> &from, std::vector<VBucket> &target);
-    static void FilterDeleteAsset(VBucket &record);
+  enum class AssetOpType {
+    HANDLE,
+    NOT_HANDLE,
+  };
+  enum class CloudSyncAction : uint16_t {
+    START_DOWNLOAD = 0,
+    START_UPLOAD,
+    END_DOWNLOAD,
+    END_UPLOAD,
+    DEFAULT_ACTION
+  };
+  using RecordAssetOpType =
+      std::map<std::string,
+               std::map<std::string, AssetOperationUtils::AssetOpType>>;
+  static RecordAssetOpType CalAssetOperation(const VBucket &cacheAssets,
+                                             const VBucket &dbAssets,
+                                             const CloudSyncAction &action);
+  static AssetOperationUtils::AssetOpType
+  CalAssetOperation(const std::string &colName, const Asset &cacheAsset,
+                    const VBucket &dbAssets, const CloudSyncAction &action);
+  static uint32_t EraseBitMask(uint32_t status);
+  static void UpdateAssetsFlag(std::vector<VBucket> &from,
+                               std::vector<VBucket> &target);
+  static void FilterDeleteAsset(VBucket &record);
+
 private:
-    static void Init();
-    static AssetOperationUtils::AssetOpType DefaultOperation(const Asset &, const Assets &);
-    static AssetOperationUtils::AssetOpType CheckBeforeDownload(const Asset &cacheAsset, const Assets &dbAssets);
-    static AssetOperationUtils::AssetOpType CheckAfterDownload(const Asset &cacheAsset, const Assets &dbAssets);
-    static AssetOperationUtils::AssetOpType CheckWithDownload(bool before, const Asset &cacheAsset,
-        const Assets &dbAssets);
-    static AssetOperationUtils::AssetOpType CheckAfterUpload(const Asset &cacheAsset, const Assets &dbAssets);
-    static AssetOperationUtils::AssetOpType HandleIfExistAndSameStatus(const Asset &cacheAsset, const Assets &dbAssets);
-    static Assets GetAssets(const std::string &colName, const VBucket &rowData);
-    static void MergeAssetFlag(const Assets &from, Asset &target);
-    static void MergeAssetsFlag(const Assets &from, Type &target);
-    static constexpr uint32_t BIT_MASK_COUNT = 16;
+  static void Init();
+  static AssetOperationUtils::AssetOpType DefaultOperation(const Asset &,
+                                                           const Assets &);
+  static AssetOperationUtils::AssetOpType
+  CheckBeforeDownload(const Asset &cacheAsset, const Assets &dbAssets);
+  static AssetOperationUtils::AssetOpType
+  CheckAfterDownload(const Asset &cacheAsset, const Assets &dbAssets);
+  static AssetOperationUtils::AssetOpType
+  CheckWithDownload(bool before, const Asset &cacheAsset,
+                    const Assets &dbAssets);
+  static AssetOperationUtils::AssetOpType
+  CheckAfterUpload(const Asset &cacheAsset, const Assets &dbAssets);
+  static AssetOperationUtils::AssetOpType
+  HandleIfExistAndSameStatus(const Asset &cacheAsset, const Assets &dbAssets);
+  static Assets GetAssets(const std::string &colName, const VBucket &rowData);
+  static void MergeAssetFlag(const Assets &from, Asset &target);
+  static void MergeAssetsFlag(const Assets &from, Type &target);
+  static constexpr uint32_t BIT_MASK_COUNT = 16;
 };
-}
+} // namespace DistributedDB
 #endif // ASSET_OPERATION_UTILS_H

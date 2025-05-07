@@ -32,8 +32,9 @@ struct PageTarget {
         : url(url), container(container), useSubStage(useSubStage)
     {}
     PageTarget(const std::string& url, RouterMode routerMode) : url(url), routerMode(routerMode) {}
-    PageTarget(const PageTarget& pageTarget, const std::string& url) : url(url), routerMode(pageTarget.routerMode),
-        container(pageTarget.container) {}
+    PageTarget(const PageTarget& pageTarget, const std::string& url)
+        : url(url), routerMode(pageTarget.routerMode), container(pageTarget.container)
+    {}
     explicit PageTarget(const std::string& url) : url(url) {}
     ~PageTarget() = default;
 

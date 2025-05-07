@@ -16,11 +16,11 @@
 #ifndef RS_PROFILER_NETWORK_H
 #define RS_PROFILER_NETWORK_H
 
-#include <queue>
 #include <mutex>
+#include <queue>
 #include <string>
-#include <vector>
 #include <unordered_set>
+#include <vector>
 
 namespace OHOS::Rosen {
 

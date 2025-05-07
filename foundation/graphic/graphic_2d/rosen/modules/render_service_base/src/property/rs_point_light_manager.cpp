@@ -18,9 +18,9 @@
 #include "common/rs_common_def.h"
 #include "common/rs_obj_abs_geometry.h"
 #include "pipeline/rs_render_node.h"
+#include "platform/common/rs_log.h"
 #include "property/rs_properties_def.h"
 #include "screen_manager/screen_types.h"
-#include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -69,7 +69,7 @@ void RSPointLightManager::ClearDirtyList()
 }
 void RSPointLightManager::PrepareLight()
 {
-    for (auto &[_, weakPtr] : illuminatedNodeMap_) {
+    for (auto& [_, weakPtr] : illuminatedNodeMap_) {
         if (auto node = weakPtr.lock()) {
             node->UpdatePointLightDirtySlot();
         }

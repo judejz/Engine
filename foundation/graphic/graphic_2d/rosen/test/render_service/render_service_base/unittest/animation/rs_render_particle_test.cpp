@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "animation/rs_render_particle.h"
 
 using namespace testing;
@@ -1534,4 +1535,4 @@ HWTEST_F(ParticleRenderParamsTest, SetParticleSpinTest, Level1)
     particleRenderParams.SetParticleSpin(spin);
     EXPECT_TRUE(true);
 }
-}
+} // namespace OHOS::Rosen

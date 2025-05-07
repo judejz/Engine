@@ -18,91 +18,81 @@
 
 namespace DistributedDB {
 LockStatusObserver::LockStatusObserver()
-    : lockStatusChangedNotifier_(nullptr),
-      isStarted_(false)
-{}
+    : lockStatusChangedNotifier_(nullptr), isStarted_(false) {}
 
-LockStatusObserver::~LockStatusObserver()
-{
-    Stop();
-}
+LockStatusObserver::~LockStatusObserver() { Stop(); }
 
-int LockStatusObserver::Start()
-{
-    if (isStarted_) {
-        return E_OK;
-    }
-
-    int errCode = PrepareNotifierChain();
-    if (errCode != E_OK) {
-        LOGE("PrepareNotifierChain failed, errorCode = %d", errCode);
-        return errCode;
-    }
-    isStarted_ = true;
+int LockStatusObserver::Start() {
+  if (isStarted_) {
     return E_OK;
+  }
+
+  int errCode = PrepareNotifierChain();
+  if (errCode != E_OK) {
+    LOGE("PrepareNotifierChain failed, errorCode = %d", errCode);
+    return errCode;
+  }
+  isStarted_ = true;
+  return E_OK;
 }
 
-bool LockStatusObserver::IsStarted() const
-{
-    return isStarted_;
+bool LockStatusObserver::IsStarted() const { return isStarted_; }
+
+void LockStatusObserver::Stop() {
+  if (!isStarted_) {
+    return;
+  }
+
+  lockStatusChangedNotifier_->UnRegisterEventType(LOCK_STATUS_CHANGE_EVENT);
+  RefObject::KillAndDecObjRef(lockStatusChangedNotifier_);
+  lockStatusChangedNotifier_ = nullptr;
+  isStarted_ = false;
 }
 
-void LockStatusObserver::Stop()
-{
-    if (!isStarted_) {
-        return;
-    }
+int LockStatusObserver::PrepareNotifierChain() {
+  if (lockStatusChangedNotifier_ != nullptr) {
+    return E_OK;
+  }
 
-    lockStatusChangedNotifier_->UnRegisterEventType(LOCK_STATUS_CHANGE_EVENT);
+  lockStatusChangedNotifier_ = new (std::nothrow) NotificationChain();
+  if (lockStatusChangedNotifier_ == nullptr) {
+    LOGE("lockStatusChangedNotifier_ is nullptr");
+    return -E_OUT_OF_MEMORY;
+  }
+
+  int errCode =
+      lockStatusChangedNotifier_->RegisterEventType(LOCK_STATUS_CHANGE_EVENT);
+  if (errCode != E_OK) {
+    LOGE("RegisterEventType failed, errCode = %d", errCode);
     RefObject::KillAndDecObjRef(lockStatusChangedNotifier_);
     lockStatusChangedNotifier_ = nullptr;
-    isStarted_ = false;
+  }
+  return errCode;
 }
 
-int LockStatusObserver::PrepareNotifierChain()
-{
-    if (lockStatusChangedNotifier_ != nullptr) {
-        return E_OK;
-    }
+NotificationChain::Listener *
+LockStatusObserver::RegisterLockStatusChangedLister(
+    const LockStatusNotifier &action, int &errCode) const {
+  if (lockStatusChangedNotifier_ == nullptr) {
+    LOGE("lockStatusChangedNotifier_ is nullptr");
+    errCode = -E_NOT_INIT;
+    return nullptr;
+  }
 
-    lockStatusChangedNotifier_ = new (std::nothrow) NotificationChain();
-    if (lockStatusChangedNotifier_ == nullptr) {
-        LOGE("lockStatusChangedNotifier_ is nullptr");
-        return -E_OUT_OF_MEMORY;
-    }
-
-    int errCode = lockStatusChangedNotifier_->RegisterEventType(LOCK_STATUS_CHANGE_EVENT);
-    if (errCode != E_OK) {
-        LOGE("RegisterEventType failed, errCode = %d", errCode);
-        RefObject::KillAndDecObjRef(lockStatusChangedNotifier_);
-        lockStatusChangedNotifier_ = nullptr;
-    }
-    return errCode;
+  if (!action) {
+    LOGE("action is nullptr");
+    errCode = -E_INVALID_ARGS;
+    return nullptr;
+  }
+  return lockStatusChangedNotifier_->RegisterListener(LOCK_STATUS_CHANGE_EVENT,
+                                                      action, nullptr, errCode);
 }
 
-NotificationChain::Listener *LockStatusObserver::RegisterLockStatusChangedLister(const LockStatusNotifier &action,
-    int &errCode) const
-{
-    if (lockStatusChangedNotifier_ == nullptr) {
-        LOGE("lockStatusChangedNotifier_ is nullptr");
-        errCode = -E_NOT_INIT;
-        return nullptr;
-    }
-
-    if (!action) {
-        LOGE("action is nullptr");
-        errCode = -E_INVALID_ARGS;
-        return nullptr;
-    }
-    return lockStatusChangedNotifier_->RegisterListener(LOCK_STATUS_CHANGE_EVENT, action, nullptr, errCode);
+void LockStatusObserver::OnStatusChange(bool isLocked) const {
+  if (lockStatusChangedNotifier_ == nullptr) {
+    LOGE("lockStatusChangedNotifier_ is nullptr");
+    return;
+  }
+  lockStatusChangedNotifier_->NotifyEvent(LOCK_STATUS_CHANGE_EVENT, &isLocked);
 }
-
-void LockStatusObserver::OnStatusChange(bool isLocked) const
-{
-    if (lockStatusChangedNotifier_ == nullptr) {
-        LOGE("lockStatusChangedNotifier_ is nullptr");
-        return;
-    }
-    lockStatusChangedNotifier_->NotifyEvent(LOCK_STATUS_CHANGE_EVENT, &isLocked);
-}
-}  // namespace DistributedDB
+} // namespace DistributedDB

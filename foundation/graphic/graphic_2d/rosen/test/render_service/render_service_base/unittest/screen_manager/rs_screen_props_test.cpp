@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <securec.h>
 #include <gtest/gtest.h>
+#include <securec.h>
 
 #include "screen_manager/rs_screen_props.h"
 
@@ -72,7 +72,7 @@ HWTEST_F(RSScreenPropsTest, marshallingAndUnmarshallling001, TestSize.Level1)
 {
     RSScreenProps screenProps("11", 1, 1);
     Parcel parcel;
-    char* buffer = static_cast<char *>(malloc(parcel.GetMaxCapacity()));
+    char* buffer = static_cast<char*>(malloc(parcel.GetMaxCapacity()));
     auto bufferSize = parcel.GetMaxCapacity();
     memset_s(buffer, parcel.GetMaxCapacity(), 0, parcel.GetMaxCapacity());
     ASSERT_TRUE(parcel.WriteUnpadBuffer(buffer, parcel.GetMaxCapacity()));

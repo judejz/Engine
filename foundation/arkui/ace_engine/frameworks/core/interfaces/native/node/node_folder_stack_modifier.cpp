@@ -54,24 +54,16 @@ void ResetAutoHalfFold(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUIFolderStackModifier* GetFolderStackModifier()
 {
-    static const ArkUIFolderStackModifier modifier = {
-        SetEnableAnimation,
-        ResetEnableAnimation,
-        SetAutoHalfFold,
-        ResetAutoHalfFold
-    };
+    static const ArkUIFolderStackModifier modifier = { SetEnableAnimation, ResetEnableAnimation, SetAutoHalfFold,
+        ResetAutoHalfFold };
     return &modifier;
 }
 
 const CJUIFolderStackModifier* GetCJUIFolderStackModifier()
 {
-    static const CJUIFolderStackModifier modifier = {
-        SetEnableAnimation,
-        ResetEnableAnimation,
-        SetAutoHalfFold,
-        ResetAutoHalfFold
-    };
+    static const CJUIFolderStackModifier modifier = { SetEnableAnimation, ResetEnableAnimation, SetAutoHalfFold,
+        ResetAutoHalfFold };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

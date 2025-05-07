@@ -23,104 +23,121 @@
 #include "virtual_communicator.h"
 
 namespace DistributedDB {
-class ICommunicator;  // Forward Declaration
+class ICommunicator; // Forward Declaration
 
 class VirtualCommunicatorAggregator : public ICommunicatorAggregator {
 public:
-    // Return 0 as success. Return negative as error
-    int Initialize(IAdapter *inAdapter, const std::shared_ptr<DBStatusAdapter> &statusAdapter) override;
+  // Return 0 as success. Return negative as error
+  int Initialize(
+      IAdapter *inAdapter,
+      const std::shared_ptr<DBStatusAdapter> &statusAdapter) override;
 
-    void Finalize() override;
+  void Finalize() override;
 
-    // If not success, return nullptr and set outErrorNo
-    ICommunicator *AllocCommunicator(uint64_t commLabel, int &outErrorNo) override;
-    ICommunicator *AllocCommunicator(const LabelType &commLabel, int &outErrorNo) override;
+  // If not success, return nullptr and set outErrorNo
+  ICommunicator *AllocCommunicator(uint64_t commLabel,
+                                   int &outErrorNo) override;
+  ICommunicator *AllocCommunicator(const LabelType &commLabel,
+                                   int &outErrorNo) override;
 
-    void ReleaseCommunicator(ICommunicator *inCommunicator) override;
+  void ReleaseCommunicator(ICommunicator *inCommunicator) override;
 
-    int RegCommunicatorLackCallback(const CommunicatorLackCallback &onCommLack, const Finalizer &inOper) override;
-    int RegOnConnectCallback(const OnConnectCallback &onConnect, const Finalizer &inOper) override;
-    void RunCommunicatorLackCallback(const LabelType &commLabel);
-    void RunOnConnectCallback(const std::string &target, bool isConnect);
+  int RegCommunicatorLackCallback(const CommunicatorLackCallback &onCommLack,
+                                  const Finalizer &inOper) override;
+  int RegOnConnectCallback(const OnConnectCallback &onConnect,
+                           const Finalizer &inOper) override;
+  void RunCommunicatorLackCallback(const LabelType &commLabel);
+  void RunOnConnectCallback(const std::string &target, bool isConnect);
 
-    int GetLocalIdentity(std::string &outTarget) const override;
+  int GetLocalIdentity(std::string &outTarget) const override;
 
-    // online a virtual device to the VirtualCommunicator, should call in main thread
-    void OnlineDevice(const std::string &deviceId) const;
+  // online a virtual device to the VirtualCommunicator, should call in main
+  // thread
+  void OnlineDevice(const std::string &deviceId) const;
 
-    // offline a virtual device to the VirtualCommunicator, should call in main thread
-    void OfflineDevice(const std::string &deviceId) const;
+  // offline a virtual device to the VirtualCommunicator, should call in main
+  // thread
+  void OfflineDevice(const std::string &deviceId) const;
 
-    void DispatchMessage(const std::string &srcTarget, const std::string &dstTarget, const Message *inMsg,
-        const OnSendEnd &onEnd);
+  void DispatchMessage(const std::string &srcTarget,
+                       const std::string &dstTarget, const Message *inMsg,
+                       const OnSendEnd &onEnd);
 
-    // If not success, return nullptr and set outErrorNo
-    ICommunicator *AllocCommunicator(const std::string &deviceId, int &outErrorNo);
+  // If not success, return nullptr and set outErrorNo
+  ICommunicator *AllocCommunicator(const std::string &deviceId,
+                                   int &outErrorNo);
 
-    ICommunicator *GetCommunicator(const std::string &deviceId) const;
+  ICommunicator *GetCommunicator(const std::string &deviceId) const;
 
-    void Disable();
+  void Disable();
 
-    void Enable();
+  void Enable();
 
-    void SetBlockValue(bool value);
+  void SetBlockValue(bool value);
 
-    bool GetBlockValue() const;
+  bool GetBlockValue() const;
 
-    void RegOnDispatch(const std::function<void(const std::string &target, Message *inMsg)> &onDispatch);
+  void RegOnDispatch(const std::function<void(const std::string &target,
+                                              Message *inMsg)> &onDispatch);
 
-    void SetCurrentUserId(const std::string &userId);
+  void SetCurrentUserId(const std::string &userId);
 
-    void SetTimeout(const std::string &deviceId, uint32_t timeout);
+  void SetTimeout(const std::string &deviceId, uint32_t timeout);
 
-    void SetDropMessageTypeByDevice(const std::string &deviceId, MessageId msgid, uint32_t dropTimes = 1);
+  void SetDropMessageTypeByDevice(const std::string &deviceId, MessageId msgid,
+                                  uint32_t dropTimes = 1);
 
-    void SetDeviceMtuSize(const std::string &deviceId, uint32_t mtuSize);
+  void SetDeviceMtuSize(const std::string &deviceId, uint32_t mtuSize);
 
-    void SetSendDelayInfo(uint32_t sendDelayTime, uint32_t delayMessageId, uint32_t delayTimes, uint32_t skipTimes,
-        std::set<std::string> &delayDevices);
-    void ResetSendDelayInfo();
+  void SetSendDelayInfo(uint32_t sendDelayTime, uint32_t delayMessageId,
+                        uint32_t delayTimes, uint32_t skipTimes,
+                        std::set<std::string> &delayDevices);
+  void ResetSendDelayInfo();
 
-    std::set<std::string> GetOnlineDevices();
+  std::set<std::string> GetOnlineDevices();
 
-    void DisableCommunicator();
+  void DisableCommunicator();
 
-    void EnableCommunicator();
+  void EnableCommunicator();
 
-    void RegBeforeDispatch(const std::function<void(const std::string &, const Message *)> &beforeDispatch);
+  void RegBeforeDispatch(
+      const std::function<void(const std::string &, const Message *)>
+          &beforeDispatch);
 
-    void SetLocalDeviceId(const std::string &deviceId);
+  void SetLocalDeviceId(const std::string &deviceId);
 
-    ~VirtualCommunicatorAggregator() override = default;
-    VirtualCommunicatorAggregator() = default;
+  ~VirtualCommunicatorAggregator() override = default;
+  VirtualCommunicatorAggregator() = default;
 
 private:
-    void CallSendEnd(int errCode, const OnSendEnd &onEnd);
-    void DelayTimeHandle(uint32_t messageId, const std::string &dstTarget);
-    void DispatchMessageInner(const std::string &srcTarget, const std::string &dstTarget, const Message *inMsg,
-        const OnSendEnd &onEnd);
+  void CallSendEnd(int errCode, const OnSendEnd &onEnd);
+  void DelayTimeHandle(uint32_t messageId, const std::string &dstTarget);
+  void DispatchMessageInner(const std::string &srcTarget,
+                            const std::string &dstTarget, const Message *inMsg,
+                            const OnSendEnd &onEnd);
 
-    mutable std::mutex communicatorsLock_;
-    std::map<std::string, VirtualCommunicator *> communicators_;
-    std::string remoteDeviceId_ = "real_device";
-    std::mutex blockLock_;
-    std::condition_variable conditionVar_;
-    bool isEnable_ = true;
-    bool isBlock_ = false;
-    CommunicatorLackCallback onCommLack_;
-    OnConnectCallback onConnect_;
-    std::function<void(const std::string &target, Message *inMsg)> onDispatch_;
-    std::function<void(const std::string &target, const Message *inMsg)> beforeDispatch_;
-    std::string userId_;
+  mutable std::mutex communicatorsLock_;
+  std::map<std::string, VirtualCommunicator *> communicators_;
+  std::string remoteDeviceId_ = "real_device";
+  std::mutex blockLock_;
+  std::condition_variable conditionVar_;
+  bool isEnable_ = true;
+  bool isBlock_ = false;
+  CommunicatorLackCallback onCommLack_;
+  OnConnectCallback onConnect_;
+  std::function<void(const std::string &target, Message *inMsg)> onDispatch_;
+  std::function<void(const std::string &target, const Message *inMsg)>
+      beforeDispatch_;
+  std::string userId_;
 
-    uint32_t sendDelayTime_ = 0;
-    uint32_t delayMessageId_ = INVALID_MESSAGE_ID;
-    uint32_t delayTimes_ = 0; // ms
-    uint32_t skipTimes_ = 0;
-    std::set<std::string> delayDevices_;
+  uint32_t sendDelayTime_ = 0;
+  uint32_t delayMessageId_ = INVALID_MESSAGE_ID;
+  uint32_t delayTimes_ = 0; // ms
+  uint32_t skipTimes_ = 0;
+  std::set<std::string> delayDevices_;
 
-    mutable std::mutex localDeviceIdMutex_;
-    std::string localDeviceId_;
+  mutable std::mutex localDeviceIdMutex_;
+  std::string localDeviceId_;
 };
 } // namespace DistributedDB
 

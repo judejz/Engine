@@ -59,8 +59,8 @@ void FreeBarrierCharPtr(ArkUIBarrierStyle* values, ArkUI_Int32 size)
     }
 }
 
-void ParseReferencedId(EcmaVM* vm, int32_t referenceSize,
-    const panda::Local<panda::ArrayRef>& array, std::vector<ArkUI_CharPtr>& referencedIds)
+void ParseReferencedId(EcmaVM* vm, int32_t referenceSize, const panda::Local<panda::ArrayRef>& array,
+    std::vector<ArkUI_CharPtr>& referencedIds)
 {
     for (int32_t i = 0; i < referenceSize; i++) {
         Local<JSValueRef> referencedId = panda::ArrayRef::GetValueAt(vm, array, i);
@@ -101,15 +101,13 @@ ArkUINativeModuleValue RelativeContainerBridge::SetGuideLine(ArkUIRuntimeCallInf
         if (directionVal->IsNumber()) {
             info.direction = directionVal->Int32Value(vm);
         }
-        Local<JSValueRef> posStartVal = panda::ArrayRef::GetValueAt(vm,
-            positionsArr, i * POSITION_DIMENSION);
+        Local<JSValueRef> posStartVal = panda::ArrayRef::GetValueAt(vm, positionsArr, i * POSITION_DIMENSION);
         CalcDimension startPos;
         if (ArkTSUtils::ParseJsDimensionVpNG(vm, posStartVal, startPos)) {
             info.start = startPos.Value();
             info.hasStart = true;
         }
-        Local<JSValueRef> posEndVal = panda::ArrayRef::GetValueAt(vm,
-            positionsArr, i * POSITION_DIMENSION + 1);
+        Local<JSValueRef> posEndVal = panda::ArrayRef::GetValueAt(vm, positionsArr, i * POSITION_DIMENSION + 1);
         CalcDimension endPos;
         if (ArkTSUtils::ParseJsDimensionVpNG(vm, posEndVal, endPos)) {
             info.end = endPos.Value();

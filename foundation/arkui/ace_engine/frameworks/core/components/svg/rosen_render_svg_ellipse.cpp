@@ -146,8 +146,7 @@ void RosenRenderSvgEllipse::GetPath(RSPath& path)
     path.addOval(rect);
 #else
     auto rect = RSRect(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL) - rx,
-        ConvertDimensionToPx(cy_, LengthType::VERTICAL) - ry,
-        rx + ConvertDimensionToPx(cx_, LengthType::HORIZONTAL),
+        ConvertDimensionToPx(cy_, LengthType::VERTICAL) - ry, rx + ConvertDimensionToPx(cx_, LengthType::HORIZONTAL),
         ry + ConvertDimensionToPx(cy_, LengthType::VERTICAL));
     path.AddOval(rect);
 #endif

@@ -14,38 +14,37 @@
  */
 #include "lseek.h"
 
-#include "stat_impl.h"
+#include "file_utils.h"
 #include "macro.h"
 #include "n_error.h"
-#include "file_utils.h"
 #include "rust_file.h"
+#include "stat_impl.h"
 
 namespace OHOS {
 namespace CJSystemapi {
 using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
-RetDataI64 LseekImpl::Lseek(int32_t fd, int64_t offset, int pos)
-{
-    LOGI("FS_TEST:: LseekImpl::Lseek start");
-    RetDataI64 ret = { .code = EINVAL, .data = 0 };
-    if (fd < 0) {
-        LOGE("Invalid fd");
-        return ret;
-    }
-
-    SeekPos whence = static_cast<SeekPos>(pos);
-
-    int64_t seekRet = ::Lseek(fd, offset, whence);
-    if (seekRet < 0) {
-        LOGE("Failed to lseek, error:%{public}d", errno);
-        ret.code = errno;
-        return ret;
-    }
-    ret.code = SUCCESS_CODE;
-    ret.data = seekRet;
+RetDataI64 LseekImpl::Lseek(int32_t fd, int64_t offset, int pos) {
+  LOGI("FS_TEST:: LseekImpl::Lseek start");
+  RetDataI64 ret = {.code = EINVAL, .data = 0};
+  if (fd < 0) {
+    LOGE("Invalid fd");
     return ret;
+  }
+
+  SeekPos whence = static_cast<SeekPos>(pos);
+
+  int64_t seekRet = ::Lseek(fd, offset, whence);
+  if (seekRet < 0) {
+    LOGE("Failed to lseek, error:%{public}d", errno);
+    ret.code = errno;
+    return ret;
+  }
+  ret.code = SUCCESS_CODE;
+  ret.data = seekRet;
+  return ret;
 }
 
-} // CJSystemapi
-} // OHOS
+} // namespace CJSystemapi
+} // namespace OHOS

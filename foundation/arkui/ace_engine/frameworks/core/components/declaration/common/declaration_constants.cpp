@@ -32,9 +32,8 @@ const std::vector<StyleTag> DeclarationConstants::DEFAULT_STYLES { StyleTag::COM
     StyleTag::COMMON_IMAGE_STYLE };
 const std::vector<EventTag> DeclarationConstants::DEFAULT_EVENTS { EventTag::COMMON_RAW_EVENT,
     EventTag::COMMON_GESTURE_EVENT, EventTag::COMMON_FOCUS_EVENT, EventTag::COMMON_KEY_EVENT,
-    EventTag::COMMON_REMOTE_MESSAGE_GESTURE_EVENT,
-    EventTag::COMMON_MOUSE_EVENT, EventTag::COMMON_SWIPE_EVENT, EventTag::COMMON_ATTACH_EVENT,
-    EventTag::COMMON_CROWN_EVENT };
+    EventTag::COMMON_REMOTE_MESSAGE_GESTURE_EVENT, EventTag::COMMON_MOUSE_EVENT, EventTag::COMMON_SWIPE_EVENT,
+    EventTag::COMMON_ATTACH_EVENT, EventTag::COMMON_CROWN_EVENT };
 const std::vector<MethodTag> DeclarationConstants::DEFAULT_METHODS { MethodTag::COMMON_METHOD };
 
 // default common attribute
@@ -90,8 +89,7 @@ const std::shared_ptr<CommonPageTransitionStyle> DeclarationConstants::DEFAULT_P
     std::make_shared<CommonPageTransitionStyle>();
 const std::shared_ptr<CommonClipPathStyle> DeclarationConstants::DEFAULT_CLIP_PATH_STYLE =
     std::make_shared<CommonClipPathStyle>();
-const std::shared_ptr<CommonMaskStyle> DeclarationConstants::DEFAULT_MASK_STYLE =
-    std::make_shared<CommonMaskStyle>();
+const std::shared_ptr<CommonMaskStyle> DeclarationConstants::DEFAULT_MASK_STYLE = std::make_shared<CommonMaskStyle>();
 const std::shared_ptr<CommonImageStyle> DeclarationConstants::DEFAULT_IMAGE_STYLE =
     std::make_shared<CommonImageStyle>();
 
@@ -255,8 +253,7 @@ const std::shared_ptr<WebMethod> DeclarationConstants::DEFAULT_WEB_METHOD = std:
 // default value of richtext
 const std::shared_ptr<RichTextAttribute> DeclarationConstants::DEFAULT_RICH_TEXT_ATTR =
     std::make_shared<RichTextAttribute>();
-const std::shared_ptr<RichTextEvent> DeclarationConstants::DEFAULT_RICH_TEXT_EVENT =
-    std::make_shared<RichTextEvent>();
+const std::shared_ptr<RichTextEvent> DeclarationConstants::DEFAULT_RICH_TEXT_EVENT = std::make_shared<RichTextEvent>();
 
 // default value of clock
 const std::shared_ptr<ClockAttribute> DeclarationConstants::DEFAULT_CLOCK_ATTR = std::make_shared<ClockAttribute>();

@@ -34,84 +34,92 @@ class SQLiteSingleVerStorageExecutor;
 
 class SQLiteSingleVerResultSet : public KvDBWindowedResultSet {
 public:
-    struct Option {
-        ResultSetCacheMode cacheMode = ResultSetCacheMode::CACHE_FULL_ENTRY;
-        int cacheMaxSize = DEFAULT_RESULT_SET_CACHE_MAX_SIZE;
-    };
+  struct Option {
+    ResultSetCacheMode cacheMode = ResultSetCacheMode::CACHE_FULL_ENTRY;
+    int cacheMaxSize = DEFAULT_RESULT_SET_CACHE_MAX_SIZE;
+  };
 
-    SQLiteSingleVerResultSet(SQLiteSingleVerNaturalStore *kvDB, const Key &keyPrefix, const Option& option);
-    SQLiteSingleVerResultSet(SQLiteSingleVerNaturalStore *kvDB, const QueryObject &queryObj, const Option& option);
-    ~SQLiteSingleVerResultSet() override;
+  SQLiteSingleVerResultSet(SQLiteSingleVerNaturalStore *kvDB,
+                           const Key &keyPrefix, const Option &option);
+  SQLiteSingleVerResultSet(SQLiteSingleVerNaturalStore *kvDB,
+                           const QueryObject &queryObj, const Option &option);
+  ~SQLiteSingleVerResultSet() override;
 
-    // Delete the copy and assign constructors
-    DISABLE_COPY_ASSIGN_MOVE(SQLiteSingleVerResultSet);
+  // Delete the copy and assign constructors
+  DISABLE_COPY_ASSIGN_MOVE(SQLiteSingleVerResultSet);
 
-    // Initialize logic
-    int Open(bool isMemDb) override;
+  // Initialize logic
+  int Open(bool isMemDb) override;
 
-    // Get total entries count.
-    // >= 0: count, < 0: errCode.
-    int GetCount() const override;
+  // Get total entries count.
+  // >= 0: count, < 0: errCode.
+  int GetCount() const override;
 
-    // Get current read position.
-    // >= 0: position, < 0: errCode
-    int GetPosition() const override;
+  // Get current read position.
+  // >= 0: position, < 0: errCode
+  int GetPosition() const override;
 
-    int Move(int offset) const override;
+  int Move(int offset) const override;
 
-    // Move the read position to an absolute position value.
-    int MoveTo(int position) const override;
+  // Move the read position to an absolute position value.
+  int MoveTo(int position) const override;
 
-    int MoveToFirst() override;
+  int MoveToFirst() override;
 
-    int MoveToLast() override;
+  int MoveToLast() override;
 
-    bool IsFirst() const override;
+  bool IsFirst() const override;
 
-    bool IsLast() const override;
+  bool IsLast() const override;
 
-    bool IsBeforeFirst() const override;
+  bool IsBeforeFirst() const override;
 
-    bool IsAfterLast() const override;
+  bool IsAfterLast() const override;
 
-    // Get the entry of current position.
-    int GetEntry(Entry &entry) const override;
+  // Get the entry of current position.
+  int GetEntry(Entry &entry) const override;
 
-    // Finalize logic
-    int Close() override;
+  // Finalize logic
+  int Close() override;
+
 private:
-    int OpenForCacheFullEntryMode(bool isMemDb);
-    int OpenForCacheEntryIdMode();
+  int OpenForCacheFullEntryMode(bool isMemDb);
+  int OpenForCacheEntryIdMode();
 
-    int MoveToForCacheFullEntryMode(int position) const;
-    int MoveToForCacheEntryIdMode(int position) const;
+  int MoveToForCacheFullEntryMode(int position) const;
+  int MoveToForCacheEntryIdMode(int position) const;
 
-    void CloseForCacheFullEntryMode();
-    void CloseForCacheEntryIdMode();
+  void CloseForCacheFullEntryMode();
+  void CloseForCacheEntryIdMode();
 
-    const Option option_;
+  const Option option_;
 
-    // Common Part Of Two ResultSet Mode.
-    bool isOpen_ = false;
-    int count_ = 0;
-    mutable int position_ = INIT_POSITION; // The position in the overall result
-    mutable std::mutex mutex_;
+  // Common Part Of Two ResultSet Mode.
+  bool isOpen_ = false;
+  int count_ = 0;
+  mutable int position_ = INIT_POSITION; // The position in the overall result
+  mutable std::mutex mutex_;
 
-    // For KeyPrefix Type Or Query Type.
-    const ResultSetType type_ = ResultSetType::KEYPREFIX;
-    Key keyPrefix_;
-    mutable QueryObject queryObj_; // Some QueryObject member function need to call is not a const function(BAD...)
-    // Common Pointer For Use, Not Own it, Not Responsible To Release It.
-    SQLiteSingleVerNaturalStore *kvDB_ = nullptr;
+  // For KeyPrefix Type Or Query Type.
+  const ResultSetType type_ = ResultSetType::KEYPREFIX;
+  Key keyPrefix_;
+  mutable QueryObject queryObj_; // Some QueryObject member function need to
+                                 // call is not a const function(BAD...)
+  // Common Pointer For Use, Not Own it, Not Responsible To Release It.
+  SQLiteSingleVerNaturalStore *kvDB_ = nullptr;
 
-    // Cache Full Entry Mode Using ResultEntriesWindow and IKvDBRawCursor, Own It, Responsible To Release It.
-    ResultEntriesWindow *window_ = nullptr;
-    IKvDBRawCursor *rawCursor_ = nullptr;
+  // Cache Full Entry Mode Using ResultEntriesWindow and IKvDBRawCursor, Own It,
+  // Responsible To Release It.
+  ResultEntriesWindow *window_ = nullptr;
+  IKvDBRawCursor *rawCursor_ = nullptr;
 
-    // Cache EntryId Mode Using StorageExecutor, Own It, Responsible To Release It.
-    SQLiteSingleVerStorageExecutor *handle_ = nullptr;
-    mutable std::vector<int64_t> cachedRowIds_;
-    mutable int cacheStartPosition_ = INIT_POSITION; // The offset of the first cached rowid in all result rowids
+  // Cache EntryId Mode Using StorageExecutor, Own It, Responsible To Release
+  // It.
+  SQLiteSingleVerStorageExecutor *handle_ = nullptr;
+  mutable std::vector<int64_t> cachedRowIds_;
+  mutable int cacheStartPosition_ =
+      INIT_POSITION; // The offset of the first cached rowid in all result
+                     // rowids
 };
 } // namespace DistributedDB
 

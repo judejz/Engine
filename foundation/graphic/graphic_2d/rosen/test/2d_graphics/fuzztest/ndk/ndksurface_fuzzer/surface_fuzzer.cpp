@@ -19,14 +19,13 @@
 #include <cstdint>
 #include <securec.h>
 
-#include "get_object.h"
 #include "EGL/egl.h"
 #include "EGL/eglext.h"
 #include "GLES3/gl32.h"
-
 #include "drawing_canvas.h"
 #include "drawing_gpu_context.h"
 #include "drawing_surface.h"
+#include "get_object.h"
 
 namespace OHOS {
 namespace Rosen {

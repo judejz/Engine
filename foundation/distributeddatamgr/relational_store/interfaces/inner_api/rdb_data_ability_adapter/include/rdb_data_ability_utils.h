@@ -21,10 +21,10 @@
 #include <string>
 #include <vector>
 
-#include "result_set.h"
 #include "data_ability_predicates.h"
 #include "datashare_predicates.h"
 #include "datashare_values_bucket.h"
+#include "result_set.h"
 #include "values_bucket.h"
 
 namespace OHOS {
@@ -40,57 +40,63 @@ namespace RdbDataAbilityAdapter {
  */
 class API_EXPORT RdbDataAbilityUtils {
 public:
-    /**
-     * @brief Use ValuesBucket replace NativeRdb::ValuesBucket namespace.
-     */
-    using ValuesBucket = NativeRdb::ValuesBucket;
+  /**
+   * @brief Use ValuesBucket replace NativeRdb::ValuesBucket namespace.
+   */
+  using ValuesBucket = NativeRdb::ValuesBucket;
 
-    /**
-     * @brief Use DataShareValuesBucket replace DataShare::DataShareValuesBucket namespace.
-     */
-    using DataShareValuesBucket = DataShare::DataShareValuesBucket;
+  /**
+   * @brief Use DataShareValuesBucket replace DataShare::DataShareValuesBucket
+   * namespace.
+   */
+  using DataShareValuesBucket = DataShare::DataShareValuesBucket;
 
-    /**
-     * @brief Use DSResultSet replace DataShare::ResultSet namespace.
-     */
-    using DSResultSet = DataShare::ResultSet;
+  /**
+   * @brief Use DSResultSet replace DataShare::ResultSet namespace.
+   */
+  using DSResultSet = DataShare::ResultSet;
 
-    /**
-     * @brief Use DataSharePredicates replace DataShare::DataSharePredicates namespace.
-     */
-    using DataSharePredicates = DataShare::DataSharePredicates;
+  /**
+   * @brief Use DataSharePredicates replace DataShare::DataSharePredicates
+   * namespace.
+   */
+  using DataSharePredicates = DataShare::DataSharePredicates;
 
-    /**
-     * @brief Use DataAbilityPredicates replace NativeRdb::DataAbilityPredicates namespace.
-     */
-    using DataAbilityPredicates = NativeRdb::DataAbilityPredicates;
+  /**
+   * @brief Use DataAbilityPredicates replace NativeRdb::DataAbilityPredicates
+   * namespace.
+   */
+  using DataAbilityPredicates = NativeRdb::DataAbilityPredicates;
 
-    /**
-     * @brief Use AbsSharedResultSet replace NativeRdb::AbsSharedResultSet namespace.
-     */
-    using AbsSharedResultSet = NativeRdb::AbsSharedResultSet;
+  /**
+   * @brief Use AbsSharedResultSet replace NativeRdb::AbsSharedResultSet
+   * namespace.
+   */
+  using AbsSharedResultSet = NativeRdb::AbsSharedResultSet;
 
-    /**
-     * @brief Convert NativeRdb::ValuesBucket to DataShare::DataShareValuesBucket.
-     */
-    API_EXPORT static DataShareValuesBucket ToDataShareValuesBucket(ValuesBucket valuesBucket);
+  /**
+   * @brief Convert NativeRdb::ValuesBucket to DataShare::DataShareValuesBucket.
+   */
+  API_EXPORT static DataShareValuesBucket
+  ToDataShareValuesBucket(ValuesBucket valuesBucket);
 
-    /**
-     * @brief Convert NativeRdb::DataAbilityPredicates to DataShare::DataSharePredicates.
-     */
-    API_EXPORT static DataSharePredicates ToDataSharePredicates(const DataAbilityPredicates &predicates);
+  /**
+   * @brief Convert NativeRdb::DataAbilityPredicates to
+   * DataShare::DataSharePredicates.
+   */
+  API_EXPORT static DataSharePredicates
+  ToDataSharePredicates(const DataAbilityPredicates &predicates);
 
-    /**
-     * @brief Convert NDataShare::ResultSet to NativeRdb::AbsSharedResultSet.
-     */
-    API_EXPORT static std::shared_ptr<AbsSharedResultSet> ToAbsSharedResultSet(
-        std::shared_ptr<DSResultSet> resultSet);
+  /**
+   * @brief Convert NDataShare::ResultSet to NativeRdb::AbsSharedResultSet.
+   */
+  API_EXPORT static std::shared_ptr<AbsSharedResultSet>
+  ToAbsSharedResultSet(std::shared_ptr<DSResultSet> resultSet);
 
 private:
-    RdbDataAbilityUtils();
-    ~RdbDataAbilityUtils();
+  RdbDataAbilityUtils();
+  ~RdbDataAbilityUtils();
 };
 } // namespace RdbDataAbilityAdapter
 } // namespace OHOS
 #endif // RDB_DATA_ABILITY_UTILS_H
-

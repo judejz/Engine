@@ -23,6 +23,7 @@
 #include "bundle_constants.h"
 #include "bundle_mgr_proxy.h"
 #include "iservice_registry.h"
+#include "net_access_policy_dialog.h"
 #include "net_manager_center.h"
 #include "net_manager_constants.h"
 #include "net_mgr_log_wrapper.h"
@@ -31,12 +32,11 @@
 #include "net_policy_core.h"
 #include "net_policy_file.h"
 #include "net_policy_inner_define.h"
+#include "net_policy_listener.h"
 #include "net_quota_policy.h"
 #include "net_settings.h"
 #include "netmanager_base_permission.h"
 #include "system_ability_definition.h"
-#include "net_policy_listener.h"
-#include "net_access_policy_dialog.h"
 
 #ifdef __LP64__
 const std::string LIB_LOAD_PATH = "/system/lib64/libnet_access_policy_dialog.z.so";
@@ -118,7 +118,8 @@ void NetPolicyService::Init()
             if (!Publish(DelayedSingleton<NetPolicyService>::GetInstance().get())) {
                 NETMGR_LOG_E("Register to sa manager failed");
             }
-        }, ffrt::task_attr().name("FfrtNetPolicyServiceInit"));
+        },
+        ffrt::task_attr().name("FfrtNetPolicyServiceInit"));
 }
 
 int32_t NetPolicyService::SetPolicyByUid(uint32_t uid, uint32_t policy)
@@ -384,7 +385,7 @@ void NetPolicyService::OnRemoveSystemAbility(int32_t systemAbilityId, const std:
 void NetPolicyService::OnNetSysRestart()
 {
     NETMGR_LOG_I("OnNetSysRestart");
-    
+
     if (netPolicyRule_ != nullptr) {
         netPolicyRule_->TransPolicyToRule();
     }

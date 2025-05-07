@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "platform/common/rs_log.h"
 #include "render/rs_particles_drawable.h"
+
+#include "platform/common/rs_log.h"
 #include "render/rs_pixel_map_util.h"
 
 namespace OHOS {

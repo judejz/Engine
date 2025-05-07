@@ -15,7 +15,6 @@
 #ifndef DISTRIBUTEDDB_STORAGE_SINGLE_VER_NATURAL_STORE_TESTCASE_H
 #define DISTRIBUTEDDB_STORAGE_SINGLE_VER_NATURAL_STORE_TESTCASE_H
 
-#include <gtest/gtest.h>
 #include "db_errno.h"
 #include "distributeddb_data_generate_unit_test.h"
 #include "distributeddb_tools_unit_test.h"
@@ -24,136 +23,190 @@
 #include "sqlite_single_ver_natural_store.h"
 #include "sqlite_single_ver_natural_store_connection.h"
 #include "sqlite_utils.h"
+#include <gtest/gtest.h>
 
 struct SyncData {
-    std::vector<uint8_t> hashKey;
-    std::vector<uint8_t> key;
-    std::vector<uint8_t> value;
-    uint64_t timestamp;
-    uint64_t flag;
-    std::string deviceInfo;
+  std::vector<uint8_t> hashKey;
+  std::vector<uint8_t> key;
+  std::vector<uint8_t> value;
+  uint64_t timestamp;
+  uint64_t flag;
+  std::string deviceInfo;
 };
 
 class DistributedDBStorageSingleVerNaturalStoreTestCase final {
 public:
-    DistributedDBStorageSingleVerNaturalStoreTestCase() {};
-    ~DistributedDBStorageSingleVerNaturalStoreTestCase() {};
+  DistributedDBStorageSingleVerNaturalStoreTestCase(){};
+  ~DistributedDBStorageSingleVerNaturalStoreTestCase(){};
 
-    static void GetSyncData001(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void GetSyncData001(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void GetSyncData002(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void GetSyncData002(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void GetSyncData003(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void GetSyncData003(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void GetSyncData004(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void GetSyncData004(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void GetSyncData005(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void GetSyncData005(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void GetSyncData006(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void GetSyncData006(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void PutSyncData001(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void PutSyncData001(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void PutSyncData002(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void PutSyncData002(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void PutSyncData003(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void PutSyncData003(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void PutMetaData001(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void PutMetaData001(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void GetMetaData001(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void GetMetaData001(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void DeleteMetaData001(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void DeleteMetaData001(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void GetCurrentMaxTimestamp001(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void GetCurrentMaxTimestamp001(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void GetCurrentMaxTimestamp002(DistributedDB::SQLiteSingleVerNaturalStore *&store);
+  static void
+  GetCurrentMaxTimestamp002(DistributedDB::SQLiteSingleVerNaturalStore *&store);
 
-    static void LocalDatabaseOperate001(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void LocalDatabaseOperate001(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void LocalDatabaseOperate002(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void LocalDatabaseOperate002(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void LocalDatabaseOperate003(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void LocalDatabaseOperate003(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void SyncDatabaseOperate001(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void SyncDatabaseOperate001(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void SyncDatabaseOperate002(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void SyncDatabaseOperate002(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void SyncDatabaseOperate003(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void SyncDatabaseOperate003(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void SyncDatabaseOperate004(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void SyncDatabaseOperate004(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void SyncDatabaseOperate005(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void SyncDatabaseOperate005(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void SyncDatabaseOperate006(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void SyncDatabaseOperate006(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void ClearRemoteData001(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void ClearRemoteData001(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void DeleteUserKeyValue001(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url);
+  static void DeleteUserKeyValue001(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection,
+      const std::string &url);
 
-    static void MemoryDbDeleteUserKeyValue001(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url);
+  static void MemoryDbDeleteUserKeyValue001(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection,
+      const std::string &url);
 
-    static void DeleteUserKeyValue002(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url);
+  static void DeleteUserKeyValue002(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection,
+      const std::string &url);
 
-    static void DeleteUserKeyValue003(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url);
+  static void DeleteUserKeyValue003(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection,
+      const std::string &url);
 
-    static void DeleteUserKeyValue004(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url);
+  static void DeleteUserKeyValue004(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection,
+      const std::string &url);
 
-    static void MemoryDbDeleteUserKeyValue004(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url);
+  static void MemoryDbDeleteUserKeyValue004(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection,
+      const std::string &url);
 
-    static void DeleteUserKeyValue005(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url);
+  static void DeleteUserKeyValue005(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection,
+      const std::string &url);
 
-    static void MemoryDbDeleteUserKeyValue005(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url);
+  static void MemoryDbDeleteUserKeyValue005(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection,
+      const std::string &url);
 
-    static void DeleteUserKeyValue006(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url);
-    static int GetRawSyncData(const std::string &dbName, const std::string &strSql, std::vector<SyncData> &vecSyncData);
+  static void DeleteUserKeyValue006(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection,
+      const std::string &url);
+  static int GetRawSyncData(const std::string &dbName,
+                            const std::string &strSql,
+                            std::vector<SyncData> &vecSyncData);
 
 private:
-    static bool IsSqlinteExistKey(const std::vector<SyncData> &vecSyncData, const std::vector<uint8_t> &key);
+  static bool IsSqlinteExistKey(const std::vector<SyncData> &vecSyncData,
+                                const std::vector<uint8_t> &key);
 
-    static void TestMetaDataPutAndGet(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-    DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void TestMetaDataPutAndGet(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void TestMetaDataDeleteByPrefixKey(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-        DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
+  static void TestMetaDataDeleteByPrefixKey(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection);
 
-    static void DataBaseCommonPutOperate(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-     DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection, DistributedDB::IOption option);
+  static void DataBaseCommonPutOperate(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection,
+      DistributedDB::IOption option);
 
-    static void DataBaseCommonDeleteOperate(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-    DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection, DistributedDB::IOption option);
+  static void DataBaseCommonDeleteOperate(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection,
+      DistributedDB::IOption option);
 
-    static void DataBaseCommonGetOperate(DistributedDB::SQLiteSingleVerNaturalStore *&store,
-    DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection, DistributedDB::IOption option);
+  static void DataBaseCommonGetOperate(
+      DistributedDB::SQLiteSingleVerNaturalStore *&store,
+      DistributedDB::SQLiteSingleVerNaturalStoreConnection *&connection,
+      DistributedDB::IOption option);
 };
 #endif

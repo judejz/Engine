@@ -19,9 +19,9 @@
 #include <array>
 #include <stdint.h>
 #include <surface.h>
+
 #include "hdi_device.h"
 #include "hdi_layer_info.h"
-
 
 namespace OHOS {
 namespace Rosen {
@@ -42,31 +42,32 @@ public:
     /* output create and set layer info */
     static std::shared_ptr<HdiLayer> CreateHdiLayer(uint32_t screenId);
 
-    bool Init(const LayerInfoPtr &layerInfo);
-    void MergeWithFramebufferFence(const sptr<SyncFence> &fbAcquireFence);
-    void MergeWithLayerFence(const sptr<SyncFence> &layerReleaseFence);
+    bool Init(const LayerInfoPtr& layerInfo);
+    void MergeWithFramebufferFence(const sptr<SyncFence>& fbAcquireFence);
+    void MergeWithLayerFence(const sptr<SyncFence>& layerReleaseFence);
     void UpdateCompositionType(GraphicCompositionType type);
 
     const LayerInfoPtr GetLayerInfo();
     void SetLayerStatus(bool inUsing);
     bool GetLayerStatus() const;
-    void UpdateLayerInfo(const LayerInfoPtr &layerInfo);
+    void UpdateLayerInfo(const LayerInfoPtr& layerInfo);
     int32_t SetHdiLayerInfo();
     uint32_t GetLayerId() const;
     bool RecordPresentTime(int64_t timestamp);
     void RecordMergedPresentTime(int64_t timestamp); // used for uni render layer
-    void Dump(std::string &result);
-    void DumpMergedResult(std::string &result);  // used for uni render layer
+    void Dump(std::string& result);
+    void DumpMergedResult(std::string& result); // used for uni render layer
     void ClearDump();
 
-    void SetReleaseFence(const sptr<SyncFence> &layerReleaseFence);
+    void SetReleaseFence(const sptr<SyncFence>& layerReleaseFence);
     sptr<SyncFence> GetReleaseFence() const;
     void SavePrevLayerInfo();
-    void DumpByName(std::string windowName, std::string &result);
-    void SelectHitchsInfo(std::string windowName, std::string &result);
+    void DumpByName(std::string windowName, std::string& result);
+    void SelectHitchsInfo(std::string windowName, std::string& result);
 
     /* only used for mock tests */
     int32_t SetHdiDeviceMock(HdiDevice* hdiDeviceMock);
+
 private:
     // layer buffer & fence
     class LayerBufferInfo : public RefBase {
@@ -81,7 +82,7 @@ private:
     std::array<FPSInfo, FRAME_RECORDS_NUM> presentTimeRecords_ {};
     uint32_t count_ = 0;
     std::array<int64_t, FRAME_RECORDS_NUM> mergedPresentTimeRecords_ {}; // used for uni render layer
-    uint32_t mergedCount_ = 0; // used for uni render layer
+    uint32_t mergedCount_ = 0;                                           // used for uni render layer
     uint32_t screenId_ = INT_MAX;
     uint32_t layerId_ = INT_MAX;
     bool isInUsing_ = false;
@@ -90,14 +91,14 @@ private:
     LayerInfoPtr layerInfo_ = nullptr;
     LayerInfoPtr prevLayerInfo_ = nullptr;
     GraphicPresentTimestampType supportedPresentTimestamptype_ = GRAPHIC_DISPLAY_PTS_UNSUPPORTED;
-    HdiDevice *device_ = nullptr;
+    HdiDevice* device_ = nullptr;
     bool doLayerInfoCompare_ = false;
 
     std::vector<uint32_t> bufferCache_;
     uint32_t bufferCacheCountMax_ = 0;
     mutable std::mutex mutex_;
 
-    int32_t CreateLayer(const LayerInfoPtr &layerInfo);
+    int32_t CreateLayer(const LayerInfoPtr& layerInfo);
     void CloseLayer();
     int32_t SetLayerAlpha();
     int32_t SetLayerSize();
@@ -115,7 +116,7 @@ private:
     int32_t SetLayerColorDataSpace();
     int32_t SetLayerMetaData();
     int32_t SetLayerMetaDataSet();
-    sptr<SyncFence> Merge(const sptr<SyncFence> &fence1, const sptr<SyncFence> &fence2);
+    sptr<SyncFence> Merge(const sptr<SyncFence>& fence1, const sptr<SyncFence>& fence2);
     int32_t SetLayerTunnelHandle();
     int32_t SetLayerPresentTimestamp();
     int32_t InitDevice();
@@ -123,8 +124,7 @@ private:
     bool IsSameLayerMetaDataSet();
     inline void CheckRet(int32_t ret, const char* func);
     int32_t SetLayerMaskInfo();
-    bool CheckAndUpdateLayerBufferCahce(uint32_t sequence, uint32_t& index,
-                                        std::vector<uint32_t>& deletingList);
+    bool CheckAndUpdateLayerBufferCahce(uint32_t sequence, uint32_t& index, std::vector<uint32_t>& deletingList);
 
     int32_t SetPerFrameParameters();
     int32_t SetPerFrameParameterDisplayNit();

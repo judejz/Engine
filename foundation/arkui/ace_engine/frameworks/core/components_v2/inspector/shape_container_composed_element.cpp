@@ -46,7 +46,7 @@ const std::unordered_map<std::string, JsonFuncType> CREATE_JSON_JSON_VALUE_MAP {
     { "mesh", [](const ShapeContainerComposedElement& inspector) { return inspector.GetMesh(); } },
 };
 
-}
+} // namespace
 
 std::string ShapeContainerComposedElement::LineCapStyleToString(LineCapStyle lineCapStyle)
 {

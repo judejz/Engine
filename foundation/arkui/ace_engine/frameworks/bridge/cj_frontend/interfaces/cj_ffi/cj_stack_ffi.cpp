@@ -23,21 +23,13 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 namespace {
-const std::array<Alignment, 9> ALIGNMENT_ARR {Alignment::TOP_LEFT, Alignment::TOP_CENTER, Alignment::TOP_RIGHT,
+const std::array<Alignment, 9> ALIGNMENT_ARR { Alignment::TOP_LEFT, Alignment::TOP_CENTER, Alignment::TOP_RIGHT,
     Alignment::CENTER_LEFT, Alignment::CENTER, Alignment::CENTER_RIGHT, Alignment::BOTTOM_LEFT,
     Alignment::BOTTOM_CENTER, Alignment::BOTTOM_RIGHT };
-const std::vector<StackFit> STACK_FITS = {
-    StackFit::KEEP,
-    StackFit::STRETCH,
-    StackFit::INHERIT,
-    StackFit::FIRST_CHILD
-};
-const std::vector<Overflow> OVERFLOWS = {
-    Overflow::CLIP,
-    Overflow::OBSERVABLE,
-    Overflow::SCROLL,
-    Overflow::FORCE_CLIP
-};
+const std::vector<StackFit> STACK_FITS = { StackFit::KEEP, StackFit::STRETCH, StackFit::INHERIT,
+    StackFit::FIRST_CHILD };
+const std::vector<Overflow> OVERFLOWS = { Overflow::CLIP, Overflow::OBSERVABLE, Overflow::SCROLL,
+    Overflow::FORCE_CLIP };
 } // namespace
 
 extern "C" {

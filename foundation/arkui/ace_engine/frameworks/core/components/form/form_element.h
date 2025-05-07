@@ -16,11 +16,11 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_FORM_FORM_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_FORM_FORM_ELEMENT_H
 
-#include "core/pipeline/base/render_element.h"
 #include "core/components/form/form_component.h"
-#include "core/components/form/sub_container.h"
 #include "core/components/form/resource/form_manager_delegate.h"
+#include "core/components/form/sub_container.h"
 #include "core/pipeline/base/composed_element.h"
+#include "core/pipeline/base/render_element.h"
 
 namespace OHOS::Ace {
 
@@ -34,7 +34,7 @@ public:
     ~FormElement() override;
 
     void Prepare(const WeakPtr<Element>& parent) override;
-    void Update()  override;
+    void Update() override;
     void PerformBuild() override;
 
     RefPtr<RenderNode> CreateRenderNode() override;

@@ -49,8 +49,8 @@ RSSymbolLayers HMSymbolRun::GetSymbolLayers(const uint16_t& glyphId, const HMSym
     return symbolInfo;
 }
 
-void HMSymbolRun::SetSymbolRenderColor(const RSSymbolRenderingStrategy& renderMode, const std::vector<RSSColor>& colors,
-    RSSymbolLayers& symbolInfo)
+void HMSymbolRun::SetSymbolRenderColor(
+    const RSSymbolRenderingStrategy& renderMode, const std::vector<RSSColor>& colors, RSSymbolLayers& symbolInfo)
 {
     if (colors.empty()) {
         return;
@@ -82,8 +82,8 @@ void HMSymbolRun::SetSymbolRenderColor(const RSSymbolRenderingStrategy& renderMo
     }
 }
 
-void HMSymbolRun::DrawSymbol(TexgineCanvas &canvas, const std::shared_ptr<TexgineTextBlob> &blob,
-    const std::pair<double, double>& offset, const TexginePaint &paint, const TextStyle &style)
+void HMSymbolRun::DrawSymbol(TexgineCanvas& canvas, const std::shared_ptr<TexgineTextBlob>& blob,
+    const std::pair<double, double>& offset, const TexginePaint& paint, const TextStyle& style)
 {
     if (blob == nullptr) {
         return;
@@ -100,7 +100,7 @@ void HMSymbolRun::DrawSymbol(TexgineCanvas &canvas, const std::shared_ptr<Texgin
         }
         symbolData.path_ = path;
         symbolData.symbolId = symbolId_; // symbolspan Id in paragraph
-        RSPoint offsetLocal = RSPoint{ offset.first, offset.second };
+        RSPoint offsetLocal = RSPoint { offset.first, offset.second };
         RSEffectStrategy symbolEffect = style.symbol.GetEffectStrategy();
         uint32_t symbolId = static_cast<uint32_t>(glyphId);
         if (symbolEffect > 1) { // 1 > has animation
@@ -118,7 +118,7 @@ void HMSymbolRun::DrawSymbol(TexgineCanvas &canvas, const std::shared_ptr<Texgin
 }
 
 bool HMSymbolRun::SymbolAnimation(const RSHMSymbolData symbol, const uint32_t glyohId,
-        const std::pair<double, double> offset, const RSEffectStrategy effectMode)
+    const std::pair<double, double> offset, const RSEffectStrategy effectMode)
 {
     if (effectMode == RSEffectStrategy::NONE) {
         return false;
@@ -139,8 +139,8 @@ bool HMSymbolRun::SymbolAnimation(const RSHMSymbolData symbol, const uint32_t gl
     return true;
 }
 
-void HMSymbolRun::ClearSymbolAnimation(const RSHMSymbolData symbol, const uint32_t glyohId,
-        const std::pair<double, double> offset)
+void HMSymbolRun::ClearSymbolAnimation(
+    const RSHMSymbolData symbol, const uint32_t glyohId, const std::pair<double, double> offset)
 {
     auto effectMode = RSEffectStrategy::NONE;
     RSAnimationSetting animationSetting;
@@ -151,16 +151,16 @@ void HMSymbolRun::ClearSymbolAnimation(const RSHMSymbolData symbol, const uint32
     symbolNode.ClearAnimation();
 }
 
-bool HMSymbolRun::GetAnimationGroups(const uint16_t glyohId, const RSEffectStrategy effectStrategy,
-    RSAnimationSetting& animationOut)
+bool HMSymbolRun::GetAnimationGroups(
+    const uint16_t glyohId, const RSEffectStrategy effectStrategy, RSAnimationSetting& animationOut)
 {
     auto symbolInfoOrigin = RSHmSymbolConfig_OHOS::GetSymbolLayersGroups(glyohId);
     std::vector<RSAnimationSetting> animationSettings = symbolInfoOrigin.animationSettings;
-    RSAnimationType animationType =  static_cast<RSAnimationType>(effectStrategy);
+    RSAnimationType animationType = static_cast<RSAnimationType>(effectStrategy);
 
     for (size_t i = 0; i < animationSettings.size(); i++) {
         if (std::find(animationSettings[i].animationTypes.begin(), animationSettings[i].animationTypes.end(),
-            animationType) == animationSettings[i].animationTypes.end()) {
+                animationType) == animationSettings[i].animationTypes.end()) {
             continue;
         }
         if (animationSettings[i].groupSettings.size() > 0) {

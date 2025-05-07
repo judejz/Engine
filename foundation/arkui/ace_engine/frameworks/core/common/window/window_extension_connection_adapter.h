@@ -18,10 +18,10 @@
 
 #include <string>
 
+#include "base/geometry/rect.h"
 #include "base/memory/referenced.h"
 #include "base/thread/task_executor.h"
-#include "base/geometry/rect.h"
-#include  "core/components_ng/base/frame_node.h"
+#include "core/components_ng/base/frame_node.h"
 #include "core/pipeline/base/render_node.h"
 
 namespace OHOS::Ace {

@@ -22,15 +22,15 @@
 #include "curl/curl.h"
 #include "hilog/log.h"
 
-#define HTTP_REQUEST_INFO(...)                            \
-    do {                                                  \
-        HILOG_INFO(LOG_APP, "[HTTP][INFO] " __VA_ARGS__); \
-    } while (0)
+#define HTTP_REQUEST_INFO(...)                                                 \
+  do {                                                                         \
+    HILOG_INFO(LOG_APP, "[HTTP][INFO] " __VA_ARGS__);                          \
+  } while (0)
 
-#define HTTP_REQUEST_ERROR(...)                             \
-    do {                                                    \
-        HILOG_ERROR(LOG_APP, "[HTTP][ERROR] " __VA_ARGS__); \
-    } while (0)
+#define HTTP_REQUEST_ERROR(...)                                                \
+  do {                                                                         \
+    HILOG_ERROR(LOG_APP, "[HTTP][ERROR] " __VA_ARGS__);                        \
+  } while (0)
 
 namespace OHOS {
 namespace ACELite {
@@ -43,7 +43,8 @@ bool MethodForGet(const std::string &method);
 
 bool MethodForPost(const std::string &method);
 
-std::string MakeUrl(const std::string &url, std::string param, const std::string &extraParam);
+std::string MakeUrl(const std::string &url, std::string param,
+                    const std::string &extraParam);
 
 bool EncodeUrlParam(CURL *curl, std::string &url);
 } // namespace ACELite

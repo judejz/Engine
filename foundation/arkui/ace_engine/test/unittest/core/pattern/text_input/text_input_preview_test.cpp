@@ -80,9 +80,7 @@ HWTEST_F(TextInputPreviewText, CheckPasswordAreaState, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetShowPasswordText(true);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetShowPasswordText(true); });
     GetFocus();
 
     pattern_->CheckPasswordAreaState();
@@ -290,7 +288,7 @@ HWTEST_F(TextInputPreviewText, OnObscuredChanged, TestSize.Level1)
     /**
      * @tc.steps: step2. Set textObscured_  true;
      */
-    pattern_->textObscured_  = true;
+    pattern_->textObscured_ = true;
     pattern_->OnObscuredChanged(false);
 }
 } // namespace OHOS::Ace::NG

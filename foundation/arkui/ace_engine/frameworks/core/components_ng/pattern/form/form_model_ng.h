@@ -49,8 +49,7 @@ public:
     static void SetDimension(FrameNode* frameNode, int32_t value);
     static void SetModuleName(FrameNode* frameNode, const std::string& value);
     static void SetSize(FrameNode* frameNode, const Dimension& width, const Dimension& height);
-    int32_t RequestPublishFormWithSnapshot(const AAFwk::Want& want,
-        const std::string& formBindingDataStr,
+    int32_t RequestPublishFormWithSnapshot(const AAFwk::Want& want, const std::string& formBindingDataStr,
         std::function<void(int32_t, int64_t&, std::string&)> numCallBack) override;
 };
 } // namespace OHOS::Ace::NG

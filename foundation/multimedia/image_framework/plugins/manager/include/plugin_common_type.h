@@ -16,17 +16,17 @@
 #ifndef PLUGIN_COMMON_TYPE_H
 #define PLUGIN_COMMON_TYPE_H
 
+#include "attr_data.h"
 #include <map>
 #include <string>
-#include "attr_data.h"
 
 namespace OHOS {
 namespace MultimediaPlugin {
 struct ClassInfo {
-    std::string packageName;
-    std::string className;
-    uint16_t priority;
-    std::map<std::string, AttrData> capabilities;
+  std::string packageName;
+  std::string className;
+  uint16_t priority;
+  std::map<std::string, AttrData> capabilities;
 };
 
 constexpr uint32_t UINT16_MAX_VALUE = 0xFFFFUL;

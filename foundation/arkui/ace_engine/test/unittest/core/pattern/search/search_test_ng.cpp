@@ -14,6 +14,7 @@
  */
 
 #include "search_base.h"
+
 #include "core/components_ng/pattern/search/search_node.h"
 
 namespace OHOS::Ace::NG {
@@ -1775,7 +1776,6 @@ HWTEST_F(SearchTestNg, testSelectionMenuHidden001, TestSize.Level1)
     EXPECT_EQ(textFieldLayoutProperty->GetSelectionMenuHidden(), true);
 }
 
-
 /**
  * @tc.name: testEnableKeyboardOnFocus001
  * @tc.desc: test search EnableKeyboardOnFocus
@@ -1933,8 +1933,8 @@ HWTEST_F(SearchTestNg, SetTextAlign002, TestSize.Level1)
     ASSERT_NE(textFieldChild, nullptr);
     auto textFieldLayoutProperty = textFieldChild->GetLayoutProperty<TextFieldLayoutProperty>();
     ASSERT_NE(textFieldLayoutProperty, nullptr);
-    TextAlign textAligns[] = {TextAlign::CENTER, TextAlign::JUSTIFY, TextAlign::START, TextAlign::END};
-    TextDirection textDirectoins[] = {TextDirection::LTR, TextDirection::RTL, TextDirection::AUTO};
+    TextAlign textAligns[] = { TextAlign::CENTER, TextAlign::JUSTIFY, TextAlign::START, TextAlign::END };
+    TextDirection textDirectoins[] = { TextDirection::LTR, TextDirection::RTL, TextDirection::AUTO };
     for (auto textAlign : textAligns) {
         for (auto textDirection : textDirectoins) {
             textFieldLayoutProperty->UpdateTextAlign(textAlign);

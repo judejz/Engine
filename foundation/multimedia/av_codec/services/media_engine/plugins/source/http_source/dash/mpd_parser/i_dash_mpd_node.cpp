@@ -14,90 +14,90 @@
  */
 
 #include "i_dash_mpd_node.h"
-#include "dash_mpd_node.h"
-#include "dash_period_node.h"
 #include "dash_adpt_set_node.h"
 #include "dash_content_comp_node.h"
+#include "dash_descriptor_node.h"
+#include "dash_mpd_node.h"
+#include "dash_mult_seg_base_node.h"
+#include "dash_period_node.h"
 #include "dash_representation_node.h"
 #include "dash_seg_base_node.h"
-#include "dash_mult_seg_base_node.h"
 #include "dash_seg_list_node.h"
 #include "dash_seg_template_node.h"
-#include "dash_url_type_node.h"
 #include "dash_seg_tmline_node.h"
-#include "dash_descriptor_node.h"
 #include "dash_seg_url_node.h"
+#include "dash_url_type_node.h"
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
 // ISO/IEC 23009-1 define MPD node
-IDashMpdNode *IDashMpdNode::CreateNode(const std::string &nodeName)
-{
-    if (nodeName == "MPD") {
-        return new DashMpdNode();
-    }
+IDashMpdNode *IDashMpdNode::CreateNode(const std::string &nodeName) {
+  if (nodeName == "MPD") {
+    return new DashMpdNode();
+  }
 
-    if (nodeName == "Period") {
-        return new DashPeriodNode();
-    }
+  if (nodeName == "Period") {
+    return new DashPeriodNode();
+  }
 
-    if (nodeName == "AdaptationSet") {
-        return new DashAdptSetNode();
-    }
+  if (nodeName == "AdaptationSet") {
+    return new DashAdptSetNode();
+  }
 
-    if (nodeName == "ContentComponent") {
-        return new DashContentCompNode();
-    }
+  if (nodeName == "ContentComponent") {
+    return new DashContentCompNode();
+  }
 
-    if (nodeName == "Representation") {
-        return new DashRepresentationNode();
-    }
+  if (nodeName == "Representation") {
+    return new DashRepresentationNode();
+  }
 
-    if (nodeName == "SegmentBase") {
-        return new DashSegBaseNode();
-    }
+  if (nodeName == "SegmentBase") {
+    return new DashSegBaseNode();
+  }
 
-    if (nodeName == "MultipleSegmentBase") {
-        return new DashMultSegBaseNode();
-    }
+  if (nodeName == "MultipleSegmentBase") {
+    return new DashMultSegBaseNode();
+  }
 
-    if (nodeName == "SegmentList") {
-        return new DashSegListNode();
-    }
+  if (nodeName == "SegmentList") {
+    return new DashSegListNode();
+  }
 
-    if (nodeName == "SegmentTemplate") {
-        return new DashSegTemplateNode();
-    }
+  if (nodeName == "SegmentTemplate") {
+    return new DashSegTemplateNode();
+  }
 
-    if (nodeName == "Initialization" || nodeName == "RepresentationIndex" || nodeName == "BitstreamSwitching") {
-        return new DashUrlTypeNode();
-    }
+  if (nodeName == "Initialization" || nodeName == "RepresentationIndex" ||
+      nodeName == "BitstreamSwitching") {
+    return new DashUrlTypeNode();
+  }
 
-    if (nodeName == "SegmentTimeline") {
-        return new DashSegTmlineNode();
-    }
+  if (nodeName == "SegmentTimeline") {
+    return new DashSegTmlineNode();
+  }
 
-    if (nodeName == "ContentProtection" || nodeName == "Role" || nodeName == "EssentialProperty" ||
-        nodeName == "AudioChannelConfiguration") {
-        return new DashDescriptorNode();
-    }
+  if (nodeName == "ContentProtection" || nodeName == "Role" ||
+      nodeName == "EssentialProperty" ||
+      nodeName == "AudioChannelConfiguration") {
+    return new DashDescriptorNode();
+  }
 
-    if (nodeName == "SegmentURL") {
-        return new DashSegUrlNode();
-    }
+  if (nodeName == "SegmentURL") {
+    return new DashSegUrlNode();
+  }
 
-    return nullptr;
+  return nullptr;
 }
 
-void IDashMpdNode::DestroyNode(IDashMpdNode *node)
-{
-    if (node != nullptr) {
-        delete node;
-    }
+void IDashMpdNode::DestroyNode(IDashMpdNode *node) {
+  if (node != nullptr) {
+    delete node;
+  }
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

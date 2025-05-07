@@ -16,9 +16,9 @@
 #ifndef AV_CODEC_AUDIO_RESAMPLE_H
 #define AV_CODEC_AUDIO_RESAMPLE_H
 
-#include <vector>
-#include <memory>
 #include "avcodec_errors.h"
+#include <memory>
+#include <vector>
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -30,27 +30,28 @@ extern "C" {
 namespace OHOS {
 namespace MediaAVCodec {
 struct ResamplePara {
-    uint32_t channels {2}; // 2: STEREO
-    int32_t sampleRate {0};
-    int32_t bitsPerSample {0};
-    AVChannelLayout channelLayout;
-    AVSampleFormat srcFmt {AV_SAMPLE_FMT_NONE};
-    int32_t destSamplesPerFrame {0};
-    AVSampleFormat destFmt {AV_SAMPLE_FMT_S16};
+  uint32_t channels{2}; // 2: STEREO
+  int32_t sampleRate{0};
+  int32_t bitsPerSample{0};
+  AVChannelLayout channelLayout;
+  AVSampleFormat srcFmt{AV_SAMPLE_FMT_NONE};
+  int32_t destSamplesPerFrame{0};
+  AVSampleFormat destFmt{AV_SAMPLE_FMT_S16};
 };
 
 class AudioResample {
 public:
-    int32_t Init(const ResamplePara& resamplePara);
-    int32_t Convert(const uint8_t* srcBuffer, const size_t srcLength, uint8_t*& destBuffer, size_t& destLength);
-    int32_t InitSwrContext(const ResamplePara& resamplePara);
-    int32_t ConvertFrame(AVFrame *outputFrame, const AVFrame *inputFrame);
+  int32_t Init(const ResamplePara &resamplePara);
+  int32_t Convert(const uint8_t *srcBuffer, const size_t srcLength,
+                  uint8_t *&destBuffer, size_t &destLength);
+  int32_t InitSwrContext(const ResamplePara &resamplePara);
+  int32_t ConvertFrame(AVFrame *outputFrame, const AVFrame *inputFrame);
 
 private:
-    ResamplePara resamplePara_ {};
-    std::vector<uint8_t> resampleCache_ {};
-    std::vector<uint8_t*> resampleChannelAddr_ {};
-    std::shared_ptr<SwrContext> swrCtx_ {nullptr};
+  ResamplePara resamplePara_{};
+  std::vector<uint8_t> resampleCache_{};
+  std::vector<uint8_t *> resampleChannelAddr_{};
+  std::shared_ptr<SwrContext> swrCtx_{nullptr};
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

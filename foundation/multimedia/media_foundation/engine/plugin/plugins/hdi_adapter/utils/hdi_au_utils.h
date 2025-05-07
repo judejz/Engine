@@ -16,24 +16,30 @@
 #ifndef HISTREAMER_HDI_ADAPTER_AU_UTILS_H
 #define HISTREAMER_HDI_ADAPTER_AU_UTILS_H
 
-#include <vector>
 #include "audio_types.h"
 #include "plugin/common/plugin_audio_tags.h"
+#include <vector>
 
 namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace HosLite {
-bool PluginAuFormat2HdiAttrs(OHOS::Media::Plugin::AudioSampleFormat pFormat, AudioSampleAttributes& attrs);
-bool HdiAuFormat2PluginFormat(::AudioSampleFormat hdiAudioFormat, OHOS::Media::Plugin::AudioSampleFormat& pluginFormat);
-bool HdiAttrs2PluginAuFormat(AudioSampleAttributes attrs, OHOS::Media::Plugin::AudioSampleFormat& pFormat);
+bool PluginAuFormat2HdiAttrs(OHOS::Media::Plugin::AudioSampleFormat pFormat,
+                             AudioSampleAttributes &attrs);
+bool HdiAuFormat2PluginFormat(
+    ::AudioSampleFormat hdiAudioFormat,
+    OHOS::Media::Plugin::AudioSampleFormat &pluginFormat);
+bool HdiAttrs2PluginAuFormat(AudioSampleAttributes attrs,
+                             OHOS::Media::Plugin::AudioSampleFormat &pFormat);
 
-bool PluginSampleRate2HdiRate(uint32_t pRate, AudioSampleRatesMask& mask);
+bool PluginSampleRate2HdiRate(uint32_t pRate, AudioSampleRatesMask &mask);
 std::vector<uint32_t> HdiSampleRatesMask2PluginRates(uint32_t mask);
-bool HdiRate2PluginSampleRate(AudioSampleRatesMask mask, uint32_t& pRate);
+bool HdiRate2PluginSampleRate(AudioSampleRatesMask mask, uint32_t &pRate);
 
-bool PluginChannelLayout2HdiMask(OHOS::Media::Plugin::AudioChannelLayout layout, AudioChannelMask& mask);
-bool HdiMask2PluginChannelLayout(AudioChannelMask mask, OHOS::Media::Plugin::AudioChannelLayout& layout);
+bool PluginChannelLayout2HdiMask(OHOS::Media::Plugin::AudioChannelLayout layout,
+                                 AudioChannelMask &mask);
+bool HdiMask2PluginChannelLayout(
+    AudioChannelMask mask, OHOS::Media::Plugin::AudioChannelLayout &layout);
 
 int32_t GetPcmBytes(::AudioFormat format);
 } // namespace HosLite

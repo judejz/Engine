@@ -18,8 +18,8 @@
 
 #include <list>
 #include <unordered_map>
-#include "image/image.h"
 
+#include "image/image.h"
 #include "memory/rs_dfx_string.h"
 #include "memory/rs_memory_track.h"
 
@@ -51,6 +51,7 @@ public:
     bool CheckUniqueIdIsEmpty();
     void CollectUniqueId(uint64_t uniqueId);
     void ReleaseUniqueIdList();
+
 private:
     RSImageCache(const RSImageCache&) = delete;
     RSImageCache(const RSImageCache&&) = delete;

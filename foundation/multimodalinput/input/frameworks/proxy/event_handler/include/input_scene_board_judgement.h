@@ -22,12 +22,14 @@ namespace OHOS {
 namespace MMI {
 class MMISceneBoardJudgement final {
 public:
-    static bool IsSceneBoardEnabled();
-    static bool IsResampleEnabled();
+  static bool IsSceneBoardEnabled();
+  static bool IsResampleEnabled();
+
 private:
-    // Dealing with Windows type end of line "\r\n".
-    static std::ifstream& SafeGetLine(std::ifstream& configFile, std::string& line);
-    static void InitWithConfigFile(const char* filePath, bool& enabled);
+  // Dealing with Windows type end of line "\r\n".
+  static std::ifstream &SafeGetLine(std::ifstream &configFile,
+                                    std::string &line);
+  static void InitWithConfigFile(const char *filePath, bool &enabled);
 };
 } // namespace MMI
 } // namespace OHOS

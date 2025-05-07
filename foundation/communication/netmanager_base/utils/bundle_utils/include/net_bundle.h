@@ -16,8 +16,8 @@
 #ifndef NET_BUNDLE__H
 #define NET_BUNDLE__H
 
-#include <string>
 #include <optional>
+#include <string>
 
 namespace OHOS {
 namespace NetManagerStandard {

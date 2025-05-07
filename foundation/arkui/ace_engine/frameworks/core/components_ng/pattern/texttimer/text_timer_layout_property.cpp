@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/pattern/texttimer/text_timer_layout_property.h"
+
+#include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/pattern/texttimer/text_timer_pattern.h"
 #include "core/components_v2/inspector/utils.h"
 
@@ -77,12 +78,12 @@ void TextTimerLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, cons
     json->PutExtAttr("count", std::to_string(propInputCount_.value_or(DEFAULT_COUNT)).c_str(), filter);
     json->PutExtAttr("fontSize", GetFontSize().value_or(Dimension()).ToString().c_str(), filter);
     json->PutExtAttr("fontColor", GetTextColor().value_or(Color::BLACK).ColorToString().c_str(), filter);
-    json->PutExtAttr("fontWeight",
-        V2::ConvertWrapFontWeightToStirng(GetFontWeight().value_or(FontWeight::NORMAL)).c_str(), filter);
+    json->PutExtAttr(
+        "fontWeight", V2::ConvertWrapFontWeightToStirng(GetFontWeight().value_or(FontWeight::NORMAL)).c_str(), filter);
     json->PutExtAttr("fontStyle",
         V2::ConvertWrapFontStyleToStirng(GetItalicFontStyle().value_or(Ace::FontStyle::NORMAL)).c_str(), filter);
-    json->PutExtAttr("fontFamily",
-        ConvertFontFamily(GetFontFamily().value_or(std::vector<std::string>())).c_str(), filter);
+    json->PutExtAttr(
+        "fontFamily", ConvertFontFamily(GetFontFamily().value_or(std::vector<std::string>())).c_str(), filter);
 
     auto shadow = GetTextShadow().value_or(std::vector<Shadow> { Shadow() });
     // Determines if there are multiple textShadows

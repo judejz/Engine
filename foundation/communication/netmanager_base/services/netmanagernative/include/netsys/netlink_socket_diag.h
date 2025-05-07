@@ -16,22 +16,22 @@
 #ifndef INCLUDE_NETLINK_SOCK_DIAG_H
 #define INCLUDE_NETLINK_SOCK_DIAG_H
 
+#include <linux/inet_diag.h>
 #include <linux/netlink.h>
 #include <linux/sock_diag.h>
-#include <linux/inet_diag.h>
 #include <netinet/in.h>
-#include <sys/socket.h>
 #include <string>
+#include <sys/socket.h>
 #include <unistd.h>
 
 namespace OHOS {
 namespace nmd {
 namespace {
-    enum class SocketDestroyType {
-        DESTROY_DEFAULT_CELLULAR,
-        DESTROY_SPECIAL_CELLULAR,
-        DESTROY_DEFAULT,
-    };
+enum class SocketDestroyType {
+    DESTROY_DEFAULT_CELLULAR,
+    DESTROY_SPECIAL_CELLULAR,
+    DESTROY_DEFAULT,
+};
 }
 class NetLinkSocketDiag final {
 public:

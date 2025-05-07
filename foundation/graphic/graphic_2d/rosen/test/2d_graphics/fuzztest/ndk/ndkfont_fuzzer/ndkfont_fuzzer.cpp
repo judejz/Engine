@@ -18,12 +18,11 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "drawing_font.h"
+#include "drawing_typeface.h"
 #include "get_object.h"
 #include "rosen_text/typography.h"
 #include "rosen_text/typography_create.h"
-
-#include "drawing_font.h"
-#include "drawing_typeface.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -125,11 +124,11 @@ void NativeDrawingFontTest003(const uint8_t* data, size_t size)
         str[i] = GetObject<char>();
     }
     uint32_t encoding = GetObject<uint32_t>();
-    OH_Drawing_FontCountText(nullptr, str, str_size,
-        static_cast<OH_Drawing_TextEncoding>(encoding % TEXTENCODING_SIZE));
+    OH_Drawing_FontCountText(
+        nullptr, str, str_size, static_cast<OH_Drawing_TextEncoding>(encoding % TEXTENCODING_SIZE));
     OH_Drawing_FontCountText(font, str, str_size, static_cast<OH_Drawing_TextEncoding>(encoding % TEXTENCODING_SIZE));
     if (str != nullptr) {
-        delete [] str;
+        delete[] str;
         str = nullptr;
     }
     OH_Drawing_FontDestroy(font);
@@ -195,12 +194,10 @@ void NativeDrawingFontTest005(const uint8_t* data, size_t size)
     }
     str[count - 1] = '\0';
     uint32_t encoding = GetObject<uint32_t>();
-    OH_Drawing_FontCountText(nullptr, str, count,
-        static_cast<OH_Drawing_TextEncoding>(encoding % TEXTENCODING_SIZE));
-    OH_Drawing_FontCountText(font, str, count,
-        static_cast<OH_Drawing_TextEncoding>(encoding % TEXTENCODING_SIZE));
+    OH_Drawing_FontCountText(nullptr, str, count, static_cast<OH_Drawing_TextEncoding>(encoding % TEXTENCODING_SIZE));
+    OH_Drawing_FontCountText(font, str, count, static_cast<OH_Drawing_TextEncoding>(encoding % TEXTENCODING_SIZE));
     if (str != nullptr) {
-        delete [] str;
+        delete[] str;
         str = nullptr;
     }
     OH_Drawing_FontDestroy(font);
@@ -234,7 +231,7 @@ void NativeDrawingFontTest006(const uint8_t* data, size_t size)
     OH_Drawing_FontMeasureText(nullptr, str, strlen(str), TEXT_ENCODING_UTF8, nullptr, &textWidth);
 
     if (str != nullptr) {
-        delete [] str;
+        delete[] str;
         str = nullptr;
     }
     OH_Drawing_FontDestroy(font);

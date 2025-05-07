@@ -317,15 +317,13 @@ void NGGestureRecognizer::Transform(PointF& localPointF, const WeakPtr<FrameNode
 
     std::function<Matrix4()> getLocalMatrix;
     if (isRealTime) {
-        getLocalMatrix = [&host]()->Matrix4 {
+        getLocalMatrix = [&host]() -> Matrix4 {
             auto context = host->GetRenderContext();
             CHECK_NULL_RETURN(context, Matrix4::CreateIdentity());
             return context->GetLocalTransformMatrix();
         };
     } else {
-        getLocalMatrix = [&host]()->Matrix4 {
-            return host->GetLocalMatrix();
-        };
+        getLocalMatrix = [&host]() -> Matrix4 { return host->GetLocalMatrix(); };
     }
 
     while (host) {
@@ -422,15 +420,12 @@ void NGGestureRecognizer::AddGestureProcedure(const std::string& procedure) cons
     CHECK_NULL_VOID(context);
     auto eventMgr = context->GetEventManager();
     CHECK_NULL_VOID(eventMgr);
-    eventMgr->GetEventTreeRecord().AddGestureProcedure(
-        reinterpret_cast<uintptr_t>(this),
-        procedure,
-        TransRefereeState(this->GetRefereeState()),
-        TransGestureDisposal(this->GetGestureDisposal()));
+    eventMgr->GetEventTreeRecord().AddGestureProcedure(reinterpret_cast<uintptr_t>(this), procedure,
+        TransRefereeState(this->GetRefereeState()), TransGestureDisposal(this->GetGestureDisposal()));
 }
 
-void NGGestureRecognizer::AddGestureProcedure(const TouchEvent& point,
-    const RefPtr<NGGestureRecognizer>& recognizer) const
+void NGGestureRecognizer::AddGestureProcedure(
+    const TouchEvent& point, const RefPtr<NGGestureRecognizer>& recognizer) const
 {
     if (!recognizer) {
         return;
@@ -439,11 +434,8 @@ void NGGestureRecognizer::AddGestureProcedure(const TouchEvent& point,
     CHECK_NULL_VOID(context);
     auto eventMgr = context->GetEventManager();
     CHECK_NULL_VOID(eventMgr);
-    eventMgr->GetEventTreeRecord().AddGestureProcedure(
-        reinterpret_cast<uintptr_t>(AceType::RawPtr(recognizer)),
-        point,
-        TransRefereeState(recognizer->GetRefereeState()),
-        TransGestureDisposal(recognizer->GetGestureDisposal()));
+    eventMgr->GetEventTreeRecord().AddGestureProcedure(reinterpret_cast<uintptr_t>(AceType::RawPtr(recognizer)), point,
+        TransRefereeState(recognizer->GetRefereeState()), TransGestureDisposal(recognizer->GetGestureDisposal()));
 }
 
 bool NGGestureRecognizer::SetGestureGroup(const WeakPtr<NGGestureRecognizer>& gestureGroup)
@@ -476,20 +468,17 @@ bool NGGestureRecognizer::IsInAttachedNode(const TouchEvent& event, bool isRealT
     CHECK_NULL_RETURN(host, true);
     auto id = host->GetInspectorIdValue("");
     isChildTouchTestResult = std::any_of(event.childTouchTestList.begin(), event.childTouchTestList.end(),
-        [id](const std::string& inspectorId) {
-            return inspectorId == id;
-        });
+        [id](const std::string& inspectorId) { return inspectorId == id; });
     if (isChildTouchTestResult) {
         return true;
     }
 
     PointF localPoint(event.x, event.y);
     if (isRealTime) {
-        NGGestureRecognizer::Transform(localPoint, frameNode, !isPostEventResult_,
-            isPostEventResult_, event.postEventNodeId);
+        NGGestureRecognizer::Transform(
+            localPoint, frameNode, !isPostEventResult_, isPostEventResult_, event.postEventNodeId);
     } else {
-        NGGestureRecognizer::Transform(localPoint, frameNode, false,
-            isPostEventResult_, event.postEventNodeId);
+        NGGestureRecognizer::Transform(localPoint, frameNode, false, isPostEventResult_, event.postEventNodeId);
     }
     auto renderContext = host->GetRenderContext();
     CHECK_NULL_RETURN(renderContext, false);
@@ -521,9 +510,8 @@ bool NGGestureRecognizer::AboutToAddCurrentFingers(int32_t touchId)
     if (fingersId_.find(touchId) != fingersId_.end()) {
         auto node = GetAttachedNode().Upgrade();
         TAG_LOGI(AceLogTag::ACE_GESTURE,
-            "Recognizer has already receive touchId: %{public}d event, node tag = %{public}s, id = %{public}s",
-            touchId, node ? node->GetTag().c_str() : "null",
-            node ? std::to_string(node->GetId()).c_str() : "invalid");
+            "Recognizer has already receive touchId: %{public}d event, node tag = %{public}s, id = %{public}s", touchId,
+            node ? node->GetTag().c_str() : "null", node ? std::to_string(node->GetId()).c_str() : "invalid");
         return false;
     }
     currentFingers_++;
@@ -537,9 +525,8 @@ bool NGGestureRecognizer::AboutToMinusCurrentFingers(int32_t touchId)
     }
     auto node = GetAttachedNode().Upgrade();
     TAG_LOGI(AceLogTag::ACE_GESTURE,
-        "Recognizer has already receive touchId: %{public}d up event, node tag = %{public}s, id = %{public}s",
-        touchId, node ? node->GetTag().c_str() : "null",
-        node ? std::to_string(node->GetId()).c_str() : "invalid");
+        "Recognizer has already receive touchId: %{public}d up event, node tag = %{public}s, id = %{public}s", touchId,
+        node ? node->GetTag().c_str() : "null", node ? std::to_string(node->GetId()).c_str() : "invalid");
     return false;
 }
 } // namespace OHOS::Ace::NG

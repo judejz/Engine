@@ -18,12 +18,12 @@
 
 #include <functional>
 
-#include "base/geometry/ng/rect_t.h"
 #include "base/geometry/ng/point_t.h"
+#include "base/geometry/ng/rect_t.h"
 #include "base/thread/cancelable_callback.h"
 #include "core/accessibility/accessibility_utils.h"
-#include "core/components_ng/gestures/tap_gesture.h"
 #include "core/components_ng/gestures/recognizers/multi_fingers_recognizer.h"
+#include "core/components_ng/gestures/tap_gesture.h"
 #include "core/gestures/click_info.h"
 
 namespace OHOS::Ace::NG {

@@ -248,24 +248,24 @@ static const std::array<RSDrawable::Generator, GEN_LUT_SIZE> g_drawableGenerator
     RSPixelStretchDrawable::OnGenerate,               // PIXEL_STRETCH,
 
     // Restore state
-    RSEndBlenderDrawable::OnGenerate,               // RESTORE_BLENDER,
-    RSForegroundFilterRestoreDrawable::OnGenerate,  // RESTORE_FOREGROUND_FILTER
-    nullptr,                                        // RESTORE_ALL,
+    RSEndBlenderDrawable::OnGenerate,              // RESTORE_BLENDER,
+    RSForegroundFilterRestoreDrawable::OnGenerate, // RESTORE_FOREGROUND_FILTER
+    nullptr,                                       // RESTORE_ALL,
 };
 
 enum DrawableVecStatus : uint8_t {
-    CLIP_TO_BOUNDS     = 1 << 0,
+    CLIP_TO_BOUNDS = 1 << 0,
     BG_BOUNDS_PROPERTY = 1 << 1,
     FG_BOUNDS_PROPERTY = 1 << 2,
-    ENV_CHANGED        = 1 << 3,
+    ENV_CHANGED = 1 << 3,
     // Used by skip logic in RSRenderNode::UpdateDisplayList
-    FRAME_NOT_EMPTY    = 1 << 4,
-    NODE_NOT_EMPTY     = 1 << 5,
- 
+    FRAME_NOT_EMPTY = 1 << 4,
+    NODE_NOT_EMPTY = 1 << 5,
+
     // masks
-    BOUNDS_MASK  = CLIP_TO_BOUNDS | BG_BOUNDS_PROPERTY | FG_BOUNDS_PROPERTY,
-    FRAME_MASK   = FRAME_NOT_EMPTY,
-    OTHER_MASK   = ENV_CHANGED,
+    BOUNDS_MASK = CLIP_TO_BOUNDS | BG_BOUNDS_PROPERTY | FG_BOUNDS_PROPERTY,
+    FRAME_MASK = FRAME_NOT_EMPTY,
+    OTHER_MASK = ENV_CHANGED,
 };
 
 inline static bool HasPropertyDrawableInRange(
@@ -292,28 +292,27 @@ static uint8_t CalculateDrawableVecStatus(RSRenderNode& node, const RSDrawable::
         result |= DrawableVecStatus::CLIP_TO_BOUNDS;
     }
 
-    if (HasPropertyDrawableInRange(
-        drawableVec, RSDrawableSlot::CONTENT_BEGIN, RSDrawableSlot::CONTENT_END)) {
+    if (HasPropertyDrawableInRange(drawableVec, RSDrawableSlot::CONTENT_BEGIN, RSDrawableSlot::CONTENT_END)) {
         nodeNotEmpty = true;
         result |= DrawableVecStatus::FRAME_NOT_EMPTY;
     }
 
     if (HasPropertyDrawableInRange(
-        drawableVec, RSDrawableSlot::BG_PROPERTIES_BEGIN, RSDrawableSlot::BG_PROPERTIES_END)) {
+            drawableVec, RSDrawableSlot::BG_PROPERTIES_BEGIN, RSDrawableSlot::BG_PROPERTIES_END)) {
         result |= DrawableVecStatus::BG_BOUNDS_PROPERTY;
         nodeNotEmpty = true;
     }
     if (HasPropertyDrawableInRange(
-        drawableVec, RSDrawableSlot::FG_PROPERTIES_BEGIN, RSDrawableSlot::FG_PROPERTIES_END)) {
+            drawableVec, RSDrawableSlot::FG_PROPERTIES_BEGIN, RSDrawableSlot::FG_PROPERTIES_END)) {
         result |= DrawableVecStatus::FG_BOUNDS_PROPERTY;
         nodeNotEmpty = true;
     }
 
     nodeNotEmpty = nodeNotEmpty ||
-        HasPropertyDrawableInRange(
-            drawableVec, RSDrawableSlot::TRANSITION_PROPERTIES_BEGIN, RSDrawableSlot::TRANSITION_PROPERTIES_END) ||
-        HasPropertyDrawableInRange(
-            drawableVec, RSDrawableSlot::EXTRA_PROPERTIES_BEGIN, RSDrawableSlot::EXTRA_PROPERTIES_END);
+                   HasPropertyDrawableInRange(drawableVec, RSDrawableSlot::TRANSITION_PROPERTIES_BEGIN,
+                       RSDrawableSlot::TRANSITION_PROPERTIES_END) ||
+                   HasPropertyDrawableInRange(
+                       drawableVec, RSDrawableSlot::EXTRA_PROPERTIES_BEGIN, RSDrawableSlot::EXTRA_PROPERTIES_END);
     if (nodeNotEmpty) {
         // Set NODE_NOT_EMPTY flag if any drawable (include frame/bg/fg/transition/extra) is set
         result |= DrawableVecStatus::NODE_NOT_EMPTY;

@@ -24,7 +24,7 @@ class CalendarModel {
 public:
     static CalendarModel* GetInstance();
     virtual ~CalendarModel() = default;
-    
+
     virtual void Create(const CalendarModelData& calendarModelData) = 0;
     virtual void SetOffDays(const std::string& offDays) = 0;
     virtual void SetShowHoliday(const bool showHoliday) = 0;
@@ -34,8 +34,8 @@ public:
     virtual void SetSelectedChangeEvent(std::function<void(const std::string&)>&& selectedChangeEvent) = 0;
     virtual void SetOnRequestDataEvent(std::function<void(const std::string&)>&& requestData) = 0;
     virtual void SetDirection(const int32_t dir) = 0;
-    virtual void SetCurrentDayStyle(const CurrentDayStyleData& currentDayStyleData,
-        const CurrentDayStyleData& CurrentDayStyleDataImpl) = 0;
+    virtual void SetCurrentDayStyle(
+        const CurrentDayStyleData& currentDayStyleData, const CurrentDayStyleData& CurrentDayStyleDataImpl) = 0;
     virtual void SetNonCurrentDayStyle(const NonCurrentDayStyleData& nonCurrentDayStyleData) = 0;
     virtual void SetTodayStyle(const TodayStyleData& style) = 0;
     virtual void SetWeekStyle(const WeekStyleData& style) = 0;

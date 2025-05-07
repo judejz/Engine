@@ -16,10 +16,10 @@
 #ifndef NETMANAGER_BASE_NETWORK_OBSERVER_H
 #define NETMANAGER_BASE_NETWORK_OBSERVER_H
 
-#include "net_all_capabilities.h"
-#include "net_conn_callback_stub.h"
 #include "event_manager.h"
 #include "napi_utils.h"
+#include "net_all_capabilities.h"
+#include "net_conn_callback_stub.h"
 
 namespace OHOS::NetManagerStandard {
 struct NetworkType {

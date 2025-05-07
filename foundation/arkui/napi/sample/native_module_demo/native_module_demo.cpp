@@ -14,7 +14,6 @@
  */
 
 #include "demo_javascript_class.h"
-
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 

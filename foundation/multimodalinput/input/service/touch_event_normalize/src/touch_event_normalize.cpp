@@ -29,93 +29,88 @@ namespace MMI {
 TouchEventNormalize::TouchEventNormalize() {}
 TouchEventNormalize::~TouchEventNormalize() {}
 
-std::shared_ptr<PointerEvent> TouchEventNormalize::OnLibInput(struct libinput_event *event, DeviceType deviceType)
-{
-    CHKPP(event);
-    auto device = libinput_event_get_device(event);
-    CHKPP(device);
-    std::shared_ptr<TransformProcessor> processor{ nullptr };
-    auto deviceId = InputDevMgr->FindInputDeviceId(device);
-    if (auto it = processors_.find(deviceId); it != processors_.end()) {
-        processor = it->second;
-    } else {
-        processor = MakeTransformProcessor(deviceId, deviceType);
-        CHKPP(processor);
-        auto [tIter, isOk] = processors_.emplace(deviceId, processor);
-        if (!isOk) {
-            MMI_HILOGE("Duplicate device record:%{public}d", deviceId);
-        }
+std::shared_ptr<PointerEvent>
+TouchEventNormalize::OnLibInput(struct libinput_event *event,
+                                DeviceType deviceType) {
+  CHKPP(event);
+  auto device = libinput_event_get_device(event);
+  CHKPP(device);
+  std::shared_ptr<TransformProcessor> processor{nullptr};
+  auto deviceId = InputDevMgr->FindInputDeviceId(device);
+  if (auto it = processors_.find(deviceId); it != processors_.end()) {
+    processor = it->second;
+  } else {
+    processor = MakeTransformProcessor(deviceId, deviceType);
+    CHKPP(processor);
+    auto [tIter, isOk] = processors_.emplace(deviceId, processor);
+    if (!isOk) {
+      MMI_HILOGE("Duplicate device record:%{public}d", deviceId);
     }
-    return processor->OnEvent(event);
+  }
+  return processor->OnEvent(event);
 }
 
-std::shared_ptr<TransformProcessor> TouchEventNormalize::MakeTransformProcessor(int32_t deviceId,
-    DeviceType deviceType) const
-{
-    std::shared_ptr<TransformProcessor> processor{ nullptr };
-    switch (deviceType) {
+std::shared_ptr<TransformProcessor>
+TouchEventNormalize::MakeTransformProcessor(int32_t deviceId,
+                                            DeviceType deviceType) const {
+  std::shared_ptr<TransformProcessor> processor{nullptr};
+  switch (deviceType) {
 #ifdef OHOS_BUILD_ENABLE_TOUCH
-        case DeviceType::TOUCH: {
-            processor = std::make_shared<TouchTransformProcessor>(deviceId);
-            break;
-        }
-        case DeviceType::TABLET_TOOL: {
-            processor = std::make_shared<TabletToolTransformProcessor>(deviceId);
-            break;
-        }
+  case DeviceType::TOUCH: {
+    processor = std::make_shared<TouchTransformProcessor>(deviceId);
+    break;
+  }
+  case DeviceType::TABLET_TOOL: {
+    processor = std::make_shared<TabletToolTransformProcessor>(deviceId);
+    break;
+  }
 #endif // OHOS_BUILD_ENABLE_TOUCH
 #ifdef OHOS_BUILD_ENABLE_POINTER
-        case DeviceType::TOUCH_PAD: {
-            processor = std::make_shared<TouchPadTransformProcessor>(deviceId);
-            break;
-        }
-        case DeviceType::GESTURE: {
-            processor = std::make_shared<GestureTransformProcessor>(deviceId);
-            break;
-        }
+  case DeviceType::TOUCH_PAD: {
+    processor = std::make_shared<TouchPadTransformProcessor>(deviceId);
+    break;
+  }
+  case DeviceType::GESTURE: {
+    processor = std::make_shared<GestureTransformProcessor>(deviceId);
+    break;
+  }
 #endif // OHOS_BUILD_ENABLE_POINTER
 #ifdef OHOS_BUILD_ENABLE_JOYSTICK
-        case DeviceType::JOYSTICK: {
-            processor = std::make_shared<JoystickTransformProcessor>(deviceId);
-            break;
-        }
+  case DeviceType::JOYSTICK: {
+    processor = std::make_shared<JoystickTransformProcessor>(deviceId);
+    break;
+  }
 #endif // OHOS_BUILD_ENABLE_JOYSTICK
-        default: {
-            MMI_HILOGE("Unsupported device type:%{public}d", deviceType);
-            break;
-        }
-    }
-    return processor;
+  default: {
+    MMI_HILOGE("Unsupported device type:%{public}d", deviceType);
+    break;
+  }
+  }
+  return processor;
 }
 
-int32_t TouchEventNormalize::SetTouchpadPinchSwitch(bool switchFlag) const
-{
-    return TouchPadTransformProcessor::SetTouchpadPinchSwitch(switchFlag);
+int32_t TouchEventNormalize::SetTouchpadPinchSwitch(bool switchFlag) const {
+  return TouchPadTransformProcessor::SetTouchpadPinchSwitch(switchFlag);
 }
 
-int32_t TouchEventNormalize::GetTouchpadPinchSwitch(bool &switchFlag) const
-{
-    return TouchPadTransformProcessor::GetTouchpadPinchSwitch(switchFlag);
+int32_t TouchEventNormalize::GetTouchpadPinchSwitch(bool &switchFlag) const {
+  return TouchPadTransformProcessor::GetTouchpadPinchSwitch(switchFlag);
 }
 
-int32_t TouchEventNormalize::SetTouchpadSwipeSwitch(bool switchFlag) const
-{
-    return TouchPadTransformProcessor::SetTouchpadSwipeSwitch(switchFlag);
+int32_t TouchEventNormalize::SetTouchpadSwipeSwitch(bool switchFlag) const {
+  return TouchPadTransformProcessor::SetTouchpadSwipeSwitch(switchFlag);
 }
 
-int32_t TouchEventNormalize::GetTouchpadSwipeSwitch(bool &switchFlag) const
-{
-    return TouchPadTransformProcessor::GetTouchpadSwipeSwitch(switchFlag);
+int32_t TouchEventNormalize::GetTouchpadSwipeSwitch(bool &switchFlag) const {
+  return TouchPadTransformProcessor::GetTouchpadSwipeSwitch(switchFlag);
 }
 
-int32_t TouchEventNormalize::SetTouchpadRotateSwitch(bool rotateSwitch) const
-{
-    return TouchPadTransformProcessor::SetTouchpadRotateSwitch(rotateSwitch);
+int32_t TouchEventNormalize::SetTouchpadRotateSwitch(bool rotateSwitch) const {
+  return TouchPadTransformProcessor::SetTouchpadRotateSwitch(rotateSwitch);
 }
 
-int32_t TouchEventNormalize::GetTouchpadRotateSwitch(bool &rotateSwitch) const
-{
-    return TouchPadTransformProcessor::GetTouchpadRotateSwitch(rotateSwitch);
+int32_t TouchEventNormalize::GetTouchpadRotateSwitch(bool &rotateSwitch) const {
+  return TouchPadTransformProcessor::GetTouchpadRotateSwitch(rotateSwitch);
 }
 } // namespace MMI
 } // namespace OHOS

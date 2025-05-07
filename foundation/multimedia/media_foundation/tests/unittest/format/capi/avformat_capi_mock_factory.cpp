@@ -17,27 +17,26 @@
 
 namespace OHOS {
 namespace Media {
-std::shared_ptr<FormatMock> FormatMockFactory::CreateFormat()
-{
-    std::shared_ptr<FormatMock> format = std::make_shared<AVFormatCapiMock>();
-    format->InitTrackFormat();
-    return format;
+std::shared_ptr<FormatMock> FormatMockFactory::CreateFormat() {
+  std::shared_ptr<FormatMock> format = std::make_shared<AVFormatCapiMock>();
+  format->InitTrackFormat();
+  return format;
 }
 
-std::shared_ptr<FormatMock> FormatMockFactory::CreateAudioFormat(
-    const std::string_view &mimeType, int32_t sampleRate, int32_t channelCount)
-{
-    std::shared_ptr<FormatMock> format = std::make_shared<AVFormatCapiMock>();
-    format->InitAudioTrackFormat(mimeType, sampleRate, channelCount);
-    return format;
+std::shared_ptr<FormatMock>
+FormatMockFactory::CreateAudioFormat(const std::string_view &mimeType,
+                                     int32_t sampleRate, int32_t channelCount) {
+  std::shared_ptr<FormatMock> format = std::make_shared<AVFormatCapiMock>();
+  format->InitAudioTrackFormat(mimeType, sampleRate, channelCount);
+  return format;
 }
 
-std::shared_ptr<FormatMock> FormatMockFactory::CreateVideoFormat(
-    const std::string_view &mimeType, int32_t width, int32_t height)
-{
-    std::shared_ptr<FormatMock> format = std::make_shared<AVFormatCapiMock>();
-    format->InitVideoTrackFormat(mimeType, width, height);
-    return format;
+std::shared_ptr<FormatMock>
+FormatMockFactory::CreateVideoFormat(const std::string_view &mimeType,
+                                     int32_t width, int32_t height) {
+  std::shared_ptr<FormatMock> format = std::make_shared<AVFormatCapiMock>();
+  format->InitVideoTrackFormat(mimeType, width, height);
+  return format;
 }
 } // namespace Media
 } // namespace OHOS

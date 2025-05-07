@@ -17,32 +17,24 @@
 
 namespace OHOS {
 namespace AAFwk {
-DataObsMgrClient::DataObsMgrClient()
-{
+DataObsMgrClient::DataObsMgrClient() {}
+
+DataObsMgrClient::~DataObsMgrClient() {}
+
+std::shared_ptr<DataObsMgrClient> DataObsMgrClient::GetInstance() {
+  return nullptr;
 }
 
-DataObsMgrClient::~DataObsMgrClient()
-{
+int DataObsMgrClient::RegisterObserver(
+    const Uri &uri, sptr<IDataAbilityObserver> dataObserver) {
+  return -1;
 }
 
-std::shared_ptr<DataObsMgrClient> DataObsMgrClient::GetInstance()
-{
-    return nullptr;
+int DataObsMgrClient::UnregisterObserver(
+    const Uri &uri, sptr<IDataAbilityObserver> dataObserver) {
+  return -1;
 }
 
-int DataObsMgrClient::RegisterObserver(const Uri &uri, sptr<IDataAbilityObserver> dataObserver)
-{
-    return -1;
-}
-
-int DataObsMgrClient::UnregisterObserver(const Uri &uri, sptr<IDataAbilityObserver> dataObserver)
-{
-    return -1;
-}
-
-int DataObsMgrClient::NotifyChange(const Uri &uri)
-{
-    return -1;
-}
+int DataObsMgrClient::NotifyChange(const Uri &uri) { return -1; }
 } // namespace AAFwk
 } // namespace OHOS

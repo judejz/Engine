@@ -16,27 +16,27 @@
 #ifndef NATIVE_RDB_LOCAL_DB_OBSERVER_H
 #define NATIVE_RDB_LOCAL_DB_OBSERVER_H
 
-#include <memory>
 #include "rdb_types.h"
 #include "store_observer.h"
+#include <memory>
 
 namespace OHOS {
 namespace NativeRdb {
 using namespace OHOS::DistributedRdb;
 class RdbStoreLocalDbObserver : public DistributedDB::StoreObserver {
 public:
-    explicit RdbStoreLocalDbObserver(const std::shared_ptr<RdbStoreObserver> &observer) : observer_(observer) {};
-    virtual ~RdbStoreLocalDbObserver() {};
-    void OnChange(DistributedDB::StoreObserver::StoreChangedInfo &&data) override;
-    std::shared_ptr<RdbStoreObserver> GetObserver()
-    {
-        return observer_;
-    }
+  explicit RdbStoreLocalDbObserver(
+      const std::shared_ptr<RdbStoreObserver> &observer)
+      : observer_(observer){};
+  virtual ~RdbStoreLocalDbObserver(){};
+  void OnChange(DistributedDB::StoreObserver::StoreChangedInfo &&data) override;
+  std::shared_ptr<RdbStoreObserver> GetObserver() { return observer_; }
 
 private:
-    void Convert(const DistributedDB::ChangedData &dataInfo, RdbStoreObserver::ChangeInfo &changeInfo,
-        RdbStoreObserver::ChangeType changeType);
-    std::shared_ptr<RdbStoreObserver> observer_ = nullptr;
+  void Convert(const DistributedDB::ChangedData &dataInfo,
+               RdbStoreObserver::ChangeInfo &changeInfo,
+               RdbStoreObserver::ChangeType changeType);
+  std::shared_ptr<RdbStoreObserver> observer_ = nullptr;
 };
 } // namespace NativeRdb
 } // namespace OHOS

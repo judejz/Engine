@@ -13,11 +13,12 @@
  * limitations under the License.
  */
 
+#include "rosen_text/properties/typography_txt.h"
+
 #include "engine_adapter/skia_adapter/skia_canvas.h"
 #include "rosen_text/properties/rosen_converter_txt.h"
 #include "rosen_text/properties/typography_create_base.h"
 #include "rosen_text/properties/typography_create_txt.h"
-#include "rosen_text/properties/typography_txt.h"
 #include "txt/paragraph_txt.h"
 
 namespace rosen {
@@ -26,17 +27,14 @@ TypographyTxt::TypographyTxt()
     paragraphTxt_ = std::make_unique<txt::ParagraphTxt>();
 }
 
-TypographyTxt::~TypographyTxt()
-{
-}
+TypographyTxt::~TypographyTxt() {}
 
 void TypographyTxt::Init(std::shared_ptr<TypographyCreateBase> typographyCreateBase)
 {
-    const TypographyCreateTxt* typographyCreateTxt = static_cast<const TypographyCreateTxt*>(
-        typographyCreateBase.get());
+    const TypographyCreateTxt* typographyCreateTxt =
+        static_cast<const TypographyCreateTxt*>(typographyCreateBase.get());
     paragraphTxt_ = typographyCreateTxt->GetParagraphBuilderTxt()->Build();
 }
-
 
 double TypographyTxt::GetMaxWidth()
 {
@@ -93,11 +91,8 @@ void TypographyTxt::Paint(Canvas* drawCanvas, Path* path, double hOffset, double
     paragraphTxt_->Paint(drawCanvas, path, hOffset, vOffset));
 }
 
-std::vector<TypographyProperties::TextBox> TypographyTxt::GetRectsForRange(
-    size_t start,
-    size_t end,
-    TypographyProperties::RectHeightStyle heightStyle,
-    TypographyProperties::RectWidthStyle widthStyle)
+std::vector<TypographyProperties::TextBox> TypographyTxt::GetRectsForRange(size_t start, size_t end,
+    TypographyProperties::RectHeightStyle heightStyle, TypographyProperties::RectWidthStyle widthStyle)
 {
     txt::Paragraph::RectHeightStyle txtHeightStyle = RosenConvertTxtRectHeightStyle(heightStyle);
     txt::Paragraph::RectWidthStyle txtWidthStyle = RosenConvertTxtRectWidthStyle(widthStyle);

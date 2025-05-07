@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include <cstdint>
 #include "native_avcodec_base.h"
 #include "native_avcodec_videodecoder.h"
 #include "native_averrors.h"
 #include "videodec_sample.h"
+#include <cstddef>
+#include <cstdint>
 
 #define FUZZ_PROJECT_NAME "swdecoderresource_fuzzer"
 
@@ -32,36 +32,34 @@ constexpr uint32_t DEFAULT_HEIGHT = 1080;
 constexpr double DEFAULT_FRAME_RATE = 30.0;
 
 namespace OHOS {
-bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size)
-{
-    if (!vDecSample) {
-        vDecSample = new VDecFuzzSample();
-        vDecSample->defaultWidth = DEFAULT_WIDTH;
-        vDecSample->defaultHeight = DEFAULT_HEIGHT;
-        vDecSample->defaultFrameRate = DEFAULT_FRAME_RATE;
-        vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC");
-        vDecSample->ConfigureVideoDecoder();
-        vDecSample->SetVideoDecoderCallback();
-        vDecSample->Start();
-    }
-    OH_AVErrCode ret = vDecSample->InputFuncFUZZ(data, size);
-    if (ret != AV_ERR_OK) {
-        vDecSample->Flush();
-        vDecSample->Stop();
-        vDecSample->Reset();
-        vDecSample->Release();
-        delete vDecSample;
-        vDecSample = nullptr;
-        return false;
-    }
-    return true;
+bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size) {
+  if (!vDecSample) {
+    vDecSample = new VDecFuzzSample();
+    vDecSample->defaultWidth = DEFAULT_WIDTH;
+    vDecSample->defaultHeight = DEFAULT_HEIGHT;
+    vDecSample->defaultFrameRate = DEFAULT_FRAME_RATE;
+    vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC");
+    vDecSample->ConfigureVideoDecoder();
+    vDecSample->SetVideoDecoderCallback();
+    vDecSample->Start();
+  }
+  OH_AVErrCode ret = vDecSample->InputFuncFUZZ(data, size);
+  if (ret != AV_ERR_OK) {
+    vDecSample->Flush();
+    vDecSample->Stop();
+    vDecSample->Reset();
+    vDecSample->Release();
+    delete vDecSample;
+    vDecSample = nullptr;
+    return false;
+  }
+  return true;
 }
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::DoSomethingInterestingWithMyAPI(data, size);
+  return 0;
 }

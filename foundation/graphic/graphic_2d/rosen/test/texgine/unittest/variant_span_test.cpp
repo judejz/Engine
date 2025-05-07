@@ -31,15 +31,15 @@ struct Mockvars {
     double tsHeight = 0;
     int calledTimesPaint = 0;
     int calledTimesPaintShadow = 0;
-    TexgineCanvas *catchedPaintCanvas = nullptr;
+    TexgineCanvas* catchedPaintCanvas = nullptr;
     double catchedPaintOffsetX = 0;
     double catchedPaintOffsetY = 0;
-    TexgineCanvas *catchedPaintShadowCanvas = nullptr;
+    TexgineCanvas* catchedPaintShadowCanvas = nullptr;
     double catchedPaintShadowOffsetX = 0;
     double catchedPaintShadowOffsetY = 0;
 } g_variantMockvars;
 
-void InitMockvars(struct Mockvars &&vars)
+void InitMockvars(struct Mockvars&& vars)
 {
     g_variantMockvars = std::move(vars);
 }
@@ -54,8 +54,8 @@ double TextSpan::GetHeight() const
     return g_variantMockvars.tsHeight;
 }
 
-void TextSpan::Paint(TexgineCanvas &canvas, double offsetX, double offsetY, const TextStyle &xs,
-    const RoundRectType &rType)
+void TextSpan::Paint(
+    TexgineCanvas& canvas, double offsetX, double offsetY, const TextStyle& xs, const RoundRectType& rType)
 {
     g_variantMockvars.calledTimesPaint++;
     g_variantMockvars.catchedPaintCanvas = &canvas;
@@ -63,7 +63,8 @@ void TextSpan::Paint(TexgineCanvas &canvas, double offsetX, double offsetY, cons
     g_variantMockvars.catchedPaintOffsetY = offsetY;
 }
 
-void TextSpan::PaintShadow(TexgineCanvas &canvas, double offsetX, double offsetY, const std::vector<TextShadow> &shadows)
+void TextSpan::PaintShadow(
+    TexgineCanvas& canvas, double offsetX, double offsetY, const std::vector<TextShadow>& shadows)
 {
     g_variantMockvars.calledTimesPaintShadow++;
     g_variantMockvars.catchedPaintShadowCanvas = &canvas;
@@ -78,7 +79,7 @@ public:
         struct AttackStruct {
             std::shared_ptr<TextSpan> ts_ = nullptr;
             std::shared_ptr<AnySpan> as_ = nullptr;
-        } *p = reinterpret_cast<struct AttackStruct *>(&span0);
+        }* p = reinterpret_cast<struct AttackStruct*>(&span0);
         p->as_ = as;
         p->ts_ = ts;
     }
@@ -122,7 +123,7 @@ HWTEST_F(VariantSpanTest, TryToTextAndAnySpan, TestSize.Level1)
  */
 HWTEST_F(VariantSpanTest, GetWidthAndHeight, TestSize.Level1)
 {
-    InitMockvars({.tsWidth = 8, .tsHeight = 4});
+    InitMockvars({ .tsWidth = 8, .tsHeight = 4 });
     EXPECT_CALL(*as, GetWidth).Times(1).WillOnce(testing::Return(2));
     EXPECT_CALL(*as, GetHeight).Times(1).WillOnce(testing::Return(1));
 
@@ -154,10 +155,10 @@ HWTEST_F(VariantSpanTest, PaintAndPaintShadow, TestSize.Level1)
     int paintY1 = 4096;
     int paintY2 = 1024;
     InitMockvars({});
-    TexgineCanvas *pcanvas = nullptr;
+    TexgineCanvas* pcanvas = nullptr;
     double asX = 0;
     double asY = 0;
-    EXPECT_CALL(*as, Paint).Times(1).WillOnce([&](TexgineCanvas &canvas, double offsetX, double offsetY) {
+    EXPECT_CALL(*as, Paint).Times(1).WillOnce([&](TexgineCanvas& canvas, double offsetX, double offsetY) {
         pcanvas = &canvas;
         asX = offsetX;
         asY = offsetY;
@@ -194,7 +195,7 @@ HWTEST_F(VariantSpanTest, PaintAndPaintShadow, TestSize.Level1)
         ASSERT_EQ(g_variantMockvars.catchedPaintShadowOffsetX, 32768);
         ASSERT_EQ(g_variantMockvars.catchedPaintShadowOffsetY, 65536);
     });
-    EXPECT_NO_THROW({span5.PaintShadow(canvas3, 8192, 16384);});
+    EXPECT_NO_THROW({ span5.PaintShadow(canvas3, 8192, 16384); });
 }
 
 /**

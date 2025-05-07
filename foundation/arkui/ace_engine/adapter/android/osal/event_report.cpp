@@ -42,17 +42,19 @@ void EventReport::SendFormException(FormExcepType type) {}
 
 void EventReport::JsEventReport(int32_t eventType, const std::string& jsonStr) {}
 
-void EventReport::JsErrReport(const std::string& packageName,
-    const std::string& reason, const std::string& summary) {}
+void EventReport::JsErrReport(const std::string& packageName, const std::string& reason, const std::string& summary) {}
 
 void EventReport::ANRRawReport(RawEventType type, int32_t uid, const std::string& packageName,
-                               const std::string& processName, const std::string& msg) {}
+    const std::string& processName, const std::string& msg)
+{}
 
-void EventReport::ANRShowDialog(int32_t uid, const std::string& packageName,
-                                const std::string& processName, const std::string& msg) {}
+void EventReport::ANRShowDialog(
+    int32_t uid, const std::string& packageName, const std::string& processName, const std::string& msg)
+{}
 
 void EventReport::JankFrameReport(int64_t startTime, int64_t duration, const std::vector<uint16_t>& jank,
-                                  const std::string& pageUrl, uint32_t jankStatusVersion) {}
+    const std::string& pageUrl, uint32_t jankStatusVersion)
+{}
 
 void EventReport::SendEventInner(const EventInfo& eventInfo) {}
 
@@ -74,6 +76,7 @@ void EventReport::ReportPageDepthOverflow(const std::string& pageUrl, int32_t de
 
 void EventReport::ReportFunctionTimeout(const std::string& functionName, int64_t time, int32_t threshold) {}
 
-void EventReport::ReportPageShowMsg(const std::string& pageUrl, const std::string& bundleName,
-                                    const std::string& pageName) {}
+void EventReport::ReportPageShowMsg(
+    const std::string& pageUrl, const std::string& bundleName, const std::string& pageName)
+{}
 } // namespace OHOS::Ace

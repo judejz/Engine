@@ -69,8 +69,8 @@ public:
     int GetFontStyle() const;
     void SetWeight(const int weight);
 
-    bool operator==(const FontStyles &rhs) const;
-    bool operator!=(const FontStyles &rhs) const;
+    bool operator==(const FontStyles& rhs) const;
+    bool operator!=(const FontStyles& rhs) const;
     bool operator<(const FontStyles& rhs) const;
 
 private:

@@ -16,9 +16,9 @@
 #ifndef DASH_CONTENT_COMPONENT_NODE_H
 #define DASH_CONTENT_COMPONENT_NODE_H
 
-#include <cstdint>
 #include "i_dash_mpd_node.h"
 #include "mpd_parser_def.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace Media {
@@ -26,24 +26,26 @@ namespace Plugins {
 namespace HttpPlugin {
 class DashContentCompNode : public IDashMpdNode {
 public:
-    DashContentCompNode();
-    ~DashContentCompNode() override;
+  DashContentCompNode();
+  ~DashContentCompNode() override;
 
-    void ParseNode(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement) override;
-    void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
-    void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
-    void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
-    void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
-    void GetAttr(const std::string &attrName, double &dAttrVal) override;
+  void ParseNode(std::shared_ptr<XmlParser> xmlParser,
+                 std::shared_ptr<XmlElement> rootElement) override;
+  void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
+  void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
+  void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
+  void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
+  void GetAttr(const std::string &attrName, double &dAttrVal) override;
 
 private:
-    static constexpr int32_t DASH_CONTENT_COMP_ATTR_NUM = 4;
-    static constexpr const char *contentCompAttrs_[DASH_CONTENT_COMP_ATTR_NUM] = {"id", "lang", "contentType", "par"};
+  static constexpr int32_t DASH_CONTENT_COMP_ATTR_NUM = 4;
+  static constexpr const char *contentCompAttrs_[DASH_CONTENT_COMP_ATTR_NUM] = {
+      "id", "lang", "contentType", "par"};
 
-    NodeAttr contentCompAttr_[DASH_CONTENT_COMP_ATTR_NUM];
+  NodeAttr contentCompAttr_[DASH_CONTENT_COMP_ATTR_NUM];
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_CONTENT_COMPONENT_NODE_H

@@ -16,18 +16,18 @@
 #ifndef HISTREAMER_FFMPEG_DEMUXER_PLUGIN_H
 #define HISTREAMER_FFMPEG_DEMUXER_PLUGIN_H
 
+#include "foundation/osal/thread/mutex.h"
+#include "plugin/interface/demuxer_plugin.h"
 #include <memory>
 #include <string>
 #include <vector>
-#include "foundation/osal/thread/mutex.h"
-#include "plugin/interface/demuxer_plugin.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-#include "libavformat/avformat.h"
 #include "libavcodec/avcodec.h"
 #include "libavcodec/bsf.h"
+#include "libavformat/avformat.h"
 #ifdef __cplusplus
 }
 #endif
@@ -38,78 +38,84 @@ namespace Plugin {
 namespace Ffmpeg {
 class FFmpegDemuxerPlugin : public DemuxerPlugin {
 public:
-    explicit FFmpegDemuxerPlugin(std::string name);
-    ~FFmpegDemuxerPlugin() override;
+  explicit FFmpegDemuxerPlugin(std::string name);
+  ~FFmpegDemuxerPlugin() override;
 
-    Status Init() override;
-    Status Deinit() override;
-    Status Prepare() override;
-    Status Reset() override;
-    Status GetParameter(Tag tag, ValueType& value) override;
-    Status SetParameter(Tag tag, const ValueType& value) override;
-    std::shared_ptr<Allocator> GetAllocator() override;
-    Status SetCallback(Callback* cb) override;
+  Status Init() override;
+  Status Deinit() override;
+  Status Prepare() override;
+  Status Reset() override;
+  Status GetParameter(Tag tag, ValueType &value) override;
+  Status SetParameter(Tag tag, const ValueType &value) override;
+  std::shared_ptr<Allocator> GetAllocator() override;
+  Status SetCallback(Callback *cb) override;
 
-    Status SetDataSource(const std::shared_ptr<DataSource>& source) override;
-    Status GetMediaInfo(MediaInfo& mediaInfo) override;
-    size_t GetTrackCount() override;
-    Status SelectTrack(int32_t trackId) override;
-    Status UnselectTrack(int32_t trackId) override;
-    Status GetSelectedTracks(std::vector<int32_t>& trackIds) override;
-    Status ReadFrame(Buffer& info, int32_t timeOutMs) override;
-    Status SeekTo(int32_t trackId, int64_t seekTime, SeekMode mode, int64_t& realSeekTime) override;
+  Status SetDataSource(const std::shared_ptr<DataSource> &source) override;
+  Status GetMediaInfo(MediaInfo &mediaInfo) override;
+  size_t GetTrackCount() override;
+  Status SelectTrack(int32_t trackId) override;
+  Status UnselectTrack(int32_t trackId) override;
+  Status GetSelectedTracks(std::vector<int32_t> &trackIds) override;
+  Status ReadFrame(Buffer &info, int32_t timeOutMs) override;
+  Status SeekTo(int32_t trackId, int64_t seekTime, SeekMode mode,
+                int64_t &realSeekTime) override;
 
 private:
-    class DemuxerPluginAllocator : public Allocator {
-    public:
-        DemuxerPluginAllocator() = default;
-        ~DemuxerPluginAllocator() override = default;
-        void* Alloc(size_t size) override;
-        void Free(void* ptr) override; // NOLINT: void*
-    };
+  class DemuxerPluginAllocator : public Allocator {
+  public:
+    DemuxerPluginAllocator() = default;
+    ~DemuxerPluginAllocator() override = default;
+    void *Alloc(size_t size) override;
+    void Free(void *ptr) override; // NOLINT: void*
+  };
 
-    struct IOContext {
-        std::shared_ptr<DataSource> dataSource {nullptr};
-        int64_t offset {0};
-        bool eos {false};
-    };
+  struct IOContext {
+    std::shared_ptr<DataSource> dataSource{nullptr};
+    int64_t offset{0};
+    bool eos{false};
+  };
 
-    void InitAVFormatContext();
+  void InitAVFormatContext();
 
-    static std::shared_ptr<AVCodecContext> InitCodecContext(const AVStream& avStream);
+  static std::shared_ptr<AVCodecContext>
+  InitCodecContext(const AVStream &avStream);
 
-    AVIOContext* AllocAVIOContext(int flags);
+  AVIOContext *AllocAVIOContext(int flags);
 
-    bool IsSelectedTrack(int32_t trackId);
+  bool IsSelectedTrack(int32_t trackId);
 
-    void SaveFileInfoToMetaInfo(Meta &meta);
+  void SaveFileInfoToMetaInfo(Meta &meta);
 
-    bool ParseMediaData();
+  bool ParseMediaData();
 
-    bool ConvertAVPacketToFrameInfo(const AVStream& avStream, AVPacket& pkt, Buffer& frameInfo);
+  bool ConvertAVPacketToFrameInfo(const AVStream &avStream, AVPacket &pkt,
+                                  Buffer &frameInfo);
 
-    static int AVReadPacket(void* opaque, uint8_t* buf, int bufSize); // NOLINT: void*
+  static int AVReadPacket(void *opaque, uint8_t *buf,
+                          int bufSize); // NOLINT: void*
 
-    static int AVWritePacket(void* opaque, uint8_t* buf, int bufSize); // NOLINT: void*
+  static int AVWritePacket(void *opaque, uint8_t *buf,
+                           int bufSize); // NOLINT: void*
 
-    static int64_t AVSeek(void* opaque, int64_t offset, int whence); // NOLINT: void*
+  static int64_t AVSeek(void *opaque, int64_t offset,
+                        int whence); // NOLINT: void*
 
-    void InitConvertContext(const AVStream& avStream);
+  void InitConvertContext(const AVStream &avStream);
 
-    void ConvertAvcOrHevcToAnnexb(AVPacket& pkt);
+  void ConvertAvcOrHevcToAnnexb(AVPacket &pkt);
 
-    VideoBitStreamFormat vdBitStreamFormat_ {VideoBitStreamFormat::UNKNOWN};
-    std::shared_ptr<AVBSFContext> avbsfContext_ {nullptr};
-    double playbackSpeed_ {1.0};
-    Seekable seekable_ = Seekable::UNSEEKABLE;
-    IOContext ioContext_;
-    Callback* callback_ {};
-    std::shared_ptr<AVInputFormat> pluginImpl_;
-    std::shared_ptr<AVFormatContext> formatContext_;
-    std::shared_ptr<Allocator> allocator_;
-    std::unique_ptr<MediaInfo> mediaInfo_;
-    std::vector<int32_t> selectedTrackIds_;
-    OSAL::Mutex mutex_ {};
+  VideoBitStreamFormat vdBitStreamFormat_{VideoBitStreamFormat::UNKNOWN};
+  std::shared_ptr<AVBSFContext> avbsfContext_{nullptr};
+  double playbackSpeed_{1.0};
+  Seekable seekable_ = Seekable::UNSEEKABLE;
+  IOContext ioContext_;
+  Callback *callback_{};
+  std::shared_ptr<AVInputFormat> pluginImpl_;
+  std::shared_ptr<AVFormatContext> formatContext_;
+  std::shared_ptr<Allocator> allocator_;
+  std::unique_ptr<MediaInfo> mediaInfo_;
+  std::vector<int32_t> selectedTrackIds_;
+  OSAL::Mutex mutex_{};
 };
 } // namespace Ffmpeg
 } // namespace Plugin

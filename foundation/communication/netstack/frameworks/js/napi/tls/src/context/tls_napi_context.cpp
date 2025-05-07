@@ -22,38 +22,37 @@
 namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
-TLSNapiContext::TLSNapiContext(napi_env env, EventManager *manager) : BaseContext(env, manager)
-{
-    localCert_.encodingFormat = PEM;
-    remoteCert_.encodingFormat = PEM;
+TLSNapiContext::TLSNapiContext(napi_env env, EventManager *manager)
+    : BaseContext(env, manager) {
+  localCert_.encodingFormat = PEM;
+  remoteCert_.encodingFormat = PEM;
 }
 
-void TLSNapiContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        return;
-    }
-    if (paramsCount == PARAM_JUST_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_0]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
+void TLSNapiContext::ParseParams(napi_value *params, size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    return;
+  }
+  if (paramsCount == PARAM_JUST_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_0]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-bool TLSNapiContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_NONE) {
-        return true;
-    }
+bool TLSNapiContext::CheckParamsType(napi_value *params, size_t paramsCount) {
+  if (paramsCount == PARAM_NONE) {
+    return true;
+  }
 
-    if (paramsCount == PARAM_JUST_CALLBACK) {
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) != napi_function) {
-            NETSTACK_LOGE("CloseContext first param is not function");
-            return false;
-        }
-        return true;
+  if (paramsCount == PARAM_JUST_CALLBACK) {
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) !=
+        napi_function) {
+      NETSTACK_LOGE("CloseContext first param is not function");
+      return false;
     }
-    return false;
+    return true;
+  }
+  return false;
 }
 } // namespace TlsSocket
 } // namespace NetStack

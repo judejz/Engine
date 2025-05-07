@@ -13,21 +13,20 @@
  * limitations under the License.
  */
 
-#include "drawing_engine_sample.h"
-
 #include <iostream>
 #include <string>
 
 #include "benchmark_config.h"
-#include "drawing_multithread.h"
-#include "drawing_singlethread.h"
 #include "drawing_api.h"
+#include "drawing_engine_sample.h"
+#include "drawing_multithread.h"
 #include "drawing_playback.h"
+#include "drawing_singlethread.h"
 
 using namespace OHOS;
 using namespace OHOS::Rosen;
 
-int32_t main(int32_t argc, char *argv[])
+int32_t main(int32_t argc, char* argv[])
 {
     DrawingEngineSample m;
 

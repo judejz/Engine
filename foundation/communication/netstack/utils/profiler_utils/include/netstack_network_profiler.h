@@ -16,27 +16,27 @@
 #ifndef NETSTACK_NETSTACK_NETWORK_PROFILER_H
 #define NETSTACK_NETSTACK_NETWORK_PROFILER_H
 
-#include <memory>
 #include "i_network_message.h"
+#include <memory>
 
 namespace OHOS::NetStack {
 class NetworkProfilerUtils {
 public:
-    NetworkProfilerUtils();
-    ~NetworkProfilerUtils();
-    void NetworkProfiling(INetworkMessage &networkMessage);
+  NetworkProfilerUtils();
+  ~NetworkProfilerUtils();
+  void NetworkProfiling(INetworkMessage &networkMessage);
 
 private:
-    static bool IsProfilerEnable();
-    void SendNetworkProfiling();
-    static uint64_t GetBootTime();
+  static bool IsProfilerEnable();
+  void SendNetworkProfiling();
+  static uint64_t GetBootTime();
 
 private:
-    bool enable_ = false;
-    uint64_t requestBeginTime_ = 0;
-    DfxMessage msg_;
-    void *data_ = nullptr;
-    uint32_t dataSize_ = 0;
+  bool enable_ = false;
+  uint64_t requestBeginTime_ = 0;
+  DfxMessage msg_;
+  void *data_ = nullptr;
+  uint32_t dataSize_ = 0;
 };
-}
-#endif //NETSTACK_NETSTACK_NETWORK_PROFILER_H
+} // namespace OHOS::NetStack
+#endif // NETSTACK_NETSTACK_NETWORK_PROFILER_H

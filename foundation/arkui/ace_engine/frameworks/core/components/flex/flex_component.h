@@ -186,7 +186,6 @@ public:
         return isTabContent_;
     }
 
-
 private:
     FlexDirection direction_ = FlexDirection::ROW;
     FlexAlign mainAxisAlign_ = FlexAlign::FLEX_START;

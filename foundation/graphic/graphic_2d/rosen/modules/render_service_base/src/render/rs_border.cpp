@@ -161,7 +161,7 @@ void RSBorder::SetStyleFour(const Vector4<uint32_t>& style)
         return SetStyle(static_cast<BorderStyle>(style.x_));
     }
     styles_ = { static_cast<BorderStyle>(style.x_), static_cast<BorderStyle>(style.y_),
-                static_cast<BorderStyle>(style.z_), static_cast<BorderStyle>(style.w_) };
+        static_cast<BorderStyle>(style.z_), static_cast<BorderStyle>(style.w_) };
 }
 
 void RSBorder::SetRadiusFour(const Vector4f& radius)
@@ -207,7 +207,7 @@ Vector4<uint32_t> RSBorder::GetStyleFour() const
 {
     if (styles_.size() == 4) {
         return Vector4<uint32_t>(static_cast<uint32_t>(styles_[0]), static_cast<uint32_t>(styles_[1]),
-                                 static_cast<uint32_t>(styles_[2]), static_cast<uint32_t>(styles_[3]));
+            static_cast<uint32_t>(styles_[2]), static_cast<uint32_t>(styles_[3]));
     } else {
         return Vector4<uint32_t>(static_cast<uint32_t>(GetStyle()));
     }
@@ -223,8 +223,8 @@ Vector4f RSBorder::GetDashWidthFour() const
     if (dashWidth_.size() <= 1) {
         return Vector4f(GetDashWidth());
     } else {
-        return Vector4f(GetDashWidth(BorderType::LEFT), GetDashWidth(BorderType::TOP),
-                        GetDashWidth(BorderType::RIGHT), GetDashWidth(BorderType::BOTTOM));
+        return Vector4f(GetDashWidth(BorderType::LEFT), GetDashWidth(BorderType::TOP), GetDashWidth(BorderType::RIGHT),
+            GetDashWidth(BorderType::BOTTOM));
     }
 }
 
@@ -233,8 +233,8 @@ Vector4f RSBorder::GetDashGapFour() const
     if (dashGap_.size() <= 1) {
         return Vector4f(GetDashGap());
     } else {
-        return Vector4f(GetDashGap(BorderType::LEFT), GetDashGap(BorderType::TOP),
-                        GetDashGap(BorderType::RIGHT), GetDashGap(BorderType::BOTTOM));
+        return Vector4f(GetDashGap(BorderType::LEFT), GetDashGap(BorderType::TOP), GetDashGap(BorderType::RIGHT),
+            GetDashGap(BorderType::BOTTOM));
     }
 }
 
@@ -251,8 +251,8 @@ void RSBorder::SetBorderEffect(Drawing::Pen& pen, int idx, float spaceBetweenDot
             spaceBetweenDot = width * PARAM_DOUBLE;
         }
         dotPath.AddCircle(0.0f, 0.0f, width / PARAM_DOUBLE);
-        pen.SetPathEffect(Drawing::PathEffect::CreatePathDashEffect(dotPath, spaceBetweenDot, 0.0,
-            Drawing::PathDashStyle::ROTATE));
+        pen.SetPathEffect(
+            Drawing::PathEffect::CreatePathDashEffect(dotPath, spaceBetweenDot, 0.0, Drawing::PathDashStyle::ROTATE));
         return;
     }
     if (style == BorderStyle::DASHED) {
@@ -263,7 +263,7 @@ void RSBorder::SetBorderEffect(Drawing::Pen& pen, int idx, float spaceBetweenDot
             // Set fake gap for the case when dashWidth and dashGap params are both zero to prevent solid border line
             float intervals[] = { dashWidth, bothZero ? 1.f : dashGap };
             pen.SetPathEffect(
-                Drawing::PathEffect::CreateDashPathEffect(intervals, sizeof(intervals)/sizeof(float), 0.0));
+                Drawing::PathEffect::CreateDashPathEffect(intervals, sizeof(intervals) / sizeof(float), 0.0));
             return;
         }
         double addLen = 0.0; // When left < 2 * gap, splits left to gaps.
@@ -278,10 +278,9 @@ void RSBorder::SetBorderEffect(Drawing::Pen& pen, int idx, float spaceBetweenDot
                 addLen = leftLen * width / static_cast<int>((count - DASHED_LINE_LENGTH) / (DASHED_LINE_LENGTH + 1));
             }
         }
-        float intervals[] = {
-            (dashWidth >= 0.f ? dashWidth : width * DASHED_LINE_LENGTH - delLen),
+        float intervals[] = { (dashWidth >= 0.f ? dashWidth : width * DASHED_LINE_LENGTH - delLen),
             (dashGap >= 0.f ? dashGap : width + addLen) };
-        pen.SetPathEffect(Drawing::PathEffect::CreateDashPathEffect(intervals, sizeof(intervals)/sizeof(float), 0.0));
+        pen.SetPathEffect(Drawing::PathEffect::CreateDashPathEffect(intervals, sizeof(intervals) / sizeof(float), 0.0));
         return;
     }
     pen.SetPathEffect(nullptr);
@@ -306,8 +305,8 @@ bool RSBorder::ApplyFillStyle(Drawing::Brush& brush) const
 
 bool RSBorder::ApplyPathStyle(Drawing::Pen& pen) const
 {
-    if (colors_.size() != 1 || widths_.size() != 1 || styles_.size() != 1 ||
-        dashWidth_.size() != 1 || dashGap_.size() != 1) {
+    if (colors_.size() != 1 || widths_.size() != 1 || styles_.size() != 1 || dashWidth_.size() != 1 ||
+        dashGap_.size() != 1) {
         return false;
     }
     pen.SetWidth(widths_.front());
@@ -380,9 +379,8 @@ void RSBorder::PaintFourLine(Drawing::Canvas& canvas, Drawing::Pen& pen, RectF r
     if (ApplyLineStyle(pen, RSBorder::RIGHT, rect.height_)) {
         float addLen = (GetStyle(RSBorder::RIGHT) != BorderStyle::DOTTED) ? 0.0f : 0.5f;
         canvas.AttachPen(pen);
-        canvas.DrawLine(
-            Drawing::Point(rect.GetRight() - borderRightWidth / PARAM_DOUBLE,
-                rect.GetBottom() - addLen * borderBottomWidth),
+        canvas.DrawLine(Drawing::Point(rect.GetRight() - borderRightWidth / PARAM_DOUBLE,
+                            rect.GetBottom() - addLen * borderBottomWidth),
             Drawing::Point(rect.GetRight() - borderRightWidth / PARAM_DOUBLE, rect.top_ + borderTopWidth));
         canvas.DetachPen();
     }
@@ -520,8 +518,7 @@ void RSBorder::DrawRightBorder(Drawing::Canvas& canvas, Drawing::Pen& pen, const
     rightBorder.MoveTo(x - trRad.GetX(), std::min(y, offsetY + trRad.GetY() / 2.f));
     rightBorder.ArcTo(rs.GetLeft(), rs.GetTop(), rs.GetRight(), rs.GetBottom(), RIGHT_START, SWEEP_ANGLE);
     rightBorder.ArcTo(re.GetLeft(), re.GetTop(), re.GetRight(), re.GetBottom(), RIGHT_END, SWEEP_ANGLE);
-    rightBorder.LineTo(
-        x - brRad.GetX(), std::max(offsetY + height - BOTTOMW2, offsetY + height - brRad.GetY() / 2.f));
+    rightBorder.LineTo(x - brRad.GetX(), std::max(offsetY + height - BOTTOMW2, offsetY + height - brRad.GetY() / 2.f));
     canvas.AttachPen(pen);
     if (GetStyle(RSBorder::RIGHT) == BorderStyle::SOLID) {
         Drawing::Brush brush;
@@ -577,8 +574,8 @@ void RSBorder::DrawBottomBorder(Drawing::Canvas& canvas, Drawing::Pen& pen, cons
     float endArcWidth = std::min(width - LEFTW, blRad.GetX() * 2.f);
     float startArcHeight = std::min(rrect.GetRect().GetHeight() - BOTTOMW, brRad.GetY() * 2.f);
     float endArcHeight = std::min(rrect.GetRect().GetHeight() - BOTTOMW, blRad.GetY() * 2.f);
-    auto rs = Drawing::Rect(offsetX + width - RIGHTW2 - startArcWidth, y - startArcHeight,
-                            offsetX + width - RIGHTW2, y);
+    auto rs =
+        Drawing::Rect(offsetX + width - RIGHTW2 - startArcWidth, y - startArcHeight, offsetX + width - RIGHTW2, y);
     auto re = Drawing::Rect(x, y - endArcHeight, x + endArcWidth, y);
     // create drawing path from right bottom corner to left bottom corner
     Drawing::Path bottomBorder;
@@ -641,8 +638,8 @@ void RSBorder::DrawLeftBorder(Drawing::Canvas& canvas, Drawing::Pen& pen, const 
     float endArcWidth = std::min(rrect.GetRect().GetWidth() - LEFTW, tlRad.GetX() * 2.f);
     float startArcHeight = std::min(height - BOTTOMW, blRad.GetY() * 2.f);
     float endArcHeight = std::min(height - TOPW, tlRad.GetY() * 2.f);
-    auto rs = Drawing::Rect(x, offsetY + height - BOTTOMW2 - startArcHeight,
-                            x + startArcWidth, offsetY + height - BOTTOMW2);
+    auto rs =
+        Drawing::Rect(x, offsetY + height - BOTTOMW2 - startArcHeight, x + startArcWidth, offsetY + height - BOTTOMW2);
     auto re = Drawing::Rect(x, y, x + endArcWidth, y + endArcHeight);
     // create drawing path from left bottom corner to left top corner
     Drawing::Path leftBorder;
@@ -701,9 +698,8 @@ Drawing::Point RSBorder::GetTLIP(const Drawing::RoundRect& rrect, const Drawing:
             }
         } else {
             x = rrect.GetRect().GetLeft();
-            y = std::max(y - height / 2.f,
-                         std::min(rrect.GetRect().GetTop() + rrect.GetRect().GetHeight() / 2.f,
-                                  rrect.GetRect().GetTop() + rrect.GetRect().GetHeight() - BOTTOMW));
+            y = std::max(y - height / 2.f, std::min(rrect.GetRect().GetTop() + rrect.GetRect().GetHeight() / 2.f,
+                                               rrect.GetRect().GetTop() + rrect.GetRect().GetHeight() - BOTTOMW));
         }
     } else {
         y = rrect.GetRect().GetTop() + TOPW;
@@ -748,9 +744,8 @@ Drawing::Point RSBorder::GetTRIP(const Drawing::RoundRect& rrect, const Drawing:
             }
         } else {
             x = rrect.GetRect().GetLeft() + rrect.GetRect().GetWidth();
-            y = std::max(y - height / 2.f,
-                         std::min(rrect.GetRect().GetTop() + rrect.GetRect().GetHeight() / 2.f,
-                                  rrect.GetRect().GetTop() + rrect.GetRect().GetHeight() - BOTTOMW));
+            y = std::max(y - height / 2.f, std::min(rrect.GetRect().GetTop() + rrect.GetRect().GetHeight() / 2.f,
+                                               rrect.GetRect().GetTop() + rrect.GetRect().GetHeight() - BOTTOMW));
         }
     } else {
         y = rrect.GetRect().GetTop() + TOPW;
@@ -795,9 +790,8 @@ Drawing::Point RSBorder::GetBLIP(const Drawing::RoundRect& rrect, const Drawing:
             }
         } else {
             x = rrect.GetRect().GetLeft();
-            y = std::min(y + height / 2.f,
-                         std::max(rrect.GetRect().GetTop() + rrect.GetRect().GetHeight() / 2.f,
-                                  rrect.GetRect().GetTop() + TOPW));
+            y = std::min(y + height / 2.f, std::max(rrect.GetRect().GetTop() + rrect.GetRect().GetHeight() / 2.f,
+                                               rrect.GetRect().GetTop() + TOPW));
         }
     } else {
         y = rrect.GetRect().GetTop() + rrect.GetRect().GetHeight() - BOTTOMW;
@@ -842,9 +836,8 @@ Drawing::Point RSBorder::GetBRIP(const Drawing::RoundRect& rrect, const Drawing:
             }
         } else {
             x = rrect.GetRect().GetLeft() + rrect.GetRect().GetWidth();
-            y = std::min(y + height / 2.f,
-                         std::max(rrect.GetRect().GetTop() + rrect.GetRect().GetHeight() / 2.f,
-                                  rrect.GetRect().GetTop() + TOPW));
+            y = std::min(y + height / 2.f, std::max(rrect.GetRect().GetTop() + rrect.GetRect().GetHeight() / 2.f,
+                                               rrect.GetRect().GetTop() + TOPW));
         }
     } else {
         y = rrect.GetRect().GetTop() + rrect.GetRect().GetHeight() - BOTTOMW;
@@ -880,10 +873,10 @@ std::string RSBorder::ToString() const
 bool RSBorder::HasBorder() const
 {
     return !colors_.empty() && !widths_.empty() && !styles_.empty() &&
-        !std::all_of(colors_.begin(), colors_.end(), [](const Color& color) { return color.GetAlpha() == 0; }) &&
-        !std::all_of(widths_.begin(), widths_.end(), [](const float& width) { return width <= 0.f; }) &&
-        !std::all_of(
-            styles_.begin(), styles_.end(), [](const BorderStyle& style) { return style == BorderStyle::NONE; });
+           !std::all_of(colors_.begin(), colors_.end(), [](const Color& color) { return color.GetAlpha() == 0; }) &&
+           !std::all_of(widths_.begin(), widths_.end(), [](const float& width) { return width <= 0.f; }) &&
+           !std::all_of(
+               styles_.begin(), styles_.end(), [](const BorderStyle& style) { return style == BorderStyle::NONE; });
 }
 } // namespace Rosen
 } // namespace OHOS

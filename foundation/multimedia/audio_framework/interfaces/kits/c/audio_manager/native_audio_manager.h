@@ -55,27 +55,31 @@ typedef struct OH_AudioManager OH_AudioManager;
 /**
  * @brief Get audio manager handle.
  *
- * @param audioManager the {@link OH_AudioManager} handle received from this function.
+ * @param audioManager the {@link OH_AudioManager} handle received from this
+ * function.
  * @return Function result code:
  *         {@link AUDIOCOMMON_RESULT_SUCCESS} If the execution is successful.
  *         {@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}:
- *                                                        1.The param of audioManager is nullptr;
+ *                                                        1.The param of
+ * audioManager is nullptr;
  * @since 12
  */
 OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager **audioManager);
 
 /**
  * @brief Get audio scene.
- * @param audioManager the {@link OH_AudioManager} handle received from {@link OH_GetAudioManager}.
+ * @param audioManager the {@link OH_AudioManager} handle received from {@link
+ * OH_GetAudioManager}.
  * @param scene the {@link OH_AudioScene} pointer to receive the result.
  * @return Function result code:
  *         {@link AUDIOCOMMON_RESULT_SUCCESS} If the execution is successful.
  *         {@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}:
- *                                                        1.The param of audioManager is nullptr;
- *                                                        2.The param of scene is nullptr.
+ *                                                        1.The param of
+ * audioManager is nullptr; 2.The param of scene is nullptr.
  * @since 12
  */
-OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager* manager, OH_AudioScene *scene);
+OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager *manager,
+                                       OH_AudioScene *scene);
 
 #ifdef __cplusplus
 }

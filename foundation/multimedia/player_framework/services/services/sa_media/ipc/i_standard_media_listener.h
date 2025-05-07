@@ -25,8 +25,8 @@ namespace OHOS {
 namespace Media {
 class IStandardMediaListener : public IRemoteBroker {
 public:
-    virtual ~IStandardMediaListener() = default;
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardMediaListener");
+  virtual ~IStandardMediaListener() = default;
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardMediaListener");
 };
 } // namespace Media
 } // namespace OHOS

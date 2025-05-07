@@ -13,10 +13,11 @@
  * limitations under the License.
  */
 
-#include "effect/runtime_effect.h"
 #include "effect/runtime_shader_builder.h"
 
 #include "impl_factory.h"
+
+#include "effect/runtime_effect.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -30,8 +31,8 @@ std::shared_ptr<ShaderEffect> RuntimeShaderBuilder::MakeShader(const Matrix* loc
     return impl_->MakeShader(localMatrix, isOpaque);
 }
 
-std::shared_ptr<Image> RuntimeShaderBuilder::MakeImage(GPUContext* gpuContext,
-    const Matrix* localMatrix, ImageInfo resultInfo, bool mipmapped)
+std::shared_ptr<Image> RuntimeShaderBuilder::MakeImage(
+    GPUContext* gpuContext, const Matrix* localMatrix, ImageInfo resultInfo, bool mipmapped)
 {
     return impl_->MakeImage(gpuContext, localMatrix, resultInfo, mipmapped);
 }

@@ -51,28 +51,34 @@ extern "C" {
  * @brief Constructor of websocket.
  *
  * @param onMessage Callback function invoked when a message is received.
- * @param onClose Callback function invoked when a connection closing message is closed.
- * @param onError Callback function invoked when a connection error message is received.
- * @param onOpen Callback function invoked when a connection setup message is received.
+ * @param onClose Callback function invoked when a connection closing message is
+ * closed.
+ * @param onError Callback function invoked when a connection error message is
+ * received.
+ * @param onOpen Callback function invoked when a connection setup message is
+ * received.
  * @return Pointer to the WebSocket client if success; NULL otherwise.
  * @syscap SystemCapability.Communication.NetStack
  * @since 11
  * @version 1.0
  */
-struct WebSocket *OH_WebSocketClient_Constructor(WebSocket_OnOpenCallback onOpen, WebSocket_OnMessageCallback onMessage,
-                                                 WebSocket_OnErrorCallback onError, WebSocket_OnCloseCallback onclose);
+struct WebSocket *OH_WebSocketClient_Constructor(
+    WebSocket_OnOpenCallback onOpen, WebSocket_OnMessageCallback onMessage,
+    WebSocket_OnErrorCallback onError, WebSocket_OnCloseCallback onclose);
 
 /**
  * @brief Adds the header information to the client request.
  *
  * @param client Pointer to the WebSocket client.
  * @param header Header information
- * @return 0 if success; non-0 otherwise. For details about error codes, see {@link OH_Websocket_ErrCode}.
+ * @return 0 if success; non-0 otherwise. For details about error codes, see
+ * {@link OH_Websocket_ErrCode}.
  * @syscap SystemCapability.Communication.NetStack
  * @since 11
  * @version 1.0
  */
-int OH_WebSocketClient_AddHeader(struct WebSocket *client, struct WebSocket_Header header);
+int OH_WebSocketClient_AddHeader(struct WebSocket *client,
+                                 struct WebSocket_Header header);
 
 /**
  * @brief Connects the client to the server.
@@ -80,13 +86,15 @@ int OH_WebSocketClient_AddHeader(struct WebSocket *client, struct WebSocket_Head
  * @param client Pointer to the WebSocket client.
  * @param url URL for the client to connect to the server.
  * @param options Optional parameters.
- * @return 0 if success; non-0 otherwise. For details about error codes, see {@link OH_Websocket_ErrCode}.
+ * @return 0 if success; non-0 otherwise. For details about error codes, see
+ * {@link OH_Websocket_ErrCode}.
  * @permission ohos.permission.INTERNET
  * @syscap SystemCapability.Communication.NetStack
  * @since 11
  * @version 1.0
  */
-int OH_WebSocketClient_Connect(struct WebSocket *client, const char *url, struct WebSocket_RequestOptions options);
+int OH_WebSocketClient_Connect(struct WebSocket *client, const char *url,
+                               struct WebSocket_RequestOptions options);
 
 /**
  * @brief Sends data from the client to the server.
@@ -94,13 +102,15 @@ int OH_WebSocketClient_Connect(struct WebSocket *client, const char *url, struct
  * @param client Pointer to the WebSocket client.
  * @param data Data sent by the client.
  * @param length Length of the data sent by the client.
- * @return 0 if success; non-0 otherwise. For details about error codes, see {@link OH_Websocket_ErrCode}.
+ * @return 0 if success; non-0 otherwise. For details about error codes, see
+ * {@link OH_Websocket_ErrCode}.
  * @permission ohos.permission.INTERNET
  * @syscap SystemCapability.Communication.NetStack
  * @since 11
  * @version 1.0
  */
-int OH_WebSocketClient_Send(struct WebSocket *client, char *data, size_t length);
+int OH_WebSocketClient_Send(struct WebSocket *client, char *data,
+                            size_t length);
 
 /**
  * @brief Closes a WebSocket connection.
@@ -108,19 +118,22 @@ int OH_WebSocketClient_Send(struct WebSocket *client, char *data, size_t length)
  * @param client Pointer to the WebSocket client.
  * @param url URL for the client to connect to the server.
  * @param options Optional parameters.
- * @return 0 if success; non-0 otherwise. For details about error codes, see {@link OH_Websocket_ErrCode}.
+ * @return 0 if success; non-0 otherwise. For details about error codes, see
+ * {@link OH_Websocket_ErrCode}.
  * @permission ohos.permission.INTERNET
  * @syscap SystemCapability.Communication.NetStack
  * @since 11
  * @version 1.0
  */
-int OH_WebSocketClient_Close(struct WebSocket *client, struct WebSocket_CloseOption options);
+int OH_WebSocketClient_Close(struct WebSocket *client,
+                             struct WebSocket_CloseOption options);
 
 /**
  * @brief Releases the context and resources of the WebSocket connection.
  *
  * @param client Pointer to the WebSocket client.
- * @return 0 if success; non-0 otherwise. For details about error codes, see {@link OH_Websocket_ErrCode}.
+ * @return 0 if success; non-0 otherwise. For details about error codes, see
+ * {@link OH_Websocket_ErrCode}.
  * @permission ohos.permission.INTERNET
  * @syscap SystemCapability.Communication.NetStack
  * @since 11

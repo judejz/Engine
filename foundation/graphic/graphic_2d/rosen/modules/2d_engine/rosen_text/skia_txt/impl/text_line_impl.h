@@ -16,12 +16,13 @@
 #ifndef ROSEN_MODULES_SPTEXT_TEXTLINE_IMPL_H
 #define ROSEN_MODULES_SPTEXT_TEXTLINE_IMPL_H
 
-#include "modules/skparagraph/include/TextLineBase.h"
-#include "txt/paint_record.h"
-#include "txt/text_line_base.h"
 #include <cstdint>
 #include <memory>
 #include <utility>
+
+#include "modules/skparagraph/include/TextLineBase.h"
+#include "txt/paint_record.h"
+#include "txt/text_line_base.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -38,14 +39,14 @@ public:
 
     Range<size_t> GetTextRange() const override;
 
-    void Paint(Drawing::Canvas *canvas, double x, double y) override;
+    void Paint(Drawing::Canvas* canvas, double x, double y) override;
 
 private:
     std::unique_ptr<skia::textlayout::TextLineBase> textLineBase_;
     const std::vector<PaintRecord>& paints_;
 };
-} // namepsace SPText
-} // namepsace Rosen
-} // namepsace OHOS
+} // namespace SPText
+} // namespace Rosen
+} // namespace OHOS
 
 #endif // ROSEN_MODULES_SPTEXT_TEXTLINE_IMPL_H

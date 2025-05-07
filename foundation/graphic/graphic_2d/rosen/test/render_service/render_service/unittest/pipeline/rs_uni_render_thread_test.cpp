@@ -13,18 +13,19 @@
  * limitations under the License.
  */
 
+#include <parameters.h>
+
 #include "gtest/gtest.h"
 
-#include "pipeline/rs_uni_render_thread.h"
-#include "pipeline/rs_base_render_engine.h"
-#include "pipeline/rs_render_engine.h"
-#include "pipeline/rs_main_thread.h"
-#include "params/rs_surface_render_params.h"
-#include "pipeline/rs_hardware_thread.h"
 #include "drawable/rs_display_render_node_drawable.h"
-#include "drawable/rs_surface_render_node_drawable.h"
 #include "drawable/rs_render_node_drawable.h"
-#include <parameters.h>
+#include "drawable/rs_surface_render_node_drawable.h"
+#include "params/rs_surface_render_params.h"
+#include "pipeline/rs_base_render_engine.h"
+#include "pipeline/rs_hardware_thread.h"
+#include "pipeline/rs_main_thread.h"
+#include "pipeline/rs_render_engine.h"
+#include "pipeline/rs_uni_render_thread.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -512,4 +513,4 @@ HWTEST_F(RSUniRenderThreadTest, ReleaseSelfDrawingNodeBuffer001, TestSize.Level1
     instance.ReleaseSelfDrawingNodeBuffer();
     EXPECT_TRUE(params->isHardwareEnabled_);
 }
-}
+} // namespace OHOS::Rosen

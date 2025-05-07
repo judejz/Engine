@@ -17,50 +17,42 @@
 
 using namespace OHOS::Media::Plugin;
 
-static std::shared_ptr<CodecPlugin> PluginCreator(const std::string &name)
-{
-    return std::make_shared<UtCodecTest2>(name);
+static std::shared_ptr<CodecPlugin> PluginCreator(const std::string &name) {
+  return std::make_shared<UtCodecTest2>(name);
 }
 
-static Status CodecRegister(const std::shared_ptr<Register> &reg)
-{
-    CodecPluginDef definition;
-    definition.name = "UtCodecTest2";
-    definition.pluginType = PluginType::AUDIO_DECODER;
-    definition.description = "unit test codec test2";
-    definition.rank = 100; // 100
-    definition.creator = PluginCreator;
-    return reg->AddPlugin(definition);
+static Status CodecRegister(const std::shared_ptr<Register> &reg) {
+  CodecPluginDef definition;
+  definition.name = "UtCodecTest2";
+  definition.pluginType = PluginType::AUDIO_DECODER;
+  definition.description = "unit test codec test2";
+  definition.rank = 100; // 100
+  definition.creator = PluginCreator;
+  return reg->AddPlugin(definition);
 }
 
 PLUGIN_DEFINITION(UtCodecTest2, LicenseType::APACHE_V2, CodecRegister, [] {});
 
-Status UtCodecTest2::QueueInputBuffer(const std::shared_ptr<Buffer> &inputBuffer, int32_t timeoutMs)
-{
-    return Status::OK;
+Status
+UtCodecTest2::QueueInputBuffer(const std::shared_ptr<Buffer> &inputBuffer,
+                               int32_t timeoutMs) {
+  return Status::OK;
 }
 
-Status UtCodecTest2::QueueOutputBuffer(const std::shared_ptr<Buffer> &outputBuffers, int32_t timeoutMs)
-{
-    return Status::OK;
+Status
+UtCodecTest2::QueueOutputBuffer(const std::shared_ptr<Buffer> &outputBuffers,
+                                int32_t timeoutMs) {
+  return Status::OK;
 }
 
-Status UtCodecTest2::Flush()
-{
-    return Status::OK;
+Status UtCodecTest2::Flush() { return Status::OK; }
+
+Status UtCodecTest2::SetDataCallback(DataCallback *dataCallback) {
+  return Status::OK;
 }
 
-Status UtCodecTest2::SetDataCallback(DataCallback* dataCallback)
-{
-    return Status::OK;
+std::shared_ptr<Allocator> UtCodecTest2::GetAllocator() {
+  return std::shared_ptr<Allocator>();
 }
 
-std::shared_ptr<Allocator> UtCodecTest2::GetAllocator()
-{
-    return std::shared_ptr<Allocator>();
-}
-
-Status UtCodecTest2::SetCallback(Callback* cb)
-{
-    return Status::OK;
-}
+Status UtCodecTest2::SetCallback(Callback *cb) { return Status::OK; }

@@ -17,7 +17,6 @@
 #define FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_JAVA_JNI_ENVIRONMENT_PROXY_IMPL_H
 
 #include "base/utils/noncopyable.h"
-
 #include "core/common/environment/environment_interface.h"
 
 namespace OHOS::Ace::Platform {

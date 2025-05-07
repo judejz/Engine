@@ -151,13 +151,14 @@ OffsetF LayoutWrapper::GetParentGlobalOffsetWithSafeArea(bool checkBoundary, boo
     auto parent = host->GetAncestorNodeOfFrame(checkBoundary);
     while (parent) {
         auto parentRenderContext = parent->GetRenderContext();
-        if (checkPosition && parentRenderContext && parentRenderContext->GetPositionProperty() && parentRenderContext->GetPositionProperty()->HasPosition()) {
+        if (checkPosition && parentRenderContext && parentRenderContext->GetPositionProperty() &&
+            parentRenderContext->GetPositionProperty()->HasPosition()) {
             auto parentLayoutProp = parent->GetLayoutProperty();
             CHECK_NULL_RETURN(parentLayoutProp, offset);
             auto parentLayoutConstraint = parentLayoutProp->GetLayoutConstraint();
             CHECK_NULL_RETURN(parentLayoutConstraint.has_value(), offset);
-            auto renderPosition =
-                FrameNode::ContextPositionConvertToPX(parentRenderContext, parentLayoutConstraint.value().percentReference);
+            auto renderPosition = FrameNode::ContextPositionConvertToPX(
+                parentRenderContext, parentLayoutConstraint.value().percentReference);
             offset += OffsetF(static_cast<float>(renderPosition.first), static_cast<float>(renderPosition.second));
         } else {
             offset += parent->GetFrameRectWithSafeArea().GetOffset();
@@ -188,11 +189,11 @@ RectF LayoutWrapper::GetFrameRectWithSafeArea(bool checkPosition) const
         CHECK_NULL_RETURN(layoutProp, rect);
         auto layoutConstraint = layoutProp->GetLayoutConstraint();
         CHECK_NULL_RETURN(layoutConstraint.has_value(), rect);
-        auto renderPosition = FrameNode::ContextPositionConvertToPX(
-            renderContext, layoutConstraint.value().percentReference);
+        auto renderPosition =
+            FrameNode::ContextPositionConvertToPX(renderContext, layoutConstraint.value().percentReference);
         auto size = (geometryNode->GetSelfAdjust() + geometryNode->GetFrameRect()).GetSize();
-        rect = RectF(OffsetF(static_cast<float>(renderPosition.first),
-            static_cast<float>(renderPosition.second)), size);
+        rect =
+            RectF(OffsetF(static_cast<float>(renderPosition.first), static_cast<float>(renderPosition.second)), size);
         return rect;
     }
     return geometryNode->GetSelfAdjust() + geometryNode->GetFrameRect();
@@ -216,8 +217,7 @@ void LayoutWrapper::AdjustNotExpandNode()
         adjustedRect += geometryNode->GetParentAdjust();
     }
     geometryNode->SetSelfAdjust(adjustedRect - geometryNode->GetFrameRect());
-    renderContext->UpdatePaintRect(
-        adjustedRect + geometryNode->GetPixelGridRoundRect() - geometryNode->GetFrameRect());
+    renderContext->UpdatePaintRect(adjustedRect + geometryNode->GetPixelGridRoundRect() - geometryNode->GetFrameRect());
 }
 
 void LayoutWrapper::ExpandSafeArea()

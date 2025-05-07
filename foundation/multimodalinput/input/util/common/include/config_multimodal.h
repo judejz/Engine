@@ -23,17 +23,17 @@ namespace MMI {
 #define DEF_MMI_DATA_ROOT "/data/mmi/"
 #define DEF_EXP_CONFIG "/system/etc/mmi_device_config.ini"
 #ifdef __aarch64__
-    #define DEF_EXP_SOPATH "/system/lib64/"
+#define DEF_EXP_SOPATH "/system/lib64/"
 #else
-    #define DEF_EXP_SOPATH "/system/lib/"
+#define DEF_EXP_SOPATH "/system/lib/"
 #endif
 #define DEF_SCREEN_MAX_WIDTH 480
 #define DEF_SCREEN_MAX_HEIGHT 960
 
 // Maximum buffer size of network packets
-#define MAX_PACKET_BUF_SIZE (1024*8)
+#define MAX_PACKET_BUF_SIZE (1024 * 8)
 // Maximum buffer size of socket stream
-#define MAX_STREAM_BUF_SIZE (MAX_PACKET_BUF_SIZE*2)
+#define MAX_STREAM_BUF_SIZE (MAX_PACKET_BUF_SIZE * 2)
 #define MAX_VECTOR_SIZE 1000
 #define MAX_INPUT_DEVICE 64
 #define MAX_SUPPORT_KEY 5
@@ -52,7 +52,7 @@ namespace MMI {
 // Server failure restart cooldown
 #define SERVER_RESTART_COOLING_TIME 2000
 // Thread death threshold time
-#define MAX_THREAD_DEATH_TIME (6*1000)
+#define MAX_THREAD_DEATH_TIME (6 * 1000)
 // notifyDeviceChange@Device added
 #define MMISEVER_WMS_DEVICE_ADDED 1
 // notifyDeviceChange@Device removed

@@ -109,27 +109,61 @@ const std::map<std::string, Tag> g_tagMap = {
     {"lyrics", Tag::MEDIA_LYRICS},
 };
 
-std::map<std::string, std::function<void(Meta&, AVDictionaryEntry*)>> g_MediaMap = {
-    {"title", [](Meta& meta, AVDictionaryEntry* tag) {meta.Set<Tag::MEDIA_TITLE>(tag->value); }},
-    {"artist", [](Meta& meta, AVDictionaryEntry* tag) {meta.Set<Tag::MEDIA_ARTIST>(tag->value); }},
-    {"lyricist", [](Meta& meta, AVDictionaryEntry* tag) {meta.Set<Tag::MEDIA_LYRICIST>(tag->value); }},
-    {"album", [](Meta& meta, AVDictionaryEntry* tag) {meta.Set<Tag::MEDIA_ALBUM>(tag->value); }},
-    {"album-artist", [](Meta& meta, AVDictionaryEntry* tag) {meta.Set<Tag::MEDIA_ALBUM_ARTIST>(tag->value); }},
-    {"date", [](Meta& meta, AVDictionaryEntry* tag) {
-        uint32_t year;
-        uint32_t month;
-        uint32_t day = 0;
-        if (sscanf_s(tag->value, "%04u-%02u-%02u", &year, &month, &day) == 3) { // 3
-            meta.Set<Tag::MEDIA_DATE>(RemoveDelimiter(tag->value, '-'));
-        }
-    }},
-    {"comment", [](Meta& meta, AVDictionaryEntry* tag) {meta.Set<Tag::MEDIA_COMMENT>(tag->value); }},
-    {"genre", [](Meta& meta, AVDictionaryEntry* tag) {meta.Set<Tag::MEDIA_GENRE>(tag->value); }},
-    {"copyright", [](Meta& meta, AVDictionaryEntry* tag) {meta.Set<Tag::MEDIA_COPYRIGHT>(tag->value); }},
-    {"language", [](Meta& meta, AVDictionaryEntry* tag) {meta.Set<Tag::MEDIA_LANGUAGE>(tag->value); }},
-    {"description", [](Meta& meta, AVDictionaryEntry* tag) {meta.Set<Tag::MEDIA_DESCRIPTION>(tag->value); }},
-    {"lyrics", [](Meta& meta, AVDictionaryEntry* tag) {meta.Set<Tag::MEDIA_LYRICS>(tag->value); }}
-};
+std::map<std::string, std::function<void(Meta &, AVDictionaryEntry *)>>
+    g_MediaMap = {
+        {"title",
+         [](Meta &meta, AVDictionaryEntry *tag) {
+           meta.Set<Tag::MEDIA_TITLE>(tag->value);
+         }},
+        {"artist",
+         [](Meta &meta, AVDictionaryEntry *tag) {
+           meta.Set<Tag::MEDIA_ARTIST>(tag->value);
+         }},
+        {"lyricist",
+         [](Meta &meta, AVDictionaryEntry *tag) {
+           meta.Set<Tag::MEDIA_LYRICIST>(tag->value);
+         }},
+        {"album",
+         [](Meta &meta, AVDictionaryEntry *tag) {
+           meta.Set<Tag::MEDIA_ALBUM>(tag->value);
+         }},
+        {"album-artist",
+         [](Meta &meta, AVDictionaryEntry *tag) {
+           meta.Set<Tag::MEDIA_ALBUM_ARTIST>(tag->value);
+         }},
+        {"date",
+         [](Meta &meta, AVDictionaryEntry *tag) {
+           uint32_t year;
+           uint32_t month;
+           uint32_t day = 0;
+           if (sscanf_s(tag->value, "%04u-%02u-%02u", &year, &month, &day) ==
+               3) { // 3
+             meta.Set<Tag::MEDIA_DATE>(RemoveDelimiter(tag->value, '-'));
+           }
+         }},
+        {"comment",
+         [](Meta &meta, AVDictionaryEntry *tag) {
+           meta.Set<Tag::MEDIA_COMMENT>(tag->value);
+         }},
+        {"genre",
+         [](Meta &meta, AVDictionaryEntry *tag) {
+           meta.Set<Tag::MEDIA_GENRE>(tag->value);
+         }},
+        {"copyright",
+         [](Meta &meta, AVDictionaryEntry *tag) {
+           meta.Set<Tag::MEDIA_COPYRIGHT>(tag->value);
+         }},
+        {"language",
+         [](Meta &meta, AVDictionaryEntry *tag) {
+           meta.Set<Tag::MEDIA_LANGUAGE>(tag->value);
+         }},
+        {"description",
+         [](Meta &meta, AVDictionaryEntry *tag) {
+           meta.Set<Tag::MEDIA_DESCRIPTION>(tag->value);
+         }},
+        {"lyrics", [](Meta &meta, AVDictionaryEntry *tag) {
+           meta.Set<Tag::MEDIA_LYRICS>(tag->value);
+         }}};
 
 const std::vector<std::pair<AudioAacProfile, int32_t>> g_AacProfileMap = {
     {AudioAacProfile::MAIN, FF_PROFILE_AAC_MAIN},
@@ -174,10 +208,9 @@ std::map<VideoH264Profile, int32_t> g_H264ProfileMap = {
     {VideoH264Profile::HIGH, FF_PROFILE_H264_HIGH},
     {VideoH264Profile::HIGH10, FF_PROFILE_H264_HIGH_10},
     {VideoH264Profile::HIGH422, FF_PROFILE_H264_HIGH_422},
-    {VideoH264Profile::HIGH444, FF_PROFILE_H264_HIGH_444}
-};
+    {VideoH264Profile::HIGH444, FF_PROFILE_H264_HIGH_444}};
 std::vector<std::pair<AudioSampleFormat, AVSampleFormat>> g_pFfSampleFmtMap = {
-    {AudioSampleFormat::U8,  AVSampleFormat::AV_SAMPLE_FMT_U8},
+    {AudioSampleFormat::U8, AVSampleFormat::AV_SAMPLE_FMT_U8},
     {AudioSampleFormat::U8P, AVSampleFormat::AV_SAMPLE_FMT_U8P},
     {AudioSampleFormat::S16, AVSampleFormat::AV_SAMPLE_FMT_S16},
     {AudioSampleFormat::S16P, AVSampleFormat::AV_SAMPLE_FMT_S16P},
@@ -192,304 +225,298 @@ std::vector<std::pair<AudioSampleFormat, AVSampleFormat>> g_pFfSampleFmtMap = {
 };
 } // namespace
 
-std::string AVStrError(int errnum)
-{
-    char errbuf[AV_ERROR_MAX_STRING_SIZE] = {0};
-    av_strerror(errnum, errbuf, AV_ERROR_MAX_STRING_SIZE);
-    return std::string(errbuf);
+std::string AVStrError(int errnum) {
+  char errbuf[AV_ERROR_MAX_STRING_SIZE] = {0};
+  av_strerror(errnum, errbuf, AV_ERROR_MAX_STRING_SIZE);
+  return std::string(errbuf);
 }
 
-int64_t ConvertTimeFromFFmpeg(int64_t pts, AVRational base)
-{
-    int64_t out;
-    if (pts == AV_NOPTS_VALUE) {
-        out = -1;
-    } else {
-        AVRational bq = {1, HST_SECOND};
-        out = av_rescale_q(pts, base, bq);
+int64_t ConvertTimeFromFFmpeg(int64_t pts, AVRational base) {
+  int64_t out;
+  if (pts == AV_NOPTS_VALUE) {
+    out = -1;
+  } else {
+    AVRational bq = {1, HST_SECOND};
+    out = av_rescale_q(pts, base, bq);
+  }
+  return out;
+}
+
+int64_t ConvertTimeToFFmpeg(int64_t timestampUs, AVRational base) {
+  int64_t result;
+  if (base.num == 0) {
+    result = AV_NOPTS_VALUE;
+  } else {
+    AVRational bq = {1, HST_SECOND};
+    result = av_rescale_q(timestampUs, bq, base);
+  }
+  return result;
+}
+
+int FillAVPicture(AVFrame *picture, uint8_t *ptr, enum AVPixelFormat pixFmt,
+                  int width, int height) {
+  (void)picture;
+  (void)ptr;
+  (void)pixFmt;
+  (void)width;
+  (void)height;
+  return 0;
+}
+
+int GetAVPictureSize(int pixFmt, int width, int height) {
+  AVFrame dummy;
+  return FillAVPicture(&dummy, nullptr, static_cast<AVPixelFormat>(pixFmt),
+                       width, height);
+}
+
+std::string RemoveDelimiter(const char *str, char delimiter) {
+  std::string tmp(str);
+  RemoveDelimiter(delimiter, tmp);
+  return tmp;
+}
+
+void RemoveDelimiter(char delimiter, std::string &str) {
+  for (auto it = std::find(str.begin(), str.end(), delimiter);
+       it != str.end();) {
+    it = str.erase(it);
+    if (*it != delimiter) {
+      it = std::find(it, str.end(), delimiter);
     }
-    return out;
+  }
 }
 
-int64_t ConvertTimeToFFmpeg(int64_t timestampUs, AVRational base)
-{
-    int64_t result;
-    if (base.num == 0) {
-        result = AV_NOPTS_VALUE;
-    } else {
-        AVRational bq = {1, HST_SECOND};
-        result = av_rescale_q(timestampUs, bq, base);
+void ReplaceDelimiter(const std::string &delmiters, char newDelimiter,
+                      std::string &str) {
+  for (auto it = str.begin(); it != str.end(); ++it) {
+    if (delmiters.find(newDelimiter) != std::string::npos) {
+      *it = newDelimiter;
     }
-    return result;
+  }
 }
 
-int FillAVPicture(AVFrame* picture, uint8_t* ptr, enum AVPixelFormat pixFmt, int width, int height)
-{
-    (void)picture;
-    (void)ptr;
-    (void)pixFmt;
-    (void)width;
-    (void)height;
+std::vector<std::string> SplitString(const char *str, char delimiter) {
+  std::vector<std::string> rtv;
+  if (str) {
+    SplitString(std::string(str), delimiter).swap(rtv);
+  }
+  return rtv;
+}
+
+std::vector<std::string> SplitString(const std::string &str, char delimiter) {
+  if (str.empty()) {
+    return {};
+  }
+  std::vector<std::string> rtv;
+  std::string::size_type startPos = 0;
+  std::string::size_type endPos = str.find_first_of(delimiter, startPos);
+  while (startPos != endPos) {
+    rtv.emplace_back(str.substr(startPos, endPos - startPos));
+    if (endPos == std::string::npos) {
+      break;
+    }
+    startPos = endPos + 1;
+    endPos = str.find_first_of(delimiter, startPos);
+  }
+  return rtv;
+}
+
+AudioSampleFormat ConvFf2PSampleFmt(AVSampleFormat sampleFormat) {
+  auto ite = std::find_if(
+      g_pFfSampleFmtMap.begin(), g_pFfSampleFmtMap.end(),
+      [&sampleFormat](const std::pair<AudioSampleFormat, AVSampleFormat> &item)
+          -> bool { return item.second == sampleFormat; });
+  if (ite == g_pFfSampleFmtMap.end()) {
+    return AudioSampleFormat::NONE;
+  }
+  return ite->first;
+}
+
+AVSampleFormat ConvP2FfSampleFmt(AudioSampleFormat sampleFormat) {
+  auto ite = std::find_if(
+      g_pFfSampleFmtMap.begin(), g_pFfSampleFmtMap.end(),
+      [&sampleFormat](const std::pair<AudioSampleFormat, AVSampleFormat> &item)
+          -> bool { return item.first == sampleFormat; });
+  if (ite == g_pFfSampleFmtMap.end()) {
+    return AV_SAMPLE_FMT_NONE;
+  }
+  return ite->second;
+}
+
+AudioChannelLayout GetDefaultChannelLayout(int channels) {
+  AudioChannelLayout ret;
+  switch (channels) {
+  case 1: { // 1: MONO
+    ret = AudioChannelLayout::MONO;
+    break;
+  }
+  case 2: { // 2: STEREO
+    ret = AudioChannelLayout::STEREO;
+    break;
+  }
+  case 4: { // 4: CH_4POINT0
+    ret = AudioChannelLayout::CH_4POINT0;
+    break;
+  }
+  case 6: { // 6: CH_5POINT1
+    ret = AudioChannelLayout::CH_5POINT1;
+    break;
+  }
+  case 8: { // 8: CH_5POINT1POINT2 or CH_7POINT1
+    ret = AudioChannelLayout::CH_5POINT1POINT2;
+    break;
+  }
+  case 10: { // 10: CH_7POINT1POINT2 or CH_5POINT1POINT4 ?
+    ret = AudioChannelLayout::CH_7POINT1POINT2;
+    break;
+  }
+  case 12: { // 12: CH_7POINT1POINT4 or CH_10POINT2 ?
+    ret = AudioChannelLayout::CH_7POINT1POINT4;
+    break;
+  }
+  case 14: { // 14: CH_9POINT1POINT4
+    ret = AudioChannelLayout::CH_9POINT1POINT4;
+    break;
+  }
+  case 16: { // 16: CH_9POINT1POINT6
+    ret = AudioChannelLayout::CH_9POINT1POINT6;
+    break;
+  }
+  case 24: { // 24: CH_22POINT2
+    ret = AudioChannelLayout::CH_22POINT2;
+    break;
+  }
+  default: {
+    ret = AudioChannelLayout::UNKNOWN;
+    break;
+  }
+  }
+  return ret;
+}
+
+AudioChannelLayout ConvertChannelLayoutFromFFmpeg(int channels,
+                                                  uint64_t ffChannelLayout) {
+  uint64_t channelLayout = 0;
+  uint64_t mask;
+  for (uint8_t bitPos = 0, channelNum = 0;
+       (bitPos < 64) && (channelNum < channels); ++bitPos) { // 64
+    mask = 1ULL << bitPos;
+    if (!(mask & ffChannelLayout)) {
+      continue;
+    }
+    channelNum++;
+    auto it = g_fromFFMPEGChannelLayout.find(mask);
+    if (it != g_fromFFMPEGChannelLayout.end()) {
+      channelLayout |= static_cast<uint64_t>(it->second);
+    } else {
+      MEDIA_LOG_W("unsupported audio channel layout: " PUBLIC_LOG_U64, mask);
+    }
+  }
+  auto ret = static_cast<AudioChannelLayout>(channelLayout);
+  if (ffChannelLayout == 0) {
+    ret = GetDefaultChannelLayout(channels);
+  }
+  return ret;
+}
+
+uint64_t ConvertChannelLayoutToFFmpeg(AudioChannelLayout channelLayout) {
+  auto it = g_toFFMPEGChannelLayout.find(channelLayout);
+  if (it == g_toFFMPEGChannelLayout.end()) {
+    MEDIA_LOG_E("ConvertChannelLayoutToFFmpeg: unknown audio channel "
+                "layout: " PUBLIC_LOG_U64,
+                channelLayout);
     return 0;
+  }
+  return it->second;
 }
 
-int GetAVPictureSize(int pixFmt, int width, int height)
-{
-    AVFrame dummy;
-    return FillAVPicture(&dummy, nullptr, static_cast<AVPixelFormat>(pixFmt), width, height);
-}
-
-std::string RemoveDelimiter(const char* str, char delimiter)
-{
-    std::string tmp(str);
-    RemoveDelimiter(delimiter, tmp);
-    return tmp;
-}
-
-void RemoveDelimiter(char delimiter, std::string& str)
-{
-    for (auto it = std::find(str.begin(), str.end(), delimiter); it != str.end();) {
-        it = str.erase(it);
-        if (*it != delimiter) {
-            it = std::find(it, str.end(), delimiter);
-        }
+bool FindAvMetaNameByTag(Tag tag, std::string &metaName) {
+  for (const auto &pair : g_tagMap) {
+    if (pair.second == tag) {
+      metaName = pair.first;
+      return true;
     }
+  }
+  return false;
 }
 
-void ReplaceDelimiter(const std::string& delmiters, char newDelimiter, std::string& str)
-{
-    for (auto it = str.begin(); it != str.end(); ++it) {
-        if (delmiters.find(newDelimiter) != std::string::npos) {
-            *it = newDelimiter;
-        }
+void InsertMediaTag(Meta &meta, AVDictionaryEntry *tag) {
+  for (auto e : g_MediaMap) {
+    if (e.first == tag->key) {
+      e.second(meta, tag);
+      return;
     }
+  }
 }
 
-std::vector<std::string> SplitString(const char* str, char delimiter)
-{
-    std::vector<std::string> rtv;
-    if (str) {
-        SplitString(std::string(str), delimiter).swap(rtv);
-    }
-    return rtv;
+AudioAacProfile ConvAacProfileFromFfmpeg(int32_t ffmpegProfile) {
+  auto ite =
+      std::find_if(g_AacProfileMap.begin(), g_AacProfileMap.end(),
+                   [&](const std::pair<AudioAacProfile, int32_t> &tmp) -> bool {
+                     return tmp.second == ffmpegProfile;
+                   });
+  return ite == g_AacProfileMap.end() ? AudioAacProfile::NONE : ite->first;
 }
 
-std::vector<std::string> SplitString(const std::string& str, char delimiter)
-{
-    if (str.empty()) {
-        return {};
-    }
-    std::vector<std::string> rtv;
-    std::string::size_type startPos = 0;
-    std::string::size_type endPos = str.find_first_of(delimiter, startPos);
-    while (startPos != endPos) {
-        rtv.emplace_back(str.substr(startPos, endPos - startPos));
-        if (endPos == std::string::npos) {
-            break;
-        }
-        startPos = endPos + 1;
-        endPos = str.find_first_of(delimiter, startPos);
-    }
-    return rtv;
+int32_t ConvAacProfileToFfmpeg(AudioAacProfile profile) {
+  auto ite =
+      std::find_if(g_AacProfileMap.begin(), g_AacProfileMap.end(),
+                   [&](const std::pair<AudioAacProfile, int32_t> &tmp) -> bool {
+                     return tmp.first == profile;
+                   });
+  return ite == g_AacProfileMap.end() ? FF_PROFILE_UNKNOWN : ite->second;
 }
 
-AudioSampleFormat ConvFf2PSampleFmt(AVSampleFormat sampleFormat)
-{
-    auto ite = std::find_if(g_pFfSampleFmtMap.begin(), g_pFfSampleFmtMap.end(),
-        [&sampleFormat] (const std::pair<AudioSampleFormat, AVSampleFormat>& item) ->bool {
-        return item.second == sampleFormat;
-    });
-    if (ite == g_pFfSampleFmtMap.end()) {
-        return AudioSampleFormat::NONE;
-    }
-    return ite->first;
-}
-
-AVSampleFormat ConvP2FfSampleFmt(AudioSampleFormat sampleFormat)
-{
-    auto ite = std::find_if(g_pFfSampleFmtMap.begin(), g_pFfSampleFmtMap.end(),
-        [&sampleFormat] (const std::pair<AudioSampleFormat, AVSampleFormat>& item) ->bool {
-        return item.first == sampleFormat;
-    });
-    if (ite == g_pFfSampleFmtMap.end()) {
-        return AV_SAMPLE_FMT_NONE;
-    }
-    return ite->second;
-}
-
-AudioChannelLayout GetDefaultChannelLayout(int channels)
-{
-    AudioChannelLayout ret;
-    switch (channels) {
-        case 1: { // 1: MONO
-            ret = AudioChannelLayout::MONO;
-            break;
-        }
-        case 2: { // 2: STEREO
-            ret = AudioChannelLayout::STEREO;
-            break;
-        }
-        case 4: { // 4: CH_4POINT0
-            ret = AudioChannelLayout::CH_4POINT0;
-            break;
-        }
-        case 6: { // 6: CH_5POINT1
-            ret = AudioChannelLayout::CH_5POINT1;
-            break;
-        }
-        case 8: { // 8: CH_5POINT1POINT2 or CH_7POINT1
-            ret = AudioChannelLayout::CH_5POINT1POINT2;
-            break;
-        }
-        case 10: { // 10: CH_7POINT1POINT2 or CH_5POINT1POINT4 ?
-            ret = AudioChannelLayout::CH_7POINT1POINT2;
-            break;
-        }
-        case 12: { // 12: CH_7POINT1POINT4 or CH_10POINT2 ?
-            ret = AudioChannelLayout::CH_7POINT1POINT4;
-            break;
-        }
-        case 14: { // 14: CH_9POINT1POINT4
-            ret = AudioChannelLayout::CH_9POINT1POINT4;
-            break;
-        }
-        case 16: { // 16: CH_9POINT1POINT6
-            ret = AudioChannelLayout::CH_9POINT1POINT6;
-            break;
-        }
-        case 24: { // 24: CH_22POINT2
-            ret = AudioChannelLayout::CH_22POINT2;
-            break;
-        }
-        default: {
-            ret = AudioChannelLayout::UNKNOWN;
-            break;
-        }
-    }
-    return ret;
-}
-
-AudioChannelLayout ConvertChannelLayoutFromFFmpeg(int channels, uint64_t ffChannelLayout)
-{
-    uint64_t channelLayout = 0;
-    uint64_t mask;
-    for (uint8_t bitPos = 0, channelNum = 0; (bitPos < 64) && (channelNum < channels); ++bitPos) { // 64
-        mask = 1ULL << bitPos;
-        if (!(mask & ffChannelLayout)) {
-            continue;
-        }
-        channelNum++;
-        auto it = g_fromFFMPEGChannelLayout.find(mask);
-        if (it != g_fromFFMPEGChannelLayout.end()) {
-            channelLayout |= static_cast<uint64_t>(it->second);
-        } else {
-            MEDIA_LOG_W("unsupported audio channel layout: " PUBLIC_LOG_U64, mask);
-        }
-    }
-    auto ret = static_cast<AudioChannelLayout>(channelLayout);
-    if (ffChannelLayout == 0) {
-        ret = GetDefaultChannelLayout(channels);
-    }
-    return ret;
-}
-
-uint64_t ConvertChannelLayoutToFFmpeg(AudioChannelLayout channelLayout)
-{
-    auto it = g_toFFMPEGChannelLayout.find(channelLayout);
-    if (it == g_toFFMPEGChannelLayout.end()) {
-        MEDIA_LOG_E("ConvertChannelLayoutToFFmpeg: unknown audio channel layout: " PUBLIC_LOG_U64, channelLayout);
-        return 0;
-    }
-    return it->second;
-}
-
-bool FindAvMetaNameByTag(Tag tag, std::string& metaName)
-{
-    for (const auto& pair : g_tagMap) {
-        if (pair.second == tag) {
-            metaName = pair.first;
-            return true;
-        }
-    }
-    return false;
-}
-
-void InsertMediaTag(Meta& meta, AVDictionaryEntry* tag)
-{
-    for (auto e : g_MediaMap) {
-        if (e.first == tag->key) {
-            e.second(meta, tag);
-            return;
-        }
-    }
-}
-
-AudioAacProfile ConvAacProfileFromFfmpeg(int32_t ffmpegProfile)
-{
-    auto ite = std::find_if(g_AacProfileMap.begin(), g_AacProfileMap.end(),
-        [&] (const std::pair<AudioAacProfile, int32_t>& tmp) -> bool {
-        return tmp.second == ffmpegProfile;
-    });
-    return ite == g_AacProfileMap.end() ? AudioAacProfile::NONE : ite->first;
-}
-
-int32_t ConvAacProfileToFfmpeg(AudioAacProfile profile)
-{
-    auto ite = std::find_if(g_AacProfileMap.begin(), g_AacProfileMap.end(),
-        [&] (const std::pair<AudioAacProfile, int32_t>& tmp) -> bool {
-        return tmp.first == profile;
-    });
-    return ite == g_AacProfileMap.end() ? FF_PROFILE_UNKNOWN : ite->second;
-}
-
-VideoPixelFormat ConvertPixelFormatFromFFmpeg(int32_t ffmpegPixelFormat)
-{
-    auto iter = std::find_if(g_pixelFormatMap.begin(), g_pixelFormatMap.end(),
-        [&] (const std::pair<VideoPixelFormat, AVPixelFormat>& tmp) -> bool {
+VideoPixelFormat ConvertPixelFormatFromFFmpeg(int32_t ffmpegPixelFormat) {
+  auto iter = std::find_if(
+      g_pixelFormatMap.begin(), g_pixelFormatMap.end(),
+      [&](const std::pair<VideoPixelFormat, AVPixelFormat> &tmp) -> bool {
         return tmp.second == ffmpegPixelFormat;
-    });
-    return iter == g_pixelFormatMap.end() ? VideoPixelFormat::UNKNOWN : iter->first;
+      });
+  return iter == g_pixelFormatMap.end() ? VideoPixelFormat::UNKNOWN
+                                        : iter->first;
 }
 
-AVPixelFormat ConvertPixelFormatToFFmpeg(VideoPixelFormat pixelFormat)
-{
-    auto iter = std::find_if(g_pixelFormatMap.begin(), g_pixelFormatMap.end(),
-        [&] (const std::pair<VideoPixelFormat, AVPixelFormat>& tmp) -> bool {
+AVPixelFormat ConvertPixelFormatToFFmpeg(VideoPixelFormat pixelFormat) {
+  auto iter = std::find_if(
+      g_pixelFormatMap.begin(), g_pixelFormatMap.end(),
+      [&](const std::pair<VideoPixelFormat, AVPixelFormat> &tmp) -> bool {
         return tmp.first == pixelFormat;
-    });
-    return iter == g_pixelFormatMap.end() ? AV_PIX_FMT_NONE : iter->second;
+      });
+  return iter == g_pixelFormatMap.end() ? AV_PIX_FMT_NONE : iter->second;
 }
 
-bool IsYuvFormat(AVPixelFormat format)
-{
-    return (format == AV_PIX_FMT_YUV420P || format == AV_PIX_FMT_NV12 || format == AV_PIX_FMT_NV21 ||
-            format == AV_PIX_FMT_YUYV422 || format == AV_PIX_FMT_YUV422P || format == AV_PIX_FMT_YUV444P ||
-            format == AV_PIX_FMT_YUV410P || format == AV_PIX_FMT_YUV411P || format == AV_PIX_FMT_YUVJ420P ||
-            format == AV_PIX_FMT_YUVJ422P || format == AV_PIX_FMT_YUVJ444P);
+bool IsYuvFormat(AVPixelFormat format) {
+  return (format == AV_PIX_FMT_YUV420P || format == AV_PIX_FMT_NV12 ||
+          format == AV_PIX_FMT_NV21 || format == AV_PIX_FMT_YUYV422 ||
+          format == AV_PIX_FMT_YUV422P || format == AV_PIX_FMT_YUV444P ||
+          format == AV_PIX_FMT_YUV410P || format == AV_PIX_FMT_YUV411P ||
+          format == AV_PIX_FMT_YUVJ420P || format == AV_PIX_FMT_YUVJ422P ||
+          format == AV_PIX_FMT_YUVJ444P);
 }
 
-bool IsRgbFormat(AVPixelFormat format)
-{
-    return (format == AV_PIX_FMT_ABGR || format == AV_PIX_FMT_ARGB || format == AV_PIX_FMT_RGBA ||
-            format == AV_PIX_FMT_BGRA || format == AV_PIX_FMT_RGB24 || format == AV_PIX_FMT_BGR24);
+bool IsRgbFormat(AVPixelFormat format) {
+  return (format == AV_PIX_FMT_ABGR || format == AV_PIX_FMT_ARGB ||
+          format == AV_PIX_FMT_RGBA || format == AV_PIX_FMT_BGRA ||
+          format == AV_PIX_FMT_RGB24 || format == AV_PIX_FMT_BGR24);
 }
 
-VideoH264Profile ConvH264ProfileFromFfmpeg(int32_t ffmpegProfile)
-{
-    auto iter = std::find_if(g_H264ProfileMap.begin(), g_H264ProfileMap.end(),
-                             [&] (const std::pair<VideoH264Profile, int32_t>& tmp) -> bool {
+VideoH264Profile ConvH264ProfileFromFfmpeg(int32_t ffmpegProfile) {
+  auto iter = std::find_if(
+      g_H264ProfileMap.begin(), g_H264ProfileMap.end(),
+      [&](const std::pair<VideoH264Profile, int32_t> &tmp) -> bool {
         return tmp.second == ffmpegProfile;
-    });
-    return (iter == g_H264ProfileMap.end()) ? VideoH264Profile::UNKNOWN : iter->first;
+      });
+  return (iter == g_H264ProfileMap.end()) ? VideoH264Profile::UNKNOWN
+                                          : iter->first;
 }
 
-int32_t ConvH264ProfileToFfmpeg(VideoH264Profile profile)
-{
-    auto iter = std::find_if(g_H264ProfileMap.begin(), g_H264ProfileMap.end(),
-                             [&] (const std::pair<VideoH264Profile, int32_t>& tmp) -> bool {
+int32_t ConvH264ProfileToFfmpeg(VideoH264Profile profile) {
+  auto iter = std::find_if(
+      g_H264ProfileMap.begin(), g_H264ProfileMap.end(),
+      [&](const std::pair<VideoH264Profile, int32_t> &tmp) -> bool {
         return tmp.first == profile;
-    });
-    return (iter == g_H264ProfileMap.end()) ? FF_PROFILE_UNKNOWN : iter->second;
+      });
+  return (iter == g_H264ProfileMap.end()) ? FF_PROFILE_UNKNOWN : iter->second;
 }
 } // namespace Ffmpeg
 } // namespace Plugin

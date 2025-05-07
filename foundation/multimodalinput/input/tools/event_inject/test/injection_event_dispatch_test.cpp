@@ -25,8 +25,8 @@ using namespace testing::ext;
 
 class InjectionEventDispatchTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 /**
@@ -35,10 +35,9 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InjectionEventDispatchTest, Test_Init, TestSize.Level1)
-{
-    InjectionEventDispatch injectionEventDispatch;
-    injectionEventDispatch.Init();
+HWTEST_F(InjectionEventDispatchTest, Test_Init, TestSize.Level1) {
+  InjectionEventDispatch injectionEventDispatch;
+  injectionEventDispatch.Init();
 }
 
 /**
@@ -47,14 +46,14 @@ HWTEST_F(InjectionEventDispatchTest, Test_Init, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InjectionEventDispatchTest, Test_OnJson, TestSize.Level1)
-{
-    const std::string path = "/data/json/Test_InjectionEventDispatchTestOnJson.json";
-    InjectionEventDispatch injectionEventDispatch;
-    injectionEventDispatch.injectArgvs_.push_back("json");
-    injectionEventDispatch.injectArgvs_.push_back(path);
-    int32_t ret = injectionEventDispatch.OnJson();
-    EXPECT_EQ(ret, RET_ERR);
+HWTEST_F(InjectionEventDispatchTest, Test_OnJson, TestSize.Level1) {
+  const std::string path =
+      "/data/json/Test_InjectionEventDispatchTestOnJson.json";
+  InjectionEventDispatch injectionEventDispatch;
+  injectionEventDispatch.injectArgvs_.push_back("json");
+  injectionEventDispatch.injectArgvs_.push_back(path);
+  int32_t ret = injectionEventDispatch.OnJson();
+  EXPECT_EQ(ret, RET_ERR);
 }
 } // namespace MMI
 } // namespace OHOS

@@ -284,8 +284,8 @@ void BubblePattern::RegisterButtonOnTouch()
         }
         auto gestureHub = buttonNode->GetOrCreateGestureEventHub();
         CHECK_NULL_VOID(gestureHub);
-        auto touchCallback = [weak = WeakClaim(this), buttonNodeWK = WeakPtr<FrameNode>(buttonNode)]
-            (const TouchEventInfo& info) {
+        auto touchCallback = [weak = WeakClaim(this), buttonNodeWK = WeakPtr<FrameNode>(buttonNode)](
+                                 const TouchEventInfo& info) {
             auto pattern = weak.Upgrade();
             CHECK_NULL_VOID(pattern);
             auto buttonNode = buttonNodeWK.Upgrade();
@@ -418,34 +418,33 @@ void BubblePattern::StartEnteringTransitionEffects(
     auto showInSubWindow = layoutProp->GetShowInSubWindow().value_or(false);
     auto isBlock = layoutProp->GetBlockEventValue(true);
     auto& renderContext = popupNode->GetRenderContext();
-    renderContext->SetTransitionInCallback(
-        [weak = WeakClaim(this), finish, showInSubWindow, popupId, isBlock]() {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            if (pattern->transitionStatus_ != TransitionStatus::ENTERING) {
-                return;
+    renderContext->SetTransitionInCallback([weak = WeakClaim(this), finish, showInSubWindow, popupId, isBlock]() {
+        auto pattern = weak.Upgrade();
+        CHECK_NULL_VOID(pattern);
+        if (pattern->transitionStatus_ != TransitionStatus::ENTERING) {
+            return;
+        }
+        pattern->transitionStatus_ = TransitionStatus::NORMAL;
+        if (showInSubWindow) {
+            std::vector<Rect> rects;
+            if (!isBlock) {
+                auto rect = Rect(pattern->GetChildOffset().GetX(), pattern->GetChildOffset().GetY(),
+                    pattern->GetChildSize().Width(), pattern->GetChildSize().Height());
+                rects.emplace_back(rect);
+            } else {
+                auto parentWindowRect = SubwindowManager::GetInstance()->GetParentWindowRect();
+                auto rect = Rect(pattern->GetChildOffset().GetX(), pattern->GetChildOffset().GetY(),
+                    pattern->GetChildSize().Width(), pattern->GetChildSize().Height());
+                rects.emplace_back(parentWindowRect);
+                rects.emplace_back(rect);
             }
-            pattern->transitionStatus_ = TransitionStatus::NORMAL;
-            if (showInSubWindow) {
-                std::vector<Rect> rects;
-                if (!isBlock) {
-                    auto rect = Rect(pattern->GetChildOffset().GetX(), pattern->GetChildOffset().GetY(),
-                        pattern->GetChildSize().Width(), pattern->GetChildSize().Height());
-                    rects.emplace_back(rect);
-                } else {
-                    auto parentWindowRect = SubwindowManager::GetInstance()->GetParentWindowRect();
-                    auto rect = Rect(pattern->GetChildOffset().GetX(), pattern->GetChildOffset().GetY(),
-                        pattern->GetChildSize().Width(), pattern->GetChildSize().Height());
-                    rects.emplace_back(parentWindowRect);
-                    rects.emplace_back(rect);
-                }
-                auto subWindowMgr = SubwindowManager::GetInstance();
-                subWindowMgr->SetHotAreas(rects, popupId, pattern->GetContainerId());
-            }
-            if (finish) {
-                finish();
-            }
-        });
+            auto subWindowMgr = SubwindowManager::GetInstance();
+            subWindowMgr->SetHotAreas(rects, popupId, pattern->GetContainerId());
+        }
+        if (finish) {
+            finish();
+        }
+    });
 }
 
 void BubblePattern::StartExitingTransitionEffects(
@@ -456,18 +455,17 @@ void BubblePattern::StartExitingTransitionEffects(
     auto layoutProperty = popupNode->GetLayoutProperty();
     layoutProperty->UpdateVisibility(VisibleType::INVISIBLE, true);
     auto renderContext = popupNode->GetRenderContext();
-    renderContext->SetTransitionOutCallback(
-        [weak = WeakClaim(this), finish]() {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            if (pattern->transitionStatus_ != TransitionStatus::EXITING) {
-                return;
-            }
-            pattern->transitionStatus_ = TransitionStatus::INVISIABLE;
-            if (finish) {
-                finish();
-            }
-        });
+    renderContext->SetTransitionOutCallback([weak = WeakClaim(this), finish]() {
+        auto pattern = weak.Upgrade();
+        CHECK_NULL_VOID(pattern);
+        if (pattern->transitionStatus_ != TransitionStatus::EXITING) {
+            return;
+        }
+        pattern->transitionStatus_ = TransitionStatus::INVISIABLE;
+        if (finish) {
+            finish();
+        }
+    });
 }
 
 void BubblePattern::StartEnteringAnimation(std::function<void()> finish)
@@ -724,7 +722,6 @@ void BubblePattern::OnWindowHide()
         subwindow->HidePopupNG(targetNodeId_);
     }
 }
-
 
 void BubblePattern::UpdateText(const RefPtr<UINode>& node, const RefPtr<PopupTheme>& popupTheme)
 {

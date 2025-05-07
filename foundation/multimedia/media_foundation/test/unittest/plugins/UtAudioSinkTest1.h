@@ -23,43 +23,42 @@ namespace Media {
 namespace Plugin {
 class UtAudioSinkTest1 : public AudioSinkPlugin {
 public:
-    explicit UtAudioSinkTest1(std::string name) : AudioSinkPlugin(std::move(name))
-    {
-    }
+  explicit UtAudioSinkTest1(std::string name)
+      : AudioSinkPlugin(std::move(name)) {}
 
-    ~UtAudioSinkTest1() override = default;
+  ~UtAudioSinkTest1() override = default;
 
-    Status GetMute(bool &mute) override;
+  Status GetMute(bool &mute) override;
 
-    Status SetMute(bool mute) override;
+  Status SetMute(bool mute) override;
 
-    Status GetVolume(float &volume) override;
+  Status GetVolume(float &volume) override;
 
-    Status SetVolume(float volume) override;
+  Status SetVolume(float volume) override;
 
-    Status GetSpeed(float &speed) override;
+  Status GetSpeed(float &speed) override;
 
-    Status SetSpeed(float speed) override;
+  Status SetSpeed(float speed) override;
 
-    Status Pause() override;
+  Status Pause() override;
 
-    Status Resume() override;
+  Status Resume() override;
 
-    Status GetLatency(uint64_t &ms) override;
+  Status GetLatency(uint64_t &ms) override;
 
-    Status GetFrameSize(size_t &size) override;
+  Status GetFrameSize(size_t &size) override;
 
-    Status GetFrameCount(uint32_t &count) override;
+  Status GetFrameCount(uint32_t &count) override;
 
-    Status Write(const std::shared_ptr<Buffer> &input) override;
+  Status Write(const std::shared_ptr<Buffer> &input) override;
 
-    Status Flush() override;
+  Status Flush() override;
 
-    Status Drain() override;
+  Status Drain() override;
 
-    std::shared_ptr<Allocator> GetAllocator() override;
+  std::shared_ptr<Allocator> GetAllocator() override;
 
-    Status SetCallback(Callback* cb) override;
+  Status SetCallback(Callback *cb) override;
 };
 } // namespace Plugin
 } // namespace Media

@@ -16,14 +16,14 @@
 #ifndef MESSAGE_H
 #define MESSAGE_H
 
-#include <new>
-#include <string>
-#include <cstdint>
+#include "communicator_type_define.h"
 #include "db_errno.h"
 #include "macro_utils.h"
 #include "object_holder.h"
 #include "object_holder_typed.h"
-#include "communicator_type_define.h"
+#include <cstdint>
+#include <new>
+#include <string>
 
 namespace DistributedDB {
 constexpr uint32_t INVALID_MESSAGE_ID = 0;
@@ -37,182 +37,135 @@ constexpr uint16_t MSG_VERSION_EXT = 1;
 
 class Message {
 public:
-    Message() = default;
+  Message() = default;
 
-    explicit Message(uint32_t inMsgId)
-    {
-        messageId_ = inMsgId;
+  explicit Message(uint32_t inMsgId) { messageId_ = inMsgId; }
+
+  ~Message() {
+    if (holderPtr_ != nullptr) {
+      delete holderPtr_;
+      holderPtr_ = nullptr;
     }
+  }
 
-    ~Message()
-    {
-        if (holderPtr_ != nullptr) {
-            delete holderPtr_;
-            holderPtr_ = nullptr;
-        }
+  DISABLE_COPY_ASSIGN_MOVE(Message);
+
+  // For user convenience, inObj can be a stack object, provided that it
+  // supports copy construct Set Object again will delete object that set before
+  // if successfully, otherwise impact no change
+  template <typename T> int SetCopiedObject(const T &inObj) {
+    T *copiedObject = new (std::nothrow) T(inObj);
+    if (copiedObject == nullptr) {
+      return -E_OUT_OF_MEMORY;
     }
-
-    DISABLE_COPY_ASSIGN_MOVE(Message);
-
-    // For user convenience, inObj can be a stack object, provided that it supports copy construct
-    // Set Object again will delete object that set before if successfully, otherwise impact no change
-    template<typename T>
-    int SetCopiedObject(const T &inObj)
-    {
-        T *copiedObject = new (std::nothrow) T(inObj);
-        if (copiedObject == nullptr) {
-            return -E_OUT_OF_MEMORY;
-        }
-        ObjectHolder *tmpHolderPtr = new (std::nothrow) ObjectHolderTyped<T>(copiedObject);
-        if (tmpHolderPtr == nullptr) {
-            delete copiedObject;
-            return -E_OUT_OF_MEMORY;
-        }
-        if (holderPtr_ != nullptr) {
-            delete holderPtr_;
-        }
-        holderPtr_ = tmpHolderPtr;
-        return E_OK;
+    ObjectHolder *tmpHolderPtr =
+        new (std::nothrow) ObjectHolderTyped<T>(copiedObject);
+    if (tmpHolderPtr == nullptr) {
+      delete copiedObject;
+      return -E_OUT_OF_MEMORY;
     }
-
-    // By calling this method successfully, The ownership of inObj will be taken up by this class
-    // Thus this class is responsible for delete the inObj
-    // If calling this method unsuccessfully, The ownership of inObj is not changed
-    // Set Object again will delete object that set before if successfully, otherwise impact no change
-    template<typename T>
-    int SetExternalObject(T *&inObj)
-    {
-        if (inObj == nullptr) {
-            return -E_INVALID_ARGS;
-        }
-        ObjectHolder *tmpHolderPtr = new (std::nothrow) ObjectHolderTyped<T>(inObj);
-        if (tmpHolderPtr == nullptr) {
-            return -E_OUT_OF_MEMORY;
-        }
-        if (holderPtr_ != nullptr) {
-            delete holderPtr_;
-        }
-        holderPtr_ = tmpHolderPtr;
-        inObj = nullptr;
-        return E_OK;
+    if (holderPtr_ != nullptr) {
+      delete holderPtr_;
     }
+    holderPtr_ = tmpHolderPtr;
+    return E_OK;
+  }
 
-    // Calling this method in form of GetObject<T>() to specify return type based on the MessageId
-    template<typename T>
-    const T *GetObject() const
-    {
-        if (holderPtr_ == nullptr) {
-            return nullptr;
-        }
-        ObjectHolderTyped<T> *realHolderPtr = static_cast<ObjectHolderTyped<T> *>(holderPtr_);
-        return realHolderPtr->GetObject();
+  // By calling this method successfully, The ownership of inObj will be taken
+  // up by this class Thus this class is responsible for delete the inObj If
+  // calling this method unsuccessfully, The ownership of inObj is not changed
+  // Set Object again will delete object that set before if successfully,
+  // otherwise impact no change
+  template <typename T> int SetExternalObject(T *&inObj) {
+    if (inObj == nullptr) {
+      return -E_INVALID_ARGS;
     }
+    ObjectHolder *tmpHolderPtr = new (std::nothrow) ObjectHolderTyped<T>(inObj);
+    if (tmpHolderPtr == nullptr) {
+      return -E_OUT_OF_MEMORY;
+    }
+    if (holderPtr_ != nullptr) {
+      delete holderPtr_;
+    }
+    holderPtr_ = tmpHolderPtr;
+    inObj = nullptr;
+    return E_OK;
+  }
 
-    int SetMessageType(uint16_t inMsgType)
-    {
-        if (inMsgType != TYPE_REQUEST && inMsgType != TYPE_RESPONSE && inMsgType != TYPE_NOTIFY) {
-            return -E_INVALID_ARGS;
-        }
-        messageType_ = inMsgType;
-        return E_OK;
+  // Calling this method in form of GetObject<T>() to specify return type based
+  // on the MessageId
+  template <typename T> const T *GetObject() const {
+    if (holderPtr_ == nullptr) {
+      return nullptr;
     }
+    ObjectHolderTyped<T> *realHolderPtr =
+        static_cast<ObjectHolderTyped<T> *>(holderPtr_);
+    return realHolderPtr->GetObject();
+  }
 
-    void SetMessageId(uint32_t inMessageId)
-    {
-        messageId_ = inMessageId;
+  int SetMessageType(uint16_t inMsgType) {
+    if (inMsgType != TYPE_REQUEST && inMsgType != TYPE_RESPONSE &&
+        inMsgType != TYPE_NOTIFY) {
+      return -E_INVALID_ARGS;
     }
+    messageType_ = inMsgType;
+    return E_OK;
+  }
 
-    void SetSessionId(uint32_t inSessionId)
-    {
-        sessionId_ = inSessionId;
-    }
+  void SetMessageId(uint32_t inMessageId) { messageId_ = inMessageId; }
 
-    void SetSequenceId(uint32_t inSequenceId)
-    {
-        sequenceId_ = inSequenceId;
-    }
+  void SetSessionId(uint32_t inSessionId) { sessionId_ = inSessionId; }
 
-    void SetErrorNo(uint32_t inErrorNo)
-    {
-        errorNo_ = inErrorNo;
-    }
+  void SetSequenceId(uint32_t inSequenceId) { sequenceId_ = inSequenceId; }
 
-    void SetTarget(const std::string &inTarget)
-    {
-        target_ = inTarget;
-    }
+  void SetErrorNo(uint32_t inErrorNo) { errorNo_ = inErrorNo; }
 
-    void SetPriority(Priority inPriority)
-    {
-        prio_ = inPriority;
-    }
+  void SetTarget(const std::string &inTarget) { target_ = inTarget; }
 
-    void SetVersion(uint16_t inVersion)
-    {
-        if (inVersion != MSG_VERSION_BASE && inVersion != MSG_VERSION_EXT) {
-            return;
-        }
-        version_ = inVersion;
-    }
+  void SetPriority(Priority inPriority) { prio_ = inPriority; }
 
-    uint16_t GetMessageType() const
-    {
-        return messageType_;
+  void SetVersion(uint16_t inVersion) {
+    if (inVersion != MSG_VERSION_BASE && inVersion != MSG_VERSION_EXT) {
+      return;
     }
+    version_ = inVersion;
+  }
 
-    uint32_t GetMessageId() const
-    {
-        return messageId_;
-    }
+  uint16_t GetMessageType() const { return messageType_; }
 
-    uint32_t GetSessionId() const
-    {
-        return sessionId_;
-    }
+  uint32_t GetMessageId() const { return messageId_; }
 
-    uint32_t GetSequenceId() const
-    {
-        return sequenceId_;
-    }
+  uint32_t GetSessionId() const { return sessionId_; }
 
-    uint32_t GetErrorNo() const
-    {
-        return errorNo_;
-    }
+  uint32_t GetSequenceId() const { return sequenceId_; }
 
-    std::string GetTarget() const
-    {
-        return target_;
-    }
+  uint32_t GetErrorNo() const { return errorNo_; }
 
-    Priority GetPriority() const
-    {
-        return prio_;
-    }
+  std::string GetTarget() const { return target_; }
 
-    uint16_t GetVersion() const
-    {
-        return version_;
-    }
+  Priority GetPriority() const { return prio_; }
 
-    bool IsFeedbackError() const
-    {
-        return (errorNo_ == E_FEEDBACK_UNKNOWN_MESSAGE || errorNo_ == E_FEEDBACK_COMMUNICATOR_NOT_FOUND);
-    }
+  uint16_t GetVersion() const { return version_; }
+
+  bool IsFeedbackError() const {
+    return (errorNo_ == E_FEEDBACK_UNKNOWN_MESSAGE ||
+            errorNo_ == E_FEEDBACK_COMMUNICATOR_NOT_FOUND);
+  }
 
 private:
-    // Field or content that will be serialized for bytes transfer
-    uint16_t version_ = MSG_VERSION_BASE;
-    uint16_t messageType_ = TYPE_INVALID;
-    uint32_t messageId_ = INVALID_MESSAGE_ID;
-    uint32_t sessionId_ = 0;    // Distinguish different conversation
-    uint32_t sequenceId_ = 0;   // Distinguish different message even in same session with same content in retry case
-    uint32_t errorNo_ = NO_ERROR;
-    ObjectHolder *holderPtr_ = nullptr;
+  // Field or content that will be serialized for bytes transfer
+  uint16_t version_ = MSG_VERSION_BASE;
+  uint16_t messageType_ = TYPE_INVALID;
+  uint32_t messageId_ = INVALID_MESSAGE_ID;
+  uint32_t sessionId_ = 0;  // Distinguish different conversation
+  uint32_t sequenceId_ = 0; // Distinguish different message even in same
+                            // session with same content in retry case
+  uint32_t errorNo_ = NO_ERROR;
+  ObjectHolder *holderPtr_ = nullptr;
 
-    // Field carry supplemental info
-    std::string target_;
-    Priority prio_ = Priority::LOW;
+  // Field carry supplemental info
+  std::string target_;
+  Priority prio_ = Priority::LOW;
 };
 } // namespace DistributedDB
 

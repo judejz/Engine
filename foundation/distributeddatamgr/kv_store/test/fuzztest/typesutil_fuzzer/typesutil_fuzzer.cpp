@@ -26,156 +26,144 @@
 
 using namespace OHOS::DistributedKv;
 namespace OHOS {
-void ClientDevFuzz(const std::string &strBase)
-{
-    DeviceInfo clientDev;
-    clientDev.deviceId = strBase;
-    clientDev.deviceName = strBase;
-    clientDev.deviceType = strBase;
-    MessageParcel parcel;
-    ITypesUtil::Marshal(parcel, clientDev);
-    DeviceInfo serverDev;
-    ITypesUtil::Unmarshal(parcel, serverDev);
+void ClientDevFuzz(const std::string &strBase) {
+  DeviceInfo clientDev;
+  clientDev.deviceId = strBase;
+  clientDev.deviceName = strBase;
+  clientDev.deviceType = strBase;
+  MessageParcel parcel;
+  ITypesUtil::Marshal(parcel, clientDev);
+  DeviceInfo serverDev;
+  ITypesUtil::Unmarshal(parcel, serverDev);
 }
 
-void EntryFuzz(const std::string &strBase)
-{
-    Entry entryIn;
-    entryIn.key = strBase;
-    entryIn.value = strBase;
-    MessageParcel parcel;
-    ITypesUtil::Marshal(parcel, entryIn);
-    Entry entryOut;
-    ITypesUtil::Unmarshal(parcel, entryOut);
+void EntryFuzz(const std::string &strBase) {
+  Entry entryIn;
+  entryIn.key = strBase;
+  entryIn.value = strBase;
+  MessageParcel parcel;
+  ITypesUtil::Marshal(parcel, entryIn);
+  Entry entryOut;
+  ITypesUtil::Unmarshal(parcel, entryOut);
 }
 
-void BlobFuzz(const std::string &strBase)
-{
-    Blob blobIn = strBase;
-    MessageParcel parcel;
-    ITypesUtil::Marshal(parcel, blobIn);
-    Blob blobOut;
-    ITypesUtil::Unmarshal(parcel, blobOut);
+void BlobFuzz(const std::string &strBase) {
+  Blob blobIn = strBase;
+  MessageParcel parcel;
+  ITypesUtil::Marshal(parcel, blobIn);
+  Blob blobOut;
+  ITypesUtil::Unmarshal(parcel, blobOut);
 }
 
-void VecFuzz(const std::vector<uint8_t> &vec)
-{
-    std::vector<uint8_t> vecIn(vec);
-    MessageParcel parcel;
-    ITypesUtil::Marshal(parcel, vecIn);
-    std::vector<uint8_t> vecOut;
-    ITypesUtil::Unmarshal(parcel, vecOut);
+void VecFuzz(const std::vector<uint8_t> &vec) {
+  std::vector<uint8_t> vecIn(vec);
+  MessageParcel parcel;
+  ITypesUtil::Marshal(parcel, vecIn);
+  std::vector<uint8_t> vecOut;
+  ITypesUtil::Unmarshal(parcel, vecOut);
 }
 
-void OptionsFuzz(const std::string &strBase)
-{
-    Options optionsIn = {
-        .createIfMissing = true,
-        .encrypt = false,
-        .autoSync = true,
-        .kvStoreType = KvStoreType::SINGLE_VERSION
-    };
-    optionsIn.area = EL1;
-    optionsIn.baseDir = strBase;
-    MessageParcel parcel;
-    ITypesUtil::Marshal(parcel, optionsIn);
-    Options optionsOut;
-    ITypesUtil::Unmarshal(parcel, optionsOut);
+void OptionsFuzz(const std::string &strBase) {
+  Options optionsIn = {.createIfMissing = true,
+                       .encrypt = false,
+                       .autoSync = true,
+                       .kvStoreType = KvStoreType::SINGLE_VERSION};
+  optionsIn.area = EL1;
+  optionsIn.baseDir = strBase;
+  MessageParcel parcel;
+  ITypesUtil::Marshal(parcel, optionsIn);
+  Options optionsOut;
+  ITypesUtil::Unmarshal(parcel, optionsOut);
 }
 
-void SyncPolicyFuzz(uint32_t base)
-{
-    SyncPolicy syncPolicyIn { base, base };
-    MessageParcel parcel;
-    ITypesUtil::Marshal(parcel, syncPolicyIn);
-    SyncPolicy syncPolicyOut;
-    ITypesUtil::Unmarshal(parcel, syncPolicyOut);
+void SyncPolicyFuzz(uint32_t base) {
+  SyncPolicy syncPolicyIn{base, base};
+  MessageParcel parcel;
+  ITypesUtil::Marshal(parcel, syncPolicyIn);
+  SyncPolicy syncPolicyOut;
+  ITypesUtil::Unmarshal(parcel, syncPolicyOut);
 }
 
-void ChangeNotificationFuzz(const std::string &strBase, bool boolBase)
-{
-    Entry insert;
-    Entry update;
-    Entry del;
-    insert.key = strBase;
-    update.key = strBase;
-    del.key = strBase;
-    insert.value = strBase;
-    update.value = strBase;
-    del.value = strBase;
-    std::vector<Entry> inserts;
-    std::vector<Entry> updates;
-    std::vector<Entry> deleteds;
-    inserts.push_back(insert);
-    updates.push_back(update);
-    deleteds.push_back(del);
+void ChangeNotificationFuzz(const std::string &strBase, bool boolBase) {
+  Entry insert;
+  Entry update;
+  Entry del;
+  insert.key = strBase;
+  update.key = strBase;
+  del.key = strBase;
+  insert.value = strBase;
+  update.value = strBase;
+  del.value = strBase;
+  std::vector<Entry> inserts;
+  std::vector<Entry> updates;
+  std::vector<Entry> deleteds;
+  inserts.push_back(insert);
+  updates.push_back(update);
+  deleteds.push_back(del);
 
-    ChangeNotification changeIn(std::move(inserts), std::move(updates), std::move(deleteds), strBase, boolBase);
-    MessageParcel parcel;
-    ITypesUtil::Marshal(parcel, changeIn);
-    std::vector<Entry> empty;
-    ChangeNotification changeOut(std::move(empty), {}, {}, "", !boolBase);
-    ITypesUtil::Unmarshal(parcel, changeOut);
+  ChangeNotification changeIn(std::move(inserts), std::move(updates),
+                              std::move(deleteds), strBase, boolBase);
+  MessageParcel parcel;
+  ITypesUtil::Marshal(parcel, changeIn);
+  std::vector<Entry> empty;
+  ChangeNotification changeOut(std::move(empty), {}, {}, "", !boolBase);
+  ITypesUtil::Unmarshal(parcel, changeOut);
 }
 
-void IntFuzz(size_t valBase)
-{
-    MessageParcel parcel;
-    int32_t int32In = static_cast<int32_t>(valBase);
-    ITypesUtil::Marshal(parcel, int32In);
-    int32_t int32Out;
-    ITypesUtil::Unmarshal(parcel, int32Out);
+void IntFuzz(size_t valBase) {
+  MessageParcel parcel;
+  int32_t int32In = static_cast<int32_t>(valBase);
+  ITypesUtil::Marshal(parcel, int32In);
+  int32_t int32Out;
+  ITypesUtil::Unmarshal(parcel, int32Out);
 
-    uint32_t uint32In = static_cast<uint32_t>(valBase);
-    ITypesUtil::Marshal(parcel, uint32In);
-    uint32_t uint32Out;
-    ITypesUtil::Unmarshal(parcel, uint32Out);
+  uint32_t uint32In = static_cast<uint32_t>(valBase);
+  ITypesUtil::Marshal(parcel, uint32In);
+  uint32_t uint32Out;
+  ITypesUtil::Unmarshal(parcel, uint32Out);
 
-    uint64_t uint64In = static_cast<uint64_t>(valBase);
-    ITypesUtil::Marshal(parcel, uint64In);
-    uint64_t uint64Out;
-    ITypesUtil::Unmarshal(parcel, uint64Out);
+  uint64_t uint64In = static_cast<uint64_t>(valBase);
+  ITypesUtil::Marshal(parcel, uint64In);
+  uint64_t uint64Out;
+  ITypesUtil::Unmarshal(parcel, uint64Out);
 }
 
-void StringFuzz(const std::string &strBase)
-{
-    MessageParcel parcel;
-    std::string strIn = strBase;
-    ITypesUtil::Marshal(parcel, strIn);
-    std::string strOut;
-    ITypesUtil::Unmarshal(parcel, strOut);
+void StringFuzz(const std::string &strBase) {
+  MessageParcel parcel;
+  std::string strIn = strBase;
+  ITypesUtil::Marshal(parcel, strIn);
+  std::string strOut;
+  ITypesUtil::Unmarshal(parcel, strOut);
 }
 
-void GetTotalSizeFuzz(const std::string &strBase, uint32_t size)
-{
-    Entry entry;
-    entry.key = strBase;
-    entry.value = strBase;
-    std::vector<Entry> VecEntryIn(size, entry);
-    std::vector<Key> VecKeyIn(size, Key { strBase });
-    ITypesUtil::GetTotalSize(VecEntryIn);
-    ITypesUtil::GetTotalSize(VecKeyIn);
+void GetTotalSizeFuzz(const std::string &strBase, uint32_t size) {
+  Entry entry;
+  entry.key = strBase;
+  entry.value = strBase;
+  std::vector<Entry> VecEntryIn(size, entry);
+  std::vector<Key> VecKeyIn(size, Key{strBase});
+  ITypesUtil::GetTotalSize(VecEntryIn);
+  ITypesUtil::GetTotalSize(VecKeyIn);
 }
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    /* Run your code on data */
-    bool fuzzBool = ((size % 2) == 0);
-    uint32_t fuzzUInt32 = static_cast<uint32_t>(size);
-    std::string fuzzStr(reinterpret_cast<const char *>(data), size);
-    std::vector<uint8_t> fuzzVec(fuzzStr.begin(), fuzzStr.end());
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  bool fuzzBool = ((size % 2) == 0);
+  uint32_t fuzzUInt32 = static_cast<uint32_t>(size);
+  std::string fuzzStr(reinterpret_cast<const char *>(data), size);
+  std::vector<uint8_t> fuzzVec(fuzzStr.begin(), fuzzStr.end());
 
-    OHOS::ClientDevFuzz(fuzzStr);
-    OHOS::EntryFuzz(fuzzStr);
-    OHOS::BlobFuzz(fuzzStr);
-    OHOS::VecFuzz(fuzzVec);
-    OHOS::OptionsFuzz(fuzzStr);
-    OHOS::SyncPolicyFuzz(fuzzUInt32);
-    OHOS::ChangeNotificationFuzz(fuzzStr, fuzzBool);
-    OHOS::IntFuzz(size);
-    OHOS::StringFuzz(fuzzStr);
-    OHOS::GetTotalSizeFuzz(fuzzStr, fuzzUInt32);
-    return 0;
+  OHOS::ClientDevFuzz(fuzzStr);
+  OHOS::EntryFuzz(fuzzStr);
+  OHOS::BlobFuzz(fuzzStr);
+  OHOS::VecFuzz(fuzzVec);
+  OHOS::OptionsFuzz(fuzzStr);
+  OHOS::SyncPolicyFuzz(fuzzUInt32);
+  OHOS::ChangeNotificationFuzz(fuzzStr, fuzzBool);
+  OHOS::IntFuzz(size);
+  OHOS::StringFuzz(fuzzStr);
+  OHOS::GetTotalSizeFuzz(fuzzStr, fuzzUInt32);
+  return 0;
 }

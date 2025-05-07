@@ -26,46 +26,48 @@
 namespace OHOS {
 namespace MMI {
 class TouchEventNormalize final {
-    DECLARE_DELAYED_SINGLETON(TouchEventNormalize);
+  DECLARE_DELAYED_SINGLETON(TouchEventNormalize);
 
 public:
-    enum class DeviceType : int32_t {
-        KEYBOARD,
-        POINTER,
-        TOUCH,
-        TABLET_TOOL,
-        TABLET_PAD,
-        GESTURE,
-        SWITCH,
-        JOYSTICK,
-        AISENSOR,
-        TOUCH_PAD,
-        REMOTE_CONTROL,
-        TRACK_BALL,
-        KNUCKLE,
-        TRACKPAD5,
-        GAMEPAD,
-    };
+  enum class DeviceType : int32_t {
+    KEYBOARD,
+    POINTER,
+    TOUCH,
+    TABLET_TOOL,
+    TABLET_PAD,
+    GESTURE,
+    SWITCH,
+    JOYSTICK,
+    AISENSOR,
+    TOUCH_PAD,
+    REMOTE_CONTROL,
+    TRACK_BALL,
+    KNUCKLE,
+    TRACKPAD5,
+    GAMEPAD,
+  };
 
 public:
-    DISALLOW_COPY_AND_MOVE(TouchEventNormalize);
-    std::shared_ptr<PointerEvent> OnLibInput(struct libinput_event *event, DeviceType deviceType);
-    int32_t SetTouchpadPinchSwitch(bool switchFlag) const;
-    int32_t GetTouchpadPinchSwitch(bool &switchFlag) const;
-    int32_t SetTouchpadSwipeSwitch(bool switchFlag) const;
-    int32_t GetTouchpadSwipeSwitch(bool &switchFlag) const;
-    int32_t SetTouchpadRotateSwitch(bool rotateSwitch) const;
-    int32_t GetTouchpadRotateSwitch(bool &rotateSwitch) const;
+  DISALLOW_COPY_AND_MOVE(TouchEventNormalize);
+  std::shared_ptr<PointerEvent> OnLibInput(struct libinput_event *event,
+                                           DeviceType deviceType);
+  int32_t SetTouchpadPinchSwitch(bool switchFlag) const;
+  int32_t GetTouchpadPinchSwitch(bool &switchFlag) const;
+  int32_t SetTouchpadSwipeSwitch(bool switchFlag) const;
+  int32_t GetTouchpadSwipeSwitch(bool &switchFlag) const;
+  int32_t SetTouchpadRotateSwitch(bool rotateSwitch) const;
+  int32_t GetTouchpadRotateSwitch(bool &rotateSwitch) const;
 
 private:
-    std::shared_ptr<TransformProcessor> MakeTransformProcessor(
-        int32_t deviceId, DeviceType deviceType) const;
+  std::shared_ptr<TransformProcessor>
+  MakeTransformProcessor(int32_t deviceId, DeviceType deviceType) const;
 
 private:
-    std::map<int32_t, std::shared_ptr<TransformProcessor>> processors_;
+  std::map<int32_t, std::shared_ptr<TransformProcessor>> processors_;
 };
 
-#define TouchEventHdr ::OHOS::DelayedSingleton<TouchEventNormalize>::GetInstance()
+#define TouchEventHdr                                                          \
+  ::OHOS::DelayedSingleton<TouchEventNormalize>::GetInstance()
 } // namespace MMI
 } // namespace OHOS
 #endif // TOUCH_EVENT_NORMALIZE_H

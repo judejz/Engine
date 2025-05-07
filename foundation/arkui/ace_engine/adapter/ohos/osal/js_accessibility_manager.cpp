@@ -21,6 +21,7 @@
 #include "accessibility_constants.h"
 #include "accessibility_event_info.h"
 #include "accessibility_system_ability_client.h"
+#include "nlohmann/json.hpp"
 
 #include "adapter/ohos/entrance/ace_application_info.h"
 #include "adapter/ohos/entrance/ace_container.h"
@@ -37,7 +38,6 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/core/components_ng/pattern/web/web_pattern.h"
-#include "nlohmann/json.hpp"
 
 using namespace OHOS::Accessibility;
 using namespace OHOS::AccessibilityConfig;
@@ -100,8 +100,8 @@ const std::map<Accessibility::ActionType, std::function<bool(const Accessibility
         } },
     { ActionType::ACCESSIBILITY_ACTION_SET_SELECTION,
         [](const AccessibilityActionParam& param) {
-            return param.accessibilityProperty->ActActionSetSelection(param.setSelectionStart,
-                                                                      param.setSelectionEnd, param.setSelectionDir);
+            return param.accessibilityProperty->ActActionSetSelection(
+                param.setSelectionStart, param.setSelectionEnd, param.setSelectionDir);
         } },
     { ActionType::ACCESSIBILITY_ACTION_COPY,
         [](const AccessibilityActionParam& param) { return param.accessibilityProperty->ActActionCopy(); } },
@@ -133,9 +133,9 @@ const std::map<Accessibility::ActionType, std::function<bool(const Accessibility
 
 bool IsExtensionComponent(const RefPtr<NG::UINode>& node)
 {
-    return node && (node->GetTag() == V2::UI_EXTENSION_COMPONENT_ETS_TAG
-        || node->GetTag() == V2::EMBEDDED_COMPONENT_ETS_TAG
-        || node->GetTag() == V2::ISOLATED_COMPONENT_ETS_TAG);
+    return node &&
+           (node->GetTag() == V2::UI_EXTENSION_COMPONENT_ETS_TAG || node->GetTag() == V2::EMBEDDED_COMPONENT_ETS_TAG ||
+               node->GetTag() == V2::ISOLATED_COMPONENT_ETS_TAG);
 }
 
 bool IsIsolatedComponent(const RefPtr<NG::UINode>& node)
@@ -494,11 +494,9 @@ void SortExtensionAccessibilityInfo(std::list<AccessibilityElementInfo>& infos, 
 void ConvertExtensionAccessibilityId(AccessibilityElementInfo& info, const RefPtr<NG::FrameNode>& extensionNode,
     int64_t uiExtensionOffset, AccessibilityElementInfo& parentInfo)
 {
-    auto extensionAbilityId =
-            extensionNode->WrapExtensionAbilityId(uiExtensionOffset, info.GetAccessibilityId());
+    auto extensionAbilityId = extensionNode->WrapExtensionAbilityId(uiExtensionOffset, info.GetAccessibilityId());
     info.SetAccessibilityId(extensionAbilityId);
-    auto parentNodeId =
-        extensionNode->WrapExtensionAbilityId(uiExtensionOffset, info.GetParentNodeId());
+    auto parentNodeId = extensionNode->WrapExtensionAbilityId(uiExtensionOffset, info.GetParentNodeId());
     info.SetParent(parentNodeId);
     auto childIds = info.GetChildIds();
     for (auto& child : childIds) {
@@ -513,8 +511,7 @@ void ConvertExtensionAccessibilityId(AccessibilityElementInfo& info, const RefPt
 }
 
 void ConvertExtensionAccessibilityNodeId(std::list<AccessibilityElementInfo>& infos,
-    const RefPtr<NG::FrameNode>& extensionNode, int64_t uiExtensionOffset,
-    AccessibilityElementInfo& parentInfo)
+    const RefPtr<NG::FrameNode>& extensionNode, int64_t uiExtensionOffset, AccessibilityElementInfo& parentInfo)
 {
     CHECK_NULL_VOID(extensionNode);
     for (auto& accessibilityElementInfo : infos) {
@@ -522,7 +519,7 @@ void ConvertExtensionAccessibilityNodeId(std::list<AccessibilityElementInfo>& in
     }
     for (auto& accessibilityElementInfo : infos) {
         if (std::find(parentInfo.GetChildIds().begin(), parentInfo.GetChildIds().end(),
-            accessibilityElementInfo.GetAccessibilityId()) != parentInfo.GetChildIds().end()) {
+                accessibilityElementInfo.GetAccessibilityId()) != parentInfo.GetChildIds().end()) {
             accessibilityElementInfo.SetParent(extensionNode->GetAccessibilityId());
         }
     }
@@ -582,12 +579,12 @@ bool FindAccessibilityFocus(const RefPtr<AccessibilityNode>& node, RefPtr<Access
     return false;
 }
 
-void FindFocusedExtensionElementInfoNG(const SearchParameter& searchParam,
-    const RefPtr<NG::FrameNode>& node, Accessibility::AccessibilityElementInfo& info)
+void FindFocusedExtensionElementInfoNG(const SearchParameter& searchParam, const RefPtr<NG::FrameNode>& node,
+    Accessibility::AccessibilityElementInfo& info)
 {
     if (NG::UI_EXTENSION_OFFSET_MIN < (searchParam.uiExtensionOffset + 1)) {
-        node->FindFocusedExtensionElementInfoNG(searchParam.nodeId, searchParam.mode,
-            searchParam.uiExtensionOffset / NG::UI_EXTENSION_ID_FACTOR, info);
+        node->FindFocusedExtensionElementInfoNG(
+            searchParam.nodeId, searchParam.mode, searchParam.uiExtensionOffset / NG::UI_EXTENSION_ID_FACTOR, info);
     } else {
         info.SetValidElement(false);
     }
@@ -613,8 +610,7 @@ RefPtr<NG::FrameNode> FindWebAccessibilityFocus(const RefPtr<NG::FrameNode>& fra
         CHECK_NULL_RETURN(webNode, nullptr);
         auto webPattern = webNode->GetPattern<NG::WebPattern>();
         CHECK_NULL_RETURN(webPattern, nullptr);
-        auto result = webPattern->GetFocusedAccessibilityNode(
-            webAccessibilityNode->GetAccessibilityId(), true);
+        auto result = webPattern->GetFocusedAccessibilityNode(webAccessibilityNode->GetAccessibilityId(), true);
         if (result) {
             return result;
         }
@@ -623,8 +619,8 @@ RefPtr<NG::FrameNode> FindWebAccessibilityFocus(const RefPtr<NG::FrameNode>& fra
 }
 #endif
 
-void SetUiExtensionAbilityParentIdForFocus(const RefPtr<NG::UINode>& uiExtensionNode,
-    const int64_t uiExtensionOffset, Accessibility::AccessibilityElementInfo& info)
+void SetUiExtensionAbilityParentIdForFocus(const RefPtr<NG::UINode>& uiExtensionNode, const int64_t uiExtensionOffset,
+    Accessibility::AccessibilityElementInfo& info)
 {
     auto frameNode = AceType::DynamicCast<NG::FrameNode>(uiExtensionNode);
     if (frameNode) {
@@ -639,9 +635,9 @@ void SetUiExtensionAbilityParentIdForFocus(const RefPtr<NG::UINode>& uiExtension
 
 RefPtr<NG::FrameNode> GetFramenodeByAccessibilityId(const RefPtr<NG::FrameNode>& root, int64_t id);
 
-RefPtr<NG::FrameNode> FindAccessibilityFocus(const RefPtr<NG::UINode>& node,
-    int32_t focusType, Accessibility::AccessibilityElementInfo& info,
-    const int64_t uiExtensionOffset, const RefPtr<PipelineBase>& context, int64_t currentFocusNodeId)
+RefPtr<NG::FrameNode> FindAccessibilityFocus(const RefPtr<NG::UINode>& node, int32_t focusType,
+    Accessibility::AccessibilityElementInfo& info, const int64_t uiExtensionOffset, const RefPtr<PipelineBase>& context,
+    int64_t currentFocusNodeId)
 {
     CHECK_NULL_RETURN(node, nullptr);
     auto frameNode = AceType::DynamicCast<NG::FrameNode>(node);
@@ -662,15 +658,13 @@ RefPtr<NG::FrameNode> FindAccessibilityFocus(const RefPtr<NG::UINode>& node,
     }
     for (const auto& child : node->GetChildren(true)) {
         auto extensionNode = AceType::DynamicCast<NG::FrameNode>(child);
-        if (IsIsolatedComponent(child) && extensionNode &&
-            !IsUIExtensionShowPlaceholder(extensionNode) &&
+        if (IsIsolatedComponent(child) && extensionNode && !IsUIExtensionShowPlaceholder(extensionNode) &&
             (extensionNode->GetUiExtensionId() > NG::UI_EXTENSION_UNKNOW_ID) &&
             (((extensionNode->GetUiExtensionId() <= NG::UI_EXTENSION_ID_FIRST_MAX) &&
-            (NG::UI_EXTENSION_OFFSET_MAX == uiExtensionOffset)) ||
-            (extensionNode->GetUiExtensionId() <= NG::UI_EXTENSION_ID_OTHER_MAX))) {
-            SearchParameter transferSearchParam {NG::UI_EXTENSION_ROOT_ID, "", focusType, uiExtensionOffset};
-            OHOS::Ace::Framework::FindFocusedExtensionElementInfoNG(
-                transferSearchParam, extensionNode, info);
+                 (NG::UI_EXTENSION_OFFSET_MAX == uiExtensionOffset)) ||
+                (extensionNode->GetUiExtensionId() <= NG::UI_EXTENSION_ID_OTHER_MAX))) {
+            SearchParameter transferSearchParam { NG::UI_EXTENSION_ROOT_ID, "", focusType, uiExtensionOffset };
+            OHOS::Ace::Framework::FindFocusedExtensionElementInfoNG(transferSearchParam, extensionNode, info);
             if (info.GetAccessibilityId() < 0) {
                 continue;
             }
@@ -724,8 +718,7 @@ RefPtr<NG::FrameNode> FindWebInputFocus(const RefPtr<NG::FrameNode>& frameNode)
         CHECK_NULL_RETURN(webNode, nullptr);
         auto webPattern = webNode->GetPattern<NG::WebPattern>();
         CHECK_NULL_RETURN(webPattern, nullptr);
-        auto result = webPattern->GetFocusedAccessibilityNode(
-            webAccessibilityNode->GetAccessibilityId(), false);
+        auto result = webPattern->GetFocusedAccessibilityNode(webAccessibilityNode->GetAccessibilityId(), false);
         if (result) {
             return result;
         }
@@ -735,8 +728,7 @@ RefPtr<NG::FrameNode> FindWebInputFocus(const RefPtr<NG::FrameNode>& frameNode)
 #endif
 
 RefPtr<NG::FrameNode> FindInputFocus(const RefPtr<NG::UINode>& node, int32_t focusType,
-    Accessibility::AccessibilityElementInfo& info, const int64_t uiExtensionOffset,
-    const RefPtr<PipelineBase>& context)
+    Accessibility::AccessibilityElementInfo& info, const int64_t uiExtensionOffset, const RefPtr<PipelineBase>& context)
 {
     auto frameNode = AceType::DynamicCast<NG::FrameNode>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -759,15 +751,13 @@ RefPtr<NG::FrameNode> FindInputFocus(const RefPtr<NG::UINode>& node, int32_t foc
     auto focusChildren = focusHub->GetChildren();
     for (const auto& focusChild : focusChildren) {
         auto extensionNode = focusChild->GetFrameNode();
-        if ((extensionNode && IsIsolatedComponent(extensionNode)) &&
-            !IsUIExtensionShowPlaceholder(extensionNode) &&
+        if ((extensionNode && IsIsolatedComponent(extensionNode)) && !IsUIExtensionShowPlaceholder(extensionNode) &&
             (extensionNode->GetUiExtensionId() > NG::UI_EXTENSION_UNKNOW_ID) &&
             (((extensionNode->GetUiExtensionId() <= NG::UI_EXTENSION_ID_FIRST_MAX) &&
-            (NG::UI_EXTENSION_OFFSET_MAX == uiExtensionOffset)) ||
-            (extensionNode->GetUiExtensionId() <= NG::UI_EXTENSION_ID_OTHER_MAX))) {
-            SearchParameter transferSearchParam {NG::UI_EXTENSION_ROOT_ID, "", focusType, uiExtensionOffset};
-            OHOS::Ace::Framework::FindFocusedExtensionElementInfoNG(
-                transferSearchParam, extensionNode, info);
+                 (NG::UI_EXTENSION_OFFSET_MAX == uiExtensionOffset)) ||
+                (extensionNode->GetUiExtensionId() <= NG::UI_EXTENSION_ID_OTHER_MAX))) {
+            SearchParameter transferSearchParam { NG::UI_EXTENSION_ROOT_ID, "", focusType, uiExtensionOffset };
+            OHOS::Ace::Framework::FindFocusedExtensionElementInfoNG(transferSearchParam, extensionNode, info);
             if (info.GetAccessibilityId() < 0) {
                 continue;
             }
@@ -1041,8 +1031,8 @@ int64_t GetParentId(const RefPtr<NG::UINode>& uiNode)
     return INVALID_PARENT_ID;
 }
 
-void FillElementInfo(int64_t elementId, AccessibilityElementInfo& elementInfo,
-    const RefPtr<PipelineBase>& context, const RefPtr<JsAccessibilityManager>& jsAccessibilityManager)
+void FillElementInfo(int64_t elementId, AccessibilityElementInfo& elementInfo, const RefPtr<PipelineBase>& context,
+    const RefPtr<JsAccessibilityManager>& jsAccessibilityManager)
 {
     std::list<AccessibilityElementInfo> elementInfos;
     int32_t mode = 0;
@@ -1056,11 +1046,9 @@ void FillElementInfo(int64_t elementId, AccessibilityElementInfo& elementInfo,
     elementInfo = elementInfos.front();
 }
 
-void FillEventInfo(const RefPtr<NG::FrameNode>& node,
-                   AccessibilityEventInfo& eventInfo,
-                   const RefPtr<PipelineBase>& context,
-                   int64_t elementId,
-                   const RefPtr<JsAccessibilityManager>& jsAccessibilityManager)
+void FillEventInfo(const RefPtr<NG::FrameNode>& node, AccessibilityEventInfo& eventInfo,
+    const RefPtr<PipelineBase>& context, int64_t elementId,
+    const RefPtr<JsAccessibilityManager>& jsAccessibilityManager)
 {
     CHECK_NULL_VOID(node);
     if (node->GetTag() == V2::WEB_CORE_TAG) {
@@ -1149,7 +1137,7 @@ void UpdateSupportAction(const RefPtr<NG::FrameNode>& node, AccessibilityElement
         nodeInfo.AddAction(action);
     }
 }
-}
+} // namespace
 
 void JsAccessibilityManager::UpdateAccessibilityElementInfo(
     const RefPtr<NG::FrameNode>& node, AccessibilityElementInfo& nodeInfo)
@@ -1238,8 +1226,7 @@ void JsAccessibilityManager::UpdateAccessibilityElementInfo(
     nodeInfo.SetSelectedEnd(accessibilityProperty->GetTextSelectionEnd());
     nodeInfo.SetInputType(static_cast<int>(accessibilityProperty->GetTextInputType()));
     nodeInfo.SetItemCounts(accessibilityProperty->GetCollectionItemCounts());
-    nodeInfo.SetChildTreeIdAndWinId(
-        accessibilityProperty->GetChildTreeId(), accessibilityProperty->GetChildWindowId());
+    nodeInfo.SetChildTreeIdAndWinId(accessibilityProperty->GetChildTreeId(), accessibilityProperty->GetChildWindowId());
     if (nodeInfo.GetComponentType() == "FormComponent") {
         TAG_LOGD(AceLogTag::ACE_ACCESSIBILITY, "elementId: %{public}" PRId64 ", Set: %{public}d %{public}d",
             nodeInfo.GetAccessibilityId(), accessibilityProperty->GetChildTreeId(),
@@ -1286,8 +1273,7 @@ void JsAccessibilityManager::UpdateAccessibilityElementInfo(
 
 namespace {
 #ifdef WEB_SUPPORTED
-static void UpdateWebAccessibilityElementInfo(
-    RefPtr<NG::WebAccessibilityNode> node, AccessibilityElementInfo& nodeInfo)
+static void UpdateWebAccessibilityElementInfo(RefPtr<NG::WebAccessibilityNode> node, AccessibilityElementInfo& nodeInfo)
 {
     nodeInfo.SetContent(node->GetContent());
     nodeInfo.SetAccessibilityText(node->GetContent());
@@ -1336,8 +1322,8 @@ static void UpdateWebAccessibilityElementInfo(
     nodeInfo.SetAccessibilityGroup(false);
 }
 
-void UpdateWebAccessibilityElementInfo(RefPtr<NG::WebAccessibilityNode> node,
-    const CommonProperty& commonProperty, AccessibilityElementInfo& nodeInfo)
+void UpdateWebAccessibilityElementInfo(
+    RefPtr<NG::WebAccessibilityNode> node, const CommonProperty& commonProperty, AccessibilityElementInfo& nodeInfo)
 {
     nodeInfo.SetParent(node->GetParentId());
     for (const auto& child : node->GetChildIds()) {
@@ -1413,11 +1399,10 @@ void UpdateChildrenOfAccessibilityElementInfo(
         }
     }
 }
-}
+} // namespace
 
-void JsAccessibilityManager::UpdateVirtualNodeChildAccessibilityElementInfo(
-    const RefPtr<NG::FrameNode>& node, const CommonProperty& commonProperty,
-    AccessibilityElementInfo& nodeParentInfo, AccessibilityElementInfo& nodeInfo,
+void JsAccessibilityManager::UpdateVirtualNodeChildAccessibilityElementInfo(const RefPtr<NG::FrameNode>& node,
+    const CommonProperty& commonProperty, AccessibilityElementInfo& nodeParentInfo, AccessibilityElementInfo& nodeInfo,
     const RefPtr<NG::PipelineContext>& ngPipeline)
 {
     CHECK_NULL_VOID(node);
@@ -1462,9 +1447,8 @@ void JsAccessibilityManager::UpdateVirtualNodeChildAccessibilityElementInfo(
     UpdateAccessibilityElementInfo(node, nodeInfo);
 }
 
-void JsAccessibilityManager::UpdateVirtualNodeAccessibilityElementInfo(
-    const RefPtr<NG::FrameNode>& parent, const RefPtr<NG::FrameNode>& node,
-    const CommonProperty& commonProperty, AccessibilityElementInfo& nodeInfo,
+void JsAccessibilityManager::UpdateVirtualNodeAccessibilityElementInfo(const RefPtr<NG::FrameNode>& parent,
+    const RefPtr<NG::FrameNode>& node, const CommonProperty& commonProperty, AccessibilityElementInfo& nodeInfo,
     const RefPtr<NG::PipelineContext>& ngPipeline)
 {
     CHECK_NULL_VOID(parent);
@@ -1517,9 +1501,9 @@ void JsAccessibilityManager::UpdateVirtualNodeAccessibilityElementInfo(
     UpdateAccessibilityElementInfo(node, nodeInfo);
 }
 
-void JsAccessibilityManager::UpdateAccessibilityElementInfo(
-    const RefPtr<NG::FrameNode>& node, const CommonProperty& commonProperty,
-    AccessibilityElementInfo& nodeInfo, const RefPtr<NG::PipelineContext>& ngPipeline)
+void JsAccessibilityManager::UpdateAccessibilityElementInfo(const RefPtr<NG::FrameNode>& node,
+    const CommonProperty& commonProperty, AccessibilityElementInfo& nodeInfo,
+    const RefPtr<NG::PipelineContext>& ngPipeline)
 {
     CHECK_NULL_VOID(node);
 #ifdef WEB_SUPPORTED
@@ -1573,12 +1557,12 @@ void JsAccessibilityManager::UpdateAccessibilityElementInfo(
 
 namespace {
 std::list<AccessibilityElementInfo> SearchExtensionElementInfoByAccessibilityIdNG(
-    int64_t elementId, int32_t mode, const RefPtr<NG::FrameNode>& node,  int64_t offset)
+    int64_t elementId, int32_t mode, const RefPtr<NG::FrameNode>& node, int64_t offset)
 {
     std::list<AccessibilityElementInfo> extensionElementInfo;
     if (NG::UI_EXTENSION_OFFSET_MIN < (offset + 1)) {
-        node->SearchExtensionElementInfoByAccessibilityIdNG(elementId, mode,
-            offset / NG::UI_EXTENSION_ID_FACTOR, extensionElementInfo);
+        node->SearchExtensionElementInfoByAccessibilityIdNG(
+            elementId, mode, offset / NG::UI_EXTENSION_ID_FACTOR, extensionElementInfo);
     }
     return extensionElementInfo;
 }
@@ -1588,13 +1572,12 @@ void UpdateUiExtensionParentIdForFocus(const RefPtr<NG::FrameNode>& rootNode, co
 {
     if ((uiExtensionOffset != NG::UI_EXTENSION_OFFSET_MAX) && (info.GetComponentType() != V2::ROOT_ETS_TAG) &&
         (info.GetParentNodeId() == rootNode->GetAccessibilityId())) {
-            info.SetParent(NG::UI_EXTENSION_ROOT_ID);
+        info.SetParent(NG::UI_EXTENSION_ROOT_ID);
     }
 }
 
-void GetChildrenFromWebNode(
-    const RefPtr<NG::FrameNode>& node, std::list<std::variant<RefPtr<NG::FrameNode>, int64_t>>& children,
-    const RefPtr<NG::PipelineContext>& ngPipeline)
+void GetChildrenFromWebNode(const RefPtr<NG::FrameNode>& node,
+    std::list<std::variant<RefPtr<NG::FrameNode>, int64_t>>& children, const RefPtr<NG::PipelineContext>& ngPipeline)
 {
 #ifdef WEB_SUPPORTED
     std::list<int64_t> webNodeChildren;
@@ -1651,7 +1634,7 @@ void GetChildrenFromFrameNode(const RefPtr<NG::FrameNode>& node,
         frameNodeChildren.pop_front();
     }
 }
-}
+} // namespace
 
 void JsAccessibilityManager::UpdateVirtualNodeInfo(std::list<AccessibilityElementInfo>& infos,
     AccessibilityElementInfo& nodeInfo, const RefPtr<NG::UINode>& uiVirtualNode, const CommonProperty& commonProperty,
@@ -1663,8 +1646,8 @@ void JsAccessibilityManager::UpdateVirtualNodeInfo(std::list<AccessibilityElemen
         if (frameNodeChild == nullptr) {
             continue;
         }
-        UpdateVirtualNodeChildAccessibilityElementInfo(frameNodeChild, commonProperty,
-            nodeInfo, virtualInfo, ngPipeline);
+        UpdateVirtualNodeChildAccessibilityElementInfo(
+            frameNodeChild, commonProperty, nodeInfo, virtualInfo, ngPipeline);
         virtualInfo.SetParent(uiVirtualNode->GetAccessibilityId());
         nodeInfo.AddChild(frameNodeChild->GetAccessibilityId());
         UpdateVirtualNodeInfo(infos, virtualInfo, item, commonProperty, ngPipeline);
@@ -1673,9 +1656,8 @@ void JsAccessibilityManager::UpdateVirtualNodeInfo(std::list<AccessibilityElemen
 }
 
 namespace {
-void SearchExtensionElementInfoNG(const SearchParameter& searchParam,
-    const RefPtr<NG::FrameNode>& node, std::list<Accessibility::AccessibilityElementInfo>& infos,
-    Accessibility::AccessibilityElementInfo& parentInfo)
+void SearchExtensionElementInfoNG(const SearchParameter& searchParam, const RefPtr<NG::FrameNode>& node,
+    std::list<Accessibility::AccessibilityElementInfo>& infos, Accessibility::AccessibilityElementInfo& parentInfo)
 {
     auto extensionElementInfos = SearchExtensionElementInfoByAccessibilityIdNG(
         searchParam.nodeId, searchParam.mode, node, searchParam.uiExtensionOffset);
@@ -1707,7 +1689,7 @@ bool IsNodeInRoot(const RefPtr<NG::FrameNode>& node, const RefPtr<NG::PipelineCo
     auto rootRect = root->GetTransformRectRelativeToWindow();
     return LessNotEqual(rect.GetX(), rootRect.GetX() + rootRect.Width());
 }
-}
+} // namespace
 
 void JsAccessibilityManager::UpdateCacheInfoNG(std::list<AccessibilityElementInfo>& infos,
     const RefPtr<NG::FrameNode>& node, const CommonProperty& commonProperty,
@@ -1740,8 +1722,8 @@ void JsAccessibilityManager::UpdateCacheInfoNG(std::list<AccessibilityElementInf
                     continue;
                 }
                 AccessibilityElementInfo virtualInfo;
-                UpdateVirtualNodeAccessibilityElementInfo(frameNodeParent, virtualNode,
-                    commonProperty, virtualInfo, ngPipeline);
+                UpdateVirtualNodeAccessibilityElementInfo(
+                    frameNodeParent, virtualNode, commonProperty, virtualInfo, ngPipeline);
                 virtualInfo.SetParent(frameNodeParent->GetAccessibilityId());
                 auto childIds = nodeInfo.GetChildIds();
                 for (auto& child : childIds) {
@@ -1763,9 +1745,9 @@ void JsAccessibilityManager::UpdateCacheInfoNG(std::list<AccessibilityElementInf
                 continue;
             }
             if (!((frameNodeParent->GetUiExtensionId() > NG::UI_EXTENSION_UNKNOW_ID) &&
-                (((frameNodeParent->GetUiExtensionId() <= NG::UI_EXTENSION_ID_FIRST_MAX) &&
-                (NG::UI_EXTENSION_OFFSET_MAX == searchParam.uiExtensionOffset)) ||
-                (frameNodeParent->GetUiExtensionId() <= NG::UI_EXTENSION_ID_OTHER_MAX)))) {
+                    (((frameNodeParent->GetUiExtensionId() <= NG::UI_EXTENSION_ID_FIRST_MAX) &&
+                         (NG::UI_EXTENSION_OFFSET_MAX == searchParam.uiExtensionOffset)) ||
+                        (frameNodeParent->GetUiExtensionId() <= NG::UI_EXTENSION_ID_OTHER_MAX)))) {
                 continue;
             }
             auto transferParam = searchParam;
@@ -2370,11 +2352,8 @@ void JsAccessibilityManager::SendExtensionAccessibilityEvent(
     TransferAccessibilityAsyncEvent(eventInfo, uiExtensionOffset);
 }
 
-void JsAccessibilityManager::FillEventInfoWithNode(
-    const RefPtr<NG::FrameNode>& node,
-    AccessibilityEventInfo& eventInfo,
-    const RefPtr<NG::PipelineContext>& context,
-    int64_t elementId)
+void JsAccessibilityManager::FillEventInfoWithNode(const RefPtr<NG::FrameNode>& node, AccessibilityEventInfo& eventInfo,
+    const RefPtr<NG::PipelineContext>& context, int64_t elementId)
 {
     CHECK_NULL_VOID(node);
     if (node->GetTag() == V2::WEB_CORE_TAG) {
@@ -2596,14 +2575,12 @@ void JsAccessibilityManager::ProcessParameters(
 }
 
 bool TransferExecuteAction(int64_t elementId, const RefPtr<NG::FrameNode>& node,
-    const std::map<std::string, std::string>& actionArguments,
-    ActionType action, int64_t uiExtensionOffset)
+    const std::map<std::string, std::string>& actionArguments, ActionType action, int64_t uiExtensionOffset)
 {
     bool isExecuted = false;
     if ((uiExtensionOffset + 1) > NG::UI_EXTENSION_OFFSET_MIN) {
         isExecuted = node->TransferExecuteAction(
-            elementId, actionArguments, static_cast<int>(action),
-            uiExtensionOffset / NG::UI_EXTENSION_ID_FACTOR);
+            elementId, actionArguments, static_cast<int>(action), uiExtensionOffset / NG::UI_EXTENSION_ID_FACTOR);
     }
     return isExecuted;
 }
@@ -2611,12 +2588,12 @@ bool TransferExecuteAction(int64_t elementId, const RefPtr<NG::FrameNode>& node,
 RefPtr<NG::PipelineContext> JsAccessibilityManager::GetPipelineByWindowId(uint32_t windowId)
 {
     auto mainPipeline = AceType::DynamicCast<NG::PipelineContext>(context_.Upgrade());
-    if (mainPipeline!= nullptr && mainPipeline->GetWindowId() == windowId) {
+    if (mainPipeline != nullptr && mainPipeline->GetWindowId() == windowId) {
         return mainPipeline;
     }
     for (auto subPipelineWeak : GetSubPipelineContexts()) {
         auto subContextNG = AceType::DynamicCast<NG::PipelineContext>(subPipelineWeak.Upgrade());
-        if (subContextNG!= nullptr && subContextNG->GetWindowId() == windowId) {
+        if (subContextNG != nullptr && subContextNG->GetWindowId() == windowId) {
             return subContextNG;
         }
     }
@@ -2678,7 +2655,7 @@ void JsAccessibilityManager::DumpHoverTestNG(uint32_t windowId, int64_t rootId, 
     }
 }
 
-bool JsAccessibilityManager::CheckDumpInfoParams(const std::vector<std::string> &params)
+bool JsAccessibilityManager::CheckDumpInfoParams(const std::vector<std::string>& params)
 {
     if (params.size() < 1) {
         return false;
@@ -2697,12 +2674,7 @@ void JsAccessibilityManager::OnDumpInfoNG(const std::vector<std::string>& params
         DumpLog::GetInstance().Print("Error: invalid arguments!");
         return;
     }
-    enum class DumpMode {
-        TREE,
-        NODE,
-        HANDLE_EVENT,
-        HOVER_TEST
-    };
+    enum class DumpMode { TREE, NODE, HANDLE_EVENT, HOVER_TEST };
     bool useWindowId = false;
     DumpMode mode = DumpMode::TREE;
     bool isDumpSimplify = params[0].compare("-simplify") == 0;
@@ -2718,8 +2690,8 @@ void JsAccessibilityManager::OnDumpInfoNG(const std::vector<std::string>& params
         } else if (*arg == "--root") {
             ++arg;
             if (arg == params.end()) {
-                DumpLog::GetInstance().Print(std::string("Error: --root is used to set the root node, ") +
-                    "e.g. '--root ${AccessibilityId}'!");
+                DumpLog::GetInstance().Print(
+                    std::string("Error: --root is used to set the root node, ") + "e.g. '--root ${AccessibilityId}'!");
                 return;
             }
             rootId = StringUtils::StringToLongInt(*arg);
@@ -2728,7 +2700,7 @@ void JsAccessibilityManager::OnDumpInfoNG(const std::vector<std::string>& params
             static constexpr int32_t NUM_POINT_DIMENSION = 2;
             if (std::distance(arg, params.end()) <= NUM_POINT_DIMENSION) {
                 DumpLog::GetInstance().Print(std::string("Error: --hover-test is used to get nodes at a point ") +
-                    "relative to the root node, e.g. '--hover-test ${x} ${y}'!");
+                                             "relative to the root node, e.g. '--hover-test ${x} ${y}'!");
                 return;
             }
             ++arg;
@@ -2917,7 +2889,7 @@ void JsAccessibilityManager::DumpPropertyNG(int64_t nodeID)
     AccessibilityElementInfo nodeInfo;
     UpdateAccessibilityElementInfo(frameNode, commonProperty, nodeInfo, ngPipeline);
     if (IsExtensionComponent(frameNode) && !IsUIExtensionShowPlaceholder(frameNode)) {
-        SearchParameter param {-1, "", PREFETCH_RECURSIVE_CHILDREN, NG::UI_EXTENSION_OFFSET_MAX};
+        SearchParameter param { -1, "", PREFETCH_RECURSIVE_CHILDREN, NG::UI_EXTENSION_OFFSET_MAX };
         std::list<AccessibilityElementInfo> extensionElementInfos;
         SearchExtensionElementInfoNG(param, frameNode, extensionElementInfos, nodeInfo);
     }
@@ -2978,27 +2950,25 @@ static void DumpAccessibilityElementInfosTreeNG(
         DumpLog::GetInstance().AddDesc("accessibilityText: " + accessibilityInfo.GetContent());
         DumpLog::GetInstance().AddDesc("accessibilityGroup: ");
         DumpLog::GetInstance().AddDesc("accessibilityLevel: ");
-        DumpLog::GetInstance().AddDesc("top: " +
-            std::to_string(accessibilityInfo.GetRectInScreen().GetLeftTopYScreenPostion()));
-        DumpLog::GetInstance().AddDesc("left: " +
-            std::to_string(accessibilityInfo.GetRectInScreen().GetLeftTopXScreenPostion()));
-        DumpLog::GetInstance().AddDesc("width: " + std::to_string(
-            accessibilityInfo.GetRectInScreen().GetRightBottomXScreenPostion() -
-            accessibilityInfo.GetRectInScreen().GetLeftTopXScreenPostion()));
-        DumpLog::GetInstance().AddDesc("height: " + std::to_string(
-            accessibilityInfo.GetRectInScreen().GetRightBottomYScreenPostion() -
-            accessibilityInfo.GetRectInScreen().GetLeftTopYScreenPostion()));
-        DumpLog::GetInstance().AddDesc("visible: " + std::to_string(accessibilityInfo.IsVisible()));
         DumpLog::GetInstance().AddDesc(
-            "clickable: " + std::to_string(accessibilityInfo.IsClickable()));
-        DumpLog::GetInstance().AddDesc("longclickable: " +
-            std::to_string(accessibilityInfo.IsLongClickable()));
+            "top: " + std::to_string(accessibilityInfo.GetRectInScreen().GetLeftTopYScreenPostion()));
+        DumpLog::GetInstance().AddDesc(
+            "left: " + std::to_string(accessibilityInfo.GetRectInScreen().GetLeftTopXScreenPostion()));
+        DumpLog::GetInstance().AddDesc(
+            "width: " + std::to_string(accessibilityInfo.GetRectInScreen().GetRightBottomXScreenPostion() -
+                                       accessibilityInfo.GetRectInScreen().GetLeftTopXScreenPostion()));
+        DumpLog::GetInstance().AddDesc(
+            "height: " + std::to_string(accessibilityInfo.GetRectInScreen().GetRightBottomYScreenPostion() -
+                                        accessibilityInfo.GetRectInScreen().GetLeftTopYScreenPostion()));
+        DumpLog::GetInstance().AddDesc("visible: " + std::to_string(accessibilityInfo.IsVisible()));
+        DumpLog::GetInstance().AddDesc("clickable: " + std::to_string(accessibilityInfo.IsClickable()));
+        DumpLog::GetInstance().AddDesc("longclickable: " + std::to_string(accessibilityInfo.IsLongClickable()));
         DumpLog::GetInstance().AddDesc("checkable: " + std::to_string(accessibilityInfo.IsCheckable()));
         DumpLog::GetInstance().AddDesc("scrollable: " + std::to_string(accessibilityInfo.IsScrollable()));
         DumpLog::GetInstance().AddDesc("checked: " + std::to_string(accessibilityInfo.IsCheckable()));
         DumpLog::GetInstance().AddDesc("hint: " + accessibilityInfo.GetHint());
         DumpLog::GetInstance().Print(depth, accessibilityInfo.GetComponentType(), accessibilityInfo.GetChildCount());
-        depth ++;
+        depth++;
     }
     for (auto child : accessibilityInfo.GetChildIds()) {
         DumpAccessibilityElementInfosTreeNG(infos, depth, child, false);
@@ -3011,11 +2981,12 @@ static void DumpTreeNodeInfoNG(
     NG::RectF rect = node->GetTransformRectRelativeToWindow();
     DumpLog::GetInstance().AddDesc("ID: " + std::to_string(node->GetAccessibilityId()));
     DumpLog::GetInstance().AddDesc("compid: " + node->GetInspectorId().value_or(""));
-    DumpLog::GetInstance().AddDesc("text: " +
-        node->GetAccessibilityProperty<NG::AccessibilityProperty>()->GetGroupText());
+    DumpLog::GetInstance().AddDesc(
+        "text: " + node->GetAccessibilityProperty<NG::AccessibilityProperty>()->GetGroupText());
     DumpLog::GetInstance().AddDesc(
         "accessibilityText: " + node->GetAccessibilityProperty<NG::AccessibilityProperty>()->GetAccessibilityText());
-    DumpLog::GetInstance().AddDesc("accessibilityGroup: " +
+    DumpLog::GetInstance().AddDesc(
+        "accessibilityGroup: " +
         std::to_string(node->GetAccessibilityProperty<NG::AccessibilityProperty>()->IsAccessibilityGroup()));
     DumpLog::GetInstance().AddDesc(
         "accessibilityLevel: " + node->GetAccessibilityProperty<NG::AccessibilityProperty>()->GetAccessibilityLevel());
@@ -3029,7 +3000,8 @@ static void DumpTreeNodeInfoNG(
         auto gestureEventHub = eventHub->GetGestureEventHub();
         DumpLog::GetInstance().AddDesc(
             "clickable: " + std::to_string(gestureEventHub ? gestureEventHub->IsAccessibilityClickable() : false));
-        DumpLog::GetInstance().AddDesc("longclickable: " +
+        DumpLog::GetInstance().AddDesc(
+            "longclickable: " +
             std::to_string(gestureEventHub ? gestureEventHub->IsAccessibilityLongClickable() : false));
     }
     DumpLog::GetInstance().AddDesc(
@@ -3173,8 +3145,8 @@ void JsAccessibilityManager::DumpTreeNodeSimplifyInfoNG(
     DumpLog::GetInstance().Print(depth, node->GetTag(), childSize);
 }
 
-void JsAccessibilityManager::DumpTreeAccessibilityNodeNG(const RefPtr<NG::UINode>& uiNodeParent, int32_t depth,
-    int64_t nodeID, const CommonProperty& commonProperty)
+void JsAccessibilityManager::DumpTreeAccessibilityNodeNG(
+    const RefPtr<NG::UINode>& uiNodeParent, int32_t depth, int64_t nodeID, const CommonProperty& commonProperty)
 {
     CHECK_NULL_VOID(uiNodeParent);
     auto virtualFrameNode = AceType::DynamicCast<NG::FrameNode>(uiNodeParent);
@@ -3197,8 +3169,8 @@ void JsAccessibilityManager::DumpTreeAccessibilityNodeNG(const RefPtr<NG::UINode
     }
 }
 
-void JsAccessibilityManager::DumpTreeNG(const RefPtr<NG::FrameNode>& parent, int32_t depth,
-    int64_t nodeID, const CommonProperty& commonProperty, bool isDumpSimplify)
+void JsAccessibilityManager::DumpTreeNG(const RefPtr<NG::FrameNode>& parent, int32_t depth, int64_t nodeID,
+    const CommonProperty& commonProperty, bool isDumpSimplify)
 {
     auto node = GetFramenodeByAccessibilityId(parent, nodeID);
     if (!node) {
@@ -3224,15 +3196,14 @@ void JsAccessibilityManager::DumpTreeNG(const RefPtr<NG::FrameNode>& parent, int
         auto virtualNode = AceType::DynamicCast<NG::FrameNode>(uiVirtualNode);
         CHECK_NULL_VOID(virtualNode);
         hasVirtualNode = true;
-        DumpTreeAccessibilityNodeNG(uiVirtualNode, depth+1, virtualNode->GetAccessibilityId(), commonProperty);
+        DumpTreeAccessibilityNodeNG(uiVirtualNode, depth + 1, virtualNode->GetAccessibilityId(), commonProperty);
     }
     if (IsExtensionComponent(node) && !IsUIExtensionShowPlaceholder(node)) {
         std::list<AccessibilityElementInfo> extensionElementInfos;
         auto pipeline = context_.Upgrade();
         CHECK_NULL_VOID(pipeline);
-        SearchElementInfoByAccessibilityIdNG(
-            node->GetAccessibilityId(), PREFETCH_RECURSIVE_CHILDREN, extensionElementInfos,
-            pipeline, NG::UI_EXTENSION_OFFSET_MAX);
+        SearchElementInfoByAccessibilityIdNG(node->GetAccessibilityId(), PREFETCH_RECURSIVE_CHILDREN,
+            extensionElementInfos, pipeline, NG::UI_EXTENSION_OFFSET_MAX);
         if (!extensionElementInfos.empty()) {
             DumpAccessibilityElementInfosTreeNG(extensionElementInfos, depth + 1, node->GetAccessibilityId(), true);
         }
@@ -3360,8 +3331,7 @@ RefPtr<PipelineBase> JsAccessibilityManager::GetPipelineByWindowId(const int32_t
 void JsAccessibilityManager::JsInteractionOperation::SearchElementInfoByAccessibilityId(const int64_t elementId,
     const int32_t requestId, AccessibilityElementOperatorCallback& callback, const int32_t mode)
 {
-    TAG_LOGD(AceLogTag::ACE_ACCESSIBILITY, "search by id: %{public}" PRId64 ", mode: %{public}d",
-        elementId, mode);
+    TAG_LOGD(AceLogTag::ACE_ACCESSIBILITY, "search by id: %{public}" PRId64 ", mode: %{public}d", elementId, mode);
     int64_t splitElementId = AccessibilityElementInfo::UNDEFINED_ACCESSIBILITY_ID;
     int32_t splitTreeId = AccessibilityElementInfo::UNDEFINED_TREE_ID;
     AccessibilitySystemAbilityClient::GetTreeIdAndElementIdBySplitElementId(elementId, splitElementId, splitTreeId);
@@ -3442,7 +3412,7 @@ void JsAccessibilityManager::SearchElementInfoByAccessibilityIdNG(int64_t elemen
     auto uiExtensionManager = ngPipeline->GetUIExtensionManager();
     CHECK_NULL_VOID(uiExtensionManager);
     if (uiExtensionManager->IsWrapExtensionAbilityId(nodeId)) {
-        SearchParameter param {nodeId, "", mode, uiExtensionOffset};
+        SearchParameter param { nodeId, "", mode, uiExtensionOffset };
         return SearchExtensionElementInfoByAccessibilityIdNG(param, rootNode, infos, context, ngPipeline);
     }
 #endif
@@ -3454,17 +3424,17 @@ void JsAccessibilityManager::SearchElementInfoByAccessibilityIdNG(int64_t elemen
     CHECK_NULL_VOID(node);
     UpdateAccessibilityElementInfo(node, commonProperty, nodeInfo, ngPipeline);
     if (IsExtensionComponent(node) && !IsUIExtensionShowPlaceholder(node)) {
-        SearchParameter param {-1, "", mode, uiExtensionOffset};
+        SearchParameter param { -1, "", mode, uiExtensionOffset };
         SearchExtensionElementInfoNG(param, node, infos, nodeInfo);
     }
     infos.push_back(nodeInfo);
-    SearchParameter param {nodeId, "", mode, uiExtensionOffset};
+    SearchParameter param { nodeId, "", mode, uiExtensionOffset };
     UpdateCacheInfoNG(infos, node, commonProperty, ngPipeline, param);
     SortExtensionAccessibilityInfo(infos, nodeInfo.GetAccessibilityId());
     if ((infos.size() > 0) && (uiExtensionOffset != NG::UI_EXTENSION_OFFSET_MAX) &&
         (infos.front().GetComponentType() != V2::ROOT_ETS_TAG) &&
         (infos.front().GetParentNodeId() == rootNode->GetAccessibilityId())) {
-            infos.front().SetParent(NG::UI_EXTENSION_ROOT_ID);
+        infos.front().SetParent(NG::UI_EXTENSION_ROOT_ID);
     }
 }
 
@@ -3482,7 +3452,7 @@ void JsAccessibilityManager::SearchExtensionElementInfoByAccessibilityIdNG(const
     int64_t uiExtensionId = unWrapIdPair.first;
     auto uiExtensionNode = FindNodeFromRootByExtensionId(node, uiExtensionId);
     CHECK_NULL_VOID(uiExtensionNode);
-    SearchParameter param {childWrapId, "", searchParam.mode, searchParam.uiExtensionOffset};
+    SearchParameter param { childWrapId, "", searchParam.mode, searchParam.uiExtensionOffset };
     AccessibilityElementInfo nodeInfo;
     CommonProperty commonProperty;
     GenerateCommonProperty(ngPipeline, commonProperty, mainContext);
@@ -3526,8 +3496,8 @@ void JsAccessibilityManager::SearchElementInfosByTextNG(const SearchParameter& s
     CommonProperty commonProperty;
     GenerateCommonProperty(ngPipeline, commonProperty, mainContext);
     UpdateAccessibilityElementInfo(uiExtensionNode, commonProperty, nodeInfo, ngPipeline);
-    ConvertExtensionAccessibilityNodeId(extensionElementInfos, uiExtensionNode,
-        searchParam.uiExtensionOffset, nodeInfo);
+    ConvertExtensionAccessibilityNodeId(
+        extensionElementInfos, uiExtensionNode, searchParam.uiExtensionOffset, nodeInfo);
     for (auto& info : extensionElementInfos) {
         infos.emplace_back(info);
     }
@@ -3571,7 +3541,7 @@ void JsAccessibilityManager::SearchElementInfosByTextNG(int64_t elementId, const
     auto uiExtensionManager = ngPipeline->GetUIExtensionManager();
     CHECK_NULL_VOID(uiExtensionManager);
     if (uiExtensionManager->IsWrapExtensionAbilityId(elementId)) {
-        SearchParameter param {elementId, text, 0, uiExtensionOffset};
+        SearchParameter param { elementId, text, 0, uiExtensionOffset };
         SearchElementInfosByTextNG(param, rootNode, infos, context, ngPipeline);
         return;
     }
@@ -3588,22 +3558,22 @@ void JsAccessibilityManager::SearchElementInfosByTextNG(int64_t elementId, const
         return;
     }
     if (textJson["type"] == "textType") {
-        SearchParameter param {0, text, 0, uiExtensionOffset};
+        SearchParameter param { 0, text, 0, uiExtensionOffset };
         FindTextByTextHint(node, infos, ngPipeline, commonProperty, param);
         return;
     }
     if (!textJson.contains("value")) {
         return;
     }
-    SearchParameter param {0, textJson["value"], 0, uiExtensionOffset};
+    SearchParameter param { 0, textJson["value"], 0, uiExtensionOffset };
     FindText(node, infos, ngPipeline, commonProperty, param);
 }
 
 void JsAccessibilityManager::JsInteractionOperation::SearchElementInfosByText(const int64_t elementId,
     const std::string& text, const int32_t requestId, AccessibilityElementOperatorCallback& callback)
 {
-    TAG_LOGD(AceLogTag::ACE_ACCESSIBILITY, "search by text: %{public}" PRId64 ", text: %{public}s",
-        elementId, text.c_str());
+    TAG_LOGD(
+        AceLogTag::ACE_ACCESSIBILITY, "search by text: %{public}" PRId64 ", text: %{public}s", elementId, text.c_str());
     int64_t splitElementId = AccessibilityElementInfo::UNDEFINED_ACCESSIBILITY_ID;
     int32_t splitTreeId = AccessibilityElementInfo::UNDEFINED_TREE_ID;
     AccessibilitySystemAbilityClient::GetTreeIdAndElementIdBySplitElementId(elementId, splitElementId, splitTreeId);
@@ -3622,8 +3592,7 @@ void JsAccessibilityManager::JsInteractionOperation::SearchElementInfosByText(co
                 auto jsAccessibilityManager = weak.Upgrade();
                 CHECK_NULL_VOID(jsAccessibilityManager);
                 ACE_SCOPED_TRACE("SearchElementInfosByText");
-                jsAccessibilityManager->SearchElementInfosByText(
-                    splitElementId, text, requestId, callback, windowId);
+                jsAccessibilityManager->SearchElementInfosByText(splitElementId, text, requestId, callback, windowId);
             },
             TaskExecutor::TaskType::UI, "ArkUIAccessibilitySearchElementInfoByText");
     }
@@ -3673,8 +3642,8 @@ void JsAccessibilityManager::SearchElementInfosByText(const int64_t elementId, c
 void JsAccessibilityManager::JsInteractionOperation::FindFocusedElementInfo(const int64_t elementId,
     const int32_t focusType, const int32_t requestId, AccessibilityElementOperatorCallback& callback)
 {
-    TAG_LOGD(AceLogTag::ACE_ACCESSIBILITY, "find focus: %{public}" PRId64 ", focusType: %{public}d",
-        elementId, focusType);
+    TAG_LOGD(
+        AceLogTag::ACE_ACCESSIBILITY, "find focus: %{public}" PRId64 ", focusType: %{public}d", elementId, focusType);
     int64_t splitElementId = AccessibilityElementInfo::UNDEFINED_ACCESSIBILITY_ID;
     int32_t splitTreeId = AccessibilityElementInfo::UNDEFINED_TREE_ID;
     AccessibilitySystemAbilityClient::GetTreeIdAndElementIdBySplitElementId(elementId, splitElementId, splitTreeId);
@@ -3745,8 +3714,7 @@ void JsAccessibilityManager::FindFocusedElementInfo(const int64_t elementId, con
 }
 
 void JsAccessibilityManager::FindFocusedElementInfoNG(int64_t elementId, int32_t focusType,
-    Accessibility::AccessibilityElementInfo& info, const RefPtr<PipelineBase>& context,
-    const int64_t uiExtensionOffset)
+    Accessibility::AccessibilityElementInfo& info, const RefPtr<PipelineBase>& context, const int64_t uiExtensionOffset)
 {
     auto mainContext = context_.Upgrade();
     CHECK_NULL_VOID(mainContext);
@@ -3758,7 +3726,7 @@ void JsAccessibilityManager::FindFocusedElementInfoNG(int64_t elementId, int32_t
     auto uiExtensionManager = ngPipeline->GetUIExtensionManager();
     CHECK_NULL_VOID(uiExtensionManager);
     if (uiExtensionManager->IsWrapExtensionAbilityId(elementId)) {
-        SearchParameter param {elementId, "", focusType, uiExtensionOffset};
+        SearchParameter param { elementId, "", focusType, uiExtensionOffset };
         return FindFocusedExtensionElementInfoNG(param, info, context, rootNode);
     }
 #endif
@@ -3771,7 +3739,7 @@ void JsAccessibilityManager::FindFocusedElementInfoNG(int64_t elementId, int32_t
         return info.SetValidElement(false);
     }
     if (IsExtensionComponent(node) && !IsUIExtensionShowPlaceholder(node)) {
-        SearchParameter transferSearchParam {NG::UI_EXTENSION_ROOT_ID, "", focusType, uiExtensionOffset};
+        SearchParameter transferSearchParam { NG::UI_EXTENSION_ROOT_ID, "", focusType, uiExtensionOffset };
         OHOS::Ace::Framework::FindFocusedExtensionElementInfoNG(transferSearchParam, node, info);
         return SetUiExtensionAbilityParentIdForFocus(node, uiExtensionOffset, info);
     }
@@ -3792,20 +3760,19 @@ void JsAccessibilityManager::FindFocusedElementInfoNG(int64_t elementId, int32_t
 }
 
 void JsAccessibilityManager::FindFocusedExtensionElementInfoNG(const SearchParameter& searchParam,
-    Accessibility::AccessibilityElementInfo& info,
-    const RefPtr<PipelineBase>& context, const RefPtr<NG::FrameNode>& root)
+    Accessibility::AccessibilityElementInfo& info, const RefPtr<PipelineBase>& context,
+    const RefPtr<NG::FrameNode>& root)
 {
 #ifdef WINDOW_SCENE_SUPPORTED
     auto ngPipeline = AceType::DynamicCast<NG::PipelineContext>(context);
     CHECK_NULL_VOID(ngPipeline);
     auto uiExtensionManager = ngPipeline->GetUIExtensionManager();
     CHECK_NULL_VOID(uiExtensionManager);
-    auto elementIdPair = uiExtensionManager->UnWrapExtensionAbilityId(searchParam.uiExtensionOffset,
-        searchParam.nodeId);
+    auto elementIdPair =
+        uiExtensionManager->UnWrapExtensionAbilityId(searchParam.uiExtensionOffset, searchParam.nodeId);
     auto uiExtensionNode = uiExtensionManager->GetFocusUiExtensionNode();
     CHECK_NULL_VOID(uiExtensionNode);
-    SearchParameter transferSearchParam {elementIdPair.second, "",
-        searchParam.mode, searchParam.uiExtensionOffset};
+    SearchParameter transferSearchParam { elementIdPair.second, "", searchParam.mode, searchParam.uiExtensionOffset };
     OHOS::Ace::Framework::FindFocusedExtensionElementInfoNG(transferSearchParam, uiExtensionNode, info);
     SetUiExtensionAbilityParentIdForFocus(uiExtensionNode, searchParam.uiExtensionOffset, info);
 #endif
@@ -3966,11 +3933,9 @@ void JsAccessibilityManager::SendActionEvent(const Accessibility::ActionType& ac
     SendAccessibilityAsyncEvent(accessibilityEvent);
 }
 
-void stringToLower(std::string &str)
+void stringToLower(std::string& str)
 {
-    std::transform(str.begin(), str.end(), str.begin(), [](char &c) {
-        return std::tolower(c);
-    });
+    std::transform(str.begin(), str.end(), str.begin(), [](char& c) { return std::tolower(c); });
 }
 
 bool conversionDirection(std::string dir)
@@ -3983,8 +3948,8 @@ bool conversionDirection(std::string dir)
     return false;
 }
 
-inline void getArgumentByKey(const std::map<std::string, std::string> &actionArguments, const std::string checkKey,
-    int32_t &argument)
+inline void getArgumentByKey(
+    const std::map<std::string, std::string>& actionArguments, const std::string checkKey, int32_t& argument)
 {
     auto iter = actionArguments.find(checkKey);
     if (iter != actionArguments.end()) {
@@ -4073,8 +4038,7 @@ bool JsAccessibilityManager::ExecuteExtensionActionNG(int64_t elementId,
     const std::map<std::string, std::string>& actionArguments, int32_t action, const RefPtr<PipelineBase>& context,
     int64_t uiExtensionOffset)
 {
-    return ExecuteActionNG(
-        elementId, actionArguments, static_cast<ActionType>(action), context, uiExtensionOffset);
+    return ExecuteActionNG(elementId, actionArguments, static_cast<ActionType>(action), context, uiExtensionOffset);
 }
 
 #ifdef WEB_SUPPORTED
@@ -4096,8 +4060,8 @@ int64_t JsAccessibilityManager::GetAccessibilityFocusId() const
     return currentFocusNodeId_;
 }
 
-void JsAccessibilityManager::UpdateAccessibilityFocusId(const RefPtr<PipelineBase>& context, int64_t accessibilityId,
-    bool isFocus)
+void JsAccessibilityManager::UpdateAccessibilityFocusId(
+    const RefPtr<PipelineBase>& context, int64_t accessibilityId, bool isFocus)
 {
     auto ngPipeline = AceType::DynamicCast<NG::PipelineContext>(context);
     CHECK_NULL_VOID(ngPipeline);
@@ -4158,8 +4122,8 @@ bool JsAccessibilityManager::ExecuteActionNG(int64_t elementId,
     return result;
 }
 
-bool JsAccessibilityManager::ConvertActionTypeToBoolen(ActionType action, RefPtr<NG::FrameNode>& frameNode,
-    int64_t elementId, RefPtr<NG::PipelineContext>& context)
+bool JsAccessibilityManager::ConvertActionTypeToBoolen(
+    ActionType action, RefPtr<NG::FrameNode>& frameNode, int64_t elementId, RefPtr<NG::PipelineContext>& context)
 {
     bool result = false;
     switch (action) {
@@ -4227,8 +4191,8 @@ void JsAccessibilityManager::ExecuteAction(const int64_t elementId, const Action
     }
 }
 
-void JsAccessibilityManager::JsInteractionOperation::GetCursorPosition(const int64_t elementId,
-    const int32_t requestId, AccessibilityElementOperatorCallback &callback)
+void JsAccessibilityManager::JsInteractionOperation::GetCursorPosition(
+    const int64_t elementId, const int32_t requestId, AccessibilityElementOperatorCallback& callback)
 {
     int64_t splitElementId = AccessibilityElementInfo::UNDEFINED_ACCESSIBILITY_ID;
     int32_t splitTreeId = AccessibilityElementInfo::UNDEFINED_TREE_ID;
@@ -4362,7 +4326,7 @@ void JsAccessibilityManager::DeregisterInteractionOperation()
 }
 
 void JsAccessibilityManager::RegisterAccessibilityChildTreeCallback(
-    int64_t elementId, const std::shared_ptr<AccessibilityChildTreeCallback> &callback)
+    int64_t elementId, const std::shared_ptr<AccessibilityChildTreeCallback>& callback)
 {
     std::lock_guard<std::mutex> lock(childTreeCallbackMapMutex_);
     childTreeCallbackMap_[elementId] = callback;
@@ -4378,7 +4342,7 @@ void JsAccessibilityManager::NotifyChildTreeOnRegister(int32_t treeId)
 {
     TAG_LOGI(AceLogTag::ACE_ACCESSIBILITY, "NotifyChildTreeOnRegister size: %{public}zu", childTreeCallbackMap_.size());
     std::lock_guard<std::mutex> lock(childTreeCallbackMapMutex_);
-    for (auto &item : childTreeCallbackMap_) {
+    for (auto& item : childTreeCallbackMap_) {
         if (item.second == nullptr) {
             continue;
         }
@@ -4388,10 +4352,10 @@ void JsAccessibilityManager::NotifyChildTreeOnRegister(int32_t treeId)
 
 void JsAccessibilityManager::NotifyChildTreeOnDeregister()
 {
-    TAG_LOGI(AceLogTag::ACE_ACCESSIBILITY, "NotifyChildTreeOnDeregister size: %{public}zu",
-        childTreeCallbackMap_.size());
+    TAG_LOGI(
+        AceLogTag::ACE_ACCESSIBILITY, "NotifyChildTreeOnDeregister size: %{public}zu", childTreeCallbackMap_.size());
     std::lock_guard<std::mutex> lock(childTreeCallbackMapMutex_);
-    for (auto &item : childTreeCallbackMap_) {
+    for (auto& item : childTreeCallbackMap_) {
         if (item.second == nullptr) {
             continue;
         }
@@ -4405,8 +4369,8 @@ void JsAccessibilityManager::NotifySetChildTreeIdAndWinId(
     std::lock_guard<std::mutex> lock(childTreeCallbackMapMutex_);
     auto findResult = childTreeCallbackMap_.find(elementId);
     if (findResult == childTreeCallbackMap_.end()) {
-        TAG_LOGW(AceLogTag::ACE_ACCESSIBILITY, "node: %{public}" PRId64 " not found, treeId: %{public}d", elementId,
-            treeId);
+        TAG_LOGW(
+            AceLogTag::ACE_ACCESSIBILITY, "node: %{public}" PRId64 " not found, treeId: %{public}d", elementId, treeId);
         return;
     }
     auto callback = findResult->second;
@@ -4416,7 +4380,7 @@ void JsAccessibilityManager::NotifySetChildTreeIdAndWinId(
 }
 
 bool JsAccessibilityManager::CheckIsChildElement(
-    int64_t &elementId, const std::vector<std::string> &params, std::vector<std::string> &info)
+    int64_t& elementId, const std::vector<std::string>& params, std::vector<std::string>& info)
 {
     if (elementId <= 0) {
         return false;
@@ -4430,7 +4394,7 @@ bool JsAccessibilityManager::CheckIsChildElement(
         return false;
     }
     std::lock_guard<std::mutex> lock(childTreeCallbackMapMutex_);
-    for (const auto &item : childTreeCallbackMap_) {
+    for (const auto& item : childTreeCallbackMap_) {
         if (item.second == nullptr) {
             continue;
         }
@@ -4438,7 +4402,7 @@ bool JsAccessibilityManager::CheckIsChildElement(
             continue;
         }
         item.second->OnDumpChildInfo(params, info);
-        for (const auto &childInfo : info) {
+        for (const auto& childInfo : info) {
             DumpLog::GetInstance().Print(childInfo.c_str());
         }
         return true;
@@ -4488,9 +4452,10 @@ void JsAccessibilityManager::RegisterInteractionOperationAsChildTree(
         .parentTreeId = parentTreeId,
         .elementId = parentElementId,
     };
-    TAG_LOGI(AceLogTag::ACE_ACCESSIBILITY, "windowId: %{public}u, parentWindowId: %{public}u, "
-                                           "parentTreeId: %{public}d, %{public}" PRId64,
-                                           windowId, parentWindowId, parentTreeId, parentElementId);
+    TAG_LOGI(AceLogTag::ACE_ACCESSIBILITY,
+        "windowId: %{public}u, parentWindowId: %{public}u, "
+        "parentTreeId: %{public}d, %{public}" PRId64,
+        windowId, parentWindowId, parentTreeId, parentElementId);
     Accessibility::RetError retReg = instance->RegisterElementOperator(registration, interactionOperation);
     TAG_LOGI(AceLogTag::ACE_ACCESSIBILITY, "RegisterElementOperator result: %{public}d", retReg);
     Register(retReg == RET_OK);
@@ -4508,7 +4473,7 @@ void JsAccessibilityManager::RegisterInteractionOperationAsChildTree(
     }
 }
 
-void JsAccessibilityManager::SetAccessibilityGetParentRectHandler(std::function<void(int32_t &, int32_t &)> &&callback)
+void JsAccessibilityManager::SetAccessibilityGetParentRectHandler(std::function<void(int32_t&, int32_t&)>&& callback)
 {
     getParentRectHandler_ = std::move(callback);
 }
@@ -4598,7 +4563,7 @@ void JsAccessibilityManager::UpdateElementInfoTreeId(Accessibility::Accessibilit
 
 void JsAccessibilityManager::UpdateElementInfosTreeId(std::list<Accessibility::AccessibilityElementInfo>& infos)
 {
-    for (auto &item : infos) {
+    for (auto& item : infos) {
         int32_t treeId = item.GetBelongTreeId();
         if (treeId <= 0) {
             continue;
@@ -4675,8 +4640,8 @@ void JsAccessibilityManager::JsAccessibilityStateObserver::OnStateChanged(const 
 void JsAccessibilityManager::JsInteractionOperation::FocusMoveSearch(
     int64_t elementId, const int32_t direction, const int32_t requestId, AccessibilityElementOperatorCallback& callback)
 {
-    TAG_LOGD(AceLogTag::ACE_ACCESSIBILITY, "move search: %{public}" PRId64 ", direction: %{public}d",
-        elementId, direction);
+    TAG_LOGD(
+        AceLogTag::ACE_ACCESSIBILITY, "move search: %{public}" PRId64 ", direction: %{public}d", elementId, direction);
     int64_t splitElementId = AccessibilityElementInfo::UNDEFINED_ACCESSIBILITY_ID;
     int32_t splitTreeId = AccessibilityElementInfo::UNDEFINED_TREE_ID;
     AccessibilitySystemAbilityClient::GetTreeIdAndElementIdBySplitElementId(elementId, splitElementId, splitTreeId);
@@ -4907,19 +4872,19 @@ bool JsAccessibilityManager::ClearCurrentFocus()
     return currentFocusNode->ActionAccessibilityFocus(false);
 }
 
-void FocusExtensionElementMoveSearchNG(const SearchParameter& searchParam,
-    const RefPtr<NG::FrameNode>& node, Accessibility::AccessibilityElementInfo& info)
+void FocusExtensionElementMoveSearchNG(const SearchParameter& searchParam, const RefPtr<NG::FrameNode>& node,
+    Accessibility::AccessibilityElementInfo& info)
 {
     if (NG::UI_EXTENSION_OFFSET_MIN < (searchParam.uiExtensionOffset + 1)) {
-        node->FocusMoveSearchNG(searchParam.nodeId, searchParam.mode,
-            searchParam.uiExtensionOffset / NG::UI_EXTENSION_ID_FACTOR, info);
+        node->FocusMoveSearchNG(
+            searchParam.nodeId, searchParam.mode, searchParam.uiExtensionOffset / NG::UI_EXTENSION_ID_FACTOR, info);
     } else {
         info.SetValidElement(false);
     }
 }
 
-RefPtr<NG::FrameNode> GetResultOfFocusMoveSearchNGForWeb(RefPtr<NG::FrameNode>& node,
-    const RefPtr<NG::FrameNode>& rootNode, int64_t elementId, int32_t direction)
+RefPtr<NG::FrameNode> GetResultOfFocusMoveSearchNGForWeb(
+    RefPtr<NG::FrameNode>& node, const RefPtr<NG::FrameNode>& rootNode, int64_t elementId, int32_t direction)
 {
     RefPtr<NG::FrameNode> resultNode = nullptr;
     if (node->GetTag() == V2::WEB_CORE_TAG) {
@@ -4979,9 +4944,9 @@ void FindExtensionNodeInAbsoluteDirection(const AccessibilityElementInfo& focusE
     auto left = focusElement.GetRectInScreen().GetLeftTopXScreenPostion();
     auto top = focusElement.GetRectInScreen().GetLeftTopYScreenPostion();
     auto width = focusElement.GetRectInScreen().GetRightBottomXScreenPostion() -
-        focusElement.GetRectInScreen().GetLeftTopXScreenPostion();
+                 focusElement.GetRectInScreen().GetLeftTopXScreenPostion();
     auto height = focusElement.GetRectInScreen().GetRightBottomYScreenPostion() -
-        focusElement.GetRectInScreen().GetLeftTopYScreenPostion();
+                  focusElement.GetRectInScreen().GetLeftTopYScreenPostion();
     Rect rect(left, top, width, height);
     Rect tempBest(left, top, width, height);
     auto nodeRect = tempBest;
@@ -5009,9 +4974,9 @@ void FindExtensionNodeInAbsoluteDirection(const AccessibilityElementInfo& focusE
         left = nodeItem.GetRectInScreen().GetLeftTopXScreenPostion();
         top = nodeItem.GetRectInScreen().GetLeftTopYScreenPostion();
         width = nodeItem.GetRectInScreen().GetRightBottomXScreenPostion() -
-            nodeItem.GetRectInScreen().GetLeftTopXScreenPostion();
+                nodeItem.GetRectInScreen().GetLeftTopXScreenPostion();
         height = nodeItem.GetRectInScreen().GetRightBottomYScreenPostion() -
-            nodeItem.GetRectInScreen().GetLeftTopYScreenPostion();
+                 nodeItem.GetRectInScreen().GetLeftTopYScreenPostion();
         Rect itemRect(left, top, width, height);
         if (CheckBetterRect(nodeRect, direction, itemRect, tempBest)) {
             tempBest = itemRect;
@@ -5035,8 +5000,8 @@ void FindExtensionNodeInRelativeDirection(const AccessibilityElementInfo& focusE
     }
 }
 
-void FilterAccessibilityElementByFocusable(std::list<AccessibilityElementInfo>& elementList,
-    AccessibilityElementInfo& focusElement, int64_t elementId)
+void FilterAccessibilityElementByFocusable(
+    std::list<AccessibilityElementInfo>& elementList, AccessibilityElementInfo& focusElement, int64_t elementId)
 {
     auto input = elementList;
     elementList.clear();
@@ -5047,9 +5012,9 @@ void FilterAccessibilityElementByFocusable(std::list<AccessibilityElementInfo>& 
             continue;
         }
         auto width = element.GetRectInScreen().GetRightBottomXScreenPostion() -
-            element.GetRectInScreen().GetLeftTopXScreenPostion();
+                     element.GetRectInScreen().GetLeftTopXScreenPostion();
         auto height = element.GetRectInScreen().GetRightBottomYScreenPostion() -
-            element.GetRectInScreen().GetLeftTopYScreenPostion();
+                      element.GetRectInScreen().GetLeftTopYScreenPostion();
         if (width == 0 || height == 0) {
             filterIds.insert(element.GetAccessibilityId());
             continue;
@@ -5067,8 +5032,8 @@ void JsAccessibilityManager::GetResultOfFocusMoveSearchNG(
     auto pipeline = context_.Upgrade();
     CHECK_NULL_VOID(pipeline);
     std::list<AccessibilityElementInfo> nodeList;
-    SearchElementInfoByAccessibilityIdNG(NG::UI_EXTENSION_ROOT_ID,
-        PREFETCH_RECURSIVE_CHILDREN, nodeList, pipeline, NG::UI_EXTENSION_OFFSET_MAX);
+    SearchElementInfoByAccessibilityIdNG(
+        NG::UI_EXTENSION_ROOT_ID, PREFETCH_RECURSIVE_CHILDREN, nodeList, pipeline, NG::UI_EXTENSION_OFFSET_MAX);
     AccessibilityElementInfo focusElement;
     FilterAccessibilityElementByFocusable(nodeList, focusElement, elementId);
     switch (direction) {
@@ -5088,8 +5053,7 @@ void JsAccessibilityManager::GetResultOfFocusMoveSearchNG(
 }
 
 void JsAccessibilityManager::FocusMoveSearchNG(int64_t elementId, int32_t direction,
-    Accessibility::AccessibilityElementInfo& info, const RefPtr<PipelineBase>& context,
-    const int64_t uiExtensionOffset)
+    Accessibility::AccessibilityElementInfo& info, const RefPtr<PipelineBase>& context, const int64_t uiExtensionOffset)
 {
     auto mainContext = context_.Upgrade();
     CHECK_NULL_VOID(mainContext);
@@ -5123,8 +5087,7 @@ void JsAccessibilityManager::FocusExtensionElementMoveSearchNG(const SearchParam
         uiExtensionManager->UnWrapExtensionAbilityId(searchParam.uiExtensionOffset, searchParam.nodeId);
     outputExtensionNode = uiExtensionManager->GetFocusUiExtensionNode();
     CHECK_NULL_VOID(outputExtensionNode);
-    SearchParameter transferSearchParam {elementIdPair.second, "",
-        searchParam.mode, searchParam.uiExtensionOffset};
+    SearchParameter transferSearchParam { elementIdPair.second, "", searchParam.mode, searchParam.uiExtensionOffset };
     OHOS::Ace::Framework::FocusExtensionElementMoveSearchNG(transferSearchParam, outputExtensionNode, info);
     AccessibilityElementInfo parentInfo;
     ConvertExtensionAccessibilityId(info, outputExtensionNode, searchParam.uiExtensionOffset, parentInfo);
@@ -5141,7 +5104,7 @@ void JsAccessibilityManager::SetSearchElementInfoByAccessibilityIdResult(Accessi
     auto context = GetPipelineContext().Upgrade();
     CHECK_NULL_VOID(context);
     context->GetTaskExecutor()->PostTask(
-        [weak = WeakClaim(this), infos = std::move(infos), &callback, requestId] () mutable {
+        [weak = WeakClaim(this), infos = std::move(infos), &callback, requestId]() mutable {
             auto jsAccessibilityManager = weak.Upgrade();
             CHECK_NULL_VOID(jsAccessibilityManager);
             TAG_LOGD(AceLogTag::ACE_ACCESSIBILITY, "winId: %{public}d, treeId: %{public}d, reqId: %{public}d",
@@ -5151,7 +5114,8 @@ void JsAccessibilityManager::SetSearchElementInfoByAccessibilityIdResult(Accessi
             }
             jsAccessibilityManager->UpdateElementInfosTreeId(infos);
             callback.SetSearchElementInfoByAccessibilityIdResult(infos, requestId);
-        }, TaskExecutor::TaskType::BACKGROUND, "ArkUIAccessibilitySetSearchElementInfoById");
+        },
+        TaskExecutor::TaskType::BACKGROUND, "ArkUIAccessibilitySetSearchElementInfoById");
 }
 
 void JsAccessibilityManager::SetSearchElementInfoByTextResult(AccessibilityElementOperatorCallback& callback,
@@ -5163,7 +5127,7 @@ void JsAccessibilityManager::SetSearchElementInfoByTextResult(AccessibilityEleme
     auto context = GetPipelineContext().Upgrade();
     CHECK_NULL_VOID(context);
     context->GetTaskExecutor()->PostTask(
-        [weak = WeakClaim(this), infos = std::move(infos), &callback, requestId] () mutable {
+        [weak = WeakClaim(this), infos = std::move(infos), &callback, requestId]() mutable {
             auto jsAccessibilityManager = weak.Upgrade();
             CHECK_NULL_VOID(jsAccessibilityManager);
             if (!jsAccessibilityManager->IsRegister()) {
@@ -5171,7 +5135,8 @@ void JsAccessibilityManager::SetSearchElementInfoByTextResult(AccessibilityEleme
             }
             jsAccessibilityManager->UpdateElementInfosTreeId(infos);
             callback.SetSearchElementInfoByTextResult(infos, requestId);
-        }, TaskExecutor::TaskType::BACKGROUND, "ArkUIAccessibilitySetSearchElementInfoByText");
+        },
+        TaskExecutor::TaskType::BACKGROUND, "ArkUIAccessibilitySetSearchElementInfoByText");
 }
 
 void JsAccessibilityManager::SetFindFocusedElementInfoResult(
@@ -5210,8 +5175,8 @@ std::string JsAccessibilityManager::GetPagePath()
     return frontend->GetPagePath();
 }
 
-void JsAccessibilityManager::GenerateCommonProperty(const RefPtr<PipelineBase>& context, CommonProperty& output,
-    const RefPtr<PipelineBase>& mainContext)
+void JsAccessibilityManager::GenerateCommonProperty(
+    const RefPtr<PipelineBase>& context, CommonProperty& output, const RefPtr<PipelineBase>& mainContext)
 {
     auto ngPipeline = AceType::DynamicCast<NG::PipelineContext>(context);
     CHECK_NULL_VOID(ngPipeline);
@@ -5246,16 +5211,16 @@ void JsAccessibilityManager::FindText(const RefPtr<NG::UINode>& node,
     CHECK_NULL_VOID(node);
     auto frameNode = AceType::DynamicCast<NG::FrameNode>(node);
     if (frameNode && !frameNode->IsInternal()) {
-        if (frameNode->GetAccessibilityProperty<NG::AccessibilityProperty>()->GetGroupText().find(
-            searchParam.text) != std::string::npos) {
+        if (frameNode->GetAccessibilityProperty<NG::AccessibilityProperty>()->GetGroupText().find(searchParam.text) !=
+            std::string::npos) {
             AccessibilityElementInfo nodeInfo;
             UpdateAccessibilityElementInfo(frameNode, commonProperty, nodeInfo, context);
             infos.emplace_back(nodeInfo);
         }
     }
     if (IsExtensionComponent(frameNode) && !IsUIExtensionShowPlaceholder(frameNode)) {
-        auto infosByIPC = SearchElementInfosByTextNG(NG::UI_EXTENSION_ROOT_ID, searchParam.text,
-            frameNode, searchParam.uiExtensionOffset / NG::UI_EXTENSION_ID_FACTOR);
+        auto infosByIPC = SearchElementInfosByTextNG(NG::UI_EXTENSION_ROOT_ID, searchParam.text, frameNode,
+            searchParam.uiExtensionOffset / NG::UI_EXTENSION_ID_FACTOR);
         if (!infosByIPC.empty()) {
             AccessibilityElementInfo nodeInfo;
             UpdateAccessibilityElementInfo(frameNode, commonProperty, nodeInfo, context);
@@ -5287,16 +5252,16 @@ void JsAccessibilityManager::FindTextByTextHint(const RefPtr<NG::UINode>& node,
         }
         std::string textType = frameNode->GetAccessibilityProperty<NG::AccessibilityProperty>()->GetTextType();
         nlohmann::json textTypeJson = nlohmann::json::parse(textType, nullptr, false);
-        if (!textTypeJson.is_null() && !textTypeJson.is_discarded() &&
-            textTypeJson.contains("type") && textTypeJson["type"] == value) {
+        if (!textTypeJson.is_null() && !textTypeJson.is_discarded() && textTypeJson.contains("type") &&
+            textTypeJson["type"] == value) {
             AccessibilityElementInfo nodeInfo;
             UpdateAccessibilityElementInfo(frameNode, commonProperty, nodeInfo, context);
             infos.emplace_back(nodeInfo);
         }
     }
     if (IsIsolatedComponent(frameNode)) {
-        auto infosByIPC = SearchElementInfosByTextNG(NG::UI_EXTENSION_ROOT_ID, searchParam.text,
-            frameNode, searchParam.uiExtensionOffset / NG::UI_EXTENSION_ID_FACTOR);
+        auto infosByIPC = SearchElementInfosByTextNG(NG::UI_EXTENSION_ROOT_ID, searchParam.text, frameNode,
+            searchParam.uiExtensionOffset / NG::UI_EXTENSION_ID_FACTOR);
         if (!infosByIPC.empty()) {
             AccessibilityElementInfo nodeInfo;
             UpdateAccessibilityElementInfo(frameNode, commonProperty, nodeInfo, context);

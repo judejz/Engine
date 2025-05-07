@@ -16,18 +16,17 @@
 #ifndef MOCK_SYNC_ENGINE_H
 #define MOCK_SYNC_ENGINE_H
 
-#include <gmock/gmock.h>
 #include "sync_engine.h"
+#include <gmock/gmock.h>
 
 namespace DistributedDB {
 class MockSyncEngine : public SyncEngine {
 public:
-    MOCK_METHOD0(CreateSyncTaskContext, ISyncTaskContext *(void));
+  MOCK_METHOD0(CreateSyncTaskContext, ISyncTaskContext *(void));
 
-    void InitSubscribeManager()
-    {
-        subManager_ = std::make_shared<SubscribeManager>();
-    }
+  void InitSubscribeManager() {
+    subManager_ = std::make_shared<SubscribeManager>();
+  }
 };
 } // namespace DistributedDB
-#endif  // #define MOCK_SYNC_ENGINE_H
+#endif // #define MOCK_SYNC_ENGINE_H

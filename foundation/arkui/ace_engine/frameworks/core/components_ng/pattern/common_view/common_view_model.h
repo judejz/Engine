@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_COMMON_VIEW_COMMON_VIEW_MODEL_H
 
 #include <mutex>
+
 #include "base/memory/ace_type.h"
 
 namespace OHOS::Ace {

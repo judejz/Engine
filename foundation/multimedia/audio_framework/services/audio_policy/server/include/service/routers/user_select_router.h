@@ -16,35 +16,34 @@
 #ifndef ST_USER_SELECT_ROUTER_H
 #define ST_USER_SELECT_ROUTER_H
 
-#include "router_base.h"
 #include "audio_device_manager.h"
 #include "audio_info.h"
 #include "audio_state_manager.h"
+#include "router_base.h"
 
 namespace OHOS {
 namespace AudioStandard {
 class UserSelectRouter : public RouterBase {
 public:
-    std::string name_ = "user_select_router";
-    UserSelectRouter() {};
-    ~UserSelectRouter() {};
-    std::string GetClassName() override
-    {
-        return name_;
-    }
+  std::string name_ = "user_select_router";
+  UserSelectRouter(){};
+  ~UserSelectRouter(){};
+  std::string GetClassName() override { return name_; }
 
-    RouterType GetRouterType() override
-    {
-        return ROUTER_TYPE_USER_SELECT;
-    }
+  RouterType GetRouterType() override { return ROUTER_TYPE_USER_SELECT; }
 
-    std::unique_ptr<AudioDeviceDescriptor> GetMediaRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetCallRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetCallCaptureDevice(SourceType sourceType, int32_t clientUID) override;
-    vector<std::unique_ptr<AudioDeviceDescriptor>> GetRingRenderDevices(StreamUsage streamUsage,
-        int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetRecordCaptureDevice(SourceType sourceType, int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetToneRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetMediaRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetCallRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetCallCaptureDevice(SourceType sourceType, int32_t clientUID) override;
+  vector<std::unique_ptr<AudioDeviceDescriptor>>
+  GetRingRenderDevices(StreamUsage streamUsage, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetRecordCaptureDevice(SourceType sourceType, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetToneRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
 };
 } // namespace AudioStandard
 } // namespace OHOS

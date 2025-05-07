@@ -19,7 +19,6 @@
 #include "core/components_ng/pattern/gesture/gesture_model.h"
 #include "core/event/ace_event_handler.h"
 #include "core/gestures/gesture_info.h"
-
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 
 namespace OHOS::Ace::Framework {
@@ -106,6 +105,7 @@ public:
 
 class JSSwipeGesture : public JSGesture {
     DECLARE_ACE_TYPE(JSSwipeGesture, JSGesture);
+
 public:
     JSSwipeGesture() = default;
     ~JSSwipeGesture() override = default;
@@ -159,4 +159,3 @@ public:
 };
 } // namespace OHOS::Ace::Framework
 #endif // FOUNDATION_ACE_ACE_ENGINE_FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JSVIEW_JS_GESTURE_H
-

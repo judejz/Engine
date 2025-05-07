@@ -18,9 +18,9 @@
 #include "core/components/common/properties/color.h"
 #include "core/components/picker/picker_theme.h"
 #include "core/components_ng/pattern/time_picker/timepicker_layout_property.h"
+#include "core/components_ng/pattern/time_picker/timepicker_row_pattern.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "core/components_ng/pattern/time_picker/timepicker_row_pattern.h"
 
 namespace OHOS::Ace::NG {
 

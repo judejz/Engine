@@ -16,24 +16,25 @@
 #ifndef AVMEMORY_INNER_MOCK_H
 #define AVMEMORY_INNER_MOCK_H
 
-#include "common_mock.h"
 #include "buffer/avsharedmemory.h"
 #include "buffer/avsharedmemorybase.h"
+#include "common_mock.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 class AVMemoryInnerMock : public AVMemoryMock {
 public:
-    explicit AVMemoryInnerMock(std::shared_ptr<AVSharedMemory> mem) : memory_(mem) {}
-    uint8_t *GetAddr() const override;
-    int32_t GetSize() const override;
-    uint32_t GetFlags() const override;
-    int32_t Destory() override;
-    std::shared_ptr<AVSharedMemory> GetAVMemory();
+  explicit AVMemoryInnerMock(std::shared_ptr<AVSharedMemory> mem)
+      : memory_(mem) {}
+  uint8_t *GetAddr() const override;
+  int32_t GetSize() const override;
+  uint32_t GetFlags() const override;
+  int32_t Destory() override;
+  std::shared_ptr<AVSharedMemory> GetAVMemory();
 
 private:
-    std::shared_ptr<AVSharedMemory> memory_ = nullptr;
+  std::shared_ptr<AVSharedMemory> memory_ = nullptr;
 };
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVMEMORY_INNER_MOCK_H

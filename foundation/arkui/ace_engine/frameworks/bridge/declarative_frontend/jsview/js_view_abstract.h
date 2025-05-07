@@ -19,6 +19,8 @@
 #include <cstdint>
 #include <optional>
 
+#include "interfaces/inner_api/ace/ai/image_analyzer.h"
+
 #include "base/geometry/dimension.h"
 #include "base/geometry/dimension_rect.h"
 #include "base/json/json_util.h"
@@ -37,11 +39,10 @@
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "core/components_ng/pattern/overlay/sheet_presentation_pattern.h"
 #include "core/components_ng/pattern/tabs/tab_content_model.h"
-#include "core/components_ng/pattern/text/text_model.h"
 #include "core/components_ng/pattern/text/text_menu_extension.h"
+#include "core/components_ng/pattern/text/text_model.h"
 #include "core/components_ng/property/gradient_property.h"
 #include "core/components_ng/property/transition_property.h"
-#include "interfaces/inner_api/ace/ai/image_analyzer.h"
 
 namespace OHOS::Ace::Framework {
 
@@ -102,16 +103,14 @@ class JSViewAbstract {
 public:
     static void GetAngle(
         const std::string& key, const std::unique_ptr<JsonValue>& jsonValue, std::optional<float>& angle);
-    static void GetJsAngle(
-        int32_t key, const JSRef<JSVal>& jsValue, std::optional<float>& angle);
+    static void GetJsAngle(int32_t key, const JSRef<JSVal>& jsValue, std::optional<float>& angle);
     static void GetJsAngleWithDefault(
         int32_t key, const JSRef<JSObject>& jsObj, std::optional<float>& angle, float defaultValue);
     static inline void CheckAngle(std::optional<float>& angle);
     static void GetPerspective(const std::string& key, const std::unique_ptr<JsonValue>& jsonValue, float& perspective);
     static void GetJsPerspective(int32_t key, const JSRef<JSObject>& jsValue, float& perspective);
     static void GetGradientColorStops(Gradient& gradient, const std::unique_ptr<JsonValue>& jsonValue);
-    static void GetFractionStops(
-        std::vector<std::pair<float, float>>& fractionStops, const JSRef<JSVal>& array);
+    static void GetFractionStops(std::vector<std::pair<float, float>>& fractionStops, const JSRef<JSVal>& array);
     static void NewGetGradientColorStops(NG::Gradient& gradient, const std::unique_ptr<JsonValue>& jsonValue);
     static void NewGetJsGradientColorStops(NG::Gradient& gradient, const JSRef<JSVal>& colorStops);
 
@@ -167,22 +166,20 @@ public:
     static void ParseSheetDetentHeight(const JSRef<JSVal>& args, NG::SheetHeight& detent);
     static bool ParseSheetBackgroundBlurStyle(const JSRef<JSVal>& args, BlurStyleOption& blurStyleOptions);
     static bool ParseSheetLevel(const JSRef<JSVal>& args, NG::SheetLevel& sheetLevel);
-    static void ParseCallback(const JSRef<JSObject>& paramObj,
-        std::function<void(const float)>& callbackDidChange, const char* prop);
-    static void ParseLifeCycleCallback(const JSRef<JSObject>& paramObj, std::function<void()>& lifeCycleCallBack,
-        const char* prop);
-    static void ParseSpringBackCallback(const JSRef<JSObject>& paramObj,
-        std::function<void()>& sheetSpringBack, const char* prop);
+    static void ParseCallback(
+        const JSRef<JSObject>& paramObj, std::function<void(const float)>& callbackDidChange, const char* prop);
+    static void ParseLifeCycleCallback(
+        const JSRef<JSObject>& paramObj, std::function<void()>& lifeCycleCallBack, const char* prop);
+    static void ParseSpringBackCallback(
+        const JSRef<JSObject>& paramObj, std::function<void()>& sheetSpringBack, const char* prop);
     static void ParseSheetCallback(const JSRef<JSObject>& paramObj, std::function<void()>& onAppear,
         std::function<void()>& onDisappear, std::function<void()>& shouldDismiss,
         std::function<void(const int32_t info)>& onWillDismiss, std::function<void()>& onWillAppear,
         std::function<void()>& onWillDisappear, std::function<void(const float)>& onHeightDidChange,
-        std::function<void(const float)>& onDetentsDidChange,
-        std::function<void(const float)>& onWidthDidChange,
-        std::function<void(const float)>& onTypeDidChange,
-        std::function<void()>& sheetSpringBack);
-    static void ParseSheetTitle(const JSRef<JSObject>& paramObj, NG::SheetStyle& sheetStyle,
-        std::function<void()>& titleBuilderFunction);
+        std::function<void(const float)>& onDetentsDidChange, std::function<void(const float)>& onWidthDidChange,
+        std::function<void(const float)>& onTypeDidChange, std::function<void()>& sheetSpringBack);
+    static void ParseSheetTitle(
+        const JSRef<JSObject>& paramObj, NG::SheetStyle& sheetStyle, std::function<void()>& titleBuilderFunction);
     static panda::Local<panda::JSValueRef> JsDismissSheet(panda::JsiRuntimeCallInfo* runtimeCallInfo);
     static panda::Local<panda::JSValueRef> JsDismissContentCover(panda::JsiRuntimeCallInfo* runtimeCallInfo);
     static panda::Local<panda::JSValueRef> JsSheetSpringBack(panda::JsiRuntimeCallInfo* runtimeCallInfo);
@@ -301,7 +298,7 @@ public:
     static bool ParseJsDouble(const JSRef<JSVal>& jsValue, double& result);
     static bool ParseJsInt32(const JSRef<JSVal>& jsValue, int32_t& result);
     static bool ParseJsColorFromResource(const JSRef<JSVal>& jsValue, Color& result);
-    static bool ParseJsObjColorFromResource(const JSRef<JSObject> &jsObj, Color& result);
+    static bool ParseJsObjColorFromResource(const JSRef<JSObject>& jsObj, Color& result);
     static bool ParseJsColor(const JSRef<JSVal>& jsValue, Color& result);
     static bool ParseJsColor(const JSRef<JSVal>& jsValue, Color& result, const Color& defaultColor);
     static bool ParseJsColorStrategy(const JSRef<JSVal>& jsValue, ForegroundColorStrategy& strategy);
@@ -461,8 +458,8 @@ public:
      * Binds the native methods to the the js object
      */
     static void JSBind(BindingTarget globalObj);
-    static void ParseDialogCallback(const JSRef<JSObject>& paramObj,
-        std::function<void(const int32_t& info)>& onWillDismiss);
+    static void ParseDialogCallback(
+        const JSRef<JSObject>& paramObj, std::function<void(const int32_t& info)>& onWillDismiss);
     static panda::Local<panda::JSValueRef> JsDismissDialog(panda::JsiRuntimeCallInfo* runtimeCallInfo);
 
     static RefPtr<PipelineBase> GetPipelineContext()
@@ -563,26 +560,12 @@ public:
 
     static std::string GetFunctionKeyName(FunctionKey functionkey)
     {
-        std::map<FunctionKey, std::string> keyNameMap {
-            {FunctionKey::ESC, "ESC"},
-            {FunctionKey::F1, "F1"},
-            {FunctionKey::F2, "F2"},
-            {FunctionKey::F3, "F3"},
-            {FunctionKey::F4, "F4"},
-            {FunctionKey::F5, "F5"},
-            {FunctionKey::F6, "F6"},
-            {FunctionKey::F7, "F7"},
-            {FunctionKey::F8, "F8"},
-            {FunctionKey::F9, "F9"},
-            {FunctionKey::F10, "F10"},
-            {FunctionKey::F11, "F11"},
-            {FunctionKey::F12, "F12"},
-            {FunctionKey::TAB, "TAB"},
-            {FunctionKey::DPAD_UP, "DPAD_UP"},
-            {FunctionKey::DPAD_DOWN, "DPAD_DOWN"},
-            {FunctionKey::DPAD_LEFT, "DPAD_LEFT"},
-            {FunctionKey::DPAD_RIGHT, "DPAD_RIGHT"}
-        };
+        std::map<FunctionKey, std::string> keyNameMap { { FunctionKey::ESC, "ESC" }, { FunctionKey::F1, "F1" },
+            { FunctionKey::F2, "F2" }, { FunctionKey::F3, "F3" }, { FunctionKey::F4, "F4" }, { FunctionKey::F5, "F5" },
+            { FunctionKey::F6, "F6" }, { FunctionKey::F7, "F7" }, { FunctionKey::F8, "F8" }, { FunctionKey::F9, "F9" },
+            { FunctionKey::F10, "F10" }, { FunctionKey::F11, "F11" }, { FunctionKey::F12, "F12" },
+            { FunctionKey::TAB, "TAB" }, { FunctionKey::DPAD_UP, "DPAD_UP" }, { FunctionKey::DPAD_DOWN, "DPAD_DOWN" },
+            { FunctionKey::DPAD_LEFT, "DPAD_LEFT" }, { FunctionKey::DPAD_RIGHT, "DPAD_RIGHT" } };
         auto result = keyNameMap.find(functionkey);
         return (result != keyNameMap.end()) ? result->second : std::string();
     }

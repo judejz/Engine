@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "transaction/rs_interfaces.h"
 #include "ui/rs_display_node.h"
 
@@ -50,6 +51,7 @@ public:
     {
         return testSuccess;
     }
+
 private:
     bool testSuccess = true;
     std::shared_ptr<RSSurfaceNode> showNode_;
@@ -78,8 +80,8 @@ HWTEST_F(RSDisplayNodeTest, Create001, TestSize.Level1)
 HWTEST_F(RSDisplayNodeTest, AddDisplayNodeToTree001, TestSize.Level1)
 {
     /**
-    * @tc.steps: step1. create RSDisplayNode
-    */
+     * @tc.steps: step1. create RSDisplayNode
+     */
     RSDisplayNodeConfig c;
     RSDisplayNode::SharedPtr displayNode = RSDisplayNode::Create(c);
     ASSERT_TRUE(displayNode != nullptr);
@@ -94,8 +96,8 @@ HWTEST_F(RSDisplayNodeTest, AddDisplayNodeToTree001, TestSize.Level1)
 HWTEST_F(RSDisplayNodeTest, RemoveDisplayNodeFromTree001, TestSize.Level1)
 {
     /**
-    * @tc.steps: step1. create RSDisplayNode
-    */
+     * @tc.steps: step1. create RSDisplayNode
+     */
     RSDisplayNodeConfig c;
     RSDisplayNode::SharedPtr displayNode = RSDisplayNode::Create(c);
     ASSERT_TRUE(displayNode != nullptr);
@@ -172,7 +174,6 @@ HWTEST_F(RSDisplayNodeTest, SetSecurityDisplay002, TestSize.Level1)
     displayNode->SetSecurityDisplay(false);
     EXPECT_FALSE(displayNode->GetSecurityDisplay());
 }
-
 
 /**
  * @tc.name: GetSecurityDisplay001

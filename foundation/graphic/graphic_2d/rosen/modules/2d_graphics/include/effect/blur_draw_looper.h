@@ -19,12 +19,13 @@
 #include <memory>
 
 #include "common/rs_macros.h"
+
 #include "draw/color.h"
 #include "effect/mask_filter.h"
-#include "utils/drawing_macros.h"
-#include "utils/scalar.h"
 #include "utils/data.h"
+#include "utils/drawing_macros.h"
 #include "utils/point.h"
+#include "utils/scalar.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -40,16 +41,31 @@ public:
      * @param color offset drawlooper's color.
      * @return A shared pointer to BlurDrawLooper
      */
-    static std::shared_ptr<BlurDrawLooper> CreateBlurDrawLooper(float blurRadius,
-        scalar dx, scalar dy, const Color& color);
+    static std::shared_ptr<BlurDrawLooper> CreateBlurDrawLooper(
+        float blurRadius, scalar dx, scalar dy, const Color& color);
 
     BlurDrawLooper(float blurRadius, scalar dx, scalar dy, const Color& color) noexcept;
 
-    float GetRadius() const { return blurDrawLooperPriv_.blurRadius; }
-    scalar GetXOffset() const { return blurDrawLooperPriv_.dx; }
-    scalar GetYOffset() const { return blurDrawLooperPriv_.dy; }
-    const Color& GetColor() const { return blurDrawLooperPriv_.color; }
-    const std::shared_ptr<MaskFilter>& GetMaskFilter() const { return blurMaskFilter_; }
+    float GetRadius() const
+    {
+        return blurDrawLooperPriv_.blurRadius;
+    }
+    scalar GetXOffset() const
+    {
+        return blurDrawLooperPriv_.dx;
+    }
+    scalar GetYOffset() const
+    {
+        return blurDrawLooperPriv_.dy;
+    }
+    const Color& GetColor() const
+    {
+        return blurDrawLooperPriv_.color;
+    }
+    const std::shared_ptr<MaskFilter>& GetMaskFilter() const
+    {
+        return blurMaskFilter_;
+    }
 
     ~BlurDrawLooper() = default;
 

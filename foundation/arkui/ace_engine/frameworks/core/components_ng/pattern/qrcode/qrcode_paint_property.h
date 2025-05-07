@@ -64,8 +64,7 @@ public:
         RefPtr<QrcodeTheme> qrCodeTheme = pipeline->GetTheme<QrcodeTheme>();
         CHECK_NULL_VOID(qrCodeTheme);
         json->PutExtAttr("value", propValue_.value_or("").c_str(), filter);
-        json->PutExtAttr("color",
-            propColor_.value_or(qrCodeTheme->GetQrcodeColor()).ColorToString().c_str(), filter);
+        json->PutExtAttr("color", propColor_.value_or(qrCodeTheme->GetQrcodeColor()).ColorToString().c_str(), filter);
         json->PutExtAttr("backgroundColor",
             propBackgroundColor_.value_or(qrCodeTheme->GetBackgroundColor()).ColorToString().c_str(), filter);
         json->PutExtAttr("opacity", propOpacity_.value_or(1.0f), filter);

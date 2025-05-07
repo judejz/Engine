@@ -19,6 +19,8 @@
 #include <list>
 #include <pthread.h>
 
+#include "bpf_stats.h"
+#include "ffrt_inner.h"
 #include "net_conn_client.h"
 #include "net_mgr_log_wrapper.h"
 #include "net_stats_constants.h"
@@ -26,8 +28,6 @@
 #include "net_stats_database_defines.h"
 #include "net_stats_database_helper.h"
 #include "netsys_controller.h"
-#include "bpf_stats.h"
-#include "ffrt_inner.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -232,10 +232,9 @@ void NetStatsCached::CacheAppStats()
     });
     std::for_each(pushInfos.begin(), pushInfos.end(), [this](auto &item) {
         stats_.PushUidStats(item);
-        auto findRet = std::find_if(allPushStatsInfo_.begin(), allPushStatsInfo_.end(),
-                                    [&item](const NetStatsInfo &info) {
-                                        return info.Equals(item) && info.ident_ == item.ident_;
-                                    });
+        auto findRet =
+            std::find_if(allPushStatsInfo_.begin(), allPushStatsInfo_.end(),
+                         [&item](const NetStatsInfo &info) { return info.Equals(item) && info.ident_ == item.ident_; });
         if (findRet == allPushStatsInfo_.end()) {
             allPushStatsInfo_.push_back(item);
             return;
@@ -376,7 +375,7 @@ void NetStatsCached::SetCycleThreshold(uint32_t threshold)
 void NetStatsCached::ForceUpdateStats()
 {
     isForce_ = true;
-    std::function<void()> netCachedStats = [this] () {
+    std::function<void()> netCachedStats = [this]() {
         CacheStats();
         WriteStats();
         isForce_ = false;

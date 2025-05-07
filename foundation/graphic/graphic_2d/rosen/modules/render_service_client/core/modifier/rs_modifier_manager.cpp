@@ -16,13 +16,14 @@
 
 #include "modifier/rs_modifier_manager.h"
 
+#include "rs_trace.h"
+
 #include "animation/rs_animation_trace_utils.h"
 #include "animation/rs_render_animation.h"
 #include "command/rs_animation_command.h"
 #include "command/rs_message_processor.h"
 #include "modifier/rs_property_modifier.h"
 #include "platform/common/rs_log.h"
-#include "rs_trace.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -108,8 +109,8 @@ bool RSModifierManager::Animate(int64_t time, int64_t vsyncPeriod)
             OnAnimationFinished(animation);
         } else {
             hasRunningAnimation = animation->IsRunning() || hasRunningAnimation;
-            rateDecider_.AddDecisionElement(animation->GetPropertyId(),
-                animation->GetAnimateVelocity(), animation->GetFrameRateRange());
+            rateDecider_.AddDecisionElement(
+                animation->GetPropertyId(), animation->GetAnimateVelocity(), animation->GetFrameRateRange());
         }
         return isFinished;
     });
@@ -161,8 +162,7 @@ void RSModifierManager::OnAnimationFinished(const std::shared_ptr<RSRenderAnimat
     AnimationId animationId = animation->GetAnimationId();
     displaySyncs_.erase(animationId);
 
-    RSAnimationTraceUtils::GetInstance().addAnimationFinishTrace(
-        "Animation Send Finish", targetId, animationId, false);
+    RSAnimationTraceUtils::GetInstance().addAnimationFinishTrace("Animation Send Finish", targetId, animationId, false);
     std::unique_ptr<RSCommand> command = std::make_unique<RSAnimationCallback>(targetId, animationId, FINISHED);
     RSMessageProcessor::Instance().AddUIMessage(ExtractPid(animationId), command);
 

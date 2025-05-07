@@ -16,12 +16,11 @@
 #ifndef OHOS_ACE_UI_SERVICE_MANAGER_STUB_H
 #define OHOS_ACE_UI_SERVICE_MANAGER_STUB_H
 
-#include "ui_service_mgr_interface.h"
-
 #include <iremote_object.h>
 #include <iremote_stub.h>
 #include <map>
 
+#include "ui_service_mgr_interface.h"
 
 namespace OHOS {
 namespace Ace {
@@ -46,6 +45,6 @@ private:
     using RequestFuncType = int32_t (UIServiceMgrStub ::*)(MessageParcel& data, MessageParcel& reply);
     std::map<uint32_t, RequestFuncType> requestFuncMap_;
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // OHOS_AAFWK_UI_SERVICE_MANAGER_STUB_H
+} // namespace Ace
+} // namespace OHOS
+#endif // OHOS_AAFWK_UI_SERVICE_MANAGER_STUB_H

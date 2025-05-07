@@ -14,14 +14,14 @@
  */
 
 #include "bpf_ring_buffer.h"
-#include "net_policy_client.h"
-#include "libbpf.h"
 #include "ffrt.h"
 #include "ffrt_inner.h"
+#include "libbpf.h"
+#include "net_policy_client.h"
 
 namespace OHOS::NetManagerStandard {
 namespace {
-    const int RING_BUFFER_POLL_TIME_OUT_MS = -1;
+const int RING_BUFFER_POLL_TIME_OUT_MS = -1;
 }
 bool NetsysBpfRingBuffer::existThread_ = true;
 
@@ -47,7 +47,7 @@ int NetsysBpfRingBuffer::GetRingbufFd(const std::string &path, uint32_t fileFlag
 int NetsysBpfRingBuffer::HandleNetworkPolicyEventCallback(void *ctx, void *data, size_t data_sz)
 {
     NETNATIVE_LOG_D("HandleNetworkPolicyEventCallback enter");
-    int32_t *e = (int32_t*)data;
+    int32_t *e = (int32_t *)data;
 
     if (NetPolicyClient::GetInstance().NotifyNetAccessPolicyDiag(*e) != NETMANAGER_SUCCESS) {
         NETNATIVE_LOGE("Notify to diag fail");
@@ -97,4 +97,4 @@ void NetsysBpfRingBuffer::ExistRingBufferPoll(void)
 {
     existThread_ = false;
 }
-}
+} // namespace OHOS::NetManagerStandard

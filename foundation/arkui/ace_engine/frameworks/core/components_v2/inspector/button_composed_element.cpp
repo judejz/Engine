@@ -37,12 +37,9 @@ void ButtonComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
     DumpLog::GetInstance().AddDesc(std::string("button_composed_element"));
-    DumpLog::GetInstance().AddDesc(
-        std::string("ButtonType: ").append(GetButtonType()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("StateEffect: ").append(GetStateEffect()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("Label: ").append(GetLabel()));
+    DumpLog::GetInstance().AddDesc(std::string("ButtonType: ").append(GetButtonType()));
+    DumpLog::GetInstance().AddDesc(std::string("StateEffect: ").append(GetStateEffect()));
+    DumpLog::GetInstance().AddDesc(std::string("Label: ").append(GetLabel()));
 }
 
 std::unique_ptr<JsonValue> ButtonComposedElement::ToJsonObject() const

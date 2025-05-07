@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-#include "animation/rs_animation.h"
 #include "core/transaction/rs_interfaces.h"
+#include "gtest/gtest.h"
+
+#include "animation/rs_animation.h"
 #include "ui/rs_hdr_manager.h"
 #include "ui/rs_ui_director.h"
 

@@ -19,77 +19,51 @@
 namespace OHOS {
 namespace Media {
 
-void Task::SleepInTask(unsigned ms)
-{
-    TaskInner::SleepInTask(ms);
+void Task::SleepInTask(unsigned ms) { TaskInner::SleepInTask(ms); }
+
+void Task::SetEnableStateChangeLog(bool enable) {
+  if (taskInner_ != nullptr) {
+    taskInner_->SetEnableStateChangeLog(enable);
+  }
 }
 
-void Task::SetEnableStateChangeLog(bool enable)
-{
-    if (taskInner_ != nullptr) {
-        taskInner_->SetEnableStateChangeLog(enable);
-    }
+Task::Task(const std::string &name, const std::string &groupId, TaskType type,
+           TaskPriority priority, bool singleLoop)
+    : taskInner_(std::make_shared<TaskInner>(name, groupId, type, priority,
+                                             singleLoop)) {
+  taskInner_->Init();
 }
 
-Task::Task(const std::string& name, const std::string& groupId, TaskType type, TaskPriority priority, bool singleLoop)
-    : taskInner_(std::make_shared<TaskInner>(name, groupId, type, priority, singleLoop))
-{
-    taskInner_->Init();
+Task::~Task() { taskInner_->DeInit(); }
+
+void Task::Start() { taskInner_->Start(); }
+
+void Task::Stop() { taskInner_->Stop(); }
+
+void Task::StopAsync() { taskInner_->StopAsync(); }
+
+void Task::Pause() { taskInner_->Pause(); }
+
+void Task::PauseAsync() { taskInner_->PauseAsync(); }
+
+void Task::RegisterJob(const std::function<int64_t()> &job) {
+  taskInner_->RegisterJob(job);
 }
 
-Task::~Task()
-{
-    taskInner_->DeInit();
+void Task::SubmitJobOnce(const std::function<void()> &job, int64_t delayUs,
+                         bool wait) {
+  taskInner_->SubmitJobOnce(job, delayUs, wait);
 }
 
-void Task::Start()
-{
-    taskInner_->Start();
+void Task::SubmitJob(const std::function<void()> &job, int64_t delayUs,
+                     bool wait) {
+  taskInner_->SubmitJob(job, delayUs, wait);
 }
 
-void Task::Stop()
-{
-    taskInner_->Stop();
-}
+bool Task::IsTaskRunning() { return taskInner_->IsTaskRunning(); }
 
-void Task::StopAsync()
-{
-    taskInner_->StopAsync();
-}
-
-void Task::Pause()
-{
-    taskInner_->Pause();
-}
-
-void Task::PauseAsync()
-{
-    taskInner_->PauseAsync();
-}
-
-void Task::RegisterJob(const std::function<int64_t()>& job)
-{
-    taskInner_->RegisterJob(job);
-}
-
-void Task::SubmitJobOnce(const std::function<void()>& job, int64_t delayUs, bool wait)
-{
-    taskInner_->SubmitJobOnce(job, delayUs, wait);
-}
-
-void Task::SubmitJob(const std::function<void()>& job, int64_t delayUs, bool wait)
-{
-    taskInner_->SubmitJob(job, delayUs, wait);
-}
-
-bool Task::IsTaskRunning()
-{
-    return taskInner_->IsTaskRunning();
-}
-
-void Task::UpdateDelayTime(int64_t delayUs)
-{
-    taskInner_->UpdateDelayTime(delayUs);
+void Task::UpdateDelayTime(int64_t delayUs) {
+  taskInner_->UpdateDelayTime(delayUs);
 }
 } // namespace Media
 } // namespace OHOS

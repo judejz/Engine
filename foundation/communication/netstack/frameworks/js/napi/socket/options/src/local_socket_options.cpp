@@ -16,18 +16,13 @@
 #include "local_socket_options.h"
 
 namespace OHOS::NetStack::Socket {
-void LocalSocketOptions::SetBuffer(const std::string &buffer)
-{
-    buffer_ = buffer;
+void LocalSocketOptions::SetBuffer(const std::string &buffer) {
+  buffer_ = buffer;
 }
 
-void LocalSocketOptions::SetBuffer(void *data, size_t size)
-{
-    buffer_.append(reinterpret_cast<char *>(data), size);
+void LocalSocketOptions::SetBuffer(void *data, size_t size) {
+  buffer_.append(reinterpret_cast<char *>(data), size);
 }
 
-const std::string &LocalSocketOptions::GetBufferRef() const
-{
-    return buffer_;
-}
+const std::string &LocalSocketOptions::GetBufferRef() const { return buffer_; }
 } // namespace OHOS::NetStack::Socket

@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-#include "ark_interop_internal.h"
-#include "ark_interop_napi.h"
-
 #include <atomic>
 #include <unordered_map>
 #include <vector>
+
+#include "ark_interop_internal.h"
+#include "ark_interop_napi.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
@@ -38,8 +38,9 @@ public:
     {
         isLocked_ = false;
     }
+
 private:
-    std::atomic<bool> isLocked_ {false};
+    std::atomic<bool> isLocked_ { false };
 };
 
 class GlobalManager {
@@ -101,7 +102,7 @@ void GlobalManager::Dispose(EcmaVM* vm, uintptr_t handle)
         ARKTSInner_CreateAsyncTask(P_CAST(vm, ARKTS_Env), AsyncDisposer, manager);
     }
 }
-}
+} // namespace
 
 // assume value is object
 ARKTS_Global ARKTS_CreateGlobal(ARKTS_Env env, ARKTS_Value value)

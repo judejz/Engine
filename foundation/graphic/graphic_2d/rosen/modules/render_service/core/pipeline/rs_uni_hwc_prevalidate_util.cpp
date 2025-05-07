@@ -70,7 +70,7 @@ bool RSUniHwcPrevalidateUtil::IsLoadSuccess() const
 }
 
 bool RSUniHwcPrevalidateUtil::PreValidate(
-    ScreenId id, std::vector<RequestLayerInfo> infos, std::map<uint64_t, RequestCompositionType> &strategy)
+    ScreenId id, std::vector<RequestLayerInfo> infos, std::map<uint64_t, RequestCompositionType>& strategy)
 {
     if (!preValidateFunc_) {
         RS_LOGD("RSUniHwcPrevalidateUtil::PreValidate preValidateFunc is null");
@@ -80,17 +80,17 @@ bool RSUniHwcPrevalidateUtil::PreValidate(
     return ret == 0;
 }
 
-bool RSUniHwcPrevalidateUtil::CreateSurfaceNodeLayerInfo(uint32_t zorder,
-    RSSurfaceRenderNode::SharedPtr node, GraphicTransformType transform, uint32_t fps, RequestLayerInfo &info)
+bool RSUniHwcPrevalidateUtil::CreateSurfaceNodeLayerInfo(uint32_t zorder, RSSurfaceRenderNode::SharedPtr node,
+    GraphicTransformType transform, uint32_t fps, RequestLayerInfo& info)
 {
     if (!node || !node->GetRSSurfaceHandler()->GetConsumer() || !node->GetRSSurfaceHandler()->GetBuffer()) {
         return false;
     }
     info.id = node->GetId();
     auto src = node->GetSrcRect();
-    info.srcRect = {src.left_, src.top_, src.width_, src.height_};
+    info.srcRect = { src.left_, src.top_, src.width_, src.height_ };
     auto dst = node->GetDstRect();
-    info.dstRect = {dst.left_, dst.top_, dst.width_, dst.height_};
+    info.dstRect = { dst.left_, dst.top_, dst.width_, dst.height_ };
     info.zOrder = zorder;
     info.usage = node->GetRSSurfaceHandler()->GetBuffer()->GetUsage();
     info.format = node->GetRSSurfaceHandler()->GetBuffer()->GetFormat();
@@ -98,13 +98,13 @@ bool RSUniHwcPrevalidateUtil::CreateSurfaceNodeLayerInfo(uint32_t zorder,
     info.transform = static_cast<int>(transform);
 
     if (RsCommonHook::Instance().GetVideoSurfaceFlag() && IsYUVBufferFormat(node)) {
-        info.perFrameParameters["SourceCropTuning"] = std::vector<int8_t> {1};
+        info.perFrameParameters["SourceCropTuning"] = std::vector<int8_t> { 1 };
     } else {
-        info.perFrameParameters["SourceCropTuning"] = std::vector<int8_t> {0};
+        info.perFrameParameters["SourceCropTuning"] = std::vector<int8_t> { 0 };
     }
 
     if (CheckIfDoArsrPre(node)) {
-        info.perFrameParameters["ArsrDoEnhance"] = std::vector<int8_t> {1};
+        info.perFrameParameters["ArsrDoEnhance"] = std::vector<int8_t> { 1 };
         node->SetArsrTag(true);
     }
     return true;
@@ -123,8 +123,8 @@ bool RSUniHwcPrevalidateUtil::IsYUVBufferFormat(RSSurfaceRenderNode::SharedPtr n
     return true;
 }
 
-bool RSUniHwcPrevalidateUtil::CreateDisplayNodeLayerInfo(uint32_t zorder,
-    RSDisplayRenderNode::SharedPtr node, const ScreenInfo &screenInfo, uint32_t fps, RequestLayerInfo &info)
+bool RSUniHwcPrevalidateUtil::CreateDisplayNodeLayerInfo(uint32_t zorder, RSDisplayRenderNode::SharedPtr node,
+    const ScreenInfo& screenInfo, uint32_t fps, RequestLayerInfo& info)
 {
     if (!node) {
         return false;
@@ -140,8 +140,8 @@ bool RSUniHwcPrevalidateUtil::CreateDisplayNodeLayerInfo(uint32_t zorder,
     }
     auto buffer = surfaceHandler->GetBuffer();
     info.id = node->GetId();
-    info.srcRect = {0, 0, buffer->GetSurfaceBufferWidth(), buffer->GetSurfaceBufferHeight()};
-    info.dstRect = {0, 0, screenInfo.GetRotatedPhyWidth(), screenInfo.GetRotatedPhyHeight()};
+    info.srcRect = { 0, 0, buffer->GetSurfaceBufferWidth(), buffer->GetSurfaceBufferHeight() };
+    info.dstRect = { 0, 0, screenInfo.GetRotatedPhyWidth(), screenInfo.GetRotatedPhyHeight() };
     info.zOrder = zorder;
     info.usage = buffer->GetUsage() | USAGE_UNI_LAYER;
     info.format = buffer->GetFormat();
@@ -151,16 +151,16 @@ bool RSUniHwcPrevalidateUtil::CreateDisplayNodeLayerInfo(uint32_t zorder,
 }
 
 bool RSUniHwcPrevalidateUtil::CreateUIFirstLayerInfo(
-    RSSurfaceRenderNode::SharedPtr node, GraphicTransformType transform, uint32_t fps, RequestLayerInfo &info)
+    RSSurfaceRenderNode::SharedPtr node, GraphicTransformType transform, uint32_t fps, RequestLayerInfo& info)
 {
     if (!node) {
         return false;
     }
     info.id = node->GetId();
     auto src = node->GetSrcRect();
-    info.srcRect = {src.left_, src.top_, src.width_, src.height_};
+    info.srcRect = { src.left_, src.top_, src.width_, src.height_ };
     auto dst = node->GetDstRect();
-    info.dstRect = {dst.left_, dst.top_, dst.width_, dst.height_};
+    info.dstRect = { dst.left_, dst.top_, dst.width_, dst.height_ };
     info.zOrder = node->GetRSSurfaceHandler()->GetGlobalZOrder();
     info.format = GRAPHIC_PIXEL_FMT_RGBA_8888;
     info.usage = BUFFER_USAGE_HW_RENDER | BUFFER_USAGE_HW_TEXTURE | BUFFER_USAGE_HW_COMPOSER | BUFFER_USAGE_MEM_DMA;
@@ -170,15 +170,15 @@ bool RSUniHwcPrevalidateUtil::CreateUIFirstLayerInfo(
 }
 
 bool RSUniHwcPrevalidateUtil::CreateRCDLayerInfo(
-    RSRcdSurfaceRenderNode::SharedPtr node, const ScreenInfo &screenInfo, uint32_t fps, RequestLayerInfo &info)
+    RSRcdSurfaceRenderNode::SharedPtr node, const ScreenInfo& screenInfo, uint32_t fps, RequestLayerInfo& info)
 {
     if (!node || !node->GetConsumer() || !node->GetBuffer()) {
         return false;
     }
-    
+
     info.id = node->GetId();
     auto src = node->GetSrcRect();
-    info.srcRect = {src.left_, src.top_, src.width_, src.height_};
+    info.srcRect = { src.left_, src.top_, src.width_, src.height_ };
     auto dst = node->GetDstRect();
     info.dstRect.x = static_cast<uint32_t>(static_cast<float>(dst.left_) * screenInfo.GetRogWidthRatio());
     info.dstRect.y = static_cast<uint32_t>(static_cast<float>(dst.top_) * screenInfo.GetRogHeightRatio());
@@ -193,9 +193,9 @@ bool RSUniHwcPrevalidateUtil::CreateRCDLayerInfo(
     return true;
 }
 
-void RSUniHwcPrevalidateUtil::CollectSurfaceNodeLayerInfo(
-    std::vector<RequestLayerInfo>& prevalidLayers, std::vector<RSBaseRenderNode::SharedPtr>& surfaceNodes,
-    uint32_t curFps, uint32_t &zOrder, const ScreenInfo& screenInfo)
+void RSUniHwcPrevalidateUtil::CollectSurfaceNodeLayerInfo(std::vector<RequestLayerInfo>& prevalidLayers,
+    std::vector<RSBaseRenderNode::SharedPtr>& surfaceNodes, uint32_t curFps, uint32_t& zOrder,
+    const ScreenInfo& screenInfo)
 {
     for (auto it = surfaceNodes.rbegin(); it != surfaceNodes.rend(); it++) {
         auto surfaceNode = RSBaseRenderNode::ReinterpretCast<RSSurfaceRenderNode>(*it);
@@ -208,22 +208,22 @@ void RSUniHwcPrevalidateUtil::CollectSurfaceNodeLayerInfo(
         }
         for (auto& hwcNode : hwcNodes) {
             auto hwcNodePtr = hwcNode.lock();
-            if (!hwcNodePtr || !hwcNodePtr->IsOnTheTree() || hwcNodePtr->IsHardwareForcedDisabled()
-                || hwcNodePtr->GetAncoForceDoDirect()) {
+            if (!hwcNodePtr || !hwcNodePtr->IsOnTheTree() || hwcNodePtr->IsHardwareForcedDisabled() ||
+                hwcNodePtr->GetAncoForceDoDirect()) {
                 continue;
             }
             auto transform = RSUniRenderUtil::GetLayerTransform(*hwcNodePtr, screenInfo);
             RequestLayerInfo surfaceLayer;
             if (RSUniHwcPrevalidateUtil::GetInstance().CreateSurfaceNodeLayerInfo(
-                zOrder++, hwcNodePtr, transform, curFps, surfaceLayer)) {
+                    zOrder++, hwcNodePtr, transform, curFps, surfaceLayer)) {
                 prevalidLayers.emplace_back(surfaceLayer);
             }
         }
     }
 }
 
-void RSUniHwcPrevalidateUtil::CollectUIFirstLayerInfo(std::vector<RequestLayerInfo>& uiFirstLayers,
-    uint32_t curFps, float zOrder, const ScreenInfo& screenInfo)
+void RSUniHwcPrevalidateUtil::CollectUIFirstLayerInfo(
+    std::vector<RequestLayerInfo>& uiFirstLayers, uint32_t curFps, float zOrder, const ScreenInfo& screenInfo)
 {
     auto pendingNodes = RSUifirstManager::Instance().GetPendingPostNodes();
     for (auto iter : pendingNodes) {
@@ -235,14 +235,14 @@ void RSUniHwcPrevalidateUtil::CollectUIFirstLayerInfo(std::vector<RequestLayerIn
         auto transform = RSUniRenderUtil::GetLayerTransform(*iter.second, screenInfo);
         RequestLayerInfo uiFirstLayer;
         if (RSUniHwcPrevalidateUtil::GetInstance().CreateUIFirstLayerInfo(
-            iter.second, transform, curFps, uiFirstLayer)) {
+                iter.second, transform, curFps, uiFirstLayer)) {
             uiFirstLayers.emplace_back(uiFirstLayer);
         }
     }
 }
 
 void RSUniHwcPrevalidateUtil::LayerRotate(
-    RequestLayerInfo& info, const sptr<IConsumerSurface>& surface, const ScreenInfo &screenInfo)
+    RequestLayerInfo& info, const sptr<IConsumerSurface>& surface, const ScreenInfo& screenInfo)
 {
     if (!surface) {
         return;
@@ -253,25 +253,27 @@ void RSUniHwcPrevalidateUtil::LayerRotate(
     const auto rect = info.dstRect;
     switch (screenRotation) {
         case ScreenRotation::ROTATION_90: {
-            info.dstRect = {rect.y, screenHeight - rect.x - rect.w, rect.h, rect.w};
+            info.dstRect = { rect.y, screenHeight - rect.x - rect.w, rect.h, rect.w };
             break;
         }
         case ScreenRotation::ROTATION_180: {
-            info.dstRect = {screenWidth - rect.x - rect.w, screenHeight - rect.y - rect.h, rect.w, rect.h};
+            info.dstRect = { screenWidth - rect.x - rect.w, screenHeight - rect.y - rect.h, rect.w, rect.h };
             break;
         }
         case ScreenRotation::ROTATION_270: {
-            info.dstRect = {screenWidth - rect.y - rect.h, rect.x, rect.h, rect.w};
+            info.dstRect = { screenWidth - rect.y - rect.h, rect.x, rect.h, rect.w };
             break;
         }
         default: {
             break;
         }
     }
-    int totalRotation = (RSBaseRenderUtil::RotateEnumToInt(screenRotation) + RSBaseRenderUtil::RotateEnumToInt(
-        RSBaseRenderUtil::GetRotateTransform(surface->GetTransform()))) % ROTATION_360;
-    GraphicTransformType rotateEnum = RSBaseRenderUtil::RotateEnumToInt(totalRotation,
-        RSBaseRenderUtil::GetFlipTransform(surface->GetTransform()));
+    int totalRotation =
+        (RSBaseRenderUtil::RotateEnumToInt(screenRotation) +
+            RSBaseRenderUtil::RotateEnumToInt(RSBaseRenderUtil::GetRotateTransform(surface->GetTransform()))) %
+        ROTATION_360;
+    GraphicTransformType rotateEnum =
+        RSBaseRenderUtil::RotateEnumToInt(totalRotation, RSBaseRenderUtil::GetFlipTransform(surface->GetTransform()));
     info.transform = rotateEnum;
 }
 
@@ -302,5 +304,5 @@ bool RSUniHwcPrevalidateUtil::CheckIfDoArsrPre(const RSSurfaceRenderNode::Shared
     }
     return false;
 }
-} //Rosen
-} //OHOS
+} // namespace Rosen
+} // namespace OHOS

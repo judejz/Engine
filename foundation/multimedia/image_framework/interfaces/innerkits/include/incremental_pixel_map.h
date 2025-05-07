@@ -16,51 +16,53 @@
 #ifndef INCREMENTAL_PIXEL_MAP_H
 #define INCREMENTAL_PIXEL_MAP_H
 
-#include "nocopyable.h"
 #include "image_type.h"
-#include "pixel_map.h"
+#include "nocopyable.h"
 #include "peer_listener.h"
+#include "pixel_map.h"
 
 namespace OHOS {
 namespace Media {
 class ImageSource;
 
 enum class IncrementalDecodingState : int32_t {
-    UNRESOLVED = 0,
-    BASE_INFO_ERROR = 1,
-    BASE_INFO_PARSED = 2,
-    IMAGE_DECODING = 3,
-    IMAGE_ERROR = 4,
-    PARTIAL_IMAGE = 5,
-    IMAGE_DECODED = 6
+  UNRESOLVED = 0,
+  BASE_INFO_ERROR = 1,
+  BASE_INFO_PARSED = 2,
+  IMAGE_DECODING = 3,
+  IMAGE_ERROR = 4,
+  PARTIAL_IMAGE = 5,
+  IMAGE_DECODED = 6
 };
 
 struct IncrementalDecodingStatus {
-    static constexpr uint8_t FULL_PROGRESS = 100;
-    IncrementalDecodingState state = IncrementalDecodingState::UNRESOLVED;
-    uint32_t errorDetail = 0;
-    uint8_t decodingProgress = 0;
+  static constexpr uint8_t FULL_PROGRESS = 100;
+  IncrementalDecodingState state = IncrementalDecodingState::UNRESOLVED;
+  uint32_t errorDetail = 0;
+  uint8_t decodingProgress = 0;
 };
 
 class IncrementalPixelMap : public PixelMap, public PeerListener {
 public:
-    IncrementalPixelMap() = delete;
-    ~IncrementalPixelMap() override;
-    uint32_t PromoteDecoding(uint8_t &decodeProgress);
-    void DetachFromDecoding();
-    const IncrementalDecodingStatus &GetDecodingStatus();
+  IncrementalPixelMap() = delete;
+  ~IncrementalPixelMap() override;
+  uint32_t PromoteDecoding(uint8_t &decodeProgress);
+  void DetachFromDecoding();
+  const IncrementalDecodingStatus &GetDecodingStatus();
 
 private:
-    // declare friend class, only ImageSource can create IncrementalPixelMap object.
-    friend class ImageSource;
-    DISALLOW_COPY_AND_MOVE(IncrementalPixelMap);
-    IncrementalPixelMap(uint32_t index, const DecodeOptions opts, ImageSource *imageSource);
-    void OnPeerDestory() override;
-    void DetachSource();
-    IncrementalDecodingStatus decodingStatus_;
-    uint32_t index_ = 0;
-    DecodeOptions opts_;
-    ImageSource *imageSource_ = nullptr;
+  // declare friend class, only ImageSource can create IncrementalPixelMap
+  // object.
+  friend class ImageSource;
+  DISALLOW_COPY_AND_MOVE(IncrementalPixelMap);
+  IncrementalPixelMap(uint32_t index, const DecodeOptions opts,
+                      ImageSource *imageSource);
+  void OnPeerDestory() override;
+  void DetachSource();
+  IncrementalDecodingStatus decodingStatus_;
+  uint32_t index_ = 0;
+  DecodeOptions opts_;
+  ImageSource *imageSource_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

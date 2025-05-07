@@ -104,8 +104,8 @@ private:
 
     Rect imgTouchRegion_;
     ClickArrowCallback clickArrowCallback_;
-    Dimension hotRegionHeight_ = 0.0_vp;  // height in vp
-    Dimension statusBarHeight_ = 0.0_vp;  // height in vp
+    Dimension hotRegionHeight_ = 0.0_vp; // height in vp
+    Dimension statusBarHeight_ = 0.0_vp; // height in vp
     RenderStatus renderStatus_ = RenderStatus::DEFAULT;
     bool fullScreenMode_ = false;
 

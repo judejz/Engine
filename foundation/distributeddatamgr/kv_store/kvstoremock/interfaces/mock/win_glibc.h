@@ -16,7 +16,8 @@
 #define WIN_GLIBC_H
 #include <thread>
 namespace OHOS {
-__attribute__((visibility("default"))) int pthread_setname_np(int tid, const char *name);
+__attribute__((visibility("default"))) int pthread_setname_np(int tid,
+                                                              const char *name);
 __attribute__((visibility("default"))) int pthread_self();
-}
+} // namespace OHOS
 #endif // WIN_GLIBC_H

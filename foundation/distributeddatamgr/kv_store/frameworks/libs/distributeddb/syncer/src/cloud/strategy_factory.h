@@ -21,9 +21,11 @@
 namespace DistributedDB {
 class StrategyFactory {
 public:
-    static std::shared_ptr<CloudSyncStrategy> BuildSyncStrategy(SyncMode mode,
-        SingleVerConflictResolvePolicy policy = SingleVerConflictResolvePolicy::DEFAULT_LAST_WIN);
+  static std::shared_ptr<CloudSyncStrategy>
+  BuildSyncStrategy(SyncMode mode,
+                    SingleVerConflictResolvePolicy policy =
+                        SingleVerConflictResolvePolicy::DEFAULT_LAST_WIN);
 };
-}
+} // namespace DistributedDB
 
 #endif // STRATEGY_FACTORY_H

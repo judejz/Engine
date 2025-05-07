@@ -19,11 +19,11 @@
 #include <memory>
 #include <utility>
 
-#include "utils.h"
 #include "include/core/SkFontMgr.h"
 #include "include/core/SkStream.h"
 #include "txt/font_asset_provider.h"
 #include "txt/typeface_font_asset_provider.h"
+#include "utils.h"
 
 namespace txt {
 class AssetFontManager : public SkFontMgr {
@@ -64,8 +64,7 @@ private:
 
 class DynamicFontManager : public AssetFontManager {
 public:
-    DynamicFontManager() : AssetFontManager(
-        std::make_unique<TypefaceFontAssetProvider>()) {}
+    DynamicFontManager() : AssetFontManager(std::make_unique<TypefaceFontAssetProvider>()) {}
 
     TypefaceFontAssetProvider& font_provider() const
     {

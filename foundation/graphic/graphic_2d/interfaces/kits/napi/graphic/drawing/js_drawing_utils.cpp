@@ -86,9 +86,9 @@ napi_value NapiThrowError(napi_env env, DrawingErrorCode err, const std::string&
     return nullptr;
 }
 
-static const char* g_argbString[4] = {"alpha", "red", "green", "blue"};
-static const char* g_ltrbString[4] = {"left", "top", "right", "bottom"};
-static const char* g_pointString[2] = {"x", "y"};
+static const char* g_argbString[4] = { "alpha", "red", "green", "blue" };
+static const char* g_ltrbString[4] = { "left", "top", "right", "bottom" };
+static const char* g_pointString[2] = { "x", "y" };
 
 bool ConvertFromJsColor(napi_env env, napi_value jsValue, int32_t* argb, size_t size)
 {
@@ -96,8 +96,8 @@ bool ConvertFromJsColor(napi_env env, napi_value jsValue, int32_t* argb, size_t 
     for (size_t idx = 0; idx < size; idx++) {
         int32_t* curChannel = argb + idx;
         napi_get_named_property(env, jsValue, g_argbString[idx], &tempValue);
-        if (napi_get_value_int32(env, tempValue, curChannel) != napi_ok ||
-            *curChannel < 0 || *curChannel > Color::RGB_MAX) {
+        if (napi_get_value_int32(env, tempValue, curChannel) != napi_ok || *curChannel < 0 ||
+            *curChannel > Color::RGB_MAX) {
             return false;
         }
     }
@@ -183,7 +183,7 @@ bool ConvertFromJsPoint(napi_env env, napi_value jsValue, double* point, size_t 
 
 bool ConvertFromJsPointsArray(napi_env env, napi_value array, Drawing::Point* points, uint32_t count)
 {
-    for (uint32_t i = 0; i < count; i++)  {
+    for (uint32_t i = 0; i < count; i++) {
         napi_value tempPoint = nullptr;
         if (napi_get_element(env, array, i, &tempPoint) != napi_ok) {
             return false;
@@ -212,14 +212,12 @@ napi_value GetFontMetricsAndConvertToJsValue(napi_env env, FontMetrics* metrics)
         napi_set_named_property(env, objValue, "xMax", CreateJsNumber(env, metrics->fXMax));
         napi_set_named_property(env, objValue, "xHeight", CreateJsNumber(env, metrics->fXHeight));
         napi_set_named_property(env, objValue, "capHeight", CreateJsNumber(env, metrics->fCapHeight));
-        napi_set_named_property(env, objValue, "underlineThickness", CreateJsNumber(env,
-            metrics->fUnderlineThickness));
-        napi_set_named_property(env, objValue, "underlinePosition", CreateJsNumber(env,
-            metrics->fUnderlinePosition));
-        napi_set_named_property(env, objValue, "strikethroughThickness", CreateJsNumber(env,
-            metrics->fStrikeoutThickness));
-        napi_set_named_property(env, objValue, "strikethroughPosition", CreateJsNumber(env,
-            metrics->fStrikeoutPosition));
+        napi_set_named_property(env, objValue, "underlineThickness", CreateJsNumber(env, metrics->fUnderlineThickness));
+        napi_set_named_property(env, objValue, "underlinePosition", CreateJsNumber(env, metrics->fUnderlinePosition));
+        napi_set_named_property(
+            env, objValue, "strikethroughThickness", CreateJsNumber(env, metrics->fStrikeoutThickness));
+        napi_set_named_property(
+            env, objValue, "strikethroughPosition", CreateJsNumber(env, metrics->fStrikeoutPosition));
     }
     return objValue;
 }

@@ -24,16 +24,22 @@
 namespace DistributedDB {
 class KvStoreSnapshotDelegate {
 public:
-    DB_API virtual ~KvStoreSnapshotDelegate() {}
+  DB_API virtual ~KvStoreSnapshotDelegate() {}
 
-    // Get a value from the snapshot with the given key.
-    // The return value is DBStatus and Value, these values will be passed to the callback.
-    DB_API virtual void Get(const Key &key, const std::function<void(DBStatus, const Value &)> &callback) const = 0;
+  // Get a value from the snapshot with the given key.
+  // The return value is DBStatus and Value, these values will be passed to the
+  // callback.
+  DB_API virtual void
+  Get(const Key &key,
+      const std::function<void(DBStatus, const Value &)> &callback) const = 0;
 
-    // Get entries from the snapshot  which keys start with keyPrefix.
-    // The return value is DBStatus and Value, these values will be passed to the callback.
-    DB_API virtual void GetEntries(const Key &keyPrefix,
-        const std::function<void(DBStatus, const std::vector<Entry> &)> &callback) const = 0;
+  // Get entries from the snapshot  which keys start with keyPrefix.
+  // The return value is DBStatus and Value, these values will be passed to the
+  // callback.
+  DB_API virtual void
+  GetEntries(const Key &keyPrefix,
+             const std::function<void(DBStatus, const std::vector<Entry> &)>
+                 &callback) const = 0;
 };
 } // namespace DistributedDB
 

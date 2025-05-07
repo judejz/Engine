@@ -15,9 +15,8 @@
 
 #include "rs_window_animation_controller.h"
 
-#include <memory>
-
 #include <js_runtime_utils.h>
+#include <memory>
 #include <rs_window_animation_log.h>
 
 #include "rs_trace.h"
@@ -35,8 +34,7 @@ constexpr size_t ARGC_THREE = 3;
 thread_local std::unique_ptr<NativeReference> jsController_ = nullptr;
 
 RSWindowAnimationController::RSWindowAnimationController(napi_env env)
-    : env_(env),
-    handler_(std::make_shared<AppExecFwk::EventHandler>(AppExecFwk::EventRunner::GetMainEventRunner()))
+    : env_(env), handler_(std::make_shared<AppExecFwk::EventHandler>(AppExecFwk::EventRunner::GetMainEventRunner()))
 {}
 
 void RSWindowAnimationController::SetJsController(napi_value jsController)
@@ -163,7 +161,7 @@ void RSWindowAnimationController::OnMinimizeAllWindow(
     }
     for (auto target : minimizingWindowsTarget) {
         sptr<RSIWindowAnimationFinishedCallback> animationCallback =
-            new(std::nothrow) RSWindowAnimationCallback(finishedCallback);
+            new (std::nothrow) RSWindowAnimationCallback(finishedCallback);
         OnMinimizeWindow(target, animationCallback);
     }
 }
@@ -354,7 +352,6 @@ void RSWindowAnimationController::HandleOnScreenUnlock(const sptr<RSIWindowAnima
     CallJsFunction("onScreenUnlock", argv, ARGC_ONE);
 }
 
-
 void RSWindowAnimationController::HandleOnWindowAnimationTargetsUpdate(
     const sptr<RSWindowAnimationTarget>& fullScreenWindowTarget,
     const std::vector<sptr<RSWindowAnimationTarget>>& floatingWindowTargets)
@@ -383,7 +380,7 @@ void RSWindowAnimationController::CallJsFunction(const std::string& methodName, 
         WALOGE("JsController is null!");
         return;
     }
-    
+
     auto jsController_get = jsController_->Get();
     napi_ref ref = reinterpret_cast<napi_ref>(jsController_get);
     napi_value jsControllerValue = nullptr;

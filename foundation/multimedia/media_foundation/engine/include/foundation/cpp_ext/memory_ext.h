@@ -19,34 +19,32 @@
 namespace OHOS {
 namespace Media {
 namespace CppExt {
-template<class T> struct _unique_ptr_if {
-    typedef std::unique_ptr<T> _single_object;
+template <class T> struct _unique_ptr_if {
+  typedef std::unique_ptr<T> _single_object;
 };
 
-template<class T> struct _unique_ptr_if<T[]> {
-    typedef std::unique_ptr<T[]> _unknown_bound_array;
+template <class T> struct _unique_ptr_if<T[]> {
+  typedef std::unique_ptr<T[]> _unknown_bound_array;
 };
 
-template<class T, size_t N> struct _unique_ptr_if<T[N]> {
-    typedef void _known_bound_array; // not supported
+template <class T, size_t N> struct _unique_ptr_if<T[N]> {
+  typedef void _known_bound_array; // not supported
 };
 
-template<class T, class... U>
-typename _unique_ptr_if<T>::_single_object make_unique(U&&... params)
-{
-    return std::unique_ptr<T>(new T(std::forward<U>(params)...));
+template <class T, class... U>
+typename _unique_ptr_if<T>::_single_object make_unique(U &&...params) {
+  return std::unique_ptr<T>(new T(std::forward<U>(params)...));
 }
 
-template<class T>
-typename _unique_ptr_if<T>::_unknown_bound_array make_unique(size_t n)
-{
-    typedef typename std::remove_extent<T>::type U;
-    return std::unique_ptr<T>(new U[n]());
+template <class T>
+typename _unique_ptr_if<T>::_unknown_bound_array make_unique(size_t n) {
+  typedef typename std::remove_extent<T>::type U;
+  return std::unique_ptr<T>(new U[n]());
 }
 
-template<class T, class... Args>
-typename _unique_ptr_if<T>::_known_bound_array make_unique(Args&&...) = delete;
-} // CppExt
-} // Media
-} // OHOS
+template <class T, class... Args>
+typename _unique_ptr_if<T>::_known_bound_array make_unique(Args &&...) = delete;
+} // namespace CppExt
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_FOUNDATION_CPP_EXT_MEMORY_EXT_H

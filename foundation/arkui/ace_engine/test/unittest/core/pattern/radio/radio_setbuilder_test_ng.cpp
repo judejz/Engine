@@ -87,13 +87,13 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest001, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(CHECKED, config.checked_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -129,13 +129,13 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest002, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(UNCHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(CHECKED, config.checked_);
+        EXPECT_EQ(UNCHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -171,13 +171,13 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest003, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(UNCHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(CHECKED, config.checked_);
+        EXPECT_EQ(UNCHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -213,13 +213,13 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest004, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(CHECKED, config.checked_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -255,13 +255,13 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest005, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(CHECKED, config.checked_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -297,13 +297,13 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest006, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(CHECKED, config.checked_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -339,13 +339,13 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest007, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(UNCHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(UNCHECKED, config.checked_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -381,14 +381,14 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest008, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(CHECKED, config.checked_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
+
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -424,14 +424,14 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest009, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(CHECKED, config.checked_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
+
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -467,13 +467,13 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest010, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(CHECKED, config.checked_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -509,13 +509,13 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest011, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(CHECKED, config.checked_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -551,13 +551,13 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest012, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(CHECKED, config.checked_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -803,14 +803,14 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest019, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(EMPTY_VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
+        EXPECT_EQ(EMPTY_VALUE, config.value_);
+        EXPECT_EQ(CHECKED, config.checked_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
+
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -846,14 +846,14 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest020, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(CHECKED, config.checked_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
+
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -889,14 +889,14 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest021, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(CHECKED, config.checked_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
+
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -932,14 +932,14 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest022, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(EMPTY_VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
+        EXPECT_EQ(EMPTY_VALUE, config.value_);
+        EXPECT_EQ(CHECKED, config.checked_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
+
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */

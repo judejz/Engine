@@ -25,27 +25,27 @@ namespace Plugins {
 namespace HttpPlugin {
 class XmlElement {
 public:
-    XmlElement() = delete;
-    explicit XmlElement(xmlNodePtr);
-    ~XmlElement() = default;
+  XmlElement() = delete;
+  explicit XmlElement(xmlNodePtr);
+  ~XmlElement() = default;
 
-    std::shared_ptr<XmlElement> GetParent();
-    std::shared_ptr<XmlElement> GetChild();
-    std::shared_ptr<XmlElement> GetSiblingPrev();
-    std::shared_ptr<XmlElement> GetSiblingNext();
-    std::shared_ptr<XmlElement> GetLast();
+  std::shared_ptr<XmlElement> GetParent();
+  std::shared_ptr<XmlElement> GetChild();
+  std::shared_ptr<XmlElement> GetSiblingPrev();
+  std::shared_ptr<XmlElement> GetSiblingNext();
+  std::shared_ptr<XmlElement> GetLast();
 
-    xmlNodePtr GetXmlNode();
-    std::string GetName();
-    std::string GetText();
-    std::string GetAttribute(const std::string &attrName);
+  xmlNodePtr GetXmlNode();
+  std::string GetName();
+  std::string GetText();
+  std::string GetAttribute(const std::string &attrName);
 
 private:
-    static constexpr const char *const TAG = "XmlElement";
-    xmlNodePtr xmlNodePtr_;
+  static constexpr const char *const TAG = "XmlElement";
+  xmlNodePtr xmlNodePtr_;
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // HISTREAMER_XML_ELEMENT_H

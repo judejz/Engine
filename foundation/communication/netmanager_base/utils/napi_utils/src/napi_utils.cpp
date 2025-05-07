@@ -41,13 +41,14 @@ public:
     WorkData() = delete;
 
     WorkData(napi_env env, void *data, void (*handler)(napi_env env, napi_status status, void *data))
-        : env_(env), data_(data), handler_(handler) {}
+        : env_(env), data_(data), handler_(handler)
+    {
+    }
 
     napi_env env_;
     void *data_;
     void (*handler_)(napi_env env, napi_status status, void *data);
 };
-
 
 napi_valuetype GetValueType(napi_env env, napi_value value)
 {

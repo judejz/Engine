@@ -28,7 +28,7 @@ namespace OHOS::Ace::PartUpd {
 class ACE_EXPORT ForEachElement : public MultiComposedElement {
     DECLARE_ACE_TYPE(PartUpd::ForEachElement, MultiComposedElement);
 
-using ComponentFunction = std::function<RefPtr<Component>(int32_t index)>;
+    using ComponentFunction = std::function<RefPtr<Component>(int32_t index)>;
 
 public:
     explicit ForEachElement(const ComposeId& id) : MultiComposedElement(id) {};
@@ -68,7 +68,7 @@ public:
      */
     void RemoveUnusedChildElementsFromRegistery(const std::list<std::string>& newIds) const;
 
-   // caution added for partial update
+    // caution added for partial update
     virtual void Update() override;
 
     /**
@@ -87,8 +87,8 @@ public:
 protected:
     static bool CompareSlots(const RefPtr<Element>& first, const RefPtr<Element>& second);
     // adds elements from given list into a Map with key Element.GetSlot
-    static void MakeElementByIdMap(const std::list<RefPtr<Element>>& elmts,
-        const std::list<std::string>& ids, std::map<std::string, Ace::RefPtr<Element>>& result);
+    static void MakeElementByIdMap(const std::list<RefPtr<Element>>& elmts, const std::list<std::string>& ids,
+        std::map<std::string, Ace::RefPtr<Element>>& result);
 
 private:
     std::list<std::string> idArray_;

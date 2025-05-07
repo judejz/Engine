@@ -17,13 +17,14 @@
 #define FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_SWIPER_CONTROLLER_H
 
 #include "ffi_remote_data.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "core/components/swiper/swiper_component.h"
 
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT NativeSwiperController : public OHOS::FFI::FFIData {
-DECL_TYPE(NativeSwiperController, OHOS::FFI::FFIData)
+    DECL_TYPE(NativeSwiperController, OHOS::FFI::FFIData)
 public:
     NativeSwiperController();
     ~NativeSwiperController() override;
@@ -32,6 +33,7 @@ public:
     void FinishAnimation();
     void FinishAnimationWithCallback(const std::function<void()>& callback);
     void SetController(const RefPtr<SwiperController>& controller);
+
 private:
     RefPtr<SwiperController> controller_;
 };

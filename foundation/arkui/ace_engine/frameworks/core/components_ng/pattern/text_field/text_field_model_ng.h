@@ -181,8 +181,8 @@ public:
     static void StopTextFieldEditing(FrameNode* frameNode);
     static void SetOnSubmit(FrameNode* frameNode, std::function<void(int32_t, NG::TextFieldCommonEvent&)>&& func);
     static void SetOnCut(FrameNode* frameNode, std::function<void(const std::string&)>&& func);
-    static void SetOnPasteWithEvent(FrameNode* frameNode,
-        std::function<void(const std::string&, NG::TextCommonEvent&)>&& func);
+    static void SetOnPasteWithEvent(
+        FrameNode* frameNode, std::function<void(const std::string&, NG::TextCommonEvent&)>&& func);
     static void SetCleanNodeStyle(FrameNode* frameNode, CleanNodeStyle cleanNodeStyle);
     static void SetIsShowCancelButton(FrameNode* frameNode, bool isShowCancelButton);
     static void SetCancelIconSize(FrameNode* frameNode, const CalcDimension& iconSize);
@@ -228,8 +228,8 @@ public:
     static void SetBlurOnSubmit(FrameNode* frameNode, bool blurOnSubmit);
     static bool GetBlurOnSubmit(FrameNode* frameNode);
     static void SetOnEditChange(FrameNode* frameNode, std::function<void(bool)>&& func);
-    static void SetInputFilter(FrameNode* frameNode, const std::string& value,
-        const std::function<void(const std::string&)>& onError);
+    static void SetInputFilter(
+        FrameNode* frameNode, const std::string& value, const std::function<void(const std::string&)>& onError);
     static void SetOnContentScroll(FrameNode* frameNode, std::function<void(float, float)>&& func);
     static void SetOnCopy(FrameNode* frameNode, std::function<void(const std::string&)>&& func);
     static void SetOnEditChanged(FrameNode* frameNode, std::function<void(bool)>&& func);

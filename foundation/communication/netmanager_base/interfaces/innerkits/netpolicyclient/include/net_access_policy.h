@@ -16,9 +16,9 @@
 #ifndef NET_ACCESS_POLICY_H
 #define NET_ACCESS_POLICY_H
 
-#include <stdint.h>
-#include <map>
 #include "parcel.h"
+#include <map>
+#include <stdint.h>
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -29,10 +29,10 @@ class NetworkAccessPolicy {
 public:
     NetworkAccessPolicy() = default;
     bool wifiAllow;     // true means allow. false means deny.
-    bool cellularAllow;  // true means allow. false means deny.
+    bool cellularAllow; // true means allow. false means deny.
 
-    static int32_t Marshalling(Parcel &parcel, AccessPolicySave& policies, bool flag);
-    static int32_t Unmarshalling(Parcel &parcel, AccessPolicySave& policies, bool flag);
+    static int32_t Marshalling(Parcel &parcel, AccessPolicySave &policies, bool flag);
+    static int32_t Unmarshalling(Parcel &parcel, AccessPolicySave &policies, bool flag);
 };
 
 class AccessPolicyParameter {

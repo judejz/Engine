@@ -26,6 +26,10 @@
 #define protected public
 
 #include "test/mock/base/mock_task_executor.h"
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+#include "test/mock/core/rosen/mock_canvas.h"
+#include "test/unittest/core/pattern/test_ng.h"
 
 #include "base/memory/ace_type.h"
 #include "core/components/progress/progress_theme.h"
@@ -41,10 +45,6 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_ng/property/progress_mask_property.h"
 #include "core/components_ng/render/render_context.h"
-#include "test/mock/core/rosen/mock_canvas.h"
-#include "test/mock/core/common/mock_theme_manager.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
-#include "test/unittest/core/pattern/test_ng.h"
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -134,7 +134,7 @@ void ProgressConModTestNg::TearDown()
     layoutProperty_ = nullptr;
     paintProperty_ = nullptr;
     accessibilityProperty_ = nullptr;
-    ClearOldNodes();  // Each testcase will create new node at begin
+    ClearOldNodes(); // Each testcase will create new node at begin
 }
 
 void ProgressConModTestNg::GetProgress()
@@ -208,7 +208,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest002, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MAX_VALUE);
@@ -224,7 +224,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest002, TestSize.Level1)
         EXPECT_EQ(config.total_, MAX_VALUE);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -249,7 +249,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest003, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MAX_VALUE);
@@ -265,7 +265,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest003, TestSize.Level1)
         EXPECT_EQ(config.total_, MAX_VALUE);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -290,7 +290,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest004, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MAX_VALUE);
@@ -306,7 +306,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest004, TestSize.Level1)
         EXPECT_EQ(config.total_, MAX_VALUE);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -331,7 +331,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest005, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MAX_VALUE);
@@ -347,7 +347,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest005, TestSize.Level1)
         EXPECT_EQ(config.total_, MAX_VALUE);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -372,7 +372,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest006, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MAX_VALUE);
@@ -388,7 +388,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest006, TestSize.Level1)
         EXPECT_EQ(config.total_, MAX_VALUE);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -413,7 +413,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest007, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MAX_VALUE);
@@ -429,7 +429,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest007, TestSize.Level1)
         EXPECT_EQ(config.total_, MAX_VALUE);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -454,7 +454,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest008, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MAX_VALUE);
@@ -470,7 +470,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest008, TestSize.Level1)
         EXPECT_EQ(config.total_, MAX_VALUE);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -495,7 +495,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest009, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MIN_VALUE);
@@ -511,7 +511,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest009, TestSize.Level1)
         EXPECT_EQ(config.total_, MIN_VALUE);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -536,7 +536,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest010, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MIN_VALUE);
@@ -552,7 +552,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest010, TestSize.Level1)
         EXPECT_EQ(config.total_, MIN_VALUE);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -577,7 +577,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest011, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MIN_VALUE);
@@ -593,7 +593,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest011, TestSize.Level1)
         EXPECT_EQ(config.total_, MIN_VALUE);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -618,7 +618,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest012, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MIN_VALUE);
@@ -634,7 +634,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest012, TestSize.Level1)
         EXPECT_EQ(config.total_, MIN_VALUE);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -659,7 +659,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest013, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MIN_VALUE);
@@ -675,7 +675,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest013, TestSize.Level1)
         EXPECT_EQ(config.total_, MIN_VALUE);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -700,7 +700,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest014, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MIN_VALUE);
@@ -716,7 +716,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest014, TestSize.Level1)
         EXPECT_EQ(config.total_, MIN_VALUE);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -741,7 +741,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest015, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MIN_VALUE);
@@ -757,7 +757,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest015, TestSize.Level1)
         EXPECT_EQ(config.total_, MIN_VALUE);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -782,7 +782,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest016, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(NEG_VALUE);
@@ -798,7 +798,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest016, TestSize.Level1)
         EXPECT_EQ(config.total_, NEG_VALUE);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -823,7 +823,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest017, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(NEG_VALUE);
@@ -839,7 +839,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest017, TestSize.Level1)
         EXPECT_EQ(config.total_, NEG_VALUE);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -864,7 +864,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest018, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(NEG_VALUE);
@@ -880,7 +880,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest018, TestSize.Level1)
         EXPECT_EQ(config.total_, NEG_VALUE);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -905,7 +905,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest019, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(NEG_VALUE);
@@ -921,7 +921,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest019, TestSize.Level1)
         EXPECT_EQ(config.total_, NEG_VALUE);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -946,7 +946,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest020, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(NEG_VALUE);
@@ -962,7 +962,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest020, TestSize.Level1)
         EXPECT_EQ(config.total_, NEG_VALUE);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -987,7 +987,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest021, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(NEG_VALUE);
@@ -1003,7 +1003,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest021, TestSize.Level1)
         EXPECT_EQ(config.total_, NEG_VALUE);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1028,7 +1028,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest022, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(NEG_VALUE);
@@ -1044,7 +1044,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest022, TestSize.Level1)
         EXPECT_EQ(config.total_, NEG_VALUE);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1069,7 +1069,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest023, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(VALUE_OF_PROGRESS);
@@ -1085,7 +1085,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest023, TestSize.Level1)
         EXPECT_EQ(config.total_, VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1110,7 +1110,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest024, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(VALUE_OF_PROGRESS);
@@ -1126,7 +1126,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest024, TestSize.Level1)
         EXPECT_EQ(config.total_, VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1151,7 +1151,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest025, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(VALUE_OF_PROGRESS);
@@ -1167,7 +1167,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest025, TestSize.Level1)
         EXPECT_EQ(config.total_, VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1192,7 +1192,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest026, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(VALUE_OF_PROGRESS);
@@ -1208,7 +1208,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest026, TestSize.Level1)
         EXPECT_EQ(config.total_, VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1233,7 +1233,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest027, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(VALUE_OF_PROGRESS);
@@ -1249,7 +1249,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest027, TestSize.Level1)
         EXPECT_EQ(config.total_, VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1274,7 +1274,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest028, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(VALUE_OF_PROGRESS);
@@ -1290,7 +1290,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest028, TestSize.Level1)
         EXPECT_EQ(config.total_, VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1315,7 +1315,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest029, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(VALUE_OF_PROGRESS);
@@ -1331,7 +1331,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest029, TestSize.Level1)
         EXPECT_EQ(config.total_, VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1356,7 +1356,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest030, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(NEG_VALUE_OF_PROGRESS);
@@ -1372,7 +1372,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest030, TestSize.Level1)
         EXPECT_EQ(config.total_, NEG_VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1397,7 +1397,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest031, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(NEG_VALUE_OF_PROGRESS);
@@ -1413,7 +1413,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest031, TestSize.Level1)
         EXPECT_EQ(config.total_, NEG_VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1438,7 +1438,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest032, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(NEG_VALUE_OF_PROGRESS);
@@ -1454,7 +1454,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest032, TestSize.Level1)
         EXPECT_EQ(config.total_, NEG_VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1479,7 +1479,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest033, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(NEG_VALUE_OF_PROGRESS);
@@ -1495,7 +1495,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest033, TestSize.Level1)
         EXPECT_EQ(config.total_, NEG_VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1520,7 +1520,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest034, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(NEG_VALUE_OF_PROGRESS);
@@ -1536,7 +1536,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest034, TestSize.Level1)
         EXPECT_EQ(config.total_, NEG_VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1561,7 +1561,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest035, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(NEG_VALUE_OF_PROGRESS);
@@ -1577,7 +1577,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest035, TestSize.Level1)
         EXPECT_EQ(config.total_, NEG_VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1602,7 +1602,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest036, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(NEG_VALUE_OF_PROGRESS);
@@ -1618,7 +1618,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest036, TestSize.Level1)
         EXPECT_EQ(config.total_, NEG_VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1643,7 +1643,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest037, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
@@ -1659,7 +1659,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest037, TestSize.Level1)
         EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1684,7 +1684,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest038, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
@@ -1700,7 +1700,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest038, TestSize.Level1)
         EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1725,7 +1725,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest039, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
@@ -1741,7 +1741,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest039, TestSize.Level1)
         EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1766,7 +1766,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest040, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
@@ -1782,7 +1782,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest040, TestSize.Level1)
         EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1807,7 +1807,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest041, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(false);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
@@ -1823,7 +1823,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest041, TestSize.Level1)
         EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, false);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1848,7 +1848,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest042, TestSize.Level1)
     auto eventHub = frameNode_->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetEnabled(true);
-   
+
     auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
     ASSERT_NE(progressPaintProperty, nullptr);
     progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
@@ -1864,7 +1864,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest042, TestSize.Level1)
         EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1905,7 +1905,7 @@ HWTEST_F(ProgressConModTestNg, ProgressConPatternTest043, TestSize.Level1)
         EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
         EXPECT_EQ(config.enabled_, true);
         return nullptr;
-            };
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc

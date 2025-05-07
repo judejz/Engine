@@ -28,88 +28,94 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 using namespace std;
 
-napi_value Ftruncate::Sync(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
-        UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
-        return nullptr;
-    }
+napi_value Ftruncate::Sync(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
+    UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
+    return nullptr;
+  }
 
-    auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
-    if (!resGetFirstArg || fd < 0) {
-        UniError(EINVAL).ThrowErr(env, "Invalid fd");
-        return nullptr;
-    }
+  auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
+  if (!resGetFirstArg || fd < 0) {
+    UniError(EINVAL).ThrowErr(env, "Invalid fd");
+    return nullptr;
+  }
 
-    int64_t len = 0;
-    if (funcArg.GetArgc() == NARG_CNT::TWO) {
-        bool succ = false;
-        tie(succ, len) = NVal(env, funcArg[NARG_POS::SECOND]).ToInt64(len);
-        if (!succ) {
-            UniError(EINVAL).ThrowErr(env, "Invalid len");
-            return nullptr;
-        }
+  int64_t len = 0;
+  if (funcArg.GetArgc() == NARG_CNT::TWO) {
+    bool succ = false;
+    tie(succ, len) = NVal(env, funcArg[NARG_POS::SECOND]).ToInt64(len);
+    if (!succ) {
+      UniError(EINVAL).ThrowErr(env, "Invalid len");
+      return nullptr;
     }
-    int ret = ftruncate(fd, len);
-    if (ret == -1) {
-        UniError(errno).ThrowErr(env);
-        return nullptr;
-    }
+  }
+  int ret = ftruncate(fd, len);
+  if (ret == -1) {
+    UniError(errno).ThrowErr(env);
+    return nullptr;
+  }
 
-    return NVal::CreateUndefined(env).val_;
+  return NVal::CreateUndefined(env).val_;
 }
 
-napi_value Ftruncate::Async(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::THREE)) {
-        UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
-        return nullptr;
+napi_value Ftruncate::Async(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::THREE)) {
+    UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
+    return nullptr;
+  }
+
+  auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
+  if (!resGetFirstArg || fd < 0) {
+    UniError(EINVAL).ThrowErr(env, "Invalid fd");
+    return nullptr;
+  }
+
+  int64_t len = 0;
+  if (funcArg.GetArgc() >= NARG_CNT::TWO) {
+    bool resGetSecondArg = false;
+    tie(resGetSecondArg, len) =
+        NVal(env, funcArg[NARG_POS::SECOND]).ToInt64(len);
+    if (!resGetSecondArg) {
+      UniError(EINVAL).ThrowErr(env, "Invalid len");
+      return nullptr;
     }
+  }
 
-    auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
-    if (!resGetFirstArg || fd < 0) {
-        UniError(EINVAL).ThrowErr(env, "Invalid fd");
-        return nullptr;
-    }
-
-    int64_t len = 0;
-    if (funcArg.GetArgc() >= NARG_CNT::TWO) {
-        bool resGetSecondArg = false;
-        tie(resGetSecondArg, len) = NVal(env, funcArg[NARG_POS::SECOND]).ToInt64(len);
-        if (!resGetSecondArg) {
-            UniError(EINVAL).ThrowErr(env, "Invalid len");
-            return nullptr;
-        }
-    }
-
-    auto cbExec = [fd = fd, len = len](napi_env env) -> UniError {
-        int ret = ftruncate(fd, len);
-        if (ret == -1) {
-            return UniError(errno);
-        } else {
-            return UniError(ERRNO_NOERR);
-        }
-    };
-
-    auto cbComplete = [](napi_env env, UniError err) -> NVal {
-        if (err) {
-            return { env, err.GetNapiErr(env) };
-        } else {
-            return NVal::CreateUndefined(env);
-        }
-    };
-
-    const string procedureName = "fileIOFtruncate";
-    NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
-        return NAsyncWorkPromise(env, thisVar).Schedule(procedureName, cbExec, cbComplete).val_;
+  auto cbExec = [fd = fd, len = len](napi_env env) -> UniError {
+    int ret = ftruncate(fd, len);
+    if (ret == -1) {
+      return UniError(errno);
     } else {
-        NVal cb(env, funcArg[((funcArg.GetArgc() == NARG_CNT::TWO) ? NARG_POS::SECOND : NARG_POS::THIRD)]);
-        return NAsyncWorkCallback(env, thisVar, cb).Schedule(procedureName, cbExec, cbComplete).val_;
+      return UniError(ERRNO_NOERR);
     }
+  };
+
+  auto cbComplete = [](napi_env env, UniError err) -> NVal {
+    if (err) {
+      return {env, err.GetNapiErr(env)};
+    } else {
+      return NVal::CreateUndefined(env);
+    }
+  };
+
+  const string procedureName = "fileIOFtruncate";
+  NVal thisVar(env, funcArg.GetThisVar());
+  if (funcArg.GetArgc() == NARG_CNT::ONE ||
+      (funcArg.GetArgc() == NARG_CNT::TWO &&
+       !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    return NAsyncWorkPromise(env, thisVar)
+        .Schedule(procedureName, cbExec, cbComplete)
+        .val_;
+  } else {
+    NVal cb(env,
+            funcArg[((funcArg.GetArgc() == NARG_CNT::TWO) ? NARG_POS::SECOND
+                                                          : NARG_POS::THIRD)]);
+    return NAsyncWorkCallback(env, thisVar, cb)
+        .Schedule(procedureName, cbExec, cbComplete)
+        .val_;
+  }
 }
 } // namespace ModuleFileIO
 } // namespace DistributedFS

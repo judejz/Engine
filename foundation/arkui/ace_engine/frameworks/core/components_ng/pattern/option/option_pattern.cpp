@@ -27,8 +27,8 @@
 #include "core/components_ng/pattern/option/option_view.h"
 #include "core/components_ng/pattern/security_component/paste_button/paste_button_common.h"
 #include "core/components_ng/pattern/security_component/paste_button/paste_button_model_ng.h"
-#include "core/components_ng/pattern/security_component/security_component_pattern.h"
 #include "core/components_ng/pattern/security_component/security_component_layout_property.h"
+#include "core/components_ng/pattern/security_component/security_component_pattern.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/components_ng/property/property.h"
 #include "core/event/touch_event.h"
@@ -37,9 +37,9 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-    constexpr Dimension MIN_OPTION_WIDTH = 56.0_vp;
-    constexpr Dimension OPTION_MARGIN = 8.0_vp;
-    constexpr int32_t COLUMN_NUM = 2;
+constexpr Dimension MIN_OPTION_WIDTH = 56.0_vp;
+constexpr Dimension OPTION_MARGIN = 8.0_vp;
+constexpr int32_t COLUMN_NUM = 2;
 } // namespace
 
 void OptionPattern::OnAttachToFrameNode()
@@ -500,7 +500,7 @@ void OptionPattern::UpdateIcon(const std::string& src, const std::function<void(
             return;
         }
     }
-  
+
     row->RemoveChild(icon_); // it's safe even if icon_ is nullptr
     row->MarkModifyDone();
     row->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
@@ -530,7 +530,7 @@ float OptionPattern::GetSelectOptionWidth()
     auto optionNode = GetHost();
     CHECK_NULL_RETURN(optionNode, MIN_OPTION_WIDTH.ConvertToPx());
     float finalWidth = MIN_OPTION_WIDTH.ConvertToPx();
-    
+
     if (IsWidthModifiedBySelect()) {
         auto optionPatintProperty = optionNode->GetPaintProperty<OptionPaintProperty>();
         CHECK_NULL_RETURN(optionPatintProperty, MIN_OPTION_WIDTH.ConvertToPx());
@@ -539,7 +539,7 @@ float OptionPattern::GetSelectOptionWidth()
     } else {
         finalWidth = defaultWidth;
     }
-    
+
     if (finalWidth < MIN_OPTION_WIDTH.ConvertToPx()) {
         finalWidth = defaultWidth;
     }

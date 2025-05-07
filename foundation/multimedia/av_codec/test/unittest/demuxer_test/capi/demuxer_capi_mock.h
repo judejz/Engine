@@ -16,36 +16,39 @@
 #ifndef DEMUXER_CAPI_MOCK_H
 #define DEMUXER_CAPI_MOCK_H
 
-#include "demuxer_mock.h"
-#include "common_mock.h"
-#include "avcodec_common.h"
-#include "native_avdemuxer.h"
 #include "av_common.h"
+#include "avcodec_common.h"
+#include "common_mock.h"
+#include "demuxer_mock.h"
+#include "native_avdemuxer.h"
 #include "native_avmagic.h"
-
 
 namespace OHOS {
 namespace MediaAVCodec {
 class DemuxerCapiMock : public DemuxerMock {
 public:
-    explicit DemuxerCapiMock(OH_AVDemuxer *demuxer) : demuxer_(demuxer) {}
-    ~DemuxerCapiMock() = default;
+  explicit DemuxerCapiMock(OH_AVDemuxer *demuxer) : demuxer_(demuxer) {}
+  ~DemuxerCapiMock() = default;
 
-    int32_t Destroy() override;
-    int32_t SelectTrackByID(uint32_t trackIndex) override;
-    int32_t UnselectTrackByID(uint32_t trackIndex) override;
-    int32_t ReadSample(uint32_t trackIndex, std::shared_ptr<AVMemoryMock> sample,
-        AVCodecBufferInfo *bufferInfo, uint32_t &flag, bool checkBufferInfo) override;
-    int32_t SeekToTime(int64_t mSeconds, Media::SeekMode mode) override;
-    int32_t SetMediaKeySystemInfoCallback(bool isNull) override;
-    int32_t SetDemuxerMediaKeySystemInfoCallback(bool isNull) override;
-    int32_t GetMediaKeySystemInfo() override;
-    int32_t GetIndexByRelativePresentationTimeUs(const uint32_t trackIndex,
-        const uint64_t relativePresentationTimeUs, uint32_t &index) override;
-    int32_t GetRelativePresentationTimeUsByIndex(const uint32_t trackIndex,
-        const uint32_t index, uint64_t &relativePresentationTimeUs) override;
+  int32_t Destroy() override;
+  int32_t SelectTrackByID(uint32_t trackIndex) override;
+  int32_t UnselectTrackByID(uint32_t trackIndex) override;
+  int32_t ReadSample(uint32_t trackIndex, std::shared_ptr<AVMemoryMock> sample,
+                     AVCodecBufferInfo *bufferInfo, uint32_t &flag,
+                     bool checkBufferInfo) override;
+  int32_t SeekToTime(int64_t mSeconds, Media::SeekMode mode) override;
+  int32_t SetMediaKeySystemInfoCallback(bool isNull) override;
+  int32_t SetDemuxerMediaKeySystemInfoCallback(bool isNull) override;
+  int32_t GetMediaKeySystemInfo() override;
+  int32_t GetIndexByRelativePresentationTimeUs(
+      const uint32_t trackIndex, const uint64_t relativePresentationTimeUs,
+      uint32_t &index) override;
+  int32_t GetRelativePresentationTimeUsByIndex(
+      const uint32_t trackIndex, const uint32_t index,
+      uint64_t &relativePresentationTimeUs) override;
+
 private:
-    OH_AVDemuxer *demuxer_ = nullptr;
+  OH_AVDemuxer *demuxer_ = nullptr;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

@@ -26,8 +26,7 @@ static constexpr int MAX_FLOATING_WINDOW_NUMBER = 100;
 }
 RSWindowAnimationProxy::RSWindowAnimationProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<RSIWindowAnimationController>(impl)
-{
-}
+{}
 
 bool RSWindowAnimationProxy::WriteInterfaceToken(MessageParcel& data)
 {
@@ -40,8 +39,7 @@ bool RSWindowAnimationProxy::WriteInterfaceToken(MessageParcel& data)
 }
 
 bool RSWindowAnimationProxy::WriteTargetAndCallback(MessageParcel& data,
-    const sptr<RSWindowAnimationTarget>& windowTarget,
-    const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback)
+    const sptr<RSWindowAnimationTarget>& windowTarget, const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback)
 {
     if (!data.WriteParcelable(windowTarget.GetRefPtr())) {
         WALOGE("Failed to write window animation target!");
@@ -169,7 +167,6 @@ void RSWindowAnimationProxy::OnAppBackTransition(const sptr<RSWindowAnimationTar
         WALOGE("Failed to send app back transition request, error code:%d", ret);
     }
 }
-
 
 void RSWindowAnimationProxy::OnMinimizeWindow(const sptr<RSWindowAnimationTarget>& minimizingWindowTarget,
     const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback)
@@ -306,8 +303,7 @@ void RSWindowAnimationProxy::OnScreenUnlock(const sptr<RSIWindowAnimationFinishe
     }
 }
 
-void RSWindowAnimationProxy::OnWindowAnimationTargetsUpdate(
-    const sptr<RSWindowAnimationTarget>& fullScreenWindowTarget,
+void RSWindowAnimationProxy::OnWindowAnimationTargetsUpdate(const sptr<RSWindowAnimationTarget>& fullScreenWindowTarget,
     const std::vector<sptr<RSWindowAnimationTarget>>& floatingWindowTargets)
 {
     if (floatingWindowTargets.size() > MAX_FLOATING_WINDOW_NUMBER) {
@@ -354,8 +350,8 @@ void RSWindowAnimationProxy::OnWindowAnimationTargetsUpdate(
         return;
     }
 
-    auto ret = remote->SendRequest(RSIWindowAnimationController::ON_WINDOW_ANIMATION_TARGETS_UPDATE,
-        data, reply, option);
+    auto ret =
+        remote->SendRequest(RSIWindowAnimationController::ON_WINDOW_ANIMATION_TARGETS_UPDATE, data, reply, option);
     if (ret != NO_ERROR) {
         WALOGE("Failed to send window animation targets update request, error code:%d", ret);
     }

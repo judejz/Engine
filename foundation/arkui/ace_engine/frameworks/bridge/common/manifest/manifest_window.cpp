@@ -14,6 +14,7 @@
  */
 
 #include "frameworks/bridge/common/manifest/manifest_window.h"
+
 #include <regex>
 #include <string>
 

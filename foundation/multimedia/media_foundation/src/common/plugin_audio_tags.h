@@ -16,14 +16,11 @@
 #ifndef HISTREAMER_PLUGINS_COMMON_AUDIO_TAGS_H
 #define HISTREAMER_PLUGINS_COMMON_AUDIO_TAGS_H
 
-#include <cstdint>  // NOLINT: used it
+#include <cstdint> // NOLINT: used it
 
 namespace OHOS {
 namespace Media {
-namespace Plugins {
-
-
-} // namespace Plugins
+namespace Plugins {} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // HISTREAMER_PLUGINS_COMMON_AUDIO_TAGS_H

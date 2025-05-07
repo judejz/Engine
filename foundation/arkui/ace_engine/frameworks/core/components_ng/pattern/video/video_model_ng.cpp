@@ -81,8 +81,8 @@ void VideoModelNG::SetProgressRate(double progressRate)
     videoPattern->UpdateProgressRate(progressRate);
 }
 
-void VideoModelNG::SetPosterSourceInfo(const std::string& posterUrl, const std::string &bundleName,
-    const std::string &moduleName)
+void VideoModelNG::SetPosterSourceInfo(
+    const std::string& posterUrl, const std::string& bundleName, const std::string& moduleName)
 {
     ImageSourceInfo posterSourceInfo(posterUrl, bundleName, moduleName);
     ACE_UPDATE_LAYOUT_PROPERTY(VideoLayoutProperty, PosterImageInfo, posterSourceInfo);
@@ -277,7 +277,7 @@ void VideoModelNG::SetImageAnalyzerConfig(void* config)
     videoPattern->SetImageAnalyzerConfig(config);
 }
 
-void VideoModelNG::SetImageAIOptions(void *options)
+void VideoModelNG::SetImageAIOptions(void* options)
 {
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     CHECK_NULL_VOID(frameNode);

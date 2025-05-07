@@ -183,7 +183,7 @@ void RenderGridScroll::CheckJumpToIndex(double offset)
         }
     }
     int32_t rankIndex = GetStartingItem(index);
-    if (((index - rankIndex) * estimateAverageHeight_) > (colSize_* JUMP_INDEX_THRESHOLD)) {
+    if (((index - rankIndex) * estimateAverageHeight_) > (colSize_ * JUMP_INDEX_THRESHOLD)) {
         currentOffset_ += offset;
         return;
     }
@@ -1712,9 +1712,7 @@ bool RenderGridScroll::IsAxisScrollable(AxisDirection direction)
             ((AxisEvent::IsDirectionLeft(direction) || AxisEvent::IsDirectionRight(direction)) && !reachTail_));
 }
 
-void RenderGridScroll::HandleAxisEvent(const AxisEvent& event)
-{
-}
+void RenderGridScroll::HandleAxisEvent(const AxisEvent& event) {}
 
 std::string RenderGridScroll::ProvideRestoreInfo()
 {

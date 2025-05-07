@@ -18,11 +18,12 @@
 
 #include <surface.h>
 
-#include "platform/drawing/rs_surface.h"
-#include "platform/ohos/rs_surface_ohos.h"
 #include "EGL/egl.h"
 #include "rs_surface_frame_ohos_gl.h"
 #include "window.h"
+
+#include "platform/drawing/rs_surface.h"
+#include "platform/ohos/rs_surface_ohos.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -49,6 +50,7 @@ public:
     void ClearBuffer() override;
     void ResetBufferAge() override;
     void SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp) override;
+
 private:
     EGLSurface mEglSurface = EGL_NO_SURFACE;
     struct NativeWindow* mWindow = nullptr;

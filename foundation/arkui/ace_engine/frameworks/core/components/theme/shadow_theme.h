@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_THEME_SHADOW_THEME_H
 
 #include <string>
+
 #include "theme_attributes.h"
 
 #include "base/utils/device_config.h"
@@ -87,8 +88,8 @@ public:
 
             auto colorName = prefix + std::string(attrs[3]) + suffix;
             auto color = themeStyle->GetAttr<Color>(colorName, Color());
-            auto radiusName =  prefix + std::string(attrs[4]) + suffix;
-            auto radius  =  themeStyle->GetAttr<double>(radiusName, 0.0);
+            auto radiusName = prefix + std::string(attrs[4]) + suffix;
+            auto radius = themeStyle->GetAttr<double>(radiusName, 0.0);
             if (radius != 0.0) {
                 return Shadow(radius, offset, color, shadowStyle);
             }

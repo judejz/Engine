@@ -17,8 +17,8 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/button/button_pattern.h"
-#include "core/components_ng/pattern/dialog/dialog_view.h"
 #include "core/components_ng/pattern/dialog/dialog_pattern.h"
+#include "core/components_ng/pattern/dialog/dialog_view.h"
 #include "core/components_ng/pattern/divider/divider_pattern.h"
 #include "core/components_ng/pattern/stack/stack_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
@@ -161,8 +161,8 @@ RefPtr<FrameNode> TimePickerDialogView::Show(const DialogProperties& dialogPrope
         contentRow = CreateButtonNodeForAging(
             timePickerNode, timePickerNode, buttonInfos, dialogEvent, std::move(dialogCancelEvent));
     } else {
-        contentRow = CreateButtonNode(
-            timePickerNode, timePickerNode, buttonInfos, dialogEvent, std::move(dialogCancelEvent));
+        contentRow =
+            CreateButtonNode(timePickerNode, timePickerNode, buttonInfos, dialogEvent, std::move(dialogCancelEvent));
         contentRow->AddChild(CreateDividerNode(timePickerNode), 1);
     }
     CHECK_NULL_RETURN(contentRow, nullptr);
@@ -209,9 +209,7 @@ RefPtr<FrameNode> TimePickerDialogView::Show(const DialogProperties& dialogPrope
     CHECK_NULL_RETURN(dialogPattern, nullptr);
     dialogPattern->SetIsPickerDiaglog(true);
     auto closeDiaglogEvent = CloseDiaglogEvent(timePickerPattern, dialogNode);
-    auto event = [func = std::move(closeDiaglogEvent)](const GestureEvent& /* info */) {
-        func();
-    };
+    auto event = [func = std::move(closeDiaglogEvent)](const GestureEvent& /* info */) { func(); };
 
     auto onClick = AceType::MakeRefPtr<NG::ClickEvent>(event);
     auto cancelButtonNode = AceType::DynamicCast<FrameNode>(contentRow->GetChildAtIndex(0));
@@ -227,11 +225,11 @@ RefPtr<FrameNode> TimePickerDialogView::Show(const DialogProperties& dialogPrope
     return dialogNode;
 }
 
-std::function<void()> TimePickerDialogView::CloseDiaglogEvent(const RefPtr<TimePickerRowPattern>& timePickerPattern,
-    const RefPtr<FrameNode>& dialogNode)
+std::function<void()> TimePickerDialogView::CloseDiaglogEvent(
+    const RefPtr<TimePickerRowPattern>& timePickerPattern, const RefPtr<FrameNode>& dialogNode)
 {
     auto event = [weak = WeakPtr<FrameNode>(dialogNode),
-        weakPattern = WeakPtr<TimePickerRowPattern>(timePickerPattern)]() {
+                     weakPattern = WeakPtr<TimePickerRowPattern>(timePickerPattern)]() {
         auto dialogNode = weak.Upgrade();
         CHECK_NULL_VOID(dialogNode);
         auto dialogPattern = dialogNode->GetPattern<DialogPattern>();
@@ -274,8 +272,8 @@ RefPtr<FrameNode> TimePickerDialogView::CreateNextPrevButtonNode(std::function<v
     textNextPrevNode->MountToParent(nextPrevButtonNode);
     auto eventNextPrevHub = nextPrevButtonNode->GetOrCreateGestureEventHub();
     CHECK_NULL_RETURN(eventNextPrevHub, nullptr);
-    auto event = UpdateTimePickerSwitchEvent(timeNode, textNextPrevNode, dialogTheme, nextPrevButtonNode,
-        timePickerSwitchEvent);
+    auto event =
+        UpdateTimePickerSwitchEvent(timeNode, textNextPrevNode, dialogTheme, nextPrevButtonNode, timePickerSwitchEvent);
     eventNextPrevHub->AddClickEvent(AceType::MakeRefPtr<NG::ClickEvent>(std::move(event)));
     auto buttonNextPrevEventHub = nextPrevButtonNode->GetEventHub<ButtonEventHub>();
     CHECK_NULL_RETURN(buttonNextPrevEventHub, nullptr);
@@ -287,8 +285,8 @@ RefPtr<FrameNode> TimePickerDialogView::CreateNextPrevButtonNode(std::function<v
     buttonNextPrevLayoutProperty->UpdateFlexShrink(1.0);
     UpdateConfirmButtonMargin(buttonNextPrevLayoutProperty, dialogTheme);
     if (Container::LessThanAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
-            buttonNextPrevLayoutProperty->UpdateUserDefinedIdealSize(
-                CalcSize(CalcLength(pickerTheme->GetButtonWidth()), CalcLength(pickerTheme->GetButtonHeight())));
+        buttonNextPrevLayoutProperty->UpdateUserDefinedIdealSize(
+            CalcSize(CalcLength(pickerTheme->GetButtonWidth()), CalcLength(pickerTheme->GetButtonHeight())));
     } else {
         buttonNextPrevLayoutProperty->UpdateUserDefinedIdealSize(
             CalcSize(CalcLength(1.0, DimensionUnit::PERCENT), CalcLength(buttonTheme->GetHeight())));
@@ -306,9 +304,9 @@ std::function<void(const GestureEvent&)> TimePickerDialogView::UpdateTimePickerS
     const RefPtr<FrameNode>& buttonNode, const std::function<void()>& timePickerSwitchEvent)
 {
     auto nextPrevEvent = [weak = WeakPtr<FrameNode>(timeNode), textWeak = WeakPtr<FrameNode>(textNode),
-                        nextPrevButtonNodeWeak = WeakPtr<FrameNode>(buttonNode),
-                        dialogThemeWeak = WeakPtr<DialogTheme>(dialogTheme),
-                        func = std::move(timePickerSwitchEvent)](const GestureEvent&) {
+                             nextPrevButtonNodeWeak = WeakPtr<FrameNode>(buttonNode),
+                             dialogThemeWeak = WeakPtr<DialogTheme>(dialogTheme),
+                             func = std::move(timePickerSwitchEvent)](const GestureEvent&) {
         auto timeNode = weak.Upgrade();
         CHECK_NULL_VOID(timeNode);
         auto textNode = textWeak.Upgrade();
@@ -323,8 +321,7 @@ std::function<void(const GestureEvent&)> TimePickerDialogView::UpdateTimePickerS
         CHECK_NULL_VOID(nextPrevButtonNode);
         auto dialogTheme = dialogThemeWeak.Upgrade();
         CHECK_NULL_VOID(dialogTheme);
-        auto buttonNextPrevLayoutProperty
-                                = nextPrevButtonNode->GetLayoutProperty<ButtonLayoutProperty>();
+        auto buttonNextPrevLayoutProperty = nextPrevButtonNode->GetLayoutProperty<ButtonLayoutProperty>();
         CHECK_NULL_VOID(buttonNextPrevLayoutProperty);
         timePickerEventHub->FireDialogAcceptEvent(pickerPattern->GetSelectedObject(true));
         func();
@@ -437,8 +434,7 @@ RefPtr<FrameNode> TimePickerDialogView::CreateTitleButtonNode(const RefPtr<Frame
     textLayoutProperty->UpdateMeasureType(MeasureType::MATCH_PARENT_MAIN_AXIS);
 
     textLayoutProperty->UpdateTextColor(pickerTheme->GetTitleStyle().GetTextColor());
-    textLayoutProperty->UpdateFontSize(
-        ConvertTitleFontScaleValue(pickerTheme->GetTitleStyle().GetFontSize()));
+    textLayoutProperty->UpdateFontSize(ConvertTitleFontScaleValue(pickerTheme->GetTitleStyle().GetFontSize()));
     textLayoutProperty->UpdateFontWeight(pickerTheme->GetTitleStyle().GetFontWeight());
     textLayoutProperty->UpdateTextOverflow(pickerTheme->GetTitleStyle().GetTextOverflow());
     textLayoutProperty->UpdateMaxLines(pickerTheme->GetTitleStyle().GetMaxLines());
@@ -506,8 +502,8 @@ RefPtr<FrameNode> TimePickerDialogView::CreateButtonNodeForAging(const RefPtr<Fr
     auto nextConfirmDividerNode = CreateDividerNode(timePickerNode, true);
     CHECK_NULL_RETURN(nextConfirmDividerNode, nullptr);
 
-    auto timePickerSwitchEvent = CreateAndSetTimePickerSwitchEvent(timePickerNode, buttonCancelNode, buttonConfirmNode,
-        cancelNextDividerNode, nextConfirmDividerNode);
+    auto timePickerSwitchEvent = CreateAndSetTimePickerSwitchEvent(
+        timePickerNode, buttonCancelNode, buttonConfirmNode, cancelNextDividerNode, nextConfirmDividerNode);
     auto buttonNextPreNode = CreateNextPrevButtonNode(timePickerSwitchEvent, timePickerNode, buttonInfos);
     CHECK_NULL_RETURN(buttonNextPreNode, nullptr);
     buttonCancelNode->MountToParent(contentRow);
@@ -528,34 +524,31 @@ std::function<void()> TimePickerDialogView::CreateAndSetTimePickerSwitchEvent(co
     const RefPtr<FrameNode>& buttonCancelNode, const RefPtr<FrameNode>& buttonConfirmNode,
     const RefPtr<FrameNode>& cancelNextDividerNode, const RefPtr<FrameNode>& nextConfirmDividerNode)
 {
-    auto timePickerSwitchEvent = [weakTimePickerNode = AceType::WeakClaim(AceType::RawPtr(timePickerNode)),
-                                     weakbuttonCancelNode = AceType::WeakClaim(AceType::RawPtr(buttonCancelNode)),
-                                     weakcancelNextDividerNode =
-                                         AceType::WeakClaim(AceType::RawPtr(cancelNextDividerNode)),
-                                     weaknextConfirmDividerNode =
-                                         AceType::WeakClaim(AceType::RawPtr(nextConfirmDividerNode)),
-                                     weakbuttonConfirmNode = AceType::WeakClaim(AceType::RawPtr(buttonConfirmNode))]() {
-        auto timePickerNode = weakTimePickerNode.Upgrade();
-        CHECK_NULL_VOID(timePickerNode);
-        auto buttonCancelNode = weakbuttonCancelNode.Upgrade();
-        CHECK_NULL_VOID(buttonCancelNode);
-        auto buttonConfirmNode = weakbuttonConfirmNode.Upgrade();
-        CHECK_NULL_VOID(buttonConfirmNode);
-        auto cancelNextDividerNode = weakcancelNextDividerNode.Upgrade();
-        CHECK_NULL_VOID(cancelNextDividerNode);
-        auto nextConfirmDividerNode = weaknextConfirmDividerNode.Upgrade();
-        CHECK_NULL_VOID(nextConfirmDividerNode);
-        SwitchTimePickerPage(timePickerNode, buttonCancelNode, buttonConfirmNode,
-            cancelNextDividerNode, nextConfirmDividerNode);
-    };
+    auto timePickerSwitchEvent =
+        [weakTimePickerNode = AceType::WeakClaim(AceType::RawPtr(timePickerNode)),
+            weakbuttonCancelNode = AceType::WeakClaim(AceType::RawPtr(buttonCancelNode)),
+            weakcancelNextDividerNode = AceType::WeakClaim(AceType::RawPtr(cancelNextDividerNode)),
+            weaknextConfirmDividerNode = AceType::WeakClaim(AceType::RawPtr(nextConfirmDividerNode)),
+            weakbuttonConfirmNode = AceType::WeakClaim(AceType::RawPtr(buttonConfirmNode))]() {
+            auto timePickerNode = weakTimePickerNode.Upgrade();
+            CHECK_NULL_VOID(timePickerNode);
+            auto buttonCancelNode = weakbuttonCancelNode.Upgrade();
+            CHECK_NULL_VOID(buttonCancelNode);
+            auto buttonConfirmNode = weakbuttonConfirmNode.Upgrade();
+            CHECK_NULL_VOID(buttonConfirmNode);
+            auto cancelNextDividerNode = weakcancelNextDividerNode.Upgrade();
+            CHECK_NULL_VOID(cancelNextDividerNode);
+            auto nextConfirmDividerNode = weaknextConfirmDividerNode.Upgrade();
+            CHECK_NULL_VOID(nextConfirmDividerNode);
+            SwitchTimePickerPage(
+                timePickerNode, buttonCancelNode, buttonConfirmNode, cancelNextDividerNode, nextConfirmDividerNode);
+        };
 
     return timePickerSwitchEvent;
 }
-void TimePickerDialogView::SwitchTimePickerPage(const RefPtr<FrameNode> &timePickerNode,
-                                                const RefPtr<FrameNode> &buttonCancelNode,
-                                                const RefPtr<FrameNode> &buttonConfirmNode,
-                                                const RefPtr<FrameNode>& cancelNextDividerNode,
-                                                const RefPtr<FrameNode>& nextConfirmDividerNode)
+void TimePickerDialogView::SwitchTimePickerPage(const RefPtr<FrameNode>& timePickerNode,
+    const RefPtr<FrameNode>& buttonCancelNode, const RefPtr<FrameNode>& buttonConfirmNode,
+    const RefPtr<FrameNode>& cancelNextDividerNode, const RefPtr<FrameNode>& nextConfirmDividerNode)
 {
     auto ampmNode = AceType::DynamicCast<FrameNode>(timePickerNode->GetChildAtIndex(0));
     CHECK_NULL_VOID(ampmNode);
@@ -701,8 +694,7 @@ void TimePickerDialogView::UpdateConfirmButtonTextLayoutProperty(
     if (!NeedAdaptForAging()) {
         textLayoutProperty->UpdateMaxFontScale(pickerTheme->GetNormalFontScale());
     }
-    textLayoutProperty->UpdateFontSize(
-        ConvertFontScaleValue(pickerTheme->GetOptionStyle(false, false).GetFontSize()));
+    textLayoutProperty->UpdateFontSize(ConvertFontScaleValue(pickerTheme->GetOptionStyle(false, false).GetFontSize()));
     textLayoutProperty->UpdateFontWeight(pickerTheme->GetOptionStyle(true, false).GetFontWeight());
 }
 
@@ -759,8 +751,8 @@ RefPtr<FrameNode> TimePickerDialogView::CreateCancelNode(NG::DialogGestureEvent&
     buttonCancelLayoutProperty->UpdateFlexShrink(1.0);
     UpdateCancelButtonMargin(buttonCancelLayoutProperty, dialogTheme);
     if (Container::LessThanAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
-            buttonCancelLayoutProperty->UpdateUserDefinedIdealSize(
-                CalcSize(CalcLength(pickerTheme->GetButtonWidth()), CalcLength(pickerTheme->GetButtonHeight())));
+        buttonCancelLayoutProperty->UpdateUserDefinedIdealSize(
+            CalcSize(CalcLength(pickerTheme->GetButtonWidth()), CalcLength(pickerTheme->GetButtonHeight())));
     } else {
         buttonCancelLayoutProperty->UpdateUserDefinedIdealSize(
             CalcSize(CalcLength(1.0, DimensionUnit::PERCENT), CalcLength(buttonTheme->GetHeight())));
@@ -905,8 +897,8 @@ void TimePickerDialogView::SetTextProperties(
         ACE_UPDATE_LAYOUT_PROPERTY(TimePickerLayoutProperty, FontSize,
             ConvertFontScaleValue(properties.normalTextStyle_.fontSize.value(), normalTextStyleFont_, true));
     } else {
-        ACE_UPDATE_LAYOUT_PROPERTY(TimePickerLayoutProperty, FontSize,
-            ConvertFontScaleValue(normalStyle.GetFontSize()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TimePickerLayoutProperty, FontSize, ConvertFontScaleValue(normalStyle.GetFontSize()));
     }
     ACE_UPDATE_LAYOUT_PROPERTY(
         TimePickerLayoutProperty, Color, properties.normalTextStyle_.textColor.value_or(normalStyle.GetTextColor()));
@@ -918,12 +910,11 @@ void TimePickerDialogView::SetTextProperties(
         properties.normalTextStyle_.fontStyle.value_or(normalStyle.GetFontStyle()));
 
     if (properties.selectedTextStyle_.fontSize.has_value() && properties.selectedTextStyle_.fontSize->IsValid()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(
-            TimePickerLayoutProperty, SelectedFontSize,
+        ACE_UPDATE_LAYOUT_PROPERTY(TimePickerLayoutProperty, SelectedFontSize,
             ConvertFontScaleValue(properties.selectedTextStyle_.fontSize.value(), selectedTextStyleFont_, true));
     } else {
-        ACE_UPDATE_LAYOUT_PROPERTY(TimePickerLayoutProperty, SelectedFontSize,
-            ConvertFontScaleValue(selectedStyle.GetFontSize()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TimePickerLayoutProperty, SelectedFontSize, ConvertFontScaleValue(selectedStyle.GetFontSize()));
     }
     ACE_UPDATE_LAYOUT_PROPERTY(TimePickerLayoutProperty, SelectedColor,
         properties.selectedTextStyle_.textColor.value_or(selectedStyle.GetTextColor()));
@@ -942,12 +933,11 @@ void TimePickerDialogView::SetTextDisappearProperties(
     auto disappearStyle = pickerTheme->GetDisappearOptionStyle();
 
     if (properties.disappearTextStyle_.fontSize.has_value() && properties.disappearTextStyle_.fontSize->IsValid()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(
-            TimePickerLayoutProperty, DisappearFontSize,
+        ACE_UPDATE_LAYOUT_PROPERTY(TimePickerLayoutProperty, DisappearFontSize,
             ConvertFontScaleValue(properties.disappearTextStyle_.fontSize.value(), disappearTextStyleFont_, true));
     } else {
-        ACE_UPDATE_LAYOUT_PROPERTY(TimePickerLayoutProperty, DisappearFontSize,
-            ConvertFontScaleValue(disappearStyle.GetFontSize()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TimePickerLayoutProperty, DisappearFontSize, ConvertFontScaleValue(disappearStyle.GetFontSize()));
     }
     ACE_UPDATE_LAYOUT_PROPERTY(TimePickerLayoutProperty, DisappearColor,
         properties.disappearTextStyle_.textColor.value_or(disappearStyle.GetTextColor()));
@@ -1021,8 +1011,7 @@ const Dimension TimePickerDialogView::AdjustFontSizeScale(const Dimension& fontS
     auto pickerTheme = pipeline->GetTheme<PickerTheme>();
     CHECK_NULL_RETURN(pickerTheme, fontSizeValue);
 
-    auto adjustedScale = std::clamp(fontScale, pickerTheme->GetNormalFontScale(),
-        pickerTheme->GetMaxTwoFontScale());
+    auto adjustedScale = std::clamp(fontScale, pickerTheme->GetNormalFontScale(), pickerTheme->GetMaxTwoFontScale());
     return fontSizeValue * adjustedScale;
 }
 

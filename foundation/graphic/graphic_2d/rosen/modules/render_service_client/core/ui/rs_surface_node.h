@@ -33,12 +33,11 @@
 #ifdef NEW_RENDER_CONTEXT
 #include "rs_render_surface.h"
 #else
-#include "platform/drawing/rs_surface.h"
 #include "platform/common/rs_surface_ext.h"
+#include "platform/drawing/rs_surface.h"
 #endif
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_node.h"
-
 
 namespace OHOS {
 namespace Rosen {

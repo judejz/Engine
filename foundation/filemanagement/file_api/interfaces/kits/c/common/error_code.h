@@ -24,45 +24,44 @@ extern "C" {
 #endif /* End of #ifdef __cplusplus */
 
 enum ErrorCode {
-    /** @error Permission verification failed. */
-    PERMISSION_ERROR = 201,
-    /** @error Invalid input parameter, pointer is null. */
-    PARAMETER_ERROR = 401,
-    /** @error Device not supported. */
-    DEVICE_NOT_SUPPORTED = 801,
-    /** @error Operation not permitted. */
-    E_PERM = 13900001,
-    /** @error No such file or directory. */
-    E_NOENT = 13900002,
-    /** @error Failed to apply for memory. */
-    E_NOMEM = 13900011,
-    /** @error Unknown error. */
-    UNKNOWN_ERROR = 13900042
+  /** @error Permission verification failed. */
+  PERMISSION_ERROR = 201,
+  /** @error Invalid input parameter, pointer is null. */
+  PARAMETER_ERROR = 401,
+  /** @error Device not supported. */
+  DEVICE_NOT_SUPPORTED = 801,
+  /** @error Operation not permitted. */
+  E_PERM = 13900001,
+  /** @error No such file or directory. */
+  E_NOENT = 13900002,
+  /** @error Failed to apply for memory. */
+  E_NOMEM = 13900011,
+  /** @error Unknown error. */
+  UNKNOWN_ERROR = 13900042
 };
 
 typedef struct {
-    int errNo;
-    int errorCode;
+  int errNo;
+  int errorCode;
 } Map;
 
 static Map g_map[] = {
-    { UNKNOWN_ERROR, UNKNOWN_ERROR },
-    { -PERMISSION_ERROR, PERMISSION_ERROR },
-    { -PARAMETER_ERROR, PARAMETER_ERROR },
-    { -DEVICE_NOT_SUPPORTED, DEVICE_NOT_SUPPORTED },
-    { -EPERM, E_PERM },
-    { -ENOENT, E_NOENT },
-    { -ENOMEM, E_NOMEM },
+    {UNKNOWN_ERROR, UNKNOWN_ERROR},
+    {-PERMISSION_ERROR, PERMISSION_ERROR},
+    {-PARAMETER_ERROR, PARAMETER_ERROR},
+    {-DEVICE_NOT_SUPPORTED, DEVICE_NOT_SUPPORTED},
+    {-EPERM, E_PERM},
+    {-ENOENT, E_NOENT},
+    {-ENOMEM, E_NOMEM},
 };
 
-static int GetErrorCode(int errNum)
-{
-    for (size_t i = 1; i < sizeof(g_map) / sizeof(g_map[0]); i++) {
-        if (g_map[i].errNo == errNum) {
-            return g_map[i].errorCode;
-        }
+static int GetErrorCode(int errNum) {
+  for (size_t i = 1; i < sizeof(g_map) / sizeof(g_map[0]); i++) {
+    if (g_map[i].errNo == errNum) {
+      return g_map[i].errorCode;
     }
-    return g_map[0].errorCode;
+  }
+  return g_map[0].errorCode;
 }
 #ifdef __cplusplus
 }

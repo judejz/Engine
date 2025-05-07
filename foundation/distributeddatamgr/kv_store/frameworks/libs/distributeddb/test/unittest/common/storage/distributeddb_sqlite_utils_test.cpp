@@ -27,47 +27,42 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    string g_dbDir;
-    sqlite3 *g_db = nullptr;
+string g_testDir;
+string g_dbDir;
+sqlite3 *g_db = nullptr;
 
-    const int MAX_BLOB_READ_SIZE = 5 * 1024 * 1024; // 5M limit
-    const int MAX_TEXT_READ_SIZE = 5 * 1024 * 1024; // 5M limit
-}
+const int MAX_BLOB_READ_SIZE = 5 * 1024 * 1024; // 5M limit
+const int MAX_TEXT_READ_SIZE = 5 * 1024 * 1024; // 5M limit
+} // namespace
 
 class DistributedDBSqliteUtilsTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void DistributedDBSqliteUtilsTest::SetUpTestCase(void)
-{
-    DistributedDBToolsUnitTest::TestDirInit(g_testDir);
-    LOGI("The test db is:%s", g_testDir.c_str());
-    g_dbDir = g_testDir + "/";
+void DistributedDBSqliteUtilsTest::SetUpTestCase(void) {
+  DistributedDBToolsUnitTest::TestDirInit(g_testDir);
+  LOGI("The test db is:%s", g_testDir.c_str());
+  g_dbDir = g_testDir + "/";
 }
 
-void DistributedDBSqliteUtilsTest::TearDownTestCase(void)
-{
+void DistributedDBSqliteUtilsTest::TearDownTestCase(void) {}
+
+void DistributedDBSqliteUtilsTest::SetUp() {
+  DistributedDBToolsUnitTest::PrintTestCaseInfo();
+
+  g_db = NativeSqlite::CreateDataBase(g_dbDir + "test.db");
 }
 
-void DistributedDBSqliteUtilsTest::SetUp()
-{
-    DistributedDBToolsUnitTest::PrintTestCaseInfo();
-
-    g_db = NativeSqlite::CreateDataBase(g_dbDir + "test.db");
-}
-
-void DistributedDBSqliteUtilsTest::TearDown()
-{
-    sqlite3_close_v2(g_db);
-    g_db = nullptr;
-    if (DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir) != 0) {
-        LOGE("rm test db files error.");
-    }
+void DistributedDBSqliteUtilsTest::TearDown() {
+  sqlite3_close_v2(g_db);
+  g_db = nullptr;
+  if (DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir) != 0) {
+    LOGE("rm test db files error.");
+  }
 }
 
 /**
@@ -77,26 +72,29 @@ void DistributedDBSqliteUtilsTest::TearDown()
  * @tc.require:
  * @tc.author: lianhuix
  */
-HWTEST_F(DistributedDBSqliteUtilsTest, GetBlobTest001, TestSize.Level1)
-{
-    NativeSqlite::ExecSql(g_db, "CREATE TABLE IF NOT EXISTS t1 (a INT, b BLOB);");
+HWTEST_F(DistributedDBSqliteUtilsTest, GetBlobTest001, TestSize.Level1) {
+  NativeSqlite::ExecSql(g_db, "CREATE TABLE IF NOT EXISTS t1 (a INT, b BLOB);");
 
-    vector<uint8_t> blob;
-    blob.resize(MAX_BLOB_READ_SIZE + 2); // 2: over limit
-    std::fill(blob.begin(), blob.end(), static_cast<uint8_t>('a'));
+  vector<uint8_t> blob;
+  blob.resize(MAX_BLOB_READ_SIZE + 2); // 2: over limit
+  std::fill(blob.begin(), blob.end(), static_cast<uint8_t>('a'));
 
-    NativeSqlite::ExecSql(g_db, "INSERT INTO t1 VALUES(?, ?)", [&blob](sqlite3_stmt *stmt) {
+  NativeSqlite::ExecSql(
+      g_db, "INSERT INTO t1 VALUES(?, ?)",
+      [&blob](sqlite3_stmt *stmt) {
         (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
         (void)SQLiteUtils::BindBlobToStatement(stmt, 2, blob); // 2: bind index
         return E_OK;
-    }, nullptr);
+      },
+      nullptr);
 
-    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [](sqlite3_stmt *stmt) {
+  NativeSqlite::ExecSql(
+      g_db, "SELECT b FROM t1", nullptr, [](sqlite3_stmt *stmt) {
         Value val;
         EXPECT_EQ(SQLiteUtils::GetColumnBlobValue(stmt, 0, val), E_OK);
         EXPECT_EQ(static_cast<int>(val.size()), MAX_BLOB_READ_SIZE + 1);
         return E_OK;
-    });
+      });
 }
 
 /**
@@ -106,26 +104,29 @@ HWTEST_F(DistributedDBSqliteUtilsTest, GetBlobTest001, TestSize.Level1)
  * @tc.require:
  * @tc.author: lianhuix
  */
-HWTEST_F(DistributedDBSqliteUtilsTest, GetBlobTest002, TestSize.Level1)
-{
-    NativeSqlite::ExecSql(g_db, "CREATE TABLE IF NOT EXISTS t1 (a INT, b BLOB);");
+HWTEST_F(DistributedDBSqliteUtilsTest, GetBlobTest002, TestSize.Level1) {
+  NativeSqlite::ExecSql(g_db, "CREATE TABLE IF NOT EXISTS t1 (a INT, b BLOB);");
 
-    vector<uint8_t> blob;
-    blob.resize(MAX_BLOB_READ_SIZE);
-    std::fill(blob.begin(), blob.end(), static_cast<uint8_t>('a'));
+  vector<uint8_t> blob;
+  blob.resize(MAX_BLOB_READ_SIZE);
+  std::fill(blob.begin(), blob.end(), static_cast<uint8_t>('a'));
 
-    NativeSqlite::ExecSql(g_db, "INSERT INTO t1 VALUES(?, ?)", [&blob](sqlite3_stmt *stmt) {
+  NativeSqlite::ExecSql(
+      g_db, "INSERT INTO t1 VALUES(?, ?)",
+      [&blob](sqlite3_stmt *stmt) {
         (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
         (void)SQLiteUtils::BindBlobToStatement(stmt, 2, blob); // 2: bind index
         return E_OK;
-    }, nullptr);
+      },
+      nullptr);
 
-    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [&blob](sqlite3_stmt *stmt) {
+  NativeSqlite::ExecSql(
+      g_db, "SELECT b FROM t1", nullptr, [&blob](sqlite3_stmt *stmt) {
         Value val;
         EXPECT_EQ(SQLiteUtils::GetColumnBlobValue(stmt, 0, val), E_OK);
         EXPECT_EQ(val, blob);
         return E_OK;
-    });
+      });
 }
 
 /**
@@ -135,25 +136,28 @@ HWTEST_F(DistributedDBSqliteUtilsTest, GetBlobTest002, TestSize.Level1)
  * @tc.require:
  * @tc.author: lianhuix
  */
-HWTEST_F(DistributedDBSqliteUtilsTest, GetBlobTest003, TestSize.Level1)
-{
-    NativeSqlite::ExecSql(g_db, "CREATE TABLE IF NOT EXISTS t1 (a INT, b BLOB);");
+HWTEST_F(DistributedDBSqliteUtilsTest, GetBlobTest003, TestSize.Level1) {
+  NativeSqlite::ExecSql(g_db, "CREATE TABLE IF NOT EXISTS t1 (a INT, b BLOB);");
 
-    vector<uint8_t> blob;
-    blob.resize(0);
+  vector<uint8_t> blob;
+  blob.resize(0);
 
-    NativeSqlite::ExecSql(g_db, "INSERT INTO t1 VALUES(?, ?)", [&blob](sqlite3_stmt *stmt) {
+  NativeSqlite::ExecSql(
+      g_db, "INSERT INTO t1 VALUES(?, ?)",
+      [&blob](sqlite3_stmt *stmt) {
         (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
         (void)SQLiteUtils::BindBlobToStatement(stmt, 2, blob); // 2: bind index
         return E_OK;
-    }, nullptr);
+      },
+      nullptr);
 
-    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [&blob](sqlite3_stmt *stmt) {
+  NativeSqlite::ExecSql(
+      g_db, "SELECT b FROM t1", nullptr, [&blob](sqlite3_stmt *stmt) {
         Value val;
         EXPECT_EQ(SQLiteUtils::GetColumnBlobValue(stmt, 0, val), E_OK);
         EXPECT_EQ(val, blob);
         return E_OK;
-    });
+      });
 }
 
 /**
@@ -163,26 +167,29 @@ HWTEST_F(DistributedDBSqliteUtilsTest, GetBlobTest003, TestSize.Level1)
  * @tc.require:
  * @tc.author: lianhuix
  */
-HWTEST_F(DistributedDBSqliteUtilsTest, GetTextTest001, TestSize.Level1)
-{
-    NativeSqlite::ExecSql(g_db, "CREATE TABLE IF NOT EXISTS t1 (a INT, b TEXT);");
+HWTEST_F(DistributedDBSqliteUtilsTest, GetTextTest001, TestSize.Level1) {
+  NativeSqlite::ExecSql(g_db, "CREATE TABLE IF NOT EXISTS t1 (a INT, b TEXT);");
 
-    std::string text;
-    text.resize(MAX_TEXT_READ_SIZE + 2); // 2: over limit
-    std::fill(text.begin(), text.end(), 'a');
+  std::string text;
+  text.resize(MAX_TEXT_READ_SIZE + 2); // 2: over limit
+  std::fill(text.begin(), text.end(), 'a');
 
-    NativeSqlite::ExecSql(g_db, "INSERT INTO t1 VALUES(?, ?)", [&text](sqlite3_stmt *stmt) {
+  NativeSqlite::ExecSql(
+      g_db, "INSERT INTO t1 VALUES(?, ?)",
+      [&text](sqlite3_stmt *stmt) {
         (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
         (void)SQLiteUtils::BindTextToStatement(stmt, 2, text); // 2: bind index
         return E_OK;
-    }, nullptr);
+      },
+      nullptr);
 
-    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [](sqlite3_stmt *stmt) {
+  NativeSqlite::ExecSql(
+      g_db, "SELECT b FROM t1", nullptr, [](sqlite3_stmt *stmt) {
         std::string val;
         EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 0, val), E_OK);
         EXPECT_EQ(static_cast<int>(val.size()), MAX_TEXT_READ_SIZE + 1);
         return E_OK;
-    });
+      });
 }
 
 /**
@@ -192,26 +199,29 @@ HWTEST_F(DistributedDBSqliteUtilsTest, GetTextTest001, TestSize.Level1)
  * @tc.require:
  * @tc.author: lianhuix
  */
-HWTEST_F(DistributedDBSqliteUtilsTest, GetTextTest002, TestSize.Level1)
-{
-    NativeSqlite::ExecSql(g_db, "CREATE TABLE IF NOT EXISTS t1 (a INT, b TEXT);");
+HWTEST_F(DistributedDBSqliteUtilsTest, GetTextTest002, TestSize.Level1) {
+  NativeSqlite::ExecSql(g_db, "CREATE TABLE IF NOT EXISTS t1 (a INT, b TEXT);");
 
-    std::string text;
-    text.resize(MAX_TEXT_READ_SIZE);
-    std::fill(text.begin(), text.end(), 'a');
+  std::string text;
+  text.resize(MAX_TEXT_READ_SIZE);
+  std::fill(text.begin(), text.end(), 'a');
 
-    NativeSqlite::ExecSql(g_db, "INSERT INTO t1 VALUES(?, ?)", [&text](sqlite3_stmt *stmt) {
+  NativeSqlite::ExecSql(
+      g_db, "INSERT INTO t1 VALUES(?, ?)",
+      [&text](sqlite3_stmt *stmt) {
         (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
         (void)SQLiteUtils::BindTextToStatement(stmt, 2, text); // 2: bind index
         return E_OK;
-    }, nullptr);
+      },
+      nullptr);
 
-    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [&text](sqlite3_stmt *stmt) {
+  NativeSqlite::ExecSql(
+      g_db, "SELECT b FROM t1", nullptr, [&text](sqlite3_stmt *stmt) {
         std::string val;
         EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 0, val), E_OK);
         EXPECT_EQ(val, text);
         return E_OK;
-    });
+      });
 }
 
 /**
@@ -221,25 +231,28 @@ HWTEST_F(DistributedDBSqliteUtilsTest, GetTextTest002, TestSize.Level1)
  * @tc.require:
  * @tc.author: lianhuix
  */
-HWTEST_F(DistributedDBSqliteUtilsTest, GetTextTest003, TestSize.Level1)
-{
-    NativeSqlite::ExecSql(g_db, "CREATE TABLE IF NOT EXISTS t1 (a INT, b TEXT);");
+HWTEST_F(DistributedDBSqliteUtilsTest, GetTextTest003, TestSize.Level1) {
+  NativeSqlite::ExecSql(g_db, "CREATE TABLE IF NOT EXISTS t1 (a INT, b TEXT);");
 
-    std::string text;
-    text.resize(0);
+  std::string text;
+  text.resize(0);
 
-    NativeSqlite::ExecSql(g_db, "INSERT INTO t1 VALUES(?, ?)", [&text](sqlite3_stmt *stmt) {
+  NativeSqlite::ExecSql(
+      g_db, "INSERT INTO t1 VALUES(?, ?)",
+      [&text](sqlite3_stmt *stmt) {
         (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
         (void)SQLiteUtils::BindTextToStatement(stmt, 2, text); // 2: bind index
         return E_OK;
-    }, nullptr);
+      },
+      nullptr);
 
-    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [&text](sqlite3_stmt *stmt) {
+  NativeSqlite::ExecSql(
+      g_db, "SELECT b FROM t1", nullptr, [&text](sqlite3_stmt *stmt) {
         std::string val;
         EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 0, val), E_OK);
         EXPECT_EQ(val, text);
         return E_OK;
-    });
+      });
 }
 
 /**
@@ -249,17 +262,15 @@ HWTEST_F(DistributedDBSqliteUtilsTest, GetTextTest003, TestSize.Level1)
  * @tc.require:
  * @tc.author: zhangqiquan
  */
-HWTEST_F(DistributedDBSqliteUtilsTest, KVLogUpgrade001, TestSize.Level0)
-{
-    const std::string tableName = "naturalbase_kv_aux_sync_data_log";
-    const std::string primaryKey = "PRIMARY KEY(userid, hash_key)";
-    std::string createTableSql = "CREATE TABLE IF NOT EXISTS " + tableName + "(" \
-        "userid    TEXT NOT NULL," + \
-        "hash_key  BLOB NOT NULL," + \
-        "cloud_gid TEXT," + \
-        "version   TEXT," + \
-        primaryKey + ");";
-    int errCode = SQLiteUtils::ExecuteRawSQL(g_db, createTableSql);
-    ASSERT_EQ(errCode, E_OK);
-    EXPECT_EQ(SqliteLogTableManager::CreateKvSyncLogTable(g_db), E_OK);
+HWTEST_F(DistributedDBSqliteUtilsTest, KVLogUpgrade001, TestSize.Level0) {
+  const std::string tableName = "naturalbase_kv_aux_sync_data_log";
+  const std::string primaryKey = "PRIMARY KEY(userid, hash_key)";
+  std::string createTableSql = "CREATE TABLE IF NOT EXISTS " + tableName +
+                               "("
+                               "userid    TEXT NOT NULL," +
+                               "hash_key  BLOB NOT NULL," + "cloud_gid TEXT," +
+                               "version   TEXT," + primaryKey + ");";
+  int errCode = SQLiteUtils::ExecuteRawSQL(g_db, createTableSql);
+  ASSERT_EQ(errCode, E_OK);
+  EXPECT_EQ(SqliteLogTableManager::CreateKvSyncLogTable(g_db), E_OK);
 }

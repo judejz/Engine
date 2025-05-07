@@ -36,93 +36,92 @@ SwitchEventInputSubscribeManager::SwitchEventInputSubscribeManager() {}
 SwitchEventInputSubscribeManager::~SwitchEventInputSubscribeManager() {}
 
 int32_t SwitchEventInputSubscribeManager::SubscribeSwitchEvent(
-    std::function<void(std::shared_ptr<SwitchEvent>)> callback)
-{
-    CALL_INFO_TRACE;
-    CHKPR(callback, INVALID_SUBSCRIBE_ID);
+    std::function<void(std::shared_ptr<SwitchEvent>)> callback) {
+  CALL_INFO_TRACE;
+  CHKPR(callback, INVALID_SUBSCRIBE_ID);
 
-    std::lock_guard<std::mutex> guard(mtx_);
-    if (!MMIEventHdl.InitClient()) {
-        MMI_HILOGE("Client init failed");
-        return INVALID_SUBSCRIBE_ID;
-    }
-    if (SwitchEventInputSubscribeManager::subscribeManagerId_ >= INT_MAX) {
-        MMI_HILOGE("The subscribeId has reached the upper limit, cannot continue the subscription");
-        return INVALID_SUBSCRIBE_ID;
-    }
-    int32_t subscribeId = SwitchEventInputSubscribeManager::subscribeManagerId_;
-    ++SwitchEventInputSubscribeManager::subscribeManagerId_;
-    subscribeInfos_[subscribeId] = callback;
-    MMIEventHdl.SubscribeSwitchEvent(subscribeId);
-    MMI_HILOGI("subscribeId:%{public}d,", subscribeId);
+  std::lock_guard<std::mutex> guard(mtx_);
+  if (!MMIEventHdl.InitClient()) {
+    MMI_HILOGE("Client init failed");
+    return INVALID_SUBSCRIBE_ID;
+  }
+  if (SwitchEventInputSubscribeManager::subscribeManagerId_ >= INT_MAX) {
+    MMI_HILOGE("The subscribeId has reached the upper limit, cannot continue "
+               "the subscription");
+    return INVALID_SUBSCRIBE_ID;
+  }
+  int32_t subscribeId = SwitchEventInputSubscribeManager::subscribeManagerId_;
+  ++SwitchEventInputSubscribeManager::subscribeManagerId_;
+  subscribeInfos_[subscribeId] = callback;
+  MMIEventHdl.SubscribeSwitchEvent(subscribeId);
+  MMI_HILOGI("subscribeId:%{public}d,", subscribeId);
 
-    return subscribeId;
+  return subscribeId;
 }
 
-int32_t SwitchEventInputSubscribeManager::UnsubscribeSwitchEvent(int32_t subscribeId)
-{
-    CALL_INFO_TRACE;
-    if (subscribeId < 0) {
-        MMI_HILOGE("The subscribe id is less than 0");
-        return RET_ERR;
-    }
-
-    std::lock_guard<std::mutex> guard(mtx_);
-    if (!MMIEventHdl.InitClient()) {
-        MMI_HILOGE("Client init failed");
-        return INVALID_SUBSCRIBE_ID;
-    }
-    if (subscribeInfos_.empty()) {
-        MMI_HILOGE("The subscribeInfos is empty");
-        return RET_ERR;
-    }
-
-    auto it = subscribeInfos_.find(subscribeId);
-    if (it != subscribeInfos_.end()) {
-        if (MMIEventHdl.UnsubscribeSwitchEvent(subscribeId) != RET_OK) {
-            MMI_HILOGE("Leave, unsubscribe switch event failed");
-            return RET_ERR;
-        }
-        subscribeInfos_.erase(it);
-        return RET_OK;
-    }
-
+int32_t
+SwitchEventInputSubscribeManager::UnsubscribeSwitchEvent(int32_t subscribeId) {
+  CALL_INFO_TRACE;
+  if (subscribeId < 0) {
+    MMI_HILOGE("The subscribe id is less than 0");
     return RET_ERR;
-}
+  }
 
-int32_t SwitchEventInputSubscribeManager::OnSubscribeSwitchEventCallback(std::shared_ptr<SwitchEvent> event,
-    int32_t subscribeId)
-{
-    CHK_PID_AND_TID();
-    CHKPR(event, ERROR_NULL_POINTER);
-    if (subscribeId < 0) {
-        MMI_HILOGE("Leave, the subscribe id is less than 0");
-        return RET_ERR;
+  std::lock_guard<std::mutex> guard(mtx_);
+  if (!MMIEventHdl.InitClient()) {
+    MMI_HILOGE("Client init failed");
+    return INVALID_SUBSCRIBE_ID;
+  }
+  if (subscribeInfos_.empty()) {
+    MMI_HILOGE("The subscribeInfos is empty");
+    return RET_ERR;
+  }
+
+  auto it = subscribeInfos_.find(subscribeId);
+  if (it != subscribeInfos_.end()) {
+    if (MMIEventHdl.UnsubscribeSwitchEvent(subscribeId) != RET_OK) {
+      MMI_HILOGE("Leave, unsubscribe switch event failed");
+      return RET_ERR;
     }
-    std::function<void(std::shared_ptr<SwitchEvent>)> callback = nullptr;
-    std::lock_guard<std::mutex> guard(mtx_);
-    auto it = subscribeInfos_.find(subscribeId);
-    if (it != subscribeInfos_.end()) {
-        callback = it->second;
-    }
-    CHKPR(callback, ERROR_NULL_POINTER);
-    callback(event);
-    MMI_HILOGI("Switch event id:%{public}d switchValue:%{public}d", subscribeId, event->GetSwitchValue());
+    subscribeInfos_.erase(it);
     return RET_OK;
+  }
+
+  return RET_ERR;
 }
 
-void SwitchEventInputSubscribeManager::OnConnected()
-{
-    CALL_DEBUG_ENTER;
-    if (subscribeInfos_.empty()) {
-        MMI_HILOGD("Leave, subscribeInfos_ is empty");
-        return;
+int32_t SwitchEventInputSubscribeManager::OnSubscribeSwitchEventCallback(
+    std::shared_ptr<SwitchEvent> event, int32_t subscribeId) {
+  CHK_PID_AND_TID();
+  CHKPR(event, ERROR_NULL_POINTER);
+  if (subscribeId < 0) {
+    MMI_HILOGE("Leave, the subscribe id is less than 0");
+    return RET_ERR;
+  }
+  std::function<void(std::shared_ptr<SwitchEvent>)> callback = nullptr;
+  std::lock_guard<std::mutex> guard(mtx_);
+  auto it = subscribeInfos_.find(subscribeId);
+  if (it != subscribeInfos_.end()) {
+    callback = it->second;
+  }
+  CHKPR(callback, ERROR_NULL_POINTER);
+  callback(event);
+  MMI_HILOGI("Switch event id:%{public}d switchValue:%{public}d", subscribeId,
+             event->GetSwitchValue());
+  return RET_OK;
+}
+
+void SwitchEventInputSubscribeManager::OnConnected() {
+  CALL_DEBUG_ENTER;
+  if (subscribeInfos_.empty()) {
+    MMI_HILOGD("Leave, subscribeInfos_ is empty");
+    return;
+  }
+  for (auto it = subscribeInfos_.begin(); it != subscribeInfos_.end(); ++it) {
+    if (MMIEventHdl.SubscribeSwitchEvent(it->first) != RET_OK) {
+      MMI_HILOGE("Subscribe switch event failed");
     }
-    for (auto it = subscribeInfos_.begin(); it != subscribeInfos_.end(); ++it) {
-        if (MMIEventHdl.SubscribeSwitchEvent(it->first) != RET_OK) {
-            MMI_HILOGE("Subscribe switch event failed");
-        }
-    }
+  }
 }
 } // namespace MMI
 } // namespace OHOS

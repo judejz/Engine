@@ -16,54 +16,56 @@
 #define HISTREAMER_PLUGIN_TYPE_INFO_EXT_H
 
 #include <cstring>
-#include <string_view>
 #include <memory>
+#include <string>
+#include <string_view>
 #include <typeinfo>
-#include<string>
 
 namespace OHOS {
 namespace Media {
 namespace Plugin {
 #ifndef HST_ANY_WITH_NO_RTTI
 /**
- * This function is used to compare two type_info. Besides the basic compare using operator == of type_info,
- * we also consider types with the same names are the same types.
+ * This function is used to compare two type_info. Besides the basic compare
+ * using operator == of type_info, we also consider types with the same names
+ * are the same types.
  * @param t1 type
  * @param t2 type
  * @return true if t1 and t2 are the same type. otherwise, false.
  */
-inline bool IsSameType(const std::type_info& t1, const std::type_info& t2) noexcept
-{
-    if (t1 == t2) {
-        return true;
-    }
-    auto t1Length = strlen(t1.name());
-    if (t1Length == strlen(t2.name()) && strncmp(t1.name(), t2.name(), t1Length) == 0) {
-        return true;
-    }
-    return false;
+inline bool IsSameType(const std::type_info &t1,
+                       const std::type_info &t2) noexcept {
+  if (t1 == t2) {
+    return true;
+  }
+  auto t1Length = strlen(t1.name());
+  if (t1Length == strlen(t2.name()) &&
+      strncmp(t1.name(), t2.name(), t1Length) == 0) {
+    return true;
+  }
+  return false;
 }
 #else
-inline bool IsSameType(std::string_view t1, std::string_view t2) noexcept
-{
-    return std::string(t1) == std::string(t2);
+inline bool IsSameType(std::string_view t1, std::string_view t2) noexcept {
+  return std::string(t1) == std::string(t2);
 }
 #endif
 
 /**
- * This function is used to reinterpret cast one shared_ptr into another shared_ptr.
+ * This function is used to reinterpret cast one shared_ptr into another
+ * shared_ptr.
  * @tparam T type
  * @tparam U type
  * @param ptr pointer
  * @return cast result
  */
-template<typename T, typename U>
-inline std::shared_ptr<T> ReinterpretPointerCast(const std::shared_ptr<U>& ptr) noexcept
-{
-    return std::shared_ptr<T>(ptr, reinterpret_cast<T*>(ptr.get()));
+template <typename T, typename U>
+inline std::shared_ptr<T>
+ReinterpretPointerCast(const std::shared_ptr<U> &ptr) noexcept {
+  return std::shared_ptr<T>(ptr, reinterpret_cast<T *>(ptr.get()));
 }
-} // Plugin
-} // Media
-} // OHOS
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 
 #endif // HISTREAMER_PLUGIN_TYPE_INFO_EXT_H

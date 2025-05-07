@@ -127,10 +127,10 @@ void JSNavDestinationContext::GetNavDestinationId(const JSCallbackInfo& info)
 void JSNavDestinationContext::JSBind(BindingTarget target)
 {
     JSClass<JSNavDestinationContext>::Declare("NavDestinationContext");
-    JSClass<JSNavDestinationContext>::CustomProperty("pathInfo", &JSNavDestinationContext::GetPathInfo,
-        &JSNavDestinationContext::SetPathInfo);
-    JSClass<JSNavDestinationContext>::CustomProperty("pathStack", &JSNavDestinationContext::GetPathStack,
-        &JSNavDestinationContext::SetPathStack);
+    JSClass<JSNavDestinationContext>::CustomProperty(
+        "pathInfo", &JSNavDestinationContext::GetPathInfo, &JSNavDestinationContext::SetPathInfo);
+    JSClass<JSNavDestinationContext>::CustomProperty(
+        "pathStack", &JSNavDestinationContext::GetPathStack, &JSNavDestinationContext::SetPathStack);
     JSClass<JSNavDestinationContext>::CustomProperty("navDestinationId", &JSNavDestinationContext::GetNavDestinationId,
         &JSNavDestinationContext::SetNavDestinationId);
     JSClass<JSNavDestinationContext>::CustomMethod("getConfigInRouteMap", &JSNavDestinationContext::GetRouteInfo);

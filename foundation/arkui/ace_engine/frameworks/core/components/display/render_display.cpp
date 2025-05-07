@@ -112,10 +112,10 @@ void RenderDisplay::GetOpacityCallbacks()
 
 void RenderDisplay::Dump()
 {
-    DumpLog::GetInstance().AddDesc(
-        std::string("Display: ")
-            .append(visible_ == VisibleType::VISIBLE ? "visible"
-                                                        : visible_ == VisibleType::INVISIBLE ? "invisible" : "gone"));
+    DumpLog::GetInstance().AddDesc(std::string("Display: ")
+                                       .append(visible_ == VisibleType::VISIBLE     ? "visible"
+                                               : visible_ == VisibleType::INVISIBLE ? "invisible"
+                                                                                    : "gone"));
     DumpLog::GetInstance().AddDesc(std::string("Opacity: ").append(std::to_string(animatableOpacity_.GetValue())));
 }
 

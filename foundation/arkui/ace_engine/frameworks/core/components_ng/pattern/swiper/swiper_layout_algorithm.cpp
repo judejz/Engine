@@ -233,11 +233,10 @@ void SwiperLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
         int32_t startIndex = std::min(GetLoopIndex(itemPositionInAnimation_.begin()->first), realTotalCount_ - 1);
         int32_t endIndex = std::min(GetLoopIndex(itemPositionInAnimation_.rbegin()->first), realTotalCount_ - 1);
         while (startIndex + 1 < realTotalCount_ &&
-            itemPositionInAnimation_.find(startIndex + 1) != itemPositionInAnimation_.end()) {
+               itemPositionInAnimation_.find(startIndex + 1) != itemPositionInAnimation_.end()) {
             startIndex++;
         }
-        while (endIndex - 1 >= 0 &&
-            itemPositionInAnimation_.find(endIndex - 1) != itemPositionInAnimation_.end()) {
+        while (endIndex - 1 >= 0 && itemPositionInAnimation_.find(endIndex - 1) != itemPositionInAnimation_.end()) {
             endIndex--;
         }
         CheckCachedItem(endIndex, startIndex, layoutWrapper);
@@ -355,8 +354,8 @@ void SwiperLayoutAlgorithm::MeasureTabsCustomAnimation(LayoutWrapper* layoutWrap
     }
 }
 
-void SwiperLayoutAlgorithm::MeasureSwiperCustomAnimation(LayoutWrapper* layoutWrapper,
-    const LayoutConstraintF& layoutConstraint)
+void SwiperLayoutAlgorithm::MeasureSwiperCustomAnimation(
+    LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint)
 {
     std::set<int32_t> measureIndexSet;
     for (const auto& pos : itemPosition_) {
@@ -685,8 +684,7 @@ float SwiperLayoutAlgorithm::GetChildMainAxisSize(
     CHECK_NULL_RETURN(childProperty, mainAxisSize);
     auto visibilityValue = childProperty->GetVisibilityValue(VisibleType::VISIBLE);
     if (visibilityValue == VisibleType::INVISIBLE || visibilityValue == VisibleType::GONE) {
-        mainAxisSize = (contentMainSize_ - nextMargin_ - prevMargin_ - (displayCount - 1) * spaceWidth_)
-            / displayCount;
+        mainAxisSize = (contentMainSize_ - nextMargin_ - prevMargin_ - (displayCount - 1) * spaceWidth_) / displayCount;
     }
 
     return mainAxisSize;
@@ -731,8 +729,8 @@ void SwiperLayoutAlgorithm::LayoutForward(LayoutWrapper* layoutWrapper, const La
             endMainPos = targetIsSameWithStartFlag_ ? endMainPos_ : currentStartPos + contentMainSize_;
             targetIndex_.reset();
         }
-    } while (LessNotEqual(currentEndPos, endMainPos + marginValue)
-        || (targetIndex_ && currentIndex < targetIndex_.value()));
+    } while (
+        LessNotEqual(currentEndPos, endMainPos + marginValue) || (targetIndex_ && currentIndex < targetIndex_.value()));
 
     if (overScrollFeature_ && canOverScroll_) {
         return;
@@ -784,7 +782,7 @@ void SwiperLayoutAlgorithm::SetInactive(
             continue;
         }
         if (LessOrEqual(
-            pos->second.endPos, prevMargin_ != 0.0f ? startMainPos - prevMargin_ - spaceWidth_ : startMainPos) ||
+                pos->second.endPos, prevMargin_ != 0.0f ? startMainPos - prevMargin_ - spaceWidth_ : startMainPos) ||
             GreatOrEqual(
                 pos->second.startPos, nextMargin_ != 0.0f ? endMainPos + nextMargin_ + spaceWidth_ : endMainPos)) {
             removeIndexes.emplace_back(pos->first);
@@ -939,9 +937,8 @@ void SwiperLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     CaptureLayout(layoutWrapper);
 }
 
-void SwiperLayoutAlgorithm::LayoutSwiperIndicator(
-    LayoutWrapper* layoutWrapper, const RefPtr<SwiperLayoutProperty>& swiperLayoutProperty,
-    const PaddingPropertyF& padding)
+void SwiperLayoutAlgorithm::LayoutSwiperIndicator(LayoutWrapper* layoutWrapper,
+    const RefPtr<SwiperLayoutProperty>& swiperLayoutProperty, const PaddingPropertyF& padding)
 {
     auto hostNode = layoutWrapper->GetHostNode();
     CHECK_NULL_VOID(hostNode);
@@ -973,8 +970,8 @@ void SwiperLayoutAlgorithm::LayoutSwiperIndicator(
     }
 }
 
-void SwiperLayoutAlgorithm::LayoutItem(LayoutWrapper* layoutWrapper, Axis axis, OffsetF offset,
-    std::pair<int32_t, SwiperItemInfo> pos)
+void SwiperLayoutAlgorithm::LayoutItem(
+    LayoutWrapper* layoutWrapper, Axis axis, OffsetF offset, std::pair<int32_t, SwiperItemInfo> pos)
 {
     pos.second.startPos += ignoreBlankOffset_;
     pos.second.endPos += ignoreBlankOffset_;
@@ -1301,7 +1298,8 @@ void SwiperLayoutAlgorithm::ArrowLayout(
                 static_cast<float>(theme->GetIndicatorDotItemSpace().ConvertToPx()) * (itemCount - 1);
             auto indicatorWidth = indicatorPadding + allPointDiameterSum + allPointSpaceSum + indicatorPadding;
             normalArrowMargin = ((axis == Axis::HORIZONTAL ? indicatorFrameSize.Width() : indicatorFrameSize.Height()) -
-                                    indicatorWidth) * 0.5f;
+                                    indicatorWidth) *
+                                0.5f;
         }
     }
     auto isLeftArrow = arrowWrapper->GetHostTag() == V2::SWIPER_LEFT_ARROW_ETS_TAG;
@@ -1331,7 +1329,7 @@ void SwiperLayoutAlgorithm::ArrowLayout(
             arrowOffset.SetX(padding.left.value_or(0.0f));
         }
         if (GreatOrEqual(
-            arrowOffset.GetX() + arrowFrameSize.Width(), swiperFrameSize.Width() - padding.right.value_or(0.0f))) {
+                arrowOffset.GetX() + arrowFrameSize.Width(), swiperFrameSize.Width() - padding.right.value_or(0.0f))) {
             arrowOffset.SetX(swiperFrameSize.Width() - arrowFrameSize.Width() - padding.right.value_or(0.0f));
         }
         arrowOffset.SetY(indicatorFrameRect.Top() + (indicatorFrameSize.Height() - arrowFrameSize.Height()) * 0.5f);
@@ -1367,7 +1365,7 @@ void SwiperLayoutAlgorithm::ArrowLayout(
             arrowOffset.SetY(padding.top.value_or(0.0f));
         }
         if (GreatOrEqual(arrowOffset.GetY() + arrowFrameSize.Height(),
-            swiperFrameSize.Height() - padding.bottom.value_or(0.0f))) {
+                swiperFrameSize.Height() - padding.bottom.value_or(0.0f))) {
             arrowOffset.SetY(swiperFrameSize.Height() - arrowFrameSize.Height() - padding.bottom.value_or(0.0f));
         }
     } else {
@@ -1453,14 +1451,14 @@ void SwiperLayoutAlgorithm::CheckCachedItem(int32_t startIndex, int32_t endIndex
             endIndex = endIndex < totalItemCount_ ? endIndex + 1 : endIndex;
         }
         if (startIndex >= 0) {
-            if (activeItems_.find(startIndex) == activeItems_.end()
-                && layoutWrapper->GetChildByIndex(startIndex, true) == nullptr) {
+            if (activeItems_.find(startIndex) == activeItems_.end() &&
+                layoutWrapper->GetChildByIndex(startIndex, true) == nullptr) {
                 cachedItems_.insert(startIndex);
             }
         }
         if (endIndex < totalItemCount_) {
-            if (activeItems_.find(endIndex) == activeItems_.end()
-                && layoutWrapper->GetChildByIndex(endIndex, true) == nullptr) {
+            if (activeItems_.find(endIndex) == activeItems_.end() &&
+                layoutWrapper->GetChildByIndex(endIndex, true) == nullptr) {
                 cachedItems_.insert(endIndex);
             }
         }

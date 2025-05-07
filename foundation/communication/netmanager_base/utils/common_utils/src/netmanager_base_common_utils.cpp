@@ -19,20 +19,20 @@
 #include <arpa/inet.h>
 #include <cstddef>
 #include <cstdlib>
+#include <fstream>
 #include <future>
 #include <netinet/in.h>
+#include <numeric>
+#include <random>
 #include <regex>
-#include <sstream>
 #include <set>
+#include <sstream>
 #include <string>
 #include <sys/socket.h>
 #include <sys/wait.h>
 #include <type_traits>
 #include <unistd.h>
 #include <vector>
-#include <numeric>
-#include <fstream>
-#include <random>
 
 #include "net_manager_constants.h"
 #include "net_mgr_log_wrapper.h"
@@ -539,7 +539,7 @@ int32_t ForkExecParentProcess(const int32_t *pipeFd, int32_t count, pid_t childP
         auto ret = waitpid(childPid, nullptr, 0);
         NETMGR_LOG_I("waitpid %{public}d done", childPid);
         return ret;
-        });
+    });
     const int32_t waitTime = 10;
     if (waitHandle.wait_for(std::chrono::seconds(waitTime)) != std::future_status::ready) {
         NETMGR_LOG_E("waitpid[%{public}d] timeout", childPid);
@@ -583,7 +583,8 @@ bool IsValidDomain(const std::string &domain)
     }
 
     std::string pattern = HOST_DOMAIN_PATTERN_HEADER;
-    pattern = std::accumulate(HOST_DOMAIN_TLDS.begin(), HOST_DOMAIN_TLDS.end(), pattern,
+    pattern = std::accumulate(
+        HOST_DOMAIN_TLDS.begin(), HOST_DOMAIN_TLDS.end(), pattern,
         [](const std::string &pattern, const std::string &tlds) { return pattern + tlds + TLDS_SPLIT_SYMBOL; });
     pattern = pattern.replace(pattern.size() - 1, 1, "") + HOST_DOMAIN_PATTERN_TAIL;
     std::regex reg(pattern);
@@ -616,8 +617,8 @@ bool WriteFile(const std::string &filePath, const std::string &fileContent)
 {
     std::ofstream file(filePath, std::ios::out | std::ios::trunc);
     if (!file.is_open()) {
-        NETMGR_LOG_E("write file=%{public}s fstream failed. err %{public}d %{public}s",
-            filePath.c_str(), errno, strerror(errno));
+        NETMGR_LOG_E("write file=%{public}s fstream failed. err %{public}d %{public}s", filePath.c_str(), errno,
+                     strerror(errno));
         return false;
     }
     file << fileContent;

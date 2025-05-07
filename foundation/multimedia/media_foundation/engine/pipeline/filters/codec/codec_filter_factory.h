@@ -24,8 +24,9 @@ namespace Media {
 namespace Pipeline {
 class CodecFilterBase;
 enum class FilterCodecMode : uint32_t;
-std::shared_ptr<CodecFilterBase> CreateCodecFilter(const std::string& name, FilterCodecMode type);
-} // Pipeline
-} // Media
-} // OHOS
+std::shared_ptr<CodecFilterBase> CreateCodecFilter(const std::string &name,
+                                                   FilterCodecMode type);
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PIPELINE_FILTER_CODEC_FILTER_FACTORY_H

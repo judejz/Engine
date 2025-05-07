@@ -14,9 +14,12 @@
  */
 
 #include "font_fuzzer.h"
+
 #include <cstddef>
 #include <cstdint>
+
 #include "get_object.h"
+
 #include "text/font.h"
 
 namespace OHOS {
@@ -135,11 +138,11 @@ bool FontFuzzTest004(const uint8_t* data, size_t size)
     }
     font.GetWidths(glyphs, count, widths);
     if (glyphs != nullptr) {
-        delete [] glyphs;
+        delete[] glyphs;
         glyphs = nullptr;
     }
     if (widths != nullptr) {
-        delete [] widths;
+        delete[] widths;
         widths = nullptr;
     }
     return true;
@@ -172,15 +175,15 @@ bool FontFuzzTest005(const uint8_t* data, size_t size)
     }
     font.GetWidths(glyphs, count, widths, bounds);
     if (glyphs != nullptr) {
-        delete [] glyphs;
+        delete[] glyphs;
         glyphs = nullptr;
     }
     if (widths != nullptr) {
-        delete [] widths;
+        delete[] widths;
         widths = nullptr;
     }
     if (bounds != nullptr) {
-        delete [] bounds;
+        delete[] bounds;
         bounds = nullptr;
     }
     return true;
@@ -210,11 +213,11 @@ bool FontFuzzTest006(const uint8_t* data, size_t size)
     font.TextToGlyphs(text, count, TextEncoding::UTF8, glyphs, count);
     font.UnicharToGlyph(count);
     if (text != nullptr) {
-        delete [] text;
+        delete[] text;
         text = nullptr;
     }
     if (glyphs != nullptr) {
-        delete [] glyphs;
+        delete[] glyphs;
         glyphs = nullptr;
     }
     return true;
@@ -239,7 +242,7 @@ bool FontFuzzTest007(const uint8_t* data, size_t size)
     text[count - 1] = '\0';
     font.CountText(text, count, TextEncoding::UTF8);
     if (text != nullptr) {
-        delete [] text;
+        delete[] text;
         text = nullptr;
     }
     return true;
@@ -269,7 +272,7 @@ bool FontFuzzTest008(const uint8_t* data, size_t size)
     RectF rect(GetObject<scalar>(), GetObject<scalar>(), GetObject<scalar>(), GetObject<scalar>());
     font.MeasureText(text, count, static_cast<TextEncoding>(textEncoding % TEXTENCODING_SIZE), &rect);
     if (text != nullptr) {
-        delete [] text;
+        delete[] text;
         text = nullptr;
     }
     return true;

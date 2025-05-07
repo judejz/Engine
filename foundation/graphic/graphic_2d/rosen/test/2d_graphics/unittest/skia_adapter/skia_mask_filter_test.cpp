@@ -14,8 +14,10 @@
  */
 
 #include <cstddef>
+
 #include "gtest/gtest.h"
 #include "skia_adapter/skia_mask_filter.h"
+
 #include "effect/mask_filter.h"
 
 using namespace testing;

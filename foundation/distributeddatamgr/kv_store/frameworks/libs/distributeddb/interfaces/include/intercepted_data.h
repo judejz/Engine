@@ -16,34 +16,36 @@
 #ifndef INTERCEPTED_DATA_H
 #define INTERCEPTED_DATA_H
 
-#include <vector>
 #include "store_types.h"
 #include "types_export.h"
+#include <vector>
 
 namespace DistributedDB {
 struct KVEntry {
-    const Key &key;
-    const Value &value;
+  const Key &key;
+  const Value &value;
 };
 
 class InterceptedData {
 public:
-    InterceptedData() {}
-    DB_API virtual ~InterceptedData() {}
+  InterceptedData() {}
+  DB_API virtual ~InterceptedData() {}
 
-    // Interface for getting the intercepted entries.
-    DB_API virtual std::vector<KVEntry> GetEntries() = 0;
+  // Interface for getting the intercepted entries.
+  DB_API virtual std::vector<KVEntry> GetEntries() = 0;
 
-    // Interface for modifying key. Index is the index of GetEntries().
-    DB_API virtual DBStatus ModifyKey(size_t index, const Key &newKey) = 0;
+  // Interface for modifying key. Index is the index of GetEntries().
+  DB_API virtual DBStatus ModifyKey(size_t index, const Key &newKey) = 0;
 
-    // Interface for modifying value. Index is the index of GetEntries().
-    DB_API virtual DBStatus ModifyValue(size_t index, const Value &newValue) = 0;
+  // Interface for modifying value. Index is the index of GetEntries().
+  DB_API virtual DBStatus ModifyValue(size_t index, const Value &newValue) = 0;
 };
 
-// The callback function works on the send data from device "sourceID" to device "targetID".
-using PushDataInterceptor = std::function<int(InterceptedData &data, const std::string &sourceID,
-    const std::string &targetID)>;
+// The callback function works on the send data from device "sourceID" to device
+// "targetID".
+using PushDataInterceptor =
+    std::function<int(InterceptedData &data, const std::string &sourceID,
+                      const std::string &targetID)>;
 using DataInterceptor = PushDataInterceptor;
 } // namespace DistributedDB
 #endif // INTERCEPTED_DATA_H

@@ -138,6 +138,7 @@ public:
             ParsePattern(themeConstants, theme);
             return theme;
         }
+
     private:
         void ParseCardTheme(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<CalendarTheme>& theme) const
         {
@@ -149,10 +150,8 @@ public:
             // Card theme
             theme->cardCalendarTheme_.focusedAreaBackgroundColor =
                 pattern->GetAttr<Color>("card_area_bg_color_focused", Color::BLUE);
-            theme->cardCalendarTheme_.dayColor =
-                pattern->GetAttr<Color>("card_day_color", DEFAULT_DAY_COLOR);
-            theme->cardCalendarTheme_.weekColor =
-                pattern->GetAttr<Color>("card_week_color", Color::BLACK);
+            theme->cardCalendarTheme_.dayColor = pattern->GetAttr<Color>("card_day_color", DEFAULT_DAY_COLOR);
+            theme->cardCalendarTheme_.weekColor = pattern->GetAttr<Color>("card_week_color", Color::BLACK);
             theme->cardCalendarTheme_.nonCurrentMonthDayColor =
                 pattern->GetAttr<Color>("card_uncurrent_month_day_color", DEFAULT_NON_CURRENT_MONTH_DAY_COLOR);
             theme->cardCalendarTheme_.weekendDayColor =
@@ -161,16 +160,11 @@ public:
                 pattern->GetAttr<Color>("card_weekend_lunar_color", DEFAULT_WEEKEND_LUNAR_COLOR);
             theme->cardCalendarTheme_.nonCurrentMonthLunarColor =
                 pattern->GetAttr<Color>("card_uncurrent_month_lunar_color", DEFAULT_NON_CURRENT_MONTH_LUNAR_COLOR);
-            theme->cardCalendarTheme_.todayColor =
-                pattern->GetAttr<Color>("card_today_color", Color::WHITE);
-            theme->cardCalendarTheme_.todayLunarColor =
-                pattern->GetAttr<Color>("card_today_lunar_color", Color::WHITE);
-            theme->cardCalendarTheme_.lunarColor =
-                pattern->GetAttr<Color>("card_lunar_color", DEFAULT_LUNAR_COLOR);
-            theme->cardCalendarTheme_.markLunarColor =
-                pattern->GetAttr<Color>("card_mark_lunar_color", Color::BLUE);
-            theme->cardCalendarTheme_.titleTextColor =
-                pattern->GetAttr<Color>("card_title_text_color", Color::BLACK);
+            theme->cardCalendarTheme_.todayColor = pattern->GetAttr<Color>("card_today_color", Color::WHITE);
+            theme->cardCalendarTheme_.todayLunarColor = pattern->GetAttr<Color>("card_today_lunar_color", Color::WHITE);
+            theme->cardCalendarTheme_.lunarColor = pattern->GetAttr<Color>("card_lunar_color", DEFAULT_LUNAR_COLOR);
+            theme->cardCalendarTheme_.markLunarColor = pattern->GetAttr<Color>("card_mark_lunar_color", Color::BLUE);
+            theme->cardCalendarTheme_.titleTextColor = pattern->GetAttr<Color>("card_title_text_color", Color::BLACK);
             theme->cardCalendarTheme_.clickEffectColor =
                 pattern->GetAttr<Color>("card_switch_button_bg_color_clicked", Color::TRANSPARENT);
         }
@@ -183,10 +177,8 @@ public:
                 return;
             }
             // Normal theme
-            theme->calendarTheme_.dayColor =
-                pattern->GetAttr<Color>(CALENDAR_DAY_COLOR, DEFAULT_CALENDAR_DAY_COLOR);
-            theme->calendarTheme_.weekColor =
-                pattern->GetAttr<Color>(CALENDAR_WEEK_COLOR, DEFAULT_CALENDAR_WEEK_COLOR);
+            theme->calendarTheme_.dayColor = pattern->GetAttr<Color>(CALENDAR_DAY_COLOR, DEFAULT_CALENDAR_DAY_COLOR);
+            theme->calendarTheme_.weekColor = pattern->GetAttr<Color>(CALENDAR_WEEK_COLOR, DEFAULT_CALENDAR_WEEK_COLOR);
             theme->calendarTheme_.lunarColor =
                 pattern->GetAttr<Color>(CALENDAR_LUNAR_COLOR, DEFAULT_CALENDAR_LUNAR_COLOR);
             theme->calendarTheme_.weekendDayColor =
@@ -200,8 +192,7 @@ public:
             theme->calendarTheme_.todayColor =
                 pattern->GetAttr<Color>(CALENDAR_TODAY_DAY_UNFOCUS_COLOR, DEFAULT_CALENDAR_TODAY_DAY_UNFOCUS_COLOR);
             theme->calendarTheme_.todayLunarColor =
-                pattern->GetAttr<Color>(CALENDAR_TODAY_LUNAR_UNFOCUS_COLOR,
-                                        DEFAULT_CALENDAR_TODAY_LUNAR_UNFOCUS_COLOR);
+                pattern->GetAttr<Color>(CALENDAR_TODAY_LUNAR_UNFOCUS_COLOR, DEFAULT_CALENDAR_TODAY_LUNAR_UNFOCUS_COLOR);
             theme->calendarTheme_.workDayMarkColor =
                 pattern->GetAttr<Color>(CALENDAR_WORK_MARK_COLOR, DEFAULT_CALENDAR_WORK_MARK_COLOR);
             theme->calendarTheme_.offDayMarkColor =
@@ -220,8 +211,8 @@ public:
                 CALENDAR_BLUR_AREA_BACKGROUND_COLOR, DEFAULT_CALENDAR_BLUR_AREA_BACKGROUND_COLOR);
         }
 
-        void ParseCalenderPickerFirstPart(const RefPtr<ThemeConstants>& themeConstants,
-            const RefPtr<CalendarTheme>& theme) const
+        void ParseCalenderPickerFirstPart(
+            const RefPtr<ThemeConstants>& themeConstants, const RefPtr<CalendarTheme>& theme) const
         {
             RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_CALENDAR);
             if (!pattern) {
@@ -230,25 +221,22 @@ public:
             }
             theme->entryBorderColor_ = pattern->GetAttr<Color>("calendar_picker_entry_border_color", Color());
             theme->entryArrowColor_ = pattern->GetAttr<Color>("calendar_picker_entry_arrow_color", Color());
-            theme->selectBackgroundColor_ = pattern->GetAttr<Color>(
-                "calendar_picker_select_background_color", Color());
-            theme->dialogBackgroundColor_ = pattern->GetAttr<Color>(
-                "calendar_picker_dialog_background_color", Color());
+            theme->selectBackgroundColor_ = pattern->GetAttr<Color>("calendar_picker_select_background_color", Color());
+            theme->dialogBackgroundColor_ = pattern->GetAttr<Color>("calendar_picker_dialog_background_color", Color());
             theme->calendarTitleFontColor_ = pattern->GetAttr<Color>("calendar_picker_title_font_color", Color());
             Color currentMonthColor = pattern->GetAttr<Color>("calendar_picker_title_font_color", Color());
             theme->textCurrentMonthColor_ = currentMonthColor.BlendOpacity(
                 pattern->GetAttr<double>("calendar_picker_attribute_alpha_content_primary", 0.0));
             theme->textNonCurrentMonthColor_ = currentMonthColor.BlendOpacity(
                 pattern->GetAttr<double>("calendar_picker_attribute_alpha_content_tertiary", 0.0));
-            theme->textSelectedDayColor_ = pattern->GetAttr<Color>(
-                "calendar_picker_text_selected_day_color", Color());
+            theme->textSelectedDayColor_ = pattern->GetAttr<Color>("calendar_picker_text_selected_day_color", Color());
             theme->textCurrentDayColor_ = pattern->GetAttr<Color>("calendar_picker_text_current_day_color", Color());
-            theme->backgroundKeyFocusedColor_ = pattern->GetAttr<Color>(
-                "calendar_picker_background_key_focused_color", Color());
-            Color backgroundSelectedTodayColor = pattern->GetAttr<Color>(
-                "calendar_picker_background_selected_focused_color", Color());
-            theme->dialogButtonBackgroundColor_ = pattern->GetAttr<Color>(
-                "calendar_picker_dialog_button_bg_color", Color());
+            theme->backgroundKeyFocusedColor_ =
+                pattern->GetAttr<Color>("calendar_picker_background_key_focused_color", Color());
+            Color backgroundSelectedTodayColor =
+                pattern->GetAttr<Color>("calendar_picker_background_selected_focused_color", Color());
+            theme->dialogButtonBackgroundColor_ =
+                pattern->GetAttr<Color>("calendar_picker_dialog_button_bg_color", Color());
             theme->backgroundSelectedTodayColor_ = backgroundSelectedTodayColor;
             theme->backgroundSelectedNotTodayColor_ = backgroundSelectedTodayColor.BlendOpacity(
                 pattern->GetAttr<double>("calendar_picker_attribute_alpha_highlight_bg", 0.0));
@@ -263,30 +251,30 @@ public:
             theme->entryArrowHeight_ = pattern->GetAttr<Dimension>("calendar_picker_entry_arrow_height", 0.0_vp);
             theme->entryArrowwidth_ = pattern->GetAttr<Dimension>("calendar_picker_entry_arrow_width", 0.0_vp);
         }
-        void ParseCalenderPickerSecondPart(const RefPtr<ThemeConstants>& themeConstants,
-            const RefPtr<CalendarTheme>& theme) const
+        void ParseCalenderPickerSecondPart(
+            const RefPtr<ThemeConstants>& themeConstants, const RefPtr<CalendarTheme>& theme) const
         {
             RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_CALENDAR);
             if (!pattern) {
                 LOGW("find pattern of calendar fail");
                 return;
             }
-            theme->entryDateLeftRightMargin_ = pattern->GetAttr<Dimension>(
-                "calendar_picker_entry_date_left_right_margin", 0.0_vp);
-            theme->entryDateTopBottomMargin_ = pattern->GetAttr<Dimension>(
-                "calendar_picker_entry_date_top_bottom_margin", 0.0_vp);
+            theme->entryDateLeftRightMargin_ =
+                pattern->GetAttr<Dimension>("calendar_picker_entry_date_left_right_margin", 0.0_vp);
+            theme->entryDateTopBottomMargin_ =
+                pattern->GetAttr<Dimension>("calendar_picker_entry_date_top_bottom_margin", 0.0_vp);
             theme->dialogMargin_ = pattern->GetAttr<Dimension>("calendar_picker_dialog_margin", 0.0_vp);
-            theme->calendarPickerDayWidthOrHeight_ = pattern->GetAttr<Dimension>(
-                "calendar_picker_day_width_height", 0.0_vp);
+            theme->calendarPickerDayWidthOrHeight_ =
+                pattern->GetAttr<Dimension>("calendar_picker_day_width_height", 0.0_vp);
             theme->calendarPickerDayLargeWidthOrHeight_ =
                 pattern->GetAttr<Dimension>("calendar_picker_day_large_width_height", 40.0_vp);
             theme->calendarDayFontSize_ = pattern->GetAttr<Dimension>("calendar_picker_day_font_size", 0.0_vp);
             theme->calendarSmallWeekFontSize_ =
                 pattern->GetAttr<Dimension>("calendar_picker_small_day_font_size", 14.0_vp);
-            theme->distanceBetweenContainterAndDate_ = pattern->GetAttr<Dimension>(
-                "calendar_picker_distance_between_container_and_date", 0.0_vp);
-            theme->distanceBetweenTitleAndDate_ = pattern->GetAttr<Dimension>(
-                "calendar_picker_distance_between_title_and_date", 0.0_vp);
+            theme->distanceBetweenContainterAndDate_ =
+                pattern->GetAttr<Dimension>("calendar_picker_distance_between_container_and_date", 0.0_vp);
+            theme->distanceBetweenTitleAndDate_ =
+                pattern->GetAttr<Dimension>("calendar_picker_distance_between_title_and_date", 0.0_vp);
             theme->dalendarContainerHeight_ = pattern->GetAttr<Dimension>("calendar_picker_container_height", 0.0_vp);
             theme->calendarLargeContainerHeight_ =
                 pattern->GetAttr<Dimension>("calendar_picker_large_container_height", 316.0_vp);
@@ -300,28 +288,28 @@ public:
                 pattern->GetAttr<Dimension>("calendar_picker_title_larger_row_height", 106.0_vp);
         }
 
-        void ParseCalenderPickerThirdPart(const RefPtr<ThemeConstants>& themeConstants,
-            const RefPtr<CalendarTheme>& theme) const
+        void ParseCalenderPickerThirdPart(
+            const RefPtr<ThemeConstants>& themeConstants, const RefPtr<CalendarTheme>& theme) const
         {
             RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_CALENDAR);
             if (!pattern) {
                 LOGW("find pattern of calendar fail");
                 return;
             }
-            theme->calendarTitleRowTopPadding_ = pattern->GetAttr<Dimension>(
-                "calendar_picker_title_row_top_padding", 0.0_vp);
-            theme->calendarTitleRowLeftRightPadding_ = pattern->GetAttr<Dimension>(
-                "calendar_picker_title_row_left_right_padding", 0.0_vp);
-            theme->calendarTitleTextPadding_ = pattern->GetAttr<Dimension>(
-                "calendar_picker_title_text_padding", 0.0_vp);
-            theme->calendarTitleImagePadding_ = pattern->GetAttr<Dimension>(
-                "calendar_picker_title_image_padding", 0.0_vp);
-            theme->calendarImageWidthHeight_ = pattern->GetAttr<Dimension>(
-                "calendar_picker_image_width_height", 0.0_vp);
-            theme->calendarActionRowTopPadding_ = pattern->GetAttr<Dimension>(
-                "calendar_picker_action_row_top_padding", 0.0_vp);
-            theme->calendarActionRowBottomLeftRightPadding_ = pattern->GetAttr<Dimension>(
-                "calendar_picker_action_row_bottom_left_right_padding", 0.0_vp);
+            theme->calendarTitleRowTopPadding_ =
+                pattern->GetAttr<Dimension>("calendar_picker_title_row_top_padding", 0.0_vp);
+            theme->calendarTitleRowLeftRightPadding_ =
+                pattern->GetAttr<Dimension>("calendar_picker_title_row_left_right_padding", 0.0_vp);
+            theme->calendarTitleTextPadding_ =
+                pattern->GetAttr<Dimension>("calendar_picker_title_text_padding", 0.0_vp);
+            theme->calendarTitleImagePadding_ =
+                pattern->GetAttr<Dimension>("calendar_picker_title_image_padding", 0.0_vp);
+            theme->calendarImageWidthHeight_ =
+                pattern->GetAttr<Dimension>("calendar_picker_image_width_height", 0.0_vp);
+            theme->calendarActionRowTopPadding_ =
+                pattern->GetAttr<Dimension>("calendar_picker_action_row_top_padding", 0.0_vp);
+            theme->calendarActionRowBottomLeftRightPadding_ =
+                pattern->GetAttr<Dimension>("calendar_picker_action_row_bottom_left_right_padding", 0.0_vp);
             theme->calendarActionRowHeight_ = pattern->GetAttr<Dimension>("calendar_picker_action_row_height", 0.0_vp);
             theme->calendarActionLargeRowHeight_ =
                 pattern->GetAttr<Dimension>("calendar_picker_action_large_row_height", 48.0_vp);
@@ -329,8 +317,8 @@ public:
             theme->calendarDayKeyFocusedWidth_ = pattern->GetAttr<Dimension>("calendar_day_key_focused_width", 0.0_vp);
             theme->calendarLargeDayKeyFocusedWidth_ =
                 pattern->GetAttr<Dimension>("calendar_large_day_key_focused_width", 44.0_vp);
-            theme->calendarDayKeyFocusedPenWidth_ = pattern->GetAttr<Dimension>(
-                "calendar_day_key_focused_pen_width", 0.0_vp);
+            theme->calendarDayKeyFocusedPenWidth_ =
+                pattern->GetAttr<Dimension>("calendar_day_key_focused_pen_width", 0.0_vp);
             theme->entryFontSize_ = pattern->GetAttr<Dimension>("calendar_picker_entry_font_size", 0.0_fp);
             theme->dialogBorderRadius_ = pattern->GetAttr<Dimension>("calendar_picker_dialog_border_radius", 0.0_vp);
         }
@@ -352,8 +340,8 @@ public:
             ParseCalenderPickerThirdPart(themeConstants, theme);
         }
 
-        void ParseCalendarThemePattern(const RefPtr<ThemeConstants>& themeConstants,
-            const RefPtr<CalendarTheme>& theme) const
+        void ParseCalendarThemePattern(
+            const RefPtr<ThemeConstants>& themeConstants, const RefPtr<CalendarTheme>& theme) const
         {
             RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_CALENDAR);
             CHECK_NULL_VOID(pattern);
@@ -384,8 +372,7 @@ public:
             theme->calendarTheme_.dayFontWeight = pattern->GetAttr<std::string>("day_font_weight", "500");
             theme->calendarTheme_.lunarDayFontWeight = pattern->GetAttr<std::string>("lunar_day_font_weight", "500");
             theme->calendarTheme_.workStateFontWeight = pattern->GetAttr<std::string>("work_state_font_weight", "400");
-            theme->calendarTheme_.workStateOffset =
-                pattern->GetAttr<Dimension>("work_state_center_adjustment", 0.0_vp);
+            theme->calendarTheme_.workStateOffset = pattern->GetAttr<Dimension>("work_state_center_adjustment", 0.0_vp);
             theme->calendarTheme_.dayYAxisOffset = pattern->GetAttr<Dimension>("day_yaxis_offset", 4.0_vp);
             theme->calendarTheme_.lunarDayYAxisOffset = pattern->GetAttr<Dimension>("lunar_day_yaxis_offset", 23.0_vp);
             theme->calendarTheme_.underscoreXAxisOffset =
@@ -401,12 +388,11 @@ public:
             theme->calendarTheme_.lunarHeight = pattern->GetAttr<Dimension>("lunar_height", 14.0_vp);
             theme->calendarTheme_.underscoreWidth = pattern->GetAttr<Dimension>("underscore_width", 1.0_vp);
             theme->calendarTheme_.underscoreLength = pattern->GetAttr<Dimension>("underscore_length", 20.0_vp);
-            theme->calendarTheme_.scheduleMarkerRadius =
-                pattern->GetAttr<Dimension>("schedule_marker_radius", 2.0_vp);
+            theme->calendarTheme_.scheduleMarkerRadius = pattern->GetAttr<Dimension>("schedule_marker_radius", 2.0_vp);
         }
 
-        void ParseCardCalendarThemePattern(const RefPtr<ThemeConstants>& themeConstants,
-            const RefPtr<CalendarTheme>& theme) const
+        void ParseCardCalendarThemePattern(
+            const RefPtr<ThemeConstants>& themeConstants, const RefPtr<CalendarTheme>& theme) const
         {
             RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_CALENDAR);
             CHECK_NULL_VOID(pattern);
@@ -414,8 +400,7 @@ public:
             theme->cardCalendarTheme_.arrowWidth = pattern->GetAttr<Dimension>("arrow_width", 16.0_vp);
             theme->cardCalendarTheme_.buttonHeight =
                 pattern->GetAttr<Dimension>("card_calendar_button_height", 32.0_vp);
-            theme->cardCalendarTheme_.buttonWidth =
-                pattern->GetAttr<Dimension>("card_calendar_button_width", 32.0_vp);
+            theme->cardCalendarTheme_.buttonWidth = pattern->GetAttr<Dimension>("card_calendar_button_width", 32.0_vp);
             theme->cardCalendarTheme_.titleFontSize =
                 pattern->GetAttr<Dimension>("card_calendar_title_font_size", 16.0_vp);
             theme->cardCalendarTheme_.focusedDayColor =
@@ -430,8 +415,7 @@ public:
                 pattern->GetAttr<Dimension>("card_calendar_focus_area_radius", 22.0_vp);
             theme->cardCalendarTheme_.weekFontSize =
                 pattern->GetAttr<Dimension>("card_calendar_week_font_size", 10.0_fp);
-            theme->cardCalendarTheme_.dayFontSize =
-                pattern->GetAttr<Dimension>("card_calendar_day_font_size", 16.0_vp);
+            theme->cardCalendarTheme_.dayFontSize = pattern->GetAttr<Dimension>("card_calendar_day_font_size", 16.0_vp);
             theme->cardCalendarTheme_.gregorianCalendarHeight =
                 pattern->GetAttr<Dimension>("card_calendar_gregorian_height", 24.0_vp);
             theme->cardCalendarTheme_.lunarDayFontSize =
@@ -468,8 +452,7 @@ public:
             theme->cardCalendarTheme_.underscoreLength = pattern->GetAttr<Dimension>("underscore_length", 20.0_vp);
             theme->cardCalendarTheme_.scheduleMarkerRadius =
                 pattern->GetAttr<Dimension>("schedule_marker_radius", 2.0_vp);
-            theme->cardCalendarTheme_.boundaryColOffset =
-                pattern->GetAttr<Dimension>("boundary_col_offset", 50.0_vp);
+            theme->cardCalendarTheme_.boundaryColOffset = pattern->GetAttr<Dimension>("boundary_col_offset", 50.0_vp);
             std::string isButtonTransparent =
                 pattern->GetAttr<std::string>("calendar_picker_dialog_button_transparent", "true");
             theme->isButtonTransparent_ = (isButtonTransparent == "true");
@@ -760,7 +743,7 @@ public:
     {
         return dialogButtonBackgroundColor_;
     }
-    
+
     bool GetIsButtonTransparent() const
     {
         return isButtonTransparent_;
@@ -770,7 +753,7 @@ public:
     {
         return isDividerTransparent_;
     }
-    
+
     double GetCalendarPickerLargeScale() const
     {
         return calendarPickerLargeScale_;
@@ -780,6 +763,7 @@ public:
     {
         return calendarPickerLargerScale_;
     }
+
 protected:
     CalendarTheme() = default;
 

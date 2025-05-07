@@ -16,29 +16,31 @@
 #ifndef CODECLIST_CLIENT_H
 #define CODECLIST_CLIENT_H
 
-#include <mutex>
 #include "i_codeclist_service.h"
 #include "i_standard_codeclist_service.h"
+#include <mutex>
 
 namespace OHOS {
 namespace MediaAVCodec {
 class CodecListClient : public ICodecListService {
 public:
-    static std::shared_ptr<CodecListClient> Create(const sptr<IStandardCodecListService> &ipcProxy);
-    explicit CodecListClient(const sptr<IStandardCodecListService> &ipcProxy);
-    ~CodecListClient();
-    void MediaServerDied();
-    // ICodecListService override
-    std::string FindDecoder(const Media::Format &format) override;
-    std::string FindEncoder(const Media::Format &format) override;
-    int32_t GetCapability(CapabilityData &capabilityData, const std::string &mime, const bool isEncoder,
-                          const AVCodecCategory &category) override;
-    void AVCodecServerDied();
-    bool IsServiceDied() override;
+  static std::shared_ptr<CodecListClient>
+  Create(const sptr<IStandardCodecListService> &ipcProxy);
+  explicit CodecListClient(const sptr<IStandardCodecListService> &ipcProxy);
+  ~CodecListClient();
+  void MediaServerDied();
+  // ICodecListService override
+  std::string FindDecoder(const Media::Format &format) override;
+  std::string FindEncoder(const Media::Format &format) override;
+  int32_t GetCapability(CapabilityData &capabilityData, const std::string &mime,
+                        const bool isEncoder,
+                        const AVCodecCategory &category) override;
+  void AVCodecServerDied();
+  bool IsServiceDied() override;
 
 private:
-    sptr<IStandardCodecListService> codecListProxy_ = nullptr;
-    std::mutex mutex_;
+  sptr<IStandardCodecListService> codecListProxy_ = nullptr;
+  std::mutex mutex_;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

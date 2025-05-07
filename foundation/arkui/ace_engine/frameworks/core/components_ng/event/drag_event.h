@@ -21,10 +21,10 @@
 
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
+#include "core/components/common/properties/decoration.h"
 #include "core/components_ng/event/gesture_event_actuator.h"
 #include "core/components_ng/gestures/recognizers/sequenced_recognizer.h"
 #include "core/gestures/drag_event.h"
-#include "core/components/common/properties/decoration.h"
 
 namespace OHOS::Ace::NG {
 
@@ -155,8 +155,8 @@ public:
     void HidePixelMap(bool startDrag = false, double x = 0, double y = 0, bool showAnimation = true);
     void HideEventColumn();
     void BindClickEvent(const RefPtr<FrameNode>& columnNode);
-    void ShowPixelMapAnimation(const RefPtr<FrameNode>& imageNode, const RefPtr<FrameNode>& frameNode,
-        bool hasContextMenu);
+    void ShowPixelMapAnimation(
+        const RefPtr<FrameNode>& imageNode, const RefPtr<FrameNode>& frameNode, bool hasContextMenu);
     void SetTextAnimation(const RefPtr<GestureEventHub>& gestureHub, const Offset& globalLocation);
     void HideTextAnimation(bool startDrag = false, double globalX = 0, double globalY = 0);
     bool GetIsBindOverlayValue(const RefPtr<DragEventActuator>& actuator);
@@ -184,7 +184,8 @@ public:
     void StartDragTaskForWeb(const GestureEvent& info);
     void StartLongPressActionForWeb();
     void CancelDragForWeb();
-    void ResetDragActionForWeb() {
+    void ResetDragActionForWeb()
+    {
         if (isReceivedLongPress_) {
             isReceivedLongPress_ = false;
         }
@@ -235,8 +236,8 @@ public:
     static RefPtr<FrameNode> GetOrCreateGatherNode(const RefPtr<NG::OverlayManager>& overlayManager,
         const RefPtr<DragEventActuator>& actuator, std::vector<GatherNodeChildInfo>& gatherNodeChildrenInfo);
     static RefPtr<FrameNode> CreateGatherNode(const RefPtr<DragEventActuator>& actuator);
-    static RefPtr<FrameNode> CreateImageNode(const RefPtr<FrameNode>& frameNode,
-        GatherNodeChildInfo& gatherNodeChildInfo);
+    static RefPtr<FrameNode> CreateImageNode(
+        const RefPtr<FrameNode>& frameNode, GatherNodeChildInfo& gatherNodeChildInfo);
     static void MarkDirtyGatherNode(const RefPtr<FrameNode>& gatherNode);
     static void ResetNode(const RefPtr<FrameNode>& frameNode);
     static void MountGatherNode(const RefPtr<OverlayManager>& overlayManager, const RefPtr<FrameNode>& frameNode,
@@ -253,10 +254,10 @@ public:
     void HandleTouchCancelEvent();
     const RefPtr<FrameNode> GetItemParentNode() const;
     RefPtr<FrameNode> GetFrameNode();
-    static void PrepareShadowParametersForDragData(const RefPtr<FrameNode>& frameNode,
-       std::unique_ptr<JsonValue>& arkExtraInfoJson, float scale);
-    static void PrepareRadiusParametersForDragData(const RefPtr<FrameNode>& frameNode,
-        std::unique_ptr<JsonValue>& arkExtraInfoJson);
+    static void PrepareShadowParametersForDragData(
+        const RefPtr<FrameNode>& frameNode, std::unique_ptr<JsonValue>& arkExtraInfoJson, float scale);
+    static void PrepareRadiusParametersForDragData(
+        const RefPtr<FrameNode>& frameNode, std::unique_ptr<JsonValue>& arkExtraInfoJson);
     static void ParseShadowInfo(Shadow& shadow, std::unique_ptr<JsonValue>& arkExtraInfoJson);
     static std::optional<Shadow> GetDefaultShadow();
     static std::optional<BorderRadiusProperty> GetDefaultBorderRadius();
@@ -287,8 +288,7 @@ private:
     // check global dragging status
     bool IsGlobalStatusSuitableForDragging();
     // check the current node's status to decide if it can initiate one drag operation
-    bool IsCurrentNodeStatusSuitableForDragging(
-        const RefPtr<FrameNode>& frameNode, const TouchRestrict& touchRestrict);
+    bool IsCurrentNodeStatusSuitableForDragging(const RefPtr<FrameNode>& frameNode, const TouchRestrict& touchRestrict);
     std::optional<EffectOption> BrulStyleToEffection(const std::optional<BlurStyleOption>& blurStyleOp);
     float RadiusToSigma(float radius);
 

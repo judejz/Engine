@@ -12,28 +12,29 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include <gtest/gtest.h>
-#include <gtest/hwext/gtest-multithread.h>
 #include "heap_memory_thread.h"
 #include "unittest_utils.h"
 #include "vdec_sample.h"
+#include <gtest/gtest.h>
+#include <gtest/hwext/gtest-multithread.h>
 
 #define PRINT_HILOG
 #define TEST_ID vdec->sampleId_
 #define SAMPLE_ID "[SAMPLE_ID]:" << TEST_ID
 #include "unittest_log.h"
 #define TITLE_LOG UNITTEST_INFO_LOG("")
-#define CALLBACK_CHECK_LOG(index, signal)                                                                              \
-    do {                                                                                                               \
-                                                                                                                       \
-        UNITTEST_INFO_LOG("index:%d", index);                                                                          \
-        if ((signal)->isFlushing_ || !(signal)->isRunning_) {                                                          \
-            return;                                                                                                    \
-        }                                                                                                              \
-    } while (0)
+#define CALLBACK_CHECK_LOG(index, signal)                                      \
+  do {                                                                         \
+                                                                               \
+    UNITTEST_INFO_LOG("index:%d", index);                                      \
+    if ((signal)->isFlushing_ || !(signal)->isRunning_) {                      \
+      return;                                                                  \
+    }                                                                          \
+  } while (0)
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "VideoDecSample"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST,
+                                               "VideoDecSample"};
 } // namespace
 using namespace std;
 using namespace OHOS;
@@ -44,286 +45,285 @@ using namespace testing::mt;
 namespace {
 constexpr uint64_t TEST_FREQUENCY = 29;
 
-void OnErrorVoid(OH_AVCodec *codec, int32_t errorCode, void *userData)
-{
-    (void)codec;
-    (void)errorCode;
-    (void)userData;
+void OnErrorVoid(OH_AVCodec *codec, int32_t errorCode, void *userData) {
+  (void)codec;
+  (void)errorCode;
+  (void)userData;
 }
-void OnStreamChangedVoid(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
-{
-    (void)codec;
-    (void)format;
-    (void)userData;
+void OnStreamChangedVoid(OH_AVCodec *codec, OH_AVFormat *format,
+                         void *userData) {
+  (void)codec;
+  (void)format;
+  (void)userData;
 }
-void InDataVoid(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
-{
-    (void)codec;
-    (void)index;
-    (void)data;
-    (void)userData;
+void InDataVoid(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data,
+                void *userData) {
+  (void)codec;
+  (void)index;
+  (void)data;
+  (void)userData;
 }
-void OutDataVoid(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr, void *userData)
-{
-    (void)codec;
-    (void)index;
-    (void)data;
-    (void)attr;
-    (void)userData;
+void OutDataVoid(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data,
+                 OH_AVCodecBufferAttr *attr, void *userData) {
+  (void)codec;
+  (void)index;
+  (void)data;
+  (void)attr;
+  (void)userData;
 }
-void InBufferVoid(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
-{
-    (void)codec;
-    (void)index;
-    (void)buffer;
-    (void)userData;
+void InBufferVoid(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer,
+                  void *userData) {
+  (void)codec;
+  (void)index;
+  (void)buffer;
+  (void)userData;
 }
-void OutBufferVoid(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
-{
-    (void)codec;
-    (void)index;
-    (void)buffer;
-    (void)userData;
+void OutBufferVoid(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer,
+                   void *userData) {
+  (void)codec;
+  (void)index;
+  (void)buffer;
+  (void)userData;
 }
 
-void InDataHandle(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
-{
-    auto signal = reinterpret_cast<VideoDecSignal *>(userData);
-    auto vdec = signal->codec_.lock();
-    lock_guard<mutex> lock(signal->inMutex_);
-    CALLBACK_CHECK_LOG(index, signal);
+void InDataHandle(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data,
+                  void *userData) {
+  auto signal = reinterpret_cast<VideoDecSignal *>(userData);
+  auto vdec = signal->codec_.lock();
+  lock_guard<mutex> lock(signal->inMutex_);
+  CALLBACK_CHECK_LOG(index, signal);
+  OH_AVCodecBufferAttr attr;
+  vdec->HandleInputFrame(data, attr);
+  vdec->PushInputData(index, attr);
+}
+
+void OutDataHandle(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data,
+                   OH_AVCodecBufferAttr *attr, void *userData) {
+  auto signal = reinterpret_cast<VideoDecSignal *>(userData);
+  auto vdec = signal->codec_.lock();
+  lock_guard<mutex> lock(signal->outMutex_);
+  CALLBACK_CHECK_LOG(index, signal);
+  vdec->HandleOutputFrame(data, *attr);
+  vdec->ReleaseOutputData(index);
+}
+
+void InDataOperate(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data,
+                   void *userData) {
+  auto signal = reinterpret_cast<VideoDecSignal *>(userData);
+  auto vdec = signal->codec_.lock();
+  ++signal->controlNum_;
+  if (signal->controlNum_ == TEST_FREQUENCY) {
+    EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
+    return;
+  }
+  lock_guard<mutex> lock(signal->inMutex_);
+  CALLBACK_CHECK_LOG(index, signal);
+  OH_AVCodecBufferAttr attr;
+  vdec->HandleInputFrame(data, attr);
+  vdec->PushInputData(index, attr);
+}
+
+void OutDataOperate(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data,
+                    OH_AVCodecBufferAttr *attr, void *userData) {
+  auto signal = reinterpret_cast<VideoDecSignal *>(userData);
+  auto vdec = signal->codec_.lock();
+  ++signal->controlNum_;
+  if (signal->controlNum_ == TEST_FREQUENCY) {
+    EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
+    return;
+  }
+  lock_guard<mutex> lock(signal->outMutex_);
+  CALLBACK_CHECK_LOG(index, signal);
+  vdec->HandleOutputFrame(data, *attr);
+  vdec->ReleaseOutputData(index);
+}
+
+void InDataQueue(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data,
+                 void *userData) {
+  auto signal = reinterpret_cast<VideoDecSignal *>(userData);
+  auto vdec = signal->codec_.lock();
+  lock_guard<mutex> lock(signal->inMutex_);
+  CALLBACK_CHECK_LOG(index, signal);
+  signal->inQueue_.push(index);
+  signal->inMemoryQueue_.push(data);
+  signal->inCond_.notify_all();
+}
+
+void OutDataQueue(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data,
+                  OH_AVCodecBufferAttr *attr, void *userData) {
+  auto signal = reinterpret_cast<VideoDecSignal *>(userData);
+  auto vdec = signal->codec_.lock();
+  lock_guard<mutex> lock(signal->outMutex_);
+  CALLBACK_CHECK_LOG(index, signal);
+  signal->outQueue_.push(index);
+  signal->outMemoryQueue_.push(data);
+  signal->outAttrQueue_.push(*attr);
+  signal->outCond_.notify_all();
+}
+
+void InBufferHandle(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer,
+                    void *userData) {
+  auto signal = reinterpret_cast<VideoDecSignal *>(userData);
+  auto vdec = signal->codec_.lock();
+  lock_guard<mutex> lock(signal->inMutex_);
+  CALLBACK_CHECK_LOG(index, signal);
+  vdec->HandleInputFrame(buffer);
+  vdec->PushInputData(index);
+}
+
+void OutBufferHandle(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer,
+                     void *userData) {
+  auto signal = reinterpret_cast<VideoDecSignal *>(userData);
+  auto vdec = signal->codec_.lock();
+  lock_guard<mutex> lock(signal->outMutex_);
+  CALLBACK_CHECK_LOG(index, signal);
+  vdec->HandleOutputFrame(buffer);
+  vdec->ReleaseOutputData(index);
+}
+
+void InBufferOperate(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer,
+                     void *userData) {
+  auto signal = reinterpret_cast<VideoDecSignal *>(userData);
+  auto vdec = signal->codec_.lock();
+  ++signal->controlNum_;
+  if (signal->controlNum_ == TEST_FREQUENCY) {
+    EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
+    return;
+  }
+  lock_guard<mutex> lock(signal->inMutex_);
+  CALLBACK_CHECK_LOG(index, signal);
+  vdec->HandleInputFrame(buffer);
+  vdec->PushInputData(index);
+}
+
+void OutBufferOperate(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer,
+                      void *userData) {
+  auto signal = reinterpret_cast<VideoDecSignal *>(userData);
+  auto vdec = signal->codec_.lock();
+  ++signal->controlNum_;
+  if (signal->controlNum_ == TEST_FREQUENCY) {
+    EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
+    return;
+  }
+  lock_guard<mutex> lock(signal->inMutex_);
+  CALLBACK_CHECK_LOG(index, signal);
+  vdec->HandleOutputFrame(buffer);
+  vdec->ReleaseOutputData(index);
+}
+
+void InBufferQueue(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer,
+                   void *userData) {
+  auto signal = reinterpret_cast<VideoDecSignal *>(userData);
+  auto vdec = signal->codec_.lock();
+  lock_guard<mutex> lock(signal->inMutex_);
+  CALLBACK_CHECK_LOG(index, signal);
+  signal->inQueue_.push(index);
+  signal->inBufferQueue_.push(buffer);
+  signal->inCond_.notify_all();
+}
+
+void OutBufferQueue(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer,
+                    void *userData) {
+  auto signal = reinterpret_cast<VideoDecSignal *>(userData);
+  auto vdec = signal->codec_.lock();
+  lock_guard<mutex> lock(signal->outMutex_);
+  CALLBACK_CHECK_LOG(index, signal);
+  signal->outQueue_.push(index);
+  signal->outBufferQueue_.push(buffer);
+  signal->outCond_.notify_all();
+}
+
+void InputBufferLoop(shared_ptr<VideoDecSignal> &signal) {
+  auto vdec = signal->codec_.lock();
+  EXPECT_NE(vdec, nullptr);
+  string name = "inloop_" + to_string(vdec->sampleId_);
+  pthread_setname_np(pthread_self(),
+                     name.substr(0, 15).c_str()); // 15: max thread name
+  while (signal->isRunning_.load()) {
+    unique_lock<mutex> lock(signal->inMutex_);
+    signal->inCond_.wait(lock, [&signal]() {
+      return !signal->isRunning_.load() || signal->isFlushing_.load() ||
+             signal->inQueue_.size() > 0;
+    });
+    if (signal->isFlushing_.load()) {
+      signal->inCond_.wait(lock,
+                           [&signal]() { return !signal->isFlushing_.load(); });
+      continue;
+    }
+    if (!signal->isRunning_.load()) {
+      return;
+    }
+    TITLE_LOG;
+    uint32_t index = 0;
     OH_AVCodecBufferAttr attr;
-    vdec->HandleInputFrame(data, attr);
+    vdec->HandleInputFrame(index, attr);
     vdec->PushInputData(index, attr);
+  }
 }
 
-void OutDataHandle(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr, void *userData)
-{
-    auto signal = reinterpret_cast<VideoDecSignal *>(userData);
-    auto vdec = signal->codec_.lock();
-    lock_guard<mutex> lock(signal->outMutex_);
-    CALLBACK_CHECK_LOG(index, signal);
-    vdec->HandleOutputFrame(data, *attr);
-    vdec->ReleaseOutputData(index);
-}
-
-void InDataOperate(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
-{
-    auto signal = reinterpret_cast<VideoDecSignal *>(userData);
-    auto vdec = signal->codec_.lock();
-    ++signal->controlNum_;
-    if (signal->controlNum_ == TEST_FREQUENCY) {
-        EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
-        return;
+void OutputBufferLoop(shared_ptr<VideoDecSignal> &signal) {
+  auto vdec = signal->codec_.lock();
+  EXPECT_NE(vdec, nullptr);
+  string name = "outloop_" + to_string(vdec->sampleId_);
+  pthread_setname_np(pthread_self(),
+                     name.substr(0, 15).c_str()); // 15: max thread name
+  while (signal->isRunning_.load()) {
+    unique_lock<mutex> lock(signal->outMutex_);
+    signal->outCond_.wait(lock, [&signal]() {
+      return !signal->isRunning_.load() || signal->isFlushing_.load() ||
+             signal->outQueue_.size() > 0;
+    });
+    if (signal->isFlushing_.load()) {
+      signal->outCond_.wait(
+          lock, [&signal]() { return !signal->isFlushing_.load(); });
+      continue;
     }
-    lock_guard<mutex> lock(signal->inMutex_);
-    CALLBACK_CHECK_LOG(index, signal);
+    if (!signal->isRunning_.load()) {
+      return;
+    }
+    TITLE_LOG;
+    uint32_t index = 0;
     OH_AVCodecBufferAttr attr;
-    vdec->HandleInputFrame(data, attr);
-    vdec->PushInputData(index, attr);
-}
-
-void OutDataOperate(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr, void *userData)
-{
-    auto signal = reinterpret_cast<VideoDecSignal *>(userData);
-    auto vdec = signal->codec_.lock();
-    ++signal->controlNum_;
-    if (signal->controlNum_ == TEST_FREQUENCY) {
-        EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
-        return;
-    }
-    lock_guard<mutex> lock(signal->outMutex_);
-    CALLBACK_CHECK_LOG(index, signal);
-    vdec->HandleOutputFrame(data, *attr);
+    vdec->HandleOutputFrame(index, attr);
     vdec->ReleaseOutputData(index);
-}
-
-void InDataQueue(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
-{
-    auto signal = reinterpret_cast<VideoDecSignal *>(userData);
-    auto vdec = signal->codec_.lock();
-    lock_guard<mutex> lock(signal->inMutex_);
-    CALLBACK_CHECK_LOG(index, signal);
-    signal->inQueue_.push(index);
-    signal->inMemoryQueue_.push(data);
-    signal->inCond_.notify_all();
-}
-
-void OutDataQueue(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr, void *userData)
-{
-    auto signal = reinterpret_cast<VideoDecSignal *>(userData);
-    auto vdec = signal->codec_.lock();
-    lock_guard<mutex> lock(signal->outMutex_);
-    CALLBACK_CHECK_LOG(index, signal);
-    signal->outQueue_.push(index);
-    signal->outMemoryQueue_.push(data);
-    signal->outAttrQueue_.push(*attr);
-    signal->outCond_.notify_all();
-}
-
-void InBufferHandle(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
-{
-    auto signal = reinterpret_cast<VideoDecSignal *>(userData);
-    auto vdec = signal->codec_.lock();
-    lock_guard<mutex> lock(signal->inMutex_);
-    CALLBACK_CHECK_LOG(index, signal);
-    vdec->HandleInputFrame(buffer);
-    vdec->PushInputData(index);
-}
-
-void OutBufferHandle(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
-{
-    auto signal = reinterpret_cast<VideoDecSignal *>(userData);
-    auto vdec = signal->codec_.lock();
-    lock_guard<mutex> lock(signal->outMutex_);
-    CALLBACK_CHECK_LOG(index, signal);
-    vdec->HandleOutputFrame(buffer);
-    vdec->ReleaseOutputData(index);
-}
-
-void InBufferOperate(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
-{
-    auto signal = reinterpret_cast<VideoDecSignal *>(userData);
-    auto vdec = signal->codec_.lock();
-    ++signal->controlNum_;
-    if (signal->controlNum_ == TEST_FREQUENCY) {
-        EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
-        return;
-    }
-    lock_guard<mutex> lock(signal->inMutex_);
-    CALLBACK_CHECK_LOG(index, signal);
-    vdec->HandleInputFrame(buffer);
-    vdec->PushInputData(index);
-}
-
-void OutBufferOperate(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
-{
-    auto signal = reinterpret_cast<VideoDecSignal *>(userData);
-    auto vdec = signal->codec_.lock();
-    ++signal->controlNum_;
-    if (signal->controlNum_ == TEST_FREQUENCY) {
-        EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
-        return;
-    }
-    lock_guard<mutex> lock(signal->inMutex_);
-    CALLBACK_CHECK_LOG(index, signal);
-    vdec->HandleOutputFrame(buffer);
-    vdec->ReleaseOutputData(index);
-}
-
-void InBufferQueue(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
-{
-    auto signal = reinterpret_cast<VideoDecSignal *>(userData);
-    auto vdec = signal->codec_.lock();
-    lock_guard<mutex> lock(signal->inMutex_);
-    CALLBACK_CHECK_LOG(index, signal);
-    signal->inQueue_.push(index);
-    signal->inBufferQueue_.push(buffer);
-    signal->inCond_.notify_all();
-}
-
-void OutBufferQueue(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
-{
-    auto signal = reinterpret_cast<VideoDecSignal *>(userData);
-    auto vdec = signal->codec_.lock();
-    lock_guard<mutex> lock(signal->outMutex_);
-    CALLBACK_CHECK_LOG(index, signal);
-    signal->outQueue_.push(index);
-    signal->outBufferQueue_.push(buffer);
-    signal->outCond_.notify_all();
-}
-
-void InputBufferLoop(shared_ptr<VideoDecSignal> &signal)
-{
-    auto vdec = signal->codec_.lock();
-    EXPECT_NE(vdec, nullptr);
-    string name = "inloop_" + to_string(vdec->sampleId_);
-    pthread_setname_np(pthread_self(), name.substr(0, 15).c_str()); // 15: max thread name
-    while (signal->isRunning_.load()) {
-        unique_lock<mutex> lock(signal->inMutex_);
-        signal->inCond_.wait(lock, [&signal]() {
-            return !signal->isRunning_.load() || signal->isFlushing_.load() || signal->inQueue_.size() > 0;
-        });
-        if (signal->isFlushing_.load()) {
-            signal->inCond_.wait(lock, [&signal]() { return !signal->isFlushing_.load(); });
-            continue;
-        }
-        if (!signal->isRunning_.load()) {
-            return;
-        }
-        TITLE_LOG;
-        uint32_t index = 0;
-        OH_AVCodecBufferAttr attr;
-        vdec->HandleInputFrame(index, attr);
-        vdec->PushInputData(index, attr);
-    }
-}
-
-void OutputBufferLoop(shared_ptr<VideoDecSignal> &signal)
-{
-    auto vdec = signal->codec_.lock();
-    EXPECT_NE(vdec, nullptr);
-    string name = "outloop_" + to_string(vdec->sampleId_);
-    pthread_setname_np(pthread_self(), name.substr(0, 15).c_str()); // 15: max thread name
-    while (signal->isRunning_.load()) {
-        unique_lock<mutex> lock(signal->outMutex_);
-        signal->outCond_.wait(lock, [&signal]() {
-            return !signal->isRunning_.load() || signal->isFlushing_.load() || signal->outQueue_.size() > 0;
-        });
-        if (signal->isFlushing_.load()) {
-            signal->outCond_.wait(lock, [&signal]() { return !signal->isFlushing_.load(); });
-            continue;
-        }
-        if (!signal->isRunning_.load()) {
-            return;
-        }
-        TITLE_LOG;
-        uint32_t index = 0;
-        OH_AVCodecBufferAttr attr;
-        vdec->HandleOutputFrame(index, attr);
-        vdec->ReleaseOutputData(index);
-    }
+  }
 }
 
 class VideoDecStableTest : public testing::TestWithParam<std::string> {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp(void);
-    void TearDown(void);
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp(void);
+  void TearDown(void);
 
 private:
-    shared_ptr<HeapMemoryThread> heapThread_ = nullptr;
+  shared_ptr<HeapMemoryThread> heapThread_ = nullptr;
 };
 
-void VideoDecStableTest::SetUpTestCase(void)
-{
-    (void)InDataVoid;
-    (void)OutDataVoid;
-    (void)InBufferVoid;
-    (void)OutBufferVoid;
+void VideoDecStableTest::SetUpTestCase(void) {
+  (void)InDataVoid;
+  (void)OutDataVoid;
+  (void)InBufferVoid;
+  (void)OutBufferVoid;
 }
 
 void VideoDecStableTest::TearDownTestCase(void) {}
 
-void VideoDecStableTest::SetUp(void)
-{
-    heapThread_ = make_shared<HeapMemoryThread>();
+void VideoDecStableTest::SetUp(void) {
+  heapThread_ = make_shared<HeapMemoryThread>();
 }
 
-void VideoDecStableTest::TearDown(void)
-{
-    heapThread_ = nullptr;
-}
+void VideoDecStableTest::TearDown(void) { heapThread_ = nullptr; }
 
-string GetTestName()
-{
-    const ::testing::TestInfo *testInfo = ::testing::UnitTest::GetInstance()->current_test_info();
-    string fileName = testInfo->name();
-    fileName = fileName + (VideoDecSample::isHardware_ ? "_H" : "_F");
-    auto check = [](char it) { return it == '/'; };
-    (void)fileName.erase(std::remove_if(fileName.begin(), fileName.end(), check), fileName.end());
-    return fileName;
+string GetTestName() {
+  const ::testing::TestInfo *testInfo =
+      ::testing::UnitTest::GetInstance()->current_test_info();
+  string fileName = testInfo->name();
+  fileName = fileName + (VideoDecSample::isHardware_ ? "_H" : "_F");
+  auto check = [](char it) { return it == '/'; };
+  (void)fileName.erase(std::remove_if(fileName.begin(), fileName.end(), check),
+                       fileName.end());
+  return fileName;
 }
 
 /**.
@@ -331,27 +331,27 @@ string GetTestName()
  * @tc.desc: 1. push/free buffer in callback;
  *           2. release not in callback;
  */
-HWMTEST_F(VideoDecStableTest, VideoDecoder_Multithread_Release_001, TestSize.Level1, VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->frameCount_ = 30; // 30: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecAsyncCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputData = InDataHandle;
-    cb.onNeedOutputData = OutDataHandle;
-    signal->isRunning_ = true;
-    EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+HWMTEST_F(VideoDecStableTest, VideoDecoder_Multithread_Release_001,
+          TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->frameCount_ = 30; // 30: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecAsyncCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputData = InDataHandle;
+  cb.onNeedOutputData = OutDataHandle;
+  signal->isRunning_ = true;
+  EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -359,58 +359,57 @@ HWMTEST_F(VideoDecStableTest, VideoDecoder_Multithread_Release_001, TestSize.Lev
  * @tc.desc: 1. push/free buffer in callback;
  *           2. release not in callback;
  */
-HWMTEST_F(VideoDecStableTest, VideoDecoder_Multithread_Release_AVBuffer_001, TestSize.Level1,
-          VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->frameCount_ = 30; // 30: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputBuffer = InBufferHandle;
-    cb.onNewOutputBuffer = OutBufferHandle;
-    signal->isRunning_ = true;
-    EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+HWMTEST_F(VideoDecStableTest, VideoDecoder_Multithread_Release_AVBuffer_001,
+          TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->frameCount_ = 30; // 30: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputBuffer = InBufferHandle;
+  cb.onNewOutputBuffer = OutBufferHandle;
+  signal->isRunning_ = true;
+  EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
  * @tc.name: VideoDecoder_Multithread_Start_Four_Times
  * @tc.desc: 1. start 4 times
  */
-HWMTEST_F(VideoDecStableTest, VideoDecoder_Multithread_Start_Four_Times, TestSize.Level1, VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->frameCount_ = 30; // 30: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputBuffer = InBufferHandle;
-    cb.onNewOutputBuffer = OutBufferHandle;
-    signal->isRunning_ = true;
-    EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_INVALID_STATE) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_INVALID_STATE) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_INVALID_STATE) << SAMPLE_ID;
+HWMTEST_F(VideoDecStableTest, VideoDecoder_Multithread_Start_Four_Times,
+          TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->frameCount_ = 30; // 30: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputBuffer = InBufferHandle;
+  cb.onNewOutputBuffer = OutBufferHandle;
+  signal->isRunning_ = true;
+  EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_INVALID_STATE) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_INVALID_STATE) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_INVALID_STATE) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**.
@@ -418,27 +417,27 @@ HWMTEST_F(VideoDecStableTest, VideoDecoder_Multithread_Start_Four_Times, TestSiz
  * @tc.desc: 1. push/free buffer in callback;
  *           2. release not in callback;
  */
-HWMTEST_F(VideoDecStableTest, VideoDecoder_Multithread_CreateByMime_001, TestSize.Level1, VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->frameCount_ = 30; // 30: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->CreateByMime(), true);
-    struct OH_AVCodecAsyncCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputData = InDataHandle;
-    cb.onNeedOutputData = OutDataHandle;
-    signal->isRunning_ = true;
-    EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+HWMTEST_F(VideoDecStableTest, VideoDecoder_Multithread_CreateByMime_001,
+          TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->frameCount_ = 30; // 30: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->CreateByMime(), true);
+  struct OH_AVCodecAsyncCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputData = InDataHandle;
+  cb.onNeedOutputData = OutDataHandle;
+  signal->isRunning_ = true;
+  EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -446,60 +445,62 @@ HWMTEST_F(VideoDecStableTest, VideoDecoder_Multithread_CreateByMime_001, TestSiz
  * @tc.desc: 1. push/free buffer in callback;
  *           2. release not in callback;
  */
-HWMTEST_F(VideoDecStableTest, VideoDecoder_Multithread_CreateByMime_AVBuffer_001, TestSize.Level1,
-          VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->frameCount_ = 30; // 30: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->CreateByMime(), true);
-    struct OH_AVCodecCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputBuffer = InBufferHandle;
-    cb.onNewOutputBuffer = OutBufferHandle;
-    signal->isRunning_ = true;
-    EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+HWMTEST_F(VideoDecStableTest,
+          VideoDecoder_Multithread_CreateByMime_AVBuffer_001, TestSize.Level1,
+          VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->frameCount_ = 30; // 30: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->CreateByMime(), true);
+  struct OH_AVCodecCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputBuffer = InBufferHandle;
+  cb.onNewOutputBuffer = OutBufferHandle;
+  signal->isRunning_ = true;
+  EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
-INSTANTIATE_TEST_SUITE_P(, VideoDecStableTest, testing::Values("Flush", "Stop", "Reset", "SetOutputSurface"));
+INSTANTIATE_TEST_SUITE_P(, VideoDecStableTest,
+                         testing::Values("Flush", "Stop", "Reset",
+                                         "SetOutputSurface"));
 
 /**
  * @tc.name: VideoDecoder_Multithread_001
  * @tc.desc: 1. push/free buffer in callback;
  *           2. operate not in callback;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_001, TestSize.Level1, VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 30; // 30: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecAsyncCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputData = InDataHandle;
-    cb.onNeedOutputData = OutDataHandle;
-    signal->isRunning_ = true;
-    EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_001,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 30; // 30: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecAsyncCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputData = InDataHandle;
+  cb.onNeedOutputData = OutDataHandle;
+  signal->isRunning_ = true;
+  EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -507,28 +508,28 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_001, TestSize.Level
  * @tc.desc: 1. push/free buffer in callback;
  *           2. operate in input callback;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_002, TestSize.Level1, VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecAsyncCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputData = InDataOperate;
-    cb.onNeedOutputData = OutDataHandle;
-    signal->isRunning_ = true;
-    EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_002,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecAsyncCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputData = InDataOperate;
+  cb.onNeedOutputData = OutDataHandle;
+  signal->isRunning_ = true;
+  EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -536,28 +537,28 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_002, TestSize.Level
  * @tc.desc: 1. push/free buffer in callback;
  *           2. operate in output callback;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_003, TestSize.Level1, VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecAsyncCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputData = InDataHandle;
-    cb.onNeedOutputData = OutDataOperate;
-    signal->isRunning_ = true;
-    EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_003,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecAsyncCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputData = InDataHandle;
+  cb.onNeedOutputData = OutDataOperate;
+  signal->isRunning_ = true;
+  EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -566,30 +567,30 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_003, TestSize.Level
  *           2. operate not in callback;
  *           3. set surface;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_004, TestSize.Level1, VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecAsyncCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputData = InDataHandle;
-    cb.onNeedOutputData = OutDataHandle;
-    signal->isRunning_ = true;
-    EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_004,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecAsyncCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputData = InDataHandle;
+  cb.onNeedOutputData = OutDataHandle;
+  signal->isRunning_ = true;
+  EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -598,29 +599,29 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_004, TestSize.Level
  *           2. operate in input callback;
  *           3. set surface;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_005, TestSize.Level1, VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecAsyncCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputData = InDataOperate;
-    cb.onNeedOutputData = OutDataHandle;
-    signal->isRunning_ = true;
-    EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_005,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecAsyncCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputData = InDataOperate;
+  cb.onNeedOutputData = OutDataHandle;
+  signal->isRunning_ = true;
+  EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -628,32 +629,33 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_005, TestSize.Level
  * @tc.desc: 1. push/free buffer in queue;
  *           2. operate not in callback;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_With_Queue_001, TestSize.Level1,
-                VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecAsyncCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputData = InDataQueue;
-    cb.onNeedOutputData = OutDataQueue;
-    EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    signal->isRunning_ = true;
-    vdec->inputLoop_ = make_unique<thread>([&signal]() { InputBufferLoop(signal); });
-    vdec->outputLoop_ = make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_With_Queue_001,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecAsyncCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputData = InDataQueue;
+  cb.onNeedOutputData = OutDataQueue;
+  EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  signal->isRunning_ = true;
+  vdec->inputLoop_ =
+      make_unique<thread>([&signal]() { InputBufferLoop(signal); });
+  vdec->outputLoop_ =
+      make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -661,30 +663,30 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_With_Queue_001, Tes
  * @tc.desc: 1. push/free buffer in queue;
  *           2. operate in input callback;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_With_Queue_002, TestSize.Level1,
-                VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecAsyncCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputData = InDataOperate;
-    cb.onNeedOutputData = OutDataQueue;
-    EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    signal->isRunning_ = true;
-    vdec->outputLoop_ = make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_With_Queue_002,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecAsyncCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputData = InDataOperate;
+  cb.onNeedOutputData = OutDataQueue;
+  EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  signal->isRunning_ = true;
+  vdec->outputLoop_ =
+      make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -693,30 +695,30 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_With_Queue_002, Tes
  *           2. operate in output callback;
  *           3. free buffer in queue;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_With_Queue_003, TestSize.Level1,
-                VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecAsyncCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputData = InDataQueue;
-    cb.onNeedOutputData = OutDataOperate;
-    EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    signal->isRunning_ = true;
-    vdec->inputLoop_ = make_unique<thread>([&signal]() { InputBufferLoop(signal); });
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_With_Queue_003,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecAsyncCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputData = InDataQueue;
+  cb.onNeedOutputData = OutDataOperate;
+  EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  signal->isRunning_ = true;
+  vdec->inputLoop_ =
+      make_unique<thread>([&signal]() { InputBufferLoop(signal); });
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -726,32 +728,32 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_With_Queue_003, Tes
  *           3. render buffer in queue;
  *           4. set surface;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_With_Queue_004, TestSize.Level1,
-                VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecAsyncCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputData = InDataHandle;
-    cb.onNeedOutputData = OutDataQueue;
-    EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
-    signal->isRunning_ = true;
-    vdec->outputLoop_ = make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_With_Queue_004,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecAsyncCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputData = InDataHandle;
+  cb.onNeedOutputData = OutDataQueue;
+  EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
+  signal->isRunning_ = true;
+  vdec->outputLoop_ =
+      make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -761,31 +763,31 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_With_Queue_004, Tes
  *           3. render buffer in queue;
  *           4. set surface;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_With_Queue_005, TestSize.Level1,
-                VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecAsyncCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputData = InDataOperate;
-    cb.onNeedOutputData = OutDataQueue;
-    EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
-    signal->isRunning_ = true;
-    vdec->outputLoop_ = make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_With_Queue_005,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecAsyncCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputData = InDataOperate;
+  cb.onNeedOutputData = OutDataQueue;
+  EXPECT_EQ(vdec->SetCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
+  signal->isRunning_ = true;
+  vdec->outputLoop_ =
+      make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -793,29 +795,29 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_With_Queue_005, Tes
  * @tc.desc: 1. push/free buffer in callback;
  *           2. operate not in callback;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_001, TestSize.Level1, VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 30; // 30: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputBuffer = InBufferHandle;
-    cb.onNewOutputBuffer = OutBufferHandle;
-    signal->isRunning_ = true;
-    EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_001,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 30; // 30: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputBuffer = InBufferHandle;
+  cb.onNewOutputBuffer = OutBufferHandle;
+  signal->isRunning_ = true;
+  EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -823,28 +825,28 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_001, TestS
  * @tc.desc: 1. push/free buffer in callback;
  *           2. operate in input callback;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_002, TestSize.Level1, VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputBuffer = InBufferOperate;
-    cb.onNewOutputBuffer = OutBufferHandle;
-    signal->isRunning_ = true;
-    EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_002,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputBuffer = InBufferOperate;
+  cb.onNewOutputBuffer = OutBufferHandle;
+  signal->isRunning_ = true;
+  EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -852,28 +854,28 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_002, TestS
  * @tc.desc: 1. push/free buffer in callback;
  *           2. operate in output callback;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_003, TestSize.Level1, VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputBuffer = InBufferHandle;
-    cb.onNewOutputBuffer = OutBufferOperate;
-    signal->isRunning_ = true;
-    EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_003,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputBuffer = InBufferHandle;
+  cb.onNewOutputBuffer = OutBufferOperate;
+  signal->isRunning_ = true;
+  EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -882,30 +884,30 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_003, TestS
  *           2. operate not in callback;
  *           3. set surface;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_004, TestSize.Level1, VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputBuffer = InBufferHandle;
-    cb.onNewOutputBuffer = OutBufferHandle;
-    signal->isRunning_ = true;
-    EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_004,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputBuffer = InBufferHandle;
+  cb.onNewOutputBuffer = OutBufferHandle;
+  signal->isRunning_ = true;
+  EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -914,29 +916,29 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_004, TestS
  *           2. operate in input callback;
  *           3. set surface;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_005, TestSize.Level1, VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputBuffer = InBufferOperate;
-    cb.onNewOutputBuffer = OutBufferHandle;
-    signal->isRunning_ = true;
-    EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_005,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputBuffer = InBufferOperate;
+  cb.onNewOutputBuffer = OutBufferHandle;
+  signal->isRunning_ = true;
+  EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -944,32 +946,34 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_005, TestS
  * @tc.desc: 1. push/free buffer in queue;
  *           2. operate not in callback;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_With_Queue_001, TestSize.Level1,
-                VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputBuffer = InBufferQueue;
-    cb.onNewOutputBuffer = OutBufferQueue;
-    EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    signal->isRunning_ = true;
-    vdec->inputLoop_ = make_unique<thread>([&signal]() { InputBufferLoop(signal); });
-    vdec->outputLoop_ = make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest,
+                VideoDecoder_Multithread_AVBuffer_With_Queue_001,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputBuffer = InBufferQueue;
+  cb.onNewOutputBuffer = OutBufferQueue;
+  EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  signal->isRunning_ = true;
+  vdec->inputLoop_ =
+      make_unique<thread>([&signal]() { InputBufferLoop(signal); });
+  vdec->outputLoop_ =
+      make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -977,30 +981,31 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_With_Queue
  * @tc.desc: 1. push/free buffer in queue;
  *           2. operate in input callback;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_With_Queue_002, TestSize.Level1,
-                VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputBuffer = InBufferOperate;
-    cb.onNewOutputBuffer = OutBufferQueue;
-    EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    signal->isRunning_ = true;
-    vdec->outputLoop_ = make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest,
+                VideoDecoder_Multithread_AVBuffer_With_Queue_002,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputBuffer = InBufferOperate;
+  cb.onNewOutputBuffer = OutBufferQueue;
+  EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  signal->isRunning_ = true;
+  vdec->outputLoop_ =
+      make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -1009,30 +1014,31 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_With_Queue
  *           2. operate in output callback;
  *           3. free buffer in queue;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_With_Queue_003, TestSize.Level1,
-                VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputBuffer = InBufferQueue;
-    cb.onNewOutputBuffer = OutBufferOperate;
-    EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    signal->isRunning_ = true;
-    vdec->inputLoop_ = make_unique<thread>([&signal]() { InputBufferLoop(signal); });
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest,
+                VideoDecoder_Multithread_AVBuffer_With_Queue_003,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputBuffer = InBufferQueue;
+  cb.onNewOutputBuffer = OutBufferOperate;
+  EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  signal->isRunning_ = true;
+  vdec->inputLoop_ =
+      make_unique<thread>([&signal]() { InputBufferLoop(signal); });
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -1042,32 +1048,33 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_With_Queue
  *           3. render buffer in queue;
  *           4. set surface;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_With_Queue_004, TestSize.Level1,
-                VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputBuffer = InBufferHandle;
-    cb.onNewOutputBuffer = OutBufferQueue;
-    EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
-    signal->isRunning_ = true;
-    vdec->outputLoop_ = make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest,
+                VideoDecoder_Multithread_AVBuffer_With_Queue_004,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputBuffer = InBufferHandle;
+  cb.onNewOutputBuffer = OutBufferQueue;
+  EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
+  signal->isRunning_ = true;
+  vdec->outputLoop_ =
+      make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Operate(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 
 /**
@@ -1077,60 +1084,60 @@ AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_With_Queue
  *           3. render buffer in queue;
  *           4. set surface;
  */
-AVCODEC_MTEST_P(VideoDecStableTest, VideoDecoder_Multithread_AVBuffer_With_Queue_005, TestSize.Level1,
-                VideoDecSample::threadNum_)
-{
-    auto vdec = make_shared<VideoDecSample>();
-    auto signal = make_shared<VideoDecSignal>(vdec);
-    vdec->operation_ = VideoDecStableTest::GetParam();
-    vdec->frameCount_ = 60; // 60: input frame num
-    vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-    vdec->inPath_ = "720_1280_25_avcc.h264";
-    vdec->outPath_ = GetTestName();
-    EXPECT_EQ(vdec->Create(), true);
-    struct OH_AVCodecCallback cb;
-    cb.onError = OnErrorVoid;
-    cb.onStreamChanged = OnStreamChangedVoid;
-    cb.onNeedInputBuffer = InBufferOperate;
-    cb.onNewOutputBuffer = OutBufferQueue;
-    EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
-    EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
-    signal->isRunning_ = true;
-    vdec->outputLoop_ = make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
-    EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
+AVCODEC_MTEST_P(VideoDecStableTest,
+                VideoDecoder_Multithread_AVBuffer_With_Queue_005,
+                TestSize.Level1, VideoDecSample::threadNum_) {
+  auto vdec = make_shared<VideoDecSample>();
+  auto signal = make_shared<VideoDecSignal>(vdec);
+  vdec->operation_ = VideoDecStableTest::GetParam();
+  vdec->frameCount_ = 60; // 60: input frame num
+  vdec->mime_ = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+  vdec->inPath_ = "720_1280_25_avcc.h264";
+  vdec->outPath_ = GetTestName();
+  EXPECT_EQ(vdec->Create(), true);
+  struct OH_AVCodecCallback cb;
+  cb.onError = OnErrorVoid;
+  cb.onStreamChanged = OnStreamChangedVoid;
+  cb.onNeedInputBuffer = InBufferOperate;
+  cb.onNewOutputBuffer = OutBufferQueue;
+  EXPECT_EQ(vdec->RegisterCallback(cb, signal), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Configure(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_EQ(vdec->SetOutputSurface(), AV_ERR_OK) << SAMPLE_ID;
+  signal->isRunning_ = true;
+  vdec->outputLoop_ =
+      make_unique<thread>([&signal]() { OutputBufferLoop(signal); });
+  EXPECT_EQ(vdec->Start(), AV_ERR_OK) << SAMPLE_ID;
 
-    EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
-    EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
+  EXPECT_TRUE(vdec->WaitForEos()) << SAMPLE_ID;
+  EXPECT_EQ(vdec->Release(), AV_ERR_OK) << SAMPLE_ID;
 }
 } // namespace
 
-int main(int argc, char **argv)
-{
-    uint64_t threadNum = 0;
-    uint64_t timeout = 0;
-    testing::GTEST_FLAG(output) = "xml:./";
-    for (int i = 0; i < argc; ++i) {
-        cout << argv[i] << endl;
-        threadNum = GetNum(argv[i], "--thread_num");
-        timeout = GetNum(argv[i], "--timeout");
-        if (strcmp(argv[i], "--need_dump") == 0) {
-            VideoDecSample::needDump_ = true;
-            DecArgv(i, argc, argv);
-        } else if (strcmp(argv[i], "--rosen") == 0) {
-            VideoDecSample::isRosenWindow_ = true;
-            DecArgv(i, argc, argv);
-        } else if (strcmp(argv[i], "--fcodec") == 0) {
-            VideoDecSample::isHardware_ = false;
-            DecArgv(i, argc, argv);
-        } else if (timeout > 0) {
-            VideoDecSample::sampleTimout_ = timeout;
-            DecArgv(i, argc, argv);
-        } else if (threadNum > 0) {
-            VideoDecSample::threadNum_ = threadNum;
-            DecArgv(i, argc, argv);
-        }
+int main(int argc, char **argv) {
+  uint64_t threadNum = 0;
+  uint64_t timeout = 0;
+  testing::GTEST_FLAG(output) = "xml:./";
+  for (int i = 0; i < argc; ++i) {
+    cout << argv[i] << endl;
+    threadNum = GetNum(argv[i], "--thread_num");
+    timeout = GetNum(argv[i], "--timeout");
+    if (strcmp(argv[i], "--need_dump") == 0) {
+      VideoDecSample::needDump_ = true;
+      DecArgv(i, argc, argv);
+    } else if (strcmp(argv[i], "--rosen") == 0) {
+      VideoDecSample::isRosenWindow_ = true;
+      DecArgv(i, argc, argv);
+    } else if (strcmp(argv[i], "--fcodec") == 0) {
+      VideoDecSample::isHardware_ = false;
+      DecArgv(i, argc, argv);
+    } else if (timeout > 0) {
+      VideoDecSample::sampleTimout_ = timeout;
+      DecArgv(i, argc, argv);
+    } else if (threadNum > 0) {
+      VideoDecSample::threadNum_ = threadNum;
+      DecArgv(i, argc, argv);
     }
-    testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
+  }
+  testing::InitGoogleTest(&argc, argv);
+  return RUN_ALL_TESTS();
 }

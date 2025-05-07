@@ -16,11 +16,11 @@
 #include <gtest/gtest.h>
 
 #include "iconsumer_surface.h"
-#include "platform/ohos/rs_surface_ohos.h"
+
 #include "platform/drawing/rs_surface_converter.h"
 #include "platform/ohos/backend/rs_surface_ohos_gl.h"
 #include "platform/ohos/backend/rs_surface_ohos_raster.h"
-#include "platform/drawing/rs_surface_converter.h"
+#include "platform/ohos/rs_surface_ohos.h"
 #include "render_context/render_context.h"
 
 using namespace testing;
@@ -87,7 +87,7 @@ HWTEST_F(RSSurfaceOhosTest, ConvertToOhosSurface_Test, TestSize.Level1)
     RSSurfaceConverter* rsSurfaceCnvrt = new RSSurfaceConverter();
     ASSERT_NE(rsSurfaceCnvrt, nullptr);
 #ifdef ROSEN_OHOS
-        auto surface = rsSurfaceCnvrt->ConvertToOhosSurface(nullptr);
+    auto surface = rsSurfaceCnvrt->ConvertToOhosSurface(nullptr);
 #endif
     delete rsSurfaceCnvrt;
 }

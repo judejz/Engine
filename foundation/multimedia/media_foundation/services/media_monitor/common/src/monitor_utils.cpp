@@ -13,13 +13,14 @@
  * limitations under the License.
  */
 
+#include "monitor_utils.h"
+#include "log.h"
 #include <climits>
 #include <ctime>
-#include "log.h"
-#include "monitor_utils.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION, "MonitorUtils"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION,
+                                               "MonitorUtils"};
 }
 
 namespace OHOS {
@@ -28,24 +29,24 @@ namespace MediaMonitor {
 
 static constexpr int NANOSECOND_TO_SECOND = 1000000000;
 
-bool IsRealPath(const std::string& inputPath)
-{
-    if (inputPath.length() > PATH_MAX) {
-        MEDIA_LOG_E("invalid path");
-        return false;
-    }
-    return true;
+bool IsRealPath(const std::string &inputPath) {
+  if (inputPath.length() > PATH_MAX) {
+    MEDIA_LOG_E("invalid path");
+    return false;
+  }
+  return true;
 }
 
-uint64_t TimeUtils::GetCurSec()
-{
-    uint64_t result = -1; // -1 for bad result.
-    struct timespec time;
-    int ret = clock_gettime(CLOCK_MONOTONIC, &time);
-    FALSE_RETURN_V_MSG_E(ret >= 0, result, "GetCurSec fail, result:%{public}d", ret);
-    MEDIA_LOG_I("GetCurSec success");
-    result = static_cast<uint64_t>((time.tv_sec) + (time.tv_nsec / NANOSECOND_TO_SECOND));
-    return result;
+uint64_t TimeUtils::GetCurSec() {
+  uint64_t result = -1; // -1 for bad result.
+  struct timespec time;
+  int ret = clock_gettime(CLOCK_MONOTONIC, &time);
+  FALSE_RETURN_V_MSG_E(ret >= 0, result, "GetCurSec fail, result:%{public}d",
+                       ret);
+  MEDIA_LOG_I("GetCurSec success");
+  result = static_cast<uint64_t>((time.tv_sec) +
+                                 (time.tv_nsec / NANOSECOND_TO_SECOND));
+  return result;
 }
 } // namespace MediaMonitor
 } // namespace Media

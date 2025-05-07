@@ -21,32 +21,36 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-void ExTime(Logger &logger, enum Logger::LOG_PHASE phase);
+void ExTime(Logger& logger, enum Logger::LOG_PHASE phase);
 
-#define LOGNEX(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::SetToNoReturn, Logger::SetToContinue, Logger::OutputByFileLog, "exlog", NULL)
-#define LOGCEX(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::SetToContinue, Logger::OutputByFileLog, "exlog", NULL)
-#define LOGEX_FILE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::OutputByFileLog, "exlog", NULL)
-#define LOGEX_FUNC(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    ExTime, Logger::AppendFunc, Logger::OutputByFileLog, "exlog", NULL)
-#define LOGEX_FUNC_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    ExTime, Logger::AppendFuncLine, Logger::OutputByFileLog, "exlog", NULL)
-#define LOGEX_FILE_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    ExTime, Logger::AppendFileLine, Logger::OutputByFileLog, "exlog", NULL)
-#define LOGEX_FFL(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    ExTime, Logger::AppendFileFuncLine, Logger::OutputByFileLog, "exlog", NULL)
-#define LOGEX_PT_FILE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    Logger::AppendPidTid, Logger::OutputByFileLog, "exlog", NULL)
-#define LOGEX_PT_FUNC(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    ExTime, Logger::AppendPidTid, Logger::AppendFunc, Logger::OutputByFileLog, "exlog", NULL)
-#define LOGEX_PT_FUNC_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    ExTime, Logger::AppendPidTid, Logger::AppendFuncLine, Logger::OutputByFileLog, "exlog", NULL)
-#define LOGEX_PT_FILE_LINE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    ExTime, Logger::AppendPidTid, Logger::AppendFileLine, Logger::OutputByFileLog, "exlog", NULL)
-#define LOGEX_PT_FFL(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, \
-    ExTime, Logger::AppendPidTid, Logger::AppendFileFuncLine, Logger::OutputByFileLog, "exlog", NULL)
+#define LOGNEX(level, ...)                                                                                          \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::SetToNoReturn, Logger::SetToContinue, Logger::OutputByFileLog, \
+        "exlog", NULL)
+#define LOGCEX(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::SetToContinue, Logger::OutputByFileLog, "exlog", NULL)
+#define LOGEX_FILE(level, ...) Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::OutputByFileLog, "exlog", NULL)
+#define LOGEX_FUNC(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, ExTime, Logger::AppendFunc, Logger::OutputByFileLog, "exlog", NULL)
+#define LOGEX_FUNC_LINE(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, ExTime, Logger::AppendFuncLine, Logger::OutputByFileLog, "exlog", NULL)
+#define LOGEX_FILE_LINE(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, ExTime, Logger::AppendFileLine, Logger::OutputByFileLog, "exlog", NULL)
+#define LOGEX_FFL(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, ExTime, Logger::AppendFileFuncLine, Logger::OutputByFileLog, "exlog", NULL)
+#define LOGEX_PT_FILE(level, ...) \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, Logger::AppendPidTid, Logger::OutputByFileLog, "exlog", NULL)
+#define LOGEX_PT_FUNC(level, ...)                                                              \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, ExTime, Logger::AppendPidTid, Logger::AppendFunc, \
+        Logger::OutputByFileLog, "exlog", NULL)
+#define LOGEX_PT_FUNC_LINE(level, ...)                                                             \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, ExTime, Logger::AppendPidTid, Logger::AppendFuncLine, \
+        Logger::OutputByFileLog, "exlog", NULL)
+#define LOGEX_PT_FILE_LINE(level, ...)                                                             \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, ExTime, Logger::AppendPidTid, Logger::AppendFileLine, \
+        Logger::OutputByFileLog, "exlog", NULL)
+#define LOGEX_PT_FFL(level, ...)                                                                       \
+    Logger(LOGGER_ARG(level), ##__VA_ARGS__, ExTime, Logger::AppendPidTid, Logger::AppendFileFuncLine, \
+        Logger::OutputByFileLog, "exlog", NULL)
 
 #ifdef TEXGINE_ENABLE_DEBUGLOG
 #define LOGNEX_DEBUG(...) LOGNEX(DEBUG, ##__VA_ARGS__)
@@ -76,7 +80,7 @@ void ExTime(Logger &logger, enum Logger::LOG_PHASE phase);
 #define LOGEX_PT_FFL_DEBUG(...) NoLogger()
 #endif
 } // namespace TextEngine
-} // namespace Roesen
+} // namespace Rosen
 } // namespace OHOS
 
 #endif // ROSEN_MODULES_TEXGINE_EXPORT_TEXGINE_UTILS_EXLOG_H

@@ -15,7 +15,8 @@
 
 #include "netstack_network_profiler.h"
 
-#if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) &&                    \
+    !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
 #include "network_profiler.h"
 #include "time_service_client.h"
 #endif
@@ -23,82 +24,81 @@
 namespace OHOS::NetStack {
 namespace {
 constexpr const size_t BUFFER_MAX_SIZE = 256 * 1024;
-#if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) &&                    \
+    !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
 constexpr const uint64_t NS_TO_MICRO = 1000;
 #endif
+} // namespace
+
+NetworkProfilerUtils::NetworkProfilerUtils() {
+  if (!IsProfilerEnable()) {
+    return;
+  }
+  enable_ = true;
+  requestBeginTime_ = GetBootTime();
 }
 
-NetworkProfilerUtils::NetworkProfilerUtils()
-{
-    if (!IsProfilerEnable()) {
-        return;
-    }
-    enable_ = true;
-    requestBeginTime_ = GetBootTime();
+NetworkProfilerUtils::~NetworkProfilerUtils() {
+  if (data_ != nullptr) {
+    free(data_);
+    data_ = nullptr;
+  }
 }
 
-NetworkProfilerUtils::~NetworkProfilerUtils()
-{
-    if (data_ != nullptr) {
-        free(data_);
-        data_ = nullptr;
-    }
-}
-
-void NetworkProfilerUtils::NetworkProfiling(INetworkMessage &networkMessage)
-{
-    if (!enable_) {
-        return;
-    }
-    networkMessage.SetRequestBeginTime(requestBeginTime_);
-    msg_ = networkMessage.Parse();
+void NetworkProfilerUtils::NetworkProfiling(INetworkMessage &networkMessage) {
+  if (!enable_) {
+    return;
+  }
+  networkMessage.SetRequestBeginTime(requestBeginTime_);
+  msg_ = networkMessage.Parse();
+  if (data_ == nullptr) {
+    data_ = malloc(BUFFER_MAX_SIZE);
     if (data_ == nullptr) {
-        data_ = malloc(BUFFER_MAX_SIZE);
-        if (data_ == nullptr) {
-            return;
-        }
+      return;
     }
-    auto ret = TlvUtils::Encode(msg_, data_, dataSize_);
-    if (ret != TLV_OK) {
-        return;
-    }
-    SendNetworkProfiling();
+  }
+  auto ret = TlvUtils::Encode(msg_, data_, dataSize_);
+  if (ret != TLV_OK) {
+    return;
+  }
+  SendNetworkProfiling();
 }
 
-bool NetworkProfilerUtils::IsProfilerEnable()
-{
-#if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-    auto profiler = OHOS::Developtools::Profiler::NetworkProfiler::GetInstance();
-    if (profiler->IsProfilerEnable()) {
-        return true;
-    }
-    return false;
+bool NetworkProfilerUtils::IsProfilerEnable() {
+#if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) &&                    \
+    !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+  auto profiler = OHOS::Developtools::Profiler::NetworkProfiler::GetInstance();
+  if (profiler->IsProfilerEnable()) {
+    return true;
+  }
+  return false;
 #else
-    return false;
+  return false;
 #endif
 }
 
-void NetworkProfilerUtils::SendNetworkProfiling()
-{
-#if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-    if (data_ == nullptr || dataSize_ <= 0) {
-        return;
-    }
-    auto profiler = OHOS::Developtools::Profiler::NetworkProfiler::GetInstance();
-    profiler->NetworkProfiling(0, static_cast<char *>(data_), dataSize_);
+void NetworkProfilerUtils::SendNetworkProfiling() {
+#if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) &&                    \
+    !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+  if (data_ == nullptr || dataSize_ <= 0) {
+    return;
+  }
+  auto profiler = OHOS::Developtools::Profiler::NetworkProfiler::GetInstance();
+  profiler->NetworkProfiling(0, static_cast<char *>(data_), dataSize_);
 #endif
 }
 
-uint64_t NetworkProfilerUtils::GetBootTime()
-{
-#if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-    auto powerTime = MiscServices::TimeServiceClient::GetInstance()->GetBootTimeNs();
-    if (powerTime < 0) {
-        return 0;
-    }
-    return static_cast<uint64_t>(powerTime / NS_TO_MICRO);
-#else
+uint64_t NetworkProfilerUtils::GetBootTime() {
+#if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) &&                    \
+    !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+  auto powerTime =
+      MiscServices::TimeServiceClient::GetInstance()->GetBootTimeNs();
+  if (powerTime < 0) {
     return 0;
+  }
+  return static_cast<uint64_t>(powerTime / NS_TO_MICRO);
+#else
+  return 0;
 #endif
 }
-}
+} // namespace OHOS::NetStack

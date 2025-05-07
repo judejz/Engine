@@ -32,8 +32,7 @@ public:
     double max_;
     double step_;
 };
-using SliderMakeCallback =
-    std::function<RefPtr<FrameNode>(const SliderConfiguration& sliderConfiguration)>;
+using SliderMakeCallback = std::function<RefPtr<FrameNode>(const SliderConfiguration& sliderConfiguration)>;
 class ACE_EXPORT SliderModelNG : public SliderModel {
 public:
     void Create(float value, float step, float min, float max) override;

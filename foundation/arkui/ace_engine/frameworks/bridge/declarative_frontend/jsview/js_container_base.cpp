@@ -17,7 +17,6 @@
 
 #include "core/components_ng/base/view_stack_model.h"
 
-
 namespace OHOS::Ace::Framework {
 void JSContainerBase::Pop()
 {

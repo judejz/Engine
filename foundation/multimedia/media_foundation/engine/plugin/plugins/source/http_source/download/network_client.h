@@ -16,10 +16,10 @@
 #ifndef HISTREAMER_NETWORK_CLIENT_H
 #define HISTREAMER_NETWORK_CLIENT_H
 
-#include <string>
 #include "network_typs.h"
 #include "plugin/common/plugin_event.h"
 #include "plugin/common/plugin_types.h"
+#include <string>
 
 namespace OHOS {
 namespace Media {
@@ -27,18 +27,18 @@ namespace Plugin {
 namespace HttpPlugin {
 class NetworkClient {
 public:
-    virtual ~NetworkClient() = default;
-    virtual Status Init() = 0;
-    virtual Status Open(const std::string& url) = 0;
-    virtual Status RequestData(long startPos, int len, NetworkServerErrorCode& serverCode,
-                               NetworkClientErrorCode& clientCode) = 0;
-    virtual Status Close() = 0;
-    virtual Status Deinit() = 0;
+  virtual ~NetworkClient() = default;
+  virtual Status Init() = 0;
+  virtual Status Open(const std::string &url) = 0;
+  virtual Status RequestData(long startPos, int len,
+                             NetworkServerErrorCode &serverCode,
+                             NetworkClientErrorCode &clientCode) = 0;
+  virtual Status Close() = 0;
+  virtual Status Deinit() = 0;
 };
-}
-}
-}
-}
-
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 
 #endif

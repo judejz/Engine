@@ -26,18 +26,18 @@ using namespace OHOS::FileManagement::LibN;
 
 class HashStreamNExporter final : public NExporter {
 public:
-    inline static const std::string className_ = "HashStream";
+  inline static const std::string className_ = "HashStream";
 
-    bool Export() override;
-    std::string GetClassName() override;
+  bool Export() override;
+  std::string GetClassName() override;
 
-    static napi_value Constructor(napi_env env, napi_callback_info info);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
 
-    static napi_value Digest(napi_env env, napi_callback_info info);
-    static napi_value Update(napi_env env, napi_callback_info info);
+  static napi_value Digest(napi_env env, napi_callback_info info);
+  static napi_value Update(napi_env env, napi_callback_info info);
 
-    HashStreamNExporter(napi_env env, napi_value exports);
-    ~HashStreamNExporter() override;
+  HashStreamNExporter(napi_env env, napi_value exports);
+  ~HashStreamNExporter() override;
 };
 } // namespace ModuleFileIO
 } // namespace FileManagement

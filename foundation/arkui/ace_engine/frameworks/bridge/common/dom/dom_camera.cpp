@@ -49,10 +49,8 @@ bool DOMCamera::SetSpecializedAttr(const std::pair<std::string, std::string>& at
     // Operator map for attr
     static const std::unordered_map<std::string, void (*)(const RefPtr<CameraComponent>&, const std::string&)>
         attrOperators = {
-            { DOM_CAMERA_FLASH,
-                [](const RefPtr<CameraComponent>& cameraComponent, const std::string& val) {
-                    cameraComponent->SetFlash(GetFlashType(val));
-                } },
+            { DOM_CAMERA_FLASH, [](const RefPtr<CameraComponent>& cameraComponent,
+                                    const std::string& val) { cameraComponent->SetFlash(GetFlashType(val)); } },
             { DOM_CAMERA_DEVICE_POSITION,
                 [](const RefPtr<CameraComponent>& cameraComponent, const std::string& val) {
                     cameraComponent->SetDevicePosition(GetDevicePosition(val));
@@ -71,10 +69,8 @@ bool DOMCamera::AddSpecializedEvent(int32_t pageId, const std::string& event)
     // Operator map for event
     static const std::unordered_map<std::string, void (*)(const RefPtr<CameraComponent>&, const EventMarker&)>
         eventOperators = {
-            { DOM_ERROR,
-                [](const RefPtr<CameraComponent>& cameraComponent, const EventMarker& event) {
-                    cameraComponent->SetErrorEventId(event);
-                } },
+            { DOM_ERROR, [](const RefPtr<CameraComponent>& cameraComponent,
+                             const EventMarker& event) { cameraComponent->SetErrorEventId(event); } },
         };
     auto operatorIter = eventOperators.find(event);
     if (operatorIter != eventOperators.end()) {

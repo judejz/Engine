@@ -30,19 +30,27 @@ namespace NativePreferences {
 
 class PREF_API_EXPORT PreferencesObserver {
 public:
-    enum RegisterMode { LOCAL_CHANGE = 0, MULTI_PRECESS_CHANGE, DATA_CHANGE, CHANGE_BUTT };
-    PREF_API_EXPORT virtual ~PreferencesObserver();
+  enum RegisterMode {
+    LOCAL_CHANGE = 0,
+    MULTI_PRECESS_CHANGE,
+    DATA_CHANGE,
+    CHANGE_BUTT
+  };
+  PREF_API_EXPORT virtual ~PreferencesObserver();
 
-    /**
-     * @brief  A callback function when the data changes.
-     *
-     * This function is the callback when the value corresponding to key in the preferences changes.
-     *
-     * @param key Indicates the key of the preferences. It cannot be empty.
-     */
-    virtual void OnChange(const std::string &key) = 0;
+  /**
+   * @brief  A callback function when the data changes.
+   *
+   * This function is the callback when the value corresponding to key in the
+   * preferences changes.
+   *
+   * @param key Indicates the key of the preferences. It cannot be empty.
+   */
+  virtual void OnChange(const std::string &key) = 0;
 
-    virtual void OnChange(const std::map<std::string, NativePreferences::PreferencesValue> &records) {};
+  virtual void
+  OnChange(const std::map<std::string, NativePreferences::PreferencesValue>
+               &records){};
 };
 } // End of namespace NativePreferences
 } // End of namespace OHOS

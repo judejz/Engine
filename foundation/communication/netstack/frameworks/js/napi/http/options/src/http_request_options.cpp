@@ -34,272 +34,219 @@ HttpRequestOptions::HttpRequestOptions()
       maxLimit_(HttpConstant::DEFAULT_MAX_LIMIT),
       connectTimeout_(HttpConstant::DEFAULT_CONNECT_TIMEOUT),
       usingProtocol_(HttpProtocol::HTTP_NONE),
-      dataType_(HttpDataType::NO_DATA_TYPE),
-      priority_(MIN_PRIORITY),
-      usingHttpProxyType_(UsingHttpProxyType::USE_DEFAULT),
-      httpProxyPort_(0),
-      resumeFromNumber_(0),
-      resumeToNumber_(0)
-{
+      dataType_(HttpDataType::NO_DATA_TYPE), priority_(MIN_PRIORITY),
+      usingHttpProxyType_(UsingHttpProxyType::USE_DEFAULT), httpProxyPort_(0),
+      resumeFromNumber_(0), resumeToNumber_(0) {}
+
+void HttpRequestOptions::SetUrl(const std::string &url) { url_ = url; }
+
+void HttpRequestOptions::SetMethod(const std::string &method) {
+  method_ = method;
 }
 
-void HttpRequestOptions::SetUrl(const std::string &url)
-{
-    url_ = url;
+void HttpRequestOptions::SetBody(const void *data, size_t length) {
+  body_.append(static_cast<const char *>(data), length);
 }
 
-void HttpRequestOptions::SetMethod(const std::string &method)
-{
-    method_ = method;
+void HttpRequestOptions::SetHeader(const std::string &key,
+                                   const std::string &val) {
+  header_[key] = val;
 }
 
-void HttpRequestOptions::SetBody(const void *data, size_t length)
-{
-    body_.append(static_cast<const char *>(data), length);
+void HttpRequestOptions::SetReadTimeout(uint32_t readTimeout) {
+  readTimeout_ = readTimeout;
 }
 
-void HttpRequestOptions::SetHeader(const std::string &key, const std::string &val)
-{
-    header_[key] = val;
+void HttpRequestOptions::SetMaxLimit(uint32_t maxLimit) {
+  if (maxLimit > HttpConstant::MAX_LIMIT) {
+    NETSTACK_LOGD("maxLimit setting exceeds the maximum limit, use max limit");
+    maxLimit_ = HttpConstant::MAX_LIMIT;
+    return;
+  }
+  maxLimit_ = maxLimit;
 }
 
-void HttpRequestOptions::SetReadTimeout(uint32_t readTimeout)
-{
-    readTimeout_ = readTimeout;
+void HttpRequestOptions::SetConnectTimeout(uint32_t connectTimeout) {
+  connectTimeout_ = connectTimeout;
 }
 
-void HttpRequestOptions::SetMaxLimit(uint32_t maxLimit)
-{
-    if (maxLimit > HttpConstant::MAX_LIMIT) {
-        NETSTACK_LOGD("maxLimit setting exceeds the maximum limit, use max limit");
-        maxLimit_ = HttpConstant::MAX_LIMIT;
-        return;
-    }
-    maxLimit_ = maxLimit;
+const std::string &HttpRequestOptions::GetUrl() const { return url_; }
+
+const std::string &HttpRequestOptions::GetMethod() const { return method_; }
+
+const std::string &HttpRequestOptions::GetBody() const { return body_; }
+
+const std::map<std::string, std::string> &
+HttpRequestOptions::GetHeader() const {
+  return header_;
 }
 
-void HttpRequestOptions::SetConnectTimeout(uint32_t connectTimeout)
-{
-    connectTimeout_ = connectTimeout;
+uint32_t HttpRequestOptions::GetReadTimeout() const { return readTimeout_; }
+
+uint32_t HttpRequestOptions::GetMaxLimit() const { return maxLimit_; }
+
+uint32_t HttpRequestOptions::GetConnectTimeout() const {
+  return connectTimeout_;
 }
 
-const std::string &HttpRequestOptions::GetUrl() const
-{
-    return url_;
+void HttpRequestOptions::SetUsingProtocol(HttpProtocol httpProtocol) {
+  usingProtocol_ = httpProtocol;
 }
 
-const std::string &HttpRequestOptions::GetMethod() const
-{
-    return method_;
+uint32_t HttpRequestOptions::GetHttpVersion() const {
+  if (usingProtocol_ == HttpProtocol::HTTP3) {
+    NETSTACK_LOGD("CURL_HTTP_VERSION_3");
+    return CURL_HTTP_VERSION_3;
+  }
+  if (usingProtocol_ == HttpProtocol::HTTP2) {
+    NETSTACK_LOGD("CURL_HTTP_VERSION_2_0");
+    return CURL_HTTP_VERSION_2_0;
+  }
+  if (usingProtocol_ == HttpProtocol::HTTP1_1) {
+    NETSTACK_LOGD("CURL_HTTP_VERSION_1_1");
+    return CURL_HTTP_VERSION_1_1;
+  }
+  return CURL_HTTP_VERSION_NONE;
 }
 
-const std::string &HttpRequestOptions::GetBody() const
-{
-    return body_;
+void HttpRequestOptions::SetRequestTime(const std::string &time) {
+  requestTime_ = time;
 }
 
-const std::map<std::string, std::string> &HttpRequestOptions::GetHeader() const
-{
-    return header_;
+const std::string &HttpRequestOptions::GetRequestTime() const {
+  return requestTime_;
 }
 
-uint32_t HttpRequestOptions::GetReadTimeout() const
-{
-    return readTimeout_;
+void HttpRequestOptions::SetHttpDataType(HttpDataType dataType) {
+  if (dataType != HttpDataType::STRING &&
+      dataType != HttpDataType::ARRAY_BUFFER &&
+      dataType != HttpDataType::OBJECT) {
+    return;
+  }
+  dataType_ = dataType;
 }
 
-uint32_t HttpRequestOptions::GetMaxLimit() const
-{
-    return maxLimit_;
+HttpDataType HttpRequestOptions::GetHttpDataType() const { return dataType_; }
+
+void HttpRequestOptions::SetPriority(uint32_t priority) {
+  if (priority < MIN_PRIORITY || priority > MAX_PRIORITY) {
+    return;
+  }
+  priority_ = priority;
 }
 
-uint32_t HttpRequestOptions::GetConnectTimeout() const
-{
-    return connectTimeout_;
+uint32_t HttpRequestOptions::GetPriority() const { return priority_; }
+
+void HttpRequestOptions::SetUsingHttpProxyType(UsingHttpProxyType type) {
+  usingHttpProxyType_ = type;
 }
 
-void HttpRequestOptions::SetUsingProtocol(HttpProtocol httpProtocol)
-{
-    usingProtocol_ = httpProtocol;
+UsingHttpProxyType HttpRequestOptions::GetUsingHttpProxyType() const {
+  return usingHttpProxyType_;
 }
 
-uint32_t HttpRequestOptions::GetHttpVersion() const
-{
-    if (usingProtocol_ == HttpProtocol::HTTP3) {
-        NETSTACK_LOGD("CURL_HTTP_VERSION_3");
-        return CURL_HTTP_VERSION_3;
-    }
-    if (usingProtocol_ == HttpProtocol::HTTP2) {
-        NETSTACK_LOGD("CURL_HTTP_VERSION_2_0");
-        return CURL_HTTP_VERSION_2_0;
-    }
-    if (usingProtocol_ == HttpProtocol::HTTP1_1) {
-        NETSTACK_LOGD("CURL_HTTP_VERSION_1_1");
-        return CURL_HTTP_VERSION_1_1;
-    }
-    return CURL_HTTP_VERSION_NONE;
+void HttpRequestOptions::SetSpecifiedHttpProxy(
+    const std::string &host, int32_t port, const std::string &exclusionList) {
+  httpProxyHost_ = host;
+  httpProxyPort_ = port;
+  httpProxyExclusions_ = exclusionList;
 }
 
-void HttpRequestOptions::SetRequestTime(const std::string &time)
-{
-    requestTime_ = time;
+void HttpRequestOptions::GetSpecifiedHttpProxy(std::string &host, int32_t &port,
+                                               std::string &exclusionList) {
+  host = httpProxyHost_;
+  port = httpProxyPort_;
+  exclusionList = httpProxyExclusions_;
 }
 
-const std::string &HttpRequestOptions::GetRequestTime() const
-{
-    return requestTime_;
+void HttpRequestOptions::SetClientCert(std::string &cert, std::string &certType,
+                                       std::string &key,
+                                       Secure::SecureChar &keyPasswd) {
+  cert_ = cert;
+  certType_ = certType;
+  key_ = key;
+  keyPasswd_ = keyPasswd;
 }
 
-void HttpRequestOptions::SetHttpDataType(HttpDataType dataType)
-{
-    if (dataType != HttpDataType::STRING && dataType != HttpDataType::ARRAY_BUFFER &&
-        dataType != HttpDataType::OBJECT) {
-        return;
-    }
-    dataType_ = dataType;
+void HttpRequestOptions::AddMultiFormData(const MultiFormData &multiFormData) {
+  multiFormDataList_.push_back(multiFormData);
 }
 
-HttpDataType HttpRequestOptions::GetHttpDataType() const
-{
-    return dataType_;
+void HttpRequestOptions::GetClientCert(std::string &cert, std::string &certType,
+                                       std::string &key,
+                                       Secure::SecureChar &keyPasswd) {
+  cert = cert_;
+  certType = certType_;
+  key = key_;
+  keyPasswd = keyPasswd_;
 }
 
-void HttpRequestOptions::SetPriority(uint32_t priority)
-{
-    if (priority < MIN_PRIORITY || priority > MAX_PRIORITY) {
-        return;
-    }
-    priority_ = priority;
+void HttpRequestOptions::SetCaPath(const std::string &path) {
+  if (path.empty()) {
+    return;
+  }
+
+  caPath_ = path;
 }
 
-uint32_t HttpRequestOptions::GetPriority() const
-{
-    return priority_;
+const std::string &HttpRequestOptions::GetCaPath() const { return caPath_; }
+
+void HttpRequestOptions::SetDohUrl(const std::string &dohUrl) {
+  if (dohUrl.empty()) {
+    return;
+  }
+  dohUrl_ = dohUrl;
 }
 
-void HttpRequestOptions::SetUsingHttpProxyType(UsingHttpProxyType type)
-{
-    usingHttpProxyType_ = type;
+const std::string &HttpRequestOptions::GetDohUrl() const { return dohUrl_; }
+
+void HttpRequestOptions::SetRangeNumber(int64_t resumeFromNumber,
+                                        int64_t resumeToNumber) {
+  if (resumeFromNumber >= MIN_RESUM_NUMBER &&
+      resumeFromNumber <= MAX_RESUM_NUMBER) {
+    resumeFromNumber_ = resumeFromNumber;
+  }
+  if (resumeToNumber >= MIN_RESUM_NUMBER &&
+      resumeToNumber <= MAX_RESUM_NUMBER) {
+    resumeToNumber_ = resumeToNumber;
+  }
 }
 
-UsingHttpProxyType HttpRequestOptions::GetUsingHttpProxyType() const
-{
-    return usingHttpProxyType_;
+std::string HttpRequestOptions::GetRangeString() const {
+  bool isSetFrom = resumeFromNumber_ >= MIN_RESUM_NUMBER;
+  bool isSetTo = resumeToNumber_ >= MIN_RESUM_NUMBER;
+  if (!isSetTo && !isSetFrom) {
+    return "";
+  } else if (!isSetTo && isSetFrom) {
+    return std::to_string(resumeFromNumber_) + '-';
+  } else if (isSetTo && !isSetFrom) {
+    return '-' + std::to_string(resumeToNumber_);
+  } else if (resumeToNumber_ <= resumeFromNumber_) {
+    return "";
+  } else {
+    return std::to_string(resumeFromNumber_) + '-' +
+           std::to_string(resumeToNumber_);
+  }
 }
 
-void HttpRequestOptions::SetSpecifiedHttpProxy(const std::string &host, int32_t port, const std::string &exclusionList)
-{
-    httpProxyHost_ = host;
-    httpProxyPort_ = port;
-    httpProxyExclusions_ = exclusionList;
+const std::vector<std::string> &HttpRequestOptions::GetDnsServers() const {
+  return dnsServers_;
 }
 
-void HttpRequestOptions::GetSpecifiedHttpProxy(std::string &host, int32_t &port, std::string &exclusionList)
-{
-    host = httpProxyHost_;
-    port = httpProxyPort_;
-    exclusionList = httpProxyExclusions_;
+void HttpRequestOptions::SetDnsServers(
+    const std::vector<std::string> &dnsServers) {
+  dnsServers_ = dnsServers;
 }
 
-void HttpRequestOptions::SetClientCert(
-    std::string &cert, std::string &certType, std::string &key, Secure::SecureChar &keyPasswd)
-{
-    cert_ = cert;
-    certType_ = certType;
-    key_ = key;
-    keyPasswd_ = keyPasswd;
+std::vector<MultiFormData> HttpRequestOptions::GetMultiPartDataList() {
+  return multiFormDataList_;
 }
 
-void HttpRequestOptions::AddMultiFormData(const MultiFormData &multiFormData)
-{
-    multiFormDataList_.push_back(multiFormData);
+void HttpRequestOptions::SetCertificatePinning(std::string certPIN) {
+  certificatePinning_ = std::move(certPIN);
 }
 
-void HttpRequestOptions::GetClientCert(
-    std::string &cert, std::string &certType, std::string &key, Secure::SecureChar &keyPasswd)
-{
-    cert = cert_;
-    certType = certType_;
-    key = key_;
-    keyPasswd = keyPasswd_;
-}
-
-void HttpRequestOptions::SetCaPath(const std::string &path)
-{
-    if (path.empty()) {
-        return;
-    }
-
-    caPath_ = path;
-}
-
-const std::string &HttpRequestOptions::GetCaPath() const
-{
-    return caPath_;
-}
-
-void HttpRequestOptions::SetDohUrl(const std::string &dohUrl)
-{
-    if (dohUrl.empty()) {
-        return;
-    }
-    dohUrl_ = dohUrl;
-}
-
-const std::string &HttpRequestOptions::GetDohUrl() const
-{
-    return dohUrl_;
-}
-
-void HttpRequestOptions::SetRangeNumber(int64_t resumeFromNumber, int64_t resumeToNumber)
-{
-    if (resumeFromNumber >= MIN_RESUM_NUMBER && resumeFromNumber <= MAX_RESUM_NUMBER) {
-        resumeFromNumber_ = resumeFromNumber;
-    }
-    if (resumeToNumber >= MIN_RESUM_NUMBER && resumeToNumber <= MAX_RESUM_NUMBER) {
-        resumeToNumber_ = resumeToNumber;
-    }
-}
-
-std::string HttpRequestOptions::GetRangeString() const
-{
-    bool isSetFrom = resumeFromNumber_ >= MIN_RESUM_NUMBER;
-    bool isSetTo = resumeToNumber_ >= MIN_RESUM_NUMBER;
-    if (!isSetTo && !isSetFrom) {
-        return "";
-    } else if (!isSetTo && isSetFrom) {
-        return std::to_string(resumeFromNumber_) + '-';
-    } else if (isSetTo && !isSetFrom) {
-        return '-' + std::to_string(resumeToNumber_);
-    } else if (resumeToNumber_ <= resumeFromNumber_) {
-        return "";
-    } else {
-        return std::to_string(resumeFromNumber_) + '-' + std::to_string(resumeToNumber_);
-    }
-}
-
-const std::vector<std::string> &HttpRequestOptions::GetDnsServers() const
-{
-    return dnsServers_;
-}
-
-void HttpRequestOptions::SetDnsServers(const std::vector<std::string> &dnsServers)
-{
-    dnsServers_ = dnsServers;
-}
-
-std::vector<MultiFormData> HttpRequestOptions::GetMultiPartDataList()
-{
-    return multiFormDataList_;
-}
-
-void HttpRequestOptions::SetCertificatePinning(std::string certPIN)
-{
-    certificatePinning_ = std::move(certPIN);
-}
-
-std::string HttpRequestOptions::GetCertificatePinning() const
-{
-    return certificatePinning_;
+std::string HttpRequestOptions::GetCertificatePinning() const {
+  return certificatePinning_;
 }
 } // namespace OHOS::NetStack::Http

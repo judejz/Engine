@@ -14,91 +14,78 @@
  */
 
 #include "rs_surface_frame_ios.h"
-#include <queue>
-#include <vector>
 #include "platform/common/rs_log.h"
 #include "render_context/render_context.h"
+#include <queue>
+#include <vector>
 
 namespace OHOS {
 namespace Rosen {
 RSSurfaceFrameIOS::RSSurfaceFrameIOS(int32_t width, int32_t height)
-    : width_(width), height_(height)
-{
-}
+    : width_(width), height_(height) {}
 
-void RSSurfaceFrameIOS::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height)
-{
-}
+void RSSurfaceFrameIOS::SetDamageRegion(int32_t left, int32_t top,
+                                        int32_t width, int32_t height) {}
 
-int32_t RSSurfaceFrameIOS::GetBufferAge() const
-{
-    return -1;
-}
+int32_t RSSurfaceFrameIOS::GetBufferAge() const { return -1; }
 
 #ifndef USE_ROSEN_DRAWING
-SkCanvas* RSSurfaceFrameIOS::GetCanvas()
-{
-    if (surface_ == nullptr) {
-        CreateSurface();
-    }
+SkCanvas *RSSurfaceFrameIOS::GetCanvas() {
+  if (surface_ == nullptr) {
+    CreateSurface();
+  }
 
-    if (surface_ != nullptr) {
-        return surface_->getCanvas();
-    }
-    return nullptr;
+  if (surface_ != nullptr) {
+    return surface_->getCanvas();
+  }
+  return nullptr;
 }
 
-sk_sp<SkSurface> RSSurfaceFrameIOS::GetSurface()
-{
-    return surface_;
-}
+sk_sp<SkSurface> RSSurfaceFrameIOS::GetSurface() { return surface_; }
 #else
-Drawing::Canvas* RSSurfaceFrameIOS::GetCanvas()
-{
-    if (surface_ == nullptr) {
-        CreateSurface();
-    }
+Drawing::Canvas *RSSurfaceFrameIOS::GetCanvas() {
+  if (surface_ == nullptr) {
+    CreateSurface();
+  }
 
-    if (surface_ != nullptr) {
-        return surface_->GetCanvas().get();
-    }
-    return nullptr;
+  if (surface_ != nullptr) {
+    return surface_->GetCanvas().get();
+  }
+  return nullptr;
 }
 
-std::shared_ptr<Drawing::Surface> RSSurfaceFrameIOS::GetSurface()
-{
-    if (surface_ == nullptr) {
-        CreateSurface();
-    }
-    return surface_;
+std::shared_ptr<Drawing::Surface> RSSurfaceFrameIOS::GetSurface() {
+  if (surface_ == nullptr) {
+    CreateSurface();
+  }
+  return surface_;
 }
 #endif
 
-void RSSurfaceFrameIOS::SetRenderContext(RenderContext* context)
-{
-    context_ = context;
+void RSSurfaceFrameIOS::SetRenderContext(RenderContext *context) {
+  context_ = context;
 }
 
-void RSSurfaceFrameIOS::CreateSurface()
-{
+void RSSurfaceFrameIOS::CreateSurface() {
 #ifdef USE_GPU
-    if (context_ == nullptr) {
-        ROSEN_LOGE("RSSurfaceFrameIOS::CreateSurface, context_ is null!");
-        return;
-    }
-    surface_ = context_->AcquireSurface(width_, height_);
+  if (context_ == nullptr) {
+    ROSEN_LOGE("RSSurfaceFrameIOS::CreateSurface, context_ is null!");
+    return;
+  }
+  surface_ = context_->AcquireSurface(width_, height_);
 #else
-    if (!surface_) {
-        SkImageInfo info = SkImageInfo::MakeN32(width_, height_, kPremul_SkAlphaType, SkColorSpace::MakeSRGB());
-        surface_ = SkSurface::MakeRaster(info, nullptr);
-        static std::queue<sk_sp<SkSurface>> surfaceQueue;
-        if (surface_) {
-            surfaceQueue.push(surface_);
-        }
-        if (surfaceQueue.size() > 2) { // 2 for surfaceQueue max size
-            surfaceQueue.pop();
-        }
+  if (!surface_) {
+    SkImageInfo info = SkImageInfo::MakeN32(
+        width_, height_, kPremul_SkAlphaType, SkColorSpace::MakeSRGB());
+    surface_ = SkSurface::MakeRaster(info, nullptr);
+    static std::queue<sk_sp<SkSurface>> surfaceQueue;
+    if (surface_) {
+      surfaceQueue.push(surface_);
     }
+    if (surfaceQueue.size() > 2) { // 2 for surfaceQueue max size
+      surfaceQueue.pop();
+    }
+  }
 #endif
 }
 } // namespace Rosen

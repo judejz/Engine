@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "drawable/rs_canvas_render_node_drawable.h"
 #include "pipeline/rs_canvas_render_node.h"
 #include "pipeline/rs_uni_render_thread.h"
@@ -206,4 +207,4 @@ HWTEST(RSCanvasRenderNodeDrawableTest, EnableRecordingOptimizationTest, TestSize
     res = drawable->EnableRecordingOptimization(params);
     ASSERT_FALSE(res);
 }
-}
+} // namespace OHOS::Rosen

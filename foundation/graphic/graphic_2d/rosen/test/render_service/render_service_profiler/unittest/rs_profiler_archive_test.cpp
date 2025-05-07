@@ -45,7 +45,7 @@ HWTEST_F(RSProfilerArchiveTest, SerializeCharTest, testing::ext::TestSize.Level1
     reader.Serialize(result);
     EXPECT_EQ(initial, result);
 }
- 
+
 /*
  * @tc.name: SerializeFloatTest
  * @tc.desc: Test Archive float serialization
@@ -135,7 +135,6 @@ HWTEST_F(RSProfilerArchiveTest, SerializeUInt8Test, testing::ext::TestSize.Level
     reader.Serialize(result);
     EXPECT_EQ(initial, result);
 }
-
 
 /*
  * @tc.name: SerializeUint32Test

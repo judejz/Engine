@@ -15,72 +15,76 @@
 #ifndef AVRECORDER_CALLBACK_H
 #define AVRECORDER_CALLBACK_H
 
-#include "avrecorder_napi.h"
-#include "recorder.h"
 #include "av_common.h"
+#include "avrecorder_napi.h"
+#include "common_napi.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
-#include "common_napi.h"
+#include "recorder.h"
 
 namespace OHOS {
 namespace Media {
 class AVRecorderCallback : public RecorderCallback {
 public:
-    explicit AVRecorderCallback(napi_env env);
-    virtual ~AVRecorderCallback();
+  explicit AVRecorderCallback(napi_env env);
+  virtual ~AVRecorderCallback();
 
-    void SaveCallbackReference(const std::string &name, std::weak_ptr<AutoRef> ref);
-    void CancelCallbackReference(const std::string &name);
-    void ClearCallbackReference();
-    void SendErrorCallback(int32_t errCode, const std::string &msg);
-    void SendStateCallback(const std::string &state, const StateChangeReason &reason);
-    void SendAudioCaptureChangeCallback(const AudioRecorderChangeInfo &audioRecorderChangeInfo);
-    void SendPhotoAssertAvailableCallback(const std::string &uri);
-    std::string GetState();
+  void SaveCallbackReference(const std::string &name,
+                             std::weak_ptr<AutoRef> ref);
+  void CancelCallbackReference(const std::string &name);
+  void ClearCallbackReference();
+  void SendErrorCallback(int32_t errCode, const std::string &msg);
+  void SendStateCallback(const std::string &state,
+                         const StateChangeReason &reason);
+  void SendAudioCaptureChangeCallback(
+      const AudioRecorderChangeInfo &audioRecorderChangeInfo);
+  void SendPhotoAssertAvailableCallback(const std::string &uri);
+  std::string GetState();
 
 protected:
-    void OnError(RecorderErrorType errorType, int32_t errCode) override;
-    void OnInfo(int32_t type, int32_t extra) override;
-    void OnAudioCaptureChange(const AudioRecorderChangeInfo &audioRecorderChangeInfo) override;
-    void OnPhotoAssertAvailable(const std::string &uri) override;
+  void OnError(RecorderErrorType errorType, int32_t errCode) override;
+  void OnInfo(int32_t type, int32_t extra) override;
+  void OnAudioCaptureChange(
+      const AudioRecorderChangeInfo &audioRecorderChangeInfo) override;
+  void OnPhotoAssertAvailable(const std::string &uri) override;
 
 private:
-    struct AVRecordJsCallback {
-        std::weak_ptr<AutoRef> autoRef;
-        std::string callbackName = "unknown";
-        std::string errorMsg = "unknown";
-        int32_t errorCode = MSERR_EXT_UNKNOWN;
-        int32_t reason = 1;
-        std::string state = "unknown";
-        AudioRecorderChangeInfo audioRecorderChangeInfo;
-        std::string uri = "unknown";
-    };
-    void OnJsErrorCallBack(AVRecordJsCallback *jsCb) const;
-    void OnJsStateCallBack(AVRecordJsCallback *jsCb) const;
-    void OnJsAudioCaptureChangeCallback(AVRecordJsCallback *jsCb) const;
+  struct AVRecordJsCallback {
+    std::weak_ptr<AutoRef> autoRef;
+    std::string callbackName = "unknown";
+    std::string errorMsg = "unknown";
+    int32_t errorCode = MSERR_EXT_UNKNOWN;
+    int32_t reason = 1;
+    std::string state = "unknown";
+    AudioRecorderChangeInfo audioRecorderChangeInfo;
+    std::string uri = "unknown";
+  };
+  void OnJsErrorCallBack(AVRecordJsCallback *jsCb) const;
+  void OnJsStateCallBack(AVRecordJsCallback *jsCb) const;
+  void OnJsAudioCaptureChangeCallback(AVRecordJsCallback *jsCb) const;
 #ifdef SUPPORT_RECORDER_CREATE_FILE
-    void OnJsPhotoAssertAvailableCallback(AVRecordJsCallback *jsCb) const;
+  void OnJsPhotoAssertAvailableCallback(AVRecordJsCallback *jsCb) const;
 #endif
-    napi_env env_ = nullptr;
-    std::mutex mutex_;
-    std::string currentState_ = AVRecorderState::STATE_IDLE;
-    std::map<std::string, std::weak_ptr<AutoRef>> refMap_;
+  napi_env env_ = nullptr;
+  std::mutex mutex_;
+  std::string currentState_ = AVRecorderState::STATE_IDLE;
+  std::map<std::string, std::weak_ptr<AutoRef>> refMap_;
 };
 
 class AudioCaptureChangeInfoJsCallback : public MediaJsResult {
 public:
-    explicit AudioCaptureChangeInfoJsCallback(AudioRecorderChangeInfo value)
-        : value_(value)
-    {
-    }
-    ~AudioCaptureChangeInfoJsCallback() = default;
-    napi_status GetJsResult(napi_env env, napi_value &result);
-    napi_status SetAudioCapturerInfo(napi_env env, napi_value &captureInfo, napi_value &result);
-    napi_status SetDeviceInfo(napi_env env, napi_value &deviceDescriptors, napi_value &result);
+  explicit AudioCaptureChangeInfoJsCallback(AudioRecorderChangeInfo value)
+      : value_(value) {}
+  ~AudioCaptureChangeInfoJsCallback() = default;
+  napi_status GetJsResult(napi_env env, napi_value &result);
+  napi_status SetAudioCapturerInfo(napi_env env, napi_value &captureInfo,
+                                   napi_value &result);
+  napi_status SetDeviceInfo(napi_env env, napi_value &deviceDescriptors,
+                            napi_value &result);
 
 private:
-    AudioRecorderChangeInfo value_;
-    napi_status SetDeviceProperty(napi_env env, napi_value &element);
+  AudioRecorderChangeInfo value_;
+  napi_status SetDeviceProperty(napi_env env, napi_value &element);
 };
 } // namespace Media
 } // namespace OHOS

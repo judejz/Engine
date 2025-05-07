@@ -13,11 +13,10 @@
  * limitations under the License.
  */
 
-#include <iostream>
-#include <vector>
-
 #include <gtest/gtest.h>
 #include <hb.h>
+#include <iostream>
+#include <vector>
 
 #include "opentype_parser/cmap_parser.h"
 #include "param_test_macros.h"
@@ -40,7 +39,7 @@ void InitSystemFontMockVars(Mockvars vars)
 }
 
 #ifndef USE_ROSEN_DRAWING
-std::shared_ptr<TexgineTypeface> TexgineTypeface::MakeFromFile(const std::string &path)
+std::shared_ptr<TexgineTypeface> TexgineTypeface::MakeFromFile(const std::string& path)
 {
     return g_fontLoadMockvars.texgineTypeface;
 }

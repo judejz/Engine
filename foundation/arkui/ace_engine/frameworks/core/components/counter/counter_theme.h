@@ -59,8 +59,8 @@ public:
             }
             theme->alphaDisabled_ = counterPattern->GetAttr<double>("button_alpha_disabled", BUTTON_ALPHA_DISABLED);
             theme->contentTextStyle_.SetFontSize(counterPattern->GetAttr<Dimension>("title_font_size", 15.0_vp));
-            theme->contentTextStyle_.SetTextColor(counterPattern->GetAttr<Color>("title_font_color",
-                Color(0xff191919)));
+            theme->contentTextStyle_.SetTextColor(
+                counterPattern->GetAttr<Color>("title_font_color", Color(0xff191919)));
             theme->backgroundColor_ = counterPattern->GetAttr<Color>("title_background_color", Color::WHITE);
         }
     };

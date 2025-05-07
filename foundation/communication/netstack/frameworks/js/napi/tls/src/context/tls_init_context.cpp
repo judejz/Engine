@@ -19,46 +19,48 @@
 
 #include "context_key.h"
 #include "event_manager.h"
-#include "netstack_log.h"
 #include "napi_utils.h"
+#include "netstack_log.h"
 
 namespace OHOS::NetStack::TlsSocket {
 static constexpr std::string_view PARSE_ERROR = "Parameter error";
 static constexpr const char *INTERFACE_TCP_SOCKET = "TCPSocket";
 
-TLSInitContext::TLSInitContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+TLSInitContext::TLSInitContext(napi_env env, EventManager *manager)
+    : BaseContext(env, manager) {}
 
-void TLSInitContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    bool valid = CheckParamsType(params, paramsCount);
-    if (!valid) {
-        return;
-    }
+void TLSInitContext::ParseParams(napi_value *params, size_t paramsCount) {
+  bool valid = CheckParamsType(params, paramsCount);
+  if (!valid) {
+    return;
+  }
 
-    auto napiRet = napi_unwrap(GetEnv(), params[0], reinterpret_cast<void **>(&extManager_));
-    if (napiRet != napi_ok) {
-        NETSTACK_LOGE("get event manager in napi_unwrap failed, napiRet is %{public}d", napiRet);
-        return;
-    }
+  auto napiRet =
+      napi_unwrap(GetEnv(), params[0], reinterpret_cast<void **>(&extManager_));
+  if (napiRet != napi_ok) {
+    NETSTACK_LOGE(
+        "get event manager in napi_unwrap failed, napiRet is %{public}d",
+        napiRet);
+    return;
+  }
 
-    SetParseOK(true);
+  SetParseOK(true);
 }
 
-bool TLSInitContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_JUST_OPTIONS) {
-        if (!NapiUtils::IsInstanceOf(GetEnv(), params[0], INTERFACE_TCP_SOCKET)) {
-            NETSTACK_LOGE("param is not TCPSocket");
-            SetNeedThrowException(true);
-            SetError(PARSE_ERROR_CODE, PARSE_ERROR.data());
-            return false;
-        }
-        return true;
+bool TLSInitContext::CheckParamsType(napi_value *params, size_t paramsCount) {
+  if (paramsCount == PARAM_JUST_OPTIONS) {
+    if (!NapiUtils::IsInstanceOf(GetEnv(), params[0], INTERFACE_TCP_SOCKET)) {
+      NETSTACK_LOGE("param is not TCPSocket");
+      SetNeedThrowException(true);
+      SetError(PARSE_ERROR_CODE, PARSE_ERROR.data());
+      return false;
     }
+    return true;
+  }
 
-    NETSTACK_LOGE("invalid param number");
-    SetNeedThrowException(true);
-    SetError(PARSE_ERROR_CODE, PARSE_ERROR.data());
-    return false;
+  NETSTACK_LOGE("invalid param number");
+  SetNeedThrowException(true);
+  SetError(PARSE_ERROR_CODE, PARSE_ERROR.data());
+  return false;
 }
 } // namespace OHOS::NetStack::TlsSocket

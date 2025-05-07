@@ -20,14 +20,12 @@
 
 namespace OHOS {
 namespace DistributedKv {
-KvStoreClientDeathObserver::KvStoreClientDeathObserver()
-{
-    ZLOGI("this client death observer");
+KvStoreClientDeathObserver::KvStoreClientDeathObserver() {
+  ZLOGI("this client death observer");
 }
 
-KvStoreClientDeathObserver::~KvStoreClientDeathObserver()
-{
-    ZLOGI("destructor this client death observer");
+KvStoreClientDeathObserver::~KvStoreClientDeathObserver() {
+  ZLOGI("destructor this client death observer");
 }
-}  // namespace DistributedKv
-}  // namespace OHOS
+} // namespace DistributedKv
+} // namespace OHOS

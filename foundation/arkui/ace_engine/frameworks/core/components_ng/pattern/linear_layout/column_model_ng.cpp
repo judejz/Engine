@@ -57,8 +57,8 @@ void ColumnModelNG::SetSpace(FrameNode* frameNode, const std::optional<Dimension
 
 RefPtr<FrameNode> ColumnModelNG::CreateFrameNode(int32_t nodeId)
 {
-    auto frameNode = FrameNode::CreateFrameNode(
-        V2::COLUMN_ETS_TAG, nodeId, AceType::MakeRefPtr<LinearLayoutPattern>(true));
+    auto frameNode =
+        FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG, nodeId, AceType::MakeRefPtr<LinearLayoutPattern>(true));
     auto castLinearLayoutProperty = frameNode->GetLayoutProperty<LinearLayoutProperty>();
     if (castLinearLayoutProperty) {
         castLinearLayoutProperty->UpdateFlexDirection(FlexDirection::COLUMN);

@@ -21,33 +21,34 @@
 #include <vector>
 namespace OHOS::CommonType {
 struct AssetValue {
-    enum Status : int32_t {
-        STATUS_UNKNOWN,
-        STATUS_NORMAL,
-        STATUS_INSERT,
-        STATUS_UPDATE,
-        STATUS_DELETE,
-        STATUS_ABNORMAL,
-        STATUS_DOWNLOADING,
-        STATUS_BUTT
-    };
-    static constexpr uint64_t NO_EXPIRES_TIME = 0;
-    uint32_t version = 0;
-    mutable uint32_t status = STATUS_UNKNOWN;
-    uint64_t expiresTime = NO_EXPIRES_TIME;
-    std::string id;
-    std::string name;
-    std::string uri;
-    std::string createTime;
-    std::string modifyTime;
-    std::string size;
-    std::string hash;
-    std::string path;
+  enum Status : int32_t {
+    STATUS_UNKNOWN,
+    STATUS_NORMAL,
+    STATUS_INSERT,
+    STATUS_UPDATE,
+    STATUS_DELETE,
+    STATUS_ABNORMAL,
+    STATUS_DOWNLOADING,
+    STATUS_BUTT
+  };
+  static constexpr uint64_t NO_EXPIRES_TIME = 0;
+  uint32_t version = 0;
+  mutable uint32_t status = STATUS_UNKNOWN;
+  uint64_t expiresTime = NO_EXPIRES_TIME;
+  std::string id;
+  std::string name;
+  std::string uri;
+  std::string createTime;
+  std::string modifyTime;
+  std::string size;
+  std::string hash;
+  std::string path;
 };
 using Bytes = std::vector<uint8_t>;
 using Asset = AssetValue;
 using Assets = std::vector<AssetValue>;
-using Value = std::variant<std::monostate, int64_t, double, std::string, bool, Bytes, Asset, Assets>;
+using Value = std::variant<std::monostate, int64_t, double, std::string, bool,
+                           Bytes, Asset, Assets>;
 using ValuesBucket = std::map<std::string, Value>;
-}
+} // namespace OHOS::CommonType
 #endif // OHOS_COMMON_TYPES_H

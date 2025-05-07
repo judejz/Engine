@@ -116,8 +116,8 @@ RefPtr<NodePaintMethod> ListItemGroupPattern::CreateNodePaintMethod()
     V2::ItemDivider itemDivider;
     auto divider = layoutProperty->GetDivider().value_or(itemDivider);
     auto drawVertical = (axis_ == Axis::HORIZONTAL);
-    ListItemGroupPaintInfo listItemGroupPaintInfo { layoutDirection_, mainSize_, drawVertical, lanes_,
-        spaceWidth_, laneGutter_, itemTotalCount_ };
+    ListItemGroupPaintInfo listItemGroupPaintInfo { layoutDirection_, mainSize_, drawVertical, lanes_, spaceWidth_,
+        laneGutter_, itemTotalCount_ };
     return MakeRefPtr<ListItemGroupPaintMethod>(divider, listItemGroupPaintInfo, itemPosition_, pressedItem_);
 }
 
@@ -273,8 +273,7 @@ RefPtr<ListChildrenMainSize> ListItemGroupPattern::GetOrCreateListChildrenMainSi
     return childrenSize_;
 }
 
-void ListItemGroupPattern::SetListChildrenMainSize(
-    float defaultSize, const std::vector<float>& mainSize)
+void ListItemGroupPattern::SetListChildrenMainSize(float defaultSize, const std::vector<float>& mainSize)
 {
     childrenSize_ = AceType::MakeRefPtr<ListChildrenMainSize>(mainSize, defaultSize);
     OnChildrenSizeChanged({ -1, -1, -1 }, LIST_UPDATE_CHILD_SIZE);
@@ -469,8 +468,7 @@ void ListItemGroupPattern::NotifyDataChange(int32_t index, int32_t count)
         return;
     }
     auto startIndex = itemPosition_.begin()->first;
-    if (count == 0 || (count > 0 && index > startIndex) ||
-        (count < 0 && index >= startIndex)) {
+    if (count == 0 || (count > 0 && index > startIndex) || (count < 0 && index >= startIndex)) {
         return;
     }
 
@@ -488,7 +486,7 @@ void ListItemGroupPattern::NotifyDataChange(int32_t index, int32_t count)
         mod = -count % lanes_;
     }
     auto prevPosMap = std::move(itemPosition_);
-    for (auto &pos : prevPosMap) {
+    for (auto& pos : prevPosMap) {
         if (mod > 0) {
             mod--;
         } else {

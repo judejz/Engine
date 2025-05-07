@@ -26,36 +26,37 @@ namespace Media {
 namespace Record {
 class InitState : public State {
 public:
-    explicit InitState(StateId stateId, RecorderExecutor& executor) : State(stateId, "InitState", executor)
-    {
-    }
+  explicit InitState(StateId stateId, RecorderExecutor &executor)
+      : State(stateId, "InitState", executor) {}
 
-    ~InitState() override = default;
+  ~InitState() override = default;
 
-    std::tuple<ErrorCode, Action> SetVideoSource(const Plugin::Any& param) override
-    {
-        auto ret = executor_.DoSetVideoSource(param);
-        Action action = (ret == ErrorCode::SUCCESS) ? Action::TRANS_TO_RECORDING_SETTING : Action::ACTION_BUTT;
-        return {ret, action};
-    }
+  std::tuple<ErrorCode, Action>
+  SetVideoSource(const Plugin::Any &param) override {
+    auto ret = executor_.DoSetVideoSource(param);
+    Action action = (ret == ErrorCode::SUCCESS)
+                        ? Action::TRANS_TO_RECORDING_SETTING
+                        : Action::ACTION_BUTT;
+    return {ret, action};
+  }
 
-    std::tuple<ErrorCode, Action> SetAudioSource(const Plugin::Any& param) override
-    {
-        auto ret = executor_.DoSetAudioSource(param);
-        Action action = (ret == ErrorCode::SUCCESS) ? Action::TRANS_TO_RECORDING_SETTING : Action::ACTION_BUTT;
-        return {ret, action};
-    }
+  std::tuple<ErrorCode, Action>
+  SetAudioSource(const Plugin::Any &param) override {
+    auto ret = executor_.DoSetAudioSource(param);
+    Action action = (ret == ErrorCode::SUCCESS)
+                        ? Action::TRANS_TO_RECORDING_SETTING
+                        : Action::ACTION_BUTT;
+    return {ret, action};
+  }
 
-    std::tuple<ErrorCode, Action> Stop(const Plugin::Any& param) override
-    {
-        return {ErrorCode::ERROR_INVALID_OPERATION, Action::TRANS_TO_ERROR};
-    }
+  std::tuple<ErrorCode, Action> Stop(const Plugin::Any &param) override {
+    return {ErrorCode::ERROR_INVALID_OPERATION, Action::TRANS_TO_ERROR};
+  }
 
-    std::tuple<ErrorCode, Action> OnComplete() override
-    {
-        auto ret = executor_.DoOnComplete();
-        return {ret, Action::ACTION_BUTT};
-    }
+  std::tuple<ErrorCode, Action> OnComplete() override {
+    auto ret = executor_.DoOnComplete();
+    return {ret, Action::ACTION_BUTT};
+  }
 };
 } // namespace Record
 } // namespace Media

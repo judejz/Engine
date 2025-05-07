@@ -55,8 +55,8 @@ void Input::DecodeFromPixelMap(ProcessData& data)
 
     glBindTexture(GL_TEXTURE_2D, data.srcTextureID);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, data.textureWidth, data.textureHeight,
-        0, GL_RGBA, GL_UNSIGNED_BYTE, pixelMap_->GetPixels());
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, data.textureWidth, data.textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+        pixelMap_->GetPixels());
     glGenerateMipmap(GL_TEXTURE_2D);
 }
 
@@ -69,8 +69,8 @@ void Input::DecodeFromBuffer(ProcessData& data)
     data.textureHeight = bufferHeight_;
     glBindTexture(GL_TEXTURE_2D, data.srcTextureID);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, data.textureWidth, data.textureHeight,
-        0, GL_RGBA, GL_UNSIGNED_BYTE, buffer_.get());
+    glTexImage2D(
+        GL_TEXTURE_2D, 0, GL_RGBA, data.textureWidth, data.textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, buffer_.get());
     glGenerateMipmap(GL_TEXTURE_2D);
 }
 FILTER_TYPE Input::GetFilterType()
@@ -111,5 +111,5 @@ void Input::SetValue(const std::string& key, std::shared_ptr<void> value, int si
         bufferHeight_ = *(bufferHeight.get());
     }
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

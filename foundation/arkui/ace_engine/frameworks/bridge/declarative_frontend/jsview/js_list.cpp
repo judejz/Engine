@@ -72,11 +72,11 @@ constexpr ScrollAlign ALIGN_TABLE[] = {
     ScrollAlign::END,
     ScrollAlign::AUTO,
 };
-}
+} // namespace
 
 namespace {
-bool ParseChange(const JSRef<JSObject>& changeObject, const float defaultSize, int32_t& start,
-    int32_t& deleteCount, std::vector<float>& newChildrenSize)
+bool ParseChange(const JSRef<JSObject>& changeObject, const float defaultSize, int32_t& start, int32_t& deleteCount,
+    std::vector<float>& newChildrenSize)
 {
     if (!JSViewAbstract::ParseJsInteger<int32_t>(changeObject->GetProperty("start"), start) || start < 0) {
         return false;
@@ -85,7 +85,7 @@ bool ParseChange(const JSRef<JSObject>& changeObject, const float defaultSize, i
         // If only input one parameter, set -1 to deleteCount for deleting elements after index 'start' in the array.
         deleteCount = -1;
     } else if (!JSViewAbstract::ParseJsInteger<int32_t>(changeObject->GetProperty("deleteCount"), deleteCount) ||
-        deleteCount < 0) {
+               deleteCount < 0) {
         deleteCount = 0;
     }
     auto childrenSizeValue = changeObject->GetProperty("childrenSize");
@@ -368,8 +368,8 @@ void JSList::SetLanes(const JSCallbackInfo& info)
         }
         CalcDimension minLengthValue;
         CalcDimension maxLengthValue;
-        if (!ParseJsDimensionVp(minLengthParam, minLengthValue)
-            || !ParseJsDimensionVp(maxLengthParam, maxLengthValue)) {
+        if (!ParseJsDimensionVp(minLengthParam, minLengthValue) ||
+            !ParseJsDimensionVp(maxLengthParam, maxLengthValue)) {
             ListModel::GetInstance()->SetLanes(1);
             ListModel::GetInstance()->SetLaneConstrain(-1.0_vp, -1.0_vp);
             return;
@@ -415,7 +415,7 @@ void JSList::SetDivider(const JSCallbackInfo& args)
     if (args.Length() >= 1 && args[0]->IsObject()) {
         JSRef<JSObject> obj = JSRef<JSObject>::Cast(args[0]);
         bool needReset = obj->GetProperty("strokeWidth")->IsString() &&
-            !std::regex_match(obj->GetProperty("strokeWidth")->ToString(), DIMENSION_REGEX);
+                         !std::regex_match(obj->GetProperty("strokeWidth")->ToString(), DIMENSION_REGEX);
         if (needReset || !ConvertFromJSValue(obj->GetProperty("strokeWidth"), divider.strokeWidth)) {
             divider.strokeWidth = 0.0_vp;
         }
@@ -428,13 +428,13 @@ void JSList::SetDivider(const JSCallbackInfo& args)
         }
 
         needReset = obj->GetProperty("startMargin")->IsString() &&
-            !std::regex_match(obj->GetProperty("startMargin")->ToString(), DIMENSION_REGEX);
+                    !std::regex_match(obj->GetProperty("startMargin")->ToString(), DIMENSION_REGEX);
         if (needReset || !ConvertFromJSValue(obj->GetProperty("startMargin"), divider.startMargin)) {
             divider.startMargin = 0.0_vp;
         }
 
         needReset = obj->GetProperty("endMargin")->IsString() &&
-            !std::regex_match(obj->GetProperty("endMargin")->ToString(), DIMENSION_REGEX);
+                    !std::regex_match(obj->GetProperty("endMargin")->ToString(), DIMENSION_REGEX);
         if (needReset || !ConvertFromJSValue(obj->GetProperty("endMargin"), divider.endMargin)) {
             divider.endMargin = 0.0_vp;
         }
@@ -618,7 +618,7 @@ void JSList::ScrollVisibleContentChangeCallback(const JSCallbackInfo& args)
 {
     if (args[0]->IsFunction()) {
         auto onScrollVisibleContentChange = [execCtx = args.GetExecutionContext(), func = JSRef<JSFunc>::Cast(args[0])](
-                                 const ListItemIndex start, const ListItemIndex end) {
+                                                const ListItemIndex start, const ListItemIndex end) {
             JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
 
             JSRef<JSObject> startInfo = JSRef<JSObject>::New();
@@ -888,8 +888,8 @@ void JSListScroller::JSBind(BindingTarget globalObj)
     JSClass<JSListScroller>::CustomMethod("getItemRectInGroup", &JSListScroller::GetItemRectInGroup);
     JSClass<JSListScroller>::CustomMethod("closeAllSwipeActions", &JSListScroller::CloseAllSwipeActions);
     JSClass<JSListScroller>::CustomMethod("scrollToItemInGroup", &JSListScroller::ScrollToItemInGroup);
-    JSClass<JSListScroller>::InheritAndBind<JSScroller>(globalObj, JSListScroller::Constructor,
-        JSListScroller::Destructor);
+    JSClass<JSListScroller>::InheritAndBind<JSScroller>(
+        globalObj, JSListScroller::Constructor, JSListScroller::Destructor);
 }
 
 void JSListScroller::Constructor(const JSCallbackInfo& args)
@@ -962,7 +962,7 @@ void JSListScroller::ScrollToItemInGroup(const JSCallbackInfo& args)
         }
     }
 
-    if (args.Length() >= 3) { // 3 is param count
+    if (args.Length() >= 3) {        // 3 is param count
         if (!args[2]->IsBoolean()) { // 2 is the param index of smooth
             JSException::Throw(ERROR_CODE_PARAM_INVALID, "%s", "Input parameter check failed.");
             return;
@@ -970,7 +970,7 @@ void JSListScroller::ScrollToItemInGroup(const JSCallbackInfo& args)
         smooth = args[2]->ToBoolean(); // 2 is the param index of smooth
     }
 
-    if (args.Length() == 4) { // 4 is param count
+    if (args.Length() == 4) {                                   // 4 is param count
         if (!ConvertFromJSValue(args[3], ALIGN_TABLE, align)) { // 3 is param count of align
             JSException::Throw(ERROR_CODE_PARAM_INVALID, "%s", "Input parameter check failed.");
             return;
@@ -998,12 +998,11 @@ void JSListScroller::CloseAllSwipeActions(const JSCallbackInfo& args)
         if (onFinishProperty->IsFunction()) {
             RefPtr<JsFunction> jsOnFinishFunc =
                 AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(onFinishProperty));
-                onFinishCallBack = [execCtx = args.GetExecutionContext(),
-                                       func = std::move(jsOnFinishFunc)]() {
-                    JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-                    func->Execute();
-                    return;
-                };
+            onFinishCallBack = [execCtx = args.GetExecutionContext(), func = std::move(jsOnFinishFunc)]() {
+                JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+                func->Execute();
+                return;
+            };
         } else {
             JSException::Throw(ERROR_CODE_PARAM_INVALID, "%s", "onFinish param must be function.");
             return;

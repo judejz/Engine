@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "base/log/log.h"
-
 #include "stage_application_info_adapter.h"
+
+#include "base/log/log.h"
 
 namespace OHOS {
 namespace AbilityRuntime {

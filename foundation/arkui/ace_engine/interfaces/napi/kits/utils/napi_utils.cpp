@@ -37,14 +37,10 @@ std::vector<std::string> RESOURCE_HEADS = { "app", "sys" };
 } // namespace
 
 static const std::unordered_map<int32_t, std::string> ERROR_CODE_TO_MSG {
-    { ERROR_CODE_PERMISSION_DENIED, "Permission denied. " },
-    { ERROR_CODE_PARAM_INVALID, "Parameter error. " },
-    { ERROR_CODE_SYSTEMCAP_ERROR, "Capability not supported. " },
-    { ERROR_CODE_INTERNAL_ERROR, "Internal error. " },
-    { ERROR_CODE_URI_ERROR, "Uri error. " },
-    { ERROR_CODE_PAGE_STACK_FULL, "Page stack error. " },
-    { ERROR_CODE_URI_ERROR_LITE, "Uri error. " },
-    { ERROR_CODE_DIALOG_CONTENT_ERROR, "Dialog content error. " },
+    { ERROR_CODE_PERMISSION_DENIED, "Permission denied. " }, { ERROR_CODE_PARAM_INVALID, "Parameter error. " },
+    { ERROR_CODE_SYSTEMCAP_ERROR, "Capability not supported. " }, { ERROR_CODE_INTERNAL_ERROR, "Internal error. " },
+    { ERROR_CODE_URI_ERROR, "Uri error. " }, { ERROR_CODE_PAGE_STACK_FULL, "Page stack error. " },
+    { ERROR_CODE_URI_ERROR_LITE, "Uri error. " }, { ERROR_CODE_DIALOG_CONTENT_ERROR, "Dialog content error. " },
     { ERROR_CODE_DIALOG_CONTENT_ALREADY_EXIST, "Dialog content already exist. " },
     { ERROR_CODE_DIALOG_CONTENT_NOT_FOUND, "Dialog content not found. " },
     { ERROR_CODE_TOAST_NOT_FOUND, "Toast not found. " }

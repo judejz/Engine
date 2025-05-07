@@ -16,6 +16,9 @@
 #include "list_test_ng.h"
 #include "test/mock/base/mock_drag_window.h"
 #include "test/mock/core/common/mock_container.h"
+#include "test/unittest/core/syntax/mock_lazy_for_each_actuator.h"
+#include "test/unittest/core/syntax/mock_lazy_for_each_builder.h"
+
 #include "core/components/common/properties/shadow_config.h"
 #include "core/components_ng/pattern/button/button_layout_property.h"
 #include "core/components_ng/pattern/button/button_model_ng.h"
@@ -26,8 +29,6 @@
 #include "core/components_ng/syntax/lazy_for_each_node.h"
 #include "core/components_ng/syntax/lazy_layout_wrapper_builder.h"
 #include "core/components_ng/syntax/syntax_item.h"
-#include "test/unittest/core/syntax/mock_lazy_for_each_actuator.h"
-#include "test/unittest/core/syntax/mock_lazy_for_each_builder.h"
 
 namespace OHOS::Ace::NG {
 
@@ -144,8 +145,7 @@ void ListCommonTestNg::CreateLazyForEachList(
     model.SetLanes(lanes);
     auto listNode = ViewStackProcessor::GetInstance()->GetMainElementNode();
     auto weakList = AceType::WeakClaim(AceType::RawPtr(listNode));
-    const RefPtr<LazyForEachActuator> lazyForEachActuator =
-        AceType::MakeRefPtr<Framework::MockLazyForEachBuilder>();
+    const RefPtr<LazyForEachActuator> lazyForEachActuator = AceType::MakeRefPtr<Framework::MockLazyForEachBuilder>();
     ViewStackProcessor::GetInstance()->StartGetAccessRecordingFor(GetElmtId());
     LazyForEachModelNG lazyForEachModelNG;
     lazyForEachModelNG.Create(lazyForEachActuator);
@@ -766,7 +766,7 @@ HWTEST_F(ListCommonTestNg, MouseSelect008, TestSize.Level1)
     model.SetLanes(2);
     CreateGroupWithSetting(2, V2::ListItemGroupStyle::NONE);
     CreateDone(frameNode_);
-    MouseSelect(Offset(0.f, 0.f), Offset(240.f, 150.f)); // start on header
+    MouseSelect(Offset(0.f, 0.f), Offset(240.f, 150.f));     // start on header
     std::vector<RefPtr<FrameNode>> listItems = GetALLItem(); // flat items
     EXPECT_TRUE(listItems[0]->GetPattern<ListItemPattern>()->IsSelected());
     EXPECT_TRUE(listItems[1]->GetPattern<ListItemPattern>()->IsSelected());
@@ -957,7 +957,7 @@ HWTEST_F(ListCommonTestNg, EventHub001, TestSize.Level1)
     /**
      * @tc.steps: step1. EXPECT_CALL DrawFrameNode, HandleOnItemDragStart will trigger it
      */
-    auto mockDragWindow = MockDragWindow::CreateDragWindow({"", 0, 0, 0, 0, 0});
+    auto mockDragWindow = MockDragWindow::CreateDragWindow({ "", 0, 0, 0, 0, 0 });
     EXPECT_CALL(*(AceType::DynamicCast<MockDragWindow>(mockDragWindow)), DrawFrameNode(_)).Times(2);
     EXPECT_CALL(*(AceType::DynamicCast<MockDragWindow>(mockDragWindow)), MoveTo).Times(AnyNumber());
     EXPECT_CALL(*(AceType::DynamicCast<MockDragWindow>(mockDragWindow)), Destroy).Times(AnyNumber());
@@ -1217,7 +1217,7 @@ HWTEST_F(ListCommonTestNg, ForEachDrag001, TestSize.Level1)
     info.SetGlobalPoint(Point(0.f, 50.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyForEachItemsOrder({"0", "1", "2"}));
+    EXPECT_TRUE(VerifyForEachItemsOrder({ "0", "1", "2" }));
 
     /**
      * @tc.steps: step3. Drag end
@@ -1243,7 +1243,7 @@ HWTEST_F(ListCommonTestNg, ForEachDrag001, TestSize.Level1)
     info.SetGlobalPoint(Point(0.f, 50.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyForEachItemsOrder({"0", "1", "2"}));
+    EXPECT_TRUE(VerifyForEachItemsOrder({ "0", "1", "2" }));
 
     /**
      * @tc.steps: step6. Drag end
@@ -1337,7 +1337,7 @@ HWTEST_F(ListCommonTestNg, ForEachDrag003, TestSize.Level1)
     info.SetGlobalPoint(Point(0.f, 51.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyForEachItemsOrder({"1", "0", "2"}));
+    EXPECT_TRUE(VerifyForEachItemsOrder({ "1", "0", "2" }));
 
     /**
      * @tc.steps: step3. Drag down delta > ITEM_HEIGHT
@@ -1348,7 +1348,7 @@ HWTEST_F(ListCommonTestNg, ForEachDrag003, TestSize.Level1)
     info.SetGlobalPoint(Point(0.f, 151.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyForEachItemsOrder({"1", "2", "0"}));
+    EXPECT_TRUE(VerifyForEachItemsOrder({ "1", "2", "0" }));
 
     /**
      * @tc.steps: step4. Drag end
@@ -1374,7 +1374,7 @@ HWTEST_F(ListCommonTestNg, ForEachDrag003, TestSize.Level1)
     info.SetGlobalPoint(Point(0.f, 149.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyForEachItemsOrder({"1", "0", "2"}));
+    EXPECT_TRUE(VerifyForEachItemsOrder({ "1", "0", "2" }));
 
     /**
      * @tc.steps: step7. Drag up delta > ITEM_HEIGHT
@@ -1385,7 +1385,7 @@ HWTEST_F(ListCommonTestNg, ForEachDrag003, TestSize.Level1)
     info.SetGlobalPoint(Point(0.f, 49.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyForEachItemsOrder({"0", "1", "2"}));
+    EXPECT_TRUE(VerifyForEachItemsOrder({ "0", "1", "2" }));
 
     /**
      * @tc.steps: step8. Drag end
@@ -1429,7 +1429,7 @@ HWTEST_F(ListCommonTestNg, ForEachDrag004, TestSize.Level1)
     info.SetGlobalPoint(Point(0.f, 51.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyForEachItemsOrder({"1", "2", "0"}));
+    EXPECT_TRUE(VerifyForEachItemsOrder({ "1", "2", "0" }));
 
     /**
      * @tc.steps: step3. Drag right-up delta > half size
@@ -1440,7 +1440,7 @@ HWTEST_F(ListCommonTestNg, ForEachDrag004, TestSize.Level1)
     info.SetGlobalPoint(Point(121.f, 0.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyForEachItemsOrder({"1", "0", "2"}));
+    EXPECT_TRUE(VerifyForEachItemsOrder({ "1", "0", "2" }));
 
     /**
      * @tc.steps: step4. Drag left delta > itemWidth/2
@@ -1451,7 +1451,7 @@ HWTEST_F(ListCommonTestNg, ForEachDrag004, TestSize.Level1)
     info.SetGlobalPoint(Point(0.f, 0.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyForEachItemsOrder({"0", "1", "2"}));
+    EXPECT_TRUE(VerifyForEachItemsOrder({ "0", "1", "2" }));
 
     /**
      * @tc.steps: step5. Drag end
@@ -1490,11 +1490,11 @@ HWTEST_F(ListCommonTestNg, ForEachDrag005, TestSize.Level1)
     info.SetGlobalPoint(Point(119.f, 51.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyForEachItemsOrder({"1", "0", "2"}));
+    EXPECT_TRUE(VerifyForEachItemsOrder({ "1", "0", "2" }));
 
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyForEachItemsOrder({"0", "2", "1"}));
+    EXPECT_TRUE(VerifyForEachItemsOrder({ "0", "2", "1" }));
 }
 
 /**
@@ -1583,7 +1583,7 @@ HWTEST_F(ListCommonTestNg, LazyForEachDrag001, TestSize.Level1)
     info.SetGlobalPoint(Point(0.f, 51.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyLazyForEachItemsOrder({"1", "0", "2"}));
+    EXPECT_TRUE(VerifyLazyForEachItemsOrder({ "1", "0", "2" }));
 
     /**
      * @tc.steps: step3. Drag down delta > ITEM_HEIGHT
@@ -1594,7 +1594,7 @@ HWTEST_F(ListCommonTestNg, LazyForEachDrag001, TestSize.Level1)
     info.SetGlobalPoint(Point(0.f, 151.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyLazyForEachItemsOrder({"1", "2", "0"}));
+    EXPECT_TRUE(VerifyLazyForEachItemsOrder({ "1", "2", "0" }));
 
     /**
      * @tc.steps: step4. Drag end
@@ -1620,7 +1620,7 @@ HWTEST_F(ListCommonTestNg, LazyForEachDrag001, TestSize.Level1)
     info.SetGlobalPoint(Point(0.f, 149.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyLazyForEachItemsOrder({"1", "0", "2"}));
+    EXPECT_TRUE(VerifyLazyForEachItemsOrder({ "1", "0", "2" }));
 
     /**
      * @tc.steps: step7. Drag up delta > ITEM_HEIGHT
@@ -1631,7 +1631,7 @@ HWTEST_F(ListCommonTestNg, LazyForEachDrag001, TestSize.Level1)
     info.SetGlobalPoint(Point(0.f, 49.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyLazyForEachItemsOrder({"0", "1", "2"}));
+    EXPECT_TRUE(VerifyLazyForEachItemsOrder({ "0", "1", "2" }));
 
     /**
      * @tc.steps: step8. Drag end
@@ -1676,7 +1676,7 @@ HWTEST_F(ListCommonTestNg, LazyForEachDrag002, TestSize.Level1)
     info.SetGlobalPoint(Point(0.f, 51.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyLazyForEachItemsOrder({"1", "2", "0"}));
+    EXPECT_TRUE(VerifyLazyForEachItemsOrder({ "1", "2", "0" }));
 
     /**
      * @tc.steps: step3. Drag right-up delta > half size
@@ -1687,7 +1687,7 @@ HWTEST_F(ListCommonTestNg, LazyForEachDrag002, TestSize.Level1)
     info.SetGlobalPoint(Point(121.f, 0.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyLazyForEachItemsOrder({"1", "0", "2"}));
+    EXPECT_TRUE(VerifyLazyForEachItemsOrder({ "1", "0", "2" }));
 
     /**
      * @tc.steps: step4. Drag left delta > itemWidth/2
@@ -1698,7 +1698,7 @@ HWTEST_F(ListCommonTestNg, LazyForEachDrag002, TestSize.Level1)
     info.SetGlobalPoint(Point(0.f, 0.f));
     dragManager->HandleOnItemDragUpdate(info);
     FlushLayoutTask(frameNode_);
-    EXPECT_TRUE(VerifyLazyForEachItemsOrder({"0", "1", "2"}));
+    EXPECT_TRUE(VerifyLazyForEachItemsOrder({ "0", "1", "2" }));
 
     /**
      * @tc.steps: step5. Drag end

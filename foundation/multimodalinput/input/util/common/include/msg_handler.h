@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef MSG_HANDLER_H
 #define MSG_HANDLER_H
 
@@ -24,59 +24,49 @@
 
 namespace OHOS {
 namespace MMI {
-template<typename K, typename V>
-class MsgHandler {
+template <typename K, typename V> class MsgHandler {
 public:
-    void Clear()
-    {
-        callbacks_.clear();
-    }
-    bool ChkKey(K id)
-    {
-        return (GetMsgCallback(id) != nullptr);
-    }
+  void Clear() { callbacks_.clear(); }
+  bool ChkKey(K id) { return (GetMsgCallback(id) != nullptr); }
 
-    const std::string& GetDebugInfo() const
-    {
-        std::string str;
-        for (auto &it : callbacks_) {
-            str += std::to_string(it.first);
-            str += ',';
-        }
-        if (str.size() > 0) {
-            str.resize(str.size() - 1);
-        }
-        return std::move(str);
+  const std::string &GetDebugInfo() const {
+    std::string str;
+    for (auto &it : callbacks_) {
+      str += std::to_string(it.first);
+      str += ',';
     }
+    if (str.size() > 0) {
+      str.resize(str.size() - 1);
+    }
+    return std::move(str);
+  }
 
 protected:
-    struct MsgCallback {
-        K id;
-        V fun;
-    };
+  struct MsgCallback {
+    K id;
+    V fun;
+  };
 
 protected:
-    virtual ~MsgHandler() = default;
-    V *GetMsgCallback(K id)
-    {
-        auto it = callbacks_.find(id);
-        if (it == callbacks_.end()) {
-            return nullptr;
-        }
-        return &it->second;
+  virtual ~MsgHandler() = default;
+  V *GetMsgCallback(K id) {
+    auto it = callbacks_.find(id);
+    if (it == callbacks_.end()) {
+      return nullptr;
     }
-    bool RegistrationEvent(MsgCallback& msg)
-    {
-        auto it = callbacks_.find(msg.id);
-        if (it != callbacks_.end()) {
-            return false;
-        }
-        callbacks_[msg.id] = msg.fun;
-        return true;
+    return &it->second;
+  }
+  bool RegistrationEvent(MsgCallback &msg) {
+    auto it = callbacks_.find(msg.id);
+    if (it != callbacks_.end()) {
+      return false;
     }
+    callbacks_[msg.id] = msg.fun;
+    return true;
+  }
 
 protected:
-    std::map<K, V> callbacks_;
+  std::map<K, V> callbacks_;
 };
 } // namespace MMI
 } // namespace OHOS

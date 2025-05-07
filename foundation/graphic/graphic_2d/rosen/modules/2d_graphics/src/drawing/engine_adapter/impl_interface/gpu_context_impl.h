@@ -17,10 +17,12 @@
 #define GPU_CONTEXT_IMPL_H
 
 #include <chrono>
-#include <set>
 #include <functional>
+#include <set>
 #include <unordered_map>
+
 #include "base_impl.h"
+
 #include "image/trace_memory_dump.h"
 #ifdef RS_ENABLE_VK
 #include "include/gpu/vk/GrVkBackendContext.h"
@@ -63,26 +65,26 @@ public:
 
     virtual void PurgeUnlockedResources(bool scratchResourcesOnly) = 0;
 
-    virtual void PurgeUnlockedResourcesByTag(bool scratchResourcesOnly, const GPUResourceTag &tag) = 0;
+    virtual void PurgeUnlockedResourcesByTag(bool scratchResourcesOnly, const GPUResourceTag& tag) = 0;
 
     virtual void PurgeUnlockedResourcesByPid(bool scratchResourcesOnly, const std::set<pid_t>& exitedPidSet) = 0;
 
-    virtual void PurgeCacheBetweenFrames(bool scratchResourcesOnly, const std::set<pid_t>& exitedPidSet,
-        const std::set<pid_t>& protectedPidSet) = 0;
-    
+    virtual void PurgeCacheBetweenFrames(
+        bool scratchResourcesOnly, const std::set<pid_t>& exitedPidSet, const std::set<pid_t>& protectedPidSet) = 0;
+
     virtual void PurgeUnlockAndSafeCacheGpuResources() = 0;
 
-    virtual void ReleaseByTag(const GPUResourceTag &tag) = 0;
+    virtual void ReleaseByTag(const GPUResourceTag& tag) = 0;
 
     virtual void ResetContext() = 0;
 
-    virtual void DumpMemoryStatisticsByTag(TraceMemoryDump* traceMemoryDump, GPUResourceTag &tag) = 0;
+    virtual void DumpMemoryStatisticsByTag(TraceMemoryDump* traceMemoryDump, GPUResourceTag& tag) = 0;
 
     virtual void DumpMemoryStatistics(TraceMemoryDump* traceMemoryDump) = 0;
 
-    virtual void SetCurrentGpuResourceTag(const GPUResourceTag &tag) = 0;
+    virtual void SetCurrentGpuResourceTag(const GPUResourceTag& tag) = 0;
 
-    virtual void GetUpdatedMemoryMap(std::unordered_map<pid_t, size_t> &out) = 0;
+    virtual void GetUpdatedMemoryMap(std::unordered_map<pid_t, size_t>& out) = 0;
 
     virtual void InitGpuMemoryLimit(MemoryOverflowCalllback callback, uint64_t size) = 0;
 

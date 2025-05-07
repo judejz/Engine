@@ -21,6 +21,6 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUIPolylineModifier* GetPolylineModifier();
 const CJUIPolylineModifier* GetCJUIPolylineModifier();
-}
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_POLYLINE_MODIFIER_H

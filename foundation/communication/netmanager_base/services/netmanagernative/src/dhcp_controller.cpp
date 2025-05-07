@@ -16,8 +16,8 @@
 #include "dhcp_controller.h"
 
 #include "dhcp_result_parcel.h"
-#include "netnative_log_wrapper.h"
 #include "netmanager_base_common_utils.h"
+#include "netnative_log_wrapper.h"
 #include <securec.h>
 
 namespace OHOS {
@@ -36,8 +36,7 @@ void DhcpController::DhcpControllerResultNotify::SetDhcpController(DhcpControlle
     dhcpController_ = dhcpController;
 }
 
-void DhcpController::DhcpControllerResultNotify::OnSuccess(int status, const char *ifname,
-                                                           DhcpResult *result)
+void DhcpController::DhcpControllerResultNotify::OnSuccess(int status, const char *ifname, DhcpResult *result)
 {
     if (ifname == nullptr || result == nullptr) {
         NETNATIVE_LOGE("ifname or result is nullptr!");
@@ -58,8 +57,7 @@ void DhcpController::DhcpControllerResultNotify::OnSuccess(int status, const cha
     dhcpController_->Process(ifname, result);
 }
 
-void DhcpController::DhcpControllerResultNotify::OnFailed(int status, const char *ifname,
-                                                          const char *reason)
+void DhcpController::DhcpControllerResultNotify::OnFailed(int status, const char *ifname, const char *reason)
 {
     NETNATIVE_LOGE("Enter DhcpController::DhcpControllerResultNotify::OnFailed");
 }
@@ -161,9 +159,8 @@ bool DhcpController::StartDhcpService(const std::string &iface, const std::strin
         NETNATIVE_LOGE("SetDhcpRange failed!");
         return false;
     }
-    NETNATIVE_LOGI(
-        "Set dhcp range : ifaceName[%{public}s] TagName[%{public}s] start ip[%{public}s] end ip[%{public}s]",
-        iface.c_str(), range.strTagName, range.strStartip, range.strEndip);
+    NETNATIVE_LOGI("Set dhcp range : ifaceName[%{public}s] TagName[%{public}s] start ip[%{public}s] end ip[%{public}s]",
+                   iface.c_str(), range.strTagName, range.strStartip, range.strEndip);
     if (StartDhcpServer(iface.c_str()) != DHCP_SUCCESS) {
         NETNATIVE_LOGE("Start dhcp server failed!, iface:[%{public}s]", iface.c_str());
         return false;

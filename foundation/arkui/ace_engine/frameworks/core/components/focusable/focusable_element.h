@@ -60,8 +60,8 @@ private:
     // Deprecated
     RefPtr<BoxComponent> boxStyle_;
     RefPtr<BoxComponent> focusedBoxStyle_;
-    bool isNode_{false};
-    bool isDeleteDisabled_{false};
+    bool isNode_ { false };
+    bool isDeleteDisabled_ { false };
 };
 
 } // namespace OHOS::Ace

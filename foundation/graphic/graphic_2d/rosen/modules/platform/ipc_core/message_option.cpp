@@ -18,18 +18,14 @@
 namespace OHOS {
 MessageOption::MessageOption(int flags, int waitTime) {}
 
-void MessageOption::SetFlags(int flags)
-{
-}
+void MessageOption::SetFlags(int flags) {}
 
 int MessageOption::GetFlags() const
 {
     return -1;
 }
 
-void MessageOption::SetWaitTime(int waitTime)
-{
-}
+void MessageOption::SetWaitTime(int waitTime) {}
 
 int MessageOption::GetWaitTime() const
 {

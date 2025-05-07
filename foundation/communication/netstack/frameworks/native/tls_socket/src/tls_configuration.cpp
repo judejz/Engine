@@ -24,190 +24,145 @@
 namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
-TLSConfiguration::TLSConfiguration(const TLSConfiguration &other)
-{
-    privateKey_ = other.privateKey_;
-    localCertificate_ = other.localCertificate_;
-    caCertificate_ = other.caCertificate_;
-    minProtocol_ = other.minProtocol_;
-    maxProtocol_ = other.maxProtocol_;
-    cipherSuite_ = other.cipherSuite_;
-    tlsVerifyMode_ = other.tlsVerifyMode_;
-    whetherToSkip_ = other.whetherToSkip_;
+TLSConfiguration::TLSConfiguration(const TLSConfiguration &other) {
+  privateKey_ = other.privateKey_;
+  localCertificate_ = other.localCertificate_;
+  caCertificate_ = other.caCertificate_;
+  minProtocol_ = other.minProtocol_;
+  maxProtocol_ = other.maxProtocol_;
+  cipherSuite_ = other.cipherSuite_;
+  tlsVerifyMode_ = other.tlsVerifyMode_;
+  whetherToSkip_ = other.whetherToSkip_;
 }
 
-const TLSKey &TLSConfiguration::PrivateKey() const
-{
-    return privateKey_;
+const TLSKey &TLSConfiguration::PrivateKey() const { return privateKey_; }
+
+TLSConfiguration &TLSConfiguration::operator=(const TLSConfiguration &other) {
+  privateKey_ = other.privateKey_;
+  localCertificate_ = other.localCertificate_;
+  caCertificate_ = other.caCertificate_;
+  minProtocol_ = other.minProtocol_;
+  maxProtocol_ = other.maxProtocol_;
+  cipherSuite_ = other.cipherSuite_;
+  caCertificateChain_ = other.caCertificateChain_;
+  signatureAlgorithms_ = other.signatureAlgorithms_;
+  privateKey_ = other.privateKey_;
+  tlsVerifyMode_ = other.tlsVerifyMode_;
+  whetherToSkip_ = other.whetherToSkip_;
+  return *this;
 }
 
-TLSConfiguration &TLSConfiguration::operator=(const TLSConfiguration &other)
-{
-    privateKey_ = other.privateKey_;
-    localCertificate_ = other.localCertificate_;
-    caCertificate_ = other.caCertificate_;
-    minProtocol_ = other.minProtocol_;
-    maxProtocol_ = other.maxProtocol_;
-    cipherSuite_ = other.cipherSuite_;
-    caCertificateChain_ = other.caCertificateChain_;
-    signatureAlgorithms_ = other.signatureAlgorithms_;
-    privateKey_ = other.privateKey_;
-    tlsVerifyMode_ = other.tlsVerifyMode_;
-    whetherToSkip_ = other.whetherToSkip_;
-    return *this;
+void TLSConfiguration::SetLocalCertificate(const TLSCertificate &certificate) {
+  localCertificate_ = certificate;
 }
 
-void TLSConfiguration::SetLocalCertificate(const TLSCertificate &certificate)
-{
-    localCertificate_ = certificate;
+void TLSConfiguration::SetCaCertificate(const TLSCertificate &certificate) {
+  caCertificate_ = certificate;
 }
 
-void TLSConfiguration::SetCaCertificate(const TLSCertificate &certificate)
-{
-    caCertificate_ = certificate;
+void TLSConfiguration::SetPrivateKey(const TLSKey &key) { privateKey_ = key; }
+
+void TLSConfiguration::SetPrivateKey(const SecureData &key,
+                                     const SecureData &keyPass) {
+  TLSKey pkey(key, keyPass);
+  privateKey_ = pkey;
 }
 
-void TLSConfiguration::SetPrivateKey(const TLSKey &key)
-{
-    privateKey_ = key;
+void TLSConfiguration::SetLocalCertificate(const std::string &certificate) {
+  TLSCertificate local(certificate, LOCAL_CERT);
+  localCertificate_ = local;
 }
 
-void TLSConfiguration::SetPrivateKey(const SecureData &key, const SecureData &keyPass)
-{
-    TLSKey pkey(key, keyPass);
-    privateKey_ = pkey;
+void TLSConfiguration::SetCaCertificate(
+    const std::vector<std::string> &certificate) {
+  caCertificateChain_ = certificate;
 }
 
-void TLSConfiguration::SetLocalCertificate(const std::string &certificate)
-{
-    TLSCertificate local(certificate, LOCAL_CERT);
-    localCertificate_ = local;
-}
-
-void TLSConfiguration::SetCaCertificate(const std::vector<std::string> &certificate)
-{
-    caCertificateChain_ = certificate;
-}
-
-void TLSConfiguration::SetProtocol(const std::vector<std::string> &Protocol)
-{
-    bool isTls1_3 = false;
-    bool isTls1_2 = false;
-    for (const auto &p : Protocol) {
-        if (p == PROTOCOL_TLS_V13) {
-            maxProtocol_ = TLS_V1_3;
-            isTls1_3 = true;
-        }
-        if (p == PROTOCOL_TLS_V12) {
-            minProtocol_ = TLS_V1_2;
-            isTls1_2 = true;
-        }
+void TLSConfiguration::SetProtocol(const std::vector<std::string> &Protocol) {
+  bool isTls1_3 = false;
+  bool isTls1_2 = false;
+  for (const auto &p : Protocol) {
+    if (p == PROTOCOL_TLS_V13) {
+      maxProtocol_ = TLS_V1_3;
+      isTls1_3 = true;
     }
-    if (!isTls1_3) {
-        maxProtocol_ = TLS_V1_2;
+    if (p == PROTOCOL_TLS_V12) {
+      minProtocol_ = TLS_V1_2;
+      isTls1_2 = true;
     }
-    if (!isTls1_2) {
-        minProtocol_ = TLS_V1_3;
-    }
-    protocol_ = maxProtocol_;
+  }
+  if (!isTls1_3) {
+    maxProtocol_ = TLS_V1_2;
+  }
+  if (!isTls1_2) {
+    minProtocol_ = TLS_V1_3;
+  }
+  protocol_ = maxProtocol_;
 }
 
-TLSProtocol TLSConfiguration::GetMinProtocol() const
-{
-    return minProtocol_;
+TLSProtocol TLSConfiguration::GetMinProtocol() const { return minProtocol_; }
+
+TLSProtocol TLSConfiguration::GetMaxProtocol() const { return maxProtocol_; }
+
+TLSProtocol TLSConfiguration::GetProtocol() const { return protocol_; }
+
+std::string TLSConfiguration::GetCipherSuite() const { return cipherSuite_; }
+
+std::vector<CipherSuite> TLSConfiguration::GetCipherSuiteVec() const {
+  return cipherSuiteVec_;
 }
 
-TLSProtocol TLSConfiguration::GetMaxProtocol() const
-{
-    return maxProtocol_;
+const X509CertRawData &TLSConfiguration::GetCertificate() const {
+  return localCertificate_.GetLocalCertRawData();
 }
 
-TLSProtocol TLSConfiguration::GetProtocol() const
-{
-    return protocol_;
+void TLSConfiguration::SetCipherSuite(const std::string &cipherSuite) {
+  cipherSuite_ = cipherSuite;
 }
 
-std::string TLSConfiguration::GetCipherSuite() const
-{
-    return cipherSuite_;
+void TLSConfiguration::SetSignatureAlgorithms(
+    const std::string &signatureAlgorithms) {
+  signatureAlgorithms_ = signatureAlgorithms;
 }
 
-std::vector<CipherSuite> TLSConfiguration::GetCipherSuiteVec() const
-{
-    return cipherSuiteVec_;
+const std::string &TLSConfiguration::GetSignatureAlgorithms() const {
+  return signatureAlgorithms_;
 }
 
-const X509CertRawData &TLSConfiguration::GetCertificate() const
-{
-    return localCertificate_.GetLocalCertRawData();
+void TLSConfiguration::SetUseRemoteCipherPrefer(bool useRemoteCipherPrefer) {
+  useRemoteCipherPrefer_ = useRemoteCipherPrefer;
 }
 
-void TLSConfiguration::SetCipherSuite(const std::string &cipherSuite)
-{
-    cipherSuite_ = cipherSuite;
+bool TLSConfiguration::GetUseRemoteCipherPrefer() const {
+  return useRemoteCipherPrefer_;
 }
 
-void TLSConfiguration::SetSignatureAlgorithms(const std::string &signatureAlgorithms)
-{
-    signatureAlgorithms_ = signatureAlgorithms;
+std::vector<std::string> TLSConfiguration::GetCaCertificate() const {
+  return caCertificateChain_;
 }
 
-const std::string &TLSConfiguration::GetSignatureAlgorithms() const
-{
-    return signatureAlgorithms_;
+TLSCertificate TLSConfiguration::GetLocalCertificate() const {
+  return localCertificate_;
 }
 
-void TLSConfiguration::SetUseRemoteCipherPrefer(bool useRemoteCipherPrefer)
-{
-    useRemoteCipherPrefer_ = useRemoteCipherPrefer;
+TLSKey TLSConfiguration::GetPrivateKey() const { return privateKey_; }
+void TLSConfiguration::SetVerifyMode(VerifyMode verifyMode) {
+  tlsVerifyMode_ = verifyMode;
+}
+VerifyMode TLSConfiguration::GetVerifyMode() const { return tlsVerifyMode_; }
+void TLSConfiguration::SetNetAddress(const Socket::NetAddress &netAddress) {
+  netAddress_ = netAddress;
 }
 
-bool TLSConfiguration::GetUseRemoteCipherPrefer() const
-{
-    return useRemoteCipherPrefer_;
+Socket::NetAddress TLSConfiguration::GetNetAddress() const {
+  return netAddress_;
 }
 
-std::vector<std::string> TLSConfiguration::GetCaCertificate() const
-{
-    return caCertificateChain_;
+void TLSConfiguration::SetSkipFlag(bool whetherToSkip) {
+  whetherToSkip_ = whetherToSkip;
 }
 
-TLSCertificate TLSConfiguration::GetLocalCertificate() const
-{
-    return localCertificate_;
-}
-
-TLSKey TLSConfiguration::GetPrivateKey() const
-{
-    return privateKey_;
-}
-void TLSConfiguration::SetVerifyMode(VerifyMode verifyMode)
-{
-    tlsVerifyMode_ = verifyMode;
-}
-VerifyMode TLSConfiguration::GetVerifyMode() const
-{
-    return tlsVerifyMode_;
-}
-void TLSConfiguration::SetNetAddress(const Socket::NetAddress& netAddress)
-{
-    netAddress_ = netAddress;
-}
-
-Socket::NetAddress TLSConfiguration::GetNetAddress() const
-{
-    return netAddress_;
-}
-
-void TLSConfiguration::SetSkipFlag(bool whetherToSkip)
-{
-    whetherToSkip_ = whetherToSkip;
-}
-
-bool TLSConfiguration::GetSkipFlag() const
-{
-    return whetherToSkip_;
-}
+bool TLSConfiguration::GetSkipFlag() const { return whetherToSkip_; }
 } // namespace TlsSocket
 } // namespace NetStack
 } // namespace OHOS

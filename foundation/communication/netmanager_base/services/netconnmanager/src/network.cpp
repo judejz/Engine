@@ -154,13 +154,12 @@ bool Network::ReleaseBasicNetwork()
     NETMGR_LOG_D("Destroy physical network");
     StopNetDetection();
     std::string netCapabilities = GetNetCapabilitiesAsString(supplierId_);
-    NETMGR_LOG_D("ReleaseBasicNetwork supplierId %{public}u, netId %{public}d, netCapabilities %{public}s",
-        supplierId_, netId_, netCapabilities.c_str());
+    NETMGR_LOG_D("ReleaseBasicNetwork supplierId %{public}u, netId %{public}d, netCapabilities %{public}s", supplierId_,
+                 netId_, netCapabilities.c_str());
     if (!IsIfaceNameInUse()) {
         for (const auto &inetAddr : netLinkInfo_.netAddrList_) {
             int32_t prefixLen = inetAddr.prefixlen_ == 0 ? Ipv4PrefixLen(inetAddr.netMask_) : inetAddr.prefixlen_;
-            NetsysController::GetInstance().DelInterfaceAddress(netLinkInfo_.ifaceName_, inetAddr.address_,
-                                                                prefixLen);
+            NetsysController::GetInstance().DelInterfaceAddress(netLinkInfo_.ifaceName_, inetAddr.address_, prefixLen);
         }
         for (const auto &route : netLinkInfo_.routeList_) {
             auto destAddress = route.destination_.address_ + "/" + std::to_string(route.destination_.prefixlen_);
@@ -176,8 +175,8 @@ bool Network::ReleaseBasicNetwork()
     } else {
         for (const auto &inetAddr : netLinkInfo_.netAddrList_) {
             int32_t prefixLen = inetAddr.prefixlen_ == 0 ? Ipv4PrefixLen(inetAddr.netMask_) : inetAddr.prefixlen_;
-            NetsysController::GetInstance().DelInterfaceAddress(netLinkInfo_.ifaceName_, inetAddr.address_,
-                                                                prefixLen, netCapabilities);
+            NetsysController::GetInstance().DelInterfaceAddress(netLinkInfo_.ifaceName_, inetAddr.address_, prefixLen,
+                                                                netCapabilities);
         }
     }
     NetsysController::GetInstance().NetworkRemoveInterface(netId_, netLinkInfo_.ifaceName_);
@@ -297,7 +296,7 @@ void Network::UpdateIpAddrs(const NetLinkInfo &newNetLinkInfo)
         }
         if (newNetLinkInfo.HasNetAddr(inetAddr)) {
             NETMGR_LOG_W("Same ip address:[%{public}s], there is not need to be deleted",
-                CommonUtils::ToAnonymousIp(inetAddr.address_).c_str());
+                         CommonUtils::ToAnonymousIp(inetAddr.address_).c_str());
             continue;
         }
         auto family = GetAddrFamily(inetAddr.address_);
@@ -312,7 +311,7 @@ void Network::UpdateIpAddrs(const NetLinkInfo &newNetLinkInfo)
 
         if ((ret == ERRNO_EADDRNOTAVAIL) || (ret == 0)) {
             NETMGR_LOG_W("remove route info of ip address:[%{public}s]",
-                CommonUtils::ToAnonymousIp(inetAddr.address_).c_str());
+                         CommonUtils::ToAnonymousIp(inetAddr.address_).c_str());
             netLinkInfo_.routeList_.remove_if([family](const Route &route) {
                 INetAddr::IpType addrFamily = INetAddr::IpType::UNKNOWN;
                 if (family == AF_INET) {

@@ -718,8 +718,8 @@ HWTEST_F(RichEditorOverlayTestNg, AdjustWordCursorAndSelect01, TestSize.Level1)
     richEditorPattern->lastClickTimeStamp_ = richEditorPattern->lastAiPosTimeStamp_ + seconds(2);
     int32_t spanStart = -1;
     std::string content = richEditorPattern->GetPositionSpansText(pos, spanStart);
-    mockDataDetectorMgr.AdjustCursorPosition(pos, content, richEditorPattern->lastAiPosTimeStamp_,
-                                             richEditorPattern->lastClickTimeStamp_);
+    mockDataDetectorMgr.AdjustCursorPosition(
+        pos, content, richEditorPattern->lastAiPosTimeStamp_, richEditorPattern->lastClickTimeStamp_);
     EXPECT_EQ(pos, 2);
 
     int32_t start = 1;
@@ -731,8 +731,8 @@ HWTEST_F(RichEditorOverlayTestNg, AdjustWordCursorAndSelect01, TestSize.Level1)
     AddSpan(INIT_VALUE_2);
     pos = 1;
     content = richEditorPattern->GetPositionSpansText(pos, spanStart);
-    mockDataDetectorMgr.AdjustCursorPosition(pos, content, richEditorPattern->lastAiPosTimeStamp_,
-                                             richEditorPattern->lastClickTimeStamp_);
+    mockDataDetectorMgr.AdjustCursorPosition(
+        pos, content, richEditorPattern->lastAiPosTimeStamp_, richEditorPattern->lastClickTimeStamp_);
     EXPECT_EQ(pos, 4);
 
     start = 1;
@@ -744,8 +744,8 @@ HWTEST_F(RichEditorOverlayTestNg, AdjustWordCursorAndSelect01, TestSize.Level1)
     ClearSpan();
     pos = 2;
     content = richEditorPattern->GetPositionSpansText(pos, spanStart);
-    mockDataDetectorMgr.AdjustCursorPosition(pos, content, richEditorPattern->lastAiPosTimeStamp_,
-                                             richEditorPattern->lastClickTimeStamp_);
+    mockDataDetectorMgr.AdjustCursorPosition(
+        pos, content, richEditorPattern->lastAiPosTimeStamp_, richEditorPattern->lastClickTimeStamp_);
     EXPECT_EQ(pos, -1);
 
     start = 1;
@@ -796,7 +796,7 @@ HWTEST_F(RichEditorOverlayTestNg, MoveHandle, TestSize.Level1)
     ASSERT_NE(richEditorPattern, nullptr);
 
     richEditorPattern->textResponseType_ = TextResponseType::LONG_PRESS;
-    richEditorPattern->selectOverlay_->ProcessOverlay({.animation = true});
+    richEditorPattern->selectOverlay_->ProcessOverlay({ .animation = true });
 
     richEditorPattern->textSelector_.selectionBaseOffset = OffsetF(20, 20);
     richEditorPattern->textSelector_.firstHandle = RectF(20, 20, 20, 20);
@@ -869,8 +869,9 @@ HWTEST_F(RichEditorOverlayTestNg, SingleHandle002, TestSize.Level1)
      * @tc.steps: step1. add text and paragraph
      */
     AddSpan(INIT_VALUE_1);
-    TestParagraphItem paragraphItem = { .start = 0, .end = 6,
-        .indexOffsetMap = { { 0, Offset(0, 5) }, { 6, Offset(50, 0) } } };
+    TestParagraphItem paragraphItem = {
+        .start = 0, .end = 6, .indexOffsetMap = { { 0, Offset(0, 5) }, { 6, Offset(50, 0) } }
+    };
     AddParagraph(paragraphItem);
     /**
      * @tc.steps: step2. first click does not show single handle
@@ -919,8 +920,9 @@ HWTEST_F(RichEditorOverlayTestNg, SingleHandle003, TestSize.Level1)
      * @tc.steps: step1. add text and paragraph
      */
     AddSpan(INIT_VALUE_1);
-    TestParagraphItem paragraphItem = { .start = 0, .end = 6,
-        .indexOffsetMap = { { 0, Offset(0, 0) }, { 6, Offset(50, 0) } } };
+    TestParagraphItem paragraphItem = {
+        .start = 0, .end = 6, .indexOffsetMap = { { 0, Offset(0, 0) }, { 6, Offset(50, 0) } }
+    };
     AddParagraph(paragraphItem);
     /**
      * @tc.steps: step2. request foucus and show caret
@@ -954,7 +956,6 @@ HWTEST_F(RichEditorOverlayTestNg, SingleHandle003, TestSize.Level1)
     richEditorPattern->HandleTouchMove(touchOffset);
     EXPECT_EQ(richEditorPattern->caretPosition_, 6);
 }
-
 
 /**
  * @tc.name: CopySelectionMenuParams001
@@ -1047,7 +1048,6 @@ HWTEST_F(RichEditorOverlayTestNg, UpdateSelectionType001, TestSize.Level1)
     EXPECT_EQ(richEditorPattern->selectedType_.value(), TextSpanType::MIXED);
 }
 
-
 /**
  * @tc.name: BindSelectionMenu001
  * @tc.desc: test BindSelectionMenu
@@ -1110,7 +1110,7 @@ HWTEST_F(RichEditorOverlayTestNg, UpdateOverlayModifier001, TestSize.Level1)
     ASSERT_NE(richEditorPattern, nullptr);
     auto richEditorController = richEditorPattern->GetRichEditorController();
     ASSERT_NE(richEditorController, nullptr);
-	
+
     /**
      * @tc.steps: step2. add text
      */
@@ -1119,7 +1119,7 @@ HWTEST_F(RichEditorOverlayTestNg, UpdateOverlayModifier001, TestSize.Level1)
     richEditorController->AddTextSpan(textOptions);
     richEditorPattern->caretPosition_ = richEditorPattern->GetTextContentLength();
     richEditorPattern->SetSelection(0, 2);
-	
+
     /**
      * @tc.steps: step3. create RichEditorPaintMethod
      */
@@ -1131,7 +1131,7 @@ HWTEST_F(RichEditorOverlayTestNg, UpdateOverlayModifier001, TestSize.Level1)
 
     auto paintWrapper = AceType::MakeRefPtr<PaintWrapper>(renderContext, geometryNode, paintProperty);
     auto paintMethod = AceType::DynamicCast<RichEditorPaintMethod>(richEditorPattern->CreateNodePaintMethod());
-	
+
     /**
      * @tc.steps: step4. test UpdateOverlayModifier
      */
@@ -1156,14 +1156,14 @@ HWTEST_F(RichEditorOverlayTestNg, OnMenuItemAction001, TestSize.Level1)
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
     AddSpan(INIT_VALUE_1);
-	
+
     /**
      * @tc.steps: step2. request focus
      */
     auto focusHub = richEditorNode_->GetOrCreateFocusHub();
     ASSERT_NE(focusHub, nullptr);
     focusHub->RequestFocusImmediately();
-	
+
     /**
      * @tc.step: step3. create a scene where the text menu has popped up
      */
@@ -1177,7 +1177,7 @@ HWTEST_F(RichEditorOverlayTestNg, OnMenuItemAction001, TestSize.Level1)
     EXPECT_TRUE(richEditorPattern->SelectOverlayIsOn());
     EXPECT_EQ(richEditorPattern->textSelector_.GetTextStart(), 0);
     EXPECT_EQ(richEditorPattern->textSelector_.GetTextEnd(), 2);
-	
+
     /**
      * @tc.step: step4. test OnMenuItemAction
      */
@@ -1209,7 +1209,7 @@ HWTEST_F(RichEditorOverlayTestNg, OnMenuItemAction002, TestSize.Level1)
      */
     auto focusHub = richEditorNode_->GetOrCreateFocusHub();
     focusHub->RequestFocusImmediately();
-	
+
     /**
      * @tc.step: step3. create a scene where the text menu has popped up
      */
@@ -1219,7 +1219,7 @@ HWTEST_F(RichEditorOverlayTestNg, OnMenuItemAction002, TestSize.Level1)
     richEditorPattern->ShowSelectOverlay(
         richEditorPattern->textSelector_.firstHandle, richEditorPattern->textSelector_.secondHandle, false);
     EXPECT_TRUE(richEditorPattern->SelectOverlayIsOn());
-	
+
     /**
      * @tc.step: step4. test OnMenuItemAction
      */
@@ -1229,7 +1229,7 @@ HWTEST_F(RichEditorOverlayTestNg, OnMenuItemAction002, TestSize.Level1)
 
     richEditorPattern->selectOverlay_->OnMenuItemAction(OptionMenuActionId::PASTE, OptionMenuType::NO_MENU);
     EXPECT_EQ(richEditorPattern->GetTextContentLength(), 6);
-	
+
     auto selectOverlayInfo = richEditorPattern->selectOverlay_->GetSelectOverlayInfo();
     auto selectInfoFirstHandle = selectOverlayInfo->firstHandle;
     EXPECT_FALSE(selectInfoFirstHandle.isShow);
@@ -1251,13 +1251,13 @@ HWTEST_F(RichEditorOverlayTestNg, OnMenuItemAction003, TestSize.Level1)
     ASSERT_NE(richEditorPattern, nullptr);
     AddSpan(INIT_VALUE_1);
     EXPECT_EQ(richEditorPattern->GetTextContentLength(), 6);
-	
+
     /**
      * @tc.step: step2. request focus
      */
     auto focusHub = richEditorNode_->GetOrCreateFocusHub();
     focusHub->RequestFocusImmediately();
-	
+
     /**
      * @tc.step: step3. call SetSelection
      */
@@ -1281,7 +1281,7 @@ HWTEST_F(RichEditorOverlayTestNg, OnMenuItemAction003, TestSize.Level1)
     EXPECT_EQ(richEditorPattern->GetTextContentLength(), 4);
     EXPECT_EQ(richEditorPattern->GetCaretPosition(), start);
     EXPECT_FALSE(richEditorPattern->SelectOverlayIsOn());
-	
+
     /**
      * @tc.step: step5. call SetSelection again
      */
@@ -1517,7 +1517,7 @@ HWTEST_F(RichEditorOverlayTestNg, IsSelectLineHeadAndUseLeadingMargin001, TestSi
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
-    bool ret =richEditorPattern->paragraphs_.IsSelectLineHeadAndUseLeadingMargin(0);
+    bool ret = richEditorPattern->paragraphs_.IsSelectLineHeadAndUseLeadingMargin(0);
     EXPECT_EQ(ret, false);
 }
 } // namespace OHOS::Ace::NG

@@ -17,6 +17,7 @@
 #define POINT_H
 
 #include <cfloat>
+
 #include "utils/drawing_macros.h"
 #include "utils/scalar.h"
 

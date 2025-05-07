@@ -18,22 +18,22 @@
 
 #include <string>
 
+#include "distributeddata_relational_store_ipc_interface_code.h"
 #include "iremote_broker.h"
 #include "rdb_service.h"
-#include "distributeddata_relational_store_ipc_interface_code.h"
 
 namespace OHOS::DistributedRdb {
 class IRdbService : public RdbService, public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.DistributedRdb.IRdbService");
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.DistributedRdb.IRdbService");
 };
 
 class IKvStoreDataService : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.DistributedKv.IKvStoreDataService");
-    virtual sptr<IRemoteObject> GetFeatureInterface(const std::string &name) = 0;
-    virtual int32_t RegisterDeathObserver(const std::string &bundleName, sptr<IRemoteObject> observer) = 0;
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.DistributedKv.IKvStoreDataService");
+  virtual sptr<IRemoteObject> GetFeatureInterface(const std::string &name) = 0;
+  virtual int32_t RegisterDeathObserver(const std::string &bundleName,
+                                        sptr<IRemoteObject> observer) = 0;
 };
 } // namespace OHOS::DistributedRdb
 #endif
-

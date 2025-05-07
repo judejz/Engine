@@ -36,7 +36,7 @@ public:
         InternalResource::ResourceId resourceId = InternalResource::ResourceId::NO_ID,
         const RefPtr<PixelMap>& pixmap = nullptr);
 
-    ImageSourceInfo(const std::shared_ptr<std::string> &imageSrc, std::string bundleName, std::string moduleName,
+    ImageSourceInfo(const std::shared_ptr<std::string>& imageSrc, std::string bundleName, std::string moduleName,
         Dimension width = Dimension(-1), Dimension height = Dimension(-1),
         InternalResource::ResourceId resourceId = InternalResource::ResourceId::NO_ID,
         const RefPtr<PixelMap>& pixmap = nullptr);
@@ -70,8 +70,8 @@ public:
     void SetPixMap(const RefPtr<PixelMap>& pixmap, std::optional<Color> fillColor = std::nullopt);
     void SetDimension(Dimension width, Dimension Height);
 
-    [[deprecated("use ImageRenderProperty::SetFillColor or SvgCanvasImage::SetFillColor")]]
-    void SetFillColor(const Color& color);
+    [[deprecated("use ImageRenderProperty::SetFillColor or SvgCanvasImage::SetFillColor")]] void SetFillColor(
+        const Color& color);
     void SetBundleName(const std::string& bundleName);
     void SetModuleName(const std::string& moduleName);
     void SetIsUriPureNumber(bool isUriPureNumber = false)
@@ -140,8 +140,7 @@ private:
     bool needCache_ = true;
     bool isUriPureNumber_ = false;
     bool isFromReset_ = false;
-    [[deprecated("in NG")]]
-    std::optional<Color> fillColor_;
+    [[deprecated("in NG")]] std::optional<Color> fillColor_;
     const uint8_t* pixmapBuffer_ = nullptr;
 
     // image source type for example:FILE, ASSET, NETWORK, MEMORY, BASE64, INTERNAL, RESOURCE or DATA_ABILITY,

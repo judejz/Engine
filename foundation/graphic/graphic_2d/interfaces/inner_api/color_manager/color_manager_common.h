@@ -29,9 +29,9 @@ enum class CMError : int32_t {
 
 enum class CMErrorCode : int32_t {
     CM_OK = 0,
-    CM_ERROR_NO_PERMISSION = 201, // the value do not change. It is defined on all system
-    CM_ERROR_INVALID_PARAM = 401, // the value do not change. It is defined on all system
-    CM_ERROR_DEVICE_NOT_SUPPORT = 801, // the value do not change. It is defined on all system
+    CM_ERROR_NO_PERMISSION = 201,             // the value do not change. It is defined on all system
+    CM_ERROR_INVALID_PARAM = 401,             // the value do not change. It is defined on all system
+    CM_ERROR_DEVICE_NOT_SUPPORT = 801,        // the value do not change. It is defined on all system
     CM_ERROR_ABNORMAL_PARAM_VALUE = 18600001, // the value do not change. It is defined on color manager system
 };
 
@@ -42,21 +42,19 @@ const std::map<CMError, CMErrorCode> JS_TO_ERROR_CODE_MAP {
     { CMError::CM_ERROR_INVALID_ENUM_USAGE, CMErrorCode::CM_ERROR_ABNORMAL_PARAM_VALUE },
 };
 
-#define NAPI_CALL_WITH_ERRCODE(env, theCall, errCode)                                                        \
-    do {                                                                                                     \
-        if ((theCall) != napi_ok) {                                                                          \
-            napi_throw(env,                                                                                  \
-                CreateJsError(env, static_cast<int32_t>(errCode),                                            \
-                "napi failed."));                                                                            \
-            return nullptr;                                                                                  \
-        }                                                                                                    \
+#define NAPI_CALL_WITH_ERRCODE(env, theCall, errCode)                                           \
+    do {                                                                                        \
+        if ((theCall) != napi_ok) {                                                             \
+            napi_throw(env, CreateJsError(env, static_cast<int32_t>(errCode), "napi failed.")); \
+            return nullptr;                                                                     \
+        }                                                                                       \
     } while (0)
 
-#define NAPI_CALL_DEFAULT(theCall)                                                                           \
-    do {                                                                                                     \
-        if ((theCall) != napi_ok) {                                                                          \
-            return nullptr;                                                                                  \
-        }                                                                                                    \
+#define NAPI_CALL_DEFAULT(theCall)  \
+    do {                            \
+        if ((theCall) != napi_ok) { \
+            return nullptr;         \
+        }                           \
     } while (0)
 #define NAPI_CALL_WITH_ERRCODE_DEFAULT(env, theCall) \
     NAPI_CALL_WITH_ERRCODE(env, theCall, CMErrorCode::CM_ERROR_INVALID_PARAM)

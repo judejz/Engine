@@ -13,18 +13,18 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
+#include "png_ninepatch_res.h"
 #include <arpa/inet.h>
 #include <fstream>
-#include "png_ninepatch_res.h"
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 namespace OHOS {
 namespace Multimedia {
 class PngNinepatchResTest : public testing::Test {
 public:
-    PngNinepatchResTest() {}
-    ~PngNinepatchResTest() {}
+  PngNinepatchResTest() {}
+  ~PngNinepatchResTest() {}
 };
 
 /**
@@ -32,13 +32,12 @@ public:
  * @tc.desc: test DeviceToFile
  * @tc.type: FUNC
  */
-HWTEST_F(PngNinepatchResTest, DeviceToFile001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "PngNinepatchResTest: DeviceToFile001 start";
-    ImagePlugin::PngNinePatchRes pngnp;
-    pngnp.DeviceToFile();
-    ASSERT_NE(&pngnp, nullptr);
-    GTEST_LOG_(INFO) << "PngNinepatchResTest: DeviceToFile001 end";
+HWTEST_F(PngNinepatchResTest, DeviceToFile001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "PngNinepatchResTest: DeviceToFile001 start";
+  ImagePlugin::PngNinePatchRes pngnp;
+  pngnp.DeviceToFile();
+  ASSERT_NE(&pngnp, nullptr);
+  GTEST_LOG_(INFO) << "PngNinepatchResTest: DeviceToFile001 end";
 }
 
 /**
@@ -46,13 +45,12 @@ HWTEST_F(PngNinepatchResTest, DeviceToFile001, TestSize.Level3)
  * @tc.desc: test FileToDevice
  * @tc.type: FUNC
  */
-HWTEST_F(PngNinepatchResTest, FileToDevice001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "PngNinepatchResTest: FileToDevice001 start";
-    ImagePlugin::PngNinePatchRes pngnp;
-    pngnp.FileToDevice();
-    ASSERT_NE(&pngnp, nullptr);
-    GTEST_LOG_(INFO) << "PngNinepatchResTest: FileToDevice001 end";
+HWTEST_F(PngNinepatchResTest, FileToDevice001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "PngNinepatchResTest: FileToDevice001 start";
+  ImagePlugin::PngNinePatchRes pngnp;
+  pngnp.FileToDevice();
+  ASSERT_NE(&pngnp, nullptr);
+  GTEST_LOG_(INFO) << "PngNinepatchResTest: FileToDevice001 end";
 }
 
 /**
@@ -60,13 +58,12 @@ HWTEST_F(PngNinepatchResTest, FileToDevice001, TestSize.Level3)
  * @tc.desc: test SerializedSize
  * @tc.type: FUNC
  */
-HWTEST_F(PngNinepatchResTest, SerializedSize001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "PngNinepatchResTest: SerializedSize001 start";
-    ImagePlugin::PngNinePatchRes pngnp;
-    const size_t sersize = pngnp.SerializedSize();
-    ASSERT_EQ(sersize, 32);
-    GTEST_LOG_(INFO) << "PngNinepatchResTest: SerializedSize001 end";
+HWTEST_F(PngNinepatchResTest, SerializedSize001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "PngNinepatchResTest: SerializedSize001 start";
+  ImagePlugin::PngNinePatchRes pngnp;
+  const size_t sersize = pngnp.SerializedSize();
+  ASSERT_EQ(sersize, 32);
+  GTEST_LOG_(INFO) << "PngNinepatchResTest: SerializedSize001 end";
 }
 } // namespace Multimedia
 } // namespace OHOS

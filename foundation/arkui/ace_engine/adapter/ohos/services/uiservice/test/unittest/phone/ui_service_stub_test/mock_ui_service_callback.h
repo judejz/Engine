@@ -27,11 +27,11 @@ namespace OHOS {
 namespace Ace {
 class MockUIServiceCallBack : public UIServiceStub {
 public:
-    MOCK_METHOD5(OnPushCallBack, void(const AAFwk::Want& want, const std::string& name,
-        const std::string& jsonPath, const std::string& data, const std::string& extraData));
+    MOCK_METHOD5(OnPushCallBack, void(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath,
+                                     const std::string& data, const std::string& extraData));
     MOCK_METHOD3(OnRequestCallBack, void(const AAFwk::Want& want, const std::string& name, const std::string& data));
-    MOCK_METHOD4(OnReturnRequest, void(const AAFwk::Want& want, const std::string& source,
-        const std::string& data,  const std::string& extraData));
+    MOCK_METHOD4(OnReturnRequest, void(const AAFwk::Want& want, const std::string& source, const std::string& data,
+                                      const std::string& extraData));
     void Wait()
     {
         sem_.Wait();
@@ -47,9 +47,10 @@ public:
     {
         sem_.Post();
     }
+
 private:
     Semaphore sem_;
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // MOCK_FOUNDATION_MOCK_UI_SERVICE_CALLBACK_STUB_H
+} // namespace Ace
+} // namespace OHOS
+#endif // MOCK_FOUNDATION_MOCK_UI_SERVICE_CALLBACK_STUB_H

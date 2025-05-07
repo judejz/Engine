@@ -14,6 +14,7 @@
  */
 
 #include <iostream>
+
 #include "external_window.h"
 #include "surface.h"
 
@@ -22,9 +23,7 @@ using namespace OHOS;
 namespace {
 class BufferConsumerListenerTest : public ::OHOS::IBufferConsumerListener {
 public:
-    void OnBufferAvailable() override
-    {
-    }
+    void OnBufferAvailable() override {}
 };
 
 OHNativeWindow* CreateNativeWindow()
@@ -90,9 +89,9 @@ void CreateNativeWindowBuffer(OHNativeWindow* nativeWindow, NativeWindowBuffer**
     *nativeWindowBuffer = windowBuffer;
     *fenceFd = fence;
 }
-}
+} // namespace
 
-int32_t main(int32_t argc, const char *argv[])
+int32_t main(int32_t argc, const char* argv[])
 {
     std::cout << "sample start" << std::endl;
     OHNativeWindow* nativeWindow = CreateNativeWindow();
@@ -100,8 +99,8 @@ int32_t main(int32_t argc, const char *argv[])
     int fenceFd = -1;
     CreateNativeWindowBuffer(nativeWindow, &nativeWindowBuffer, &fenceFd);
 
-    struct Region *region = new Region();
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region* region = new Region();
+    struct Region::Rect* rect = new Region::Rect();
     rect->x = 0x100;
     rect->y = 0x100;
     rect->w = 0x100;
@@ -124,20 +123,20 @@ int32_t main(int32_t argc, const char *argv[])
     }
 
     int32_t size = 1;
-    const OHHDRMetaData metaData[] = {{OH_METAKEY_RED_PRIMARY_X, 0}};
+    const OHHDRMetaData metaData[] = { { OH_METAKEY_RED_PRIMARY_X, 0 } };
     ret = OH_NativeWindow_NativeWindowSetMetaData(nativeWindow, sequence, size, metaData);
     if (ret != OHOS::GSERROR_OK) {
         std::cout << "OH_NativeWindow_NativeWindowSetMetaData failed" << std::endl;
     }
 
     OHHDRMetadataKey key = OHHDRMetadataKey::OH_METAKEY_HDR10_PLUS;
-    const uint8_t metaDataSet[] = {0};
+    const uint8_t metaDataSet[] = { 0 };
     ret = OH_NativeWindow_NativeWindowSetMetaDataSet(nativeWindow, sequence, key, size, metaDataSet);
     if (ret != OHOS::GSERROR_OK) {
         std::cout << "OH_NativeWindow_NativeWindowSetMetaDataSet failed" << std::endl;
     }
 
-    OHExtDataHandle *handle = new OHExtDataHandle();
+    OHExtDataHandle* handle = new OHExtDataHandle();
     handle->fd = -1;
     handle->reserveInts = 1;
     handle->reserve[0] = 1;

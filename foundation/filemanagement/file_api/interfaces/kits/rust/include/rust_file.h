@@ -29,22 +29,16 @@ extern "C" {
  * @param       Current Sets the offset from the current position.
  * @param       End     Sets the offset from th tail of the file.
  */
-enum SeekPos {
-    START,
-    CURRENT,
-    END
-};
+enum SeekPos { START, CURRENT, END };
 
 /**
  * @ingroup     rust
- * @brief       Enumeration of `mkdirs` interface to choose ways to create the direction.
+ * @brief       Enumeration of `mkdirs` interface to choose ways to create the
+ * direction.
  * @param       Single   Creates a single level directory.
  * @param       Multiple Creates a multi-level directory.
  */
-enum MakeDirectionMode {
-    SINGLE,
-    MULTIPLE
-};
+enum MakeDirectionMode { SINGLE, MULTIPLE };
 
 /**
  * @ingroup     rust
@@ -52,23 +46,26 @@ enum MakeDirectionMode {
  * @brief       Stores string and its effective length.
  */
 typedef struct {
-    const char* str;
-    unsigned int len;
+  const char *str;
+  unsigned int len;
 } Str;
 
 /**
  * @ingroup     rust
- * @brief       Gets a iterator to read the content of a file in a path and split it by line.
+ * @brief       Gets a iterator to read the content of a file in a path and
+ * split it by line.
  * @param       path    file path.
- * @retval      NULL    Fails to read the file, stores error information from errno.
- * @retval      !NULL   Reads the file successfully, valid reader iterator pointer.
+ * @retval      NULL    Fails to read the file, stores error information from
+ * errno.
+ * @retval      !NULL   Reads the file successfully, valid reader iterator
+ * pointer.
  * @attention
- * 1.The return value needs to be released by calling the `stringVectorFree` method.
- * 2.The input `path` must be in valid UTF-8 format.
- * 3.Errors are stored in errno.
+ * 1.The return value needs to be released by calling the `stringVectorFree`
+ * method. 2.The input `path` must be in valid UTF-8 format. 3.Errors are stored
+ * in errno.
  * @li          rust_file.h:The file where the interface is located.
  */
-void* ReaderIterator(const char* path);
+void *ReaderIterator(const char *path);
 
 /**
  * @ingroup     rust
@@ -76,21 +73,23 @@ void* ReaderIterator(const char* path);
  * @param       iter pointer to reader iterator.
  * @li          rust_file.h:The file where the interface is located.
  */
-void DropReaderIterator(void* iter);
+void DropReaderIterator(void *iter);
 
 /**
  * @ingroup     rust
  * @brief       Reads a line from the reader iterator.
  * @param       iter   pointer to reader iterator.
  * @retval      NULL and error stored in errno  Invalid pointer to iterator.
- * @retval      NULL and no error in errno      Gets the last line of content from the iterator.
- * @retval      !NULL                           Valid `Str` pointer, Gets a line of content successfully.
+ * @retval      NULL and no error in errno      Gets the last line of content
+ * from the iterator.
+ * @retval      !NULL                           Valid `Str` pointer, Gets a line
+ * of content successfully.
  * @attention
  * 1.The input `lines` must be a valid pointer to `StringVector`.
  * 2.Errors are stored in errno.
  * @li          rust_file.h:The file where the interface is located.
  */
-Str* NextLine(void* iter);
+Str *NextLine(void *iter);
 
 /**
  * @ingroup     rust
@@ -101,8 +100,8 @@ Str* NextLine(void* iter);
  * @retval      >=0     the resulting offset location.
  * @retval      -1      error occurs.
  * @attention
- * 1.It can fail because it may involve flushing a buffer or seek to a negative offset.
- * 2.Errors are stored in errno.
+ * 1.It can fail because it may involve flushing a buffer or seek to a negative
+ * offset. 2.Errors are stored in errno.
  * @li          rust_file.h:The file where the interface is located.
  */
 long long int Lseek(int fd, long long offset, enum SeekPos pos);
@@ -119,19 +118,20 @@ long long int Lseek(int fd, long long offset, enum SeekPos pos);
  * 2.Errors are stored in errno.
  * @li          rust_file.h:The file where the interface is located.
  */
-int Mkdirs(const char* path, enum MakeDirectionMode mode);
+int Mkdirs(const char *path, enum MakeDirectionMode mode);
 
 /**
  * @ingroup     rust
  * @brief       Get the parent directory of the specified file.
  * @param       fd      file descriptor.
- * @retval      NULL    The path terminates in a root or prefix or the file is closed.
+ * @retval      NULL    The path terminates in a root or prefix or the file is
+ * closed.
  * @retval      !NULL   The parent directory of the specified file.
  * @attention
  * 1.Errors are stored in errno.
  * @li          rust_file.h:The file where the interface is located.
  */
-Str* GetParent(int fd);
+Str *GetParent(int fd);
 
 /**
  * @ingroup     rust
@@ -144,7 +144,7 @@ Str* GetParent(int fd);
  * 1.Errors are stored in errno.
  * @li          rust_file.h:The file where the interface is located.
  */
-Str* CutFileName(const char* path, size_t size);
+Str *CutFileName(const char *path, size_t size);
 
 /**
  * @ingroup     rust
@@ -152,7 +152,7 @@ Str* CutFileName(const char* path, size_t size);
  * @param       lines   pointer to `Str`.
  * @li          rust_file.h:The file where the interface is located.
  */
-void StrFree(Str* str);
+void StrFree(Str *str);
 
 #ifdef __cplusplus
 #if __cplusplus
@@ -160,4 +160,4 @@ void StrFree(Str* str);
 #endif
 #endif
 
-#endif //RUST_FILE_H
+#endif // RUST_FILE_H

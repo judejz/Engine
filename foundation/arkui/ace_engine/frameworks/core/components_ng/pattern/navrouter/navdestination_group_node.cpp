@@ -13,10 +13,11 @@
  * limitations under the License.
  */
 
+#include "core/components_ng/pattern/navrouter/navdestination_group_node.h"
+
 #include "core/common/container.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_ng/pattern/navigation/navigation_title_util.h"
-#include "core/components_ng/pattern/navrouter/navdestination_group_node.h"
 #include "core/components_ng/pattern/navrouter/navdestination_context.h"
 #include "core/components_ng/pattern/navrouter/navdestination_layout_property.h"
 #include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
@@ -140,8 +141,7 @@ void NavDestinationGroupNode::ToJsonValue(std::unique_ptr<JsonValue>& json, cons
         json->PutExtAttr("title", title.c_str(), filter);
         json->PutExtAttr("subtitle", subtitle.c_str(), filter);
     }
-    json->PutExtAttr("mode", mode_ == NavDestinationMode::DIALOG
-        ? "NavDestinationMode::DIALOG"
-        : "NavDestinationMode::STANDARD", filter);
+    json->PutExtAttr("mode",
+        mode_ == NavDestinationMode::DIALOG ? "NavDestinationMode::DIALOG" : "NavDestinationMode::STANDARD", filter);
 }
 } // namespace OHOS::Ace::NG

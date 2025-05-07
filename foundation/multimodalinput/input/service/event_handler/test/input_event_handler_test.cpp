@@ -27,8 +27,8 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-#include "libinput.h"
 #include "key_command_handler.h"
+#include "libinput.h"
 #include "timer_manager.h"
 #include "util.h"
 
@@ -40,8 +40,8 @@ using namespace testing::ext;
 
 class InputEventHandlerTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {};
-    static void TearDownTestCase(void) {};
+  static void SetUpTestCase(void){};
+  static void TearDownTestCase(void){};
 };
 
 /**
@@ -50,11 +50,11 @@ public:
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetEventDispatchHandler_001, TestSize.Level1)
-{
-    std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
-    auto result = inputHandler->GetEventDispatchHandler();
-    ASSERT_EQ(result, nullptr);
+HWTEST_F(InputEventHandlerTest,
+         InputEventHandlerTest_GetEventDispatchHandler_001, TestSize.Level1) {
+  std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
+  auto result = inputHandler->GetEventDispatchHandler();
+  ASSERT_EQ(result, nullptr);
 }
 
 /**
@@ -63,11 +63,11 @@ HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetEventDispatchHandler_00
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetFilterHandler_001, TestSize.Level1)
-{
-    std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
-    auto result = inputHandler->GetFilterHandler();
-    ASSERT_EQ(result, nullptr);
+HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetFilterHandler_001,
+         TestSize.Level1) {
+  std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
+  auto result = inputHandler->GetFilterHandler();
+  ASSERT_EQ(result, nullptr);
 }
 
 /**
@@ -76,11 +76,11 @@ HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetFilterHandler_001, Test
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetMonitorHandler_001, TestSize.Level1)
-{
-    std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
-    auto result = inputHandler->GetMonitorHandler();
-    ASSERT_EQ(result, nullptr);
+HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetMonitorHandler_001,
+         TestSize.Level1) {
+  std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
+  auto result = inputHandler->GetMonitorHandler();
+  ASSERT_EQ(result, nullptr);
 }
 
 /**
@@ -89,11 +89,11 @@ HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetMonitorHandler_001, Tes
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetKeyCommandHandler_001, TestSize.Level1)
-{
-    std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
-    auto result = inputHandler->GetKeyCommandHandler();
-    ASSERT_EQ(result, nullptr);
+HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetKeyCommandHandler_001,
+         TestSize.Level1) {
+  std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
+  auto result = inputHandler->GetKeyCommandHandler();
+  ASSERT_EQ(result, nullptr);
 }
 
 /**
@@ -102,11 +102,12 @@ HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetKeyCommandHandler_001, 
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetSwitchSubscriberHandler_001, TestSize.Level1)
-{
-    std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
-    auto result = inputHandler->GetSwitchSubscriberHandler();
-    ASSERT_EQ(result, nullptr);
+HWTEST_F(InputEventHandlerTest,
+         InputEventHandlerTest_GetSwitchSubscriberHandler_001,
+         TestSize.Level1) {
+  std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
+  auto result = inputHandler->GetSwitchSubscriberHandler();
+  ASSERT_EQ(result, nullptr);
 }
 
 /**
@@ -115,11 +116,11 @@ HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetSwitchSubscriberHandler
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetSubscriberHandler_001, TestSize.Level1)
-{
-    std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
-    auto result = inputHandler->GetSubscriberHandler();
-    ASSERT_EQ(result, nullptr);
+HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetSubscriberHandler_001,
+         TestSize.Level1) {
+  std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
+  auto result = inputHandler->GetSubscriberHandler();
+  ASSERT_EQ(result, nullptr);
 }
 
 /**
@@ -128,11 +129,11 @@ HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetSubscriberHandler_001, 
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetInterceptorHandler_001, TestSize.Level1)
-{
-    std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
-    auto result = inputHandler->GetInterceptorHandler();
-    ASSERT_EQ(result, nullptr);
+HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetInterceptorHandler_001,
+         TestSize.Level1) {
+  std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
+  auto result = inputHandler->GetInterceptorHandler();
+  ASSERT_EQ(result, nullptr);
 }
 
 /**
@@ -141,11 +142,11 @@ HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetInterceptorHandler_001,
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetEventNormalizeHandler_001, TestSize.Level1)
-{
-    std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
-    auto result = inputHandler->GetEventNormalizeHandler();
-    ASSERT_EQ(result, nullptr);
+HWTEST_F(InputEventHandlerTest,
+         InputEventHandlerTest_GetEventNormalizeHandler_001, TestSize.Level1) {
+  std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
+  auto result = inputHandler->GetEventNormalizeHandler();
+  ASSERT_EQ(result, nullptr);
 }
 
 /**
@@ -154,11 +155,11 @@ HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetEventNormalizeHandler_0
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetUDSServer_001, TestSize.Level1)
-{
-    std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
-    auto result = inputHandler->GetUDSServer();
-    ASSERT_EQ(result, nullptr);
+HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetUDSServer_001,
+         TestSize.Level1) {
+  std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
+  auto result = inputHandler->GetUDSServer();
+  ASSERT_EQ(result, nullptr);
 }
 
 /**
@@ -167,11 +168,11 @@ HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_GetUDSServer_001, TestSize
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_BuildInputHandlerChain_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
-    ASSERT_NO_FATAL_FAILURE(inputHandler->Init(udsServer));
+HWTEST_F(InputEventHandlerTest,
+         InputEventHandlerTest_BuildInputHandlerChain_001, TestSize.Level1) {
+  UDSServer udsServer;
+  std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
+  ASSERT_NO_FATAL_FAILURE(inputHandler->Init(udsServer));
 }
 
 /**
@@ -180,12 +181,12 @@ HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_BuildInputHandlerChain_001
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_OnEvent_001, TestSize.Level1)
-{
-    void* mockEvent = nullptr;
-    int64_t mockFrameTime = 123456789;
-    std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
-    ASSERT_NO_FATAL_FAILURE(inputHandler->OnEvent(mockEvent, mockFrameTime));
+HWTEST_F(InputEventHandlerTest, InputEventHandlerTest_OnEvent_001,
+         TestSize.Level1) {
+  void *mockEvent = nullptr;
+  int64_t mockFrameTime = 123456789;
+  std::shared_ptr<OHOS::MMI::InputEventHandler> inputHandler = InputHandler;
+  ASSERT_NO_FATAL_FAILURE(inputHandler->OnEvent(mockEvent, mockFrameTime));
 }
 } // namespace MMI
 } // namespace OHOS

@@ -22,37 +22,38 @@
 namespace OHOS {
 namespace ImagePlugin {
 struct alignas(uintptr_t) PngNinePatchRes {
-    PngNinePatchRes() : wasDeserialized(false), xDivsOffset(0), yDivsOffset(0), colorsOffset(0)
-    {}
-    ~PngNinePatchRes() = default;
-    void DeviceToFile();
-    void FileToDevice();
-    static PngNinePatchRes *Deserialize(void *data);
-    size_t SerializedSize() const;
-    inline int32_t *GetXDivs() const
-    {
-        return reinterpret_cast<int32_t *>(reinterpret_cast<uintptr_t>(this) + xDivsOffset);
-    }
-    inline int32_t *GetYDivs() const
-    {
-        return reinterpret_cast<int32_t *>(reinterpret_cast<uintptr_t>(this) + yDivsOffset);
-    }
-    inline uint32_t *GetColors() const
-    {
-        return reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(this) + colorsOffset);
-    }
-    int8_t wasDeserialized;
-    uint8_t numXDivs;
-    uint8_t numYDivs;
-    uint8_t numColors;
-    uint32_t xDivsOffset;
-    uint32_t yDivsOffset;
-    int32_t paddingLeft;
-    int32_t paddingRight;
-    int32_t paddingTop;
-    int32_t paddingBottom;
-    // The offset (from the start of this structure) to the colors array
-    uint32_t colorsOffset;
+  PngNinePatchRes()
+      : wasDeserialized(false), xDivsOffset(0), yDivsOffset(0),
+        colorsOffset(0) {}
+  ~PngNinePatchRes() = default;
+  void DeviceToFile();
+  void FileToDevice();
+  static PngNinePatchRes *Deserialize(void *data);
+  size_t SerializedSize() const;
+  inline int32_t *GetXDivs() const {
+    return reinterpret_cast<int32_t *>(reinterpret_cast<uintptr_t>(this) +
+                                       xDivsOffset);
+  }
+  inline int32_t *GetYDivs() const {
+    return reinterpret_cast<int32_t *>(reinterpret_cast<uintptr_t>(this) +
+                                       yDivsOffset);
+  }
+  inline uint32_t *GetColors() const {
+    return reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(this) +
+                                        colorsOffset);
+  }
+  int8_t wasDeserialized;
+  uint8_t numXDivs;
+  uint8_t numYDivs;
+  uint8_t numColors;
+  uint32_t xDivsOffset;
+  uint32_t yDivsOffset;
+  int32_t paddingLeft;
+  int32_t paddingRight;
+  int32_t paddingTop;
+  int32_t paddingBottom;
+  // The offset (from the start of this structure) to the colors array
+  uint32_t colorsOffset;
 } __attribute__((packed));
 } // namespace ImagePlugin
 } // namespace OHOS

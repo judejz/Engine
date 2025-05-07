@@ -33,11 +33,12 @@ public:
         const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
     void Layout(LayoutWrapper* layoutWrapper) override;
     float GetDefaultHeightByType(LayoutWrapper* layoutWrapper);
+
 protected:
     bool CreateParagraphEx(const TextStyle& textStyle, const std::string& content,
         const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
-    LayoutConstraintF BuildLayoutConstraintWithoutResponseArea(const LayoutConstraintF& contentConstraint,
-        LayoutWrapper* layoutWrapper);
+    LayoutConstraintF BuildLayoutConstraintWithoutResponseArea(
+        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
 
 private:
     struct UpdateContentPositionParams {
@@ -59,8 +60,8 @@ private:
         RefPtr<TextInputResponseArea> cleanResponseArea = nullptr;
         OffsetF contentOffset = OffsetF(0.0f, 0.0f);
     };
-    void UpdateContentPosition(const UpdateContentPositionParams& params,
-        const std::unique_ptr<GeometryProperty>& content);
+    void UpdateContentPosition(
+        const UpdateContentPositionParams& params, const std::unique_ptr<GeometryProperty>& content);
     void UpdateTextRect(const UpdateTextRectParams& params);
 };
 } // namespace OHOS::Ace::NG

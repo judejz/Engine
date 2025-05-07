@@ -19,33 +19,20 @@
 
 namespace DistributedDB {
 StorageExecutor::StorageExecutor(bool writable)
-    : writable_(writable),
-      isCorrupted_(false)
-{}
+    : writable_(writable), isCorrupted_(false) {}
 
-StorageExecutor::~StorageExecutor()
-{}
+StorageExecutor::~StorageExecutor() {}
 
-bool StorageExecutor::GetWritable() const
-{
-    return writable_;
-}
+bool StorageExecutor::GetWritable() const { return writable_; }
 
-bool StorageExecutor::GetCorruptedStatus() const
-{
-    return isCorrupted_;
-}
+bool StorageExecutor::GetCorruptedStatus() const { return isCorrupted_; }
 
-void StorageExecutor::SetCorruptedStatus() const
-{
-    isCorrupted_ = true;
-}
+void StorageExecutor::SetCorruptedStatus() const { isCorrupted_ = true; }
 
-int StorageExecutor::CheckCorruptedStatus(int errCode) const
-{
-    if (errCode == -E_INVALID_PASSWD_OR_CORRUPTED_DB) {
-        SetCorruptedStatus();
-    }
-    return errCode;
+int StorageExecutor::CheckCorruptedStatus(int errCode) const {
+  if (errCode == -E_INVALID_PASSWD_OR_CORRUPTED_DB) {
+    SetCorruptedStatus();
+  }
+  return errCode;
 }
 } // namespace DistributedDB

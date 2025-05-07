@@ -31,14 +31,14 @@ using namespace FileManagement;
 
 class TaskSignalTest : public testing::Test {
 public:
-    static void SetUpTestCase(void){};
-    static void TearDownTestCase(){};
-    void SetUp(){};
-    void TearDown(){};
+  static void SetUpTestCase(void){};
+  static void TearDownTestCase(){};
+  void SetUp(){};
+  void TearDown(){};
 
-    static std::condition_variable taskListenerCv_;
-    static std::mutex taskListenerCallbackLock_;
-    static std::string canceledFilePath_;
+  static std::condition_variable taskListenerCv_;
+  static std::mutex taskListenerCallbackLock_;
+  static std::string canceledFilePath_;
 };
 
 std::condition_variable TaskSignalTest::taskListenerCv_;
@@ -47,14 +47,13 @@ std::string TaskSignalTest::canceledFilePath_;
 
 class TaskSignalListenerTestImpl : public TaskSignalListener {
 public:
-    ~TaskSignalListenerTestImpl() = default;
-    void OnCancel()
-    {
-        string path = "aaa";
-        TaskSignalTest::canceledFilePath_ = path;
-        TaskSignalTest::taskListenerCv_.notify_one();
-        HILOGI("OnCancel in. path = %{public}s", path.c_str());
-    }
+  ~TaskSignalListenerTestImpl() = default;
+  void OnCancel() {
+    string path = "aaa";
+    TaskSignalTest::canceledFilePath_ = path;
+    TaskSignalTest::taskListenerCv_.notify_one();
+    HILOGI("OnCancel in. path = %{public}s", path.c_str());
+  }
 };
 
 /**
@@ -65,12 +64,12 @@ public:
  * @tc.level Level 1
  * @tc.require: NAN
  */
-HWTEST_F(TaskSignalTest, Task_Signal_Cancel_0000, testing::ext::TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "TaskSignalTest-begin Task_Signal_Cancel_0000";
-    auto signal = std::make_shared<TaskSignal>();
-    auto ret = signal->Cancel();
-    EXPECT_TRUE(ret == 0);
+HWTEST_F(TaskSignalTest, Task_Signal_Cancel_0000,
+         testing::ext::TestSize.Level1) {
+  GTEST_LOG_(INFO) << "TaskSignalTest-begin Task_Signal_Cancel_0000";
+  auto signal = std::make_shared<TaskSignal>();
+  auto ret = signal->Cancel();
+  EXPECT_TRUE(ret == 0);
 }
 
 /**
@@ -81,17 +80,17 @@ HWTEST_F(TaskSignalTest, Task_Signal_Cancel_0000, testing::ext::TestSize.Level1)
  * @tc.level Level 1
  * @tc.require: NAN
  */
-HWTEST_F(TaskSignalTest, Task_Signal_IsCancel_0000, testing::ext::TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "TaskSignalTest-begin Task_Signal_IsCancel_0000";
-    auto signal = std::make_shared<TaskSignal>();
-    auto isCanceled = signal->IsCanceled();
-    EXPECT_TRUE(!isCanceled);
+HWTEST_F(TaskSignalTest, Task_Signal_IsCancel_0000,
+         testing::ext::TestSize.Level1) {
+  GTEST_LOG_(INFO) << "TaskSignalTest-begin Task_Signal_IsCancel_0000";
+  auto signal = std::make_shared<TaskSignal>();
+  auto isCanceled = signal->IsCanceled();
+  EXPECT_TRUE(!isCanceled);
 
-    auto ret = signal->Cancel();
-    EXPECT_TRUE(ret == 0);
-    isCanceled = signal->IsCanceled();
-    EXPECT_TRUE(isCanceled);
+  auto ret = signal->Cancel();
+  EXPECT_TRUE(ret == 0);
+  isCanceled = signal->IsCanceled();
+  EXPECT_TRUE(isCanceled);
 }
 
 /**
@@ -102,37 +101,39 @@ HWTEST_F(TaskSignalTest, Task_Signal_IsCancel_0000, testing::ext::TestSize.Level
  * @tc.level Level 1
  * @tc.require: NAN
  */
-HWTEST_F(TaskSignalTest, Task_Signal_SetTaskSignalListener_0000, testing::ext::TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "TaskSignalTest-begin Task_Signal_SetTaskSignalListener_0000";
-    std::unique_lock<std::mutex> lock(TaskSignalTest::taskListenerCallbackLock_);
-    auto signal = std::make_shared<TaskSignal>();
-    auto listener = std::make_shared<TaskSignalListenerTestImpl>();
-    signal->SetTaskSignalListener(listener.get());
-    std::string filePath = "aaa";
-    listener->OnCancel();
-    signal->CheckCancelIfNeed(filePath);
-    EXPECT_EQ(TaskSignalTest::canceledFilePath_, filePath);
+HWTEST_F(TaskSignalTest, Task_Signal_SetTaskSignalListener_0000,
+         testing::ext::TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "TaskSignalTest-begin Task_Signal_SetTaskSignalListener_0000";
+  std::unique_lock<std::mutex> lock(TaskSignalTest::taskListenerCallbackLock_);
+  auto signal = std::make_shared<TaskSignal>();
+  auto listener = std::make_shared<TaskSignalListenerTestImpl>();
+  signal->SetTaskSignalListener(listener.get());
+  std::string filePath = "aaa";
+  listener->OnCancel();
+  signal->CheckCancelIfNeed(filePath);
+  EXPECT_EQ(TaskSignalTest::canceledFilePath_, filePath);
 }
 
 /**
  * @tc.name: Task_Signal_MarkRemoteTask_0000
- * @tc.desc: Test function of MarkRemoteTask() and SetFileInfoOfRemoteTask() interface for SUCCESS.
+ * @tc.desc: Test function of MarkRemoteTask() and SetFileInfoOfRemoteTask()
+ * interface for SUCCESS.
  * @tc.size: MEDIUM
  * @tc.type: FUNC
  * @tc.level Level 1
  * @tc.require: NAN
  */
-HWTEST_F(TaskSignalTest, Task_Signal_MarkRemoteTask_0000, testing::ext::TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "TaskSignalTest-begin Task_Signal_MarkRemoteTask_0000";
-    auto signal = std::make_shared<TaskSignal>();
-    signal->MarkRemoteTask();
-    std::string sessionName = "DistributedDevice0";
-    std::string filePath = "aaa";
-    signal->SetFileInfoOfRemoteTask(sessionName, filePath);
-    auto ret = signal->Cancel();
-    EXPECT_EQ(ret, 4);
+HWTEST_F(TaskSignalTest, Task_Signal_MarkRemoteTask_0000,
+         testing::ext::TestSize.Level1) {
+  GTEST_LOG_(INFO) << "TaskSignalTest-begin Task_Signal_MarkRemoteTask_0000";
+  auto signal = std::make_shared<TaskSignal>();
+  signal->MarkRemoteTask();
+  std::string sessionName = "DistributedDevice0";
+  std::string filePath = "aaa";
+  signal->SetFileInfoOfRemoteTask(sessionName, filePath);
+  auto ret = signal->Cancel();
+  EXPECT_EQ(ret, 4);
 }
 } // namespace DistributedFS
 } // namespace OHOS

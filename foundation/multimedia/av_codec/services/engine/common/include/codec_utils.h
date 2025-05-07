@@ -36,38 +36,43 @@ const int32_t VIDEO_ALIGN_SIZE = 16;
 constexpr uint32_t VIDEO_PIX_DEPTH_RGBA = 4;
 constexpr int32_t UV_SCALE_FACTOR = 2;
 struct ScalePara {
-    int32_t srcWidth = 0;
-    int32_t srcHeight = 0;
-    AVPixelFormat srcFfFmt = AVPixelFormat::AV_PIX_FMT_NONE;
-    int32_t dstWidth = 0;
-    int32_t dstHeight = 0;
-    AVPixelFormat dstFfFmt = AVPixelFormat::AV_PIX_FMT_RGBA;
-    int32_t align = VIDEO_ALIGN_SIZE;
+  int32_t srcWidth = 0;
+  int32_t srcHeight = 0;
+  AVPixelFormat srcFfFmt = AVPixelFormat::AV_PIX_FMT_NONE;
+  int32_t dstWidth = 0;
+  int32_t dstHeight = 0;
+  AVPixelFormat dstFfFmt = AVPixelFormat::AV_PIX_FMT_RGBA;
+  int32_t align = VIDEO_ALIGN_SIZE;
 };
 struct Scale {
 public:
-    int32_t Init(const ScalePara &scalePara, uint8_t **dstData, int32_t *dstLineSize);
-    int32_t Convert(uint8_t **srcData, const int32_t *srcLineSize, uint8_t **dstData, int32_t *dstLineSize);
+  int32_t Init(const ScalePara &scalePara, uint8_t **dstData,
+               int32_t *dstLineSize);
+  int32_t Convert(uint8_t **srcData, const int32_t *srcLineSize,
+                  uint8_t **dstData, int32_t *dstLineSize);
 
 private:
-    ScalePara scalePara_;
-    std::shared_ptr<SwsContext> swsCtx_ = nullptr;
+  ScalePara scalePara_;
+  std::shared_ptr<SwsContext> swsCtx_ = nullptr;
 };
 struct SurfaceInfo {
-    uint32_t surfaceStride = 0;
-    sptr<SyncFence> surfaceFence = nullptr;
-    uint8_t **scaleData = nullptr;
-    int32_t *scaleLineSize = nullptr;
+  uint32_t surfaceStride = 0;
+  sptr<SyncFence> surfaceFence = nullptr;
+  uint8_t **scaleData = nullptr;
+  int32_t *scaleLineSize = nullptr;
 };
-GraphicPixelFormat TranslateSurfaceFormat(const VideoPixelFormat &surfaceFormat);
+GraphicPixelFormat
+TranslateSurfaceFormat(const VideoPixelFormat &surfaceFormat);
 VideoPixelFormat ConvertPixelFormatFromFFmpeg(int32_t ffmpegPixelFormat);
 AVPixelFormat ConvertPixelFormatToFFmpeg(VideoPixelFormat pixelFormat);
 GraphicTransformType TranslateSurfaceRotation(const VideoRotation &rotation);
-int32_t ConvertVideoFrame(std::shared_ptr<Scale> *scale, std::shared_ptr<AVFrame> frame, uint8_t **dstData,
+int32_t ConvertVideoFrame(std::shared_ptr<Scale> *scale,
+                          std::shared_ptr<AVFrame> frame, uint8_t **dstData,
                           int32_t *dstLineSize, AVPixelFormat dstPixFmt);
-int32_t WriteSurfaceData(const std::shared_ptr<AVMemory> &memory, struct SurfaceInfo &surfaceInfo,
-                         const Format &format);
-int32_t WriteBufferData(const std::shared_ptr<AVMemory> &memory, uint8_t **scaleData, int32_t *scaleLineSize,
+int32_t WriteSurfaceData(const std::shared_ptr<AVMemory> &memory,
+                         struct SurfaceInfo &surfaceInfo, const Format &format);
+int32_t WriteBufferData(const std::shared_ptr<AVMemory> &memory,
+                        uint8_t **scaleData, int32_t *scaleLineSize,
                         const Format &format);
 
 std::string AVStrError(int errnum);

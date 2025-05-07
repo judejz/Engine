@@ -19,8 +19,8 @@
 namespace OHOS {
 namespace MMI {
 struct InfraredFrequency {
-    int64_t max_ { 0 };
-    int64_t min_ { 0 };
+  int64_t max_{0};
+  int64_t min_{0};
 };
 } // namespace MMI
 } // namespace OHOS

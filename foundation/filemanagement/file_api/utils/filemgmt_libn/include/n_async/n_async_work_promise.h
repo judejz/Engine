@@ -23,12 +23,13 @@ namespace FileManagement {
 namespace LibN {
 class NAsyncWorkPromise : public NAsyncWork {
 public:
-    NAsyncWorkPromise(napi_env env, NVal thisPtr);
-    ~NAsyncWorkPromise() = default;
-    NVal Schedule(std::string procedureName, NContextCBExec cbExec, NContextCBComplete cbComplete) final;
+  NAsyncWorkPromise(napi_env env, NVal thisPtr);
+  ~NAsyncWorkPromise() = default;
+  NVal Schedule(std::string procedureName, NContextCBExec cbExec,
+                NContextCBComplete cbComplete) final;
 
 private:
-    NAsyncContextPromise *ctx_;
+  NAsyncContextPromise *ctx_;
 };
 } // namespace LibN
 } // namespace FileManagement

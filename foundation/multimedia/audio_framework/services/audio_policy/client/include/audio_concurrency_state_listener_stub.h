@@ -21,18 +21,21 @@
 
 namespace OHOS {
 namespace AudioStandard {
-class AudioConcurrencyStateListenerStub : public IRemoteStub<IStandardConcurrencyStateListener> {
+class AudioConcurrencyStateListenerStub
+    : public IRemoteStub<IStandardConcurrencyStateListener> {
 public:
-    AudioConcurrencyStateListenerStub();
-    virtual ~AudioConcurrencyStateListenerStub();
+  AudioConcurrencyStateListenerStub();
+  virtual ~AudioConcurrencyStateListenerStub();
 
-    // IStandardAudioManagerListener override
-    int OnRemoteRequest(uint32_t code, MessageParcel &data,
-        MessageParcel &reply, MessageOption &option) override;
-    void OnConcedeStream() override;
-    void SetConcurrencyCallback(const std::weak_ptr<AudioConcurrencyCallback> &callback);
+  // IStandardAudioManagerListener override
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
+  void OnConcedeStream() override;
+  void SetConcurrencyCallback(
+      const std::weak_ptr<AudioConcurrencyCallback> &callback);
+
 private:
-    std::weak_ptr<AudioConcurrencyCallback> callback_;
+  std::weak_ptr<AudioConcurrencyCallback> callback_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

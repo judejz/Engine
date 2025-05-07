@@ -15,14 +15,14 @@
 #ifndef RS_COLOREXTRACT_H
 #define RS_COLOREXTRACT_H
 
-#include <cstdint>
-#include <vector>
-#include <utility>
-#include <memory>
-#include <limits>
 #include <algorithm>
+#include <cstdint>
+#include <limits>
 #include <math.h>
+#include <memory>
 #include <queue>
+#include <utility>
+#include <vector>
 
 #include "image/pixmap.h"
 
@@ -36,8 +36,8 @@ namespace Rosen {
 #endif
 
 const uint32_t RS_COLOR_PICKER_ERR_EFFECT_INVALID_VALUE = 2; // Invalid value
-const uint32_t RS_COLOR_PICKER_ERROR = 1; // Operation error
-const uint32_t RS_COLOR_PICKER_SUCCESS = 0; // Operation success
+const uint32_t RS_COLOR_PICKER_ERROR = 1;                    // Operation error
+const uint32_t RS_COLOR_PICKER_SUCCESS = 0;                  // Operation success
 
 class RSColorExtract {
 public:
@@ -69,9 +69,11 @@ public:
     static uint8_t GetARGB32ColorB(unsigned int color);
     NATIVEEXPORT void SetFeatureColorNum(int N);
     void GetNFeatureColors(int colorNum);
+
 protected:
     RSColorExtract(std::shared_ptr<Drawing::Pixmap> pixmap);
     RSColorExtract(std::shared_ptr<Drawing::Pixmap> pixmap, double* coordinates);
+
 private:
     static constexpr int COMPONENT_RED = -3;
     static constexpr int COMPONENT_GREEN = -2;
@@ -95,9 +97,10 @@ private:
         uint32_t minRed_, maxRed_;
         uint32_t minGreen_, maxGreen_;
         uint32_t minBlue_, maxBlue_;
-        RSColorExtract *colorExtract_ = nullptr;
+        RSColorExtract* colorExtract_ = nullptr;
+
     public:
-        VBox(int lowerIndex, int upperIndex, RSColorExtract *colorExtract)
+        VBox(int lowerIndex, int upperIndex, RSColorExtract* colorExtract)
         {
             lowerIndex_ = lowerIndex;
             upperIndex_ = upperIndex;
@@ -107,7 +110,7 @@ private:
 
         uint32_t GetVolume() const
         {
-            return (maxRed_ - minRed_ + 1) * (maxGreen_ - minGreen_ +1) * (maxBlue_ -minBlue_ + 1);
+            return (maxRed_ - minRed_ + 1) * (maxGreen_ - minGreen_ + 1) * (maxBlue_ - minBlue_ + 1);
         }
 
         bool CanSplit()
@@ -120,7 +123,7 @@ private:
             return 1 + upperIndex_ - lowerIndex_;
         }
 
-        bool operator < (const VBox &v) const
+        bool operator<(const VBox& v) const
         {
             return this->GetVolume() < v.GetVolume();
         }
@@ -128,8 +131,8 @@ private:
         // Recomputes the boundaries of this box to tightly fit the color within the box.
         void fitBox()
         {
-            uint32_t *colors = colorExtract_->colors_.get();
-            uint32_t *hist = colorExtract_->hist_.get();
+            uint32_t* colors = colorExtract_->colors_.get();
+            uint32_t* hist = colorExtract_->hist_.get();
 
             uint32_t minR = UINT32_MAX;
             uint32_t minG = UINT32_MAX;
@@ -137,7 +140,7 @@ private:
             uint32_t maxRed = 0;
             uint32_t maxGreen = 0;
             uint32_t maxBlue = 0;
-            
+
             int count = 0;
 
             for (int i = lowerIndex_; i <= upperIndex_; i++) {
@@ -193,7 +196,7 @@ private:
             uint32_t greenLen = maxGreen_ - minGreen_;
             uint32_t blueLen = maxBlue_ - minBlue_;
 
-            if (redLen >=greenLen && redLen >= blueLen) {
+            if (redLen >= greenLen && redLen >= blueLen) {
                 return COMPONENT_RED;
             } else if (greenLen >= redLen && greenLen >= blueLen) {
                 return COMPONENT_GREEN;
@@ -205,8 +208,8 @@ private:
         int FindSplitPoint()
         {
             int longestDimension = GetLongestColorDimension();
-            uint32_t *colors = colorExtract_->colors_.get();
-            uint32_t *hist = colorExtract_->hist_.get();
+            uint32_t* colors = colorExtract_->colors_.get();
+            uint32_t* hist = colorExtract_->hist_.get();
 
             // Sort the color in the box based on the longest color dimension
             ModifySignificantOctet(colors, longestDimension, lowerIndex_, upperIndex_);
@@ -226,28 +229,26 @@ private:
         }
 
         /**
-        * Modify the significant octet in a packed color int. Allows sorting based on the value of a
-        * single color component.
-        */
-        void ModifySignificantOctet(uint32_t *colors, int dimension, int lower, int upper)
+         * Modify the significant octet in a packed color int. Allows sorting based on the value of a
+         * single color component.
+         */
+        void ModifySignificantOctet(uint32_t* colors, int dimension, int lower, int upper)
         {
             switch (dimension) {
                 case COMPONENT_RED:
                     break;
                 case COMPONENT_GREEN:
-                    for (int i = lower; i <= upper ; i++) {
+                    for (int i = lower; i <= upper; i++) {
                         uint32_t color = colors[i];
-                        colors[i] = (QuantizedGreen(color) << (QUANTIZE_WORD_WIDTH + QUANTIZE_WORD_WIDTH))
-                                    | (QuantizedRed(color) << QUANTIZE_WORD_WIDTH)
-                                    | QuantizedBlue(color);
+                        colors[i] = (QuantizedGreen(color) << (QUANTIZE_WORD_WIDTH + QUANTIZE_WORD_WIDTH)) |
+                                    (QuantizedRed(color) << QUANTIZE_WORD_WIDTH) | QuantizedBlue(color);
                     }
                     break;
                 case COMPONENT_BLUE:
-                    for (int i = lower; i <= upper ; i++) {
+                    for (int i = lower; i <= upper; i++) {
                         uint32_t color = colors[i];
-                        colors[i] = (QuantizedBlue(color) << (QUANTIZE_WORD_WIDTH + QUANTIZE_WORD_WIDTH))
-                                    | (QuantizedGreen(color) << QUANTIZE_WORD_WIDTH)
-                                    | QuantizedRed(color);
+                        colors[i] = (QuantizedBlue(color) << (QUANTIZE_WORD_WIDTH + QUANTIZE_WORD_WIDTH)) |
+                                    (QuantizedGreen(color) << QUANTIZE_WORD_WIDTH) | QuantizedRed(color);
                     }
                     break;
             }
@@ -256,13 +257,13 @@ private:
         // Return the average color of the box
         std::pair<uint32_t, uint32_t> GetAverageColor()
         {
-            uint32_t *colors = colorExtract_->colors_.get();
-            uint32_t *hist = colorExtract_->hist_.get();
+            uint32_t* colors = colorExtract_->colors_.get();
+            uint32_t* hist = colorExtract_->hist_.get();
             uint32_t redSum = 0;
             uint32_t greenSum = 0;
             uint32_t blueSum = 0;
             uint32_t totalPixelNum = 0;
-            for (int i = lowerIndex_; i <=upperIndex_ ; i++) {
+            for (int i = lowerIndex_; i <= upperIndex_; i++) {
                 uint32_t color = colors[i];
                 uint32_t colorPixelNum = hist[color];
                 totalPixelNum += colorPixelNum;
@@ -295,9 +296,9 @@ private:
     static float CalcRelativeLum(uint32_t color);
     float CalcContrastToWhite() const;
     std::vector<std::pair<uint32_t, uint32_t>> QuantizePixels(int colorNum);
-    void SplitBoxes(std::priority_queue<VBox, std::vector<VBox>, std::less<VBox> > &queue, int maxSize);
-    std::vector<std::pair<uint32_t, uint32_t>> GenerateAverageColors(std::priority_queue<VBox,
-        std::vector<VBox>, std::less<VBox> > &queue);
+    void SplitBoxes(std::priority_queue<VBox, std::vector<VBox>, std::less<VBox>>& queue, int maxSize);
+    std::vector<std::pair<uint32_t, uint32_t>> GenerateAverageColors(
+        std::priority_queue<VBox, std::vector<VBox>, std::less<VBox>>& queue);
 }; // ColorExtract
 } // namespace Rosen
 } // namespace OHOS

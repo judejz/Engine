@@ -15,8 +15,8 @@
 
 #include "frameworks/core/components_ng/pattern/folder_stack/folder_stack_layout_algorithm.h"
 
-#include "base/memory/ace_type.h"
 #include "base/log/event_report.h"
+#include "base/memory/ace_type.h"
 #include "base/subwindow/subwindow_manager.h"
 #include "base/utils/utils.h"
 #include "core/common/container.h"
@@ -245,7 +245,7 @@ void FolderStackLayoutAlgorithm::AdjustNodeTree(const RefPtr<FolderStackGroupNod
     if (isChangeItemId) {
         hostNode->SetIsChangeItemId(false);
     } else if ((!isIntoFolderStack_ && hoverNode->GetChildren().size() == 0) ||
-        (isIntoFolderStack_ && hoverNode->GetChildren().size() > 0)) {
+               (isIntoFolderStack_ && hoverNode->GetChildren().size() > 0)) {
         return;
     }
     hoverNode->Clean();

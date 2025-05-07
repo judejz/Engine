@@ -211,8 +211,8 @@ void RenderToolBarItem::OnMouseHoverExitTest()
     StartHoverAnimation(controllerExit_, colorAnimationExit_);
 }
 
-void RenderToolBarItem::StartHoverAnimation(RefPtr<Animator> controller,
-    RefPtr<KeyframeAnimation<Color>>& colorAnimation)
+void RenderToolBarItem::StartHoverAnimation(
+    RefPtr<Animator> controller, RefPtr<KeyframeAnimation<Color>>& colorAnimation)
 {
     if (!controller || !colorAnimation) {
         return;

@@ -28,8 +28,7 @@ class UIExtensionHub : public EventHub {
     DECLARE_ACE_TYPE(UIExtensionHub, EventHub)
 
 public:
-    void SetOnReceiveCallback(
-        const std::function<void(const AAFwk::WantParams&)>&& callback)
+    void SetOnReceiveCallback(const std::function<void(const AAFwk::WantParams&)>&& callback)
     {
         onReceiveCallback_ = std::move(callback);
     }
@@ -42,8 +41,7 @@ public:
         }
     }
 
-    void SetOnTerminatedCallback(
-        const std::function<void(int32_t, const RefPtr<WantWrap>& wantWrap)>&& callback)
+    void SetOnTerminatedCallback(const std::function<void(int32_t, const RefPtr<WantWrap>& wantWrap)>&& callback)
     {
         onTerminatedCallback_ = std::move(callback);
     }
@@ -56,8 +54,7 @@ public:
         }
     }
 
-    void SetOnRemoteReadyCallback(
-        const std::function<void(const RefPtr<SecurityUIExtensionProxy>&)>&& callback)
+    void SetOnRemoteReadyCallback(const std::function<void(const RefPtr<SecurityUIExtensionProxy>&)>&& callback)
     {
         onRemoteReadyCallback_ = std::move(callback);
     }

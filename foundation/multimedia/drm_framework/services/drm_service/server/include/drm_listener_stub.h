@@ -23,8 +23,8 @@ namespace OHOS {
 namespace DrmStandard {
 class DrmListenerStub : public IRemoteStub<IDrmListener>, public NoCopyable {
 public:
-    DrmListenerStub();
-    virtual ~DrmListenerStub();
+  DrmListenerStub();
+  virtual ~DrmListenerStub();
 };
 } // namespace DrmStandard
 } // namespace OHOS

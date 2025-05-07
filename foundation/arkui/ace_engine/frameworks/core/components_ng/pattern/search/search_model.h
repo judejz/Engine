@@ -43,7 +43,7 @@ public:
     virtual void SetSearchImageIcon(NG::IconOptions& iconOptions);
     virtual void SetCancelSymbolIcon(std::function<void(WeakPtr<NG::FrameNode>)> iconSymbol);
     virtual void SetCancelDefaultIcon();
-    virtual void SetCancelImageIcon(NG::IconOptions &iconOptions);
+    virtual void SetCancelImageIcon(NG::IconOptions& iconOptions);
     virtual void SetRightIconSrcPath(const std::string& src);
     virtual void SetCancelButtonStyle(CancelButtonStyle cancelButtonStyle);
     virtual void SetCancelIconSize(const Dimension& value);
@@ -81,7 +81,7 @@ public:
     virtual void SetTextDecoration(Ace::TextDecoration value) {};
     virtual void SetTextDecorationColor(const Color& value) {};
     virtual void SetTextDecorationStyle(Ace::TextDecorationStyle value) {};
-    virtual void SetCustomKeyboard(const std::function<void ()> &&buildFunc, bool supportAvoidance = false);
+    virtual void SetCustomKeyboard(const std::function<void()>&& buildFunc, bool supportAvoidance = false);
     virtual void SetSearchEnterKeyType(TextInputAction value);
     virtual void SetMaxLength(uint32_t value);
     virtual void ResetMaxLength();
@@ -96,6 +96,7 @@ public:
     virtual void SetSelectionMenuOptions(
         const NG::OnCreateMenuCallback&& onCreateMenuCallback, const NG::OnMenuItemClickCallback&& onMenuItemClick) {};
     virtual void SetEnablePreviewText(bool enablePreviewText) = 0;
+
 private:
     static std::unique_ptr<SearchModel> instance_;
     static std::mutex mutex_;

@@ -17,34 +17,28 @@
 #define SK_IMAGE_CHAIN_H
 
 #include <memory>
-#include <vector>
 #include <unistd.h>
+#include <vector>
+
 #include "ec_log.h"
 #include "image_source.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkColor.h"
+#include "include/core/SkBitmap.h"
 #include "include/core/SkCanvas.h"
-#include "include/core/SkPixmap.h"
+#include "include/core/SkColor.h"
 #include "include/core/SkImageFilter.h"
 #include "include/core/SkImageInfo.h"
-#include "include/core/SkBitmap.h"
 #include "include/core/SkPaint.h"
+#include "include/core/SkPath.h"
+#include "include/core/SkPixmap.h"
+#include "include/core/SkRRect.h"
+#include "include/core/SkRect.h"
 #include "include/core/SkSurface.h"
 #include "include/effects/SkImageFilters.h"
-
 
 namespace OHOS {
 namespace Rosen {
 
-enum class DrawError {
-    ERR_OK = 0,
-    ERR_CPU_CANVAS,
-    ERR_GPU_CANVAS,
-    ERR_IMAGE_NULL,
-    ERR_READ_PIXEL
-};
+enum class DrawError { ERR_OK = 0, ERR_CPU_CANVAS, ERR_GPU_CANVAS, ERR_IMAGE_NULL, ERR_READ_PIXEL };
 
 class SKImageChain {
 public:

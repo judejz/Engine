@@ -14,7 +14,9 @@
  */
 
 #include "xcollieInterface_impl.h"
+
 #include <cstdint>
+
 #include "xcollie/xcollie.h"
 
 namespace OHOS::Ace {
@@ -33,4 +35,4 @@ void XcollieInterfaceImpl::TriggerTimerCount(const std::string& name, bool bTrig
 {
     HiviewDFX::XCollie::GetInstance().TriggerTimerCount(name, bTrigger, message);
 }
-} //namespace OHOS::Ace
+} // namespace OHOS::Ace

@@ -14,25 +14,26 @@
  */
 
 #include "ability_delegator.h"
+
+#include "ability_context_adapter.h"
 #include "ability_delegator_registry.h"
 #include "ability_manager_errors.h"
-#include "want.h"
-#include "hilog.h"
-#include "ability_context_adapter.h"
 #include "application_context_adapter.h"
+#include "hilog.h"
+#include "want.h"
+
 #include "base/utils/string_utils.h"
 
 namespace OHOS {
 namespace AppExecFwk {
-AbilityDelegator::AbilityDelegator(const std::shared_ptr<AbilityRuntime::Platform::Context> &context,
-    std::unique_ptr<TestRunner> runner)
+AbilityDelegator::AbilityDelegator(
+    const std::shared_ptr<AbilityRuntime::Platform::Context>& context, std::unique_ptr<TestRunner> runner)
     : appContext_(context), testRunner_(std::move(runner))
 {}
 
-AbilityDelegator::~AbilityDelegator()
-{}
+AbilityDelegator::~AbilityDelegator() {}
 
-void AbilityDelegator::AddAbilityMonitor(const std::shared_ptr<IAbilityMonitor> &monitor)
+void AbilityDelegator::AddAbilityMonitor(const std::shared_ptr<IAbilityMonitor>& monitor)
 {
     HILOG_INFO("AddAbilityMonitor start");
     if (!monitor) {
@@ -52,14 +53,14 @@ void AbilityDelegator::AddAbilityMonitor(const std::shared_ptr<IAbilityMonitor> 
     HILOG_DEBUG("after AddAbilityMonitor count: %{public}zu", abilityMonitors_.size());
 }
 
-void AbilityDelegator::AddAbilityStageMonitor(const std::shared_ptr<IAbilityStageMonitor> &monitor)
+void AbilityDelegator::AddAbilityStageMonitor(const std::shared_ptr<IAbilityStageMonitor>& monitor)
 {
     HILOG_INFO("AddAbilityStageMonitor start");
     if (!monitor) {
         HILOG_ERROR("Invalid input parameter");
         return;
     }
-	
+
     std::unique_lock<std::mutex> lck(mutexStageMonitor_);
     auto pos = std::find(abilityStageMonitors_.begin(), abilityStageMonitors_.end(), monitor);
     if (pos != abilityStageMonitors_.end()) {
@@ -72,7 +73,7 @@ void AbilityDelegator::AddAbilityStageMonitor(const std::shared_ptr<IAbilityStag
     HILOG_DEBUG("after AddAbilityStageMonitor count: %{public}zu", abilityStageMonitors_.size());
 }
 
-void AbilityDelegator::RemoveAbilityMonitor(const std::shared_ptr<IAbilityMonitor> &monitor)
+void AbilityDelegator::RemoveAbilityMonitor(const std::shared_ptr<IAbilityMonitor>& monitor)
 {
     HILOG_INFO("RemoveAbilityMonitor start");
     if (!monitor) {
@@ -89,7 +90,7 @@ void AbilityDelegator::RemoveAbilityMonitor(const std::shared_ptr<IAbilityMonito
     HILOG_DEBUG("RemoveAbilityMonitor count: %{public}zu", abilityMonitors_.size());
 }
 
-void AbilityDelegator::RemoveAbilityStageMonitor(const std::shared_ptr<IAbilityStageMonitor> &monitor)
+void AbilityDelegator::RemoveAbilityStageMonitor(const std::shared_ptr<IAbilityStageMonitor>& monitor)
 {
     HILOG_INFO("RemoveAbilityStageMonitor start");
     if (!monitor) {
@@ -106,9 +107,7 @@ void AbilityDelegator::RemoveAbilityStageMonitor(const std::shared_ptr<IAbilityS
     HILOG_DEBUG("RemoveAbilityStageMonitor count: %{public}zu", abilityStageMonitors_.size());
 }
 
-void AbilityDelegator::ClearAllMonitors()
-{
-}
+void AbilityDelegator::ClearAllMonitors() {}
 
 size_t AbilityDelegator::GetMonitorsNum()
 {
@@ -120,9 +119,8 @@ size_t AbilityDelegator::GetStageMonitorsNum()
     return 0;
 }
 
-
 std::shared_ptr<ADelegatorAbilityProperty> AbilityDelegator::WaitAbilityMonitor(
-    const std::shared_ptr<IAbilityMonitor> &monitor)
+    const std::shared_ptr<IAbilityMonitor>& monitor)
 {
     HILOG_INFO("WaitAbilityMonitor start");
     if (!monitor) {
@@ -142,7 +140,7 @@ std::shared_ptr<ADelegatorAbilityProperty> AbilityDelegator::WaitAbilityMonitor(
 }
 
 std::shared_ptr<DelegatorAbilityStageProperty> AbilityDelegator::WaitAbilityStageMonitor(
-    const std::shared_ptr<IAbilityStageMonitor> &monitor)
+    const std::shared_ptr<IAbilityStageMonitor>& monitor)
 {
     HILOG_INFO("WaitAbilityStageMonitor start");
     if (!monitor) {
@@ -162,7 +160,7 @@ std::shared_ptr<DelegatorAbilityStageProperty> AbilityDelegator::WaitAbilityStag
 }
 
 std::shared_ptr<ADelegatorAbilityProperty> AbilityDelegator::WaitAbilityMonitor(
-    const std::shared_ptr<IAbilityMonitor> &monitor, const int64_t timeoutMs)
+    const std::shared_ptr<IAbilityMonitor>& monitor, const int64_t timeoutMs)
 {
     HILOG_INFO("WaitAbilityMonitor timeout start");
     if (!monitor) {
@@ -182,7 +180,7 @@ std::shared_ptr<ADelegatorAbilityProperty> AbilityDelegator::WaitAbilityMonitor(
 }
 
 std::shared_ptr<DelegatorAbilityStageProperty> AbilityDelegator::WaitAbilityStageMonitor(
-    const std::shared_ptr<IAbilityStageMonitor> &monitor, const int64_t timeoutMs)
+    const std::shared_ptr<IAbilityStageMonitor>& monitor, const int64_t timeoutMs)
 {
     HILOG_INFO("WaitAbilityStageMonitor timeout start");
     if (!monitor) {
@@ -205,7 +203,7 @@ std::shared_ptr<AbilityRuntime::Platform::Context> AbilityDelegator::GetAppConte
     return appContext_;
 }
 
-AbilityDelegator::AbilityState AbilityDelegator::GetAbilityState(const std::string &fullName)
+AbilityDelegator::AbilityState AbilityDelegator::GetAbilityState(const std::string& fullName)
 {
     HILOG_INFO("AbilityDelegator::GetAbilityState");
     if (fullName == "") {
@@ -294,7 +292,7 @@ void AbilityDelegator::OnRun()
     HILOG_INFO("Run finished");
 }
 
-ErrCode AbilityDelegator::StartAbility(const AAFwk::Want &want)
+ErrCode AbilityDelegator::StartAbility(const AAFwk::Want& want)
 {
     HILOG_INFO("Enter");
 
@@ -304,7 +302,7 @@ ErrCode AbilityDelegator::StartAbility(const AAFwk::Want &want)
 
     HILOG_INFO("AbilityDelegator: bundleName is %{public}s, abilityName is %{public}s, moduleName is %{public}s",
         bundleName.c_str(), abilityName.c_str(), moduleName.c_str());
-   
+
     if (want.IsEmpty()) {
         return AAFwk::ERR_IMPLICIT_START_ABILITY_FAIL;
     }
@@ -314,7 +312,7 @@ ErrCode AbilityDelegator::StartAbility(const AAFwk::Want &want)
     if (abilityName.empty()) {
         return AAFwk::ERR_IMPLICIT_START_ABILITY_FAIL;
     }
-   
+
 #ifdef ANDROID_PLATFORM
     return AbilityRuntime::Platform::ApplicationContextAdapter::GetInstance()->StartAbility(want);
 #else
@@ -322,7 +320,7 @@ ErrCode AbilityDelegator::StartAbility(const AAFwk::Want &want)
 #endif
 }
 
-bool AbilityDelegator::DoAbilityForeground(const std::string &fullName)
+bool AbilityDelegator::DoAbilityForeground(const std::string& fullName)
 {
     HILOG_INFO("DoAbilityForeground Enter");
     if (fullName == "") {
@@ -338,7 +336,7 @@ bool AbilityDelegator::DoAbilityForeground(const std::string &fullName)
     return true;
 }
 
-bool AbilityDelegator::DoAbilityBackground(const std::string &fullName)
+bool AbilityDelegator::DoAbilityBackground(const std::string& fullName)
 {
     if (fullName.empty()) {
         return false;
@@ -352,7 +350,7 @@ bool AbilityDelegator::DoAbilityBackground(const std::string &fullName)
     return true;
 }
 
-void AbilityDelegator::Print(const std::string &msg)
+void AbilityDelegator::Print(const std::string& msg)
 {
 #ifdef ANDROID_PLATFORM
     AbilityRuntime::Platform::ApplicationContextAdapter::GetInstance()->Print(msg);
@@ -362,7 +360,7 @@ void AbilityDelegator::Print(const std::string &msg)
     return;
 }
 
-void AbilityDelegator::PostPerformStart(const std::shared_ptr<ADelegatorAbilityProperty> &ability)
+void AbilityDelegator::PostPerformStart(const std::shared_ptr<ADelegatorAbilityProperty>& ability)
 {
     HILOG_INFO("Enter AbilityDelegator::PostPerformStart");
 
@@ -379,7 +377,7 @@ void AbilityDelegator::PostPerformStart(const std::shared_ptr<ADelegatorAbilityP
         return;
     }
 
-    for (const auto &monitor : abilityMonitors_) {
+    for (const auto& monitor : abilityMonitors_) {
         if (!monitor) {
             continue;
         }
@@ -390,7 +388,7 @@ void AbilityDelegator::PostPerformStart(const std::shared_ptr<ADelegatorAbilityP
     }
 }
 
-void AbilityDelegator::PostPerformStageStart(const std::shared_ptr<DelegatorAbilityStageProperty> &abilityStage)
+void AbilityDelegator::PostPerformStageStart(const std::shared_ptr<DelegatorAbilityStageProperty>& abilityStage)
 {
     HILOG_INFO("Enter");
     if (!abilityStage) {
@@ -404,7 +402,7 @@ void AbilityDelegator::PostPerformStageStart(const std::shared_ptr<DelegatorAbil
         return;
     }
 
-    for (const auto &monitor : abilityStageMonitors_) {
+    for (const auto& monitor : abilityStageMonitors_) {
         if (!monitor) {
             continue;
         }
@@ -412,7 +410,7 @@ void AbilityDelegator::PostPerformStageStart(const std::shared_ptr<DelegatorAbil
     }
 }
 
-void AbilityDelegator::PostPerformScenceCreated(const std::shared_ptr<ADelegatorAbilityProperty> &ability)
+void AbilityDelegator::PostPerformScenceCreated(const std::shared_ptr<ADelegatorAbilityProperty>& ability)
 {
     HILOG_INFO("Enter PostPerformScenceCreated");
 
@@ -429,7 +427,7 @@ void AbilityDelegator::PostPerformScenceCreated(const std::shared_ptr<ADelegator
         return;
     }
 
-    for (const auto &monitor : abilityMonitors_) {
+    for (const auto& monitor : abilityMonitors_) {
         if (!monitor) {
             continue;
         }
@@ -440,11 +438,9 @@ void AbilityDelegator::PostPerformScenceCreated(const std::shared_ptr<ADelegator
     }
 }
 
-void AbilityDelegator::PostPerformScenceRestored(const std::shared_ptr<ADelegatorAbilityProperty> &ability)
-{
-}
+void AbilityDelegator::PostPerformScenceRestored(const std::shared_ptr<ADelegatorAbilityProperty>& ability) {}
 
-void AbilityDelegator::PostPerformScenceDestroyed(const std::shared_ptr<ADelegatorAbilityProperty> &ability)
+void AbilityDelegator::PostPerformScenceDestroyed(const std::shared_ptr<ADelegatorAbilityProperty>& ability)
 {
     HILOG_INFO("Enter PostPerformScenceDestroyed");
 
@@ -461,7 +457,7 @@ void AbilityDelegator::PostPerformScenceDestroyed(const std::shared_ptr<ADelegat
         return;
     }
 
-    for (const auto &monitor : abilityMonitors_) {
+    for (const auto& monitor : abilityMonitors_) {
         if (!monitor) {
             continue;
         }
@@ -472,7 +468,7 @@ void AbilityDelegator::PostPerformScenceDestroyed(const std::shared_ptr<ADelegat
     }
 }
 
-void AbilityDelegator::PostPerformForeground(const std::shared_ptr<ADelegatorAbilityProperty> &ability)
+void AbilityDelegator::PostPerformForeground(const std::shared_ptr<ADelegatorAbilityProperty>& ability)
 {
     HILOG_INFO("Enter PostPerformForeground");
 
@@ -489,7 +485,7 @@ void AbilityDelegator::PostPerformForeground(const std::shared_ptr<ADelegatorAbi
         return;
     }
 
-    for (const auto &monitor : abilityMonitors_) {
+    for (const auto& monitor : abilityMonitors_) {
         if (!monitor) {
             continue;
         }
@@ -500,7 +496,7 @@ void AbilityDelegator::PostPerformForeground(const std::shared_ptr<ADelegatorAbi
     }
 }
 
-void AbilityDelegator::PostPerformBackground(const std::shared_ptr<ADelegatorAbilityProperty> &ability)
+void AbilityDelegator::PostPerformBackground(const std::shared_ptr<ADelegatorAbilityProperty>& ability)
 {
     HILOG_INFO("Enter PostPerformBackground");
 
@@ -517,7 +513,7 @@ void AbilityDelegator::PostPerformBackground(const std::shared_ptr<ADelegatorAbi
         return;
     }
 
-    for (const auto &monitor : abilityMonitors_) {
+    for (const auto& monitor : abilityMonitors_) {
         if (!monitor) {
             continue;
         }
@@ -528,7 +524,7 @@ void AbilityDelegator::PostPerformBackground(const std::shared_ptr<ADelegatorAbi
     }
 }
 
-void AbilityDelegator::PostPerformStop(const std::shared_ptr<ADelegatorAbilityProperty> &ability)
+void AbilityDelegator::PostPerformStop(const std::shared_ptr<ADelegatorAbilityProperty>& ability)
 {
     HILOG_INFO("Enter PostPerformStop");
 
@@ -545,7 +541,7 @@ void AbilityDelegator::PostPerformStop(const std::shared_ptr<ADelegatorAbilityPr
         return;
     }
 
-    for (const auto &monitor : abilityMonitors_) {
+    for (const auto& monitor : abilityMonitors_) {
         if (!monitor) {
             continue;
         }
@@ -563,7 +559,7 @@ AbilityDelegator::AbilityState AbilityDelegator::ConvertAbilityState(
     const AbilityLifecycleExecutor::LifecycleState lifecycleState)
 {
     HILOG_WARN("AbilityDelegator::ConvertAbilityState");
-    AbilityDelegator::AbilityState abilityState {AbilityDelegator::AbilityState::UNINITIALIZED};
+    AbilityDelegator::AbilityState abilityState { AbilityDelegator::AbilityState::UNINITIALIZED };
     switch (lifecycleState) {
         case AbilityLifecycleExecutor::LifecycleState::STARTED_NEW:
             abilityState = AbilityDelegator::AbilityState::STARTED;
@@ -585,7 +581,7 @@ AbilityDelegator::AbilityState AbilityDelegator::ConvertAbilityState(
     return abilityState;
 }
 
-void AbilityDelegator::ProcessAbilityProperties(const std::shared_ptr<ADelegatorAbilityProperty> &ability)
+void AbilityDelegator::ProcessAbilityProperties(const std::shared_ptr<ADelegatorAbilityProperty>& ability)
 {
     HILOG_WARN("AbilityDelegator::ProcessAbilityProperties");
 
@@ -594,8 +590,8 @@ void AbilityDelegator::ProcessAbilityProperties(const std::shared_ptr<ADelegator
         return;
     }
 
-    HILOG_WARN("ability property : name : %{public}s, state : %{public}d",
-        ability->name_.data(), ability->lifecycleState_);
+    HILOG_WARN(
+        "ability property : name : %{public}s, state : %{public}d", ability->name_.data(), ability->lifecycleState_);
 
     std::unique_lock<std::mutex> lck(mutexAbilityProperties_);
     auto existedProperty = FindPropertyByName(ability->fullName_);
@@ -608,7 +604,7 @@ void AbilityDelegator::ProcessAbilityProperties(const std::shared_ptr<ADelegator
     abilityProperties_.emplace_back(ability);
 }
 
-void AppExecFwk::AbilityDelegator::RemoveAbilityProperty(const std::shared_ptr<ADelegatorAbilityProperty> &ability)
+void AppExecFwk::AbilityDelegator::RemoveAbilityProperty(const std::shared_ptr<ADelegatorAbilityProperty>& ability)
 {
     HILOG_INFO("RemoveAbilityProperty Enter");
 
@@ -617,23 +613,22 @@ void AppExecFwk::AbilityDelegator::RemoveAbilityProperty(const std::shared_ptr<A
         return;
     }
 
-    HILOG_INFO("ability property { name : %{public}s, state : %{public}d }",
-        ability->name_.data(), ability->lifecycleState_);
+    HILOG_INFO(
+        "ability property { name : %{public}s, state : %{public}d }", ability->name_.data(), ability->lifecycleState_);
 
     std::unique_lock<std::mutex> lck(mutexAbilityProperties_);
-    abilityProperties_.remove_if([ability](const auto &properties) {
-        return ability->fullName_ == properties->fullName_;
-    });
+    abilityProperties_.remove_if(
+        [ability](const auto& properties) { return ability->fullName_ == properties->fullName_; });
 }
 
-std::shared_ptr<ADelegatorAbilityProperty> AbilityDelegator::FindPropertyByName(const std::string &name)
+std::shared_ptr<ADelegatorAbilityProperty> AbilityDelegator::FindPropertyByName(const std::string& name)
 {
     if (name.empty()) {
         HILOG_WARN("Invalid input parameter");
         return {};
     }
 
-    for (const auto &it : abilityProperties_) {
+    for (const auto& it : abilityProperties_) {
         if (!it) {
             HILOG_WARN("Invalid ability property");
             continue;
@@ -646,7 +641,7 @@ std::shared_ptr<ADelegatorAbilityProperty> AbilityDelegator::FindPropertyByName(
     return {};
 }
 
-void AppExecFwk::AbilityDelegator::FinishUserTest(const std::string &msg, const int64_t resultCode)
+void AppExecFwk::AbilityDelegator::FinishUserTest(const std::string& msg, const int64_t resultCode)
 {
     HILOG_INFO("FinishUserTest start");
     auto realMsg(msg);
@@ -681,7 +676,7 @@ void AppExecFwk::AbilityDelegator::RegisterClearFunc(ClearFunc func)
     clearFunc_ = func;
 }
 
-inline void AppExecFwk::AbilityDelegator::CallClearFunc(const std::shared_ptr<ADelegatorAbilityProperty> &ability)
+inline void AppExecFwk::AbilityDelegator::CallClearFunc(const std::shared_ptr<ADelegatorAbilityProperty>& ability)
 {
     HILOG_INFO("CallClearFunc Enter");
     if (clearFunc_) {
@@ -721,5 +716,5 @@ void AbilityDelegator::RemoveUIContent(int32_t instanceId)
         LOGW("AbilityDelegator-uicontent not found with instance id: %{public}d", instanceId);
     }
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS

@@ -17,52 +17,50 @@
 #include "avcodec_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecListServer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK,
+                                               "CodecListServer"};
 }
 
 namespace OHOS {
 namespace MediaAVCodec {
 using namespace Media;
-std::shared_ptr<ICodecListService> CodecListServer::Create()
-{
-    std::shared_ptr<CodecListServer> server = std::make_shared<CodecListServer>();
-    if (!server->Init()) {
-        AVCODEC_LOGE("failed to init CodecListServer");
-        return nullptr;
-    }
-    return server;
+std::shared_ptr<ICodecListService> CodecListServer::Create() {
+  std::shared_ptr<CodecListServer> server = std::make_shared<CodecListServer>();
+  if (!server->Init()) {
+    AVCODEC_LOGE("failed to init CodecListServer");
+    return nullptr;
+  }
+  return server;
 }
 
-CodecListServer::CodecListServer()
-{
-    AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
+CodecListServer::CodecListServer() {
+  AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
 
-CodecListServer::~CodecListServer()
-{
-    AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
+CodecListServer::~CodecListServer() {
+  AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances destroy",
+               FAKE_POINTER(this));
 }
 
-bool CodecListServer::Init()
-{
-    codecListCore_ = std::make_shared<CodecListCore>();
-    return true;
+bool CodecListServer::Init() {
+  codecListCore_ = std::make_shared<CodecListCore>();
+  return true;
 }
 
-std::string CodecListServer::FindDecoder(const Format &format)
-{
-    return codecListCore_->FindDecoder(format);
+std::string CodecListServer::FindDecoder(const Format &format) {
+  return codecListCore_->FindDecoder(format);
 }
 
-std::string CodecListServer::FindEncoder(const Format &format)
-{
-    return codecListCore_->FindEncoder(format);
+std::string CodecListServer::FindEncoder(const Format &format) {
+  return codecListCore_->FindEncoder(format);
 }
 
-int32_t CodecListServer::GetCapability(CapabilityData &capabilityData, const std::string &mime, const bool isEncoder,
-                                       const AVCodecCategory &category)
-{
-    return codecListCore_->GetCapability(capabilityData, mime, isEncoder, category);
+int32_t CodecListServer::GetCapability(CapabilityData &capabilityData,
+                                       const std::string &mime,
+                                       const bool isEncoder,
+                                       const AVCodecCategory &category) {
+  return codecListCore_->GetCapability(capabilityData, mime, isEncoder,
+                                       category);
 }
 } // namespace MediaAVCodec
 } // namespace OHOS

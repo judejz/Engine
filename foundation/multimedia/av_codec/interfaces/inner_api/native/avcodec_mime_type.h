@@ -26,29 +26,33 @@ namespace MediaAVCodec {
  */
 class AVCodecMimeType {
 public:
-    static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_AAC = "audio/mp4a-latm";
-    static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_FLAC = "audio/flac";
-    static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_VORBIS = "audio/vorbis";
-    static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_AMRNB = "audio/3gpp";
-    static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_OPUS = "audio/opus";
-    static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_MPEG = "audio/mpeg";
-    static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_AMRWB = "audio/amr-wb";
-    static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_VIVID = "audio/av3a";
-    static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_G711MU = "audio/g711mu";
-    static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_APE = "audio/x-ape";
-    static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_LBVC = "audio/lbvc";
+  static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_AAC =
+      "audio/mp4a-latm";
+  static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_FLAC = "audio/flac";
+  static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_VORBIS =
+      "audio/vorbis";
+  static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_AMRNB = "audio/3gpp";
+  static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_OPUS = "audio/opus";
+  static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_MPEG = "audio/mpeg";
+  static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_AMRWB = "audio/amr-wb";
+  static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_VIVID = "audio/av3a";
+  static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_G711MU =
+      "audio/g711mu";
+  static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_APE = "audio/x-ape";
+  static constexpr std::string_view MEDIA_MIMETYPE_AUDIO_LBVC = "audio/lbvc";
 
-    static constexpr std::string_view MEDIA_MIMETYPE_VIDEO_AVC = "video/avc";
-    static constexpr std::string_view MEDIA_MIMETYPE_VIDEO_MPEG4 = "video/mp4v-es";
-    static constexpr std::string_view MEDIA_MIMETYPE_VIDEO_HEVC = "video/hevc";
+  static constexpr std::string_view MEDIA_MIMETYPE_VIDEO_AVC = "video/avc";
+  static constexpr std::string_view MEDIA_MIMETYPE_VIDEO_MPEG4 =
+      "video/mp4v-es";
+  static constexpr std::string_view MEDIA_MIMETYPE_VIDEO_HEVC = "video/hevc";
 
-    static constexpr std::string_view MEDIA_MIMETYPE_IMAGE_JPG = "image/jpeg";
-    static constexpr std::string_view MEDIA_MIMETYPE_IMAGE_PNG = "image/png";
-    static constexpr std::string_view MEDIA_MIMETYPE_IMAGE_BMP = "image/bmp";
+  static constexpr std::string_view MEDIA_MIMETYPE_IMAGE_JPG = "image/jpeg";
+  static constexpr std::string_view MEDIA_MIMETYPE_IMAGE_PNG = "image/png";
+  static constexpr std::string_view MEDIA_MIMETYPE_IMAGE_BMP = "image/bmp";
 
 private:
-    AVCodecMimeType() = delete;
-    ~AVCodecMimeType() = delete;
+  AVCodecMimeType() = delete;
+  ~AVCodecMimeType() = delete;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

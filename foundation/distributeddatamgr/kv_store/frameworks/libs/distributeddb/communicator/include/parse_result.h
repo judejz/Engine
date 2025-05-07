@@ -16,169 +16,90 @@
 #ifndef PARSE_RESULT_H
 #define PARSE_RESULT_H
 
+#include "communicator_type_define.h"
 #include <cstdint>
 #include <set>
-#include "communicator_type_define.h"
 
 namespace DistributedDB {
 class ParseResult {
 public:
-    void SetFrameId(uint32_t inFrameId)
-    {
-        frameId_ = inFrameId;
-    }
-    void SetSourceId(uint64_t inSourceId)
-    {
-        sourceId_ = inSourceId;
-    }
-    void SetPacketLen(uint32_t inPacketLen)
-    {
-        packetLen_ = inPacketLen;
-    }
-    void SetPaddingLen(uint32_t inPaddingLen)
-    {
-        paddingLen_ = inPaddingLen;
-    }
-    void SetFragmentFlag(bool inFlag)
-    {
-        isFragment_ = inFlag;
-    }
-    void SetFrameTypeInfo(FrameType inFrameType)
-    {
-        frameType_ = inFrameType;
-    }
-    void SetSendLabelExchange(bool sendLabelExchange)
-    {
-        sendLabelExchange_ = sendLabelExchange;
-    }
-    void SetFrameLen(uint32_t inFrameLen)
-    {
-        frameLen_ = inFrameLen;
-    }
-    void SetFragCount(uint16_t inFragCount)
-    {
-        fragCount_ = inFragCount;
-    }
-    void SetFragNo(uint16_t inFragNo)
-    {
-        fragNo_ = inFragNo;
-    }
-    void SetPayloadLen(uint32_t inPayloadLen)
-    {
-        payloadLen_ = inPayloadLen;
-    }
-    void SetCommLabel(const LabelType &inCommLabel)
-    {
-        commLabel_ = inCommLabel;
-    }
-    void SetLabelExchangeDistinctValue(uint64_t inDistinctValue)
-    {
-        labelExchangeDistinctValue_ = inDistinctValue;
-    }
-    void SetLabelExchangeSequenceId(uint64_t inSequenceId)
-    {
-        labelExchangeSequenceId_ = inSequenceId;
-    }
-    void SetLatestCommLabels(const std::set<LabelType> &inLatestCommLabels)
-    {
-        latestCommLabels_ = inLatestCommLabels;
-    }
+  void SetFrameId(uint32_t inFrameId) { frameId_ = inFrameId; }
+  void SetSourceId(uint64_t inSourceId) { sourceId_ = inSourceId; }
+  void SetPacketLen(uint32_t inPacketLen) { packetLen_ = inPacketLen; }
+  void SetPaddingLen(uint32_t inPaddingLen) { paddingLen_ = inPaddingLen; }
+  void SetFragmentFlag(bool inFlag) { isFragment_ = inFlag; }
+  void SetFrameTypeInfo(FrameType inFrameType) { frameType_ = inFrameType; }
+  void SetSendLabelExchange(bool sendLabelExchange) {
+    sendLabelExchange_ = sendLabelExchange;
+  }
+  void SetFrameLen(uint32_t inFrameLen) { frameLen_ = inFrameLen; }
+  void SetFragCount(uint16_t inFragCount) { fragCount_ = inFragCount; }
+  void SetFragNo(uint16_t inFragNo) { fragNo_ = inFragNo; }
+  void SetPayloadLen(uint32_t inPayloadLen) { payloadLen_ = inPayloadLen; }
+  void SetCommLabel(const LabelType &inCommLabel) { commLabel_ = inCommLabel; }
+  void SetLabelExchangeDistinctValue(uint64_t inDistinctValue) {
+    labelExchangeDistinctValue_ = inDistinctValue;
+  }
+  void SetLabelExchangeSequenceId(uint64_t inSequenceId) {
+    labelExchangeSequenceId_ = inSequenceId;
+  }
+  void SetLatestCommLabels(const std::set<LabelType> &inLatestCommLabels) {
+    latestCommLabels_ = inLatestCommLabels;
+  }
 
-    uint32_t GetFrameId() const
-    {
-        return frameId_;
-    }
-    uint64_t GetSourceId() const
-    {
-        return sourceId_;
-    }
-    uint32_t GetPacketLen() const
-    {
-        return packetLen_;
-    }
-    uint32_t GetPaddingLen() const
-    {
-        return paddingLen_;
-    }
-    bool IsFragment() const
-    {
-        return isFragment_;
-    }
-    FrameType GetFrameTypeInfo() const
-    {
-        return frameType_;
-    }
-    bool IsSendLabelExchange() const
-    {
-        return sendLabelExchange_;
-    }
-    uint32_t GetFrameLen() const
-    {
-        return frameLen_;
-    }
-    uint16_t GetFragCount() const
-    {
-        return fragCount_;
-    }
-    uint16_t GetFragNo() const
-    {
-        return fragNo_;
-    }
-    uint32_t GetPayloadLen() const
-    {
-        return payloadLen_;
-    }
-    LabelType GetCommLabel() const
-    {
-        return commLabel_;
-    }
-    uint64_t GetLabelExchangeDistinctValue() const
-    {
-        return labelExchangeDistinctValue_;
-    }
-    uint64_t GetLabelExchangeSequenceId() const
-    {
-        return labelExchangeSequenceId_;
-    }
-    const std::set<LabelType>& GetLatestCommLabels() const
-    {
-        return latestCommLabels_;
-    }
+  uint32_t GetFrameId() const { return frameId_; }
+  uint64_t GetSourceId() const { return sourceId_; }
+  uint32_t GetPacketLen() const { return packetLen_; }
+  uint32_t GetPaddingLen() const { return paddingLen_; }
+  bool IsFragment() const { return isFragment_; }
+  FrameType GetFrameTypeInfo() const { return frameType_; }
+  bool IsSendLabelExchange() const { return sendLabelExchange_; }
+  uint32_t GetFrameLen() const { return frameLen_; }
+  uint16_t GetFragCount() const { return fragCount_; }
+  uint16_t GetFragNo() const { return fragNo_; }
+  uint32_t GetPayloadLen() const { return payloadLen_; }
+  LabelType GetCommLabel() const { return commLabel_; }
+  uint64_t GetLabelExchangeDistinctValue() const {
+    return labelExchangeDistinctValue_;
+  }
+  uint64_t GetLabelExchangeSequenceId() const {
+    return labelExchangeSequenceId_;
+  }
+  const std::set<LabelType> &GetLatestCommLabels() const {
+    return latestCommLabels_;
+  }
 
-    void SetDbVersion(uint16_t dbVersion)
-    {
-        dbVersion_ = dbVersion;
-    }
+  void SetDbVersion(uint16_t dbVersion) { dbVersion_ = dbVersion; }
 
-    uint16_t GetDbVersion() const
-    {
-        return dbVersion_;
-    }
+  uint16_t GetDbVersion() const { return dbVersion_; }
+
 private:
-    // For CommPhyHeader
-    uint32_t frameId_ = 0;
-    uint64_t sourceId_ = 0;
-    uint32_t packetLen_ = 0;
-    uint8_t paddingLen_ = 0;
-    bool isFragment_ = false;
-    FrameType frameType_ = FrameType::INVALID_MAX_FRAME_TYPE;
-    bool sendLabelExchange_ = true;
+  // For CommPhyHeader
+  uint32_t frameId_ = 0;
+  uint64_t sourceId_ = 0;
+  uint32_t packetLen_ = 0;
+  uint8_t paddingLen_ = 0;
+  bool isFragment_ = false;
+  FrameType frameType_ = FrameType::INVALID_MAX_FRAME_TYPE;
+  bool sendLabelExchange_ = true;
 
-    // For CommPhyOptHeader
-    uint32_t frameLen_ = 0;
-    uint16_t fragCount_ = 0;
-    uint16_t fragNo_ = 0;
+  // For CommPhyOptHeader
+  uint32_t frameLen_ = 0;
+  uint16_t fragCount_ = 0;
+  uint16_t fragNo_ = 0;
 
-    // For Application Layer Frame
-    uint32_t payloadLen_ = 0;
-    LabelType commLabel_;
+  // For Application Layer Frame
+  uint32_t payloadLen_ = 0;
+  LabelType commLabel_;
 
-    // For Communication Layer Frame
-    uint64_t labelExchangeDistinctValue_ = 0; // For Both LabelExchange And LabelExchangeAck Frame
-    uint64_t labelExchangeSequenceId_ = 0; // For Both LabelExchange And LabelExchangeAck Frame
-    std::set<LabelType> latestCommLabels_; // For Only LabelExchange Frame
-    uint16_t dbVersion_ = 0;
+  // For Communication Layer Frame
+  uint64_t labelExchangeDistinctValue_ =
+      0; // For Both LabelExchange And LabelExchangeAck Frame
+  uint64_t labelExchangeSequenceId_ =
+      0; // For Both LabelExchange And LabelExchangeAck Frame
+  std::set<LabelType> latestCommLabels_; // For Only LabelExchange Frame
+  uint16_t dbVersion_ = 0;
 };
-}
+} // namespace DistributedDB
 
 #endif // PARSE_RESULT_H

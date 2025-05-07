@@ -23,38 +23,35 @@ namespace {
 constexpr uint32_t DEFAULT_WIDTH = 480;
 constexpr uint32_t DEFAULT_HEIGHT = 360;
 } // namespace
-std::shared_ptr<SurfaceMock> SurfaceMockFactory::CreateSurface()
-{
-    return std::make_shared<SurfaceInnerMock>();
+std::shared_ptr<SurfaceMock> SurfaceMockFactory::CreateSurface() {
+  return std::make_shared<SurfaceInnerMock>();
 }
 
-std::shared_ptr<SurfaceMock> SurfaceMockFactory::CreateSurface(sptr<Surface> &surface)
-{
-    return std::make_shared<SurfaceInnerMock>(surface);
+std::shared_ptr<SurfaceMock>
+SurfaceMockFactory::CreateSurface(sptr<Surface> &surface) {
+  return std::make_shared<SurfaceInnerMock>(surface);
 }
 
-SurfaceInnerMock::~SurfaceInnerMock()
-{
-    if (window_ != nullptr) {
-        window_->Destroy();
-        window_ = nullptr;
-    }
+SurfaceInnerMock::~SurfaceInnerMock() {
+  if (window_ != nullptr) {
+    window_->Destroy();
+    window_ = nullptr;
+  }
 }
-sptr<Surface> SurfaceInnerMock::GetSurface()
-{
-    if (surface_ == nullptr) {
-        sptr<Rosen::WindowOption> option = new Rosen::WindowOption();
-        option->SetWindowRect({0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT});
-        option->SetWindowType(Rosen::WindowType::WINDOW_TYPE_APP_LAUNCHING);
-        option->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
-        window_ = Rosen::Window::Create("vcodec_unittest", option);
-        if (window_ == nullptr || window_->GetSurfaceNode() == nullptr) {
-            return nullptr;
-        }
-        window_->Show();
-        surface_ = window_->GetSurfaceNode()->GetSurface();
+sptr<Surface> SurfaceInnerMock::GetSurface() {
+  if (surface_ == nullptr) {
+    sptr<Rosen::WindowOption> option = new Rosen::WindowOption();
+    option->SetWindowRect({0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT});
+    option->SetWindowType(Rosen::WindowType::WINDOW_TYPE_APP_LAUNCHING);
+    option->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
+    window_ = Rosen::Window::Create("vcodec_unittest", option);
+    if (window_ == nullptr || window_->GetSurfaceNode() == nullptr) {
+      return nullptr;
     }
-    return surface_;
+    window_->Show();
+    surface_ = window_->GetSurfaceNode()->GetSurface();
+  }
+  return surface_;
 }
 } // namespace MediaAVCodec
 } // namespace OHOS

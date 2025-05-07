@@ -17,9 +17,9 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SHAPE_RECT_PAINT_METHOD_H
 
 #include "base/geometry/ng/radius.h"
-#include "core/components_ng/pattern/shape/shape_paint_method.h"
-#include "core/components_ng/pattern/shape/shape_overlay_modifier.h"
 #include "core/components_ng/pattern/shape/rect_paint_property.h"
+#include "core/components_ng/pattern/shape/shape_overlay_modifier.h"
+#include "core/components_ng/pattern/shape/shape_paint_method.h"
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/render/rect_painter.h"
 namespace OHOS::Ace::NG {
@@ -29,8 +29,7 @@ class ACE_EXPORT RectPaintMethod : public ShapePaintMethod {
 public:
     RectPaintMethod() = default;
     RectPaintMethod(
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
-        const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
+        const RefPtr<ShapePaintProperty>& shapePaintProperty, const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
         : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier)
     {}
     ~RectPaintMethod() override = default;
@@ -58,11 +57,11 @@ public:
         rect_.SetOffset(rectPaintProperty->GetContentOffset());
 
         return [rect = rect_, rectPaintProperty, paintWrapper](RSCanvas& canvas) {
-                    RectPainter::DrawRect(canvas, rect, *rectPaintProperty);
-                    if (paintWrapper) {
-                        paintWrapper->FlushOverlayModifier();
-                    }
-                };
+            RectPainter::DrawRect(canvas, rect, *rectPaintProperty);
+            if (paintWrapper) {
+                paintWrapper->FlushOverlayModifier();
+            }
+        };
     }
 
 private:

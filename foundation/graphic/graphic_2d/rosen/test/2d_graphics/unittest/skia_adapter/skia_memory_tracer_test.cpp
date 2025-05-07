@@ -14,6 +14,7 @@
  */
 
 #include <cstddef>
+
 #include "gtest/gtest.h"
 #include "skia_adapter/rs_skia_memory_tracer.h"
 
@@ -44,7 +45,7 @@ void SkiaMemoryTracerTest::TearDown() {}
  */
 HWTEST_F(SkiaMemoryTracerTest, SkiaMemoryTracer001, TestSize.Level1)
 {
-    std::vector<ResourcePair> resourceMap{{"dumpName1", "valueName1"}, {"dumpName2", "valueName2"}};
+    std::vector<ResourcePair> resourceMap { { "dumpName1", "valueName1" }, { "dumpName2", "valueName2" } };
     SkiaMemoryTracer skiaMemoryTracer(resourceMap, true);
     uint64_t value1 = 1;
     uint64_t value2 = 1025;
@@ -66,7 +67,7 @@ HWTEST_F(SkiaMemoryTracerTest, SkiaMemoryTracer001, TestSize.Level1)
     skiaMemoryTracer2.dumpNumericValue("dumpName", "category", "bytes", value1);
     skiaMemoryTracer2.LogOutput(log);
     skiaMemoryTracer2.LogTotals(log);
-    std::vector<ResourcePair> resourceMap3{{"size", "valueName1"}, {"dumpName2", "valueName2"}};
+    std::vector<ResourcePair> resourceMap3 { { "size", "valueName1" }, { "dumpName2", "valueName2" } };
     SkiaMemoryTracer skiaMemoryTracer3(resourceMap, false);
     skiaMemoryTracer3.dumpNumericValue("dumpName2", "Scratch", "KB", value1);
     skiaMemoryTracer3.LogOutput(log);

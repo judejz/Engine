@@ -329,17 +329,17 @@ public:
 
     void HandleJumpEnd(LayoutWrapper* layoutWrapper);
 
-    bool NoNeedJump(LayoutWrapper* layoutWrapper, float startPos, float endPos,
-        int32_t startIndex, int32_t endIndex, int32_t jumpIndex, float jumpIndexStartPos);
-
-    bool CheckNoNeedJumpListItem(LayoutWrapper* layoutWrapper, float startPos, float endPos,
-        int32_t startIndex, int32_t endIndex, int32_t jumpIndex);
-
-    bool CheckNoNeedJumpListItemGroup(LayoutWrapper* layoutWrapper, int32_t startIndex, int32_t endIndex,
+    bool NoNeedJump(LayoutWrapper* layoutWrapper, float startPos, float endPos, int32_t startIndex, int32_t endIndex,
         int32_t jumpIndex, float jumpIndexStartPos);
 
-    virtual float MeasureAndGetChildHeight(LayoutWrapper* layoutWrapper, int32_t childIndex,
-        bool groupLayoutAll = true);
+    bool CheckNoNeedJumpListItem(LayoutWrapper* layoutWrapper, float startPos, float endPos, int32_t startIndex,
+        int32_t endIndex, int32_t jumpIndex);
+
+    bool CheckNoNeedJumpListItemGroup(
+        LayoutWrapper* layoutWrapper, int32_t startIndex, int32_t endIndex, int32_t jumpIndex, float jumpIndexStartPos);
+
+    virtual float MeasureAndGetChildHeight(
+        LayoutWrapper* layoutWrapper, int32_t childIndex, bool groupLayoutAll = true);
 
     virtual float GetChildHeight(LayoutWrapper* layoutWrapper, int32_t childIndex)
     {
@@ -376,8 +376,8 @@ public:
         const RefPtr<ListLayoutProperty>& layoutProperty, float topPos, float bottomPos);
 
     void JudgeOutOfScreenScrollAutoType(const RefPtr<LayoutWrapper>& layoutWrapper, int32_t index,
-        const RefPtr<ListLayoutProperty>& layoutProperty, int32_t indexInGroup, int32_t judgeIndex,
-        int32_t startIndex, int32_t endIndex);
+        const RefPtr<ListLayoutProperty>& layoutProperty, int32_t indexInGroup, int32_t judgeIndex, int32_t startIndex,
+        int32_t endIndex);
 
     virtual LayoutConstraintF& GetGroupLayoutConstraint()
     {
@@ -421,8 +421,8 @@ protected:
     virtual void SetCacheCount(LayoutWrapper* layoutWrapper, int32_t cacheCount);
     virtual void SetActiveChildRange(LayoutWrapper* layoutWrapper, int32_t cacheStart, int32_t cacheEnd);
 
-    void SetListItemGroupJumpIndex(const RefPtr<ListItemGroupLayoutAlgorithm>& itemGroup,
-        bool forwardLayout, int32_t index);
+    void SetListItemGroupJumpIndex(
+        const RefPtr<ListItemGroupLayoutAlgorithm>& itemGroup, bool forwardLayout, int32_t index);
     void SetListItemGroupParam(const RefPtr<LayoutWrapper>& layoutWrapper, int32_t index, float referencePos,
         bool forwardLayout, const RefPtr<ListLayoutProperty>& layoutProperty, bool groupNeedAllLayout,
         bool needAdjustRefPos = false);
@@ -435,8 +435,8 @@ protected:
     {
         itemPosition_[index] = info;
     }
-    void LayoutItem(RefPtr<LayoutWrapper>& layoutWrapper, int32_t index, const ListItemInfo& pos,
-        int32_t& startIndex, float crossSize);
+    void LayoutItem(RefPtr<LayoutWrapper>& layoutWrapper, int32_t index, const ListItemInfo& pos, int32_t& startIndex,
+        float crossSize);
     static void SyncGeometry(RefPtr<LayoutWrapper>& wrapper);
     ListItemInfo GetListItemGroupPosition(const RefPtr<LayoutWrapper>& layoutWrapper, int32_t index);
     bool CheckNeedMeasure(const RefPtr<LayoutWrapper>& layoutWrapper) const;
@@ -450,13 +450,14 @@ protected:
     RefPtr<ListChildrenMainSize> childrenSize_;
     RefPtr<ListPositionMap> posMap_;
     std::optional<std::pair<int32_t, ListItemInfo>> firstItemInfo_;
+
 private:
     void MeasureList(LayoutWrapper* layoutWrapper);
     LayoutDirection LayoutDirectionForTargetIndex(LayoutWrapper* layoutWrapper, int startIndex);
     void RecycleGroupItem(LayoutWrapper* layoutWrapper) const;
     void CheckJumpToIndex();
-    void CheckAndMeasureStartItem(LayoutWrapper* layoutWrapper, int32_t startIndex,
-        float& startPos, bool isGroup, bool forwardLayout);
+    void CheckAndMeasureStartItem(
+        LayoutWrapper* layoutWrapper, int32_t startIndex, float& startPos, bool isGroup, bool forwardLayout);
 
     std::pair<int32_t, float> RequestNewItemsForward(LayoutWrapper* layoutWrapper,
         const LayoutConstraintF& layoutConstraint, int32_t startIndex, float startPos, Axis axis);
@@ -471,16 +472,16 @@ private:
     void FixPredictSnapOffsetAlignCenter();
     void FixPredictSnapOffsetAlignEnd();
     bool IsScrollSnapAlignCenter(LayoutWrapper* layoutWrapper);
-    bool LayoutCachedALine(LayoutWrapper* layoutWrapper, int32_t index, bool forward, float &currPos, float crossSize);
+    bool LayoutCachedALine(LayoutWrapper* layoutWrapper, int32_t index, bool forward, float& currPos, float crossSize);
     virtual std::list<int32_t> LayoutCachedItem(LayoutWrapper* layoutWrapper, int32_t cacheCount);
     static void PostIdleTask(RefPtr<FrameNode> frameNode, const ListPredictLayoutParam& param);
     static bool PredictBuildItem(RefPtr<LayoutWrapper> wrapper, const LayoutConstraintF& constraint);
 
     void ProcessCacheCount(LayoutWrapper* layoutWrapper, int32_t cacheCount);
-    virtual int32_t LayoutCachedForward(LayoutWrapper* layoutWrapper,
-        int32_t cacheCount, int32_t cached, int32_t& currIndex);
-    virtual int32_t LayoutCachedBackward(LayoutWrapper* layoutWrapper,
-        int32_t cacheCount, int32_t cached, int32_t& currIndex);
+    virtual int32_t LayoutCachedForward(
+        LayoutWrapper* layoutWrapper, int32_t cacheCount, int32_t cached, int32_t& currIndex);
+    virtual int32_t LayoutCachedBackward(
+        LayoutWrapper* layoutWrapper, int32_t cacheCount, int32_t cached, int32_t& currIndex);
     std::list<PredictLayoutItem> LayoutCachedItemV2(LayoutWrapper* layoutWrapper, int32_t cacheCount);
     static bool PredictBuildGroup(RefPtr<LayoutWrapper> wrapper, const LayoutConstraintF& constraint, int64_t deadline,
         int32_t cached, const ListMainSizeValues& listMainSizeValues);
@@ -496,8 +497,7 @@ private:
     bool IsUniformHeightProbably();
     float CalculatePredictSnapEndPositionByIndex(int32_t index, V2::ScrollSnapAlign scrollSnapAlign);
     void UpdateSnapCenterContentOffset(LayoutWrapper* layoutWrapper);
-    std::optional<ListItemGroupLayoutInfo> GetListItemGroupLayoutInfo(
-        const RefPtr<LayoutWrapper>& wrapper) const;
+    std::optional<ListItemGroupLayoutInfo> GetListItemGroupLayoutInfo(const RefPtr<LayoutWrapper>& wrapper) const;
 
     std::optional<int32_t> jumpIndex_;
     std::optional<int32_t> jumpIndexInGroup_;

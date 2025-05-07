@@ -16,86 +16,58 @@
 #ifndef MEDIA_PIPELINE_PLAYER_EXECUTOR_H
 #define MEDIA_PIPELINE_PLAYER_EXECUTOR_H
 
-#include <memory>
 #include "pipeline/core/error_code.h"
 #include "plugin/common/media_source.h"
+#include <memory>
 
 namespace OHOS {
 namespace Media {
 using MediaSource = Plugin::MediaSource;
 
 struct SeekInfo {
-    int64_t hstTime;
-    Plugin::SeekMode mode;
+  int64_t hstTime;
+  Plugin::SeekMode mode;
 };
 
 class PlayExecutor {
 public:
-    virtual ~PlayExecutor()
-    {
-    }
+  virtual ~PlayExecutor() {}
 
-    virtual bool IsSingleLoop() = 0;
+  virtual bool IsSingleLoop() = 0;
 
-    virtual ErrorCode PrepareFilters()
-    {
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode PrepareFilters() { return ErrorCode::SUCCESS; }
 
-    virtual ErrorCode DoSetSource(const std::shared_ptr<MediaSource>& source)
-    {
-        (void)source;
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoSetSource(const std::shared_ptr<MediaSource> &source) {
+    (void)source;
+    return ErrorCode::SUCCESS;
+  }
 
-    virtual ErrorCode DoPlay()
-    {
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoPlay() { return ErrorCode::SUCCESS; }
 
-    virtual ErrorCode DoPause()
-    {
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoPause() { return ErrorCode::SUCCESS; }
 
-    virtual ErrorCode DoResume()
-    {
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoResume() { return ErrorCode::SUCCESS; }
 
-    virtual ErrorCode DoStop()
-    {
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoStop() { return ErrorCode::SUCCESS; }
 
-    virtual ErrorCode DoReset()
-    {
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoReset() { return ErrorCode::SUCCESS; }
 
-    virtual ErrorCode DoSeek(int64_t hstTime, Plugin::SeekMode mode, bool appTriggered)
-    {
-        (void)hstTime;
-        (void)mode;
-        (void)appTriggered;
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoSeek(int64_t hstTime, Plugin::SeekMode mode,
+                           bool appTriggered) {
+    (void)hstTime;
+    (void)mode;
+    (void)appTriggered;
+    return ErrorCode::SUCCESS;
+  }
 
-    virtual ErrorCode DoOnReady()
-    {
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoOnReady() { return ErrorCode::SUCCESS; }
 
-    virtual ErrorCode DoOnComplete()
-    {
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoOnComplete() { return ErrorCode::SUCCESS; }
 
-    virtual ErrorCode DoOnError(ErrorCode errorCode)
-    {
-        (void)errorCode;
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoOnError(ErrorCode errorCode) {
+    (void)errorCode;
+    return ErrorCode::SUCCESS;
+  }
 };
 } // namespace Media
 } // namespace OHOS

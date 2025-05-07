@@ -51,7 +51,7 @@ bool MemAllocatorFuzzTest001(const uint8_t* data, size_t size)
     memAllocator.BuildFromData(dataText, length);
     memAllocator.BuildFromDataWithCopy(dataText, length);
     if (dataText != nullptr) {
-        delete [] dataText;
+        delete[] dataText;
         dataText = nullptr;
     }
     return true;
@@ -81,7 +81,7 @@ bool MemAllocatorFuzzTest002(const uint8_t* data, size_t size)
     memAllocator.BuildFromData(dataText, length);
     memAllocator.Add(dataText, length);
     if (dataText != nullptr) {
-        delete [] dataText;
+        delete[] dataText;
         dataText = nullptr;
     }
     return true;
@@ -111,7 +111,7 @@ bool MemAllocatorFuzzTest003(const uint8_t* data, size_t size)
     memAllocator.GetSize();
     memAllocator.GetData();
     if (dataText != nullptr) {
-        delete [] dataText;
+        delete[] dataText;
         dataText = nullptr;
     }
     return true;
@@ -144,7 +144,7 @@ bool MemAllocatorFuzzTest004(const uint8_t* data, size_t size)
     MemAllocator memAllocatorTwo = MemAllocator(memAllocator);
     memAllocator = memAllocatorTwo;
     if (dataText != nullptr) {
-        delete [] dataText;
+        delete[] dataText;
         dataText = nullptr;
     }
     return true;

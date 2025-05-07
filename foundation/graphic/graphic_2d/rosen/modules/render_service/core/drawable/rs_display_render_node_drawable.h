@@ -140,7 +140,7 @@ public:
     {
         return resetRotate_;
     }
-    
+
     void SetResetRotate(bool resetRotate)
     {
         resetRotate_ = resetRotate;
@@ -160,11 +160,10 @@ private:
     void DrawWatermarkIfNeed(RSDisplayRenderParams& params, RSPaintFilterCanvas& canvas) const;
     void RotateMirrorCanvas(ScreenRotation& rotation, float mainWidth, float mainHeight);
 
-    void DrawMirrorScreen(RSDisplayRenderParams& params,
-        std::shared_ptr<RSProcessor> processor);
+    void DrawMirrorScreen(RSDisplayRenderParams& params, std::shared_ptr<RSProcessor> processor);
     std::vector<RectI> CalculateVirtualDirty(std::shared_ptr<RSUniRenderVirtualProcessor> virtualProcesser,
         RSDisplayRenderParams& params, Drawing::Matrix canvasMatrix);
-    using DrawFuncPtr = void(RSDisplayRenderNodeDrawable::*)(Drawing::Canvas&);
+    using DrawFuncPtr = void (RSDisplayRenderNodeDrawable::*)(Drawing::Canvas&);
     void DrawMirror(RSDisplayRenderParams& params, std::shared_ptr<RSUniRenderVirtualProcessor> virtualProcesser,
         DrawFuncPtr drawFunc, RSRenderThreadParams& uniParam);
     void DrawMirrorCopy(RSDisplayRenderNodeDrawable& mirrorDrawable, RSDisplayRenderParams& params,
@@ -191,7 +190,7 @@ private:
     std::shared_ptr<RSSurfaceHandler> surfaceHandler_ = nullptr;
     mutable std::shared_ptr<RSPaintFilterCanvas> curCanvas_ = nullptr;
     std::shared_ptr<Drawing::Surface> offscreenSurface_ = nullptr; // temporary holds offscreen surface
-    std::shared_ptr<RSPaintFilterCanvas> canvasBackup_ = nullptr; // backup current canvas before offscreen rende
+    std::shared_ptr<RSPaintFilterCanvas> canvasBackup_ = nullptr;  // backup current canvas before offscreen rende
     std::unordered_set<NodeId> currentBlackList_;
     std::unordered_set<NodeId> lastBlackList_;
     bool curSecExemption_ = false;

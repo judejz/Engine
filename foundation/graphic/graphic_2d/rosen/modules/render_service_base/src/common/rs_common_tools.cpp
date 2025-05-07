@@ -13,14 +13,16 @@
  * limitations under the License.
  */
 
+#include "common/rs_common_tools.h"
+
 #include <chrono>
 #include <ctime>
 #include <iomanip>
 #include <sstream>
 
-#include "common/rs_common_tools.h"
 #include "fstream"
 #include "pixel_map.h"
+
 #include "platform/common/rs_log.h"
 
 namespace OHOS {
@@ -47,8 +49,8 @@ void SavePixelmapToFile(const std::shared_ptr<Media::PixelMap>& pixelMap, const 
     int32_t totalSize = pixelMap->GetByteCount();
     std::string localTime = GetLocalTime();
     int32_t rowStirde = pixelMap->GetRowStride();
-    std::string fileName = dst + localTime + "_w" + std::to_string(w) + "_h" + std::to_string(h) +
-                           "_stride" + std::to_string(rowStirde) + ".dat";
+    std::string fileName = dst + localTime + "_w" + std::to_string(w) + "_h" + std::to_string(h) + "_stride" +
+                           std::to_string(rowStirde) + ".dat";
     std::ofstream outfile(fileName, std::fstream::out);
     if (!outfile.is_open()) {
         RS_LOGE("SavePixelmapToFile write error, path=%{public}s", fileName.c_str());
@@ -58,6 +60,6 @@ void SavePixelmapToFile(const std::shared_ptr<Media::PixelMap>& pixelMap, const 
     outfile.close();
     RS_LOGI("SavePixelmapToFile write success, path=%{public}s", fileName.c_str());
 }
-}
+} // namespace CommonTools
 } // namespace Rosen
 } // namespace OHOS

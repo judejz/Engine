@@ -20,7 +20,7 @@
 
 namespace OHOS::Ace {
 
-class RenderFocusCollaboration  : public RenderNode {
+class RenderFocusCollaboration : public RenderNode {
     DECLARE_ACE_TYPE(RenderFocusCollaboration, RenderNode);
 
 public:

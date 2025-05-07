@@ -24,18 +24,18 @@
 #include <linux/if_ether.h>
 #include <net/if.h>
 #include <netinet/in.h>
+#include <regex>
 #include <sys/ioctl.h>
 #include <sys/socket.h>
 #include <sys/types.h>
 #include <system_error>
 #include <unistd.h>
-#include <regex>
 
+#include "net_manager_constants.h"
 #include "netlink_manager.h"
 #include "netlink_msg.h"
 #include "netlink_socket.h"
 #include "netlink_socket_diag.h"
-#include "net_manager_constants.h"
 #include "netmanager_base_common_utils.h"
 #include "netnative_log_wrapper.h"
 #include "securec.h"
@@ -425,8 +425,7 @@ int InterfaceManager::SetIffUp(const std::string &ifaceName)
     return 0;
 }
 
-int32_t InterfaceManager::AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                       const std::string &ifName)
+int32_t InterfaceManager::AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName)
 {
     arpreq req = {};
     int32_t res = AssembleArp(ipAddr, macAddr, ifName, req);
@@ -445,8 +444,7 @@ int32_t InterfaceManager::AddStaticArp(const std::string &ipAddr, const std::str
     return NETMANAGER_SUCCESS;
 }
 
-int32_t InterfaceManager::DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                       const std::string &ifName)
+int32_t InterfaceManager::DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName)
 {
     arpreq req = {};
     int32_t res = AssembleArp(ipAddr, macAddr, ifName, req);
@@ -465,8 +463,8 @@ int32_t InterfaceManager::DelStaticArp(const std::string &ipAddr, const std::str
     return NETMANAGER_SUCCESS;
 }
 
-int32_t InterfaceManager::AssembleArp(const std::string &ipAddr, const std::string &macAddr,
-                                      const std::string &ifName, arpreq &req)
+int32_t InterfaceManager::AssembleArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName,
+                                      arpreq &req)
 {
     if (!IsValidIPV4(ipAddr)) {
         NETNATIVE_LOGE("ipAddr error");
@@ -478,7 +476,7 @@ int32_t InterfaceManager::AssembleArp(const std::string &ipAddr, const std::stri
         return NETMANAGER_ERR_PARAMETER_ERROR;
     }
 
-    sockaddr& ethAddrStruct = req.arp_ha;
+    sockaddr &ethAddrStruct = req.arp_ha;
     ethAddrStruct.sa_family = ARPHRD_ETHER;
     if (MacStringToArray(macAddr, ethAddrStruct) != 0) {
         NETNATIVE_LOGE("macStringToArray error");
@@ -494,8 +492,7 @@ int32_t InterfaceManager::AssembleArp(const std::string &ipAddr, const std::stri
     sin->sin_family = AF_INET;
     sin->sin_addr = ipv4Addr;
 
-    if (strncpy_s(req.arp_dev, sizeof(req.arp_dev),
-                  ifName.c_str(), ifName.size()) != 0) {
+    if (strncpy_s(req.arp_dev, sizeof(req.arp_dev), ifName.c_str(), ifName.size()) != 0) {
         NETNATIVE_LOGE("strncpy_s is false");
         return NETMANAGER_ERR_OPERATION_FAILED;
     }
@@ -516,15 +513,14 @@ int32_t InterfaceManager::MacStringToArray(const std::string &macAddr, sockaddr 
     }
 
     for (int i = 0; i < MAC_ADDRESS_INT_LEN; i++) {
-        if (sscanf_s(strAddr+MAC_SSCANF_SPACE*i, "%2x", &v) <= 0) {
+        if (sscanf_s(strAddr + MAC_SSCANF_SPACE * i, "%2x", &v) <= 0) {
             NETNATIVE_LOGE("sscanf_s is false");
             return NETMANAGER_ERR_OPERATION_FAILED;
         }
         strMac[i] = (char)v;
     }
 
-    if (memcpy_s(macSock.sa_data, sizeof(macSock.sa_data),
-                  strMac, MAC_ADDRESS_INT_LEN) != 0) {
+    if (memcpy_s(macSock.sa_data, sizeof(macSock.sa_data), strMac, MAC_ADDRESS_INT_LEN) != 0) {
         NETNATIVE_LOGE("memcpy_s is false");
         return NETMANAGER_ERR_OPERATION_FAILED;
     }

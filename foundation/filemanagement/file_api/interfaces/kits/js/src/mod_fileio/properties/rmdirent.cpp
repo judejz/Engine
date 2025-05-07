@@ -31,111 +31,112 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 using namespace std;
 
-static tuple<bool, unique_ptr<char[]>> ParseJsPath(napi_env env, napi_value pathFromJs)
-{
-    auto [succ, path, ignore] = NVal(env, pathFromJs).ToUTF8StringPath();
-    return {succ, move(path)};
+static tuple<bool, unique_ptr<char[]>> ParseJsPath(napi_env env,
+                                                   napi_value pathFromJs) {
+  auto [succ, path, ignore] = NVal(env, pathFromJs).ToUTF8StringPath();
+  return {succ, move(path)};
 }
 
-static UniError rmdirent(napi_env env, string path)
-{
-    if (rmdir(path.c_str()) == 0) {
-        return UniError(ERRNO_NOERR);
-    }
-    auto dir = opendir(path.c_str());
-    if (!dir) {
-        return UniError(errno);
-    }
-    struct dirent* entry = readdir(dir);
-    while (entry) {
-        if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0) {
-            entry = readdir(dir);
-            continue;
-        }
-        struct stat fileInformation;
-        string filePath = path + '/';
-        filePath.insert(filePath.length(), entry->d_name);
-        if (stat(filePath.c_str(), &fileInformation) != 0) {
-            closedir(dir);
-            return UniError(errno);
-        }
-        if ((fileInformation.st_mode & S_IFMT) == S_IFDIR) {
-            auto err = rmdirent(env, filePath);
-            if (err) {
-                closedir(dir);
-                return err;
-            }
-        } else {
-            if (unlink(filePath.c_str()) != 0) {
-                closedir(dir);
-                return UniError(errno);
-            }
-        }
-        entry = readdir(dir);
-    }
-    closedir(dir);
-    if (rmdir(path.c_str()) != 0) {
-        return UniError(errno);
-    }
+static UniError rmdirent(napi_env env, string path) {
+  if (rmdir(path.c_str()) == 0) {
     return UniError(ERRNO_NOERR);
-}
-
-napi_value Rmdirent::Sync(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-
-    if (!funcArg.InitArgs(NARG_CNT::ONE)) {
-        UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
-        return nullptr;
+  }
+  auto dir = opendir(path.c_str());
+  if (!dir) {
+    return UniError(errno);
+  }
+  struct dirent *entry = readdir(dir);
+  while (entry) {
+    if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0) {
+      entry = readdir(dir);
+      continue;
     }
-
-    auto [succ, path] = ParseJsPath(env, funcArg[NARG_POS::FIRST]);
-    if (!succ) {
-        UniError(EINVAL).ThrowErr(env, "Invalid path");
-        return nullptr;
+    struct stat fileInformation;
+    string filePath = path + '/';
+    filePath.insert(filePath.length(), entry->d_name);
+    if (stat(filePath.c_str(), &fileInformation) != 0) {
+      closedir(dir);
+      return UniError(errno);
     }
-
-    auto err = rmdirent(env, string(path.get()));
-    if (err) {
-        err.ThrowErr(env);
-        return nullptr;
-    }
-    return NVal::CreateUndefined(env).val_;
-}
-
-napi_value Rmdirent::Async(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
-        UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
-        return nullptr;
-    }
-
-    auto [succ, path] = ParseJsPath(env, funcArg[NARG_POS::FIRST]);
-    if (!succ) {
-        UniError(EINVAL).ThrowErr(env, "Invalid path");
-        return nullptr;
-    }
-
-    auto cbExec = [path = string(path.get())](napi_env env) -> UniError {
-        return rmdirent(env, path);
-    };
-    auto cbCompl = [](napi_env env, UniError err) -> NVal {
-        if (err) {
-            return { env, err.GetNapiErr(env) };
-        } else {
-            return NVal::CreateUndefined(env);
-        }
-    };
-
-    NVal thisVar(env, funcArg.GetThisVar());
-    size_t argc = funcArg.GetArgc();
-    if (argc == NARG_CNT::ONE) {
-        return NAsyncWorkPromise(env, thisVar).Schedule(rmdirProcedureName, cbExec, cbCompl).val_;
+    if ((fileInformation.st_mode & S_IFMT) == S_IFDIR) {
+      auto err = rmdirent(env, filePath);
+      if (err) {
+        closedir(dir);
+        return err;
+      }
     } else {
-        NVal cb(env, funcArg[NARG_POS::SECOND]);
-        return NAsyncWorkCallback(env, thisVar, cb).Schedule(rmdirProcedureName, cbExec, cbCompl).val_;
+      if (unlink(filePath.c_str()) != 0) {
+        closedir(dir);
+        return UniError(errno);
+      }
     }
+    entry = readdir(dir);
+  }
+  closedir(dir);
+  if (rmdir(path.c_str()) != 0) {
+    return UniError(errno);
+  }
+  return UniError(ERRNO_NOERR);
+}
+
+napi_value Rmdirent::Sync(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+
+  if (!funcArg.InitArgs(NARG_CNT::ONE)) {
+    UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
+    return nullptr;
+  }
+
+  auto [succ, path] = ParseJsPath(env, funcArg[NARG_POS::FIRST]);
+  if (!succ) {
+    UniError(EINVAL).ThrowErr(env, "Invalid path");
+    return nullptr;
+  }
+
+  auto err = rmdirent(env, string(path.get()));
+  if (err) {
+    err.ThrowErr(env);
+    return nullptr;
+  }
+  return NVal::CreateUndefined(env).val_;
+}
+
+napi_value Rmdirent::Async(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
+    UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
+    return nullptr;
+  }
+
+  auto [succ, path] = ParseJsPath(env, funcArg[NARG_POS::FIRST]);
+  if (!succ) {
+    UniError(EINVAL).ThrowErr(env, "Invalid path");
+    return nullptr;
+  }
+
+  auto cbExec = [path = string(path.get())](napi_env env) -> UniError {
+    return rmdirent(env, path);
+  };
+  auto cbCompl = [](napi_env env, UniError err) -> NVal {
+    if (err) {
+      return {env, err.GetNapiErr(env)};
+    } else {
+      return NVal::CreateUndefined(env);
+    }
+  };
+
+  NVal thisVar(env, funcArg.GetThisVar());
+  size_t argc = funcArg.GetArgc();
+  if (argc == NARG_CNT::ONE) {
+    return NAsyncWorkPromise(env, thisVar)
+        .Schedule(rmdirProcedureName, cbExec, cbCompl)
+        .val_;
+  } else {
+    NVal cb(env, funcArg[NARG_POS::SECOND]);
+    return NAsyncWorkCallback(env, thisVar, cb)
+        .Schedule(rmdirProcedureName, cbExec, cbCompl)
+        .val_;
+  }
 }
 } // namespace ModuleFileIO
 } // namespace DistributedFS

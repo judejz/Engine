@@ -24,4 +24,4 @@ RefPtr<Element> ForEachComponent::CreateElement()
     return AceType::MakeRefPtr<PartUpd::ForEachElement>(GetId());
 }
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::PartUpd

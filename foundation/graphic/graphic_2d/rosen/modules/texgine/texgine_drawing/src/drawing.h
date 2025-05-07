@@ -18,11 +18,10 @@
 
 #include "recording/recording_canvas.h"
 #include "skia_adapter/skia_text_blob.h"
+
 #include "draw/path.h"
-#include "effect/path_effect.h"
 #include "effect/mask_filter.h"
-#include "text/text_blob.h"
-#include "text/text_blob_builder.h"
+#include "effect/path_effect.h"
 #include "text/font.h"
 #include "text/font_metrics.h"
 #include "text/font_mgr.h"
@@ -30,6 +29,8 @@
 #include "text/font_style_set.h"
 #include "text/hm_symbol.h"
 #include "text/hm_symbol_config_ohos.h"
+#include "text/text_blob.h"
+#include "text/text_blob_builder.h"
 #include "text/typeface.h"
 
 namespace RSDrawing = OHOS::Rosen::Drawing;

@@ -27,12 +27,12 @@ namespace OHOS {
 namespace MMI {
 struct IInputEventConsumer {
 public:
-    IInputEventConsumer() = default;
-    virtual ~IInputEventConsumer() = default;
+  IInputEventConsumer() = default;
+  virtual ~IInputEventConsumer() = default;
 
-    virtual void OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const;
-    virtual void OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) const;
-    virtual void OnInputEvent(std::shared_ptr<AxisEvent> axisEvent) const;
+  virtual void OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const;
+  virtual void OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) const;
+  virtual void OnInputEvent(std::shared_ptr<AxisEvent> axisEvent) const;
 };
 } // namespace MMI
 } // namespace OHOS

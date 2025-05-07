@@ -19,6 +19,6 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {
-    CJ_EXPORT void FfiOHOSAceFrameworkContextMenuClose();
+CJ_EXPORT void FfiOHOSAceFrameworkContextMenuClose();
 }
 #endif

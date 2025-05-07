@@ -174,42 +174,34 @@ void AnimationUtil::KeyframesAddKeyFrame(
             // margin
             { DOM_MARGIN_LEFT,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
-                    util.AddAnimatable(
-                        util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_LEFT);
+                    util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_LEFT);
                 } },
             { DOM_MARGIN_RIGHT,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
-                    util.AddAnimatable(
-                        util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_RIGHT);
+                    util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_RIGHT);
                 } },
             { DOM_MARGIN_TOP,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
-                    util.AddAnimatable(
-                        util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_TOP);
+                    util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_TOP);
                 } },
             { DOM_MARGIN_BOTTOM,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
-                    util.AddAnimatable(
-                        util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_BOTTOM);
+                    util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_BOTTOM);
                 } },
             { DOM_MARGIN_START,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
                     if (util.isRightToLeft) {
-                        util.AddAnimatable(
-                            util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_RIGHT);
+                        util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_RIGHT);
                     } else {
-                        util.AddAnimatable(
-                            util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_LEFT);
+                        util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_LEFT);
                     }
                 } },
             { DOM_MARGIN_END,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
                     if (util.isRightToLeft) {
-                        util.AddAnimatable(
-                            util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_LEFT);
+                        util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_LEFT);
                     } else {
-                        util.AddAnimatable(
-                            util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_RIGHT);
+                        util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_MARGIN_RIGHT);
                     }
                 } },
             { DOM_MARGIN,
@@ -223,23 +215,19 @@ void AnimationUtil::KeyframesAddKeyFrame(
             // padding
             { DOM_PADDING_LEFT,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
-                    util.AddAnimatable(
-                        util.ParseDimension(value), time, AnimatableType::PROPERTY_PADDING_LEFT);
+                    util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_PADDING_LEFT);
                 } },
             { DOM_PADDING_RIGHT,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
-                    util.AddAnimatable(
-                        util.ParseDimension(value), time, AnimatableType::PROPERTY_PADDING_RIGHT);
+                    util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_PADDING_RIGHT);
                 } },
             { DOM_PADDING_TOP,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
-                    util.AddAnimatable(
-                        util.ParseDimension(value), time, AnimatableType::PROPERTY_PADDING_TOP);
+                    util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_PADDING_TOP);
                 } },
             { DOM_PADDING_BOTTOM,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
-                    util.AddAnimatable(
-                        util.ParseDimension(value), time, AnimatableType::PROPERTY_PADDING_BOTTOM);
+                    util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_PADDING_BOTTOM);
                 } },
             { DOM_PADDING_START,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
@@ -280,8 +268,7 @@ void AnimationUtil::KeyframesAddKeyFrame(
                 } },
             { DOM_BORDER_TOP_WIDTH,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
-                    util.AddAnimatable<float>(
-                        util.ParseDouble(value), time, AnimatableType::PROPERTY_BORDER_TOP_WIDTH);
+                    util.AddAnimatable<float>(util.ParseDouble(value), time, AnimatableType::PROPERTY_BORDER_TOP_WIDTH);
                 } },
             { DOM_BORDER_BOTTOM_WIDTH,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
@@ -429,7 +416,7 @@ void AnimationUtil::KeyframesAddKeyFrame(
                     shadow.SetBlurRadius(util.ParseDouble(value));
                 } },
             { DOM_BOX_SHADOW_SPREAD,
-                [](const std::string& value, const double& time,  const std::string& timeStr, AnimationUtil& util) {
+                [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
                     auto& shadow = util.shadowKeyframes_[timeStr];
                     shadow.SetSpreadRadius(util.ParseDouble(value));
                 } },
@@ -441,23 +428,19 @@ void AnimationUtil::KeyframesAddKeyFrame(
             // position
             { DOM_POSITION_LEFT,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
-                    util.AddAnimatable(
-                        util.ParseDimension(value), time, AnimatableType::PROPERTY_POSITION_LEFT);
+                    util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_POSITION_LEFT);
                 } },
             { DOM_POSITION_TOP,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
-                    util.AddAnimatable(
-                        util.ParseDimension(value), time, AnimatableType::PROPERTY_POSITION_TOP);
+                    util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_POSITION_TOP);
                 } },
             { DOM_POSITION_RIGHT,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
-                    util.AddAnimatable(
-                        util.ParseDimension(value), time, AnimatableType::PROPERTY_POSITION_RIGHT);
+                    util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_POSITION_RIGHT);
                 } },
             { DOM_POSITION_BOTTOM,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
-                    util.AddAnimatable(
-                        util.ParseDimension(value), time, AnimatableType::PROPERTY_POSITION_BOTTOM);
+                    util.AddAnimatable(util.ParseDimension(value), time, AnimatableType::PROPERTY_POSITION_BOTTOM);
                 } },
             { DOM_TRANSFORM,
                 [](const std::string& value, const double& time, const std::string& timeStr, AnimationUtil& util) {
@@ -507,14 +490,12 @@ AnimationOption AnimationUtil::CreateKeyboardAnimationOption(
     RefPtr<Curve> curve;
     if (curveConfig.curveType_ == "cubic" && curveConfig.curveParams_.size() == PARAMS_NUM) {
         // cubic curve needs 4 params
-        curve = AceType::MakeRefPtr<CubicCurve>(
-            curveConfig.curveParams_[INITIAL_VELOCITY], curveConfig.curveParams_[DAMPING],
-            curveConfig.curveParams_[STIFFNESS], curveConfig.curveParams_[MASS]);
+        curve = AceType::MakeRefPtr<CubicCurve>(curveConfig.curveParams_[INITIAL_VELOCITY],
+            curveConfig.curveParams_[DAMPING], curveConfig.curveParams_[STIFFNESS], curveConfig.curveParams_[MASS]);
     } else if (curveConfig.curveType_ == "interpolatingSpring" && curveConfig.curveParams_.size() == PARAMS_NUM) {
         // interpolatingSpring needs 4 params
-        curve = AceType::MakeRefPtr<InterpolatingSpring>(
-            curveConfig.curveParams_[INITIAL_VELOCITY], curveConfig.curveParams_[DAMPING],
-            curveConfig.curveParams_[STIFFNESS], curveConfig.curveParams_[MASS]);
+        curve = AceType::MakeRefPtr<InterpolatingSpring>(curveConfig.curveParams_[INITIAL_VELOCITY],
+            curveConfig.curveParams_[DAMPING], curveConfig.curveParams_[STIFFNESS], curveConfig.curveParams_[MASS]);
     } else {
         auto index = BinarySearchFindIndex(curveMap, ArraySize(curveMap), curveConfig.curveType_.c_str());
         curve = index < 0 ? nullptr : curveMap[index].value;

@@ -16,42 +16,51 @@
 #ifndef AUDIO_ROUTING_AVAILABLE_DEVICECHANGE_CALLBACK_NAPI_H
 #define AUDIO_ROUTING_AVAILABLE_DEVICECHANGE_CALLBACK_NAPI_H
 
-#include <uv.h>
+#include "audio_system_manager.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 #include "napi_async_work.h"
-#include "audio_system_manager.h"
+#include <uv.h>
 
 namespace OHOS {
 namespace AudioStandard {
-const std::string AVAILABLE_DEVICE_CHANGE_CALLBACK_NAME = "availableDeviceChange";
+const std::string AVAILABLE_DEVICE_CHANGE_CALLBACK_NAME =
+    "availableDeviceChange";
 
-class NapiAudioRountingAvailableDeviceChangeCallback : public AudioManagerAvailableDeviceChangeCallback {
+class NapiAudioRountingAvailableDeviceChangeCallback
+    : public AudioManagerAvailableDeviceChangeCallback {
 public:
-    explicit NapiAudioRountingAvailableDeviceChangeCallback(napi_env env);
-    virtual ~NapiAudioRountingAvailableDeviceChangeCallback();
-    void SaveCallbackReference(const std::string &callbackName, napi_value callback);
-    void OnAvailableDeviceChange(const AudioDeviceUsage usage, const DeviceChangeAction &deviceChangeAction) override;
+  explicit NapiAudioRountingAvailableDeviceChangeCallback(napi_env env);
+  virtual ~NapiAudioRountingAvailableDeviceChangeCallback();
+  void SaveCallbackReference(const std::string &callbackName,
+                             napi_value callback);
+  void OnAvailableDeviceChange(
+      const AudioDeviceUsage usage,
+      const DeviceChangeAction &deviceChangeAction) override;
 
-    void SaveRoutingAvailbleDeviceChangeCbRef(AudioDeviceUsage usage, napi_value callback);
-    void RemoveRoutingAvailbleDeviceChangeCbRef(napi_env env, napi_value callback);
-    void RemoveAllRoutinAvailbleDeviceChangeCb();
-    int32_t GetRoutingAvailbleDeviceChangeCbListSize();
+  void SaveRoutingAvailbleDeviceChangeCbRef(AudioDeviceUsage usage,
+                                            napi_value callback);
+  void RemoveRoutingAvailbleDeviceChangeCbRef(napi_env env,
+                                              napi_value callback);
+  void RemoveAllRoutinAvailbleDeviceChangeCb();
+  int32_t GetRoutingAvailbleDeviceChangeCbListSize();
 
 private:
-    struct AudioRountingJsCallback {
-        std::shared_ptr<AutoRef> callback = nullptr;
-        std::string callbackName = "unknown";
-        DeviceChangeAction deviceChangeAction;
-    };
+  struct AudioRountingJsCallback {
+    std::shared_ptr<AutoRef> callback = nullptr;
+    std::string callbackName = "unknown";
+    DeviceChangeAction deviceChangeAction;
+  };
 
-    void OnJsCallbackAvailbleDeviceChange(std::unique_ptr<AudioRountingJsCallback> &jsCb);
-    static void WorkAvailbleDeviceChangeDone(uv_work_t *work, int status);
+  void OnJsCallbackAvailbleDeviceChange(
+      std::unique_ptr<AudioRountingJsCallback> &jsCb);
+  static void WorkAvailbleDeviceChangeDone(uv_work_t *work, int status);
 
-    std::mutex mutex_;
-    napi_env env_ = nullptr;
-    std::shared_ptr<AutoRef> deviceChangeCallback_ = nullptr;
-    std::list<std::pair<std::shared_ptr<AutoRef>, AudioDeviceUsage>> availableDeviceChangeCbList_;
+  std::mutex mutex_;
+  napi_env env_ = nullptr;
+  std::shared_ptr<AutoRef> deviceChangeCallback_ = nullptr;
+  std::list<std::pair<std::shared_ptr<AutoRef>, AudioDeviceUsage>>
+      availableDeviceChangeCbList_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

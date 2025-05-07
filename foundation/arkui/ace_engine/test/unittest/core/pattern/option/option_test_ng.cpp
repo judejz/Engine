@@ -31,15 +31,15 @@
 #include "core/components_ng/base/geometry_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/layout/layout_wrapper.h"
+#include "core/components_ng/pattern/menu/menu_view.h"
 #include "core/components_ng/pattern/option/option_accessibility_property.h"
 #include "core/components_ng/pattern/option/option_layout_algorithm.h"
 #include "core/components_ng/pattern/option/option_pattern.h"
+#include "core/components_ng/pattern/option/option_view.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_ng/property/geometry_property.h"
 #include "core/components_ng/property/measure_property.h"
-#include "core/components_ng/pattern/menu/menu_view.h"
-#include "core/components_ng/pattern/option/option_view.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -585,10 +585,10 @@ HWTEST_F(OptionTestNg, OptionLayoutTest004, TestSize.Level1)
 }
 
 /**
-* @tc.name: CreatePasteButton001
-* @tc.desc: Test OptionView whether the created node tag is a pastebutton
-* @tc.type: FUNC
-*/
+ * @tc.name: CreatePasteButton001
+ * @tc.desc: Test OptionView whether the created node tag is a pastebutton
+ * @tc.type: FUNC
+ */
 HWTEST_F(OptionTestNg, CreatePasteButton001, TestSize.Level1)
 {
     /**

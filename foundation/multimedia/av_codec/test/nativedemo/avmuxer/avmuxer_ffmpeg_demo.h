@@ -16,25 +16,28 @@
 #ifndef AVMUXER_FFMPEG_DEMO_H
 #define AVMUXER_FFMPEG_DEMO_H
 
-#include <vector>
-#include "muxer_plugin.h"
 #include "avmuxer_demo_base.h"
+#include "muxer_plugin.h"
+#include <vector>
 
 namespace OHOS {
 namespace MediaAVCodec {
 class AVMuxerFFmpegDemo : public AVMuxerDemoBase {
 public:
-    AVMuxerFFmpegDemo() = default;
-    ~AVMuxerFFmpegDemo() override = default;
-private:
-    std::shared_ptr<Plugins::MuxerPlugin> CreatePlugin(Plugins::OutputFormat format);
-    void DoRunMuxer() override;
-    int DoWriteSample(uint32_t trackIndex, std::shared_ptr<AVBuffer> sample) override;
-    int DoAddTrack(int32_t &trackIndex, std::shared_ptr<Meta> trackDesc) override;
-    void DoRunMultiThreadCase() override;
+  AVMuxerFFmpegDemo() = default;
+  ~AVMuxerFFmpegDemo() override = default;
 
-    std::shared_ptr<Plugins::MuxerPlugin> ffmpegMuxer_ = nullptr;
+private:
+  std::shared_ptr<Plugins::MuxerPlugin>
+  CreatePlugin(Plugins::OutputFormat format);
+  void DoRunMuxer() override;
+  int DoWriteSample(uint32_t trackIndex,
+                    std::shared_ptr<AVBuffer> sample) override;
+  int DoAddTrack(int32_t &trackIndex, std::shared_ptr<Meta> trackDesc) override;
+  void DoRunMultiThreadCase() override;
+
+  std::shared_ptr<Plugins::MuxerPlugin> ffmpegMuxer_ = nullptr;
 };
-}  // namespace MediaAVCodec
-}  // namespace OHOS
-#endif  // AVMUXER_FFMPEG_DEMO_H
+} // namespace MediaAVCodec
+} // namespace OHOS
+#endif // AVMUXER_FFMPEG_DEMO_H

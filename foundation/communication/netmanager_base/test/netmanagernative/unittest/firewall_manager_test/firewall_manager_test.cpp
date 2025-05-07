@@ -225,8 +225,7 @@ HWTEST_F(FirewallManagerTest, FirewallSetUidsAllowedListChainTest001, TestSize.L
     // CHAIN_OHFW_DOZABLE, <root>
     std::vector<uint32_t> uids;
     uids.push_back(0);
-    int32_t ret =
-        NetsysController::GetInstance().FirewallSetUidsAllowedListChain(ChainType::CHAIN_OHFW_DOZABLE, uids);
+    int32_t ret = NetsysController::GetInstance().FirewallSetUidsAllowedListChain(ChainType::CHAIN_OHFW_DOZABLE, uids);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
@@ -241,8 +240,7 @@ HWTEST_F(FirewallManagerTest, FirewallSetUidsAllowedListChainTest002, TestSize.L
     std::vector<uint32_t> uids;
     uids.push_back(0);
     uids.push_back(20010034);
-    int32_t ret =
-        NetsysController::GetInstance().FirewallSetUidsAllowedListChain(ChainType::CHAIN_OHFW_DOZABLE, uids);
+    int32_t ret = NetsysController::GetInstance().FirewallSetUidsAllowedListChain(ChainType::CHAIN_OHFW_DOZABLE, uids);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
@@ -272,8 +270,7 @@ HWTEST_F(FirewallManagerTest, FirewallSetUidsDeniedListChainTest001, TestSize.Le
     // CHAIN_OHFW_DOZABLE, <root>
     std::vector<uint32_t> uids;
     uids.push_back(0);
-    int32_t ret =
-        NetsysController::GetInstance().FirewallSetUidsDeniedListChain(ChainType::CHAIN_OHFW_UNDOZABLE, uids);
+    int32_t ret = NetsysController::GetInstance().FirewallSetUidsDeniedListChain(ChainType::CHAIN_OHFW_UNDOZABLE, uids);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
@@ -288,8 +285,7 @@ HWTEST_F(FirewallManagerTest, FirewallSetUidsDeniedListChainTest002, TestSize.Le
     std::vector<uint32_t> uids;
     uids.push_back(0);
     uids.push_back(20010034);
-    int32_t ret =
-        NetsysController::GetInstance().FirewallSetUidsDeniedListChain(ChainType::CHAIN_OHFW_UNDOZABLE, uids);
+    int32_t ret = NetsysController::GetInstance().FirewallSetUidsDeniedListChain(ChainType::CHAIN_OHFW_UNDOZABLE, uids);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 

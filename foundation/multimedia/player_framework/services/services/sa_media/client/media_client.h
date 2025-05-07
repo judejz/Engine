@@ -35,8 +35,8 @@
 #endif
 #ifdef SUPPORT_SCREEN_CAPTURE
 #include "screen_capture_client.h"
-#include "screen_capture_monitor_client.h"
 #include "screen_capture_controller_client.h"
+#include "screen_capture_monitor_client.h"
 #endif
 #include "nocopyable.h"
 
@@ -44,68 +44,83 @@ namespace OHOS {
 namespace Media {
 class MediaClient : public IMediaService, public NoCopyable {
 public:
-    MediaClient() noexcept;
-    ~MediaClient();
+  MediaClient() noexcept;
+  ~MediaClient();
 
-    sptr<IStandardMonitorService> GetMonitorProxy() override;
+  sptr<IStandardMonitorService> GetMonitorProxy() override;
 #ifdef SUPPORT_RECORDER
-    std::shared_ptr<IRecorderService> CreateRecorderService() override;
-    int32_t DestroyRecorderService(std::shared_ptr<IRecorderService> recorder) override;
-    std::shared_ptr<IRecorderProfilesService> CreateRecorderProfilesService() override;
-    int32_t DestroyMediaProfileService(std::shared_ptr<IRecorderProfilesService> recorderProfiles) override;
+  std::shared_ptr<IRecorderService> CreateRecorderService() override;
+  int32_t
+  DestroyRecorderService(std::shared_ptr<IRecorderService> recorder) override;
+  std::shared_ptr<IRecorderProfilesService>
+  CreateRecorderProfilesService() override;
+  int32_t DestroyMediaProfileService(
+      std::shared_ptr<IRecorderProfilesService> recorderProfiles) override;
 #endif
 #ifdef SUPPORT_TRANSCODER
-    std::shared_ptr<ITransCoderService> CreateTransCoderService() override;
-    int32_t DestroyTransCoderService(std::shared_ptr<ITransCoderService> transCoder) override;
+  std::shared_ptr<ITransCoderService> CreateTransCoderService() override;
+  int32_t DestroyTransCoderService(
+      std::shared_ptr<ITransCoderService> transCoder) override;
 #endif
 #ifdef SUPPORT_PLAYER
-    std::shared_ptr<IPlayerService> CreatePlayerService() override;
-    int32_t DestroyPlayerService(std::shared_ptr<IPlayerService> player) override;
+  std::shared_ptr<IPlayerService> CreatePlayerService() override;
+  int32_t DestroyPlayerService(std::shared_ptr<IPlayerService> player) override;
 #endif
 #ifdef SUPPORT_METADATA
-    std::shared_ptr<IAVMetadataHelperService> CreateAVMetadataHelperService() override;
-    int32_t DestroyAVMetadataHelperService(std::shared_ptr<IAVMetadataHelperService> avMetadataHelper) override;
+  std::shared_ptr<IAVMetadataHelperService>
+  CreateAVMetadataHelperService() override;
+  int32_t DestroyAVMetadataHelperService(
+      std::shared_ptr<IAVMetadataHelperService> avMetadataHelper) override;
 #endif
 #ifdef SUPPORT_SCREEN_CAPTURE
-    std::shared_ptr<IScreenCaptureMonitorService> CreateScreenCaptureMonitorService() override;
-    int32_t DestroyScreenCaptureMonitorService(
-        std::shared_ptr<IScreenCaptureMonitorService> screenCaptureMonitor) override;
-    std::shared_ptr<IScreenCaptureService> CreateScreenCaptureService() override;
-    int32_t DestroyScreenCaptureService(std::shared_ptr<IScreenCaptureService> screenCapture) override;
-    std::shared_ptr<IScreenCaptureController> CreateScreenCaptureControllerClient() override;
-    int32_t DestroyScreenCaptureControllerClient(std::shared_ptr<IScreenCaptureController> controller) override;
+  std::shared_ptr<IScreenCaptureMonitorService>
+  CreateScreenCaptureMonitorService() override;
+  int32_t DestroyScreenCaptureMonitorService(
+      std::shared_ptr<IScreenCaptureMonitorService> screenCaptureMonitor)
+      override;
+  std::shared_ptr<IScreenCaptureService> CreateScreenCaptureService() override;
+  int32_t DestroyScreenCaptureService(
+      std::shared_ptr<IScreenCaptureService> screenCapture) override;
+  std::shared_ptr<IScreenCaptureController>
+  CreateScreenCaptureControllerClient() override;
+  int32_t DestroyScreenCaptureControllerClient(
+      std::shared_ptr<IScreenCaptureController> controller) override;
 #endif
 
 private:
-    sptr<IStandardMediaService> GetMediaProxy();
-    bool IsAlived();
-    static void MediaServerDied(pid_t pid);
-    void DoMediaServerDied();
-    void AVPlayerServerDied();
-    void AVCodecServerDied();
+  sptr<IStandardMediaService> GetMediaProxy();
+  bool IsAlived();
+  static void MediaServerDied(pid_t pid);
+  void DoMediaServerDied();
+  void AVPlayerServerDied();
+  void AVCodecServerDied();
 
-    sptr<IStandardMediaService> mediaProxy_ = nullptr;
-    sptr<MediaListenerStub> listenerStub_ = nullptr;
-    sptr<MediaDeathRecipient> deathRecipient_ = nullptr;
+  sptr<IStandardMediaService> mediaProxy_ = nullptr;
+  sptr<MediaListenerStub> listenerStub_ = nullptr;
+  sptr<MediaDeathRecipient> deathRecipient_ = nullptr;
 #ifdef SUPPORT_RECORDER
-    std::list<std::shared_ptr<IRecorderService>> recorderClientList_;
-    std::list<std::shared_ptr<IRecorderProfilesService>> recorderProfilesClientList_;
+  std::list<std::shared_ptr<IRecorderService>> recorderClientList_;
+  std::list<std::shared_ptr<IRecorderProfilesService>>
+      recorderProfilesClientList_;
 #endif
 #ifdef SUPPORT_TRANSCODER
-    std::list<std::shared_ptr<ITransCoderService>> transCoderClientList_;
+  std::list<std::shared_ptr<ITransCoderService>> transCoderClientList_;
 #endif
 #ifdef SUPPORT_PLAYER
-    std::list<std::shared_ptr<IPlayerService>> playerClientList_;
+  std::list<std::shared_ptr<IPlayerService>> playerClientList_;
 #endif
 #ifdef SUPPORT_METADATA
-    std::list<std::shared_ptr<IAVMetadataHelperService>> avMetadataHelperClientList_;
+  std::list<std::shared_ptr<IAVMetadataHelperService>>
+      avMetadataHelperClientList_;
 #endif
 #ifdef SUPPORT_SCREEN_CAPTURE
-    std::list<std::shared_ptr<IScreenCaptureMonitorService>> screenCaptureMonitorClientList_;
-    std::list<std::shared_ptr<IScreenCaptureService>> screenCaptureClientList_;
-    std::list<std::shared_ptr<IScreenCaptureController>> screenCaptureControllerList_;
+  std::list<std::shared_ptr<IScreenCaptureMonitorService>>
+      screenCaptureMonitorClientList_;
+  std::list<std::shared_ptr<IScreenCaptureService>> screenCaptureClientList_;
+  std::list<std::shared_ptr<IScreenCaptureController>>
+      screenCaptureControllerList_;
 #endif
-    std::mutex mutex_;
+  std::mutex mutex_;
 };
 } // namespace Media
 } // namespace OHOS

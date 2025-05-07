@@ -16,70 +16,62 @@
 #include "task_queue.h"
 
 namespace DistributedDB {
-TaskQueue::TaskQueue(bool lockable)
-    :lockable_(lockable)
-{}
+TaskQueue::TaskQueue(bool lockable) : lockable_(lockable) {}
 
-TaskQueue::~TaskQueue()
-{}
+TaskQueue::~TaskQueue() {}
 
-void TaskQueue::PutTask(const Task &task)
-{
-    if (!task) {
-        return;
-    }
-    tasks_.push(task);
+void TaskQueue::PutTask(const Task &task) {
+  if (!task) {
+    return;
+  }
+  tasks_.push(task);
 }
 
-Task TaskQueue::GetTaskAutoLock()
-{
-    if (lockable_) {
-        std::thread::id thisId = std::this_thread::get_id();
-        if (thisId != lockThread_) {
-            if (lockThread_ == std::thread::id()) {
-                lockThread_ = thisId;
-            } else {
-                return nullptr;
-            }
-        }
-    }
-    if (tasks_.empty()) {
-        ReleaseLock();
+Task TaskQueue::GetTaskAutoLock() {
+  if (lockable_) {
+    std::thread::id thisId = std::this_thread::get_id();
+    if (thisId != lockThread_) {
+      if (lockThread_ == std::thread::id()) {
+        lockThread_ = thisId;
+      } else {
         return nullptr;
+      }
     }
-    // copy and return
-    Task task = tasks_.front();
-    tasks_.pop();
-    return task;
+  }
+  if (tasks_.empty()) {
+    ReleaseLock();
+    return nullptr;
+  }
+  // copy and return
+  Task task = tasks_.front();
+  tasks_.pop();
+  return task;
 }
 
-void TaskQueue::ReleaseLock()
-{
-    if (!lockable_) {
-        return;
-    }
-    if (lockThread_ == std::this_thread::get_id()) {
-        lockThread_ = std::thread::id();
-    }
+void TaskQueue::ReleaseLock() {
+  if (!lockable_) {
+    return;
+  }
+  if (lockThread_ == std::this_thread::get_id()) {
+    lockThread_ = std::thread::id();
+  }
 }
 
-bool TaskQueue::IsEmptyAndUnlocked() const
-{
-    if (lockable_) {
-        if (lockThread_ != std::thread::id()) {
-            return false;
-        }
+bool TaskQueue::IsEmptyAndUnlocked() const {
+  if (lockable_) {
+    if (lockThread_ != std::thread::id()) {
+      return false;
     }
-    return tasks_.empty();
+  }
+  return tasks_.empty();
 }
 
-bool TaskQueue::CanGetTask() const
-{
-    if (lockable_) {
-        if (lockThread_ != std::thread::id()) {
-            return false;
-        }
+bool TaskQueue::CanGetTask() const {
+  if (lockable_) {
+    if (lockThread_ != std::thread::id()) {
+      return false;
     }
-    return !tasks_.empty();
+  }
+  return !tasks_.empty();
 }
 } // namespace DistributedDB

@@ -91,7 +91,7 @@ void SetPullDownRatio(ArkUINodeHandle node, ArkUI_Float32 ratio)
     } else if (GreatNotEqual(ratio, 1.0)) {
         value = 1.0;
     }
-    value = ratio ;
+    value = ratio;
     std::optional<float> ratioValue = value;
     RefreshModelNG::SetPullDownRatio(frameNode, ratioValue);
 }
@@ -130,8 +130,8 @@ namespace NodeModifier {
 const ArkUIRefreshModifier* GetRefreshModifier()
 {
     static const ArkUIRefreshModifier modifier = { SetRefreshing, GetRefreshing, SetRefreshOffset, ResetRefreshOffset,
-        SetPullToRefresh, ResetPullToRefresh, SetRefreshContent, SetPullDownRatio, ResetPullDownRatio,
-        GetPullDownRatio, GetRefreshOffset, GetPullToRefresh };
+        SetPullToRefresh, ResetPullToRefresh, SetRefreshContent, SetPullDownRatio, ResetPullDownRatio, GetPullDownRatio,
+        GetRefreshOffset, GetPullToRefresh };
     return &modifier;
 }
 

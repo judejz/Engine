@@ -18,34 +18,39 @@
 
 #include "common_event_subscriber.h"
 #include "common_event_support.h"
-#include <vector>
 #include <mutex>
+#include <vector>
 
 namespace OHOS {
 namespace Media {
 class CommonEventReceiver {
 public:
-    virtual void OnCommonEventReceived(const std::string &event) {};
-    virtual ~CommonEventReceiver() = default;
+  virtual void OnCommonEventReceived(const std::string &event){};
+  virtual ~CommonEventReceiver() = default;
 };
 
-class AccountSubscriber : public EventFwk::CommonEventSubscriber,
-                          public std::enable_shared_from_this<AccountSubscriber> {
+class AccountSubscriber
+    : public EventFwk::CommonEventSubscriber,
+      public std::enable_shared_from_this<AccountSubscriber> {
 public:
-    explicit AccountSubscriber(const EventFwk::CommonEventSubscribeInfo &subscribeInfo);
-    virtual ~AccountSubscriber();
-    void OnReceiveEvent(const EventFwk::CommonEventData &eventData) override;
-    void RegisterCommonEventReceiver(int32_t userId, const std::shared_ptr<CommonEventReceiver> &receiver);
-    void UnregisterCommonEventReceiver(int32_t userId, const std::shared_ptr<CommonEventReceiver> &receiver);
+  explicit AccountSubscriber(
+      const EventFwk::CommonEventSubscribeInfo &subscribeInfo);
+  virtual ~AccountSubscriber();
+  void OnReceiveEvent(const EventFwk::CommonEventData &eventData) override;
+  void RegisterCommonEventReceiver(
+      int32_t userId, const std::shared_ptr<CommonEventReceiver> &receiver);
+  void UnregisterCommonEventReceiver(
+      int32_t userId, const std::shared_ptr<CommonEventReceiver> &receiver);
 
-    static std::shared_ptr<AccountSubscriber> GetInstance();
+  static std::shared_ptr<AccountSubscriber> GetInstance();
+
 private:
-    AccountSubscriber() = default;
-    void DispatchEvent(int32_t userId, const std::string &action);
+  AccountSubscriber() = default;
+  void DispatchEvent(int32_t userId, const std::string &action);
 
-    static std::shared_ptr<AccountSubscriber> instance_;
-    std::mutex userMutex_;
-    std::map<int32_t, std::vector<std::shared_ptr<CommonEventReceiver>>> userMap_;
+  static std::shared_ptr<AccountSubscriber> instance_;
+  std::mutex userMutex_;
+  std::map<int32_t, std::vector<std::shared_ptr<CommonEventReceiver>>> userMap_;
 };
 } // namespace Media
 } // namespace OHOS

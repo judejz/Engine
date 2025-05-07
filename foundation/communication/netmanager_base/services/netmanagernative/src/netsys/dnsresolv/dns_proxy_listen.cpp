@@ -15,17 +15,17 @@
 
 #include <netinet/ip.h>
 #include <netinet/udp.h>
-#include <thread>
 #include <pthread.h>
-#include <unistd.h>
 #include <sys/epoll.h>
+#include <thread>
+#include <unistd.h>
 
 #include "dns_config_client.h"
 #include "dns_param_cache.h"
+#include "ffrt.h"
 #include "netnative_log_wrapper.h"
 #include "netsys_udp_transfer.h"
 #include "singleton.h"
-#include "ffrt.h"
 
 #include "dns_proxy_listen.h"
 
@@ -472,9 +472,9 @@ void DnsProxyListen::clearResource()
     serverIdxOfSocket.clear();
 }
 
-template<typename... Args>
-auto DnsProxyListen::DnsSocketHolder::emplace(Args&&... args) ->
-decltype(DnsSocketHolderBase::emplace(std::forward<Args>(args)...))
+template <typename... Args>
+auto DnsProxyListen::DnsSocketHolder::emplace(Args &&...args)
+    -> decltype(DnsSocketHolderBase::emplace(std::forward<Args>(args)...))
 {
     if (size() >= MAX_SOCKET_CAPACITY) {
         NETNATIVE_LOG_D("Socket num over capacity, throw oldest socket.");

@@ -17,9 +17,8 @@
 #define protected public
 #define private public
 
-#include "core/components_ng/base/view_partial_update_model_ng.h"
-
 #include "base/log/ace_trace.h"
+#include "core/components_ng/base/view_partial_update_model_ng.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/custom/custom_measure_layout_node.h"
 #include "core/components_ng/pattern/custom/custom_title_node.h"
@@ -67,9 +66,7 @@ HWTEST_F(ViewPartialUpdateModelTestNg, ViewPartialUpdateModelTestNg002, TestSize
     std::string viewIdStr;
     ViewPartialUpdateModelNG TestViewPartialUpdateModelNG;
 
-    auto updateViewNodeFunction = [&viewIdStr](std::string viewId = "testViewIdStr") {
-        viewIdStr = viewId;
-    };
+    auto updateViewNodeFunction = [&viewIdStr](std::string viewId = "testViewIdStr") { viewIdStr = viewId; };
 
     NodeInfoPU info = {
         .updateViewIdFunc = std::move(updateViewNodeFunction),
@@ -95,9 +92,7 @@ HWTEST_F(ViewPartialUpdateModelTestNg, ViewPartialUpdateModelTestNg003, TestSize
 
     ViewPartialUpdateModelNG TestViewPartialUpdateModelNG;
 
-    auto updateViewNodeFunction = [&viewIdStr](std::string viewId = "testViewIdStr") {
-        viewIdStr = viewId;
-    };
+    auto updateViewNodeFunction = [&viewIdStr](std::string viewId = "testViewIdStr") { viewIdStr = viewId; };
 
     NodeInfoPU info = {
         .updateViewIdFunc = std::move(updateViewNodeFunction),
@@ -124,12 +119,9 @@ HWTEST_F(ViewPartialUpdateModelTestNg, ViewPartialUpdateModelTestNg004, TestSize
     NG::LayoutWrapper* testMeasureFun;
     ViewPartialUpdateModelNG TestViewPartialUpdateModelNG;
 
-    auto updateViewNodeFunction = [&viewIdStr](std::string viewId = "testViewIdStr") {
-        viewIdStr = viewId;
-    };
-    auto measureFuncation = [&testMeasureFun](NG::LayoutWrapper* layoutWrapper = nullptr) {
-        testMeasureFun = layoutWrapper;
-    };
+    auto updateViewNodeFunction = [&viewIdStr](std::string viewId = "testViewIdStr") { viewIdStr = viewId; };
+    auto measureFuncation = [&testMeasureFun](
+                                NG::LayoutWrapper* layoutWrapper = nullptr) { testMeasureFun = layoutWrapper; };
 
     NodeInfoPU info = {
         .updateViewIdFunc = std::move(updateViewNodeFunction),
@@ -159,15 +151,11 @@ HWTEST_F(ViewPartialUpdateModelTestNg, ViewPartialUpdateModelTestNg005, TestSize
 
     ViewPartialUpdateModelNG TestViewPartialUpdateModelNG;
 
-    auto updateViewNodeFunction = [&viewIdStr](std::string viewId = "testViewIdStr") {
-        viewIdStr = viewId;
-    };
-    auto measureFuncation = [&testMeasureFun](NG::LayoutWrapper* layoutWrapper = nullptr) {
-        testMeasureFun = layoutWrapper;
-    };
-    auto layoutFuncation = [&testLayoutFunc](NG::LayoutWrapper* layoutWrapper = nullptr) {
-        testLayoutFunc = layoutWrapper;
-    };
+    auto updateViewNodeFunction = [&viewIdStr](std::string viewId = "testViewIdStr") { viewIdStr = viewId; };
+    auto measureFuncation = [&testMeasureFun](
+                                NG::LayoutWrapper* layoutWrapper = nullptr) { testMeasureFun = layoutWrapper; };
+    auto layoutFuncation = [&testLayoutFunc](
+                               NG::LayoutWrapper* layoutWrapper = nullptr) { testLayoutFunc = layoutWrapper; };
 
     NodeInfoPU info = {
         .updateViewIdFunc = std::move(updateViewNodeFunction),
@@ -199,18 +187,13 @@ HWTEST_F(ViewPartialUpdateModelTestNg, ViewPartialUpdateModelTestNg006, TestSize
 
     ViewPartialUpdateModelNG TestViewPartialUpdateModelNG;
 
-    auto updateViewNodeFunction = [&viewIdStr](std::string viewId = "testViewIdStr") {
-        viewIdStr = viewId;
-    };
-    auto measureFuncation = [&testMeasureFun](NG::LayoutWrapper* layoutWrapper = nullptr) {
-        testMeasureFun = layoutWrapper;
-    };
-    auto layoutFuncation = [&testLayoutFunc](NG::LayoutWrapper* layoutWrapper = nullptr) {
-        testLayoutFunc = layoutWrapper;
-    };
-    auto updateNodeFuncation = [&testUpdateNodeFunc](const RefPtr<AceType>& type = nullptr) {
-        testUpdateNodeFunc = type;
-    };
+    auto updateViewNodeFunction = [&viewIdStr](std::string viewId = "testViewIdStr") { viewIdStr = viewId; };
+    auto measureFuncation = [&testMeasureFun](
+                                NG::LayoutWrapper* layoutWrapper = nullptr) { testMeasureFun = layoutWrapper; };
+    auto layoutFuncation = [&testLayoutFunc](
+                               NG::LayoutWrapper* layoutWrapper = nullptr) { testLayoutFunc = layoutWrapper; };
+    auto updateNodeFuncation = [&testUpdateNodeFunc](
+                                   const RefPtr<AceType>& type = nullptr) { testUpdateNodeFunc = type; };
 
     NodeInfoPU info = {
         .updateNodeFunc = std::move(updateNodeFuncation),
@@ -244,21 +227,14 @@ HWTEST_F(ViewPartialUpdateModelTestNg, ViewPartialUpdateModelTestNg007, TestSize
 
     ViewPartialUpdateModelNG TestViewPartialUpdateModelNG;
 
-    auto updateViewNodeFunction = [&viewIdStr](std::string viewId = "testViewIdStr") {
-        viewIdStr = viewId;
-    };
-    auto measureFuncation = [&testMeasureFun](NG::LayoutWrapper* layoutWrapper = nullptr) {
-        testMeasureFun = layoutWrapper;
-    };
-    auto layoutFuncation = [&testLayoutFunc](NG::LayoutWrapper* layoutWrapper = nullptr) {
-        testLayoutFunc = layoutWrapper;
-    };
-    auto updateNodeFuncation = [&testUpdateNodeFunc](const RefPtr<AceType>& type = nullptr) {
-        testUpdateNodeFunc = type;
-    };
-    auto renderFunction = [&testRenderfunc]() -> RefPtr<AceType> {
-        return nullptr;
-    };
+    auto updateViewNodeFunction = [&viewIdStr](std::string viewId = "testViewIdStr") { viewIdStr = viewId; };
+    auto measureFuncation = [&testMeasureFun](
+                                NG::LayoutWrapper* layoutWrapper = nullptr) { testMeasureFun = layoutWrapper; };
+    auto layoutFuncation = [&testLayoutFunc](
+                               NG::LayoutWrapper* layoutWrapper = nullptr) { testLayoutFunc = layoutWrapper; };
+    auto updateNodeFuncation = [&testUpdateNodeFunc](
+                                   const RefPtr<AceType>& type = nullptr) { testUpdateNodeFunc = type; };
+    auto renderFunction = [&testRenderfunc]() -> RefPtr<AceType> { return nullptr; };
 
     NodeInfoPU info = {
         .renderFunc = renderFunction,
@@ -288,7 +264,7 @@ HWTEST_F(ViewPartialUpdateModelTestNg, ViewPartialUpdateModelTestNg008, TestSize
     const WeakPtr<AceType>& nullNode = nullptr;
     ViewPartialUpdateModelNG TestViewPartialUpdateModelNG;
 
-    bool testcustomNode =  TestViewPartialUpdateModelNG.MarkNeedUpdate(nullNode);
+    bool testcustomNode = TestViewPartialUpdateModelNG.MarkNeedUpdate(nullNode);
     EXPECT_FALSE(testcustomNode);
 
     /**
@@ -316,7 +292,7 @@ HWTEST_F(ViewPartialUpdateModelTestNg, ViewPartialUpdateModelTestNg009, TestSize
     const WeakPtr<AceType>& viewNode = nullptr;
     ViewPartialUpdateModelNG TestViewPartialUpdateModelNG;
 
-    TestViewPartialUpdateModelNG.FinishUpdate(viewNode, 1, [] (const UpdateTask& task) {});
+    TestViewPartialUpdateModelNG.FinishUpdate(viewNode, 1, [](const UpdateTask& task) {});
     auto stack = NG::ViewStackProcessor::GetInstance()->elementsStack_;
     EXPECT_TRUE(stack.empty());
 }

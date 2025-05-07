@@ -20,61 +20,45 @@
 namespace DistributedDB {
 const size_t CipherPassword::MAX_PASSWORD_SIZE;
 
-CipherPassword::CipherPassword()
-{}
+CipherPassword::CipherPassword() {}
 
-CipherPassword::~CipherPassword()
-{
-    (void)Clear();
+CipherPassword::~CipherPassword() { (void)Clear(); }
+
+bool CipherPassword::operator==(const CipherPassword &input) const {
+  if (size_ != input.GetSize()) {
+    return false;
+  }
+  return memcmp(data_, input.GetData(), size_) == 0;
 }
 
-bool CipherPassword::operator==(const CipherPassword &input) const
-{
-    if (size_ != input.GetSize()) {
-        return false;
-    }
-    return memcmp(data_, input.GetData(), size_) == 0;
+bool CipherPassword::operator!=(const CipherPassword &input) const {
+  return !(*this == input);
 }
 
-bool CipherPassword::operator!=(const CipherPassword &input) const
-{
-    return !(*this == input);
+size_t CipherPassword::GetSize() const { return size_; }
+
+const uint8_t *CipherPassword::GetData() const { return data_; }
+
+int CipherPassword::SetValue(const uint8_t *inputData, size_t inputSize) {
+  if (inputSize > MAX_PASSWORD_SIZE) {
+    return ErrorCode::OVERSIZE;
+  }
+  if (inputSize != 0 && inputData == nullptr) {
+    return ErrorCode::INVALID_INPUT;
+  }
+
+  if (inputSize != 0) {
+    std::copy(inputData, inputData + inputSize, data_);
+  }
+
+  size_t filledSize = std::min(size_, MAX_PASSWORD_SIZE);
+  if (inputSize < filledSize) {
+    std::fill(data_ + inputSize, data_ + filledSize, UCHAR_MAX);
+  }
+
+  size_ = inputSize;
+  return ErrorCode::OK;
 }
 
-size_t CipherPassword::GetSize() const
-{
-    return size_;
-}
-
-const uint8_t* CipherPassword::GetData() const
-{
-    return data_;
-}
-
-int CipherPassword::SetValue(const uint8_t *inputData, size_t inputSize)
-{
-    if (inputSize > MAX_PASSWORD_SIZE) {
-        return ErrorCode::OVERSIZE;
-    }
-    if (inputSize != 0 && inputData == nullptr) {
-        return ErrorCode::INVALID_INPUT;
-    }
-
-    if (inputSize != 0) {
-        std::copy(inputData, inputData + inputSize, data_);
-    }
-
-    size_t filledSize = std::min(size_, MAX_PASSWORD_SIZE);
-    if (inputSize < filledSize) {
-        std::fill(data_ + inputSize, data_ + filledSize, UCHAR_MAX);
-    }
-
-    size_ = inputSize;
-    return ErrorCode::OK;
-}
-
-int CipherPassword::Clear()
-{
-    return SetValue(nullptr, 0);
-}
+int CipherPassword::Clear() { return SetValue(nullptr, 0); }
 } // namespace DistributedDB

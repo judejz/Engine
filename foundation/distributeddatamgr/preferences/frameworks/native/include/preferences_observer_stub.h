@@ -25,24 +25,24 @@ namespace NativePreferences {
 using DataObsMgrClient = AAFwk::DataObsMgrClient;
 class DataPreferencesObserverStub : public AAFwk::DataAbilityObserverStub {
 public:
-    DataPreferencesObserverStub(const std::shared_ptr<PreferencesObserver> preferencesObserver)
-        : preferencesObserver_(preferencesObserver)
-    {}
+  DataPreferencesObserverStub(
+      const std::shared_ptr<PreferencesObserver> preferencesObserver)
+      : preferencesObserver_(preferencesObserver) {}
 
-    virtual ~DataPreferencesObserverStub() {}
+  virtual ~DataPreferencesObserverStub() {}
 
-    void OnChange() override {}
+  void OnChange() override {}
 
-    void OnChangePreferences(const std::string &key) override
-    {
-        std::shared_ptr<PreferencesObserver> sharedPreferencesObserver = preferencesObserver_.lock();
-        if (sharedPreferencesObserver != nullptr) {
-            sharedPreferencesObserver->OnChange(key);
-        }
+  void OnChangePreferences(const std::string &key) override {
+    std::shared_ptr<PreferencesObserver> sharedPreferencesObserver =
+        preferencesObserver_.lock();
+    if (sharedPreferencesObserver != nullptr) {
+      sharedPreferencesObserver->OnChange(key);
     }
+  }
 
 public:
-    std::weak_ptr<PreferencesObserver> preferencesObserver_;
+  std::weak_ptr<PreferencesObserver> preferencesObserver_;
 };
 } // End of namespace NativePreferences
 } // End of namespace OHOS

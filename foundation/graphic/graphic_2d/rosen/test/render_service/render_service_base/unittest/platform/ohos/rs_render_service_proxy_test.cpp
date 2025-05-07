@@ -14,7 +14,6 @@
  */
 
 #include <gtest/gtest.h>
-
 #include <if_system_ability_manager.h>
 #include <iremote_stub.h>
 #include <iservice_registry.h>
@@ -22,8 +21,8 @@
 #include <system_ability_definition.h>
 #include <unistd.h>
 
-#include "platform/ohos/rs_render_service_proxy.h"
 #include "platform/ohos/backend/rs_surface_frame_ohos_raster.h"
+#include "platform/ohos/rs_render_service_proxy.h"
 #include "render_context/render_context.h"
 
 using namespace testing;
@@ -78,7 +77,7 @@ HWTEST_F(RSProxyTest, CreateConnection, TestSize.Level1)
     ASSERT_NE(renderService, nullptr);
     MessageParcel data;
     auto remoteObj = data.ReadRemoteObject();
-    sptr<RSIConnectionToken>  token = new IRemoteStub<RSIConnectionToken>();
+    sptr<RSIConnectionToken> token = new IRemoteStub<RSIConnectionToken>();
     ASSERT_NE(token, nullptr);
     sptr<RSIRenderServiceConnection> conn = renderService->CreateConnection(token);
     ASSERT_NE(conn, nullptr);

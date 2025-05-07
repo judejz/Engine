@@ -16,8 +16,8 @@
 #ifndef INTERFACES_INNERKITS_INCLUDE_IMAGE_NATIVE_INTERFACE_UTILS_H
 #define INTERFACES_INNERKITS_INCLUDE_IMAGE_NATIVE_INTERFACE_UTILS_H
 
-#include "pixel_map.h"
 #include "jkit_utils.h"
+#include "pixel_map.h"
 
 namespace OHOS {
 namespace Media {

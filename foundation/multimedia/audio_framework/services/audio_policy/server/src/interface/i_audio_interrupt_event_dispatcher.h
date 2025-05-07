@@ -24,8 +24,8 @@ namespace AudioStandard {
 // define interfaces for handler to call
 class IAudioInterruptEventDispatcher {
 public:
-    virtual void DispatchInterruptEventWithSessionId(
-        uint32_t sessionId, const InterruptEventInternal &interruptEvent) = 0;
+  virtual void DispatchInterruptEventWithSessionId(
+      uint32_t sessionId, const InterruptEventInternal &interruptEvent) = 0;
 };
 } // namespace AudioStandard
 } // namespace OHOS

@@ -38,20 +38,19 @@ void PenTest::TestPenColor(Canvas& canvas, uint32_t width, uint32_t height)
     pen.SetColor(Drawing::Color::COLOR_RED);
     canvas.AttachPen(pen).DrawRect(rect);
 
-    Rect rect1(rect.GetLeft() + margin, rect.GetTop() + margin,
-        rect.GetRight() - margin, rect.GetBottom() - margin);
-    // r = 80, g = 227, b = 194, a = 255 max < 255, 
+    Rect rect1(rect.GetLeft() + margin, rect.GetTop() + margin, rect.GetRight() - margin, rect.GetBottom() - margin);
+    // r = 80, g = 227, b = 194, a = 255 max < 255,
     pen.SetARGB(80, 227, 194, 255);
     canvas.AttachPen(pen).DrawRect(rect1);
 
-    Rect rect2(rect1.GetLeft() + margin, rect1.GetTop() + margin,
-        rect1.GetRight() - margin, rect1.GetBottom() - margin);
+    Rect rect2(
+        rect1.GetLeft() + margin, rect1.GetTop() + margin, rect1.GetRight() - margin, rect1.GetBottom() - margin);
     // r = 0.5, g = 0.5, b = 0.5, a = 1.0 max < 1.0
-    pen.SetColor({0.5f, 0.5f, 0.5f, 1.0f}, ColorSpace::CreateSRGB());
+    pen.SetColor({ 0.5f, 0.5f, 0.5f, 1.0f }, ColorSpace::CreateSRGB());
     canvas.AttachPen(pen).DrawRect(rect2);
 
-    Rect rect3(rect2.GetLeft() + margin, rect2.GetTop() + margin,
-        rect2.GetRight() - margin, rect2.GetBottom() - margin);
+    Rect rect3(
+        rect2.GetLeft() + margin, rect2.GetTop() + margin, rect2.GetRight() - margin, rect2.GetBottom() - margin);
     Color c(Drawing::Color::COLOR_YELLOW);
     pen.SetColor(c);
     canvas.AttachPen(pen).DrawRect(rect3);
@@ -70,14 +69,13 @@ void PenTest::TestPenAlpha(Canvas& canvas, uint32_t width, uint32_t height)
     pen.SetColor(Drawing::Color::COLOR_RED);
     canvas.AttachPen(pen).DrawRect(rect);
 
-    Rect rect1(rect.GetLeft() + margin, rect.GetTop() + margin,
-        rect.GetRight() - margin, rect.GetBottom() - margin);
+    Rect rect1(rect.GetLeft() + margin, rect.GetTop() + margin, rect.GetRight() - margin, rect.GetBottom() - margin);
     // alpha value is 0.5
     pen.SetAlphaF(0.5f);
     canvas.AttachPen(pen).DrawRect(rect1);
 
-    Rect rect2(rect1.GetLeft() + margin, rect1.GetTop() + margin,
-        rect1.GetRight() - margin, rect1.GetBottom() - margin);
+    Rect rect2(
+        rect1.GetLeft() + margin, rect1.GetTop() + margin, rect1.GetRight() - margin, rect1.GetBottom() - margin);
     // alpha value is 0x10
     pen.SetAlpha(0x10);
     canvas.AttachPen(pen).DrawRect(rect2);
@@ -96,8 +94,7 @@ void PenTest::TestPenWidth(Canvas& canvas, uint32_t width, uint32_t height)
     pen.SetWidth(10); // the thickness of the pen is 10
     canvas.AttachPen(pen).DrawRect(rect);
 
-    Rect rect1(rect.GetLeft() + margin, rect.GetTop() + margin,
-        rect.GetRight() - margin, rect.GetBottom() - margin);
+    Rect rect1(rect.GetLeft() + margin, rect.GetTop() + margin, rect.GetRight() - margin, rect.GetBottom() - margin);
     pen.SetWidth(pen.GetWidth() * 2); // the thickness of the pen is 20
     canvas.AttachPen(pen).DrawRect(rect1);
 }
@@ -118,8 +115,7 @@ void PenTest::TestPenMiterLimit(Canvas& canvas, uint32_t width, uint32_t height)
     // 0.3 of height
     Point b(rect.GetLeft(), rect.GetTop() + rect.GetHeight() * 3.0f / MARGINE_SCALE_SIZE);
     // half of width and 0.25 of height
-    Point c(rect.GetLeft() + rect.GetWidth() / 2.0f,
-        rect.GetTop() + rect.GetHeight() * 2.5f / MARGINE_SCALE_SIZE);
+    Point c(rect.GetLeft() + rect.GetWidth() / 2.0f, rect.GetTop() + rect.GetHeight() * 2.5f / MARGINE_SCALE_SIZE);
     Path path;
     path.MoveTo(a.GetX(), a.GetY());
     path.LineTo(c.GetX(), c.GetY());
@@ -186,13 +182,12 @@ void PenTest::TestPenJoinStyle(Canvas& canvas, uint32_t width, uint32_t height)
     pen.SetJoinStyle(Pen::JoinStyle::MITER_JOIN);
     canvas.AttachPen(pen).DrawRect(rect);
 
-    Rect rect1(rect.GetLeft() + margin, rect.GetTop() + margin,
-        rect.GetRight() - margin, rect.GetBottom() - margin);
+    Rect rect1(rect.GetLeft() + margin, rect.GetTop() + margin, rect.GetRight() - margin, rect.GetBottom() - margin);
     pen.SetJoinStyle(Pen::JoinStyle::ROUND_JOIN);
     canvas.AttachPen(pen).DrawRect(rect1);
 
-    Rect rect2(rect1.GetLeft() + margin, rect1.GetTop() + margin,
-        rect1.GetRight() - margin, rect1.GetBottom() - margin);
+    Rect rect2(
+        rect1.GetLeft() + margin, rect1.GetTop() + margin, rect1.GetRight() - margin, rect1.GetBottom() - margin);
     pen.SetJoinStyle(Pen::JoinStyle::BEVEL_JOIN);
     canvas.AttachPen(pen).DrawRect(rect2);
 }
@@ -208,8 +203,8 @@ void PenTest::TestPenBlendMode(Canvas& canvas, uint32_t width, uint32_t height)
     pen.SetWidth(30); // the thickness of the pen is 30
 
     // a quarter of width and height
-    Rect rect1(rect.GetLeft(), rect.GetTop() + rect.GetHeight() / 4.0f,
-        rect.GetRight() - rect.GetWidth() / 4.0f, rect.GetBottom() - rect.GetHeight() / 4.0f);
+    Rect rect1(rect.GetLeft(), rect.GetTop() + rect.GetHeight() / 4.0f, rect.GetRight() - rect.GetWidth() / 4.0f,
+        rect.GetBottom() - rect.GetHeight() / 4.0f);
     pen.SetColor(Drawing::Color::COLOR_RED);
     pen.SetBlendMode(Drawing::BlendMode::SRC_OVER);
     canvas.AttachPen(pen).DrawRect(rect1);
@@ -218,8 +213,8 @@ void PenTest::TestPenBlendMode(Canvas& canvas, uint32_t width, uint32_t height)
     blenderPen.SetAntiAlias(true);
     blenderPen.SetWidth(30); // the thickness of the pen is 30
     // a quarter of width and height
-    Rect rect2(rect.GetLeft() + rect.GetWidth() / 4.0f, rect.GetTop() + rect.GetHeight() / 4.0f,
-        rect.GetRight(), rect.GetBottom() - rect.GetHeight() / 4.0f);
+    Rect rect2(rect.GetLeft() + rect.GetWidth() / 4.0f, rect.GetTop() + rect.GetHeight() / 4.0f, rect.GetRight(),
+        rect.GetBottom() - rect.GetHeight() / 4.0f);
     blenderPen.SetColor(Drawing::Color::COLOR_BLUE);
     blenderPen.SetBlendMode(Drawing::BlendMode::SRC_OUT);
     canvas.AttachPen(blenderPen).DrawRect(rect2);
@@ -261,15 +256,14 @@ void PenTest::TestPenPathEffect(Canvas& canvas, uint32_t width, uint32_t height)
     Rect rect(margin, margin, width - margin, height - margin);
     canvas.AttachPen(pen).DrawRect(rect);
 
-    Rect rect1(rect.GetLeft() + margin, rect.GetTop() + margin,
-        rect.GetRight() - margin, rect.GetBottom() - margin);
+    Rect rect1(rect.GetLeft() + margin, rect.GetTop() + margin, rect.GetRight() - margin, rect.GetBottom() - margin);
     scalar vals[] = { 10.0, 20.0 };
     // number of elements in the intervals array is 2; offset into the intervals array is 25.
     pen.SetPathEffect(PathEffect::CreateDashPathEffect(vals, 2, 25));
     canvas.AttachPen(pen).DrawRect(rect1);
 
-    Rect rect2(rect1.GetLeft() + margin, rect1.GetTop() + margin,
-        rect1.GetRight() - margin, rect1.GetBottom() - margin);
+    Rect rect2(
+        rect1.GetLeft() + margin, rect1.GetTop() + margin, rect1.GetRight() - margin, rect1.GetBottom() - margin);
     Path shapePath;
     shapePath.MoveTo(0, 0);
     shapePath.LineTo(0, 20);
@@ -291,16 +285,15 @@ void PenTest::TestPenFilter(Canvas& canvas, uint32_t width, uint32_t height)
 
     Rect rect(margin, margin, width - margin, height - margin);
 
-    Rect rect1(rect.GetLeft() + margin, rect.GetTop() + margin,
-        rect.GetRight() - margin, rect.GetBottom() - margin);
+    Rect rect1(rect.GetLeft() + margin, rect.GetTop() + margin, rect.GetRight() - margin, rect.GetBottom() - margin);
     Filter filter;
     // radius of the gaussian blur to apply is 10
     filter.SetMaskFilter(MaskFilter::CreateBlurMaskFilter(BlurType::NORMAL, 10));
     pen.SetFilter(filter);
     canvas.AttachPen(pen).DrawRect(rect1);
 
-    Rect rect2(rect1.GetLeft() + margin, rect1.GetTop() + margin,
-        rect1.GetRight() - margin, rect1.GetBottom() - margin);
+    Rect rect2(
+        rect1.GetLeft() + margin, rect1.GetTop() + margin, rect1.GetRight() - margin, rect1.GetBottom() - margin);
     filter.SetMaskFilter(nullptr);
     pen.SetFilter(filter);
     canvas.AttachPen(pen).DrawRect(rect2);
@@ -317,16 +310,15 @@ void PenTest::TestPenReset(Canvas& canvas, uint32_t width, uint32_t height)
 
     Rect rect(margin, margin, width - margin, height - margin);
 
-    Rect rect1(rect.GetLeft() + margin, rect.GetTop() + margin,
-        rect.GetRight() - margin, rect.GetBottom() - margin);
+    Rect rect1(rect.GetLeft() + margin, rect.GetTop() + margin, rect.GetRight() - margin, rect.GetBottom() - margin);
     Filter filter;
     // radius of the gaussian blur to apply is 10.
     filter.SetMaskFilter(MaskFilter::CreateBlurMaskFilter(BlurType::NORMAL, 10));
     pen.SetFilter(filter);
     canvas.AttachPen(pen).DrawRect(rect1);
 
-    Rect rect2(rect1.GetLeft() + margin, rect1.GetTop() + margin,
-        rect1.GetRight() - margin, rect1.GetBottom() - margin);
+    Rect rect2(
+        rect1.GetLeft() + margin, rect1.GetTop() + margin, rect1.GetRight() - margin, rect1.GetBottom() - margin);
     pen.Reset();
     canvas.AttachPen(pen).DrawRect(rect2);
 }

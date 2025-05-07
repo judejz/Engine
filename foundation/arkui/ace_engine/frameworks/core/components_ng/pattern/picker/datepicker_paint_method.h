@@ -54,7 +54,7 @@ public:
 private:
     bool enabled_ = true;
     Color backgroundColor_ = Color::WHITE;
-    
+
     WeakPtr<Pattern> pattern_;
 };
 } // namespace OHOS::Ace::NG

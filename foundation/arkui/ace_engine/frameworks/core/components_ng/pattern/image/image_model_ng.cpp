@@ -27,11 +27,11 @@
 #include "core/components_ng/base/view_abstract.h"
 #endif
 #include "interfaces/native/node/resource.h"
-#include "core/components_ng/pattern/text/span_node.h"
 
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
+#include "core/components_ng/pattern/text/span_node.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
 namespace OHOS::Ace::NG {
@@ -62,14 +62,14 @@ ImageSourceInfo CreateSourceInfo(
 
 void ImageModelNG::Create(const ImageInfoConfig& imageInfoConfig, RefPtr<PixelMap>& pixMap)
 {
-    auto *stack = ViewStackProcessor::GetInstance();
+    auto* stack = ViewStackProcessor::GetInstance();
     auto nodeId = stack->ClaimNodeId();
     const std::string& src = imageInfoConfig.src ? *imageInfoConfig.src : "";
     ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d] [src:%s]", V2::IMAGE_ETS_TAG, nodeId, src.c_str());
     RefPtr<FrameNode> frameNode;
     if (imageInfoConfig.isImageSpan) {
-        frameNode = ImageSpanNode::GetOrCreateSpanNode(V2::IMAGE_ETS_TAG,
-            nodeId, []() { return AceType::MakeRefPtr<ImagePattern>(); });
+        frameNode = ImageSpanNode::GetOrCreateSpanNode(
+            V2::IMAGE_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<ImagePattern>(); });
     } else {
         frameNode = FrameNode::GetOrCreateFrameNode(
             V2::IMAGE_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<ImagePattern>(); });
@@ -122,7 +122,7 @@ void ImageModelNG::SetDraggableForFrameNode(RefPtr<FrameNode> frameNode)
 
 void ImageModelNG::ResetImage()
 {
-    auto *stack = ViewStackProcessor::GetInstance();
+    auto* stack = ViewStackProcessor::GetInstance();
     auto nodeId = stack->ClaimNodeId();
     RefPtr<FrameNode> frameNode;
     frameNode = FrameNode::GetOrCreateFrameNode(
@@ -163,10 +163,10 @@ void ImageModelNG::ResetImage(FrameNode* frameNode)
     pattern->ResetImageAndAlt();
 }
 
-void ImageModelNG::SetInitialSrc(FrameNode *frameNode, const std::string &src, const std::string &bundleName,
-    const std::string &moduleName, bool isUriPureNumber)
+void ImageModelNG::SetInitialSrc(FrameNode* frameNode, const std::string& src, const std::string& bundleName,
+    const std::string& moduleName, bool isUriPureNumber)
 {
-    auto srcInfo = ImageSourceInfo{ src, bundleName, moduleName };
+    auto srcInfo = ImageSourceInfo { src, bundleName, moduleName };
     srcInfo.SetIsUriPureNumber(isUriPureNumber);
 
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(ImageLayoutProperty, ImageSourceInfo, srcInfo, frameNode);
@@ -263,7 +263,7 @@ void ImageModelNG::SetSmoothEdge(float value)
     ACE_UPDATE_PAINT_PROPERTY(ImageRenderProperty, SmoothEdge, value);
 }
 
-void ImageModelNG::SetSmoothEdge(FrameNode *frameNode, float value)
+void ImageModelNG::SetSmoothEdge(FrameNode* frameNode, float value)
 {
     ACE_UPDATE_NODE_PAINT_PROPERTY(ImageRenderProperty, SmoothEdge, value, frameNode);
 }
@@ -294,7 +294,7 @@ void ImageModelNG::SetEnhancedImageQuality(FrameNode* frameNode, AIImageQuality 
     pattern->SetImageQuality(imageQuality);
 }
 
-void ImageModelNG::SetBorder(const Border &border) {}
+void ImageModelNG::SetBorder(const Border& border) {}
 
 void ImageModelNG::SetBackBorder()
 {
@@ -306,7 +306,7 @@ void ImageModelNG::SetBackBorder()
     pattern->SetNeedBorderRadius(true);
 }
 
-void ImageModelNG::SetBackBorder(FrameNode *frameNode)
+void ImageModelNG::SetBackBorder(FrameNode* frameNode)
 {
     ACE_UPDATE_NODE_PAINT_PROPERTY(ImageRenderProperty, NeedBorderRadius, true, frameNode);
     CHECK_NULL_VOID(frameNode);
@@ -411,7 +411,7 @@ void ImageModelNG::SetColorFilterMatrix(const std::vector<float>& matrix)
     ACE_RESET_PAINT_PROPERTY(ImageRenderProperty, DrawingColorFilter);
 }
 
-void ImageModelNG::SetDrawingColorFilter(RefPtr<DrawingColorFilter> &colorFilter)
+void ImageModelNG::SetDrawingColorFilter(RefPtr<DrawingColorFilter>& colorFilter)
 {
     ACE_UPDATE_PAINT_PROPERTY(ImageRenderProperty, DrawingColorFilter, colorFilter);
     ACE_RESET_PAINT_PROPERTY(ImageRenderProperty, ColorFilter);
@@ -470,7 +470,7 @@ bool ImageModelNG::UpdateDragItemInfo(DragItemInfo& itemInfo)
     return false;
 }
 
-void ImageModelNG::InitImage(FrameNode *frameNode, std::string& src)
+void ImageModelNG::InitImage(FrameNode* frameNode, std::string& src)
 {
     std::string bundleName;
     std::string moduleName;
@@ -478,7 +478,6 @@ void ImageModelNG::InitImage(FrameNode *frameNode, std::string& src)
     auto srcInfo = CreateSourceInfo(src, pixMapPtr, bundleName, moduleName);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(ImageLayoutProperty, ImageSourceInfo, srcInfo, frameNode);
 }
-
 
 void ImageModelNG::SetPixelMap(FrameNode* frameNode, void* drawableDescriptor)
 {
@@ -539,25 +538,25 @@ void ImageModelNG::SetResource(FrameNode* frameNode, void* resource)
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(ImageLayoutProperty, ImageSourceInfo, srcInfo, frameNode);
 }
 
-void ImageModelNG::SetDrawingColorFilter(FrameNode *frameNode, RefPtr<DrawingColorFilter> &colorFilter)
+void ImageModelNG::SetDrawingColorFilter(FrameNode* frameNode, RefPtr<DrawingColorFilter>& colorFilter)
 {
     ACE_UPDATE_NODE_PAINT_PROPERTY(ImageRenderProperty, DrawingColorFilter, colorFilter, frameNode);
     ACE_RESET_NODE_PAINT_PROPERTY(ImageRenderProperty, ColorFilter, frameNode);
 }
 
-void ImageModelNG::SetCopyOption(FrameNode *frameNode, CopyOptions copyOption)
+void ImageModelNG::SetCopyOption(FrameNode* frameNode, CopyOptions copyOption)
 {
     auto pattern = ViewStackProcessor::GetInstance()->GetMainFrameNodePattern<ImagePattern>(frameNode);
     CHECK_NULL_VOID(pattern);
     pattern->SetCopyOption(copyOption);
 }
 
-void ImageModelNG::SetAutoResize(FrameNode *frameNode, bool autoResize)
+void ImageModelNG::SetAutoResize(FrameNode* frameNode, bool autoResize)
 {
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(ImageLayoutProperty, AutoResize, autoResize, frameNode);
 }
 
-void ImageModelNG::ResetAutoResize(FrameNode *frameNode)
+void ImageModelNG::ResetAutoResize(FrameNode* frameNode)
 {
     CHECK_NULL_VOID(frameNode);
     auto imagePattern = frameNode->GetPattern<ImagePattern>();
@@ -571,7 +570,7 @@ void ImageModelNG::SetResizableSlice(const ImageResizableSlice& slice)
     ACE_UPDATE_PAINT_PROPERTY(ImageRenderProperty, ImageResizableSlice, slice);
 }
 
-void ImageModelNG::SetResizableSlice(FrameNode *frameNode, const ImageResizableSlice& slice)
+void ImageModelNG::SetResizableSlice(FrameNode* frameNode, const ImageResizableSlice& slice)
 {
     ACE_UPDATE_NODE_PAINT_PROPERTY(ImageRenderProperty, ImageResizableSlice, slice, frameNode);
 }
@@ -591,58 +590,58 @@ void ImageModelNG::ResetResizableLattice()
     ACE_UPDATE_PAINT_PROPERTY(ImageRenderProperty, ImageResizableLattice, nullptr);
 }
 
-void ImageModelNG::ResetResizableLattice(FrameNode *frameNode)
+void ImageModelNG::ResetResizableLattice(FrameNode* frameNode)
 {
     ACE_UPDATE_NODE_PAINT_PROPERTY(ImageRenderProperty, ImageResizableLattice, nullptr, frameNode);
 }
 
-void ImageModelNG::SetImageRepeat(FrameNode *frameNode, ImageRepeat imageRepeat)
+void ImageModelNG::SetImageRepeat(FrameNode* frameNode, ImageRepeat imageRepeat)
 {
     ACE_UPDATE_NODE_PAINT_PROPERTY(ImageRenderProperty, ImageRepeat, imageRepeat, frameNode);
 }
 
-void ImageModelNG::SetImageRenderMode(FrameNode *frameNode, ImageRenderMode imageRenderMode)
+void ImageModelNG::SetImageRenderMode(FrameNode* frameNode, ImageRenderMode imageRenderMode)
 {
     ACE_UPDATE_NODE_PAINT_PROPERTY(ImageRenderProperty, ImageRenderMode, imageRenderMode, frameNode);
 }
 
-void ImageModelNG::SetImageFit(FrameNode *frameNode, ImageFit value)
+void ImageModelNG::SetImageFit(FrameNode* frameNode, ImageFit value)
 {
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(ImageLayoutProperty, ImageFit, value, frameNode);
     ACE_UPDATE_NODE_PAINT_PROPERTY(ImageRenderProperty, ImageFit, value, frameNode);
 }
 
-void ImageModelNG::SetFitOriginSize(FrameNode *frameNode, bool value)
+void ImageModelNG::SetFitOriginSize(FrameNode* frameNode, bool value)
 {
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(ImageLayoutProperty, FitOriginalSize, value, frameNode);
 }
 
-void ImageModelNG::SetSyncMode(FrameNode *frameNode, bool syncMode)
+void ImageModelNG::SetSyncMode(FrameNode* frameNode, bool syncMode)
 {
     auto pattern = ViewStackProcessor::GetInstance()->GetMainFrameNodePattern<ImagePattern>(frameNode);
     CHECK_NULL_VOID(pattern);
     pattern->SetSyncLoad(syncMode);
 }
 
-void ImageModelNG::SetImageSourceSize(FrameNode *frameNode, const std::pair<Dimension, Dimension> &size)
+void ImageModelNG::SetImageSourceSize(FrameNode* frameNode, const std::pair<Dimension, Dimension>& size)
 {
     SizeF sourceSize =
         SizeF(static_cast<float>(size.first.ConvertToPx()), static_cast<float>(size.second.ConvertToPx()));
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(ImageLayoutProperty, SourceSize, sourceSize, frameNode);
 }
 
-void ImageModelNG::SetMatchTextDirection(FrameNode *frameNode, bool value)
+void ImageModelNG::SetMatchTextDirection(FrameNode* frameNode, bool value)
 {
     ACE_UPDATE_NODE_PAINT_PROPERTY(ImageRenderProperty, MatchTextDirection, value, frameNode);
 }
 
-void ImageModelNG::SetImageFill(FrameNode *frameNode, const Color &color)
+void ImageModelNG::SetImageFill(FrameNode* frameNode, const Color& color)
 {
     ACE_UPDATE_NODE_PAINT_PROPERTY(ImageRenderProperty, SvgFillColor, color, frameNode);
     ACE_UPDATE_NODE_RENDER_CONTEXT(ForegroundColor, color, frameNode);
 }
 
-void ImageModelNG::SetAlt(FrameNode *frameNode, const ImageSourceInfo &src)
+void ImageModelNG::SetAlt(FrameNode* frameNode, const ImageSourceInfo& src)
 {
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(ImageLayoutProperty, Alt, src, frameNode);
 }
@@ -662,14 +661,14 @@ void ImageModelNG::SetAltPixelMap(FrameNode* frameNode, void* pixelMap)
 {
     CHECK_NULL_VOID(frameNode);
     CHECK_NULL_VOID(pixelMap);
-    #ifndef ACE_UNITTEST
+#ifndef ACE_UNITTEST
     RefPtr<PixelMap> pixelMapPtr = PixelMap::GetFromDrawable(pixelMap);
     auto srcInfo = CreateSourceInfo("", pixelMapPtr, "", "");
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(ImageLayoutProperty, Alt, srcInfo, frameNode);
-    #endif
+#endif
 }
 
-void ImageModelNG::SetImageInterpolation(FrameNode *frameNode, ImageInterpolation interpolation)
+void ImageModelNG::SetImageInterpolation(FrameNode* frameNode, ImageInterpolation interpolation)
 {
     ACE_UPDATE_NODE_PAINT_PROPERTY(ImageRenderProperty, ImageInterpolation, interpolation, frameNode);
     auto pattern = ViewStackProcessor::GetInstance()->GetMainFrameNodePattern<ImagePattern>();
@@ -677,7 +676,7 @@ void ImageModelNG::SetImageInterpolation(FrameNode *frameNode, ImageInterpolatio
     pattern->SetImageInterpolation(interpolation);
 }
 
-void ImageModelNG::ResetImageInterpolation(FrameNode *frameNode)
+void ImageModelNG::ResetImageInterpolation(FrameNode* frameNode)
 {
     CHECK_NULL_VOID(frameNode);
     auto imagePattern = frameNode->GetPattern<ImagePattern>();
@@ -686,13 +685,13 @@ void ImageModelNG::ResetImageInterpolation(FrameNode *frameNode)
     ACE_UPDATE_NODE_PAINT_PROPERTY(ImageRenderProperty, ImageInterpolation, defaultInterpolation, frameNode);
 }
 
-void ImageModelNG::SetColorFilterMatrix(FrameNode *frameNode, const std::vector<float> &matrix)
+void ImageModelNG::SetColorFilterMatrix(FrameNode* frameNode, const std::vector<float>& matrix)
 {
     ACE_UPDATE_NODE_PAINT_PROPERTY(ImageRenderProperty, ColorFilter, matrix, frameNode);
     ACE_RESET_NODE_PAINT_PROPERTY(ImageRenderProperty, DrawingColorFilter, frameNode);
 }
 
-void ImageModelNG::SetDraggable(FrameNode *frameNode, bool draggable)
+void ImageModelNG::SetDraggable(FrameNode* frameNode, bool draggable)
 {
     auto gestureHub = frameNode->GetOrCreateGestureEventHub();
     CHECK_NULL_VOID(gestureHub);
@@ -759,8 +758,8 @@ void ImageModelNG::SetOnSvgPlayFinish(FrameNode* frameNode, std::function<void()
     eventHub->SetOnFinish(std::move(callback));
 }
 
-void ImageModelNG::SetOnDownloadProgress(FrameNode* frameNode,
-    std::function<void(const uint32_t& dlNow, const uint32_t& dlTotal)>&& callback)
+void ImageModelNG::SetOnDownloadProgress(
+    FrameNode* frameNode, std::function<void(const uint32_t& dlNow, const uint32_t& dlTotal)>&& callback)
 {
     CHECK_NULL_VOID(frameNode);
     auto imagePattern = frameNode->GetPattern<ImagePattern>();
@@ -858,7 +857,7 @@ bool ImageModelNG::GetFitOriginalSize(FrameNode* frameNode)
     return layoutProperty->GetImageSizeStyle()->GetFitOriginalSize().value_or(false);
 }
 
-uint32_t ImageModelNG::GetFillColor(FrameNode *frameNode)
+uint32_t ImageModelNG::GetFillColor(FrameNode* frameNode)
 {
     uint32_t errorCode = -1;
     CHECK_NULL_RETURN(frameNode, errorCode);
@@ -898,7 +897,7 @@ ImagePattern* ImageModelNG::GetImagePattern()
     return frameNode->GetPatternPtr<ImagePattern>();
 }
 
-ImageResizableSlice ImageModelNG::GetResizableSlice(FrameNode *frameNode)
+ImageResizableSlice ImageModelNG::GetResizableSlice(FrameNode* frameNode)
 {
     ImageResizableSlice resizable;
     CHECK_NULL_RETURN(frameNode, resizable);

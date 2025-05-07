@@ -50,9 +50,11 @@ const char *const HttpConstant::PARAM_KEY_USING_HTTP_PROXY = "usingProxy";
 const char *const HttpConstant::PARAM_KEY_CA_PATH = "caPath";
 const char *const HttpConstant::PARAM_KEY_DOH_URL = "dnsOverHttps";
 const char *const HttpConstant::PARAM_KEY_CLIENT_CERT = "clientCert";
-const char *const HttpConstant::PARAM_KEY_MULTI_FORM_DATA_LIST = "multiFormDataList";
+const char *const HttpConstant::PARAM_KEY_MULTI_FORM_DATA_LIST =
+    "multiFormDataList";
 
-const char *const HttpConstant::PARAM_KEY_CERTIFICATE_PINNING = "certificatePinning";
+const char *const HttpConstant::PARAM_KEY_CERTIFICATE_PINNING =
+    "certificatePinning";
 
 const char *const HttpConstant::HTTP_PROXY_KEY_HOST = "host";
 const char *const HttpConstant::HTTP_PROXY_KEY_PORT = "port";
@@ -81,8 +83,10 @@ const char *const HttpConstant::RESPONSE_KEY_SET_COOKIE = "set-cookie";
 const char *const HttpConstant::RESPONSE_KEY_SET_COOKIE_SEPARATOR = "\r\n";
 
 const char *const HttpConstant::HTTP_MULTI_FORM_DATA_NAME = "name";
-const char *const HttpConstant::HTTP_MULTI_FORM_DATA_CONTENT_TYPE = "contentType";
-const char *const HttpConstant::HTTP_MULTI_FORM_DATA_REMOTE_FILE_NAME = "remoteFileName";
+const char *const HttpConstant::HTTP_MULTI_FORM_DATA_CONTENT_TYPE =
+    "contentType";
+const char *const HttpConstant::HTTP_MULTI_FORM_DATA_REMOTE_FILE_NAME =
+    "remoteFileName";
 const char *const HttpConstant::HTTP_MULTI_FORM_DATA_DATA = "data";
 const char *const HttpConstant::HTTP_MULTI_FORM_DATA_FILE_PATH = "filePath";
 
@@ -96,25 +100,32 @@ const char *const HttpConstant::HTTP_RESPONSE_HEADER_SEPARATOR = "\r\n\r\n";
 
 const char *const HttpConstant::HTTP_DEFAULT_USER_AGENT = "libcurl-agent/1.0";
 
-const char *const HttpConstant::HTTP_PREPARE_CA_PATH = "/etc/security/certificates";
+const char *const HttpConstant::HTTP_PREPARE_CA_PATH =
+    "/etc/security/certificates";
 const char *const HttpConstant::HTTP_CONTENT_TYPE = "content-type";
-const char *const HttpConstant::HTTP_CONTENT_TYPE_URL_ENCODE = "application/x-www-form-urlencoded";
+const char *const HttpConstant::HTTP_CONTENT_TYPE_URL_ENCODE =
+    "application/x-www-form-urlencoded";
 const char *const HttpConstant::HTTP_CONTENT_TYPE_JSON = "application/json";
-const char *const HttpConstant::HTTP_CONTENT_TYPE_OCTET_STREAM = "application/octet-stream";
+const char *const HttpConstant::HTTP_CONTENT_TYPE_OCTET_STREAM =
+    "application/octet-stream";
 const char *const HttpConstant::HTTP_CONTENT_TYPE_IMAGE = "image";
-const char *const HttpConstant::HTTP_CONTENT_TYPE_MULTIPART = "multipart/form-data";
+const char *const HttpConstant::HTTP_CONTENT_TYPE_MULTIPART =
+    "multipart/form-data";
 
 const char *const HttpConstant::HTTP_CONTENT_ENCODING_GZIP = "gzip";
 
 const char *const HttpConstant::REQUEST_TIME = "requestTime";
 const char *const HttpConstant::RESPONSE_TIME = "responseTime";
-const char *const HttpConstant::RESPONSE_PERFORMANCE_TIMING = "performanceTiming";
+const char *const HttpConstant::RESPONSE_PERFORMANCE_TIMING =
+    "performanceTiming";
 const char *const HttpConstant::RESPONSE_DNS_TIMING = "dnsTiming";
 const char *const HttpConstant::RESPONSE_TCP_TIMING = "tcpTiming";
 const char *const HttpConstant::RESPONSE_TLS_TIMING = "tlsTiming";
 const char *const HttpConstant::RESPONSE_FIRST_SEND_TIMING = "firstSendTiming";
-const char *const HttpConstant::RESPONSE_FIRST_RECEIVE_TIMING = "firstReceiveTiming";
-const char *const HttpConstant::RESPONSE_TOTAL_FINISH_TIMING = "totalFinishTiming";
+const char *const HttpConstant::RESPONSE_FIRST_RECEIVE_TIMING =
+    "firstReceiveTiming";
+const char *const HttpConstant::RESPONSE_TOTAL_FINISH_TIMING =
+    "totalFinishTiming";
 const char *const HttpConstant::RESPONSE_REDIRECT_TIMING = "redirectTiming";
 const char *const HttpConstant::RESPONSE_HEADER_TIMING = "responseHeaderTiming";
 const char *const HttpConstant::RESPONSE_BODY_TIMING = "responseBodyTiming";

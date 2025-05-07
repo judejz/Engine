@@ -75,6 +75,7 @@ public:
     void InitAllChildrenDragManager(bool init);
     void MappingChildWithId(std::unordered_set<std::string>& oldIdsSet, std::list<RefPtr<UINode>>& additionalChildComps,
         std::map<std::string, RefPtr<UINode>>& oldNodeByIdMap);
+
 private:
     std::list<std::string> ids_;
 

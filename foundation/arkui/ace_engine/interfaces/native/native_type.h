@@ -179,14 +179,14 @@ typedef struct ArkUI_StyledString ArkUI_StyledString;
  * @brief Defines image animator frame infomation.
  *
  * @since 12
-*/
+ */
 typedef struct ArkUI_ImageAnimatorFrameInfo ArkUI_ImageAnimatorFrameInfo;
 
 /**
  * @brief Define the ChildrenMainSize class information for a List.
  *
  * @since 12
-*/
+ */
 typedef struct ArkUI_ListChildrenMainSize ArkUI_ListChildrenMainSize;
 
 /**
@@ -400,8 +400,8 @@ typedef enum {
     /** The custom content of EGL/OpenGL ES and media data is displayed individually on the screen. */
     ARKUI_XCOMPONENT_TYPE_SURFACE = 0,
     /** The custom content of EGL/OpenGL ES and media data is grouped and displayed together with content
-      * of the component.
-      */
+     * of the component.
+     */
     ARKUI_XCOMPONENT_TYPE_TEXTURE = 2,
 } ArkUI_XComponentType;
 
@@ -421,7 +421,7 @@ typedef enum {
     ARKUI_PROGRESS_TYPE_SCALE_RING,
     /** Capsule style. */
     ARKUI_PROGRESS_TYPE_CAPSULE,
-}ArkUI_ProgressType;
+} ArkUI_ProgressType;
 
 /**
  * @brief Enumerates the text decoration types.
@@ -553,7 +553,6 @@ typedef enum {
     ARKUI_ACCESSIBILITY_CHECKED,
 } ArkUI_AccessibilityCheckedState;
 
-
 /**
  * @brief Define accessible action types.
  *
@@ -674,7 +673,6 @@ typedef enum {
     /** In the list item group, the footer is pinned to the bottom, and the header is pinned to the top. */
     ARKUI_STICKY_STYLE_BOTH = 3,
 } ArkUI_StickyStyle;
-
 
 /**
  * @brief Enumerates the border styles.
@@ -826,7 +824,6 @@ typedef enum {
     ARKUI_TEXT_COPY_OPTIONS_CROSS_DEVICE,
 } ArkUI_TextCopyOptions;
 
-
 /**
  * @brief Defines how the adaptive height is determined for the text.
  *
@@ -841,7 +838,6 @@ typedef enum {
     ARKUI_TEXT_HEIGHT_ADAPTIVE_POLICY_LAYOUT_CONSTRAINT_FIRST,
 } ArkUI_TextHeightAdaptivePolicy;
 
-
 /**
  * @brief Defines nested scrolling options.
  *
@@ -853,7 +849,7 @@ typedef enum {
      */
     ARKUI_SCROLL_NESTED_MODE_SELF_ONLY = 0,
     /** The component scrolls first, and when it hits the boundary, the parent component scrolls.
-    * When the parent component hits the boundary, its edge effect is displayed. If no edge effect is specified for
+     * When the parent component hits the boundary, its edge effect is displayed. If no edge effect is specified for
      * the parent component, the edge effect of the child component is displayed instead.
      */
     ARKUI_SCROLL_NESTED_MODE_SELF_FIRST,
@@ -868,7 +864,6 @@ typedef enum {
      */
     ARKUI_SCROLL_NESTED_MODE_PARALLEL,
 } ArkUI_ScrollNestedMode;
-
 
 /**
  * @brief Defines the edge to which the component scrolls.
@@ -885,7 +880,6 @@ typedef enum {
     /** End position in the horizontal direction. */
     ARKUI_SCROLL_EDGE_END,
 } ArkUI_ScrollEdge;
-
 
 /**
  * @brief Alignment when scrolling to specific items.
@@ -1204,7 +1198,6 @@ typedef enum {
     /** High quality interpolation. This mode produces scaled images of the highest possible quality. */
     ARKUI_IMAGE_INTERPOLATION_HIGH,
 } ArkUI_ImageInterpolation;
-
 
 /**
  * @brief Enumerates the blend modes.
@@ -1633,7 +1626,6 @@ typedef struct {
     int32_t y;
 } ArkUI_IntOffset;
 
-
 /**
  * @brief Describes the margins of a component.
  *
@@ -1659,7 +1651,7 @@ typedef enum {
     /** The callback is invoked when the entire animation is removed once it has finished. */
     ARKUI_FINISH_CALLBACK_REMOVED = 0,
     /** The callback is invoked when the animation logically enters the falling state, though it may still be in its
-      * long tail state. */
+     * long tail state. */
     ARKUI_FINISH_CALLBACK_LOGICALLY,
 } ArkUI_FinishCallbackType;
 
@@ -1679,26 +1671,24 @@ typedef enum {
     ARKUI_BARRIER_DIRECTION_BOTTOM
 } ArkUI_BarrierDirection;
 
-
 /**
-  * @brief defines the style of the chain.
-  *
-  * @since 12
-  */
+ * @brief defines the style of the chain.
+ *
+ * @since 12
+ */
 typedef enum {
     /** Components are evenly distributed among constraint anchor points. */
     ARKUI_RELATIVE_LAYOUT_CHAIN_STYLE_SPREAD = 0,
     /** Except for the first and last two sub-components,
-      * other components are evenly distributed between the constraint anchor points. */
+     * other components are evenly distributed between the constraint anchor points. */
     ARKUI_RELATIVE_LAYOUT_CHAIN_STYLE_SPREAD_INSIDE,
     /** No gaps in subcomponents within the chain. */
     ARKUI_RELATIVE_LAYOUT_CHAIN_STYLE_PACKED,
 } ArkUI_RelativeLayoutChainStyle;
 
-
 /**
  * @brief Enumerates the alignment modes of items along the cross axis.
-  *
+ *
  * @since 12
  */
 typedef enum {
@@ -1805,7 +1795,7 @@ typedef enum {
     /** Standard address. The scenario-based autofill feature, when enabled, can automatically save and fill in standard
      *  addresses. */
     ARKUI_TEXTINPUT_CONTENT_TYPE_FORMAT_ADDRESS,
-}ArkUI_TextInputContentType;
+} ArkUI_TextInputContentType;
 
 /**
  * @brief Defines the text input style.
@@ -1906,7 +1896,6 @@ typedef enum {
     ARKUI_SWIPER_INDICATOR_TYPE_DIGIT,
 } ArkUI_SwiperIndicatorType;
 
-
 typedef enum {
     ARKUI_ANIMATION_DIRECTION_NORMAL = 0,
     ARKUI_ANIMATION_DIRECTION_REVERSE,
@@ -1936,7 +1925,7 @@ typedef enum {
  * @brief 定义帧动画的播放状态。
  *
  * @since 12
-*/
+ */
 typedef enum {
     /** 动画初始状态。 */
     ARKUI_ANIMATION_STATUS_INITIAL,
@@ -1952,7 +1941,7 @@ typedef enum {
  * @brief Enumerates the states before and after execution of the frame-by-frame animation.
  *
  * @since 12
-*/
+ */
 typedef enum {
     /** Before execution, the animation does not apply any styles to the target component. After execution, the
      *  animation restores the target component to its default state. */
@@ -1972,7 +1961,7 @@ typedef enum {
  * @brief Enumerates the error codes.
  *
  * @since 12
-*/
+ */
 typedef enum {
     /** No error. */
     ARKUI_ERROR_CODE_NO_ERROR = 0,
@@ -2004,7 +1993,7 @@ typedef enum {
  * @brief defines the enumerated value of the extended security zone.
  *
  * @since 12
-*/
+ */
 typedef enum {
     /** The default security zone includes the status bar and navigation bar. */
     ARKUI_SAFE_AREA_TYPE_SYSTEM = 1,
@@ -2018,7 +2007,7 @@ typedef enum {
  * @brief defines the enumerated value of the direction of the extended security zone.
  *
  * @since 12
-*/
+ */
 typedef enum {
     /** Upper area. */
     ARKUI_SAFE_AREA_EDGE_TOP = 1,
@@ -2084,320 +2073,317 @@ typedef struct ArkUI_CustomSpanMetrics ArkUI_CustomSpanMetrics;
 typedef struct ArkUI_CustomSpanDrawInfo ArkUI_CustomSpanDrawInfo;
 
 /**
-* @brief Creates a size constraint.
-*
-* @since 12
-*/
+ * @brief Creates a size constraint.
+ *
+ * @since 12
+ */
 ArkUI_LayoutConstraint* OH_ArkUI_LayoutConstraint_Create(void);
 
 /**
-* @brief Creates a deep copy of a size constraint.
-*
-* @param Constraint Indicates the pointer to the size constraint.
-* @return Returns the pointer to the new size constraint.
-* @since 12
-*/
+ * @brief Creates a deep copy of a size constraint.
+ *
+ * @param Constraint Indicates the pointer to the size constraint.
+ * @return Returns the pointer to the new size constraint.
+ * @since 12
+ */
 ArkUI_LayoutConstraint* OH_ArkUI_LayoutConstraint_Copy(const ArkUI_LayoutConstraint* Constraint);
 
 /**
-* @brief Destroys the pointer to a size constraint.
-*
-* @param Constraint Indicates the pointer to the size constraint.
-* @since 12
-*/
+ * @brief Destroys the pointer to a size constraint.
+ *
+ * @param Constraint Indicates the pointer to the size constraint.
+ * @since 12
+ */
 void* OH_ArkUI_LayoutConstraint_Dispose(ArkUI_LayoutConstraint* Constraint);
 
 /**
-* @brief Obtains the maximum width for a size constraint, in px.
-*
-* @param Constraint Indicates the pointer to the size constraint.
-* @return Returns the maximum width.
-* @since 12
-*/
+ * @brief Obtains the maximum width for a size constraint, in px.
+ *
+ * @param Constraint Indicates the pointer to the size constraint.
+ * @return Returns the maximum width.
+ * @since 12
+ */
 int32_t OH_ArkUI_LayoutConstraint_GetMaxWidth(const ArkUI_LayoutConstraint* Constraint);
 
 /**
-* @brief Obtains the minimum width for a size constraint, in px.
-*
-* @param Constraint Indicates the pointer to the size constraint.
-* @return Returns the minimum width.
-* @since 12
-*/
+ * @brief Obtains the minimum width for a size constraint, in px.
+ *
+ * @param Constraint Indicates the pointer to the size constraint.
+ * @return Returns the minimum width.
+ * @since 12
+ */
 int32_t OH_ArkUI_LayoutConstraint_GetMinWidth(const ArkUI_LayoutConstraint* Constraint);
 
 /**
-* @brief Obtains the maximum height for a size constraint, in px.
-*
-* @param Constraint Indicates the pointer to the size constraint.
-* @return Returns the maximum height.
-* @since 12
-*/
+ * @brief Obtains the maximum height for a size constraint, in px.
+ *
+ * @param Constraint Indicates the pointer to the size constraint.
+ * @return Returns the maximum height.
+ * @since 12
+ */
 int32_t OH_ArkUI_LayoutConstraint_GetMaxHeight(const ArkUI_LayoutConstraint* Constraint);
 
 /**
-* @brief Obtains the minimum height for a size constraint, in px.
-*
-* @param Constraint Indicates the pointer to the size constraint.
-* @return Returns the minimum height.
-* @since 12
-*/
+ * @brief Obtains the minimum height for a size constraint, in px.
+ *
+ * @param Constraint Indicates the pointer to the size constraint.
+ * @return Returns the minimum height.
+ * @since 12
+ */
 int32_t OH_ArkUI_LayoutConstraint_GetMinHeight(const ArkUI_LayoutConstraint* Constraint);
 
 /**
-* @brief Obtains the width percentage reference for a size constraint, in px.
-*
-* @param Constraint Indicates the pointer to the size constraint.
-* @return Returns the width percentage reference.
-* @since 12
-*/
+ * @brief Obtains the width percentage reference for a size constraint, in px.
+ *
+ * @param Constraint Indicates the pointer to the size constraint.
+ * @return Returns the width percentage reference.
+ * @since 12
+ */
 int32_t OH_ArkUI_LayoutConstraint_GetPercentReferenceWidth(const ArkUI_LayoutConstraint* Constraint);
 
 /**
-* @brief Obtains the height percentage reference for a size constraint, in px.
-*
-* @param Constraint Indicates the pointer to the size constraint.
-* @return Returns the height percentage reference.
-* @since 12
-*/
+ * @brief Obtains the height percentage reference for a size constraint, in px.
+ *
+ * @param Constraint Indicates the pointer to the size constraint.
+ * @return Returns the height percentage reference.
+ * @since 12
+ */
 int32_t OH_ArkUI_LayoutConstraint_GetPercentReferenceHeight(const ArkUI_LayoutConstraint* Constraint);
 
 /**
-* @brief Sets the maximum width.
-*
-* @param Constraint Indicates the pointer to the size constraint.
-* @param value Indicates the maximum width, in px.
-* @since 12
-*/
+ * @brief Sets the maximum width.
+ *
+ * @param Constraint Indicates the pointer to the size constraint.
+ * @param value Indicates the maximum width, in px.
+ * @since 12
+ */
 void OH_ArkUI_LayoutConstraint_SetMaxWidth(ArkUI_LayoutConstraint* Constraint, int32_t value);
 
 /**
-* @brief Sets the minimum width.
-*
-* @param Constraint Indicates the pointer to the size constraint.
-* @param value Indicates the minimum width, in px.
-* @since 12
-*/
+ * @brief Sets the minimum width.
+ *
+ * @param Constraint Indicates the pointer to the size constraint.
+ * @param value Indicates the minimum width, in px.
+ * @since 12
+ */
 void OH_ArkUI_LayoutConstraint_SetMinWidth(ArkUI_LayoutConstraint* Constraint, int32_t value);
 
 /**
-* @brief Sets the maximum height.
-*
-* @param Constraint Indicates the pointer to the size constraint.
-* @param value Indicates the maximum height, in px.
-* @since 12
-*/
+ * @brief Sets the maximum height.
+ *
+ * @param Constraint Indicates the pointer to the size constraint.
+ * @param value Indicates the maximum height, in px.
+ * @since 12
+ */
 void OH_ArkUI_LayoutConstraint_SetMaxHeight(ArkUI_LayoutConstraint* Constraint, int32_t value);
 
 /**
-* @brief Sets the minimum height.
-*
-* @param Constraint Indicates the pointer to the size constraint.
-* @param value Indicates the minimum height, in px.
-* @since 12
-*/
+ * @brief Sets the minimum height.
+ *
+ * @param Constraint Indicates the pointer to the size constraint.
+ * @param value Indicates the minimum height, in px.
+ * @since 12
+ */
 void OH_ArkUI_LayoutConstraint_SetMinHeight(ArkUI_LayoutConstraint* Constraint, int32_t value);
 
 /**
-* @brief Sets the width percentage reference.
-*
-* @param Constraint Indicates the pointer to the size constraint.
-* @param value Indicates the width percentage reference, in px.
-* @since 12
-*/
+ * @brief Sets the width percentage reference.
+ *
+ * @param Constraint Indicates the pointer to the size constraint.
+ * @param value Indicates the width percentage reference, in px.
+ * @since 12
+ */
 void OH_ArkUI_LayoutConstraint_SetPercentReferenceWidth(ArkUI_LayoutConstraint* Constraint, int32_t value);
 
 /**
-* @brief Sets the height percentage reference.
-*
-* @param Constraint Indicates the pointer to the size constraint.
-* @param value Indicates the height percentage reference, in px.
-* @since 12
-*/
+ * @brief Sets the height percentage reference.
+ *
+ * @param Constraint Indicates the pointer to the size constraint.
+ * @param value Indicates the height percentage reference, in px.
+ * @since 12
+ */
 void OH_ArkUI_LayoutConstraint_SetPercentReferenceHeight(ArkUI_LayoutConstraint* Constraint, int32_t value);
 
 /**
-* @brief Obtains the pointer to a canvas for drawing, which can be converted into the <b>OH_Drawing_Canvas</b> pointer
-* in the <b>Drawing</b> module.
-*
-* @param context Indicates the pointer to the drawing context.
-* @return Returns the pointer to the canvas for drawing.
-* @since 12
-*/
+ * @brief Obtains the pointer to a canvas for drawing, which can be converted into the <b>OH_Drawing_Canvas</b> pointer
+ * in the <b>Drawing</b> module.
+ *
+ * @param context Indicates the pointer to the drawing context.
+ * @return Returns the pointer to the canvas for drawing.
+ * @since 12
+ */
 void* OH_ArkUI_DrawContext_GetCanvas(ArkUI_DrawContext* context);
 
 /**
-* @brief Obtains the size of a drawing area.
-*
-* @param context Indicates the pointer to the drawing context.
-* @return Returns the size of the drawing area.
-* @since 12
-*/
+ * @brief Obtains the size of a drawing area.
+ *
+ * @param context Indicates the pointer to the drawing context.
+ * @return Returns the size of the drawing area.
+ * @since 12
+ */
 ArkUI_IntSize OH_ArkUI_DrawContext_GetSize(ArkUI_DrawContext* context);
 
 /**
-* @brief Creates water flow section configuration.
-*
-* @return Returns the water flow section configuration.
-* @since 12
-*/
+ * @brief Creates water flow section configuration.
+ *
+ * @return Returns the water flow section configuration.
+ * @since 12
+ */
 ArkUI_WaterFlowSectionOption* OH_ArkUI_WaterFlowSectionOption_Create(void);
 
 /**
-* @brief Destroys the pointer to a water flow section configuration.
-*
-* @param option Indicates the pointer to a water flow section configuration.
-* @since 12
-*/
+ * @brief Destroys the pointer to a water flow section configuration.
+ *
+ * @param option Indicates the pointer to a water flow section configuration.
+ * @since 12
+ */
 void OH_ArkUI_WaterFlowSectionOption_Dispose(ArkUI_WaterFlowSectionOption* option);
 
 /**
-* @brief Sets the FlowItem block configuration information array length.
-*
-* @param option FlowItem Indicates the packet configuration.
-* @param size Array Length.
-* @since 12
-*/
-void OH_ArkUI_WaterFlowSectionOption_SetSize(ArkUI_WaterFlowSectionOption* option,
-    int32_t size);
+ * @brief Sets the FlowItem block configuration information array length.
+ *
+ * @param option FlowItem Indicates the packet configuration.
+ * @param size Array Length.
+ * @since 12
+ */
+void OH_ArkUI_WaterFlowSectionOption_SetSize(ArkUI_WaterFlowSectionOption* option, int32_t size);
 
 /**
-* @brief Sets the number of items in a water flow section.
-*
-* @param option Indicates the pointer to a water flow section configuration.
-* @param index Indicates the index of the target water flow section.
-* @param itemCount Indicates the number of items in the water flow section.
-* @since 12
-*/
-void OH_ArkUI_WaterFlowSectionOption_SetItemCount(ArkUI_WaterFlowSectionOption* option,
-    int32_t index, int32_t itemCount);
+ * @brief Sets the number of items in a water flow section.
+ *
+ * @param option Indicates the pointer to a water flow section configuration.
+ * @param index Indicates the index of the target water flow section.
+ * @param itemCount Indicates the number of items in the water flow section.
+ * @since 12
+ */
+void OH_ArkUI_WaterFlowSectionOption_SetItemCount(
+    ArkUI_WaterFlowSectionOption* option, int32_t index, int32_t itemCount);
 
 /**
-* @brief Gets the FlowItem grouping configuration information array length.
-*
-* @param option FlowItem Indicates the packet configuration.
-* @return array size.
-* @since 12
-*/
+ * @brief Gets the FlowItem grouping configuration information array length.
+ *
+ * @param option FlowItem Indicates the packet configuration.
+ * @return array size.
+ * @since 12
+ */
 int32_t OH_ArkUI_WaterFlowSectionOption_GetSize(ArkUI_WaterFlowSectionOption* option);
 
 /**
-* @brief Obtains the number of items in the water flow section that matches the specified index.
-*
-* @param option Indicates the pointer to a water flow section configuration.
-* @param index Indicates the index of the target water flow section.
-* @return Returns the number of items in the water flow section.
-* @since 12
-*/
+ * @brief Obtains the number of items in the water flow section that matches the specified index.
+ *
+ * @param option Indicates the pointer to a water flow section configuration.
+ * @param index Indicates the index of the target water flow section.
+ * @return Returns the number of items in the water flow section.
+ * @since 12
+ */
 int32_t OH_ArkUI_WaterFlowSectionOption_GetItemCount(ArkUI_WaterFlowSectionOption* option, int32_t index);
 
 /**
-* @brief Sets the number of columns (in a vertical layout) or rows (in a horizontal layout) of a water flow.
-*
-* @param option Indicates the pointer to a water flow section configuration.
-* @param index Indicates the index of the target water flow section.
-* @param crossCount Indicates the number of columns or rows, depending on the layout direction.
-* @since 12
-*/
-void OH_ArkUI_WaterFlowSectionOption_SetCrossCount(ArkUI_WaterFlowSectionOption* option,
-    int32_t index, int32_t crossCount);
+ * @brief Sets the number of columns (in a vertical layout) or rows (in a horizontal layout) of a water flow.
+ *
+ * @param option Indicates the pointer to a water flow section configuration.
+ * @param index Indicates the index of the target water flow section.
+ * @param crossCount Indicates the number of columns or rows, depending on the layout direction.
+ * @since 12
+ */
+void OH_ArkUI_WaterFlowSectionOption_SetCrossCount(
+    ArkUI_WaterFlowSectionOption* option, int32_t index, int32_t crossCount);
 
 /**
-* @brief Obtains the number of columns (in a vertical layout) or rows (in a horizontal layout) in the water flow section
-* that matches the specified index.
-*
-* @param option Indicates the pointer to a water flow section configuration.
-* @param index Indicates the index of the target water flow section.
-* @return Returns the number of columns or rows.
-* @since 12
-*/
+ * @brief Obtains the number of columns (in a vertical layout) or rows (in a horizontal layout) in the water flow
+ * section that matches the specified index.
+ *
+ * @param option Indicates the pointer to a water flow section configuration.
+ * @param index Indicates the index of the target water flow section.
+ * @return Returns the number of columns or rows.
+ * @since 12
+ */
 int32_t OH_ArkUI_WaterFlowSectionOption_GetCrossCount(ArkUI_WaterFlowSectionOption* option, int32_t index);
 
 /**
-* @brief Sets the gap between columns in the specified water flow section.
-*
-* @param option Indicates the pointer to a water flow section configuration.
-* @param index Indicates the index of the target water flow section.
-* @param columnGap Indicates the gap between columns to set.
-* @since 12
-*/
-void OH_ArkUI_WaterFlowSectionOption_SetColumnGap(ArkUI_WaterFlowSectionOption* option,
-    int32_t index, float columnGap);
+ * @brief Sets the gap between columns in the specified water flow section.
+ *
+ * @param option Indicates the pointer to a water flow section configuration.
+ * @param index Indicates the index of the target water flow section.
+ * @param columnGap Indicates the gap between columns to set.
+ * @since 12
+ */
+void OH_ArkUI_WaterFlowSectionOption_SetColumnGap(ArkUI_WaterFlowSectionOption* option, int32_t index, float columnGap);
 
 /**
-* @brief Obtains the gap between columns in the water flow section that matches the specified index.
-*
-* @param option Indicates the pointer to a water flow section configuration.
-* @param index Indicates the index of the target water flow section.
-* @return Returns the gap between columns.
-* @since 12
-*/
+ * @brief Obtains the gap between columns in the water flow section that matches the specified index.
+ *
+ * @param option Indicates the pointer to a water flow section configuration.
+ * @param index Indicates the index of the target water flow section.
+ * @return Returns the gap between columns.
+ * @since 12
+ */
 float OH_ArkUI_WaterFlowSectionOption_GetColumnGap(ArkUI_WaterFlowSectionOption* option, int32_t index);
 
 /**
-* @brief Sets the gap between rows in the specified water flow section.
-*
-* @param option Indicates the pointer to a water flow section configuration.
-* @param index Indicates the index of the target water flow section.
-* @param rowGap Indicates the gap between rows to set.
-* @since 12
-*/
-void OH_ArkUI_WaterFlowSectionOption_SetRowGap(ArkUI_WaterFlowSectionOption* option,
-    int32_t index, float rowGap);
+ * @brief Sets the gap between rows in the specified water flow section.
+ *
+ * @param option Indicates the pointer to a water flow section configuration.
+ * @param index Indicates the index of the target water flow section.
+ * @param rowGap Indicates the gap between rows to set.
+ * @since 12
+ */
+void OH_ArkUI_WaterFlowSectionOption_SetRowGap(ArkUI_WaterFlowSectionOption* option, int32_t index, float rowGap);
 
 /**
-* @brief Obtains the gap between rows in the water flow section that matches the specified index.
-*
-* @param option Indicates the pointer to a water flow section configuration.
-* @param index Indicates the index of the target water flow section.
-* @return Returns the gap between rows.
-* @since 12
-*/
+ * @brief Obtains the gap between rows in the water flow section that matches the specified index.
+ *
+ * @param option Indicates the pointer to a water flow section configuration.
+ * @param index Indicates the index of the target water flow section.
+ * @return Returns the gap between rows.
+ * @since 12
+ */
 float OH_ArkUI_WaterFlowSectionOption_GetRowGap(ArkUI_WaterFlowSectionOption* option, int32_t index);
 
 /**
-* @brief Sets the margins for the specified water flow section.
-*
-* @param option Indicates the pointer to a water flow section configuration.
-* @param index Indicates the index of the target water flow section.
-* @param marginTop Indicates the top margin of the water flow section.
-* @param marginRight Indicates the right margin of the water flow section.
-* @param marginBottom Indicates the bottom margin of the water flow section.
-* @param marginLeft Indicates the left margin of the water flow section.
-* @since 12
-*/
-void OH_ArkUI_WaterFlowSectionOption_SetMargin(ArkUI_WaterFlowSectionOption* option, int32_t index,
-    float marginTop, float marginRight, float marginBottom, float marginLeft);
+ * @brief Sets the margins for the specified water flow section.
+ *
+ * @param option Indicates the pointer to a water flow section configuration.
+ * @param index Indicates the index of the target water flow section.
+ * @param marginTop Indicates the top margin of the water flow section.
+ * @param marginRight Indicates the right margin of the water flow section.
+ * @param marginBottom Indicates the bottom margin of the water flow section.
+ * @param marginLeft Indicates the left margin of the water flow section.
+ * @since 12
+ */
+void OH_ArkUI_WaterFlowSectionOption_SetMargin(ArkUI_WaterFlowSectionOption* option, int32_t index, float marginTop,
+    float marginRight, float marginBottom, float marginLeft);
 
 /**
-* @brief Obtains the margins of the water flow section that matches the specified index.
-*
-* @param option Indicates the pointer to a water flow section configuration.
-* @param index Indicates the index of the target water flow section.
-* @return Returns the margins.
-* @since 12
-*/
+ * @brief Obtains the margins of the water flow section that matches the specified index.
+ *
+ * @param option Indicates the pointer to a water flow section configuration.
+ * @param index Indicates the index of the target water flow section.
+ * @return Returns the margins.
+ * @since 12
+ */
 ArkUI_Margin OH_ArkUI_WaterFlowSectionOption_GetMargin(ArkUI_WaterFlowSectionOption* option, int32_t index);
 
 /**
-* @brief 通过FlowItem分组配置信息根据flowItemIndex获取指定Item的主轴大小。
-*
-* @param option FlowItem分组配置信息。
-* @param index FlowItem索引值。
-* @param callback 根据index获取指定Item的主轴大小。
-* @since 12
-*/
-void OH_ArkUI_WaterFlowSectionOption_RegisterGetItemMainSizeCallbackByIndex(ArkUI_WaterFlowSectionOption* option,
-    int32_t index, float(*callback)(int32_t itemIndex));
+ * @brief 通过FlowItem分组配置信息根据flowItemIndex获取指定Item的主轴大小。
+ *
+ * @param option FlowItem分组配置信息。
+ * @param index FlowItem索引值。
+ * @param callback 根据index获取指定Item的主轴大小。
+ * @since 12
+ */
+void OH_ArkUI_WaterFlowSectionOption_RegisterGetItemMainSizeCallbackByIndex(
+    ArkUI_WaterFlowSectionOption* option, int32_t index, float (*callback)(int32_t itemIndex));
 
 /**
-* @brief 通过FlowItem分组配置信息根据flowItemIndex获取指定Item的主轴大小。
-*
-* @param option FlowItem分组配置信息。
-* @param index FlowItem索引值。
-* @param userData FlowItem自定义数据。
-* @param callback 根据index获取指定Item的主轴大小。
-* @since 12
-*/
+ * @brief 通过FlowItem分组配置信息根据flowItemIndex获取指定Item的主轴大小。
+ *
+ * @param option FlowItem分组配置信息。
+ * @param index FlowItem索引值。
+ * @param userData FlowItem自定义数据。
+ * @param callback 根据index获取指定Item的主轴大小。
+ * @since 12
+ */
 void OH_ArkUI_WaterFlowSectionOption_RegisterGetItemMainSizeCallbackByIndexWithUserData(
     ArkUI_WaterFlowSectionOption* option, int32_t index, void* userData,
     float (*callback)(int32_t itemIndex, void* userData));
@@ -2812,7 +2798,7 @@ float OH_ArkUI_AlignmentRuleOption_GetBiasHorizontal(ArkUI_AlignmentRuleOption* 
  * @param option Alignment rule information of subcomponents in the relative container.
  * @return bias value in vertical direction.
  * @since 12
-*/
+ */
 float OH_ArkUI_AlignmentRuleOption_GetBiasVertical(ArkUI_AlignmentRuleOption* option);
 
 /**
@@ -2821,7 +2807,7 @@ float OH_ArkUI_AlignmentRuleOption_GetBiasVertical(ArkUI_AlignmentRuleOption* op
  * @param type Indicates the type of the indicator.
  * @return Returns the pointer to the new indicator.
  * @since 12
-*/
+ */
 ArkUI_SwiperIndicator* OH_ArkUI_SwiperIndicator_Create(ArkUI_SwiperIndicatorType type);
 
 /**
@@ -2829,7 +2815,7 @@ ArkUI_SwiperIndicator* OH_ArkUI_SwiperIndicator_Create(ArkUI_SwiperIndicatorType
  *
  * @param indicator Indicates the pointer to the indicator.
  * @since 12
-*/
+ */
 void OH_ArkUI_SwiperIndicator_Dispose(ArkUI_SwiperIndicator* indicator);
 
 /**
@@ -2838,7 +2824,7 @@ void OH_ArkUI_SwiperIndicator_Dispose(ArkUI_SwiperIndicator* indicator);
  * @param indicator Indicates the pointer to the indicator.
  * @param value Indicates the distance between the navigation point and the start of the swiper.
  * @since 12
-*/
+ */
 void OH_ArkUI_SwiperIndicator_SetStartPosition(ArkUI_SwiperIndicator* indicator, float value);
 
 /**
@@ -2847,7 +2833,7 @@ void OH_ArkUI_SwiperIndicator_SetStartPosition(ArkUI_SwiperIndicator* indicator,
  * @param indicator Indicates the pointer to the indicator.
  * @return Returns the distance between the navigation point and the start of the swiper.
  * @since 12
-*/
+ */
 float OH_ArkUI_SwiperIndicator_GetStartPosition(ArkUI_SwiperIndicator* indicator);
 
 /**
@@ -2856,7 +2842,7 @@ float OH_ArkUI_SwiperIndicator_GetStartPosition(ArkUI_SwiperIndicator* indicator
  * @param indicator Indicates the pointer to the indicator.
  * @param value Indicates the distance between the navigation point and the top of the swiper.
  * @since 12
-*/
+ */
 void OH_ArkUI_SwiperIndicator_SetTopPosition(ArkUI_SwiperIndicator* indicator, float value);
 
 /**
@@ -2865,7 +2851,7 @@ void OH_ArkUI_SwiperIndicator_SetTopPosition(ArkUI_SwiperIndicator* indicator, f
  * @param indicator Indicates the pointer to the indicator.
  * @return Returns the distance between the navigation point and the top of the swiper.
  * @since 12
-*/
+ */
 float OH_ArkUI_SwiperIndicator_GetTopPosition(ArkUI_SwiperIndicator* indicator);
 
 /**
@@ -2874,7 +2860,7 @@ float OH_ArkUI_SwiperIndicator_GetTopPosition(ArkUI_SwiperIndicator* indicator);
  * @param indicator Indicates the pointer to the indicator.
  * @param value Indicates the distance between the navigation point and the end of the swiper.
  * @since 12
-*/
+ */
 void OH_ArkUI_SwiperIndicator_SetEndPosition(ArkUI_SwiperIndicator* indicator, float value);
 
 /**
@@ -2883,7 +2869,7 @@ void OH_ArkUI_SwiperIndicator_SetEndPosition(ArkUI_SwiperIndicator* indicator, f
  * @param indicator Indicates the pointer to the indicator.
  * @return Returns the distance between the navigation point and the end of the swiper.
  * @since 12
-*/
+ */
 float OH_ArkUI_SwiperIndicator_GetEndPosition(ArkUI_SwiperIndicator* indicator);
 
 /**
@@ -2892,7 +2878,7 @@ float OH_ArkUI_SwiperIndicator_GetEndPosition(ArkUI_SwiperIndicator* indicator);
  * @param indicator Indicates the pointer to the indicator.
  * @param value Indicates the distance between the navigation point and the bottom of the swiper.
  * @since 12
-*/
+ */
 void OH_ArkUI_SwiperIndicator_SetBottomPosition(ArkUI_SwiperIndicator* indicator, float value);
 
 /**
@@ -2901,7 +2887,7 @@ void OH_ArkUI_SwiperIndicator_SetBottomPosition(ArkUI_SwiperIndicator* indicator
  * @param indicator Indicates the pointer to the indicator.
  * @return Returns the distance between the navigation point and the bottom of the swiper.
  * @since 12
-*/
+ */
 float OH_ArkUI_SwiperIndicator_GetBottomPosition(ArkUI_SwiperIndicator* indicator);
 
 /**
@@ -2910,7 +2896,7 @@ float OH_ArkUI_SwiperIndicator_GetBottomPosition(ArkUI_SwiperIndicator* indicato
  * @param indicator Indicates the pointer to the indicator.
  * @param value Indicates the width of the dot for the dot indicator.
  * @since 12
-*/
+ */
 void OH_ArkUI_SwiperIndicator_SetItemWidth(ArkUI_SwiperIndicator* indicator, float value);
 
 /**
@@ -2919,7 +2905,7 @@ void OH_ArkUI_SwiperIndicator_SetItemWidth(ArkUI_SwiperIndicator* indicator, flo
  * @param indicator Indicates the pointer to the indicator.
  * @return Returns the width of the dot for the dot indicator.
  * @since 12
-*/
+ */
 float OH_ArkUI_SwiperIndicator_GetItemWidth(ArkUI_SwiperIndicator* indicator);
 
 /**
@@ -2928,7 +2914,7 @@ float OH_ArkUI_SwiperIndicator_GetItemWidth(ArkUI_SwiperIndicator* indicator);
  * @param indicator Indicates the pointer to the indicator.
  * @param value Indicates the height of the dot for the dot indicator.
  * @since 12
-*/
+ */
 void OH_ArkUI_SwiperIndicator_SetItemHeight(ArkUI_SwiperIndicator* indicator, float value);
 
 /**
@@ -2937,7 +2923,7 @@ void OH_ArkUI_SwiperIndicator_SetItemHeight(ArkUI_SwiperIndicator* indicator, fl
  * @param indicator Indicates the pointer to the indicator.
  * @return Returns the height of the dot for the dot indicator.
  * @since 12
-*/
+ */
 float OH_ArkUI_SwiperIndicator_GetItemHeight(ArkUI_SwiperIndicator* indicator);
 
 /**
@@ -2946,7 +2932,7 @@ float OH_ArkUI_SwiperIndicator_GetItemHeight(ArkUI_SwiperIndicator* indicator);
  * @param indicator Indicates the pointer to the indicator.
  * @param value Indicates the width of the selected dot for the dot indicator.
  * @since 12
-*/
+ */
 void OH_ArkUI_SwiperIndicator_SetSelectedItemWidth(ArkUI_SwiperIndicator* indicator, float value);
 
 /**
@@ -2955,7 +2941,7 @@ void OH_ArkUI_SwiperIndicator_SetSelectedItemWidth(ArkUI_SwiperIndicator* indica
  * @param indicator Indicates the pointer to the indicator.
  * @return Returns the width of the selected dot for the dot indicator.
  * @since 12
-*/
+ */
 float OH_ArkUI_SwiperIndicator_GetSelectedItemWidth(ArkUI_SwiperIndicator* indicator);
 
 /**
@@ -2964,7 +2950,7 @@ float OH_ArkUI_SwiperIndicator_GetSelectedItemWidth(ArkUI_SwiperIndicator* indic
  * @param indicator Indicates the pointer to the indicator.
  * @param value Indicates the height of the selected dot for the dot indicator.
  * @since 12
-*/
+ */
 void OH_ArkUI_SwiperIndicator_SetSelectedItemHeight(ArkUI_SwiperIndicator* indicator, float value);
 
 /**
@@ -2973,7 +2959,7 @@ void OH_ArkUI_SwiperIndicator_SetSelectedItemHeight(ArkUI_SwiperIndicator* indic
  * @param indicator Indicates the pointer to the indicator.
  * @return Returns the height of the selected dot for the dot indicator.
  * @since 12
-*/
+ */
 float OH_ArkUI_SwiperIndicator_GetSelectedItemHeight(ArkUI_SwiperIndicator* indicator);
 
 /**
@@ -2982,7 +2968,7 @@ float OH_ArkUI_SwiperIndicator_GetSelectedItemHeight(ArkUI_SwiperIndicator* indi
  * @param indicator Indicates the pointer to the indicator.
  * @param mask Whether to display the mask style. True means to display.
  * @since 12
-*/
+ */
 void OH_ArkUI_SwiperIndicator_SetMask(ArkUI_SwiperIndicator* indicator, int32_t mask);
 
 /**
@@ -2991,7 +2977,7 @@ void OH_ArkUI_SwiperIndicator_SetMask(ArkUI_SwiperIndicator* indicator, int32_t 
  * @param indicator Indicates the pointer to the indicator.
  * @return Returns whether to display the mask style. True means to display.
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_SwiperIndicator_GetMask(ArkUI_SwiperIndicator* indicator);
 
 /**
@@ -3000,7 +2986,7 @@ int32_t OH_ArkUI_SwiperIndicator_GetMask(ArkUI_SwiperIndicator* indicator);
  * @param indicator Indicates the pointer to the indicator.
  * @param color the color of the dot navigation indicator, in 0xARGB format.
  * @since 12
-*/
+ */
 void OH_ArkUI_SwiperIndicator_SetColor(ArkUI_SwiperIndicator* indicator, uint32_t color);
 
 /**
@@ -3009,7 +2995,7 @@ void OH_ArkUI_SwiperIndicator_SetColor(ArkUI_SwiperIndicator* indicator, uint32_
  * @param indicator Indicates the pointer to the indicator.
  * @return Returns the color of the dot navigation indicator, in 0xARGB format.
  * @since 12
-*/
+ */
 uint32_t OH_ArkUI_SwiperIndicator_GetColor(ArkUI_SwiperIndicator* indicator);
 
 /**
@@ -3018,7 +3004,7 @@ uint32_t OH_ArkUI_SwiperIndicator_GetColor(ArkUI_SwiperIndicator* indicator);
  * @param indicator Indicates the pointer to the indicator.
  * @param color the color of the selected dot, in 0xARGB format.
  * @since 12
-*/
+ */
 void OH_ArkUI_SwiperIndicator_SetSelectedColor(ArkUI_SwiperIndicator* indicator, uint32_t selectedColor);
 
 /**
@@ -3027,7 +3013,7 @@ void OH_ArkUI_SwiperIndicator_SetSelectedColor(ArkUI_SwiperIndicator* indicator,
  * @param indicator Indicates the pointer to the indicator.
  * @return Returns the color of the selected dot, in 0xARGB format.
  * @since 12
-*/
+ */
 uint32_t OH_ArkUI_SwiperIndicator_GetSelectedColor(ArkUI_SwiperIndicator* indicator);
 
 /**
@@ -3039,7 +3025,7 @@ uint32_t OH_ArkUI_SwiperIndicator_GetSelectedColor(ArkUI_SwiperIndicator* indica
  *         {@link ARKUI_ERROR_CODE_NO_ERROR} Success.
  *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} Function parameter exception.
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_SwiperIndicator_SetMaxDisplayCount(ArkUI_SwiperIndicator* indicator, int32_t maxDisplayCount);
 
 /**
@@ -3048,7 +3034,7 @@ int32_t OH_ArkUI_SwiperIndicator_SetMaxDisplayCount(ArkUI_SwiperIndicator* indic
  * @param indicator Indicates the pointer to the indicator.
  * @return Returns the number of the maxDisplayCount, span is 6-9.
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_SwiperIndicator_GetMaxDisplayCount(ArkUI_SwiperIndicator* indicator);
 
 /**
@@ -3056,51 +3042,51 @@ int32_t OH_ArkUI_SwiperIndicator_GetMaxDisplayCount(ArkUI_SwiperIndicator* indic
  *
  * @return List Item SwipeActionItem configuration item instance.
  * @since 12
-*/
+ */
 ArkUI_ListItemSwipeActionItem* OH_ArkUI_ListItemSwipeActionItem_Create();
 
 /**
-* @brief Destroy the ListitemSwipeActionItem instance.
-*
-* @param item List Item SwipeActionItem instance to be destroyed.
-* @since 12
-*/
+ * @brief Destroy the ListitemSwipeActionItem instance.
+ *
+ * @param item List Item SwipeActionItem instance to be destroyed.
+ * @since 12
+ */
 void OH_ArkUI_ListItemSwipeActionItem_Dispose(ArkUI_ListItemSwipeActionItem* item);
 
 /**
-* @brief Set the layout content of ListItem SwipeActionItem.
-*
-* @param item List Item SwipeActionItem instance.
-* @param node Layout information.
-* @since 12
-*/
+ * @brief Set the layout content of ListItem SwipeActionItem.
+ *
+ * @param item List Item SwipeActionItem instance.
+ * @param node Layout information.
+ * @since 12
+ */
 void OH_ArkUI_ListItemSwipeActionItem_SetContent(ArkUI_ListItemSwipeActionItem* item, ArkUI_NodeHandle node);
 
 /**
-* @brief Set the threshold for long-distance sliding deletion distance of components.
-*
-* @param item List Item SwipeActionItem instance.
-* @param distance Component long-distance sliding deletion distance threshold.
-* @since 12
-*/
+ * @brief Set the threshold for long-distance sliding deletion distance of components.
+ *
+ * @param item List Item SwipeActionItem instance.
+ * @param distance Component long-distance sliding deletion distance threshold.
+ * @since 12
+ */
 void OH_ArkUI_ListItemSwipeActionItem_SetActionAreaDistance(ArkUI_ListItemSwipeActionItem* item, float distance);
 
 /**
-* @brief Obtain the threshold for long-distance sliding deletion distance of components.
-*
-* @param item List Item SwipeActionItem instance.
-* @return Component long-distance sliding deletion distance threshold. Return value on exception: 0.
-* @since 12
-*/
+ * @brief Obtain the threshold for long-distance sliding deletion distance of components.
+ *
+ * @param item List Item SwipeActionItem instance.
+ * @return Component long-distance sliding deletion distance threshold. Return value on exception: 0.
+ * @since 12
+ */
 float OH_ArkUI_ListItemSwipeActionItem_GetActionAreaDistance(ArkUI_ListItemSwipeActionItem* item);
 
 /**
-* @brief Set the event to be called when a sliding entry enters the deletion area.
-*
-* @param item List Item SwipeActionItem instance.
-* @param callback Callback Events.
-* @since 12
-*/
+ * @brief Set the event to be called when a sliding entry enters the deletion area.
+ *
+ * @param item List Item SwipeActionItem instance.
+ * @param callback Callback Events.
+ * @since 12
+ */
 void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionArea(ArkUI_ListItemSwipeActionItem* item, void (*callback)());
 
 /**
@@ -3111,16 +3097,16 @@ void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionArea(ArkUI_ListItemSwipeAc
  * @param callback Callback Events.
  * @since 12
  */
-void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionAreaWithUserData(ArkUI_ListItemSwipeActionItem* item,
-    void* userData, void (*callback)(void* userData));
+void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionAreaWithUserData(
+    ArkUI_ListItemSwipeActionItem* item, void* userData, void (*callback)(void* userData));
 
 /**
-* @brief Set the event to be called when a component enters the long-range deletion area and deletes a ListItem.
-*
-* @param item List Item SwipeActionItem instance.
-* @param callback Callback Events.
-* @since 12
-*/
+ * @brief Set the event to be called when a component enters the long-range deletion area and deletes a ListItem.
+ *
+ * @param item List Item SwipeActionItem instance.
+ * @param callback Callback Events.
+ * @since 12
+ */
 void OH_ArkUI_ListItemSwipeActionItem_SetOnAction(ArkUI_ListItemSwipeActionItem* item, void (*callback)());
 
 /**
@@ -3131,16 +3117,16 @@ void OH_ArkUI_ListItemSwipeActionItem_SetOnAction(ArkUI_ListItemSwipeActionItem*
  * @param callback Callback Events.
  * @since 12
  */
-void OH_ArkUI_ListItemSwipeActionItem_SetOnActionWithUserData(ArkUI_ListItemSwipeActionItem* item,
-    void* userData, void (*callback)(void* userData));
+void OH_ArkUI_ListItemSwipeActionItem_SetOnActionWithUserData(
+    ArkUI_ListItemSwipeActionItem* item, void* userData, void (*callback)(void* userData));
 
 /**
-* @brief Set the event to be called when a sliding entry exits the deletion area.
-*
-* @param item List Item SwipeActionItem instance.
-* @param callback Callback Events.
-* @since 12
-*/
+ * @brief Set the event to be called when a sliding entry exits the deletion area.
+ *
+ * @param item List Item SwipeActionItem instance.
+ * @param callback Callback Events.
+ * @since 12
+ */
 void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionArea(ArkUI_ListItemSwipeActionItem* item, void (*callback)());
 
 /**
@@ -3151,17 +3137,17 @@ void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionArea(ArkUI_ListItemSwipeAct
  * @param callback Callback Events.
  * @since 12
  */
-void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionAreaWithUserData(ArkUI_ListItemSwipeActionItem* item,
-    void* userData, void (*callback)(void* userData));
+void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionAreaWithUserData(
+    ArkUI_ListItemSwipeActionItem* item, void* userData, void (*callback)(void* userData));
 
 /**
-* @brief Set the event triggered when the sliding state of a list item changes.
-*
-* @param item List Item SwipeActionItem instance.
-* @param callback Callback Events.
-*        swipeActionState The changed state.
-* @since 12
-*/
+ * @brief Set the event triggered when the sliding state of a list item changes.
+ *
+ * @param item List Item SwipeActionItem instance.
+ * @param callback Callback Events.
+ *        swipeActionState The changed state.
+ * @since 12
+ */
 void OH_ArkUI_ListItemSwipeActionItem_SetOnStateChange(
     ArkUI_ListItemSwipeActionItem* item, void (*callback)(ArkUI_ListItemSwipeActionState swipeActionState));
 
@@ -3174,74 +3160,74 @@ void OH_ArkUI_ListItemSwipeActionItem_SetOnStateChange(
  *        swipeActionState The changed state.
  * @since 12
  */
-void OH_ArkUI_ListItemSwipeActionItem_SetOnStateChangeWithUserData(ArkUI_ListItemSwipeActionItem* item,
-    void* userData, void (*callback)(ArkUI_ListItemSwipeActionState swipeActionState, void* userData));
+void OH_ArkUI_ListItemSwipeActionItem_SetOnStateChangeWithUserData(ArkUI_ListItemSwipeActionItem* item, void* userData,
+    void (*callback)(ArkUI_ListItemSwipeActionState swipeActionState, void* userData));
 
 /**
  * @brief Create a configuration item for the ListitemSwipeActionOption interface settings.
  *
  * @return List Item SwipeActionOption configuration item instance.
  * @since 12
-*/
+ */
 ArkUI_ListItemSwipeActionOption* OH_ArkUI_ListItemSwipeActionOption_Create();
 
 /**
-* @brief Destroy the ListitemSwipeActionOption instance.
-*
-* @param option List Item SwipeActionOption instance to be destroyed.
-* @since 12
-*/
+ * @brief Destroy the ListitemSwipeActionOption instance.
+ *
+ * @param option List Item SwipeActionOption instance to be destroyed.
+ * @since 12
+ */
 void OH_ArkUI_ListItemSwipeActionOption_Dispose(ArkUI_ListItemSwipeActionOption* option);
 
 /**
-* @brief Set the layout content on the left (vertical layout) or top (horizontal layout)
-* of the ListItem SwipeActionItem.
-*
-* @param option List Item SwipeActionItem instance.
-* @param builder Layout information.
-* @since 12
-*/
+ * @brief Set the layout content on the left (vertical layout) or top (horizontal layout)
+ * of the ListItem SwipeActionItem.
+ *
+ * @param option List Item SwipeActionItem instance.
+ * @param builder Layout information.
+ * @since 12
+ */
 void OH_ArkUI_ListItemSwipeActionOption_SetStart(
     ArkUI_ListItemSwipeActionOption* option, ArkUI_ListItemSwipeActionItem* item);
 
 /**
-* @brief Set the layout content on the right (vertical layout) or bottom (horizontal layout)
-* of the ListItem SwipeActionItem.
-*
-* @param option List Item SwipeActionItem instance.
-* @param builder Layout information.
-* @since 12
-*/
+ * @brief Set the layout content on the right (vertical layout) or bottom (horizontal layout)
+ * of the ListItem SwipeActionItem.
+ *
+ * @param option List Item SwipeActionItem instance.
+ * @param builder Layout information.
+ * @since 12
+ */
 void OH_ArkUI_ListItemSwipeActionOption_SetEnd(
     ArkUI_ListItemSwipeActionOption* option, ArkUI_ListItemSwipeActionItem* item);
 
 /**
-* @brief Set the sliding effect.
-*
-* @param option List Item SwipeActionItem instance.
-* @param edgeEffect Sliding effect.
-* @since 12
-*/
+ * @brief Set the sliding effect.
+ *
+ * @param option List Item SwipeActionItem instance.
+ * @param edgeEffect Sliding effect.
+ * @since 12
+ */
 void OH_ArkUI_ListItemSwipeActionOption_SetEdgeEffect(
     ArkUI_ListItemSwipeActionOption* option, ArkUI_ListItemSwipeEdgeEffect edgeEffect);
 
 /**
-* @brief Get the sliding effect.
-*
-* @param option List Item SwipeActionItem instance.
-* @return Sliding effect. The default return value is ARKUI-LIST-ITEM-SWIPE-EDGE-EFFECT SPRING.
-* @since 12
-*/
+ * @brief Get the sliding effect.
+ *
+ * @param option List Item SwipeActionItem instance.
+ * @return Sliding effect. The default return value is ARKUI-LIST-ITEM-SWIPE-EDGE-EFFECT SPRING.
+ * @since 12
+ */
 int32_t OH_ArkUI_ListItemSwipeActionOption_GetEdgeEffect(ArkUI_ListItemSwipeActionOption* option);
 
 /**
-* @brief The event called when the sliding operation offset changes.
-*
-* @param option List Item SwipeActionItem instance.
-* @param callback Callback Events.
-*        offset Slide offset.
-* @since 12
-*/
+ * @brief The event called when the sliding operation offset changes.
+ *
+ * @param option List Item SwipeActionItem instance.
+ * @param callback Callback Events.
+ *        offset Slide offset.
+ * @since 12
+ */
 void OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChange(
     ArkUI_ListItemSwipeActionOption* option, void (*callback)(float offset));
 
@@ -3254,8 +3240,8 @@ void OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChange(
  *        offset Slide offset.
  * @since 12
  */
-void OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChangeWithUserData(ArkUI_ListItemSwipeActionOption* option,
-    void* userData, void (*callback)(float offset, void* userData));
+void OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChangeWithUserData(
+    ArkUI_ListItemSwipeActionOption* option, void* userData, void (*callback)(float offset, void* userData));
 
 /**
  * @brief 使用图片路径创建帧图片信息，图片格式为svg，png和jpg。
@@ -3263,7 +3249,7 @@ void OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChangeWithUserData(ArkUI_List
  * @param src 图片路径。
  * @return 帧图片对象指针。
  * @since 12
-*/
+ */
 ArkUI_ImageAnimatorFrameInfo* OH_ArkUI_ImageAnimatorFrameInfo_CreateFromString(char* src);
 
 /**
@@ -3272,7 +3258,7 @@ ArkUI_ImageAnimatorFrameInfo* OH_ArkUI_ImageAnimatorFrameInfo_CreateFromString(c
  * @param drawable 使用Resource或PixelMap创建的ArkUI_DrawableDescriptor对象指针。
  * @return 帧图片对象指针。
  * @since 12
-*/
+ */
 ArkUI_ImageAnimatorFrameInfo* OH_ArkUI_ImageAnimatorFrameInfo_CreateFromDrawableDescriptor(
     ArkUI_DrawableDescriptor* drawable);
 
@@ -3281,7 +3267,7 @@ ArkUI_ImageAnimatorFrameInfo* OH_ArkUI_ImageAnimatorFrameInfo_CreateFromDrawable
  *
  * @param imageInfo 帧图片对象指针。
  * @since 12
-*/
+ */
 void OH_ArkUI_ImageAnimatorFrameInfo_Dispose(ArkUI_ImageAnimatorFrameInfo* imageInfo);
 
 /**
@@ -3290,7 +3276,7 @@ void OH_ArkUI_ImageAnimatorFrameInfo_Dispose(ArkUI_ImageAnimatorFrameInfo* image
  * @param imageInfo 帧图片对象指针。
  * @param width 图片宽度，单位为PX。
  * @since 12
-*/
+ */
 void OH_ArkUI_ImageAnimatorFrameInfo_SetWidth(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t width);
 
 /**
@@ -3299,7 +3285,7 @@ void OH_ArkUI_ImageAnimatorFrameInfo_SetWidth(ArkUI_ImageAnimatorFrameInfo* imag
  * @param imageInfo 帧图片对象指针。
  * @return 图片宽度，单位为PX，imageInfo为空指针时返回0。
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetWidth(ArkUI_ImageAnimatorFrameInfo* imageInfo);
 
 /**
@@ -3308,7 +3294,7 @@ int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetWidth(ArkUI_ImageAnimatorFrameInfo* i
  * @param imageInfo 帧图片对象指针。
  * @param height 图片高度，单位为PX。
  * @since 12
-*/
+ */
 void OH_ArkUI_ImageAnimatorFrameInfo_SetHeight(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t height);
 
 /**
@@ -3317,7 +3303,7 @@ void OH_ArkUI_ImageAnimatorFrameInfo_SetHeight(ArkUI_ImageAnimatorFrameInfo* ima
  * @param imageInfo 帧图片对象指针。
  * @return 图片高度，单位为PX，imageInfo为空指针时返回0。
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetHeight(ArkUI_ImageAnimatorFrameInfo* imageInfo);
 
 /**
@@ -3326,7 +3312,7 @@ int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetHeight(ArkUI_ImageAnimatorFrameInfo* 
  * @param imageInfo 帧图片对象指针。
  * @param top 图片相对于组件左上角的纵向坐标，单位为PX。
  * @since 12
-*/
+ */
 void OH_ArkUI_ImageAnimatorFrameInfo_SetTop(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t top);
 
 /**
@@ -3335,7 +3321,7 @@ void OH_ArkUI_ImageAnimatorFrameInfo_SetTop(ArkUI_ImageAnimatorFrameInfo* imageI
  * @param imageInfo 帧图片对象指针。
  * @return 图片相对于组件左上角的纵向坐标，单位为PX，imageInfo为空指针时返回0。
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetTop(ArkUI_ImageAnimatorFrameInfo* imageInfo);
 
 /**
@@ -3344,7 +3330,7 @@ int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetTop(ArkUI_ImageAnimatorFrameInfo* ima
  * @param imageInfo 帧图片对象指针。
  * @param left 图片相对于组件左上角的横向坐标，单位为PX。
  * @since 12
-*/
+ */
 void OH_ArkUI_ImageAnimatorFrameInfo_SetLeft(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t left);
 
 /**
@@ -3353,7 +3339,7 @@ void OH_ArkUI_ImageAnimatorFrameInfo_SetLeft(ArkUI_ImageAnimatorFrameInfo* image
  * @param imageInfo 帧图片对象指针。
  * @return 图片相对于组件左上角的横向坐标，单位为PX，imageInfo为空指针时返回0。
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetLeft(ArkUI_ImageAnimatorFrameInfo* imageInfo);
 
 /**
@@ -3362,7 +3348,7 @@ int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetLeft(ArkUI_ImageAnimatorFrameInfo* im
  * @param imageInfo 帧图片对象指针。
  * @param duration 图片的播放时长，单位为毫秒。
  * @since 12
-*/
+ */
 void OH_ArkUI_ImageAnimatorFrameInfo_SetDuration(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t duration);
 
 /**
@@ -3371,7 +3357,7 @@ void OH_ArkUI_ImageAnimatorFrameInfo_SetDuration(ArkUI_ImageAnimatorFrameInfo* i
  * @param imageInfo 帧图片对象指针。
  * @return 图片的播放时长，单位为毫秒，imageInfo为空指针时返回0。
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetDuration(ArkUI_ImageAnimatorFrameInfo* imageInfo);
 
 /**
@@ -3380,15 +3366,15 @@ int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetDuration(ArkUI_ImageAnimatorFrameInfo
  * @return accessibility state object. If the object returns a null pointer,
  *         it indicates a creation failure, and the reason for the failure may be that the address space is full.
  * @since 12
-*/
+ */
 ArkUI_AccessibilityState* OH_ArkUI_AccessibilityState_Create();
 
 /**
-* @brief Dispose accessibility state.
-*
-* @param state accessibility state object.
-* @since 12
-*/
+ * @brief Dispose accessibility state.
+ *
+ * @param state accessibility state object.
+ * @since 12
+ */
 void OH_ArkUI_AccessibilityState_Dispose(ArkUI_AccessibilityState* state);
 
 /**
@@ -3397,7 +3383,7 @@ void OH_ArkUI_AccessibilityState_Dispose(ArkUI_AccessibilityState* state);
  * @param state accessibility state object.
  * @param isDisabled accessibility state disabled， Value 1 indicates disabled and 0 indicates enbled.
  * @since 12
-*/
+ */
 void OH_ArkUI_AccessibilityState_SetDisabled(ArkUI_AccessibilityState* state, int32_t isDisabled);
 
 /**
@@ -3407,7 +3393,7 @@ void OH_ArkUI_AccessibilityState_SetDisabled(ArkUI_AccessibilityState* state, in
  * @return accessibility state disabled， Value 1 indicates disabled and 0 indicates enbled. The default value is 0.
  *         If the function parameter is abnormal, return the default value.
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_AccessibilityState_IsDisabled(ArkUI_AccessibilityState* state);
 
 /**
@@ -3417,7 +3403,7 @@ int32_t OH_ArkUI_AccessibilityState_IsDisabled(ArkUI_AccessibilityState* state);
  * @param isSelected accessibility state selected， Value 1 indicates selected， and 0 indicates not selected.
  *        The default value is 0.
  * @since 12
-*/
+ */
 void OH_ArkUI_AccessibilityState_SetSelected(ArkUI_AccessibilityState* state, int32_t isSelected);
 
 /**
@@ -3428,7 +3414,7 @@ void OH_ArkUI_AccessibilityState_SetSelected(ArkUI_AccessibilityState* state, in
  *         The default value is 0.
  *         If the function parameter is abnormal, return the default value.
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_AccessibilityState_IsSelected(ArkUI_AccessibilityState* state);
 
 /**
@@ -3438,7 +3424,7 @@ int32_t OH_ArkUI_AccessibilityState_IsSelected(ArkUI_AccessibilityState* state);
  * @param checkedState checked state，and uses the {@link ArkUI_AccessibilityCheckedState} enumeration value,
  *        The default value is ARKUI_ACCESSIBILITY_UNCHECKED.
  * @since 12
-*/
+ */
 void OH_ArkUI_AccessibilityState_SetCheckedState(ArkUI_AccessibilityState* state, int32_t checkedState);
 
 /**
@@ -3449,7 +3435,7 @@ void OH_ArkUI_AccessibilityState_SetCheckedState(ArkUI_AccessibilityState* state
  *         The default value is ARKUI_ACCESSIBILITY_UNCHECKED.
  *         If the function parameter is abnormal, return the default value.
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_AccessibilityState_GetCheckedState(ArkUI_AccessibilityState* state);
 
 /**
@@ -3458,15 +3444,15 @@ int32_t OH_ArkUI_AccessibilityState_GetCheckedState(ArkUI_AccessibilityState* st
  * @return accessibility value object. If the object returns a null pointer,
  *         it indicates a creation failure, and the reason for the failure may be that the address space is full.
  * @since 12
-*/
+ */
 ArkUI_AccessibilityValue* OH_ArkUI_AccessibilityValue_Create();
 
 /**
-* @brief Dispose accessibility value.
-*
-* @param state accessibility value object.
-* @since 12
-*/
+ * @brief Dispose accessibility value.
+ *
+ * @param state accessibility value object.
+ * @since 12
+ */
 void OH_ArkUI_AccessibilityValue_Dispose(ArkUI_AccessibilityValue* value);
 
 /**
@@ -3475,7 +3461,7 @@ void OH_ArkUI_AccessibilityValue_Dispose(ArkUI_AccessibilityValue* value);
  * @param value accessibility value object.
  * @param min minimum value based on range components, The default value is -1。
  * @since 12
-*/
+ */
 void OH_ArkUI_AccessibilityValue_SetMin(ArkUI_AccessibilityValue* value, int32_t min);
 
 /**
@@ -3485,7 +3471,7 @@ void OH_ArkUI_AccessibilityValue_SetMin(ArkUI_AccessibilityValue* value, int32_t
  * @return minimum value based on range components, The default value is -1。
  *         If the function parameter is abnormal, return -1.
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_AccessibilityValue_GetMin(ArkUI_AccessibilityValue* value);
 
 /**
@@ -3494,7 +3480,7 @@ int32_t OH_ArkUI_AccessibilityValue_GetMin(ArkUI_AccessibilityValue* value);
  * @param value accessibility value object.
  * @param max maximum value based on range components, The default value is -1。
  * @since 12
-*/
+ */
 void OH_ArkUI_AccessibilityValue_SetMax(ArkUI_AccessibilityValue* value, int32_t max);
 
 /**
@@ -3504,7 +3490,7 @@ void OH_ArkUI_AccessibilityValue_SetMax(ArkUI_AccessibilityValue* value, int32_t
  * @return maximum value based on range components, The default value is -1。
  *         If the function parameter is abnormal, return -1.
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_AccessibilityValue_GetMax(ArkUI_AccessibilityValue* value);
 
 /**
@@ -3513,7 +3499,7 @@ int32_t OH_ArkUI_AccessibilityValue_GetMax(ArkUI_AccessibilityValue* value);
  * @param value accessibility value object.
  * @param current value based on range components, The default value is -1。
  * @since 12
-*/
+ */
 void OH_ArkUI_AccessibilityValue_SetCurrent(ArkUI_AccessibilityValue* value, int32_t current);
 
 /**
@@ -3523,7 +3509,7 @@ void OH_ArkUI_AccessibilityValue_SetCurrent(ArkUI_AccessibilityValue* value, int
  * @return current value based on range components, The default value is -1。
  *         If the function parameter is abnormal, return -1.
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_AccessibilityValue_GetCurrent(ArkUI_AccessibilityValue* value);
 
 /**
@@ -3532,7 +3518,7 @@ int32_t OH_ArkUI_AccessibilityValue_GetCurrent(ArkUI_AccessibilityValue* value);
  * @param value accessibility value object.
  * @param text The textual description information of the component, which defaults to an empty string。
  * @since 12
-*/
+ */
 void OH_ArkUI_AccessibilityValue_SetText(ArkUI_AccessibilityValue* value, const char* text);
 
 /**
@@ -3542,7 +3528,7 @@ void OH_ArkUI_AccessibilityValue_SetText(ArkUI_AccessibilityValue* value, const 
  * @return The textual description information of the component, which defaults to an empty string;
  *         If the function parameter is abnormal, return null.
  * @since 12
-*/
+ */
 const char* OH_ArkUI_AccessibilityValue_GetText(ArkUI_AccessibilityValue* value);
 /**
  * @brief Create configuration items for the ListChildrenMainSize interface settings.
@@ -3550,15 +3536,15 @@ const char* OH_ArkUI_AccessibilityValue_GetText(ArkUI_AccessibilityValue* value)
  * @return ListChildrenMainSize configuration item instance.If the object returns a null pointer,
  *         it indicates a creation failure, and the reason for the failure may be that the address space is full.
  * @since 12
-*/
+ */
 ArkUI_ListChildrenMainSize* OH_ArkUI_ListChildrenMainSizeOption_Create();
 
 /**
-* @brief Destroy the ListChildrenMainSize instance.
-*
-* @param option The ListChildrenMainSize instance to be destroyed.
-* @since 12
-*/
+ * @brief Destroy the ListChildrenMainSize instance.
+ *
+ * @param option The ListChildrenMainSize instance to be destroyed.
+ * @since 12
+ */
 void OH_ArkUI_ListChildrenMainSizeOption_Dispose(ArkUI_ListChildrenMainSize* option);
 
 /**
@@ -3570,9 +3556,9 @@ void OH_ArkUI_ListChildrenMainSizeOption_Dispose(ArkUI_ListChildrenMainSize* opt
  *         {@link ARKUI_ERROR_CODE_NO_ERROR} Success.
  *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} Function parameter exception.
  * @since 12
-*/
-int32_t OH_ArkUI_ListChildrenMainSizeOption_SetDefaultMainSize(ArkUI_ListChildrenMainSize* option,
-    float defaultMainSize);
+ */
+int32_t OH_ArkUI_ListChildrenMainSizeOption_SetDefaultMainSize(
+    ArkUI_ListChildrenMainSize* option, float defaultMainSize);
 
 /**
  * @brief Get the default size of ChildrenMainSizeOption for the List component.
@@ -3581,7 +3567,7 @@ int32_t OH_ArkUI_ListChildrenMainSizeOption_SetDefaultMainSize(ArkUI_ListChildre
  * @return The default size of the ListItem under the List is 0, measured in vp.
  *         When the option is a null pointer, it returns -1.
  * @since 12
-*/
+ */
 float OH_ArkUI_ListChildrenMainSizeOption_GetDefaultMainSize(ArkUI_ListChildrenMainSize* option);
 
 /**
@@ -3590,7 +3576,7 @@ float OH_ArkUI_ListChildrenMainSizeOption_GetDefaultMainSize(ArkUI_ListChildrenM
  * @param option ListChildrenMainSize instance.
  * @param totalSize Array size.
  * @since 12
-*/
+ */
 void OH_ArkUI_ListChildrenMainSizeOption_Resize(ArkUI_ListChildrenMainSize* option, int32_t totalSize);
 
 /**
@@ -3604,9 +3590,9 @@ void OH_ArkUI_ListChildrenMainSizeOption_Resize(ArkUI_ListChildrenMainSize* opti
  *         {@link ARKUI_ERROR_CODE_NO_ERROR} Success.
  *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} Function parameter exception.
  * @since 12
-*/
-int32_t OH_ArkUI_ListChildrenMainSizeOption_Splice(ArkUI_ListChildrenMainSize* option, int32_t index,
-    int32_t deleteCount, int32_t addCount);
+ */
+int32_t OH_ArkUI_ListChildrenMainSizeOption_Splice(
+    ArkUI_ListChildrenMainSize* option, int32_t index, int32_t deleteCount, int32_t addCount);
 
 /**
  * @brief Update the value of the ChildrenMainSizeOption array in the List component.
@@ -3618,9 +3604,9 @@ int32_t OH_ArkUI_ListChildrenMainSizeOption_Splice(ArkUI_ListChildrenMainSize* o
  *         {@link ARKUI_ERROR_CODE_NO_ERROR} Success.
  *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} Function parameter exception.
  * @since 12
-*/
-int32_t OH_ArkUI_ListChildrenMainSizeOption_UpdateSize(ArkUI_ListChildrenMainSize* option,
-    int32_t index, float mainSize);
+ */
+int32_t OH_ArkUI_ListChildrenMainSizeOption_UpdateSize(
+    ArkUI_ListChildrenMainSize* option, int32_t index, float mainSize);
 
 /**
  * @brief Get the value of the ChildrenMainSizeOption array for the List component.
@@ -3629,7 +3615,7 @@ int32_t OH_ArkUI_ListChildrenMainSizeOption_UpdateSize(ArkUI_ListChildrenMainSiz
  * @param index The index position of the value to be obtained.
  * @return The value of the specific position of the array. If the function parameter is abnormal, return -1.
  * @since 12
-*/
+ */
 float OH_ArkUI_ListChildrenMainSizeOption_GetMainSize(ArkUI_ListChildrenMainSize* option, int32_t index);
 
 /**
@@ -3637,14 +3623,14 @@ float OH_ArkUI_ListChildrenMainSizeOption_GetMainSize(ArkUI_ListChildrenMainSize
  *
  * @return CustomSpanMeasureInfo实例。
  * @since 12
-*/
+ */
 ArkUI_CustomSpanMeasureInfo* OH_ArkUI_CustomSpanMeasureInfo_Create();
 
 /**
  * @brief 销毁自定义段落组件测量信息。
  *
  * @since 12
-*/
+ */
 void OH_ArkUI_CustomSpanMeasureInfo_Dispose(ArkUI_CustomSpanMeasureInfo* info);
 
 /**
@@ -3653,7 +3639,7 @@ void OH_ArkUI_CustomSpanMeasureInfo_Dispose(ArkUI_CustomSpanMeasureInfo* info);
  * @param info  自定义段落组件测量信息指针。
  * @return 字体大小。若函数参数异常，返回-1.0f。
  * @since 12
-*/
+ */
 float OH_ArkUI_CustomSpanMeasureInfo_GetFontSize(ArkUI_CustomSpanMeasureInfo* info);
 
 /**
@@ -3661,14 +3647,14 @@ float OH_ArkUI_CustomSpanMeasureInfo_GetFontSize(ArkUI_CustomSpanMeasureInfo* in
  *
  * @return CustomSpanMetrics实例。
  * @since 12
-*/
+ */
 ArkUI_CustomSpanMetrics* OH_ArkUI_CustomSpanMetrics_Create();
 
 /**
  * @brief 销毁自定义段落组件度量信息。
  *
  * @since 12
-*/
+ */
 void OH_ArkUI_CustomSpanMetrics_Dispose(ArkUI_CustomSpanMetrics* metrics);
 
 /**
@@ -3680,7 +3666,7 @@ void OH_ArkUI_CustomSpanMetrics_Dispose(ArkUI_CustomSpanMetrics* metrics);
  *         {@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
  *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_CustomSpanMetrics_SetWidth(ArkUI_CustomSpanMetrics* metrics, float width);
 
 /**
@@ -3692,7 +3678,7 @@ int32_t OH_ArkUI_CustomSpanMetrics_SetWidth(ArkUI_CustomSpanMetrics* metrics, fl
  *         {@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
  *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
  * @since 12
-*/
+ */
 int32_t OH_ArkUI_CustomSpanMetrics_SetHeight(ArkUI_CustomSpanMetrics* metrics, float height);
 
 /**
@@ -3700,14 +3686,14 @@ int32_t OH_ArkUI_CustomSpanMetrics_SetHeight(ArkUI_CustomSpanMetrics* metrics, f
  *
  * @return CustomSpanDrawInfo实例。
  * @since 12
-*/
+ */
 ArkUI_CustomSpanDrawInfo* OH_ArkUI_CustomSpanDrawInfo_Create();
 
 /**
  * @brief 销毁自定义段落组件绘制信息。
  *
  * @since 12
-*/
+ */
 void OH_ArkUI_CustomSpanDrawInfo_Dispose(ArkUI_CustomSpanDrawInfo* info);
 
 /**
@@ -3716,7 +3702,7 @@ void OH_ArkUI_CustomSpanDrawInfo_Dispose(ArkUI_CustomSpanDrawInfo* info);
  * @param info  自定义段落组件绘制信息指针。
  * @return x轴偏移值。若函数参数异常，返回0.0f。
  * @since 12
-*/
+ */
 float OH_ArkUI_CustomSpanDrawInfo_GetXOffset(ArkUI_CustomSpanDrawInfo* info);
 
 /**
@@ -3725,7 +3711,7 @@ float OH_ArkUI_CustomSpanDrawInfo_GetXOffset(ArkUI_CustomSpanDrawInfo* info);
  * @param info  自定义段落组件绘制信息指针。
  * @return 上边距值。若函数参数异常，返回0.0f。
  * @since 12
-*/
+ */
 float OH_ArkUI_CustomSpanDrawInfo_GetLineTop(ArkUI_CustomSpanDrawInfo* info);
 
 /**
@@ -3734,7 +3720,7 @@ float OH_ArkUI_CustomSpanDrawInfo_GetLineTop(ArkUI_CustomSpanDrawInfo* info);
  * @param info  自定义段落组件绘制信息指针。
  * @return 下边距值。若函数参数异常，返回0.0f。
  * @since 12
-*/
+ */
 float OH_ArkUI_CustomSpanDrawInfo_GetLineBottom(ArkUI_CustomSpanDrawInfo* info);
 
 /**
@@ -3743,7 +3729,7 @@ float OH_ArkUI_CustomSpanDrawInfo_GetLineBottom(ArkUI_CustomSpanDrawInfo* info);
  * @param info  自定义段落组件绘制信息指针。
  * @return 基线偏移量值。若函数参数异常，返回0.0f。
  * @since 12
-*/
+ */
 float OH_ArkUI_CustomSpanDrawInfo_GetBaseline(ArkUI_CustomSpanDrawInfo* info);
 #ifdef __cplusplus
 };

@@ -22,18 +22,18 @@
 namespace DistributedDB {
 class MultiVerSyncEngine final : public SyncEngine {
 public:
-    MultiVerSyncEngine() {};
+  MultiVerSyncEngine(){};
 
-    DISABLE_COPY_ASSIGN_MOVE(MultiVerSyncEngine);
+  DISABLE_COPY_ASSIGN_MOVE(MultiVerSyncEngine);
 
 protected:
-    ~MultiVerSyncEngine() override {};
+  ~MultiVerSyncEngine() override{};
 
-    // Create a context
-    ISyncTaskContext *CreateSyncTaskContext() override;
+  // Create a context
+  ISyncTaskContext *CreateSyncTaskContext() override;
 
 private:
-    DECLARE_OBJECT_TAG(MultiVerSyncEngine);
+  DECLARE_OBJECT_TAG(MultiVerSyncEngine);
 };
 } // namespace DistributedDB
 

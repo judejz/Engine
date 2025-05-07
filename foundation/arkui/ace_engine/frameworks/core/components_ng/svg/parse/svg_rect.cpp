@@ -49,12 +49,12 @@ RSRecordingPath SvgRect::AsPath(const Size& viewPort) const
         }
     }
 #ifndef USE_ROSEN_DRAWING
-    SkRRect roundRect = SkRRect::MakeRectXY(
-        SkRect::MakeXYWH(ConvertDimensionToPx(rectAttr_.x, viewPort, SvgLengthType::HORIZONTAL),
-            ConvertDimensionToPx(rectAttr_.y, viewPort, SvgLengthType::VERTICAL),
-            ConvertDimensionToPx(rectAttr_.width, viewPort, SvgLengthType::HORIZONTAL),
-            ConvertDimensionToPx(rectAttr_.height, viewPort, SvgLengthType::VERTICAL)),
-        rx, ry);
+    SkRRect roundRect =
+        SkRRect::MakeRectXY(SkRect::MakeXYWH(ConvertDimensionToPx(rectAttr_.x, viewPort, SvgLengthType::HORIZONTAL),
+                                ConvertDimensionToPx(rectAttr_.y, viewPort, SvgLengthType::VERTICAL),
+                                ConvertDimensionToPx(rectAttr_.width, viewPort, SvgLengthType::HORIZONTAL),
+                                ConvertDimensionToPx(rectAttr_.height, viewPort, SvgLengthType::VERTICAL)),
+            rx, ry);
     SkPath path;
     path.addRRect(roundRect);
 #else
@@ -72,30 +72,18 @@ RSRecordingPath SvgRect::AsPath(const Size& viewPort) const
 bool SvgRect::ParseAndSetSpecializedAttr(const std::string& name, const std::string& value)
 {
     static const LinearMapNode<void (*)(const std::string&, SvgRectAttribute&)> attrs[] = {
-        { DOM_SVG_HEIGHT,
-            [](const std::string& val, SvgRectAttribute& attr) {
-                attr.height = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_RX,
-            [](const std::string& val, SvgRectAttribute& attr) {
-                attr.rx = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_RY,
-            [](const std::string& val, SvgRectAttribute& attr) {
-                attr.ry = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_WIDTH,
-            [](const std::string& val, SvgRectAttribute& attr) {
-                attr.width = SvgAttributesParser::ParseDimension(val);
-            } },
+        { DOM_SVG_HEIGHT, [](const std::string& val,
+                              SvgRectAttribute& attr) { attr.height = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_RX, [](const std::string& val,
+                          SvgRectAttribute& attr) { attr.rx = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_RY, [](const std::string& val,
+                          SvgRectAttribute& attr) { attr.ry = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_WIDTH, [](const std::string& val,
+                             SvgRectAttribute& attr) { attr.width = SvgAttributesParser::ParseDimension(val); } },
         { DOM_SVG_X,
-            [](const std::string& val, SvgRectAttribute& attr) {
-                attr.x = SvgAttributesParser::ParseDimension(val);
-            } },
+            [](const std::string& val, SvgRectAttribute& attr) { attr.x = SvgAttributesParser::ParseDimension(val); } },
         { DOM_SVG_Y,
-            [](const std::string& val, SvgRectAttribute& attr) {
-                attr.y = SvgAttributesParser::ParseDimension(val);
-            } },
+            [](const std::string& val, SvgRectAttribute& attr) { attr.y = SvgAttributesParser::ParseDimension(val); } },
     };
     auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), name.c_str());
     if (attrIter != -1) {

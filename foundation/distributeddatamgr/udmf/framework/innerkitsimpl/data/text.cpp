@@ -17,42 +17,32 @@
 
 namespace OHOS {
 namespace UDMF {
-Text::Text() : UnifiedRecord(TEXT)
-{
+Text::Text() : UnifiedRecord(TEXT) {}
+
+Text::Text(UDDetails &variantMap) : UnifiedRecord(TEXT) {
+  this->details_ = variantMap;
 }
 
-Text::Text(UDDetails &variantMap) : UnifiedRecord(TEXT)
-{
-    this->details_ = variantMap;
+Text::Text(UDType type, ValueType value) : UnifiedRecord(type, value) {
+  this->dataType_ = TEXT;
 }
 
-Text::Text(UDType type, ValueType value) : UnifiedRecord(type, value)
-{
-    this->dataType_ = TEXT;
+int64_t Text::GetSize() {
+  return UnifiedDataUtils::GetDetailsSize(this->details_);
 }
 
-int64_t Text::GetSize()
-{
-    return UnifiedDataUtils::GetDetailsSize(this->details_);
+void Text::SetDetails(UDDetails &variantMap) {
+  this->details_ = variantMap;
+  InitObject();
 }
 
-void Text::SetDetails(UDDetails &variantMap)
-{
-    this->details_ = variantMap;
-    InitObject();
-}
+UDDetails Text::GetDetails() const { return this->details_; }
 
-UDDetails Text::GetDetails() const
-{
-    return this->details_;
-}
-
-void Text::InitObject()
-{
-    if (std::holds_alternative<std::shared_ptr<Object>>(value_)) {
-        auto object = std::get<std::shared_ptr<Object>>(value_);
-        object->value_[DETAILS] = ObjectUtils::ConvertToObject(details_);
-    }
+void Text::InitObject() {
+  if (std::holds_alternative<std::shared_ptr<Object>>(value_)) {
+    auto object = std::get<std::shared_ptr<Object>>(value_);
+    object->value_[DETAILS] = ObjectUtils::ConvertToObject(details_);
+  }
 }
 } // namespace UDMF
 } // namespace OHOS

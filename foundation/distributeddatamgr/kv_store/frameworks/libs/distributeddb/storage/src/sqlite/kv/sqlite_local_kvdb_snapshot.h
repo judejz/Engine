@@ -19,31 +19,32 @@
 #ifndef OMIT_MULTI_VER
 #include <string>
 
-#include "macro_utils.h"
 #include "db_errno.h"
 #include "db_types.h"
 #include "ikvdb_snapshot.h"
+#include "macro_utils.h"
 #include "sqlite_local_kvdb_connection.h"
 
 namespace DistributedDB {
 class SQLiteLocalKvDBSnapshot : public IKvDBSnapshot {
 public:
-    explicit SQLiteLocalKvDBSnapshot(IKvDBConnection *connect);
-    ~SQLiteLocalKvDBSnapshot();
+  explicit SQLiteLocalKvDBSnapshot(IKvDBConnection *connect);
+  ~SQLiteLocalKvDBSnapshot();
 
-    // Delete the copy and assign constructors
-    DISABLE_COPY_ASSIGN_MOVE(SQLiteLocalKvDBSnapshot);
+  // Delete the copy and assign constructors
+  DISABLE_COPY_ASSIGN_MOVE(SQLiteLocalKvDBSnapshot);
 
-    // Get the value of the key
-    int Get(const Key &key, Value &value) const override;
+  // Get the value of the key
+  int Get(const Key &key, Value &value) const override;
 
-    // Get the entries of the key set
-    int GetEntries(const Key &keyPrefix, std::vector<Entry> &entries) const override;
+  // Get the entries of the key set
+  int GetEntries(const Key &keyPrefix,
+                 std::vector<Entry> &entries) const override;
 
-    void Close();
+  void Close();
 
 private:
-    IKvDBConnection *connect_;
+  IKvDBConnection *connect_;
 };
 } // namespace DistributedDB
 #endif // OMIT_MULTI_VER

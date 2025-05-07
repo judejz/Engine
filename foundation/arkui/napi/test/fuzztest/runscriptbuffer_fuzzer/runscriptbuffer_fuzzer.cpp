@@ -14,13 +14,13 @@
  */
 
 #include "runscriptbuffer_fuzzer.h"
+
 #include "native_engine/impl/ark/ark_native_engine.h"
 #include "securec.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 using panda::RuntimeOption;
-
 
 #define MAXBYTELEN sizeof(uint32_t)
 
@@ -55,37 +55,38 @@ public:
             vm_ = nullptr;
         }
     }
+
 private:
-    EcmaVM* vm_ {nullptr};
-    ArkNativeEngine* arkNativeEngine_ {nullptr};
+    EcmaVM* vm_ { nullptr };
+    ArkNativeEngine* arkNativeEngine_ { nullptr };
 };
 
 static Engine g_nativeEngine;
 
 namespace OHOS {
-    void RunScriptBufferFuzzTest(const uint8_t* data, size_t size)
-    {
-        const std::string path = "test.abc";
-        if (size <= 0) {
-            return;
-        }
-        double input = 0;
-        if (size > MAXBYTELEN) {
-            size = MAXBYTELEN;
-        }
-        if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-            std::cout << "memcpy_s failed!" << std::endl;
-            UNREACHABLE();
-        }
-
-        std::vector<uint8_t> vec(size, *data);
-        g_nativeEngine.RunScriptBuffer(path.c_str(), vec, true);
-        g_nativeEngine.RunScriptBuffer(path.c_str(), vec, false);
-        uint8_t* buffer = const_cast<uint8_t*>(data);
-        g_nativeEngine.RunScriptBuffer(path, buffer, size, true);
-        g_nativeEngine.RunScriptBuffer(path, buffer, size, false);
+void RunScriptBufferFuzzTest(const uint8_t* data, size_t size)
+{
+    const std::string path = "test.abc";
+    if (size <= 0) {
+        return;
     }
+    double input = 0;
+    if (size > MAXBYTELEN) {
+        size = MAXBYTELEN;
+    }
+    if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+        std::cout << "memcpy_s failed!" << std::endl;
+        UNREACHABLE();
+    }
+
+    std::vector<uint8_t> vec(size, *data);
+    g_nativeEngine.RunScriptBuffer(path.c_str(), vec, true);
+    g_nativeEngine.RunScriptBuffer(path.c_str(), vec, false);
+    uint8_t* buffer = const_cast<uint8_t*>(data);
+    g_nativeEngine.RunScriptBuffer(path, buffer, size, true);
+    g_nativeEngine.RunScriptBuffer(path, buffer, size, false);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

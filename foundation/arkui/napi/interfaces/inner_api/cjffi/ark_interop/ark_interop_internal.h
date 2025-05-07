@@ -44,6 +44,7 @@ panda::JSValueRef* ARKTSInner_Escape(ARKTS_Env env, ARKTS_Scope scope, ARKTS_Val
 
 #ifdef __OHOS__
 #include <memory>
+
 #include "event_handler.h"
 
 using ARKTS_Loop = std::shared_ptr<OHOS::AppExecFwk::EventHandler>;
@@ -100,20 +101,20 @@ ARKTS_INLINE ARKTS_Result ARKTS_ToResult(panda::EcmaVM* vm, ARKTS_Value value)
 }
 
 #define NATIVE_ERROR(msg) ARKTSInner_ReportNativeError("[%s]: %s", __FUNCTION__, msg)
-#define ARKTS_ASSERT(condition, error, ret)                                            \
-    if (!(condition)) {                                                   \
-        NATIVE_ERROR(error);                                                        \
-        return ret;                                                                 \
+#define ARKTS_ASSERT(condition, error, ret) \
+    if (!(condition)) {                     \
+        NATIVE_ERROR(error);                \
+        return ret;                         \
     }
 #define ARKTS_ASSERT_P(condition, error) ARKTS_ASSERT(condition, error, nullptr)
 #define ARKTS_ASSERT_F(condition, error) ARKTS_ASSERT(condition, error, false)
 #define ARKTS_ASSERT_I(condition, error) ARKTS_ASSERT(condition, error, 0)
-#define ARKTS_ASSERT_V(condition, error) ARKTS_ASSERT(condition, error,)
+#define ARKTS_ASSERT_V(condition, error) ARKTS_ASSERT(condition, error, )
 
 #ifdef DEBUG_JS
-#define ARKTS_CHECK(condition, ret)                                                    \
-    if (UNLIKELY(!(condition))) {                                                   \
-        return ret;                                                                 \
+#define ARKTS_CHECK(condition, ret) \
+    if (UNLIKELY(!(condition))) {   \
+        return ret;                 \
     }
 #else
 #define ARKTS_CHECK(condition, ret) condition

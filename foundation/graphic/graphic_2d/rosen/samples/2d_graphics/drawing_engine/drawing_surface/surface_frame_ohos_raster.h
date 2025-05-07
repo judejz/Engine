@@ -17,9 +17,10 @@
 #define SURFACE_FRAME_OHOS_RASTER_H
 
 #include <surface.h>
-#include "surface_type.h"
+
 #include "surface_frame.h"
 #include "surface_frame_ohos.h"
+#include "surface_type.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -35,6 +36,7 @@ public:
     {
         return buffer_;
     }
+
 private:
     sptr<SurfaceBuffer> buffer_;
     BufferRequestConfig requestConfig_ = {

@@ -16,11 +16,11 @@
 #ifndef FOUNDATION_ACE_NAPI_NATIVE_ENGINE_NATIVE_SAFE_ASYNC_WORK_H
 #define FOUNDATION_ACE_NAPI_NATIVE_ENGINE_NATIVE_SAFE_ASYNC_WORK_H
 
-#include "native_value.h"
-
 #include <mutex>
 #include <queue>
 #include <uv.h>
+
+#include "native_value.h"
 #ifdef LINUX_PLATFORM
 #include <condition_variable>
 #endif
@@ -29,7 +29,7 @@
 
 #if defined(ENABLE_EVENT_HANDLER)
 namespace OHOS::AppExecFwk {
-    class EventHandler;
+class EventHandler;
 }
 #endif
 
@@ -77,8 +77,8 @@ public:
     virtual bool Ref();
     virtual bool Unref();
     virtual void* GetContext();
-    virtual napi_status PostTask(void *data, int32_t priority, bool isTail);
-    virtual napi_status SendEvent(const std::function<void()> &cb, napi_event_priority priority);
+    virtual napi_status PostTask(void* data, int32_t priority, bool isTail);
+    virtual napi_status SendEvent(const std::function<void()>& cb, napi_event_priority priority);
 
 private:
     void ProcessAsyncHandle();

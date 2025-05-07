@@ -22,6 +22,10 @@
 #define protected public
 #define private public
 #include "test/mock/base/mock_task_executor.h"
+#include "test/mock/core/common/mock_container.h"
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "core/components/button/button_theme.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/ui_node.h"
@@ -33,9 +37,6 @@
 #include "core/components_ng/pattern/navigation/title_bar_pattern.h"
 #include "core/components_ng/pattern/scroll/scroll_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "test/mock/core/common/mock_theme_manager.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
-#include "test/mock/core/common/mock_container.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -874,8 +875,8 @@ HWTEST_F(NavigationTestNg, NavigationModelNG0025, TestSize.Level1)
     navBar->titleBarNode_ = titleBarNode;
     navBarPattern->OnWindowSizeChanged(20, 20, WindowSizeChangeReason::RESIZE);
     auto menu = FrameNode::CreateFrameNode("menu", 302, AceType::MakeRefPtr<ButtonPattern>());
-    auto barItem = BarItemNode::GetOrCreateBarItemNode(
-        V2::BAR_ITEM_ETS_TAG, 303, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto barItem =
+        BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, 303, []() { return AceType::MakeRefPtr<Pattern>(); });
     menu->children_.push_back(barItem);
     titleBarNode->menu_ = menu;
     barItem->isMoreItemNode_ = true;
@@ -923,7 +924,7 @@ HWTEST_F(NavigationTestNg, NavigationStackTest001, TestSize.Level1)
     /**
      * @tc.steps: step3. replace pageA
      */
-        nodeId = viewStack->ClaimNodeId();
+    nodeId = viewStack->ClaimNodeId();
     auto replaceNode = NavDestinationGroupNode::GetOrCreateGroupNode(
         V2::NAVDESTINATION_VIEW_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     stack->Pop();
@@ -1204,9 +1205,7 @@ HWTEST_F(NavigationTestNg, NavDestinationDialogTest001, TestSize.Level1)
      * @tc.expected: page A is invisible, pageB is invisible, navBar is invisible, pageC is visible
      */
     auto navDestinationC = NavDestinationGroupNode::GetOrCreateGroupNode(V2::NAVDESTINATION_VIEW_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() {
-            return AceType::MakeRefPtr<NavDestinationPattern>();
-        });
+        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     auto layoutPropertyC = AceType::DynamicCast<NavDestinationLayoutProperty>(navDestinationC->GetLayoutProperty());
     EXPECT_NE(layoutPropertyC, nullptr);
     layoutPropertyC->UpdateHideTitleBar(true);
@@ -1230,7 +1229,7 @@ HWTEST_F(NavigationTestNg, NavDestinationDialogTest003, TestSize.Level1)
 {
     /**
      * @tc.steps: step1.create navigation stack
-    */
+     */
     NavigationModelNG navigationModel;
     navigationModel.Create();
     auto navigationStack = AceType::MakeRefPtr<MockNavigationStack>();
@@ -1243,7 +1242,7 @@ HWTEST_F(NavigationTestNg, NavDestinationDialogTest003, TestSize.Level1)
 
     /**
      * @tc.steps: step2. push standard page C
-    */
+     */
     auto navDestinationC = NavDestinationGroupNode::GetOrCreateGroupNode(V2::NAVDESTINATION_VIEW_ETS_TAG,
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     navigationStack->Add("C", navDestinationC);
@@ -1313,9 +1312,7 @@ HWTEST_F(NavigationTestNg, NavigationNewStackTest001, TestSize.Level1)
      */
     NavigationModelNG navigationModel;
     navigationModel.Create();
-    auto stackCreator = []() -> RefPtr<MockNavigationStack> {
-        return AceType::MakeRefPtr<MockNavigationStack>();
-    };
+    auto stackCreator = []() -> RefPtr<MockNavigationStack> { return AceType::MakeRefPtr<MockNavigationStack>(); };
     auto stackUpdater = [&navigationModel](RefPtr<NG::NavigationStack> stack) {
         navigationModel.SetNavigationStackProvided(false);
         auto mockStack = AceType::DynamicCast<MockNavigationStack>(stack);
@@ -1401,14 +1398,12 @@ HWTEST_F(NavigationTestNg, NestedNavigationTest001, TestSize.Level1)
     NavigationModelNG navigationModel;
     navigationModel.Create();
     navigationModel.SetNavigationStackWithCreatorAndUpdater(
-        [&outerStack]() -> RefPtr<MockNavigationStack> {
-            return outerStack;
-        }, [](RefPtr<NG::NavigationStack> stack) {
+        [&outerStack]() -> RefPtr<MockNavigationStack> { return outerStack; },
+        [](RefPtr<NG::NavigationStack> stack) {
             auto mockStack = AceType::DynamicCast<MockNavigationStack>(stack);
             ASSERT_NE(mockStack, nullptr);
         });
-    auto groupNode = AceType::DynamicCast<NavigationGroupNode>(
-            ViewStackProcessor::GetInstance()->GetMainElementNode());
+    auto groupNode = AceType::DynamicCast<NavigationGroupNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
     ASSERT_NE(groupNode, nullptr);
     groupNode->AttachToMainTree(true, AceType::RawPtr(context));
 
@@ -1417,9 +1412,8 @@ HWTEST_F(NavigationTestNg, NestedNavigationTest001, TestSize.Level1)
      */
     navigationModel.Create();
     navigationModel.SetNavigationStackWithCreatorAndUpdater(
-        [&innerStack]() -> RefPtr<MockNavigationStack> {
-            return innerStack;
-        }, [](RefPtr<NG::NavigationStack> stack) {
+        [&innerStack]() -> RefPtr<MockNavigationStack> { return innerStack; },
+        [](RefPtr<NG::NavigationStack> stack) {
             auto mockStack = AceType::DynamicCast<MockNavigationStack>(stack);
             ASSERT_NE(mockStack, nullptr);
         });
@@ -1443,9 +1437,7 @@ HWTEST_F(NavigationTestNg, NavigationInterceptionTest001, TestSize.Level1)
      */
     NavigationModelNG navigationModel;
     navigationModel.Create();
-    auto stackCreator = []() -> RefPtr<MockNavigationStack> {
-        return AceType::MakeRefPtr<MockNavigationStack>();
-    };
+    auto stackCreator = []() -> RefPtr<MockNavigationStack> { return AceType::MakeRefPtr<MockNavigationStack>(); };
     auto stackUpdater = [&navigationModel](RefPtr<NG::NavigationStack> stack) {
         navigationModel.SetNavigationStackProvided(false);
         auto mockStack = AceType::DynamicCast<MockNavigationStack>(stack);
@@ -1456,40 +1448,41 @@ HWTEST_F(NavigationTestNg, NavigationInterceptionTest001, TestSize.Level1)
     /**
      * @tc.steps: step2.set navigation before and after interception during destination transition
      */
-    auto navigationNode = AceType::DynamicCast<NavigationGroupNode>(
-            ViewStackProcessor::GetInstance()->GetMainElementNode());
+    auto navigationNode =
+        AceType::DynamicCast<NavigationGroupNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
     auto navigationPattern = AceType::DynamicCast<NavigationPattern>(navigationNode->GetPattern());
     EXPECT_NE(navigationPattern, nullptr);
     auto mockStack = AceType::DynamicCast<MockNavigationStack>(navigationPattern->GetNavigationStack());
     EXPECT_NE(mockStack, nullptr);
-    mockStack->SetInterceptionBeforeCallback([stack = WeakPtr<MockNavigationStack>(mockStack)]
-        (const RefPtr<NavDestinationContext>& from,
-        const RefPtr<NavDestinationContext>& to, NavigationOperation operation, bool isAnimated) {
-        ASSERT_EQ(from, nullptr);
-        ASSERT_NE(to, nullptr);
-        auto info = to->GetNavPathInfo();
-        ASSERT_NE(info, nullptr);
-        ASSERT_EQ(info->GetName(), "A");
-        ASSERT_EQ(operation, NavigationOperation::PUSH);
-        ASSERT_EQ(isAnimated, true);
-        auto navigationStack = stack.Upgrade();
-        ASSERT_NE(navigationStack, nullptr);
-        navigationStack->Remove();
-        RefPtr<FrameNode> frameNode = NavigationTestNg::CreateDestination("B");
-        navigationStack->Add("B", frameNode);
-        navigationStack->UpdateReplaceValue(true);
-        navigationStack->UpdateAnimatedValue(true);
-    });
+    mockStack->SetInterceptionBeforeCallback(
+        [stack = WeakPtr<MockNavigationStack>(mockStack)](const RefPtr<NavDestinationContext>& from,
+            const RefPtr<NavDestinationContext>& to, NavigationOperation operation, bool isAnimated) {
+            ASSERT_EQ(from, nullptr);
+            ASSERT_NE(to, nullptr);
+            auto info = to->GetNavPathInfo();
+            ASSERT_NE(info, nullptr);
+            ASSERT_EQ(info->GetName(), "A");
+            ASSERT_EQ(operation, NavigationOperation::PUSH);
+            ASSERT_EQ(isAnimated, true);
+            auto navigationStack = stack.Upgrade();
+            ASSERT_NE(navigationStack, nullptr);
+            navigationStack->Remove();
+            RefPtr<FrameNode> frameNode = NavigationTestNg::CreateDestination("B");
+            navigationStack->Add("B", frameNode);
+            navigationStack->UpdateReplaceValue(true);
+            navigationStack->UpdateAnimatedValue(true);
+        });
 
-    mockStack->SetInterceptionAfterCallback([](const RefPtr<NavDestinationContext>& from,
-        const RefPtr<NavDestinationContext>& to, NavigationOperation operation, bool isAnimated) {
-        EXPECT_EQ(from, nullptr);
-        EXPECT_NE(to, nullptr);
-        auto info = to->GetNavPathInfo();
-        ASSERT_NE(info->GetName(), "B");
-        ASSERT_EQ(operation, NavigationOperation::REPLACE);
-        ASSERT_EQ(isAnimated, false);
-    });
+    mockStack->SetInterceptionAfterCallback(
+        [](const RefPtr<NavDestinationContext>& from, const RefPtr<NavDestinationContext>& to,
+            NavigationOperation operation, bool isAnimated) {
+            EXPECT_EQ(from, nullptr);
+            EXPECT_NE(to, nullptr);
+            auto info = to->GetNavPathInfo();
+            ASSERT_NE(info->GetName(), "B");
+            ASSERT_EQ(operation, NavigationOperation::REPLACE);
+            ASSERT_EQ(isAnimated, false);
+        });
 
     /**
      * @tc.steps: step3. sync navigation stack
@@ -1513,9 +1506,7 @@ HWTEST_F(NavigationTestNg, NavigationInterceptionTest002, TestSize.Level1)
      */
     NavigationModelNG navigationModel;
     navigationModel.Create();
-    auto stackCreator = []() -> RefPtr<MockNavigationStack> {
-        return AceType::MakeRefPtr<MockNavigationStack>();
-    };
+    auto stackCreator = []() -> RefPtr<MockNavigationStack> { return AceType::MakeRefPtr<MockNavigationStack>(); };
     auto stackUpdater = [&navigationModel](RefPtr<NG::NavigationStack> stack) {
         navigationModel.SetNavigationStackProvided(false);
         auto mockStack = AceType::DynamicCast<MockNavigationStack>(stack);
@@ -1526,8 +1517,8 @@ HWTEST_F(NavigationTestNg, NavigationInterceptionTest002, TestSize.Level1)
     /**
      * @tc.steps: step2. push A to navigation stack
      */
-    auto navigationNode = AceType::DynamicCast<NavigationGroupNode>(
-            ViewStackProcessor::GetInstance()->GetMainElementNode());
+    auto navigationNode =
+        AceType::DynamicCast<NavigationGroupNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
     auto navigationPattern = AceType::DynamicCast<NavigationPattern>(navigationNode->GetPattern());
     EXPECT_NE(navigationPattern, nullptr);
     auto mockStack = AceType::DynamicCast<MockNavigationStack>(navigationPattern->GetNavigationStack());
@@ -1540,35 +1531,36 @@ HWTEST_F(NavigationTestNg, NavigationInterceptionTest002, TestSize.Level1)
     /**
      * @tc.steps: step2.set navigation before and after interception during destination transition
      */
-    mockStack->SetInterceptionBeforeCallback([stack = WeakPtr<NavigationStack>(mockStack)](
-        const RefPtr<NavDestinationContext>& from,
-        const RefPtr<NavDestinationContext>& to, NavigationOperation operation, bool isAnimated) {
-        ASSERT_EQ(to, nullptr);
-        ASSERT_NE(from, nullptr);
-        auto info = from->GetNavPathInfo();
-        ASSERT_EQ(info->name_, "A");
-        ASSERT_EQ(operation, NavigationOperation::POP);
-        ASSERT_EQ(isAnimated, true);
-        auto navigationStack = stack.Upgrade();
-        ASSERT_NE(navigationStack, nullptr);
-        auto frameNode = NavigationTestNg::CreateDestination("B");
-        ASSERT_NE(frameNode, nullptr);
-        navigationStack->Add("B", frameNode);
-    });
+    mockStack->SetInterceptionBeforeCallback(
+        [stack = WeakPtr<NavigationStack>(mockStack)](const RefPtr<NavDestinationContext>& from,
+            const RefPtr<NavDestinationContext>& to, NavigationOperation operation, bool isAnimated) {
+            ASSERT_EQ(to, nullptr);
+            ASSERT_NE(from, nullptr);
+            auto info = from->GetNavPathInfo();
+            ASSERT_EQ(info->name_, "A");
+            ASSERT_EQ(operation, NavigationOperation::POP);
+            ASSERT_EQ(isAnimated, true);
+            auto navigationStack = stack.Upgrade();
+            ASSERT_NE(navigationStack, nullptr);
+            auto frameNode = NavigationTestNg::CreateDestination("B");
+            ASSERT_NE(frameNode, nullptr);
+            navigationStack->Add("B", frameNode);
+        });
 
-    mockStack->SetInterceptionAfterCallback([](const RefPtr<NavDestinationContext>& from,
-        const RefPtr<NavDestinationContext>& to, NavigationOperation operation, bool isAnimated) {
-        EXPECT_NE(from, nullptr);
-        EXPECT_NE(to, nullptr);
-        auto fromInfo = from->GetNavPathInfo();
-        ASSERT_NE(fromInfo, nullptr);
-        ASSERT_EQ(fromInfo->GetName(), "A");
-        auto toInfo = to->GetNavPathInfo();
-        ASSERT_NE(toInfo, nullptr);
-        ASSERT_EQ(toInfo->name_, "A");
-        ASSERT_EQ(operation, NavigationOperation::PUSH);
-        ASSERT_EQ(isAnimated, false);
-    });
+    mockStack->SetInterceptionAfterCallback(
+        [](const RefPtr<NavDestinationContext>& from, const RefPtr<NavDestinationContext>& to,
+            NavigationOperation operation, bool isAnimated) {
+            EXPECT_NE(from, nullptr);
+            EXPECT_NE(to, nullptr);
+            auto fromInfo = from->GetNavPathInfo();
+            ASSERT_NE(fromInfo, nullptr);
+            ASSERT_EQ(fromInfo->GetName(), "A");
+            auto toInfo = to->GetNavPathInfo();
+            ASSERT_NE(toInfo, nullptr);
+            ASSERT_EQ(toInfo->name_, "A");
+            ASSERT_EQ(operation, NavigationOperation::PUSH);
+            ASSERT_EQ(isAnimated, false);
+        });
 
     /**
      * @tc.steps: step3. sync navigation stack
@@ -1591,9 +1583,7 @@ HWTEST_F(NavigationTestNg, NavigationInterceptionTest003, TestSize.Level1)
      */
     NavigationModelNG navigationModel;
     navigationModel.Create();
-    auto stackCreator = []() -> RefPtr<MockNavigationStack> {
-        return AceType::MakeRefPtr<MockNavigationStack>();
-    };
+    auto stackCreator = []() -> RefPtr<MockNavigationStack> { return AceType::MakeRefPtr<MockNavigationStack>(); };
     auto stackUpdater = [&navigationModel](RefPtr<NG::NavigationStack> stack) {
         navigationModel.SetNavigationStackProvided(false);
         auto mockStack = AceType::DynamicCast<MockNavigationStack>(stack);
@@ -1604,8 +1594,8 @@ HWTEST_F(NavigationTestNg, NavigationInterceptionTest003, TestSize.Level1)
     /**
      * @tc.steps: step2. push A to navigation stack
      */
-    auto navigationNode = AceType::DynamicCast<NavigationGroupNode>(
-            ViewStackProcessor::GetInstance()->GetMainElementNode());
+    auto navigationNode =
+        AceType::DynamicCast<NavigationGroupNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
     auto navigationPattern = AceType::DynamicCast<NavigationPattern>(navigationNode->GetPattern());
     EXPECT_NE(navigationPattern, nullptr);
     auto mockStack = AceType::DynamicCast<MockNavigationStack>(navigationPattern->GetNavigationStack());
@@ -1617,25 +1607,27 @@ HWTEST_F(NavigationTestNg, NavigationInterceptionTest003, TestSize.Level1)
     /**
      * @tc.steps: step2.set navigation before and after interception during destination transition
      */
-    mockStack->SetInterceptionBeforeCallback([](const RefPtr<NavDestinationContext>& from,
-        const RefPtr<NavDestinationContext>& to, NavigationOperation operation, bool isAnimated) {
-        ASSERT_EQ(to, nullptr);
-        ASSERT_NE(from, nullptr);
-        auto info = from->GetNavPathInfo();
-        ASSERT_EQ(info->name_, "A");
-        ASSERT_EQ(operation, NavigationOperation::REPLACE);
-        ASSERT_EQ(isAnimated, true);
-    });
+    mockStack->SetInterceptionBeforeCallback(
+        [](const RefPtr<NavDestinationContext>& from, const RefPtr<NavDestinationContext>& to,
+            NavigationOperation operation, bool isAnimated) {
+            ASSERT_EQ(to, nullptr);
+            ASSERT_NE(from, nullptr);
+            auto info = from->GetNavPathInfo();
+            ASSERT_EQ(info->name_, "A");
+            ASSERT_EQ(operation, NavigationOperation::REPLACE);
+            ASSERT_EQ(isAnimated, true);
+        });
 
-    mockStack->SetInterceptionAfterCallback([](const RefPtr<NavDestinationContext>& from,
-        const RefPtr<NavDestinationContext>& to, NavigationOperation operation, bool isAnimated) {
-        ASSERT_EQ(to, nullptr);
-        ASSERT_NE(from, nullptr);
-        auto info = from->GetNavPathInfo();
-        ASSERT_EQ(info->name_, "A");
-        ASSERT_EQ(operation, NavigationOperation::REPLACE);
-        ASSERT_EQ(isAnimated, true);
-    });
+    mockStack->SetInterceptionAfterCallback(
+        [](const RefPtr<NavDestinationContext>& from, const RefPtr<NavDestinationContext>& to,
+            NavigationOperation operation, bool isAnimated) {
+            ASSERT_EQ(to, nullptr);
+            ASSERT_NE(from, nullptr);
+            auto info = from->GetNavPathInfo();
+            ASSERT_EQ(info->name_, "A");
+            ASSERT_EQ(operation, NavigationOperation::REPLACE);
+            ASSERT_EQ(isAnimated, true);
+        });
 
     /**
      * @tc.steps: step3. sync navigation stack.
@@ -1657,9 +1649,7 @@ HWTEST_F(NavigationTestNg, NavigationInterceptionTest004, TestSize.Level1)
      */
     NavigationModelNG navigationModel;
     navigationModel.Create();
-    auto stackCreator = []() -> RefPtr<MockNavigationStack> {
-        return AceType::MakeRefPtr<MockNavigationStack>();
-    };
+    auto stackCreator = []() -> RefPtr<MockNavigationStack> { return AceType::MakeRefPtr<MockNavigationStack>(); };
     auto stackUpdater = [&navigationModel](RefPtr<NG::NavigationStack> stack) {
         navigationModel.SetNavigationStackProvided(false);
         auto mockStack = AceType::DynamicCast<MockNavigationStack>(stack);
@@ -1672,31 +1662,30 @@ HWTEST_F(NavigationTestNg, NavigationInterceptionTest004, TestSize.Level1)
      *            Remove top Destination during interception before callback.
      * @tc.expected: trigger before interception and not trigger after interception.
      */
-    auto navigationNode = AceType::DynamicCast<NavigationGroupNode>(
-            ViewStackProcessor::GetInstance()->GetMainElementNode());
+    auto navigationNode =
+        AceType::DynamicCast<NavigationGroupNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
     auto navigationPattern = AceType::DynamicCast<NavigationPattern>(navigationNode->GetPattern());
     EXPECT_NE(navigationPattern, nullptr);
     auto mockStack = AceType::DynamicCast<MockNavigationStack>(navigationPattern->GetNavigationStack());
     EXPECT_NE(mockStack, nullptr);
-    mockStack->SetInterceptionBeforeCallback([stack = WeakPtr<NavigationStack>(mockStack)]
-        (const RefPtr<NavDestinationContext>& from,
-        const RefPtr<NavDestinationContext>& to, NavigationOperation operation, bool isAnimated) {
-        ASSERT_EQ(to, nullptr);
-        ASSERT_NE(from, nullptr);
-        auto info = from->GetNavPathInfo();
-        ASSERT_EQ(info->name_, "A");
-        ASSERT_EQ(operation, NavigationOperation::REPLACE);
-        ASSERT_EQ(isAnimated, true);
-        auto navigationStack = stack.Upgrade();
-        EXPECT_NE(navigationStack, nullptr);
-        navigationStack->Remove();
-    });
+    mockStack->SetInterceptionBeforeCallback(
+        [stack = WeakPtr<NavigationStack>(mockStack)](const RefPtr<NavDestinationContext>& from,
+            const RefPtr<NavDestinationContext>& to, NavigationOperation operation, bool isAnimated) {
+            ASSERT_EQ(to, nullptr);
+            ASSERT_NE(from, nullptr);
+            auto info = from->GetNavPathInfo();
+            ASSERT_EQ(info->name_, "A");
+            ASSERT_EQ(operation, NavigationOperation::REPLACE);
+            ASSERT_EQ(isAnimated, true);
+            auto navigationStack = stack.Upgrade();
+            EXPECT_NE(navigationStack, nullptr);
+            navigationStack->Remove();
+        });
 
     uint32_t times = 0;
-    mockStack->SetInterceptionAfterCallback([time = &times](const RefPtr<NavDestinationContext>& from,
-        const RefPtr<NavDestinationContext>& to, NavigationOperation operation, bool isAnimated) {
-        (*time)++;
-    });
+    mockStack->SetInterceptionAfterCallback(
+        [time = &times](const RefPtr<NavDestinationContext>& from, const RefPtr<NavDestinationContext>& to,
+            NavigationOperation operation, bool isAnimated) { (*time)++; });
 
     /**
      * @tc.steps: step3. push destination A and sync navigation stack.

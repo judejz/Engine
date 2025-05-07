@@ -33,7 +33,10 @@
 #include "hgm_frame_rate_manager.h"
 #include "include/core/SkGraphics.h"
 #include "include/gpu/GrDirectContext.h"
+#include "info_collection/rs_gpu_dirty_region_collection.h"
+#include "luminance/rs_luminance_control.h"
 #include "mem_mgr_client.h"
+#include "metadata_helper.h"
 #include "render_frame_trace.h"
 #include "rs_frame_report.h"
 #include "rs_profiler.h"
@@ -49,12 +52,9 @@
 #include "common/rs_common_def.h"
 #include "common/rs_optional_trace.h"
 #include "drawable/rs_canvas_drawing_render_node_drawable.h"
-#include "info_collection/rs_gpu_dirty_region_collection.h"
-#include "luminance/rs_luminance_control.h"
 #include "memory/rs_memory_graphic.h"
 #include "memory/rs_memory_manager.h"
 #include "memory/rs_memory_track.h"
-#include "metadata_helper.h"
 #include "params/rs_surface_render_params.h"
 #include "pipeline/parallel_render/rs_sub_thread_manager.h"
 #include "pipeline/round_corner_display/rs_rcd_render_manager.h"
@@ -67,19 +67,19 @@
 #include "pipeline/rs_occlusion_config.h"
 #include "pipeline/rs_processor_factory.h"
 #include "pipeline/rs_render_engine.h"
+#include "pipeline/rs_render_node_gc.h"
 #include "pipeline/rs_render_service_visitor.h"
 #include "pipeline/rs_root_render_node.h"
 #include "pipeline/rs_surface_buffer_callback_manager.h"
 #include "pipeline/rs_surface_render_node.h"
 #include "pipeline/rs_task_dispatcher.h"
 #include "pipeline/rs_ui_capture_task_parallel.h"
+#include "pipeline/rs_uifirst_manager.h"
 #include "pipeline/rs_uni_render_engine.h"
 #include "pipeline/rs_uni_render_thread.h"
 #include "pipeline/rs_uni_render_util.h"
 #include "pipeline/rs_uni_render_visitor.h"
 #include "pipeline/rs_unmarshal_thread.h"
-#include "pipeline/rs_render_node_gc.h"
-#include "pipeline/rs_uifirst_manager.h"
 #include "pipeline/sk_resource_manager.h"
 #ifdef OHOS_BUILD_ENABLE_MAGICCURSOR
 #include "pipeline/pointer_render/rs_pointer_render_manager.h"
@@ -100,9 +100,9 @@
 #include "transaction/rs_transaction_proxy.h"
 
 #ifdef RS_ENABLE_GL
-#include "GLES3/gl3.h"
 #include "EGL/egl.h"
 #include "EGL/eglext.h"
+#include "GLES3/gl3.h"
 #endif
 
 #ifdef RS_ENABLE_PARALLEL_UPLOAD
@@ -125,9 +125,10 @@
 #include "chipset_vsync_impl.h"
 #endif
 #ifdef RES_SCHED_ENABLE
-#include "system_ability_definition.h"
-#include "if_system_ability_manager.h"
 #include <iservice_registry.h>
+
+#include "if_system_ability_manager.h"
+#include "system_ability_definition.h"
 #endif
 
 using namespace FRAME_TRACE;
@@ -178,14 +179,14 @@ constexpr const char* CAPTURE_WINDOW_NAME = "CapsuleWindow";
 constexpr const char* HIDE_NOTCH_STATUS = "persist.sys.graphic.hideNotch.status";
 constexpr const char* DEFAULT_SURFACE_NODE_NAME = "DefaultSurfaceNodeName";
 #ifdef RS_ENABLE_GL
-constexpr size_t DEFAULT_SKIA_CACHE_SIZE        = 96 * (1 << 20);
-constexpr int DEFAULT_SKIA_CACHE_COUNT          = 2 * (1 << 12);
+constexpr size_t DEFAULT_SKIA_CACHE_SIZE = 96 * (1 << 20);
+constexpr int DEFAULT_SKIA_CACHE_COUNT = 2 * (1 << 12);
 #endif
 #if (defined RS_ENABLE_GL) || (defined RS_ENABLE_VK)
 constexpr const char* MEM_GPU_TYPE = "gpu";
 #endif
 constexpr size_t MEMUNIT_RATE = 1024;
-constexpr size_t MAX_GPU_CONTEXT_CACHE_SIZE = 1024 * MEMUNIT_RATE * MEMUNIT_RATE;   // 1G
+constexpr size_t MAX_GPU_CONTEXT_CACHE_SIZE = 1024 * MEMUNIT_RATE * MEMUNIT_RATE; // 1G
 
 const std::map<int, int32_t> BLUR_CNT_TO_BLUR_CODE {
     { 1, 10021 },
@@ -202,8 +203,8 @@ bool Compare(const std::unique_ptr<RSTransactionData>& data1, const std::unique_
     return data1->GetIndex() < data2->GetIndex();
 }
 
-void InsertToEnd(std::vector<std::unique_ptr<RSTransactionData>>& source,
-    std::vector<std::unique_ptr<RSTransactionData>>& target)
+void InsertToEnd(
+    std::vector<std::unique_ptr<RSTransactionData>>& source, std::vector<std::unique_ptr<RSTransactionData>>& target)
 {
     target.insert(target.end(), std::make_move_iterator(source.begin()), std::make_move_iterator(source.end()));
     source.clear();
@@ -217,34 +218,31 @@ void PerfRequest(int32_t perfRequestCode, bool onOffTag)
 #endif
 }
 
-void DoScreenRcdTask(std::shared_ptr<RSProcessor>& processor, std::unique_ptr<RcdInfo>& rcdInfo,
-    const ScreenInfo& screenInfo)
+void DoScreenRcdTask(
+    std::shared_ptr<RSProcessor>& processor, std::unique_ptr<RcdInfo>& rcdInfo, const ScreenInfo& screenInfo)
 {
     if (screenInfo.state != ScreenState::HDI_OUTPUT_ENABLE) {
         RS_LOGD("DoScreenRcdTask is not at HDI_OUPUT mode");
         return;
     }
     if (RSSingleton<RoundCornerDisplay>::GetInstance().GetRcdEnable()) {
-        RSSingleton<RoundCornerDisplay>::GetInstance().RunHardwareTask(
-            [&processor, &rcdInfo]() {
-                auto hardInfo = RSSingleton<RoundCornerDisplay>::GetInstance().GetHardwareInfo();
-                rcdInfo->processInfo = {processor, hardInfo.topLayer, hardInfo.bottomLayer,
-                    hardInfo.resourceChanged};
-                RSRcdRenderManager::GetInstance().DoProcessRenderMainThreadTask(rcdInfo->processInfo);
-            }
-        );
+        RSSingleton<RoundCornerDisplay>::GetInstance().RunHardwareTask([&processor, &rcdInfo]() {
+            auto hardInfo = RSSingleton<RoundCornerDisplay>::GetInstance().GetHardwareInfo();
+            rcdInfo->processInfo = { processor, hardInfo.topLayer, hardInfo.bottomLayer, hardInfo.resourceChanged };
+            RSRcdRenderManager::GetInstance().DoProcessRenderMainThreadTask(rcdInfo->processInfo);
+        });
     }
 }
 std::string g_dumpStr = "";
 std::mutex g_dumpMutex;
 std::condition_variable g_dumpCond_;
-}
+} // namespace
 
 #if defined(ACCESSIBILITY_ENABLE)
 class AccessibilityObserver : public AccessibilityConfigObserver {
 public:
     AccessibilityObserver() = default;
-    void OnConfigChanged(const CONFIG_ID id, const ConfigValue &value) override
+    void OnConfigChanged(const CONFIG_ID id, const ConfigValue& value) override
     {
         RS_LOGI("RSMainThread AccessibilityObserver OnConfigChanged configId: %{public}d", id);
         ColorFilterMode mode = ColorFilterMode::COLOR_FILTER_END;
@@ -267,8 +265,8 @@ public:
             }
             RSBaseRenderEngine::SetColorFilterMode(mode);
         } else if (id == CONFIG_ID::CONFIG_INVERT_COLOR) {
-            mode = value.invertColor ? ColorFilterMode::INVERT_COLOR_ENABLE_MODE :
-                                        ColorFilterMode::INVERT_COLOR_DISABLE_MODE;
+            mode = value.invertColor ? ColorFilterMode::INVERT_COLOR_ENABLE_MODE
+                                     : ColorFilterMode::INVERT_COLOR_DISABLE_MODE;
             RSBaseRenderEngine::SetColorFilterMode(mode);
         } else if (id == CONFIG_ID::CONFIG_HIGH_CONTRAST_TEXT) {
             RSBaseRenderEngine::SetHighContrast(value.highContrastText);
@@ -324,8 +322,8 @@ RSMainThread* RSMainThread::Instance()
     return &instance;
 }
 
-RSMainThread::RSMainThread() : mainThreadId_(std::this_thread::get_id()),
-    rsParallelType_(RSSystemParameters::GetRsParallelType())
+RSMainThread::RSMainThread()
+    : mainThreadId_(std::this_thread::get_id()), rsParallelType_(RSSystemParameters::GetRsParallelType())
 {
     context_ = std::make_shared<RSContext>();
     context_->Initialize();
@@ -400,9 +398,7 @@ void RSMainThread::Init()
         SKResourceManager::Instance().ReleaseResource();
         // release node memory
         RSRenderNodeGC::Instance().ReleaseNodeMemory();
-        static std::function<void ()> task = []() -> void {
-            RSImageCache::Instance().ReleaseUniqueIdList();
-        };
+        static std::function<void()> task = []() -> void { RSImageCache::Instance().ReleaseUniqueIdList(); };
         RSBackgroundThread::Instance().PostTask(task);
 #ifdef RS_ENABLE_PARALLEL_UPLOAD
         RSUploadResourceThread::Instance().OnRenderEnd();
@@ -414,17 +410,17 @@ void RSMainThread::Init()
         RS_LOGI("DoComposition end time:%{public}" PRIu64, curTime_);
         RS_PROFILER_ON_FRAME_END();
     };
-    static std::function<void (std::shared_ptr<Drawing::Image> image)> holdDrawingImagefunc =
-        [] (std::shared_ptr<Drawing::Image> image) -> void {
-            if (image) {
-                SKResourceManager::Instance().HoldResource(image);
-            }
-        };
+    static std::function<void(std::shared_ptr<Drawing::Image> image)> holdDrawingImagefunc =
+        [](std::shared_ptr<Drawing::Image> image) -> void {
+        if (image) {
+            SKResourceManager::Instance().HoldResource(image);
+        }
+    };
     Drawing::DrawOpItem::SetBaseCallback(holdDrawingImagefunc);
-    static std::function<std::shared_ptr<Drawing::Typeface> (uint64_t)> customTypefaceQueryfunc =
-        [] (uint64_t globalUniqueId) -> std::shared_ptr<Drawing::Typeface> {
-            return RSTypefaceCache::Instance().GetDrawingTypefaceCache(globalUniqueId);
-        };
+    static std::function<std::shared_ptr<Drawing::Typeface>(uint64_t)> customTypefaceQueryfunc =
+        [](uint64_t globalUniqueId) -> std::shared_ptr<Drawing::Typeface> {
+        return RSTypefaceCache::Instance().GetDrawingTypefaceCache(globalUniqueId);
+    };
     Drawing::DrawOpItem::SetTypefaceQueryCallBack(customTypefaceQueryfunc);
 
     isUniRender_ = RSUniRenderJudgement::IsUniRender();
@@ -470,7 +466,7 @@ void RSMainThread::Init()
         RS_LOGW("Add watchdog thread failed");
     }
     auto PostTaskProxy = [](RSTaskMessage::RSTask task, const std::string& name, int64_t delayTime,
-        AppExecFwk::EventQueue::Priority priority) {
+                             AppExecFwk::EventQueue::Priority priority) {
         RSMainThread::Instance()->PostTask(task, name, delayTime, priority);
     };
     RSRenderNodeGC::Instance().SetMainTask(PostTaskProxy);
@@ -494,11 +490,11 @@ void RSMainThread::Init()
     if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
         int cacheLimitsTimes = 3;
 #ifdef NEW_RENDER_CONTEXT
-        auto gpuContext = isUniRender_? uniRenderEngine_->GetDrawingContext()->GetDrawingContext() :
-            renderEngine_->GetDrawingContext()->GetDrawingContext();
+        auto gpuContext = isUniRender_ ? uniRenderEngine_->GetDrawingContext()->GetDrawingContext()
+                                       : renderEngine_->GetDrawingContext()->GetDrawingContext();
 #else
-        auto gpuContext = isUniRender_? GetRenderEngine()->GetRenderContext()->GetDrGPUContext() :
-            renderEngine_->GetRenderContext()->GetDrGPUContext();
+        auto gpuContext = isUniRender_ ? GetRenderEngine()->GetRenderContext()->GetDrGPUContext()
+                                       : renderEngine_->GetRenderContext()->GetDrGPUContext();
 #endif
         if (gpuContext == nullptr) {
             RS_LOGE("RSMainThread::Init gpuContext is nullptr!");
@@ -508,8 +504,8 @@ void RSMainThread::Init()
         size_t maxResourcesSize = 0;
         gpuContext->GetResourceCacheLimits(&maxResources, &maxResourcesSize);
         if (maxResourcesSize > 0) {
-            gpuContext->SetResourceCacheLimits(cacheLimitsTimes * maxResources, cacheLimitsTimes *
-                std::fmin(maxResourcesSize, DEFAULT_SKIA_CACHE_SIZE));
+            gpuContext->SetResourceCacheLimits(cacheLimitsTimes * maxResources,
+                cacheLimitsTimes * std::fmin(maxResourcesSize, DEFAULT_SKIA_CACHE_SIZE));
         } else {
             gpuContext->SetResourceCacheLimits(DEFAULT_SKIA_CACHE_COUNT, DEFAULT_SKIA_CACHE_SIZE);
         }
@@ -524,11 +520,11 @@ void RSMainThread::Init()
     RSRcdRenderManager::InitInstance();
 
 #ifdef OHOS_BUILD_ENABLE_MAGICCURSOR
-#if defined (RS_ENABLE_VK)
+#if defined(RS_ENABLE_VK)
     RSPointerRenderManager::InitInstance(GetRenderEngine()->GetVkImageManager());
 #endif
 
-#if defined (RS_ENABLE_GL) && defined (RS_ENABLE_EGLIMAGE)
+#if defined(RS_ENABLE_GL) && defined(RS_ENABLE_EGLIMAGE)
     RSPointerRenderManager::InitInstance(GetRenderEngine()->GetEglImageManager());
 #endif
 #endif
@@ -543,7 +539,7 @@ void RSMainThread::Init()
 
 #if defined(ACCESSIBILITY_ENABLE)
     accessibilityObserver_ = std::make_shared<AccessibilityObserver>();
-    auto &config = OHOS::AccessibilityConfig::AccessibilityConfig::GetInstance();
+    auto& config = OHOS::AccessibilityConfig::AccessibilityConfig::GetInstance();
     config.InitializeContext();
     config.SubscribeConfigObserver(CONFIG_ID::CONFIG_DALTONIZATION_COLOR_FILTER, accessibilityObserver_);
     config.SubscribeConfigObserver(CONFIG_ID::CONFIG_INVERT_COLOR, accessibilityObserver_);
@@ -560,7 +556,7 @@ void RSMainThread::Init()
     frameRateMgr_->SetForceUpdateCallback([this](bool idleTimerExpired, bool forceUpdate) {
         RSMainThread::Instance()->PostTask([this, idleTimerExpired, forceUpdate]() {
             RS_TRACE_NAME_FMT("RSMainThread::TimerExpiredCallback Run idleTimerExpiredFlag: %s  forceUpdateFlag: %s",
-                idleTimerExpired? "True":"False", forceUpdate? "True": "False");
+                idleTimerExpired ? "True" : "False", forceUpdate ? "True" : "False");
             RSMainThread::Instance()->SetForceUpdateUniRenderFlag(forceUpdate);
             RSMainThread::Instance()->SetIdleTimerExpiredFlag(idleTimerExpired);
             RS_TRACE_NAME_FMT("DVSyncIsOn: %d", this->rsVSyncDistributor_->IsDVsyncOn());
@@ -579,8 +575,8 @@ void RSMainThread::Init()
 
 void RSMainThread::UpdateGpuContextCacheSize()
 {
-    auto gpuContext = isUniRender_? GetRenderEngine()->GetRenderContext()->GetDrGPUContext() :
-        renderEngine_->GetRenderContext()->GetDrGPUContext();
+    auto gpuContext = isUniRender_ ? GetRenderEngine()->GetRenderContext()->GetDrGPUContext()
+                                   : renderEngine_->GetRenderContext()->GetDrGPUContext();
     if (gpuContext == nullptr) {
         RS_LOGE("RSMainThread::UpdateGpuContextCacheSize gpuContext is nullptr!");
         return;
@@ -598,10 +594,10 @@ void RSMainThread::UpdateGpuContextCacheSize()
     constexpr size_t baseResourceSize = 500;    // 500 M memory is baseline
     constexpr int32_t baseResolution = 3427200; // 3427200 is base resolution
     float actualScale = maxScreenInfo.phyWidth * maxScreenInfo.phyHeight * 1.0f / baseResolution;
-    cacheLimitsResourceSize = baseResourceSize * actualScale
-        * MEMUNIT_RATE * MEMUNIT_RATE; // adjust by actual Resolution
-    cacheLimitsResourceSize = cacheLimitsResourceSize > MAX_GPU_CONTEXT_CACHE_SIZE ?
-        MAX_GPU_CONTEXT_CACHE_SIZE : cacheLimitsResourceSize;
+    cacheLimitsResourceSize =
+        baseResourceSize * actualScale * MEMUNIT_RATE * MEMUNIT_RATE; // adjust by actual Resolution
+    cacheLimitsResourceSize =
+        cacheLimitsResourceSize > MAX_GPU_CONTEXT_CACHE_SIZE ? MAX_GPU_CONTEXT_CACHE_SIZE : cacheLimitsResourceSize;
     if (cacheLimitsResourceSize > maxResourcesSize) {
         gpuContext->SetResourceCacheLimits(maxResources, cacheLimitsResourceSize);
     }
@@ -690,8 +686,7 @@ void RSMainThread::SetRSEventDetectorLoopFinishTag()
                 focusAppPid_, focusAppUid_, focusAppBundleName_, focusAppAbilityName_);
         } else {
             std::string defaultFocusAppInfo = "";
-            rsCompositionTimeoutDetector_->SetLoopFinishTag(
-                -1, -1, defaultFocusAppInfo, defaultFocusAppInfo);
+            rsCompositionTimeoutDetector_->SetLoopFinishTag(-1, -1, defaultFocusAppInfo, defaultFocusAppInfo);
         }
     }
 }
@@ -757,14 +752,14 @@ void RSMainThread::ProcessCommand()
     } else {
         ProcessCommandForDividedRender();
     }
-    switch(context_->purgeType_) {
+    switch (context_->purgeType_) {
         case RSContext::PurgeType::GENTLY:
-            isUniRender_ ? RSUniRenderThread::Instance().ClearMemoryCache(context_->clearMoment_, false) :
-                ClearMemoryCache(context_->clearMoment_, false);
+            isUniRender_ ? RSUniRenderThread::Instance().ClearMemoryCache(context_->clearMoment_, false)
+                         : ClearMemoryCache(context_->clearMoment_, false);
             break;
         case RSContext::PurgeType::STRONGLY:
-            isUniRender_ ? RSUniRenderThread::Instance().ClearMemoryCache(context_->clearMoment_, true) :
-                ClearMemoryCache(context_->clearMoment_, true);
+            isUniRender_ ? RSUniRenderThread::Instance().ClearMemoryCache(context_->clearMoment_, true)
+                         : ClearMemoryCache(context_->clearMoment_, true);
             break;
         default:
             break;
@@ -809,7 +804,7 @@ void RSMainThread::SubScribeSystemAbility()
     std::string strPid = std::to_string(getpid());
     std::string strTid = std::to_string(gettid());
 
-    saStatusChangeListener_ = new (std::nothrow)VSyncSystemAbilityListener(threadName, strUid, strPid, strTid);
+    saStatusChangeListener_ = new (std::nothrow) VSyncSystemAbilityListener(threadName, strUid, strPid, strTid);
     if (saStatusChangeListener_ == nullptr) {
         RS_LOGE("RSMainThread::SubScribeSystemAbility new VSyncSystemAbilityListener failed");
         return;
@@ -845,7 +840,7 @@ void RSMainThread::CheckIfNodeIsBundle(std::shared_ptr<RSSurfaceRenderNode> node
 
 void RSMainThread::InformHgmNodeInfo()
 {
-    auto &hgmCore = OHOS::Rosen::HgmCore::Instance();
+    auto& hgmCore = OHOS::Rosen::HgmCore::Instance();
     int32_t informResult = EXEC_SUCCESS;
     if (currentBundleName_ != "") {
         informResult = hgmCore.RefreshBundleName(currentBundleName_);
@@ -900,10 +895,11 @@ bool RSMainThread::CheckParallelSubThreadNodesStatus()
                 continue;
             }
             RS_LOGD("RSMainThread::CheckParallelSubThreadNodesStatus pid = %{public}s, node name: %{public}s,"
-                "id: %{public}" PRIu64 "", std::to_string(pid).c_str(), node->GetName().c_str(), node->GetId());
+                    "id: %{public}" PRIu64 "",
+                std::to_string(pid).c_str(), node->GetName().c_str(), node->GetId());
             auto it = cacheCmdSkippedInfo_.find(pid);
             if (it == cacheCmdSkippedInfo_.end()) {
-                cacheCmdSkippedInfo_.emplace(pid, std::make_pair(std::vector<NodeId>{node->GetId()}, false));
+                cacheCmdSkippedInfo_.emplace(pid, std::make_pair(std::vector<NodeId> { node->GetId() }, false));
             } else {
                 it->second.first.push_back(node->GetId());
             }
@@ -914,8 +910,8 @@ bool RSMainThread::CheckParallelSubThreadNodesStatus()
                 pid_t abilityNodePid = ExtractPid(nodeId);
                 it = cacheCmdSkippedInfo_.find(abilityNodePid);
                 if (it == cacheCmdSkippedInfo_.end()) {
-                    cacheCmdSkippedInfo_.emplace(abilityNodePid,
-                        std::make_pair(std::vector<NodeId>{node->GetId()}, true));
+                    cacheCmdSkippedInfo_.emplace(
+                        abilityNodePid, std::make_pair(std::vector<NodeId> { node->GetId() }, true));
                 } else {
                     it->second.first.push_back(node->GetId());
                 }
@@ -935,9 +931,7 @@ bool RSMainThread::CheckParallelSubThreadNodesStatus()
 bool RSMainThread::IsNeedSkip(NodeId instanceRootNodeId, pid_t pid)
 {
     return std::any_of(cacheCmdSkippedInfo_[pid].first.begin(), cacheCmdSkippedInfo_[pid].first.end(),
-        [instanceRootNodeId](const auto& cacheCmdSkipNodeId) {
-            return cacheCmdSkipNodeId == instanceRootNodeId;
-        });
+        [instanceRootNodeId](const auto& cacheCmdSkipNodeId) { return cacheCmdSkipNodeId == instanceRootNodeId; });
 }
 
 void RSMainThread::SkipCommandByNodeId(std::vector<std::unique_ptr<RSTransactionData>>& transactionVec, pid_t pid)
@@ -947,7 +941,7 @@ void RSMainThread::SkipCommandByNodeId(std::vector<std::unique_ptr<RSTransaction
     }
     std::vector<std::unique_ptr<RSTransactionData>> skipTransactionVec;
     const auto& nodeMap = context_->GetNodeMap();
-    for (auto& transactionData: transactionVec) {
+    for (auto& transactionData : transactionVec) {
         std::vector<std::tuple<NodeId, FollowType, std::unique_ptr<RSCommand>>> skipPayload;
         std::vector<size_t> skipPayloadIndexVec;
         auto& processPayload = transactionData->GetPayload();
@@ -1001,10 +995,10 @@ void RSMainThread::RequestNextVsyncForCachedCommand(std::string& transactionFlag
 #endif
 }
 
-void RSMainThread::CheckAndUpdateTransactionIndex(std::shared_ptr<TransactionDataMap>& transactionDataEffective,
-    std::string& transactionFlags)
+void RSMainThread::CheckAndUpdateTransactionIndex(
+    std::shared_ptr<TransactionDataMap>& transactionDataEffective, std::string& transactionFlags)
 {
-    for (auto& rsTransactionElem: effectiveTransactionDataIndexMap_) {
+    for (auto& rsTransactionElem : effectiveTransactionDataIndexMap_) {
         auto pid = rsTransactionElem.first;
         auto& lastIndex = rsTransactionElem.second.first;
         auto& transactionVec = rsTransactionElem.second.second;
@@ -1018,8 +1012,8 @@ void RSMainThread::CheckAndUpdateTransactionIndex(std::shared_ptr<TransactionDat
             }
             auto curIndex = (*iter)->GetIndex();
             if (curIndex == lastIndex + 1) {
-                if ((*iter)->GetTimestamp() + static_cast<uint64_t>(rsVSyncDistributor_->GetUiCommandDelayTime())
-                    >= timestamp_) {
+                if ((*iter)->GetTimestamp() + static_cast<uint64_t>(rsVSyncDistributor_->GetUiCommandDelayTime()) >=
+                    timestamp_) {
                     RequestNextVsyncForCachedCommand(transactionFlags, pid, curIndex);
                     break;
                 }
@@ -1035,8 +1029,8 @@ void RSMainThread::CheckAndUpdateTransactionIndex(std::shared_ptr<TransactionDat
                     transactionDataLastWaitTime_[pid] = 0;
                     lastIndex = curIndex;
                     transactionFlags += " skip to[" + std::to_string(pid) + "," + std::to_string(curIndex) + "]";
-                    RS_LOGE("%{public}s skip to index:%{public}" PRIu64 ", pid:%{public}d",
-                        __FUNCTION__, curIndex, pid);
+                    RS_LOGE(
+                        "%{public}s skip to index:%{public}" PRIu64 ", pid:%{public}d", __FUNCTION__, curIndex, pid);
                     continue;
                 }
                 break;
@@ -1058,7 +1052,7 @@ void RSMainThread::ProcessCommandForUniRender()
     {
         std::lock_guard<std::mutex> lock(transitionDataMutex_);
         cachedSkipTransactionDataMap_.clear();
-        for (auto& rsTransactionElem: effectiveTransactionDataIndexMap_) {
+        for (auto& rsTransactionElem : effectiveTransactionDataIndexMap_) {
             auto& transactionVec = rsTransactionElem.second.second;
             if (isNeedCacheCmd) {
                 auto pid = rsTransactionElem.first;
@@ -1076,8 +1070,8 @@ void RSMainThread::ProcessCommandForUniRender()
         RS_OPTIONAL_TRACE_NAME_FMT("rs debug: %s transactionDataEffective not empty", __func__);
     }
     RS_TRACE_NAME("RSMainThread::ProcessCommandUni" + transactionFlags);
-    for (auto& rsTransactionElem: *transactionDataEffective) {
-        for (auto& rsTransaction: rsTransactionElem.second) {
+    for (auto& rsTransactionElem : *transactionDataEffective) {
+        for (auto& rsTransaction : rsTransactionElem.second) {
             if (rsTransaction) {
                 if (rsTransaction->IsNeedSync() || syncTransactionData_.count(rsTransactionElem.first) > 0) {
                     ProcessSyncRSTransactionData(rsTransaction, rsTransactionElem.first);
@@ -1088,7 +1082,7 @@ void RSMainThread::ProcessCommandForUniRender()
         }
     }
     if (!transactionDataEffective->empty()) {
-        RSBackgroundThread::Instance().PostTask([ transactionDataEffective ] () {
+        RSBackgroundThread::Instance().PostTask([transactionDataEffective]() {
             RS_TRACE_NAME("RSMainThread::ProcessCommandForUniRender transactionDataEffective clear");
             transactionDataEffective->clear();
         });
@@ -1148,7 +1142,7 @@ void RSMainThread::StartSyncTransactionFallbackTask(std::unique_ptr<RSTransactio
     if (handler_) {
         auto task = [this, syncId = rsTransactionData->GetSyncId()]() {
             if (!syncTransactionData_.empty() && syncTransactionData_.begin()->second.front() &&
-                    syncTransactionData_.begin()->second.front()->GetSyncId() != syncId) {
+                syncTransactionData_.begin()->second.front()->GetSyncId() != syncId) {
                 return;
             }
             ROSEN_LOGD("RSMainThread ProcessAllSyncTransactionData timeout task");
@@ -1189,7 +1183,8 @@ void RSMainThread::ProcessSyncRSTransactionData(std::unique_ptr<RSTransactionDat
     if (!syncTransactionData_.empty() && syncTransactionData_.begin()->second.front() &&
         (syncTransactionData_.begin()->second.front()->GetSyncId() > rsTransactionData->GetSyncId())) {
         ROSEN_LOGD("RSMainThread ProcessSyncRSTransactionData while syncId less GetCommandCount: %{public}lu"
-            "pid: %{public}d", rsTransactionData->GetCommandCount(), rsTransactionData->GetSendingPid());
+                   "pid: %{public}d",
+            rsTransactionData->GetCommandCount(), rsTransactionData->GetSendingPid());
         ProcessRSTransactionData(rsTransactionData, pid);
         return;
     }
@@ -1216,7 +1211,7 @@ void RSMainThread::ProcessAllSyncTransactionData()
 {
     RS_TRACE_NAME("RSMainThread::ProcessAllSyncTransactionData");
     for (auto& [pid, transactions] : syncTransactionData_) {
-        for (auto& transaction: transactions) {
+        for (auto& transaction : transactions) {
             ROSEN_LOGD("RSMainThread ProcessAllSyncTransactionData GetCommandCount: %{public}lu pid: %{public}d",
                 transaction->GetCommandCount(), pid);
             ProcessRSTransactionData(transaction, pid);
@@ -1235,8 +1230,8 @@ void RSMainThread::ConsumeAndUpdateAllNodes()
     bool hasHdrVideo = false;
     bufferTimestamps_.clear();
     const auto& nodeMap = GetContext().GetNodeMap();
-    nodeMap.TraverseSurfaceNodes(
-        [this, &needRequestNextVsync, &hasHdrVideo](const std::shared_ptr<RSSurfaceRenderNode>& surfaceNode) mutable {
+    nodeMap.TraverseSurfaceNodes([this, &needRequestNextVsync, &hasHdrVideo](
+                                     const std::shared_ptr<RSSurfaceRenderNode>& surfaceNode) mutable {
         if (surfaceNode == nullptr) {
             return;
         }
@@ -1254,8 +1249,8 @@ void RSMainThread::ConsumeAndUpdateAllNodes()
             ROSEN_LOGD("Node id %{public}" PRIu64 " set dirty, consume and update all nodes", surfaceNode->GetId());
             surfaceNode->SetContentDirty(); // screen recording capsule force mark dirty
         }
-        if (surfaceNode->IsHardwareEnabledType()
-            && CheckSubThreadNodeStatusIsDoing(surfaceNode->GetInstanceRootNodeId())) {
+        if (surfaceNode->IsHardwareEnabledType() &&
+            CheckSubThreadNodeStatusIsDoing(surfaceNode->GetInstanceRootNodeId())) {
             RS_LOGD("SubThread is processing %{public}s, skip acquire buffer", surfaceNode->GetName().c_str());
             return;
         }
@@ -1268,53 +1263,53 @@ void RSMainThread::ConsumeAndUpdateAllNodes()
         if (RSBaseRenderUtil::ConsumeAndUpdateBuffer(surfaceHandler, false, timestamp_)) {
             this->bufferTimestamps_[surfaceNode->GetId()] = static_cast<uint64_t>(surfaceHandler.GetTimestamp());
             if (surfaceHandler.IsCurrentFrameBufferConsumed() && surfaceNode->IsHardwareEnabledType()) {
-                GpuDirtyRegionCollection::GetInstance().UpdateActiveDirtyInfoForDFX(surfaceNode->GetId(),
-                    surfaceNode->GetName(), surfaceHandler.GetDamageRegion());
+                GpuDirtyRegionCollection::GetInstance().UpdateActiveDirtyInfoForDFX(
+                    surfaceNode->GetId(), surfaceNode->GetName(), surfaceHandler.GetDamageRegion());
             }
             if (surfaceHandler.IsCurrentFrameBufferConsumed() && !surfaceNode->IsHardwareEnabledType()) {
-                ROSEN_LOGD("Node id %{public}" PRIu64 " set dirty, current frame buffer consumed",
-                    surfaceNode->GetId());
+                ROSEN_LOGD(
+                    "Node id %{public}" PRIu64 " set dirty, current frame buffer consumed", surfaceNode->GetId());
                 surfaceNode->SetContentDirty();
                 doDirectComposition_ = false;
-                RS_OPTIONAL_TRACE_NAME_FMT(
-                    "rs debug: name %s, id %" PRIu64", buffer consumed and not HardwareEnabledType",
+                RS_OPTIONAL_TRACE_NAME_FMT("rs debug: name %s, id %" PRIu64
+                                           ", buffer consumed and not HardwareEnabledType",
                     surfaceNode->GetName().c_str(), surfaceNode->GetId());
             }
             if (isUniRender_ && surfaceHandler.IsCurrentFrameBufferConsumed()) {
                 auto buffer = surfaceHandler.GetBuffer();
                 auto preBuffer = surfaceHandler.GetPreBuffer().buffer;
-                surfaceNode->UpdateBufferInfo(buffer,
-                    surfaceHandler.GetDamageRegion(), surfaceHandler.GetAcquireFence(), preBuffer);
+                surfaceNode->UpdateBufferInfo(
+                    buffer, surfaceHandler.GetDamageRegion(), surfaceHandler.GetAcquireFence(), preBuffer);
                 if (surfaceHandler.GetBufferSizeChanged() || surfaceHandler.GetBufferTransformTypeChanged()) {
                     surfaceNode->SetContentDirty();
                     doDirectComposition_ = false;
                     surfaceHandler.SetBufferTransformTypeChanged(false);
-                    RS_OPTIONAL_TRACE_NAME_FMT("rs debug: name %s, id %" PRIu64", surfaceNode buffer size changed",
+                    RS_OPTIONAL_TRACE_NAME_FMT("rs debug: name %s, id %" PRIu64 ", surfaceNode buffer size changed",
                         surfaceNode->GetName().c_str(), surfaceNode->GetId());
-                    RS_LOGI("ConsumeAndUpdateAllNodes name:%{public}s id:%{public}" PRIu64" buffer size changed, "
-                        "buffer:[%{public}d, %{public}d], preBuffer:[%{public}d, %{public}d]",
+                    RS_LOGI("ConsumeAndUpdateAllNodes name:%{public}s id:%{public}" PRIu64 " buffer size changed, "
+                            "buffer:[%{public}d, %{public}d], preBuffer:[%{public}d, %{public}d]",
                         surfaceNode->GetName().c_str(), surfaceNode->GetId(),
                         buffer ? buffer->GetSurfaceBufferWidth() : 0, buffer ? buffer->GetSurfaceBufferHeight() : 0,
                         preBuffer ? preBuffer->GetSurfaceBufferWidth() : 0,
                         preBuffer ? preBuffer->GetSurfaceBufferHeight() : 0);
                 }
             }
-            if (deviceType_ == DeviceType::PC && isUiFirstOn_ && surfaceHandler.IsCurrentFrameBufferConsumed()
-                && surfaceNode->IsHardwareEnabledType() && surfaceNode->IsHardwareForcedDisabledByFilter()) {
-                    RS_OPTIONAL_TRACE_NAME(surfaceNode->GetName() +
-                        " SetContentDirty for UIFirst assigning to subthread");
-                    ROSEN_LOGD("Node id %{public}" PRIu64 " set dirty, current frame buffer consumed",
-                        surfaceNode->GetId());
-                    surfaceNode->SetContentDirty();
-                    doDirectComposition_ = false;
-                    RS_OPTIONAL_TRACE_NAME_FMT("rs debug: name %s, id %" PRIu64", pc uifirst on",
-                        surfaceNode->GetName().c_str(), surfaceNode->GetId());
+            if (deviceType_ == DeviceType::PC && isUiFirstOn_ && surfaceHandler.IsCurrentFrameBufferConsumed() &&
+                surfaceNode->IsHardwareEnabledType() && surfaceNode->IsHardwareForcedDisabledByFilter()) {
+                RS_OPTIONAL_TRACE_NAME(surfaceNode->GetName() + " SetContentDirty for UIFirst assigning to subthread");
+                ROSEN_LOGD(
+                    "Node id %{public}" PRIu64 " set dirty, current frame buffer consumed", surfaceNode->GetId());
+                surfaceNode->SetContentDirty();
+                doDirectComposition_ = false;
+                RS_OPTIONAL_TRACE_NAME_FMT("rs debug: name %s, id %" PRIu64 ", pc uifirst on",
+                    surfaceNode->GetName().c_str(), surfaceNode->GetId());
             }
         }
 #ifdef RS_ENABLE_VK
         if ((RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-            RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) && RSSystemProperties::GetDrmEnabled() &&
-            deviceType_ != DeviceType::PC && (surfaceHandler.GetBufferUsage() & BUFFER_USAGE_PROTECTED)) {
+                RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) &&
+            RSSystemProperties::GetDrmEnabled() && deviceType_ != DeviceType::PC &&
+            (surfaceHandler.GetBufferUsage() & BUFFER_USAGE_PROTECTED)) {
             if (!surfaceNode->GetProtectedLayer()) {
                 surfaceNode->SetProtectedLayer(true);
             }
@@ -1372,94 +1367,94 @@ void RSMainThread::CollectInfoForHardwareComposer()
         doDirectComposition_ = false;
     }
     const auto& nodeMap = GetContext().GetNodeMap();
-    nodeMap.TraverseSurfaceNodes(
-        [this, &nodeMap](const std::shared_ptr<RSSurfaceRenderNode>& surfaceNode) mutable {
-            if (surfaceNode == nullptr) {
-                return;
-            }
-            auto surfaceHandler = surfaceNode->GetMutableRSSurfaceHandler();
-            if (surfaceHandler->GetBuffer() != nullptr) {
-                selfDrawingNodes_.emplace_back(surfaceNode);
-            }
+    nodeMap.TraverseSurfaceNodes([this, &nodeMap](const std::shared_ptr<RSSurfaceRenderNode>& surfaceNode) mutable {
+        if (surfaceNode == nullptr) {
+            return;
+        }
+        auto surfaceHandler = surfaceNode->GetMutableRSSurfaceHandler();
+        if (surfaceHandler->GetBuffer() != nullptr) {
+            selfDrawingNodes_.emplace_back(surfaceNode);
+        }
 
-            if (!surfaceNode->GetDoDirectComposition()) {
-                doDirectComposition_ = false;
-                RS_OPTIONAL_TRACE_NAME_FMT("rs debug: name %s, id %" PRIu64", node GetDoDirectComposition is false",
-                    surfaceNode->GetName().c_str(), surfaceNode->GetId());
-                surfaceNode->SetDoDirectComposition(true);
-            }
+        if (!surfaceNode->GetDoDirectComposition()) {
+            doDirectComposition_ = false;
+            RS_OPTIONAL_TRACE_NAME_FMT("rs debug: name %s, id %" PRIu64 ", node GetDoDirectComposition is false",
+                surfaceNode->GetName().c_str(), surfaceNode->GetId());
+            surfaceNode->SetDoDirectComposition(true);
+        }
 
-            if (!surfaceNode->IsOnTheTree()) {
-                if (surfaceHandler->IsCurrentFrameBufferConsumed()) {
-                    surfaceNode->UpdateHardwareDisabledState(true);
-                    doDirectComposition_ = false;
-                    RS_OPTIONAL_TRACE_NAME_FMT("rs debug: name %s, id %" PRIu64", node not on the tree "
-                        "and buffer consumed", surfaceNode->GetName().c_str(), surfaceNode->GetId());
-                }
-                return;
-            }
-
-            if (surfaceNode->IsLeashWindow() && surfaceNode->GetForceUIFirstChanged()) {
-                forceUIFirstChanged_ = true;
-                surfaceNode->SetForceUIFirstChanged(false);
-            }
-
-            if (!surfaceNode->IsHardwareEnabledType()) {
-                return;
-            }
-
-            // if hwc node is set on the tree this frame, mark its parent app node to be prepared
-            auto appNodeId = surfaceNode->GetInstanceRootNodeId();
-            if (surfaceNode->IsNewOnTree()) {
-                context_->AddActiveNode(nodeMap.GetRenderNode(appNodeId));
-            }
-
-            if (surfaceHandler->GetBuffer() != nullptr) {
-                // collect hwc nodes vector, used for display node skip and direct composition cases
-                surfaceNode->SetIsLastFrameHwcEnabled(!surfaceNode->IsHardwareForcedDisabled());
-                hardwareEnabledNodes_.emplace_back(surfaceNode);
-                hardwareEnabledDrwawables_.emplace_back(surfaceNode->GetRenderDrawable());
-            }
-
-            // set content dirty for hwc node if needed
-            if (isHardwareForcedDisabled_) {
-                // buffer updated or hwc -> gpu
-                if (surfaceHandler->IsCurrentFrameBufferConsumed() || surfaceNode->GetIsLastFrameHwcEnabled()) {
-                    ROSEN_LOGD("Node id %{public}" PRIu64 " set dirty, buffer updated or hardware change to gpu",
-                        surfaceNode->GetId());
-                    surfaceNode->SetContentDirty();
-                }
-            } else if (!surfaceNode->GetIsLastFrameHwcEnabled()) { // gpu -> hwc
-                if (surfaceHandler->IsCurrentFrameBufferConsumed()) {
-                    ROSEN_LOGD("Node id %{public}" PRIu64 " set dirty, gpu change to hardware", surfaceNode->GetId());
-                    surfaceNode->SetContentDirty();
-                    doDirectComposition_ = false;
-                    RS_OPTIONAL_TRACE_NAME_FMT(
-                        "rs debug: name %s, id %" PRIu64", isLastFrameHwcEnabled not enabled and buffer consumed",
-                        surfaceNode->GetName().c_str(), surfaceNode->GetId());
-                } else {
-                    if (surfaceNode->GetAncoForceDoDirect()) {
-                        surfaceNode->SetContentDirty();
-                    }
-                    surfaceNode->SetHwcDelayDirtyFlag(true);
-                }
-            } else { // hwc -> hwc
-                // self-drawing node don't set content dirty when gpu -> hwc
-                // so first frame in hwc -> hwc, should set content dirty
-                if (surfaceNode->GetHwcDelayDirtyFlag()) {
-                    ROSEN_LOGD("Node id %{public}" PRIu64 " set dirty, hardware to hardware", surfaceNode->GetId());
-                    surfaceNode->SetContentDirty();
-                    surfaceNode->SetHwcDelayDirtyFlag(false);
-                    doDirectComposition_ = false;
-                    RS_OPTIONAL_TRACE_NAME_FMT("rs debug: name %s, id %" PRIu64", HwcDelayDirtyFlag is true",
-                        surfaceNode->GetName().c_str(), surfaceNode->GetId());
-                }
-            }
-
+        if (!surfaceNode->IsOnTheTree()) {
             if (surfaceHandler->IsCurrentFrameBufferConsumed()) {
-                isHardwareEnabledBufferUpdated_ = true;
+                surfaceNode->UpdateHardwareDisabledState(true);
+                doDirectComposition_ = false;
+                RS_OPTIONAL_TRACE_NAME_FMT("rs debug: name %s, id %" PRIu64 ", node not on the tree "
+                                           "and buffer consumed",
+                    surfaceNode->GetName().c_str(), surfaceNode->GetId());
             }
-        });
+            return;
+        }
+
+        if (surfaceNode->IsLeashWindow() && surfaceNode->GetForceUIFirstChanged()) {
+            forceUIFirstChanged_ = true;
+            surfaceNode->SetForceUIFirstChanged(false);
+        }
+
+        if (!surfaceNode->IsHardwareEnabledType()) {
+            return;
+        }
+
+        // if hwc node is set on the tree this frame, mark its parent app node to be prepared
+        auto appNodeId = surfaceNode->GetInstanceRootNodeId();
+        if (surfaceNode->IsNewOnTree()) {
+            context_->AddActiveNode(nodeMap.GetRenderNode(appNodeId));
+        }
+
+        if (surfaceHandler->GetBuffer() != nullptr) {
+            // collect hwc nodes vector, used for display node skip and direct composition cases
+            surfaceNode->SetIsLastFrameHwcEnabled(!surfaceNode->IsHardwareForcedDisabled());
+            hardwareEnabledNodes_.emplace_back(surfaceNode);
+            hardwareEnabledDrwawables_.emplace_back(surfaceNode->GetRenderDrawable());
+        }
+
+        // set content dirty for hwc node if needed
+        if (isHardwareForcedDisabled_) {
+            // buffer updated or hwc -> gpu
+            if (surfaceHandler->IsCurrentFrameBufferConsumed() || surfaceNode->GetIsLastFrameHwcEnabled()) {
+                ROSEN_LOGD("Node id %{public}" PRIu64 " set dirty, buffer updated or hardware change to gpu",
+                    surfaceNode->GetId());
+                surfaceNode->SetContentDirty();
+            }
+        } else if (!surfaceNode->GetIsLastFrameHwcEnabled()) { // gpu -> hwc
+            if (surfaceHandler->IsCurrentFrameBufferConsumed()) {
+                ROSEN_LOGD("Node id %{public}" PRIu64 " set dirty, gpu change to hardware", surfaceNode->GetId());
+                surfaceNode->SetContentDirty();
+                doDirectComposition_ = false;
+                RS_OPTIONAL_TRACE_NAME_FMT("rs debug: name %s, id %" PRIu64
+                                           ", isLastFrameHwcEnabled not enabled and buffer consumed",
+                    surfaceNode->GetName().c_str(), surfaceNode->GetId());
+            } else {
+                if (surfaceNode->GetAncoForceDoDirect()) {
+                    surfaceNode->SetContentDirty();
+                }
+                surfaceNode->SetHwcDelayDirtyFlag(true);
+            }
+        } else { // hwc -> hwc
+            // self-drawing node don't set content dirty when gpu -> hwc
+            // so first frame in hwc -> hwc, should set content dirty
+            if (surfaceNode->GetHwcDelayDirtyFlag()) {
+                ROSEN_LOGD("Node id %{public}" PRIu64 " set dirty, hardware to hardware", surfaceNode->GetId());
+                surfaceNode->SetContentDirty();
+                surfaceNode->SetHwcDelayDirtyFlag(false);
+                doDirectComposition_ = false;
+                RS_OPTIONAL_TRACE_NAME_FMT("rs debug: name %s, id %" PRIu64 ", HwcDelayDirtyFlag is true",
+                    surfaceNode->GetName().c_str(), surfaceNode->GetId());
+            }
+        }
+
+        if (surfaceHandler->IsCurrentFrameBufferConsumed()) {
+            isHardwareEnabledBufferUpdated_ = true;
+        }
+    });
 }
 
 bool RSMainThread::IsLastFrameUIFirstEnabled(NodeId appNodeId) const
@@ -1488,7 +1483,7 @@ void RSMainThread::CheckIfHardwareForcedDisabled()
 {
     ColorFilterMode colorFilterMode = renderEngine_->GetColorFilterMode();
     bool hasColorFilter = colorFilterMode >= ColorFilterMode::INVERT_COLOR_ENABLE_MODE &&
-        colorFilterMode <= ColorFilterMode::INVERT_DALTONIZATION_TRITANOMALY_MODE;
+                          colorFilterMode <= ColorFilterMode::INVERT_DALTONIZATION_TRITANOMALY_MODE;
     std::shared_ptr<RSBaseRenderNode> rootNode = context_->GetGlobalRootRenderNode();
     if (rootNode == nullptr) {
         RS_LOGE("RSMainThread::CheckIfHardwareForcedDisabled rootNode is nullptr");
@@ -1500,29 +1495,30 @@ void RSMainThread::CheckIfHardwareForcedDisabled()
     // in case node's composite type is UNI_RENDER_EXPAND_COMPOSITE or Wired projection
     const auto& children = rootNode->GetChildren();
     auto itr = std::find_if(children->begin(), children->end(), [](const std::shared_ptr<RSRenderNode>& child) -> bool {
-            if (child == nullptr) {
-                return false;
-            }
-            if (child->GetType() != RSRenderNodeType::DISPLAY_NODE) {
-                return false;
-            }
-            auto displayNodeSp = std::static_pointer_cast<RSDisplayRenderNode>(child);
-            if (displayNodeSp->GetMirrorSource().lock()) {
-                // wired projection case
-                return displayNodeSp->GetCompositeType() == RSDisplayRenderNode::CompositeType::UNI_RENDER_COMPOSITE;
-            }
-            return displayNodeSp->GetCompositeType() == RSDisplayRenderNode::CompositeType::UNI_RENDER_EXPAND_COMPOSITE;
+        if (child == nullptr) {
+            return false;
+        }
+        if (child->GetType() != RSRenderNodeType::DISPLAY_NODE) {
+            return false;
+        }
+        auto displayNodeSp = std::static_pointer_cast<RSDisplayRenderNode>(child);
+        if (displayNodeSp->GetMirrorSource().lock()) {
+            // wired projection case
+            return displayNodeSp->GetCompositeType() == RSDisplayRenderNode::CompositeType::UNI_RENDER_COMPOSITE;
+        }
+        return displayNodeSp->GetCompositeType() == RSDisplayRenderNode::CompositeType::UNI_RENDER_EXPAND_COMPOSITE;
     });
 
     bool isExpandScreenOrWiredProjectionCase = itr != children->end();
     bool enableHwcForMirrorMode = RSSystemProperties::GetHardwareComposerEnabledForMirrorMode();
     // [PLANNING] GetChildrenCount > 1 indicates multi display, only Mirror Mode need be marked here
     // Mirror Mode reuses display node's buffer, so mark it and disable hardware composer in this case
-    isHardwareForcedDisabled_ = isHardwareForcedDisabled_ || doWindowAnimate_ ||
+    isHardwareForcedDisabled_ =
+        isHardwareForcedDisabled_ || doWindowAnimate_ ||
         (isMultiDisplay && (isExpandScreenOrWiredProjectionCase || !enableHwcForMirrorMode) && !hasProtectedLayer_) ||
         hasColorFilter;
     RS_OPTIONAL_TRACE_NAME_FMT("hwc debug global: CheckIfHardwareForcedDisabled isHardwareForcedDisabled_:%d "
-        "doWindowAnimate_:%d isMultiDisplay:%d hasColorFilter:%d",
+                               "doWindowAnimate_:%d isMultiDisplay:%d hasColorFilter:%d",
         isHardwareForcedDisabled_, doWindowAnimate_.load(), isMultiDisplay, hasColorFilter);
 
     if (isMultiDisplay && !isHardwareForcedDisabled_) {
@@ -1547,7 +1543,7 @@ void RSMainThread::ReleaseAllNodesBuffer()
                     auto& preBuffer = surfaceHandler->GetPreBuffer();
                     if (preBuffer.buffer != nullptr) {
                         auto releaseTask = [buffer = preBuffer.buffer, consumer = surfaceHandler->GetConsumer(),
-                            fence = preBuffer.releaseFence]() mutable {
+                                               fence = preBuffer.releaseFence]() mutable {
                             auto ret = consumer->ReleaseBuffer(buffer, fence);
                             if (ret != OHOS::SURFACE_ERROR_OK) {
                                 RS_LOGD("surfaceHandler ReleaseBuffer failed(ret: %{public}d)!", ret);
@@ -1574,8 +1570,8 @@ uint32_t RSMainThread::GetRefreshRate() const
         RS_LOGE("RSMainThread::GetRefreshRate screenManager is nullptr");
         return STANDARD_REFRESH_RATE;
     }
-    uint32_t refreshRate = OHOS::Rosen::HgmCore::Instance().GetScreenCurrentRefreshRate(
-        screenManager->GetDefaultScreenId());
+    uint32_t refreshRate =
+        OHOS::Rosen::HgmCore::Instance().GetScreenCurrentRefreshRate(screenManager->GetDefaultScreenId());
     if (refreshRate == 0) {
         RS_LOGE("RSMainThread::GetRefreshRate refreshRate is invalid");
         return STANDARD_REFRESH_RATE;
@@ -1602,33 +1598,32 @@ void RSMainThread::ClearMemoryCache(ClearMemoryMoment moment, bool deeply, pid_t
     this->clearMemDeeply_ = this->clearMemDeeply_ || deeply;
     this->SetClearMoment(moment);
     this->exitedPidSet_.emplace(pid);
-    auto task =
-        [this, moment, deeply]() {
-            auto grContext = GetRenderEngine()->GetRenderContext()->GetDrGPUContext();
-            if (!grContext) {
-                return;
-            }
-            RS_LOGD("Clear memory cache %{public}d", this->GetClearMoment());
-            RS_TRACE_NAME_FMT("Clear memory cache, cause the moment [%d] happen", this->GetClearMoment());
-            SKResourceManager::Instance().ReleaseResource();
-            grContext->Flush();
-            SkGraphics::PurgeAllCaches(); // clear cpu cache
-            auto pid = *(this->exitedPidSet_.begin());
-            if (this->exitedPidSet_.size() == 1 && pid == -1) {  // no exited app, just clear scratch resource
-                if (deeply || this->deviceType_ != DeviceType::PHONE) {
-                    MemoryManager::ReleaseUnlockAndSafeCacheGpuResource(grContext);
-                } else {
-                    MemoryManager::ReleaseUnlockGpuResource(grContext);
-                }
+    auto task = [this, moment, deeply]() {
+        auto grContext = GetRenderEngine()->GetRenderContext()->GetDrGPUContext();
+        if (!grContext) {
+            return;
+        }
+        RS_LOGD("Clear memory cache %{public}d", this->GetClearMoment());
+        RS_TRACE_NAME_FMT("Clear memory cache, cause the moment [%d] happen", this->GetClearMoment());
+        SKResourceManager::Instance().ReleaseResource();
+        grContext->Flush();
+        SkGraphics::PurgeAllCaches(); // clear cpu cache
+        auto pid = *(this->exitedPidSet_.begin());
+        if (this->exitedPidSet_.size() == 1 && pid == -1) { // no exited app, just clear scratch resource
+            if (deeply || this->deviceType_ != DeviceType::PHONE) {
+                MemoryManager::ReleaseUnlockAndSafeCacheGpuResource(grContext);
             } else {
-                MemoryManager::ReleaseUnlockGpuResource(grContext, this->exitedPidSet_);
+                MemoryManager::ReleaseUnlockGpuResource(grContext);
             }
-            grContext->FlushAndSubmit(true);
-            this->clearMemoryFinished_ = true;
-            this->exitedPidSet_.clear();
-            this->clearMemDeeply_ = false;
-            this->SetClearMoment(ClearMemoryMoment::NO_CLEAR);
-        };
+        } else {
+            MemoryManager::ReleaseUnlockGpuResource(grContext, this->exitedPidSet_);
+        }
+        grContext->FlushAndSubmit(true);
+        this->clearMemoryFinished_ = true;
+        this->exitedPidSet_.clear();
+        this->clearMemDeeply_ = false;
+        this->SetClearMoment(ClearMemoryMoment::NO_CLEAR);
+    };
     auto refreshRate = GetRefreshRate();
     if (refreshRate > 0) {
         if (!isUniRender_ || rsParallelType_ == RsParallelType::RS_PARALLEL_TYPE_SINGLE_THREAD) {
@@ -1704,7 +1699,7 @@ void RSMainThread::NotifyUniRenderFinish()
     }
 }
 
-void RSMainThread::OnHideNotchStatusCallback(const char *key, const char *value, void *context)
+void RSMainThread::OnHideNotchStatusCallback(const char* key, const char* value, void* context)
 {
     if (strcmp(key, HIDE_NOTCH_STATUS) != 0) {
         return;
@@ -1730,8 +1725,8 @@ void RSMainThread::WaitUntilSurfaceCapProcFinished()
         return;
     }
     RS_OPTIONAL_TRACE_BEGIN("RSMainThread::WaitUntilSurfaceCapProcFinished");
-    surfaceCapProcTaskCond_.wait_until(lock, std::chrono::system_clock::now() +
-        std::chrono::milliseconds(WAIT_FOR_SURFACE_CAPTURE_PROCESS_TIMEOUT),
+    surfaceCapProcTaskCond_.wait_until(lock,
+        std::chrono::system_clock::now() + std::chrono::milliseconds(WAIT_FOR_SURFACE_CAPTURE_PROCESS_TIMEOUT),
         [this]() { return surfaceCapProcFinished_; });
     RS_OPTIONAL_TRACE_END();
 }
@@ -1764,7 +1759,7 @@ void RSMainThread::ProcessHgmFrameRate(uint64_t timestamp)
     }
     DvsyncInfo info;
     info.isRsDvsyncOn = rsVSyncDistributor_->IsDVsyncOn();
-    info.isUiDvsyncOn =  rsVSyncDistributor_->IsUiDvsyncOn();
+    info.isUiDvsyncOn = rsVSyncDistributor_->IsUiDvsyncOn();
     auto rsRate = rsVSyncDistributor_->GetRefreshRate();
     // Check and processing refresh rate task.
     frameRateMgr_->ProcessPendingRefreshRate(timestamp, rsRate, info);
@@ -1774,8 +1769,8 @@ void RSMainThread::ProcessHgmFrameRate(uint64_t timestamp)
         frameRateMgr_->UniProcessDataForLtps(idleTimerExpiredFlag_);
     } else {
         auto appFrameLinkers = GetContext().GetFrameRateLinkerMap().Get();
-        frameRateMgr_->UniProcessDataForLtpo(timestamp, rsFrameRateLinker_, appFrameLinkers,
-            idleTimerExpiredFlag_, info);
+        frameRateMgr_->UniProcessDataForLtpo(
+            timestamp, rsFrameRateLinker_, appFrameLinkers, idleTimerExpiredFlag_, info);
     }
 }
 
@@ -1809,7 +1804,7 @@ void RSMainThread::AddUiCaptureTask(NodeId id, std::function<void()> task)
 void RSMainThread::PrepareUiCaptureTasks(std::shared_ptr<RSUniRenderVisitor> uniVisitor)
 {
     const auto& nodeMap = context_->GetNodeMap();
-    for (auto [id, captureTask]: pendingUiCaptureTasks_) {
+    for (auto [id, captureTask] : pendingUiCaptureTasks_) {
         auto node = nodeMap.GetRenderNode(id);
         if (!node) {
             RS_LOGW("RSMainThread::PrepareUiCaptureTasks node is nullptr");
@@ -1854,8 +1849,7 @@ void RSMainThread::UniRender(std::shared_ptr<RSBaseRenderNode> rootNode)
     bool needTraverseNodeTree = true;
     needDrawFrame_ = true;
     RSUniRenderThread::Instance().PostTask([] { RSUniRenderThread::Instance().ResetClearMemoryTask(); });
-    if (doDirectComposition_ && !isDirty_ && !isAccessibilityConfigChanged_
-        && !isCachedSurfaceUpdated_) {
+    if (doDirectComposition_ && !isDirty_ && !isAccessibilityConfigChanged_ && !isCachedSurfaceUpdated_) {
         if (isHardwareEnabledBufferUpdated_) {
             needTraverseNodeTree = !DoDirectComposition(rootNode, !isLastFrameDirectComposition_);
         } else if (forceUpdateUniRenderFlag_) {
@@ -1867,7 +1861,7 @@ void RSMainThread::UniRender(std::shared_ptr<RSBaseRenderNode> rootNode)
             RS_LOGD("RSMainThread::Render nothing to update");
             RS_TRACE_NAME("RSMainThread::UniRender nothing to update");
             RSMainThread::Instance()->SetSkipJankAnimatorFrame(true);
-            for (auto& node: hardwareEnabledNodes_) {
+            for (auto& node : hardwareEnabledNodes_) {
                 if (!node->IsHardwareForcedDisabled()) {
                     node->MarkCurrentFrameHardwareEnabled();
                 }
@@ -1885,11 +1879,12 @@ void RSMainThread::UniRender(std::shared_ptr<RSBaseRenderNode> rootNode)
         uniVisitor->SetDirtyFlag(isDirty_ || isAccessibilityConfigChanged_ || forceUIFirstChanged_);
         forceUIFirstChanged_ = false;
         isFirstFrameOfPartialRender_ = (!isPartialRenderEnabledOfLastFrame_ || isRegionDebugEnabledOfLastFrame_) &&
-            uniVisitor->GetIsPartialRenderEnabled() && !uniVisitor->GetIsRegionDebugEnabled();
+                                       uniVisitor->GetIsPartialRenderEnabled() &&
+                                       !uniVisitor->GetIsRegionDebugEnabled();
         SetFocusLeashWindowId();
         uniVisitor->SetFocusedNodeId(focusNodeId_, focusLeashWindowId_);
         if (RSSystemProperties::GetQuickPrepareEnabled()) {
-            //planning:the QuickPrepare will be replaced by Prepare
+            // planning:the QuickPrepare will be replaced by Prepare
             rootNode->QuickPrepare(uniVisitor);
             uniVisitor->SurfaceOcclusionCallbackToWMS();
             SetUniVSyncRateByVisibleLevel(uniVisitor);
@@ -1910,8 +1905,7 @@ void RSMainThread::UniRender(std::shared_ptr<RSBaseRenderNode> rootNode)
             WaitUntilUploadTextureTaskFinished(isUniRender_);
         }
         if (false) { // planning: move to prepare
-            auto displayNode = RSBaseRenderNode::ReinterpretCast<RSDisplayRenderNode>(
-                rootNode->GetFirstChild());
+            auto displayNode = RSBaseRenderNode::ReinterpretCast<RSDisplayRenderNode>(rootNode->GetFirstChild());
             std::list<std::shared_ptr<RSSurfaceRenderNode>> mainThreadNodes;
             std::list<std::shared_ptr<RSSurfaceRenderNode>> subThreadNodes;
             RSUniRenderUtil::AssignWindowNodes(displayNode, mainThreadNodes, subThreadNodes);
@@ -1942,8 +1936,7 @@ bool RSMainThread::DoDirectComposition(std::shared_ptr<RSBaseRenderNode> rootNod
     RS_TRACE_NAME("DoDirectComposition");
     RS_LOGI("DoDirectComposition time:%{public}" PRIu64, curTime_);
     auto displayNode = RSRenderNode::ReinterpretCast<RSDisplayRenderNode>(children->front());
-    if (!displayNode ||
-        displayNode->GetCompositeType() != RSDisplayRenderNode::CompositeType::UNI_RENDER_COMPOSITE) {
+    if (!displayNode || displayNode->GetCompositeType() != RSDisplayRenderNode::CompositeType::UNI_RENDER_COMPOSITE) {
         RS_LOGE("RSMainThread::DoDirectComposition displayNode state error");
         return false;
     }
@@ -1965,7 +1958,7 @@ bool RSMainThread::DoDirectComposition(std::shared_ptr<RSBaseRenderNode> rootNod
     }
 
     if (!processor->Init(*displayNode, displayNode->GetDisplayOffsetX(), displayNode->GetDisplayOffsetY(),
-        INVALID_SCREEN_ID, renderEngine)) {
+            INVALID_SCREEN_ID, renderEngine)) {
         RS_LOGE("RSMainThread::DoDirectComposition: processor init failed!");
         return false;
     }
@@ -2102,8 +2095,8 @@ void RSMainThread::CheckSystemSceneStatus()
 {
     std::lock_guard<std::mutex> lock(systemAnimatedScenesMutex_);
     uint64_t curTime = static_cast<uint64_t>(
-        std::chrono::duration_cast<std::chrono::nanoseconds>(
-            std::chrono::steady_clock::now().time_since_epoch()).count());
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
+            .count());
     while (!systemAnimatedScenesList_.empty()) {
         if (curTime - static_cast<uint64_t>(systemAnimatedScenesList_.front().second) > MAX_SYSTEM_SCENE_STATUS_TIME) {
             systemAnimatedScenesList_.pop_front();
@@ -2127,20 +2120,20 @@ void RSMainThread::CallbackDrawContextStatusToWMS(bool isUniRender)
     VisibleData drawStatusVec;
     for (auto dynamicNodeId : curDrawStatusVec) {
         if (lastDrawStatusMap_.find(dynamicNodeId) == lastDrawStatusMap_.end()) {
-            drawStatusVec.emplace_back(std::make_pair(dynamicNodeId,
-                WINDOW_LAYER_INFO_TYPE::WINDOW_LAYER_DYNAMIC_STATUS));
-            RS_OPTIONAL_TRACE_NAME_FMT("%s nodeId[%" PRIu64 "] status[%d]",
-                __func__, dynamicNodeId, WINDOW_LAYER_INFO_TYPE::WINDOW_LAYER_DYNAMIC_STATUS);
+            drawStatusVec.emplace_back(
+                std::make_pair(dynamicNodeId, WINDOW_LAYER_INFO_TYPE::WINDOW_LAYER_DYNAMIC_STATUS));
+            RS_OPTIONAL_TRACE_NAME_FMT("%s nodeId[%" PRIu64 "] status[%d]", __func__, dynamicNodeId,
+                WINDOW_LAYER_INFO_TYPE::WINDOW_LAYER_DYNAMIC_STATUS);
         }
         lastDrawStatusMap_[dynamicNodeId] = timestamp;
     }
     auto drawStatusIter = lastDrawStatusMap_.begin();
     while (drawStatusIter != lastDrawStatusMap_.end()) {
         if (timestamp - drawStatusIter->second > MAX_DYNAMIC_STATUS_TIME) {
-            drawStatusVec.emplace_back(std::make_pair(drawStatusIter->first,
-                WINDOW_LAYER_INFO_TYPE::WINDOW_LAYER_STATIC_STATUS));
-            RS_OPTIONAL_TRACE_NAME_FMT("%s nodeId[%" PRIu64 "] status[%d]",
-                __func__, drawStatusIter->first, WINDOW_LAYER_INFO_TYPE::WINDOW_LAYER_STATIC_STATUS);
+            drawStatusVec.emplace_back(
+                std::make_pair(drawStatusIter->first, WINDOW_LAYER_INFO_TYPE::WINDOW_LAYER_STATIC_STATUS));
+            RS_OPTIONAL_TRACE_NAME_FMT("%s nodeId[%" PRIu64 "] status[%d]", __func__, drawStatusIter->first,
+                WINDOW_LAYER_INFO_TYPE::WINDOW_LAYER_STATIC_STATUS);
             auto tmpIter = drawStatusIter++;
             lastDrawStatusMap_.erase(tmpIter);
         } else {
@@ -2158,30 +2151,28 @@ void RSMainThread::CallbackDrawContextStatusToWMS(bool isUniRender)
     }
 }
 
-bool RSMainThread::CheckSurfaceNeedProcess(OcclusionRectISet& occlusionSurfaces,
-    std::shared_ptr<RSSurfaceRenderNode> curSurface)
+bool RSMainThread::CheckSurfaceNeedProcess(
+    OcclusionRectISet& occlusionSurfaces, std::shared_ptr<RSSurfaceRenderNode> curSurface)
 {
     bool needProcess = false;
     if (curSurface->IsFocusedNode(focusNodeId_)) {
         needProcess = true;
-        if (!curSurface->HasContainerWindow() && !curSurface->IsTransparent() &&
-            !curSurface->HasWindowCorner() &&
+        if (!curSurface->HasContainerWindow() && !curSurface->IsTransparent() && !curSurface->HasWindowCorner() &&
             !curSurface->GetAnimateState() && // when node animating (i.e. 3d animation), the region cannot be trusted
             curSurface->GetName().find("hisearch") == std::string::npos) {
-            occlusionSurfaces.insert({curSurface->GetId(), curSurface->GetDstRect()});
+            occlusionSurfaces.insert({ curSurface->GetId(), curSurface->GetDstRect() });
         }
     } else {
         size_t beforeSize = occlusionSurfaces.size();
-        occlusionSurfaces.insert({curSurface->GetId(), curSurface->GetDstRect()});
+        occlusionSurfaces.insert({ curSurface->GetId(), curSurface->GetDstRect() });
         bool insertSuccess = occlusionSurfaces.size() > beforeSize ? true : false;
         if (insertSuccess) {
             needProcess = true;
-            if (curSurface->IsTransparent() ||
-                curSurface->HasWindowCorner() ||
+            if (curSurface->IsTransparent() || curSurface->HasWindowCorner() ||
                 curSurface->GetAnimateState() || // when node animating(i.e. 3d animation), the region cannot be trusted
                 curSurface->GetName().find("hisearch") != std::string::npos) {
                 auto iter = std::find_if(occlusionSurfaces.begin(), occlusionSurfaces.end(),
-                    [&curSurface](const auto& r) -> bool {return r.second == curSurface->GetDstRect();});
+                    [&curSurface](const auto& r) -> bool { return r.second == curSurface->GetDstRect(); });
                 if (iter != occlusionSurfaces.end()) {
                     occlusionSurfaces.erase(iter);
                 }
@@ -2195,23 +2186,23 @@ bool RSMainThread::CheckSurfaceNeedProcess(OcclusionRectISet& occlusionSurfaces,
     return needProcess;
 }
 
-RSVisibleLevel RSMainThread::GetRegionVisibleLevel(const Occlusion::Region& curRegion,
-    const Occlusion::Region& visibleRegion)
+RSVisibleLevel RSMainThread::GetRegionVisibleLevel(
+    const Occlusion::Region& curRegion, const Occlusion::Region& visibleRegion)
 {
     if (visibleRegion.IsEmpty()) {
         return RSVisibleLevel::RS_INVISIBLE;
     } else if (visibleRegion.Area() == curRegion.Area()) {
         return RSVisibleLevel::RS_ALL_VISIBLE;
     } else if (static_cast<uint>(visibleRegion.Area()) <
-        (static_cast<uint>(curRegion.Area()) >> VISIBLEAREARATIO_FORQOS)) {
+               (static_cast<uint>(curRegion.Area()) >> VISIBLEAREARATIO_FORQOS)) {
         return RSVisibleLevel::RS_SEMI_DEFAULT_VISIBLE;
     }
     return RSVisibleLevel::RS_SEMI_NONDEFAULT_VISIBLE;
 }
 
 RSVisibleLevel RSMainThread::CalcSurfaceNodeVisibleRegion(const std::shared_ptr<RSDisplayRenderNode>& displayNode,
-    const std::shared_ptr<RSSurfaceRenderNode>& surfaceNode,
-    Occlusion::Region& accumulatedRegion, Occlusion::Region& curRegion, Occlusion::Region& totalRegion)
+    const std::shared_ptr<RSSurfaceRenderNode>& surfaceNode, Occlusion::Region& accumulatedRegion,
+    Occlusion::Region& curRegion, Occlusion::Region& totalRegion)
 {
     if (!surfaceNode) {
         return RSVisibleLevel::RS_INVISIBLE;
@@ -2251,8 +2242,8 @@ void RSMainThread::CalcOcclusionImplementation(const std::shared_ptr<RSDisplayRe
     bool filterCacheOcclusionEnabled = RSSystemParameters::GetFilterCacheOcculusionEnabled();
 
     auto calculator = [this, &displayNode, &occlusionSurfaces, &accumulatedRegion, &curVisVec, &visMapForVsyncRate,
-        &hasFilterCacheOcclusion, filterCacheOcclusionEnabled] (std::shared_ptr<RSSurfaceRenderNode>& curSurface,
-        bool needSetVisibleRegion) {
+                          &hasFilterCacheOcclusion, filterCacheOcclusionEnabled](
+                          std::shared_ptr<RSSurfaceRenderNode>& curSurface, bool needSetVisibleRegion) {
         curSurface->setQosCal(vsyncControlEnabled_);
         if (!CheckSurfaceNeedProcess(occlusionSurfaces, curSurface)) {
             curSurface->SetVisibleRegionRecursive({}, curVisVec, visMapForVsyncRate);
@@ -2299,8 +2290,8 @@ void RSMainThread::CalcOcclusionImplementation(const std::shared_ptr<RSDisplayRe
 void RSMainThread::CalcOcclusion()
 {
     RS_OPTIONAL_TRACE_NAME("RSMainThread::CalcOcclusion");
-    RS_LOGD("RSMainThread::CalcOcclusion animate:%{public}d isUniRender:%{public}d",
-        doWindowAnimate_.load(), isUniRender_);
+    RS_LOGD(
+        "RSMainThread::CalcOcclusion animate:%{public}d isUniRender:%{public}d", doWindowAnimate_.load(), isUniRender_);
     if (doWindowAnimate_ && !isUniRender_) {
         return;
     }
@@ -2320,7 +2311,7 @@ void RSMainThread::CalcOcclusion()
         }
     }
 
-    if (node->GetChildrenCount()== 1) {
+    if (node->GetChildrenCount() == 1) {
         auto displayNode = RSBaseRenderNode::ReinterpretCast<RSDisplayRenderNode>(node->GetFirstChild());
         if (displayNode) {
             curAllSurfaces = displayNode->GetCurAllSurfaces();
@@ -2348,12 +2339,11 @@ void RSMainThread::CalcOcclusion()
             if (surface == nullptr || surface->IsLeashWindow()) {
                 continue;
             }
-            if (surface->GetZorderChanged() || surface->GetDstRectChanged() ||
-                surface->IsOpaqueRegionChanged() ||
+            if (surface->GetZorderChanged() || surface->GetDstRectChanged() || surface->IsOpaqueRegionChanged() ||
                 surface->GetAlphaChanged() || (isUniRender_ && surface->IsDirtyRegionUpdated())) {
                 winDirty = true;
-            } else if (RSSystemParameters::GetFilterCacheOcculusionEnabled() &&
-                surface->IsTransparent() && surface->IsFilterCacheStatusChanged()) {
+            } else if (RSSystemParameters::GetFilterCacheOcculusionEnabled() && surface->IsTransparent() &&
+                       surface->IsFilterCacheStatusChanged()) {
                 // When current frame's filter cache is valid or last frame's occlusion use filter cache as opaque
                 // The occlusion needs to be recalculated
                 winDirty = true;
@@ -2384,8 +2374,8 @@ void RSMainThread::CalcOcclusion()
     SurfaceOcclusionCallback();
 }
 
-void RSMainThread::SetVSyncRateByVisibleLevel(std::map<NodeId, RSVisibleLevel>& visMapForVsyncRate,
-    std::vector<RSBaseRenderNode::SharedPtr>& curAllSurfaces)
+void RSMainThread::SetVSyncRateByVisibleLevel(
+    std::map<NodeId, RSVisibleLevel>& visMapForVsyncRate, std::vector<RSBaseRenderNode::SharedPtr>& curAllSurfaces)
 {
     if (!vsyncControlEnabled_ || appVSyncDistributor_ == nullptr) {
         return;
@@ -2419,8 +2409,8 @@ void RSMainThread::SetUniVSyncRateByVisibleLevel(const std::shared_ptr<RSUniRend
     bool focusChanged = lastFocusNodeId_ != uniRenderVisitor->GetFocusedNodeId();
     bool needRefresh = isReduceVSyncBySystemAnimatedScenes_ && systemAnimatedScenesList_.empty();
     RS_LOGD("SetUniVSyncRate needRefresh=%{public}d, ratesC=%{public}d, surfaceIdsC=%{public}d, focusIdC=%{public}d,"
-        " sysAnimated=%{public}d", needRefresh, vsyncRatesChanged, surfaceIdsChanged, focusChanged,
-        !systemAnimatedScenesList_.empty());
+            " sysAnimated=%{public}d",
+        needRefresh, vsyncRatesChanged, surfaceIdsChanged, focusChanged, !systemAnimatedScenesList_.empty());
     RS_TRACE_NAME_FMT("SetUniVSyncRate needRefresh=%d, ratesC=%d, surfaceIdsC=%d, focusIdC=%d, sysAnimated=%d",
         needRefresh, vsyncRatesChanged, surfaceIdsChanged, focusChanged, !systemAnimatedScenesList_.empty());
     if (!(vsyncRatesChanged || surfaceIdsChanged || focusChanged || needRefresh)) {
@@ -2447,7 +2437,7 @@ void RSMainThread::NotifyVSyncRates(const std::map<NodeId, RSVisibleLevel>& vSyn
     if (vSyncRates.empty()) {
         return;
     }
-    auto notifyVsyncFunc = [distributor = appVSyncDistributor_] (NodeId nodeId, RSVisibleLevel level) {
+    auto notifyVsyncFunc = [distributor = appVSyncDistributor_](NodeId nodeId, RSVisibleLevel level) {
         bool isSysAnimate = false;
         int32_t rate = DEFAULT_RATE;
         if (level == RSVisibleLevel::RS_SEMI_DEFAULT_VISIBLE) {
@@ -2461,8 +2451,8 @@ void RSMainThread::NotifyVSyncRates(const std::map<NodeId, RSVisibleLevel>& vSyn
             rate = DEFAULT_RATE;
         }
         distributor->SetQosVSyncRate(nodeId, rate, isSysAnimate);
-        RS_OPTIONAL_TRACE_NAME_FMT("NotifyVSyncRates nodeId=%" PRIu64 " rate=%d isSysAnimate=%d", nodeId, rate,
-            isSysAnimate);
+        RS_OPTIONAL_TRACE_NAME_FMT(
+            "NotifyVSyncRates nodeId=%" PRIu64 " rate=%d isSysAnimate=%d", nodeId, rate, isSysAnimate);
     };
 
     bool isVisibleChanged = lastVisMapForVsyncRate_.size() != vSyncRates.size();
@@ -2480,7 +2470,7 @@ void RSMainThread::NotifyVSyncRates(const std::map<NodeId, RSVisibleLevel>& vSyn
         }
     } else {
         lastVisMapForVsyncRate_.clear();
-        for (const auto &[nodeId, visLevel] : vSyncRates) {
+        for (const auto& [nodeId, visLevel] : vSyncRates) {
             notifyVsyncFunc(nodeId, visLevel);
             lastVisMapForVsyncRate_.emplace(nodeId, visLevel);
         }
@@ -2517,18 +2507,19 @@ void RSMainThread::CallbackToWMS(VisibleData& curVisVec)
 void RSMainThread::SurfaceOcclusionCallback()
 {
     const auto& nodeMap = context_->GetNodeMap();
-    for (auto &listener : surfaceOcclusionListeners_) {
+    for (auto& listener : surfaceOcclusionListeners_) {
         if (savedAppWindowNode_.find(listener.first) == savedAppWindowNode_.end()) {
             auto node = nodeMap.GetRenderNode(listener.first);
             if (!node || !node->IsOnTheTree()) {
-                RS_LOGW("RSMainThread::SurfaceOcclusionCallback cannot find surfacenode %{public}"
-                    PRIu64 ".", listener.first);
+                RS_LOGW("RSMainThread::SurfaceOcclusionCallback cannot find surfacenode %{public}" PRIu64 ".",
+                    listener.first);
                 continue;
             }
             auto appWindowNodeId = node->GetInstanceRootNodeId();
             if (appWindowNodeId == INVALID_NODEID) {
-                RS_LOGW("RSMainThread::SurfaceOcclusionCallback surfacenode %{public}"
-                    PRIu64 " cannot find app window node.", listener.first);
+                RS_LOGW("RSMainThread::SurfaceOcclusionCallback surfacenode %{public}" PRIu64
+                        " cannot find app window node.",
+                    listener.first);
                 continue;
             }
             auto surfaceNode = node->ReinterpretCastTo<RSSurfaceRenderNode>();
@@ -2549,8 +2540,9 @@ void RSMainThread::SurfaceOcclusionCallback()
             if (dstRect.IsEmpty()) {
                 continue;
             }
-            visibleAreaRatio = static_cast<float>(savedAppWindowNode_[listener.first].second->
-                GetVisibleRegion().Area()) / static_cast<float>(dstRect.GetWidth() * dstRect.GetHeight());
+            visibleAreaRatio =
+                static_cast<float>(savedAppWindowNode_[listener.first].second->GetVisibleRegion().Area()) /
+                static_cast<float>(dstRect.GetWidth() * dstRect.GetHeight());
             auto& partitionVector = std::get<2>(listener.second); // get tuple 2 partition points vector
             bool vectorEmpty = partitionVector.empty();
             if (vectorEmpty && (visibleAreaRatio > 0.0f)) {
@@ -2558,7 +2550,7 @@ void RSMainThread::SurfaceOcclusionCallback()
             } else if (!vectorEmpty && ROSEN_EQ(visibleAreaRatio, 1.0f)) {
                 level = partitionVector.size();
             } else if (!vectorEmpty && (visibleAreaRatio > 0.0f)) {
-                for (const auto &point : partitionVector) {
+                for (const auto& point : partitionVector) {
                     if (visibleAreaRatio > point) {
                         level += 1;
                         continue;
@@ -2581,8 +2573,8 @@ void RSMainThread::SurfaceOcclusionCallback()
 bool RSMainThread::WaitHardwareThreadTaskExecute()
 {
     std::unique_lock<std::mutex> lock(hardwareThreadTaskMutex_);
-    return hardwareThreadTaskCond_.wait_until(lock, std::chrono::system_clock::now() +
-        std::chrono::milliseconds(WAIT_FOR_HARDWARE_THREAD_TASK_TIMEOUT),
+    return hardwareThreadTaskCond_.wait_until(lock,
+        std::chrono::system_clock::now() + std::chrono::milliseconds(WAIT_FOR_HARDWARE_THREAD_TASK_TIMEOUT),
         []() { return RSHardwareThread::Instance().GetunExecuteTaskNum() <= HARDWARE_THREAD_TASK_NUM; });
 }
 
@@ -2598,9 +2590,8 @@ void RSMainThread::RequestNextVSync(const std::string& fromWhom, int64_t lastVSy
     RS_OPTIONAL_TRACE_FUNC();
     VSyncReceiver::FrameCallback fcb = {
         .userData_ = this,
-        .callbackWithId_ = [this](uint64_t timestamp, uint64_t frameCount, void* data) {
-                OnVsync(timestamp, frameCount, data);
-            },
+        .callbackWithId_ = [this](uint64_t timestamp, uint64_t frameCount,
+                               void* data) { OnVsync(timestamp, frameCount, data); },
     };
     if (receiver_ != nullptr) {
         requestNextVsyncNum_++;
@@ -2637,8 +2628,8 @@ void RSMainThread::OnVsync(uint64_t timestamp, uint64_t frameCount, void* data)
     RSJankStatsOnVsyncStart(onVsyncStartTime, onVsyncStartTimeSteady, onVsyncStartTimeSteadyFloat);
     timestamp_ = timestamp;
     curTime_ = static_cast<uint64_t>(
-        std::chrono::duration_cast<std::chrono::nanoseconds>(
-            std::chrono::steady_clock::now().time_since_epoch()).count());
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
+            .count());
     RS_PROFILER_PATCH_TIME(timestamp_);
     RS_PROFILER_PATCH_TIME(curTime_);
     requestNextVsyncNum_ = 0;
@@ -2664,8 +2655,8 @@ void RSMainThread::OnVsync(uint64_t timestamp, uint64_t frameCount, void* data)
     isOnVsync_.store(false);
 }
 
-void RSMainThread::RSJankStatsOnVsyncStart(int64_t onVsyncStartTime, int64_t onVsyncStartTimeSteady,
-                                           float onVsyncStartTimeSteadyFloat)
+void RSMainThread::RSJankStatsOnVsyncStart(
+    int64_t onVsyncStartTime, int64_t onVsyncStartTimeSteady, float onVsyncStartTimeSteadyFloat)
 {
     if (isUniRender_) {
         if (!renderThreadParams_) {
@@ -2685,19 +2676,19 @@ const std::vector<std::shared_ptr<RSSurfaceRenderNode>>& RSMainThread::GetSelfDr
     return selfDrawingNodes_;
 }
 
-void RSMainThread::RSJankStatsOnVsyncEnd(int64_t onVsyncStartTime, int64_t onVsyncStartTimeSteady,
-                                         float onVsyncStartTimeSteadyFloat)
+void RSMainThread::RSJankStatsOnVsyncEnd(
+    int64_t onVsyncStartTime, int64_t onVsyncStartTimeSteady, float onVsyncStartTimeSteadyFloat)
 {
     if (isUniRender_ && doDirectComposition_) {
         const JankDurationParams rsParams = { .timeStart_ = onVsyncStartTime,
-                                              .timeStartSteady_ = onVsyncStartTimeSteady,
-                                              .timeStartSteadyFloat_ = onVsyncStartTimeSteadyFloat,
-                                              .timeEnd_ = GetCurrentSystimeMs(),
-                                              .timeEndSteady_ = GetCurrentSteadyTimeMs(),
-                                              .timeEndSteadyFloat_ = GetCurrentSteadyTimeMsFloat(),
-                                              .refreshRate_ = GetDynamicRefreshRate(),
-                                              .discardJankFrames_ = GetDiscardJankFrames(),
-                                              .skipJankAnimatorFrame_ = GetSkipJankAnimatorFrame() };
+            .timeStartSteady_ = onVsyncStartTimeSteady,
+            .timeStartSteadyFloat_ = onVsyncStartTimeSteadyFloat,
+            .timeEnd_ = GetCurrentSystimeMs(),
+            .timeEndSteady_ = GetCurrentSteadyTimeMs(),
+            .timeEndSteadyFloat_ = GetCurrentSteadyTimeMsFloat(),
+            .refreshRate_ = GetDynamicRefreshRate(),
+            .discardJankFrames_ = GetDiscardJankFrames(),
+            .skipJankAnimatorFrame_ = GetSkipJankAnimatorFrame() };
         drawFrame_.PostDirectCompositionJankStats(rsParams);
     }
     if (isUniRender_) {
@@ -2724,8 +2715,8 @@ void RSMainThread::SetVsyncInfo(uint64_t timestamp)
         receiver_->GetVSyncPeriod(vsyncPeriod);
     }
     OHOS::Camera::ChipsetVsyncImpl::Instance().SetVsyncImpl(timestamp, vsyncPeriod);
-    RS_LOGD("UpdateVsyncTime = %{public}lld, period = %{public}lld",
-        static_cast<long long>(timestamp), static_cast<long long>(vsyncPeriod));
+    RS_LOGD("UpdateVsyncTime = %{public}lld, period = %{public}lld", static_cast<long long>(timestamp),
+        static_cast<long long>(vsyncPeriod));
 }
 #endif
 
@@ -2764,48 +2755,48 @@ void RSMainThread::Animate(uint64_t timestamp)
     }
     // iterate and animate all animating nodes, remove if animation finished
     EraseIf(context_->animatingNodeList_,
-        [this, timestamp, period, isDisplaySyncEnabled, isRateDeciderEnabled, &totalAnimationSize,
-        &curWinAnim, &needRequestNextVsync, &isCalculateAnimationValue, &needPrintAnimationDFX,
-        &animationPids](const auto& iter) -> bool {
-        auto node = iter.second.lock();
-        if (node == nullptr) {
-            RS_LOGD("RSMainThread::Animate removing expired animating node");
-            return true;
-        }
-        if (cacheCmdSkippedInfo_.count(ExtractPid(node->GetId())) > 0) {
-            rsCurrRange_.Merge(node->animationManager_.GetDecideFrameRateRange());
-            RS_LOGD("RSMainThread::Animate skip the cached node");
-            return false;
-        }
-        totalAnimationSize += node->animationManager_.GetAnimationsSize();
-        auto frameRateGetFunc = [this](const RSPropertyUnit unit, float velocity) -> int32_t {
-            return frameRateMgr_->GetExpectedFrameRate(unit, velocity);
-        };
-        node->animationManager_.SetRateDeciderEnable(isRateDeciderEnabled, frameRateGetFunc);
-        auto [hasRunningAnimation, nodeNeedRequestNextVsync, nodeCalculateAnimationValue] =
-            node->Animate(timestamp, period, isDisplaySyncEnabled);
-        if (!hasRunningAnimation) {
-            node->InActivateDisplaySync();
-            RS_LOGD("RSMainThread::Animate removing finished animating node %{public}" PRIu64, node->GetId());
-        } else {
-            node->UpdateDisplaySyncRange();
-            rsCurrRange_.Merge(node->animationManager_.GetDecideFrameRateRange());
-        }
-        // request vsync if: 1. node has running animation, or 2. transition animation just ended
-        needRequestNextVsync = needRequestNextVsync || nodeNeedRequestNextVsync || (node.use_count() == 1);
-        isCalculateAnimationValue = isCalculateAnimationValue || nodeCalculateAnimationValue;
-        if (node->template IsInstanceOf<RSSurfaceRenderNode>() && hasRunningAnimation) {
-            if (isUniRender_) {
-                auto surfacenode = RSBaseRenderNode::ReinterpretCast<RSSurfaceRenderNode>(node);
-                surfacenode->SetAnimateState();
+        [this, timestamp, period, isDisplaySyncEnabled, isRateDeciderEnabled, &totalAnimationSize, &curWinAnim,
+            &needRequestNextVsync, &isCalculateAnimationValue, &needPrintAnimationDFX,
+            &animationPids](const auto& iter) -> bool {
+            auto node = iter.second.lock();
+            if (node == nullptr) {
+                RS_LOGD("RSMainThread::Animate removing expired animating node");
+                return true;
             }
-            curWinAnim = true;
-        }
-        if (needPrintAnimationDFX && needRequestNextVsync && node->animationManager_.GetAnimationsSize() > 0) {
-            animationPids.insert(node->animationManager_.GetAnimationPid());
-        }
-        return !hasRunningAnimation;
-    });
+            if (cacheCmdSkippedInfo_.count(ExtractPid(node->GetId())) > 0) {
+                rsCurrRange_.Merge(node->animationManager_.GetDecideFrameRateRange());
+                RS_LOGD("RSMainThread::Animate skip the cached node");
+                return false;
+            }
+            totalAnimationSize += node->animationManager_.GetAnimationsSize();
+            auto frameRateGetFunc = [this](const RSPropertyUnit unit, float velocity) -> int32_t {
+                return frameRateMgr_->GetExpectedFrameRate(unit, velocity);
+            };
+            node->animationManager_.SetRateDeciderEnable(isRateDeciderEnabled, frameRateGetFunc);
+            auto [hasRunningAnimation, nodeNeedRequestNextVsync, nodeCalculateAnimationValue] =
+                node->Animate(timestamp, period, isDisplaySyncEnabled);
+            if (!hasRunningAnimation) {
+                node->InActivateDisplaySync();
+                RS_LOGD("RSMainThread::Animate removing finished animating node %{public}" PRIu64, node->GetId());
+            } else {
+                node->UpdateDisplaySyncRange();
+                rsCurrRange_.Merge(node->animationManager_.GetDecideFrameRateRange());
+            }
+            // request vsync if: 1. node has running animation, or 2. transition animation just ended
+            needRequestNextVsync = needRequestNextVsync || nodeNeedRequestNextVsync || (node.use_count() == 1);
+            isCalculateAnimationValue = isCalculateAnimationValue || nodeCalculateAnimationValue;
+            if (node->template IsInstanceOf<RSSurfaceRenderNode>() && hasRunningAnimation) {
+                if (isUniRender_) {
+                    auto surfacenode = RSBaseRenderNode::ReinterpretCast<RSSurfaceRenderNode>(node);
+                    surfacenode->SetAnimateState();
+                }
+                curWinAnim = true;
+            }
+            if (needPrintAnimationDFX && needRequestNextVsync && node->animationManager_.GetAnimationsSize() > 0) {
+                animationPids.insert(node->animationManager_.GetAnimationPid());
+            }
+            return !hasRunningAnimation;
+        });
     if (needPrintAnimationDFX && needRequestNextVsync && animationPids.size() > 0) {
         std::string pidList;
         for (const auto& pid : animationPids) {
@@ -2827,7 +2818,7 @@ void RSMainThread::Animate(uint64_t timestamp)
         if (!rsVSyncDistributor_->IsDVsyncOn()) {
             RequestNextVSync("animate", timestamp_);
         } else {
-            needRequestNextVsyncAnimate_ = true;  // set the member variable instead of directly calling rnv
+            needRequestNextVsyncAnimate_ = true; // set the member variable instead of directly calling rnv
             RS_TRACE_NAME("rs_RequestNextVSync");
         }
     } else if (isUniRender_) {
@@ -2937,8 +2928,8 @@ void RSMainThread::PostTask(RSTaskMessage::RSTask task)
     }
 }
 
-void RSMainThread::PostTask(RSTaskMessage::RSTask task, const std::string& name, int64_t delayTime,
-    AppExecFwk::EventQueue::Priority priority)
+void RSMainThread::PostTask(
+    RSTaskMessage::RSTask task, const std::string& name, int64_t delayTime, AppExecFwk::EventQueue::Priority priority)
 {
     if (handler_) {
         handler_->PostTask(task, name, delayTime, priority);
@@ -3056,9 +3047,9 @@ void RSMainThread::SendCommands()
     if (!context_->needSyncFinishAnimationList_.empty()) {
         for (const auto [nodeId, animationId] : context_->needSyncFinishAnimationList_) {
             RS_LOGI("RSMainThread::SendCommands sync finish animation node is %{public}" PRIu64 ","
-                " animation is %{public}" PRIu64, nodeId, animationId);
-            std::unique_ptr<RSCommand> command =
-                std::make_unique<RSAnimationCallback>(nodeId, animationId, FINISHED);
+                    " animation is %{public}" PRIu64,
+                nodeId, animationId);
+            std::unique_ptr<RSCommand> command = std::make_unique<RSAnimationCallback>(nodeId, animationId, FINISHED);
             RSMessageProcessor::Instance().AddUIMessage(ExtractPid(animationId), std::move(command));
         }
         context_->needSyncFinishAnimationList_.clear();
@@ -3077,14 +3068,15 @@ void RSMainThread::SendCommands()
             auto appIter = applicationAgentMap_.find(pid);
             if (appIter == applicationAgentMap_.end()) {
                 RS_LOGW("RSMainThread::SendCommand no application agent registered as pid %{public}d,"
-                    "this will cause memory leak!", pid);
+                        "this will cause memory leak!",
+                    pid);
                 continue;
             }
             auto& app = appIter->second;
             auto transactionPtr = transactionIter.second;
             if (transactionPtr != nullptr) {
-                dfxString += "[pid:" + std::to_string(pid) + ",cmdIndex:" + std::to_string(transactionPtr->GetIndex())
-                    + ",cmdCount:" + std::to_string(transactionPtr->GetCommandCount()) + "]";
+                dfxString += "[pid:" + std::to_string(pid) + ",cmdIndex:" + std::to_string(transactionPtr->GetIndex()) +
+                             ",cmdCount:" + std::to_string(transactionPtr->GetCommandCount()) + "]";
             }
             app->OnTransaction(transactionPtr);
         }
@@ -3100,7 +3092,7 @@ void RSMainThread::RenderServiceTreeDump(std::string& dumpString, bool forceDump
     if (LIKELY(forceDumpSingleFrame)) {
         RS_TRACE_NAME("GetDumpTree");
         dumpString.append("Animating Node: [");
-        for (auto& [nodeId, _]: context_->animatingNodeList_) {
+        for (auto& [nodeId, _] : context_->animatingNodeList_) {
             dumpString.append(std::to_string(nodeId) + ", ");
         }
         dumpString.append("];\n");
@@ -3217,16 +3209,16 @@ void RSMainThread::TrimMem(std::unordered_set<std::u16string>& argSets, std::str
 #endif
 }
 
-void RSMainThread::DumpMem(std::unordered_set<std::u16string>& argSets, std::string& dumpString,
-    std::string& type, pid_t pid)
+void RSMainThread::DumpMem(
+    std::unordered_set<std::u16string>& argSets, std::string& dumpString, std::string& type, pid_t pid)
 {
 #if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
     DfxString log;
     if (pid != 0) {
         RSUniRenderThread::Instance().PostSyncTask([&log, pid] {
             RS_TRACE_NAME_FMT("Dumping memory of pid[%d]", pid);
-            MemoryManager::DumpPidMemory(log, pid,
-                RSUniRenderThread::Instance().GetRenderEngine()->GetRenderContext()->GetDrGPUContext());
+            MemoryManager::DumpPidMemory(
+                log, pid, RSUniRenderThread::Instance().GetRenderEngine()->GetRenderContext()->GetDrGPUContext());
         });
     } else {
         MemoryManager::DumpMemoryUsage(log, type);
@@ -3249,8 +3241,8 @@ void RSMainThread::CountMem(int pid, MemoryGraphic& mem)
 #if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
     RSUniRenderThread::Instance().PostSyncTask([&mem, pid] {
         RS_TRACE_NAME_FMT("Counting memory of pid[%d]", pid);
-        mem = MemoryManager::CountPidMemory(pid,
-            RSUniRenderThread::Instance().GetRenderEngine()->GetRenderContext()->GetDrGPUContext());
+        mem = MemoryManager::CountPidMemory(
+            pid, RSUniRenderThread::Instance().GetRenderEngine()->GetRenderContext()->GetDrGPUContext());
     });
 #endif
 }
@@ -3264,15 +3256,15 @@ void RSMainThread::CountMem(std::vector<MemoryGraphic>& mems)
     }
     const auto& nodeMap = context_->GetNodeMap();
     std::vector<pid_t> pids;
-    nodeMap.TraverseSurfaceNodes([&pids] (const std::shared_ptr<RSSurfaceRenderNode>& node) {
+    nodeMap.TraverseSurfaceNodes([&pids](const std::shared_ptr<RSSurfaceRenderNode>& node) {
         auto pid = ExtractPid(node->GetId());
         if (std::find(pids.begin(), pids.end(), pid) == pids.end()) {
             pids.emplace_back(pid);
         }
     });
     RSUniRenderThread::Instance().PostSyncTask([&mems, &pids] {
-        MemoryManager::CountMemory(pids,
-            RSUniRenderThread::Instance().GetRenderEngine()->GetRenderContext()->GetDrGPUContext(), mems);
+        MemoryManager::CountMemory(
+            pids, RSUniRenderThread::Instance().GetRenderEngine()->GetRenderContext()->GetDrGPUContext(), mems);
     });
 #endif
 }
@@ -3288,8 +3280,9 @@ void RSMainThread::AddTransactionDataPidInfo(pid_t remotePid)
         RS_LOGW("RSMainThread::AddTransactionDataPidInfo remotePid:%{public}d already exists", remotePid);
         it->second.first = 0;
     } else {
-        effectiveTransactionDataIndexMap_.emplace(remotePid,
-            std::make_pair(0, std::vector<std::unique_ptr<RSTransactionData>>()));;
+        effectiveTransactionDataIndexMap_.emplace(
+            remotePid, std::make_pair(0, std::vector<std::unique_ptr<RSTransactionData>>()));
+        ;
     }
 }
 
@@ -3361,7 +3354,8 @@ void RSMainThread::ForceRefreshForUni()
                 RSUnmarshalThread::Instance().PostTask(unmarshalBarrierTask_);
             }
             auto now = std::chrono::duration_cast<std::chrono::nanoseconds>(
-                std::chrono::steady_clock::now().time_since_epoch()).count();
+                std::chrono::steady_clock::now().time_since_epoch())
+                           .count();
             RS_PROFILER_PATCH_TIME(now);
             timestamp_ = timestamp_ + (now - curTime_);
             curTime_ = now;
@@ -3438,13 +3432,13 @@ void RSMainThread::PerfMultiWindow()
         return;
     }
     static uint64_t lastPerfTimestamp = 0;
-    if (appWindowNum_ >= MULTI_WINDOW_PERF_START_NUM && appWindowNum_ <= MULTI_WINDOW_PERF_END_NUM
-        && timestamp_ - lastPerfTimestamp > PERF_PERIOD_MULTI_WINDOW) {
+    if (appWindowNum_ >= MULTI_WINDOW_PERF_START_NUM && appWindowNum_ <= MULTI_WINDOW_PERF_END_NUM &&
+        timestamp_ - lastPerfTimestamp > PERF_PERIOD_MULTI_WINDOW) {
         RS_LOGD("RSMainThread::PerfMultiWindow soc perf");
         PerfRequest(PERF_MULTI_WINDOW_REQUESTED_CODE, true);
         lastPerfTimestamp = timestamp_;
-    } else if ((appWindowNum_ < MULTI_WINDOW_PERF_START_NUM || appWindowNum_ > MULTI_WINDOW_PERF_END_NUM)
-        && timestamp_ - lastPerfTimestamp < PERF_PERIOD_MULTI_WINDOW) {
+    } else if ((appWindowNum_ < MULTI_WINDOW_PERF_START_NUM || appWindowNum_ > MULTI_WINDOW_PERF_END_NUM) &&
+               timestamp_ - lastPerfTimestamp < PERF_PERIOD_MULTI_WINDOW) {
         RS_LOGD("RSMainThread::PerfMultiWindow soc perf off");
         PerfRequest(PERF_MULTI_WINDOW_REQUESTED_CODE, false);
     }
@@ -3471,10 +3465,11 @@ void RSMainThread::SetAppWindowNum(uint32_t num)
 bool RSMainThread::SetSystemAnimatedScenes(SystemAnimatedScenes systemAnimatedScenes)
 {
     RS_OPTIONAL_TRACE_NAME_FMT("%s systemAnimatedScenes[%u] systemAnimatedScenes_[%u] threeFingerScenesListSize[%d] "
-        "systemAnimatedScenesListSize_[%d]", __func__, systemAnimatedScenes,
-        systemAnimatedScenes_, threeFingerScenesList_.size(), systemAnimatedScenesList_.size());
+                               "systemAnimatedScenesListSize_[%d]",
+        __func__, systemAnimatedScenes, systemAnimatedScenes_, threeFingerScenesList_.size(),
+        systemAnimatedScenesList_.size());
     if (systemAnimatedScenes < SystemAnimatedScenes::ENTER_MISSION_CENTER ||
-            systemAnimatedScenes > SystemAnimatedScenes::OTHERS) {
+        systemAnimatedScenes > SystemAnimatedScenes::OTHERS) {
         RS_LOGD("RSMainThread::SetSystemAnimatedScenes Out of range.");
         return false;
     }
@@ -3492,9 +3487,9 @@ bool RSMainThread::SetSystemAnimatedScenes(SystemAnimatedScenes systemAnimatedSc
                 systemAnimatedScenesList_.pop_front();
             }
         } else {
-            uint64_t curTime = static_cast<uint64_t>(
-                std::chrono::duration_cast<std::chrono::nanoseconds>(
-                    std::chrono::steady_clock::now().time_since_epoch()).count());
+            uint64_t curTime = static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::chrono::steady_clock::now().time_since_epoch())
+                                                         .count());
             if (systemAnimatedScenes == SystemAnimatedScenes::ENTER_TFS_WINDOW ||
                 systemAnimatedScenes == SystemAnimatedScenes::EXIT_TFU_WINDOW ||
                 systemAnimatedScenes == SystemAnimatedScenes::ENTER_WIND_CLEAR ||
@@ -3557,7 +3552,7 @@ void RSMainThread::CheckAndUpdateInstanceContentStaticStatus(std::shared_ptr<RSS
 {
     if (instanceNode == nullptr) {
         RS_LOGE("CheckAndUpdateInstanceContentStaticStatus instanceNode invalid.");
-        return ;
+        return;
     }
     std::lock_guard<std::mutex> lock(context_->activeNodesInRootMutex_);
     auto iter = context_->activeNodesInRoot_.find(instanceNode->GetId());
@@ -3603,8 +3598,7 @@ bool RSMainThread::IsHardwareEnabledNodesNeedSync()
 
 bool RSMainThread::IsOcclusionNodesNeedSync(NodeId id)
 {
-    auto nodePtr = RSBaseRenderNode::ReinterpretCast<RSSurfaceRenderNode>(
-        GetContext().GetNodeMap().GetRenderNode(id));
+    auto nodePtr = RSBaseRenderNode::ReinterpretCast<RSSurfaceRenderNode>(GetContext().GetNodeMap().GetRenderNode(id));
     if (nodePtr == nullptr) {
         return false;
     }
@@ -3628,7 +3622,7 @@ bool RSMainThread::IsOcclusionNodesNeedSync(NodeId id)
     return needSync;
 }
 
-void RSMainThread::ShowWatermark(const std::shared_ptr<Media::PixelMap> &watermarkImg, bool flag)
+void RSMainThread::ShowWatermark(const std::shared_ptr<Media::PixelMap>& watermarkImg, bool flag)
 {
     std::lock_guard<std::mutex> lock(watermarkMutex_);
     auto screenManager_ = CreateOrGetScreenManager();
@@ -3637,9 +3631,10 @@ void RSMainThread::ShowWatermark(const std::shared_ptr<Media::PixelMap> &waterma
         constexpr int32_t maxScale = 2;
         if (screenInfo.id != INVALID_SCREEN_ID && watermarkImg &&
             (watermarkImg->GetWidth() > maxScale * static_cast<int32_t>(screenInfo.width) ||
-            watermarkImg->GetHeight() > maxScale * static_cast<int32_t>(screenInfo.height))) {
-            RS_LOGE("RSMainThread::ShowWatermark width %{public}" PRId32" or height %{public}" PRId32" has reached"
-                " the maximum limit!", watermarkImg->GetWidth(), watermarkImg->GetHeight());
+                watermarkImg->GetHeight() > maxScale * static_cast<int32_t>(screenInfo.height))) {
+            RS_LOGE("RSMainThread::ShowWatermark width %{public}" PRId32 " or height %{public}" PRId32 " has reached"
+                    " the maximum limit!",
+                watermarkImg->GetWidth(), watermarkImg->GetHeight());
             return;
         }
     }
@@ -3737,7 +3732,7 @@ void RSMainThread::UpdateDisplayNodeScreenId()
 }
 
 const uint32_t UIFIRST_MINIMUM_NODE_NUMBER = 4; // minimum window number(4) for enabling UIFirst
-const uint32_t FOLD_DEVICE_SCREEN_NUMBER = 2; // alt device has two screens
+const uint32_t FOLD_DEVICE_SCREEN_NUMBER = 2;   // alt device has two screens
 
 void RSMainThread::UpdateUIFirstSwitch()
 {
@@ -3769,7 +3764,7 @@ void RSMainThread::UpdateUIFirstSwitch()
     if (IsSingleDisplay() || HasMirrorDisplay()) {
         uint32_t LeashWindowCount = 0;
         displayNode->CollectSurfaceForUIFirstSwitch(LeashWindowCount, UIFIRST_MINIMUM_NODE_NUMBER);
-        isUiFirstOn_ = RSSystemProperties::GetUIFirstEnabled() && LeashWindowCount >=  UIFIRST_MINIMUM_NODE_NUMBER;
+        isUiFirstOn_ = RSSystemProperties::GetUIFirstEnabled() && LeashWindowCount >= UIFIRST_MINIMUM_NODE_NUMBER;
     }
     RSUifirstManager::Instance().SetUiFirstSwitch(isUiFirstOn_);
 }
@@ -3784,8 +3779,8 @@ void RSMainThread::UpdateAnimateNodeFlag()
     if (!context_) {
         return;
     }
-    context_->curFrameAnimatingNodeList_.insert(context_->animatingNodeList_.begin(),
-        context_->animatingNodeList_.end());
+    context_->curFrameAnimatingNodeList_.insert(
+        context_->animatingNodeList_.begin(), context_->animatingNodeList_.end());
     for (auto& item : context_->curFrameAnimatingNodeList_) {
         auto node = item.second.lock();
         if (node) {
@@ -3944,7 +3939,7 @@ void RSMainThread::UpdateLuminance()
     if (rootNode == nullptr) {
         return;
     }
-    bool isNeedRefreshAll{false};
+    bool isNeedRefreshAll { false };
     if (auto screenManager = CreateOrGetScreenManager()) {
         auto& rsLuminance = RSLuminanceControl::Get();
         for (const auto& child : *rootNode->GetSortedChildren()) {
@@ -3991,8 +3986,8 @@ void RSMainThread::UIExtensionNodesTraverseAndCallback()
     std::lock_guard<std::mutex> lock(uiExtensionMutex_);
     RSUniRenderUtil::UIExtensionFindAndTraverseAncestor(context_->GetNodeMap(), uiExtensionCallbackData_);
     if (CheckUIExtensionCallbackDataChanged()) {
-        RS_OPTIONAL_TRACE_NAME_FMT("RSMainThread::UIExtensionNodesTraverseAndCallback data size: [%lu]",
-            uiExtensionCallbackData_.size());
+        RS_OPTIONAL_TRACE_NAME_FMT(
+            "RSMainThread::UIExtensionNodesTraverseAndCallback data size: [%lu]", uiExtensionCallbackData_.size());
         for (const auto& item : uiExtensionListenners_) {
             auto userId = item.second.first;
             auto callback = item.second.second;

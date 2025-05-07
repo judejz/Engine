@@ -21,24 +21,26 @@
 #include "iremote_object.h"
 #include "nocopyable.h"
 
-#include "i_input_event_filter.h"
 #include "event_filter_stub.h"
+#include "i_input_event_filter.h"
 
 namespace OHOS {
 namespace MMI {
 enum class ServiceRunningState { STATE_NOT_START, STATE_RUNNING };
 class EventFilterService final : public EventFilterStub {
 public:
-    static int32_t GetNextId();
-    EventFilterService(std::shared_ptr<IInputEventFilter> filter) : filter_(filter) {}
-    DISALLOW_COPY_AND_MOVE(EventFilterService);
-    ~EventFilterService() override = default;
-    bool HandleKeyEvent(const std::shared_ptr<KeyEvent> event) override;
-    bool HandlePointerEvent(const std::shared_ptr<PointerEvent> event) override;
+  static int32_t GetNextId();
+  EventFilterService(std::shared_ptr<IInputEventFilter> filter)
+      : filter_(filter) {}
+  DISALLOW_COPY_AND_MOVE(EventFilterService);
+  ~EventFilterService() override = default;
+  bool HandleKeyEvent(const std::shared_ptr<KeyEvent> event) override;
+  bool HandlePointerEvent(const std::shared_ptr<PointerEvent> event) override;
+
 private:
-    const std::shared_ptr<IInputEventFilter> filter_;
-    static inline int32_t filterIdSeed_ = 0;
-    static inline std::mutex mutex_;
+  const std::shared_ptr<IInputEventFilter> filter_;
+  static inline int32_t filterIdSeed_ = 0;
+  static inline std::mutex mutex_;
 };
 } // namespace MMI
 } // namespace OHOS

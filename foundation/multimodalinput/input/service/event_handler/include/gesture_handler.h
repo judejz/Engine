@@ -17,8 +17,8 @@
 #define GESTURE_HANDLER_H
 
 #include <cmath>
-#include <map>
 #include <libinput.h>
+#include <map>
 
 #include "pointer_event.h"
 #include "singleton.h"
@@ -26,33 +26,37 @@
 namespace OHOS {
 namespace MMI {
 class GestureHandler {
-    DECLARE_DELAYED_SINGLETON(GestureHandler);
+  DECLARE_DELAYED_SINGLETON(GestureHandler);
 
-    struct Position {
-        double x = 0.0;
-        double y = 0.0;
-    };
+  struct Position {
+    double x = 0.0;
+    double y = 0.0;
+  };
+
 public:
-    DISALLOW_COPY_AND_MOVE(GestureHandler);
-    int32_t GestureIdentify(int32_t originType, int32_t seatSlot, double logicalX, double logicalY);
-    double GetRotateAngle();
+  DISALLOW_COPY_AND_MOVE(GestureHandler);
+  int32_t GestureIdentify(int32_t originType, int32_t seatSlot, double logicalX,
+                          double logicalY);
+  double GetRotateAngle();
 
 private:
-    void InitRotateGesture();
-    int32_t HandleTouchPadDownEvent(int32_t seatSlot, double logicalX, double logicalY);
-    int32_t HandleTouchPadMoveEvent(int32_t seatSlot, double logicalX, double logicalY);
-    int32_t HandleTouchPadUpEvent(int32_t seatSlot);
-    double CalculateAngle(std::map<int32_t, struct Position> fingerPosition);
-    double AdjustRotateAngle(double currentAngle);
+  void InitRotateGesture();
+  int32_t HandleTouchPadDownEvent(int32_t seatSlot, double logicalX,
+                                  double logicalY);
+  int32_t HandleTouchPadMoveEvent(int32_t seatSlot, double logicalX,
+                                  double logicalY);
+  int32_t HandleTouchPadUpEvent(int32_t seatSlot);
+  double CalculateAngle(std::map<int32_t, struct Position> fingerPosition);
+  double AdjustRotateAngle(double currentAngle);
 
 private:
-    bool isReady_ { false };
-    bool isStartRotate_ { false };
-    std::map<int32_t, struct Position> fingerDownPosition_;
-    std::map<int32_t, struct Position> fingerCurrentPosition_;
-    double initialAngle_ = 0.0;
-    double lastAngle_ = 0.0;
-    double rotateAngle_ = 0.0;
+  bool isReady_{false};
+  bool isStartRotate_{false};
+  std::map<int32_t, struct Position> fingerDownPosition_;
+  std::map<int32_t, struct Position> fingerCurrentPosition_;
+  double initialAngle_ = 0.0;
+  double lastAngle_ = 0.0;
+  double rotateAngle_ = 0.0;
 };
 
 #define GESTURE_HANDLER ::OHOS::DelayedSingleton<GestureHandler>::GetInstance()

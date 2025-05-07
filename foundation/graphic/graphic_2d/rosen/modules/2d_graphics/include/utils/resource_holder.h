@@ -16,6 +16,7 @@
 #ifndef RESOURCE_HOLDER_H
 #define RESOURCE_HOLDER_H
 #include "drawing/engine_adapter/impl_interface/resource_holder_impl.h"
+
 #include "utils/drawing_macros.h"
 namespace OHOS {
 namespace Rosen {
@@ -27,6 +28,7 @@ public:
     void HoldResource(const std::shared_ptr<Drawing::Image>& img);
     void ReleaseResource();
     bool IsEmpty();
+
 private:
     std::shared_ptr<ResourceHolderImpl> impl_;
 };

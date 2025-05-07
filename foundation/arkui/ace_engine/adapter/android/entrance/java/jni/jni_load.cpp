@@ -14,11 +14,11 @@
  */
 
 #include "jni.h"
+#include "jni_app_mode_config.h"
 
 #include "adapter/android/entrance/java/jni/jni_environment.h"
-#include "base/log/log.h"
 #include "base/log/ace_trace.h"
-#include "jni_app_mode_config.h"
+#include "base/log/log.h"
 
 namespace {
 
@@ -28,7 +28,7 @@ void DummyRelease(T*)
 
 const jint RET_FAIL = -1;
 
-}
+} // namespace
 
 // This is called by the VM when the shared library is first loaded.
 jint JNI_OnLoad(JavaVM* vm, void*)

@@ -22,7 +22,7 @@ namespace OHOS::Ace::NG {
 namespace {
 const char DOM_SVG_SRC_STOP_COLOR[] = "stop-color";
 const char DOM_SVG_SRC_STOP_OPACITY[] = "stop-opacity";
-}
+} // namespace
 
 SvgStop::SvgStop() : SvgNode() {}
 

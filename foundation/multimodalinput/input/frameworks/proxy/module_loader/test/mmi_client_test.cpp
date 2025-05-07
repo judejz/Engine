@@ -25,8 +25,8 @@ using namespace testing::ext;
 
 class MMIClientTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 ConnectCallback connectFun;
@@ -37,10 +37,9 @@ ConnectCallback connectFun;
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MMIClientTest, RegisterConnectedFunction, TestSize.Level1)
-{
-    MMIClient mmiClient;
-    ASSERT_NO_FATAL_FAILURE(mmiClient.RegisterConnectedFunction(connectFun));
+HWTEST_F(MMIClientTest, RegisterConnectedFunction, TestSize.Level1) {
+  MMIClient mmiClient;
+  ASSERT_NO_FATAL_FAILURE(mmiClient.RegisterConnectedFunction(connectFun));
 }
 
 /**
@@ -49,10 +48,9 @@ HWTEST_F(MMIClientTest, RegisterConnectedFunction, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MMIClientTest, RegisterDisconnectedFunction, TestSize.Level1)
-{
-    MMIClient mmiClient;
-    ASSERT_NO_FATAL_FAILURE(mmiClient.RegisterDisconnectedFunction(connectFun));
+HWTEST_F(MMIClientTest, RegisterDisconnectedFunction, TestSize.Level1) {
+  MMIClient mmiClient;
+  ASSERT_NO_FATAL_FAILURE(mmiClient.RegisterDisconnectedFunction(connectFun));
 }
 
 /**
@@ -61,11 +59,10 @@ HWTEST_F(MMIClientTest, RegisterDisconnectedFunction, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MMIClientTest, MMIClientTest_Start__001, TestSize.Level1)
-{
-    std::shared_ptr<MMIClient> client = std::make_shared<MMIClient>();
-    EXPECT_TRUE(client->Start());
-    client->Stop();
+HWTEST_F(MMIClientTest, MMIClientTest_Start__001, TestSize.Level1) {
+  std::shared_ptr<MMIClient> client = std::make_shared<MMIClient>();
+  EXPECT_TRUE(client->Start());
+  client->Stop();
 }
 
 /**
@@ -74,12 +71,12 @@ HWTEST_F(MMIClientTest, MMIClientTest_Start__001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MMIClientTest, MMIClientTest_GetCurrentConnectedStatus__001, TestSize.Level1)
-{
-    std::shared_ptr<MMIClient> client = std::make_shared<MMIClient>();
-    client->Start();
-    EXPECT_TRUE(client->GetCurrentConnectedStatus());
-    client->Stop();
+HWTEST_F(MMIClientTest, MMIClientTest_GetCurrentConnectedStatus__001,
+         TestSize.Level1) {
+  std::shared_ptr<MMIClient> client = std::make_shared<MMIClient>();
+  client->Start();
+  EXPECT_TRUE(client->GetCurrentConnectedStatus());
+  client->Stop();
 }
 
 /**
@@ -88,12 +85,11 @@ HWTEST_F(MMIClientTest, MMIClientTest_GetCurrentConnectedStatus__001, TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MMIClientTest, MMIClientTest_Reconnect_001, TestSize.Level1)
-{
-    std::shared_ptr<MMIClient> client = std::make_shared<MMIClient>();
-    client->Start();
-    EXPECT_FALSE(client->Reconnect());
-    client->Stop();
+HWTEST_F(MMIClientTest, MMIClientTest_Reconnect_001, TestSize.Level1) {
+  std::shared_ptr<MMIClient> client = std::make_shared<MMIClient>();
+  client->Start();
+  EXPECT_FALSE(client->Reconnect());
+  client->Stop();
 }
 
 /**
@@ -102,13 +98,12 @@ HWTEST_F(MMIClientTest, MMIClientTest_Reconnect_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MMIClientTest, MMIClientTest_OnDisconnect_001, TestSize.Level1)
-{
-    std::shared_ptr<MMIClient> client = std::make_shared<MMIClient>();
-    client->Start();
-    client->OnDisconnect();
-    ASSERT_NO_FATAL_FAILURE(client->OnDisconnect());
-    client->Stop();
-}
+HWTEST_F(MMIClientTest, MMIClientTest_OnDisconnect_001, TestSize.Level1) {
+  std::shared_ptr<MMIClient> client = std::make_shared<MMIClient>();
+  client->Start();
+  client->OnDisconnect();
+  ASSERT_NO_FATAL_FAILURE(client->OnDisconnect());
+  client->Stop();
 }
 } // namespace MMI
+} // namespace OHOS

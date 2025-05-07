@@ -24,13 +24,13 @@
 
 #include "http_proxy.h"
 #include "i_net_conn_service.h"
+#include "i_net_factoryreset_callback.h"
 #include "i_net_interface_callback.h"
 #include "i_net_supplier_callback.h"
 #include "net_handle.h"
 #include "net_link_info.h"
 #include "net_specifier.h"
 #include "net_supplier_callback_base.h"
-#include "i_net_factoryreset_callback.h"
 #include "safe_map.h"
 
 namespace OHOS {
@@ -152,7 +152,7 @@ public:
      * @systemapi Hide this for inner system use.
      */
     int32_t RequestNetConnection(const sptr<NetSpecifier> netSpecifier, const sptr<INetConnCallback> callback,
-                                    const uint32_t timeoutMS);
+                                 const uint32_t timeoutMS);
     /**
      * Unregister net connection callback
      *
@@ -183,7 +183,7 @@ public:
      * @systemapi Hide this for inner system use.
      */
     int32_t UnRegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback> &callback);
-    
+
     /**
      * The interface is to get default network
      *
@@ -400,10 +400,8 @@ public:
                             const std::string &nextHop);
     int32_t RemoveNetworkRoute(int32_t netId, const std::string &ifName, const std::string &destination,
                                const std::string &nextHop);
-    int32_t AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                int32_t prefixLength);
-    int32_t DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                int32_t prefixLength);
+    int32_t AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr, int32_t prefixLength);
+    int32_t DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr, int32_t prefixLength);
     int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName);
     int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName);
     int32_t GetPinSetForHostName(const std::string &hostname, std::string &pins);
@@ -417,20 +415,20 @@ public:
     void RegisterAppHttpProxyCallback(std::function<void(const HttpProxy &httpProxy)> callback, uint32_t &callbackid);
     void UnregisterAppHttpProxyCallback(uint32_t callbackid);
     int32_t SetAppHttpProxy(const HttpProxy &httpProxy);
-     /**
+    /**
      * Whether this url prefer cellular
      *
      * @param url url input
      * @param preferCellular out param, whether prefer cellular
      * @return Returns 0, unregister the network successfully, otherwise it will fail
      */
-    int32_t IsPreferCellularUrl(const std::string& url, bool& preferCellular);
+    int32_t IsPreferCellularUrl(const std::string &url, bool &preferCellular);
 
     int32_t RegisterPreAirplaneCallback(const sptr<IPreAirplaneCallback> callback);
 
     int32_t UnregisterPreAirplaneCallback(const sptr<IPreAirplaneCallback> callback);
 
-    int32_t UpdateSupplierScore(NetBearType bearerType, bool isBetter, uint32_t& supplierId);
+    int32_t UpdateSupplierScore(NetBearType bearerType, bool isBetter, uint32_t &supplierId);
 
     int32_t EnableVnicNetwork(const sptr<NetLinkInfo> &netLinkInfo, const std::set<int32_t> &uids);
 
@@ -474,8 +472,8 @@ private:
 private:
     NetConnClient();
     ~NetConnClient();
-    NetConnClient& operator=(const NetConnClient&) = delete;
-    NetConnClient(const NetConnClient&) = delete;
+    NetConnClient &operator=(const NetConnClient &) = delete;
+    NetConnClient(const NetConnClient &) = delete;
 
     sptr<INetConnService> GetProxy();
     void RecoverCallbackAndGlobalProxy();

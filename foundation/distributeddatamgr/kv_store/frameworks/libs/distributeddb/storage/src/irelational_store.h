@@ -20,29 +20,29 @@
 #include <string>
 
 #include "ref_object.h"
-#include "relationaldb_properties.h"
 #include "relational_store_connection.h"
+#include "relationaldb_properties.h"
 
 namespace DistributedDB {
 class IRelationalStore : public virtual RefObject {
 public:
-    IRelationalStore() = default;
-    ~IRelationalStore() override = default;
-    DISABLE_COPY_ASSIGN_MOVE(IRelationalStore);
+  IRelationalStore() = default;
+  ~IRelationalStore() override = default;
+  DISABLE_COPY_ASSIGN_MOVE(IRelationalStore);
 
-    // Open the database.
-    virtual int Open(const RelationalDBProperties &properties) = 0;
+  // Open the database.
+  virtual int Open(const RelationalDBProperties &properties) = 0;
 
-    virtual void WakeUpSyncer() = 0;
+  virtual void WakeUpSyncer() = 0;
 
-    // Create a db connection.
-    virtual RelationalStoreConnection *GetDBConnection(int &errCode) = 0;
+  // Create a db connection.
+  virtual RelationalStoreConnection *GetDBConnection(int &errCode) = 0;
 
-    virtual std::string GetStorePath() const = 0;
+  virtual std::string GetStorePath() const = 0;
 
-    virtual RelationalDBProperties GetProperties() const = 0;
+  virtual RelationalDBProperties GetProperties() const = 0;
 
-    virtual void Dump(int fd) = 0;
+  virtual void Dump(int fd) = 0;
 };
 } // namespace DistributedDB
 

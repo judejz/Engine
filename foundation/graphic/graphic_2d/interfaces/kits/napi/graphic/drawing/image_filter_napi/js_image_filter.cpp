@@ -15,9 +15,8 @@
 
 #include "js_image_filter.h"
 
-#include "native_value.h"
-
 #include "js_drawing_utils.h"
+#include "native_value.h"
 
 namespace OHOS::Rosen {
 namespace Drawing {
@@ -32,7 +31,7 @@ napi_value JsImageFilter::Init(napi_env env, napi_value exportObj)
 
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
-                                           sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+        sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     if (status != napi_ok) {
         ROSEN_LOGE("JsImageFilter::Init Failed to define jsImageFilter class");
         return nullptr;
@@ -78,7 +77,7 @@ napi_value JsImageFilter::Constructor(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    JsImageFilter *jsImageFilter = new JsImageFilter();
+    JsImageFilter* jsImageFilter = new JsImageFilter();
 
     status = napi_wrap(env, jsThis, jsImageFilter, JsImageFilter::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
@@ -89,11 +88,11 @@ napi_value JsImageFilter::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void JsImageFilter::Destructor(napi_env env, void *nativeObject, void *finalize)
+void JsImageFilter::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)finalize;
     if (nativeObject != nullptr) {
-        JsImageFilter *napi = reinterpret_cast<JsImageFilter *>(nativeObject);
+        JsImageFilter* napi = reinterpret_cast<JsImageFilter*>(nativeObject);
         delete napi;
     }
 }
@@ -101,7 +100,7 @@ void JsImageFilter::Destructor(napi_env env, void *nativeObject, void *finalize)
 napi_value JsImageFilter::CreateBlurImageFilter(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGC_FOUR;
-    napi_value argv[ARGC_FOUR] = {nullptr};
+    napi_value argv[ARGC_FOUR] = { nullptr };
     CHECK_PARAM_NUMBER_WITH_OPTIONAL_PARAMS(argv, argc, ARGC_THREE, ARGC_FOUR);
 
     double sigmaX = 0;
@@ -113,36 +112,34 @@ napi_value JsImageFilter::CreateBlurImageFilter(napi_env env, napi_callback_info
     int32_t tMode = 0;
     GET_ENUM_PARAM(ARGC_TWO, tMode, 0, static_cast<int32_t>(TileMode::DECAL));
 
-    JsImageFilter *jsImageFilter = nullptr;
+    JsImageFilter* jsImageFilter = nullptr;
     if (argc > ARGC_THREE) {
         GET_UNWRAP_PARAM_OR_NULL(ARGC_THREE, jsImageFilter);
     }
 
-    std::shared_ptr<ImageFilter> imageFilter = (jsImageFilter == nullptr) ?
-        nullptr : jsImageFilter->GetImageFilter();
+    std::shared_ptr<ImageFilter> imageFilter = (jsImageFilter == nullptr) ? nullptr : jsImageFilter->GetImageFilter();
 
-    std::shared_ptr<ImageFilter> imgFilter = ImageFilter::CreateBlurImageFilter(sigmaX, sigmaY,
-        static_cast<TileMode>(tMode), imageFilter, ImageBlurType::GAUSS);
+    std::shared_ptr<ImageFilter> imgFilter = ImageFilter::CreateBlurImageFilter(
+        sigmaX, sigmaY, static_cast<TileMode>(tMode), imageFilter, ImageBlurType::GAUSS);
     return JsImageFilter::Create(env, imgFilter);
 }
 
 napi_value JsImageFilter::CreateFromColorFilter(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGC_TWO;
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITH_OPTIONAL_PARAMS(argv, argc, ARGC_ONE, ARGC_TWO);
 
-    JsColorFilter *jsColorFilter = nullptr;
+    JsColorFilter* jsColorFilter = nullptr;
     GET_UNWRAP_PARAM(ARGC_ZERO, jsColorFilter);
 
-    JsImageFilter *jsImageFilter = nullptr;
+    JsImageFilter* jsImageFilter = nullptr;
     if (argc > ARGC_ONE) {
         GET_UNWRAP_PARAM_OR_NULL(ARGC_ONE, jsImageFilter);
     }
 
     std::shared_ptr<ColorFilter> colorFilter = jsColorFilter->GetColorFilter();
-    std::shared_ptr<ImageFilter> imageFilter = (jsImageFilter == nullptr) ?
-        nullptr : jsImageFilter->GetImageFilter();
+    std::shared_ptr<ImageFilter> imageFilter = (jsImageFilter == nullptr) ? nullptr : jsImageFilter->GetImageFilter();
 
     std::shared_ptr<ImageFilter> imgFilter = ImageFilter::CreateColorFilterImageFilter(*colorFilter, imageFilter);
     return JsImageFilter::Create(env, imgFilter);

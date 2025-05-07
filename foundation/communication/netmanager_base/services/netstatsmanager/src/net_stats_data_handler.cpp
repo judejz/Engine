@@ -15,11 +15,11 @@
 
 #include "net_stats_data_handler.h"
 
+#include "net_manager_constants.h"
 #include "net_mgr_log_wrapper.h"
+#include "net_stats_constants.h"
 #include "net_stats_database_defines.h"
 #include "net_stats_database_helper.h"
-#include "net_stats_constants.h"
-#include "net_manager_constants.h"
 #include "netmanager_base_common_utils.h"
 
 namespace OHOS {
@@ -88,9 +88,8 @@ int32_t NetStatsDataHandler::ReadStatsData(std::vector<NetStatsInfo> &infos, uin
     ret1 = helper->QueryData(UID_TABLE, uid, ident, start, end, infos);
     if (uid == Sim_UID) {
         ret2 = helper->QueryData(UID_SIM_TABLE, ident, start, end, uidSimTableInfos);
-        std::for_each(uidSimTableInfos.begin(), uidSimTableInfos.end(), [](NetStatsInfo &info) {
-            info.uid_ = Sim_UID;
-        });
+        std::for_each(uidSimTableInfos.begin(), uidSimTableInfos.end(),
+                      [](NetStatsInfo &info) { info.uid_ = Sim_UID; });
     } else {
         ret2 = helper->QueryData(UID_SIM_TABLE, uid, ident, start, end, uidSimTableInfos);
     }

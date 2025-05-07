@@ -17,8 +17,10 @@
 #define OP_LIST_HANDLE_H
 
 #include <vector>
-#include "utils/rect.h"
+
 #include "drawing/engine_adapter/impl_interface/OpListHandleImpl.h"
+
+#include "utils/rect.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -38,19 +40,19 @@ enum CanDrawOpErrType : int {
 
 class DRAWING_API OpListHandle {
 public:
-struct OpInfo {
-    bool canReUseCache = false;
-    int num = 0;
-    int percent = 0;
-    Rect unionRect;
-    std::vector<Rect> drawAreaRects;
-};
+    struct OpInfo {
+        bool canReUseCache = false;
+        int num = 0;
+        int percent = 0;
+        Rect unionRect;
+        std::vector<Rect> drawAreaRects;
+    };
 
     OpListHandle();
     OpListHandle(OpInfo opinfo);
     ~OpListHandle() {}
 
-    const OpInfo &GetOpInfo() const
+    const OpInfo& GetOpInfo() const
     {
         return opInfo_;
     }
@@ -60,7 +62,7 @@ struct OpInfo {
         opInfo_.canReUseCache = false;
     }
 
-template<typename T>
+    template<typename T>
     T* GetImpl() const
     {
         return opImpl_->DowncastingTo<T>();

@@ -53,8 +53,8 @@ int32_t NetConnCallbackTest::NetAvailable(sptr<NetHandle> &netHandle)
     return 0;
 }
 
-int32_t NetConnCallbackTest::NetCapabilitiesChange(
-    sptr<NetHandle> &netHandle, const sptr<NetAllCapabilities> &netAllCap)
+int32_t NetConnCallbackTest::NetCapabilitiesChange(sptr<NetHandle> &netHandle,
+                                                   const sptr<NetAllCapabilities> &netAllCap)
 {
     if (netHandle == nullptr || netAllCap == nullptr) {
         return 0;
@@ -66,14 +66,13 @@ int32_t NetConnCallbackTest::NetCapabilitiesChange(
     return 0;
 }
 
-int32_t NetConnCallbackTest::NetConnectionPropertiesChange(sptr<NetHandle> &netHandle,
-    const sptr<NetLinkInfo> &info)
+int32_t NetConnCallbackTest::NetConnectionPropertiesChange(sptr<NetHandle> &netHandle, const sptr<NetLinkInfo> &info)
 {
     if (netHandle == nullptr || info == nullptr) {
         return 0;
     }
     NETMGR_LOG_D("NetConnectionPropertiesChange: netId = %{public}d info = %{public}s", netHandle->GetNetId(),
-        info->ToString(" ").c_str());
+                 info->ToString(" ").c_str());
     NotifyAll();
     return 0;
 }
@@ -97,8 +96,8 @@ int32_t NetConnCallbackTest::NetUnavailable()
 
 int32_t NetConnCallbackTest::NetBlockStatusChange(sptr<NetHandle> &netHandle, bool blocked)
 {
-    NETMGR_LOG_D("NetConnCallbackTest::NetLost: netId = %{public}d bolcked = %{public}s",
-        netHandle->GetNetId(), blocked ? "true" : "false");
+    NETMGR_LOG_D("NetConnCallbackTest::NetLost: netId = %{public}d bolcked = %{public}s", netHandle->GetNetId(),
+                 blocked ? "true" : "false");
     NotifyAll();
     return 0;
 }

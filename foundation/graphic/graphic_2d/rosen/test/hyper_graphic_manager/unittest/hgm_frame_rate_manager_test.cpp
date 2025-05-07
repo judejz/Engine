@@ -16,9 +16,9 @@
 #include <gtest/gtest.h>
 #include <test_header.h>
 
+#include "hgm_config_callback_manager.h"
 #include "hgm_core.h"
 #include "hgm_frame_rate_manager.h"
-#include "hgm_config_callback_manager.h"
 #include "hgm_idle_detector.h"
 
 using namespace testing;
@@ -27,27 +27,27 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace {
-    int32_t width = 720;
-    int32_t height = 1080;
-    int32_t phyWidth = 685;
-    int32_t phyHeight = 1218;
-    ScreenSize screenSize = {width, height, phyWidth, phyHeight};
-    const std::string otherSurface = "Other_SF";
-    const std::string settingStrategyName = "99";
-    constexpr uint64_t  currTime = 200000000;
-    constexpr uint64_t  lastTime = 100000000;
-    constexpr pid_t appPid = 0;
-    constexpr uint32_t touchCount = 1;
-    constexpr uint32_t delay_60Ms = 60;
-    constexpr uint32_t delay_110Ms = 110;
-}
+int32_t width = 720;
+int32_t height = 1080;
+int32_t phyWidth = 685;
+int32_t phyHeight = 1218;
+ScreenSize screenSize = { width, height, phyWidth, phyHeight };
+const std::string otherSurface = "Other_SF";
+const std::string settingStrategyName = "99";
+constexpr uint64_t currTime = 200000000;
+constexpr uint64_t lastTime = 100000000;
+constexpr pid_t appPid = 0;
+constexpr uint32_t touchCount = 1;
+constexpr uint32_t delay_60Ms = 60;
+constexpr uint32_t delay_110Ms = 110;
+} // namespace
 class HgmFrameRateMgrTest : public testing::Test {
 public:
     static void SetUpTestCase();
     static void TearDownTestCase();
     void SetUp();
     void TearDown();
-    void InitHgmFrameRateManager(HgmFrameRateManager &frameRateMgr);
+    void InitHgmFrameRateManager(HgmFrameRateManager& frameRateMgr);
 };
 
 void HgmFrameRateMgrTest::SetUpTestCase() {}
@@ -91,7 +91,7 @@ HWTEST_F(HgmFrameRateMgrTest, MergeRangeByPriority, Function | SmallTest | Level
     ASSERT_EQ(voteRangeRes.second, OledRefreshRate::OLED_120_HZ);
 }
 
-void HgmFrameRateMgrTest::InitHgmFrameRateManager(HgmFrameRateManager &frameRateMgr)
+void HgmFrameRateMgrTest::InitHgmFrameRateManager(HgmFrameRateManager& frameRateMgr)
 {
     int64_t offset = 0;
     auto vsyncGenerator = CreateVSyncGenerator();
@@ -101,8 +101,11 @@ void HgmFrameRateMgrTest::InitHgmFrameRateManager(HgmFrameRateManager &frameRate
 
     auto strategyConfigs = frameRateMgr.multiAppStrategy_.GetStrategyConfigs();
     auto screenSetting = frameRateMgr.multiAppStrategy_.GetScreenSetting();
-    strategyConfigs[settingStrategyName] = { .min = OLED_NULL_HZ, .max = OLED_120_HZ, .down = OLED_144_HZ,
-        .dynamicMode = DynamicModeType::TOUCH_ENABLED, .isFactor = true };
+    strategyConfigs[settingStrategyName] = { .min = OLED_NULL_HZ,
+        .max = OLED_120_HZ,
+        .down = OLED_144_HZ,
+        .dynamicMode = DynamicModeType::TOUCH_ENABLED,
+        .isFactor = true };
     screenSetting.strategy = settingStrategyName;
     frameRateMgr.multiAppStrategy_.SetStrategyConfigs(strategyConfigs);
     frameRateMgr.multiAppStrategy_.SetScreenSetting(screenSetting);
@@ -119,12 +122,15 @@ HWTEST_F(HgmFrameRateMgrTest, HgmSetTouchUpFPS001, Function | SmallTest | Level1
     HgmFrameRateManager frameRateMgr;
     InitHgmFrameRateManager(frameRateMgr);
     PolicyConfigData::StrategyConfig strategyConfig;
-    PART("CaseDescription") {
-        STEP("1. init") {
+    PART("CaseDescription")
+    {
+        STEP("1. init")
+        {
             frameRateMgr.idleDetector_.SetAppSupportedState(true);
             frameRateMgr.UpdateSurfaceTime(otherSurface, lastTime, appPid);
         }
-        STEP("2. handle touch up event") {
+        STEP("2. handle touch up event")
+        {
             frameRateMgr.HandleTouchEvent(appPid, TouchStatus::TOUCH_DOWN, touchCount);
             frameRateMgr.HandleTouchEvent(appPid, TouchStatus::TOUCH_UP, touchCount);
             std::this_thread::sleep_for(std::chrono::milliseconds(delay_110Ms));
@@ -177,12 +183,15 @@ HWTEST_F(HgmFrameRateMgrTest, HgmSetTouchUpFPS002, Function | SmallTest | Level1
     HgmFrameRateManager frameRateMgr;
     InitHgmFrameRateManager(frameRateMgr);
     PolicyConfigData::StrategyConfig strategyConfig;
-    PART("CaseDescription") {
-        STEP("1. init") {
+    PART("CaseDescription")
+    {
+        STEP("1. init")
+        {
             frameRateMgr.idleDetector_.SetAppSupportedState(true);
             frameRateMgr.UpdateSurfaceTime(otherSurface, lastTime, appPid);
         }
-        STEP("2. handle touch up event") {
+        STEP("2. handle touch up event")
+        {
             std::vector<std::string> appBufferBlackList = { otherSurface };
             frameRateMgr.idleDetector_.UpdateAppBufferBlackList(appBufferBlackList);
             frameRateMgr.HandleTouchEvent(appPid, TouchStatus::TOUCH_DOWN, touchCount);
@@ -221,43 +230,41 @@ HWTEST_F(HgmFrameRateMgrTest, MultiThread001, Function | SmallTest | Level1)
     frameRateMgr.Init(rsController, appController, vsyncGenerator);
 
     std::vector<std::thread> testThreads;
-    
+
     for (int i = 0; i < testThreadNum; i++) {
         // HandleLightFactorStatus
-        testThreads.push_back(std::thread([&] () { frameRateMgr.HandleLightFactorStatus(i, true); }));
-        testThreads.push_back(std::thread([&] () { frameRateMgr.HandleLightFactorStatus(i, false); }));
+        testThreads.push_back(std::thread([&]() { frameRateMgr.HandleLightFactorStatus(i, true); }));
+        testThreads.push_back(std::thread([&]() { frameRateMgr.HandleLightFactorStatus(i, false); }));
 
         // HandlePackageEvent
-        testThreads.push_back(std::thread([&] () { frameRateMgr.HandlePackageEvent(i, {pkg0}); }));
-        testThreads.push_back(std::thread([&] () { frameRateMgr.HandlePackageEvent(i, {pkg1}); }));
-        testThreads.push_back(std::thread([&] () { frameRateMgr.HandlePackageEvent(i, {pkg2}); }));
-        testThreads.push_back(std::thread([&] () { frameRateMgr.HandlePackageEvent(i, {pkg0, pkg1}); }));
+        testThreads.push_back(std::thread([&]() { frameRateMgr.HandlePackageEvent(i, { pkg0 }); }));
+        testThreads.push_back(std::thread([&]() { frameRateMgr.HandlePackageEvent(i, { pkg1 }); }));
+        testThreads.push_back(std::thread([&]() { frameRateMgr.HandlePackageEvent(i, { pkg2 }); }));
+        testThreads.push_back(std::thread([&]() { frameRateMgr.HandlePackageEvent(i, { pkg0, pkg1 }); }));
 
         // HandleRefreshRateEvent
-        testThreads.push_back(std::thread([&] () { frameRateMgr.HandleRefreshRateEvent(i, {}); }));
+        testThreads.push_back(std::thread([&]() { frameRateMgr.HandleRefreshRateEvent(i, {}); }));
 
         // HandleTouchEvent
         // param 1: touchCnt
-        testThreads.push_back(std::thread([&] () { frameRateMgr.HandleTouchEvent(i, TouchStatus::TOUCH_DOWN, 1); }));
-        testThreads.push_back(std::thread([&] () { frameRateMgr.HandleTouchEvent(i, TouchStatus::TOUCH_UP, 1); }));
+        testThreads.push_back(std::thread([&]() { frameRateMgr.HandleTouchEvent(i, TouchStatus::TOUCH_DOWN, 1); }));
+        testThreads.push_back(std::thread([&]() { frameRateMgr.HandleTouchEvent(i, TouchStatus::TOUCH_UP, 1); }));
 
         // HandleRefreshRateMode
         // param -1、0、1、2、3：refresh rate mode
-        testThreads.push_back(std::thread([&] () { frameRateMgr.HandleRefreshRateMode(-1); }));
-        testThreads.push_back(std::thread([&] () { frameRateMgr.HandleRefreshRateMode(0); }));
-        testThreads.push_back(std::thread([&] () { frameRateMgr.HandleRefreshRateMode(1); }));
-        testThreads.push_back(std::thread([&] () { frameRateMgr.HandleRefreshRateMode(2); }));
-        testThreads.push_back(std::thread([&] () { frameRateMgr.HandleRefreshRateMode(3); }));
+        testThreads.push_back(std::thread([&]() { frameRateMgr.HandleRefreshRateMode(-1); }));
+        testThreads.push_back(std::thread([&]() { frameRateMgr.HandleRefreshRateMode(0); }));
+        testThreads.push_back(std::thread([&]() { frameRateMgr.HandleRefreshRateMode(1); }));
+        testThreads.push_back(std::thread([&]() { frameRateMgr.HandleRefreshRateMode(2); }));
+        testThreads.push_back(std::thread([&]() { frameRateMgr.HandleRefreshRateMode(3); }));
 
         // HandleScreenPowerStatus
-        testThreads.push_back(std::thread([&] () {
-            frameRateMgr.HandleScreenPowerStatus(i, ScreenPowerStatus::POWER_STATUS_ON);
-        }));
-        testThreads.push_back(std::thread([&] () {
-            frameRateMgr.HandleScreenPowerStatus(i, ScreenPowerStatus::POWER_STATUS_OFF);
-        }));
+        testThreads.push_back(
+            std::thread([&]() { frameRateMgr.HandleScreenPowerStatus(i, ScreenPowerStatus::POWER_STATUS_ON); }));
+        testThreads.push_back(
+            std::thread([&]() { frameRateMgr.HandleScreenPowerStatus(i, ScreenPowerStatus::POWER_STATUS_OFF); }));
     }
-    for (auto &testThread : testThreads) {
+    for (auto& testThread : testThreads) {
         if (testThread.joinable()) {
             testThread.join();
         }
@@ -277,16 +284,20 @@ HWTEST_F(HgmFrameRateMgrTest, HgmOneShotTimerTest, Function | SmallTest | Level2
     ScreenId id = 1;
     int32_t interval = 200; // 200ms means waiting time
 
-    PART("CaseDescription") {
-        STEP("1. set force update callback") {
+    PART("CaseDescription")
+    {
+        STEP("1. set force update callback")
+        {
             mgr->SetForceUpdateCallback([](bool idleTimerExpired, bool forceUpdate) {});
         }
-        STEP("2. insert and start screenTimer") {
+        STEP("2. insert and start screenTimer")
+        {
             mgr->StartScreenTimer(id, interval, nullptr, nullptr);
             auto timer = mgr->GetScreenTimer(id);
             STEP_ASSERT_NE(timer, nullptr);
         }
-        STEP("3. reset screenTimer") {
+        STEP("3. reset screenTimer")
+        {
             mgr->ResetScreenTimer(id);
             auto timer = mgr->GetScreenTimer(id);
             STEP_ASSERT_NE(timer, nullptr);
@@ -308,11 +319,11 @@ HWTEST_F(HgmFrameRateMgrTest, HgmOneShotTimerTest001, Function | SmallTest | Lev
     auto timer = HgmOneShotTimer("timer", std::chrono::milliseconds(interval), nullptr, nullptr);
     std::vector<std::thread> testThreads;
     for (int i = 0; i < testThreadNum; i++) {
-        testThreads.push_back(std::thread([&timer] () { return timer.Start(); }));
-        testThreads.push_back(std::thread([&timer] () { return timer.Reset(); }));
-        testThreads.push_back(std::thread([&timer] () { return timer.Stop(); }));
+        testThreads.push_back(std::thread([&timer]() { return timer.Start(); }));
+        testThreads.push_back(std::thread([&timer]() { return timer.Reset(); }));
+        testThreads.push_back(std::thread([&timer]() { return timer.Stop(); }));
     }
-    for (auto &testThread : testThreads) {
+    for (auto& testThread : testThreads) {
         if (testThread.joinable()) {
             testThread.join();
         }

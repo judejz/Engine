@@ -125,7 +125,7 @@ RefPtr<FrameNode> CreateMenuItems(const int32_t menuNodeId, const std::vector<NG
     auto mostMenuItemCount =
         navBarMaxNum < 0 ? theme->GetMostMenuItemCountInBar() : static_cast<uint32_t>(navBarMaxNum);
     mostMenuItemCount = SystemProperties::GetDeviceOrientation() == DeviceOrientation::LANDSCAPE ? MAX_MENU_NUM_LARGE
-                                                                                                  : mostMenuItemCount;
+                                                                                                 : mostMenuItemCount;
     navBarPattern->SetMaxMenuNum(mostMenuItemCount);
     bool needMoreButton = menuItems.size() > mostMenuItemCount ? true : false;
 
@@ -167,8 +167,8 @@ RefPtr<FrameNode> CreateMenuItems(const int32_t menuNodeId, const std::vector<NG
             // set navigation titleBar menu inspectorId
             std::string menuItemValue = menuItemNode->GetTag() + std::to_string(count);
             // Field field;
-            NavigationTitleUtil::SetInnerChildId(menuItemNode, NG::NAV_FIELD,
-                menuNode->GetTag(), menuItemValue, parentId);
+            NavigationTitleUtil::SetInnerChildId(
+                menuItemNode, NG::NAV_FIELD, menuNode->GetTag(), menuItemValue, parentId);
 
             barItemNode->MountToParent(menuItemNode);
             barItemNode->MarkModifyDone();
@@ -196,14 +196,14 @@ RefPtr<FrameNode> CreateMenuItems(const int32_t menuNodeId, const std::vector<NG
             targetId = menuItemNode->GetId();
             targetTag = menuItemNode->GetTag();
         }
-        auto barMenuNode = MenuView::Create(
-            std::move(params), targetId, targetTag, MenuType::NAVIGATION_MENU, menuParam);
+        auto barMenuNode =
+            MenuView::Create(std::move(params), targetId, targetTag, MenuType::NAVIGATION_MENU, menuParam);
         BuildMoreItemNodeAction(menuItemNode, barItemNode, barMenuNode, navBarNode);
         auto iconNode = AceType::DynamicCast<FrameNode>(barItemNode->GetChildren().front());
         NavigationTitleUtil::InitTitleBarButtonEvent(menuItemNode, iconNode, true);
 
         // read navigation "more" button
-        std::string message  = Localization::GetInstance()->GetEntryLetters("navigation.more");
+        std::string message = Localization::GetInstance()->GetEntryLetters("navigation.more");
         NavigationTitleUtil::SetAccessibility(menuItemNode, message);
 
         // set navigation titleBar "more" button inspectorId
@@ -342,7 +342,7 @@ void MountToolBar(const RefPtr<NavBarNode>& hostNode)
     } else {
         toolBarLayoutProperty->UpdateVisibility(VisibleType::VISIBLE);
         toolBarNode->SetActive(true);
-        
+
         auto&& opts = navBarLayoutProperty->GetSafeAreaExpandOpts();
         if (opts) {
             toolBarLayoutProperty->UpdateSafeAreaExpandOpts(*opts);

@@ -16,36 +16,36 @@
 #ifndef HISTREAMER_PIPELINE_CORE_EVENT_H
 #define HISTREAMER_PIPELINE_CORE_EVENT_H
 
-#include <string>
-#include <map>
 #include "plugin/common/any.h"
+#include <map>
+#include <string>
 
 namespace OHOS {
 namespace Media {
 // 各个组件向Pipeline报告的事件类型
 enum struct EventType : uint32_t {
-    EVENT_READY = 0,
-    EVENT_AUDIO_PROGRESS, // unit is HST_TIME_BASE
-    EVENT_VIDEO_PROGRESS, // unit is HST_TIME_BASE
-    EVENT_COMPLETE,
-    EVENT_ERROR,
-    EVENT_PLUGIN_ERROR,
-    EVENT_PLUGIN_EVENT,
-    EVENT_BUFFERING,
-    EVENT_BUFFER_PROGRESS,
-    EVENT_DECODER_ERROR,
-    EVENT_RESOLUTION_CHANGE,
-    EVENT_VIDEO_RENDERING_START,
-    EVENT_IS_LIVE_STREAM
+  EVENT_READY = 0,
+  EVENT_AUDIO_PROGRESS, // unit is HST_TIME_BASE
+  EVENT_VIDEO_PROGRESS, // unit is HST_TIME_BASE
+  EVENT_COMPLETE,
+  EVENT_ERROR,
+  EVENT_PLUGIN_ERROR,
+  EVENT_PLUGIN_EVENT,
+  EVENT_BUFFERING,
+  EVENT_BUFFER_PROGRESS,
+  EVENT_DECODER_ERROR,
+  EVENT_RESOLUTION_CHANGE,
+  EVENT_VIDEO_RENDERING_START,
+  EVENT_IS_LIVE_STREAM
 };
 
 struct Event {
-    std::string srcFilter;
-    EventType type;
-    Plugin::Any param;
+  std::string srcFilter;
+  EventType type;
+  Plugin::Any param;
 };
 
-const char* GetEventName(EventType type);
+const char *GetEventName(EventType type);
 } // namespace Media
 } // namespace OHOS
 #endif

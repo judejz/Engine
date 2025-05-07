@@ -14,12 +14,12 @@
  */
 
 #include "recordersetcapturerate_fuzzer.h"
-#include <iostream>
 #include "aw_common.h"
-#include "string_ex.h"
-#include "media_errors.h"
 #include "directory_ex.h"
+#include "media_errors.h"
 #include "recorder.h"
+#include "string_ex.h"
+#include <iostream>
 
 using namespace std;
 using namespace OHOS;
@@ -29,56 +29,51 @@ using namespace RecorderTestParam;
 
 namespace OHOS {
 namespace Media {
-RecorderSetCaptureRateFuzzer::RecorderSetCaptureRateFuzzer()
-{
+RecorderSetCaptureRateFuzzer::RecorderSetCaptureRateFuzzer() {}
+
+RecorderSetCaptureRateFuzzer::~RecorderSetCaptureRateFuzzer() {}
+
+bool RecorderSetCaptureRateFuzzer::FuzzRecorderSetCaptureRate(uint8_t *data,
+                                                              size_t size) {
+  constexpr int32_t audioMaxFileSize = 5000;
+  RETURN_IF(TestRecorder::CreateRecorder(), false);
+
+  static VideoRecorderConfig_ g_videoRecorderConfig;
+  g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
+  g_videoRecorderConfig.videoFormat = MPEG4;
+  g_videoRecorderConfig.outputFd =
+      open("/data/test/media/recorder_SetCaptureRate.mp4", O_RDWR);
+
+  if (g_videoRecorderConfig.outputFd > 0) {
+    TestRecorder::SetVideoSource(g_videoRecorderConfig);
+    TestRecorder::SetOutputFormat(g_videoRecorderConfig);
+    TestRecorder::CameraServicesForVideo(g_videoRecorderConfig);
+    TestRecorder::SetCaptureRate(g_videoRecorderConfig,
+                                 *reinterpret_cast<double *>(data));
+    TestRecorder::SetMaxFileSize(audioMaxFileSize, g_videoRecorderConfig);
+    TestRecorder::SetNextOutputFile(g_videoRecorderConfig);
+  }
+  close(g_videoRecorderConfig.outputFd);
+  return true;
 }
+} // namespace Media
 
-RecorderSetCaptureRateFuzzer::~RecorderSetCaptureRateFuzzer()
-{
-}
-
-bool RecorderSetCaptureRateFuzzer::FuzzRecorderSetCaptureRate(uint8_t *data, size_t size)
-{
-    constexpr int32_t audioMaxFileSize = 5000;
-    RETURN_IF(TestRecorder::CreateRecorder(), false);
-
-    static VideoRecorderConfig_ g_videoRecorderConfig;
-    g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
-    g_videoRecorderConfig.videoFormat = MPEG4;
-    g_videoRecorderConfig.outputFd = open("/data/test/media/recorder_SetCaptureRate.mp4", O_RDWR);
-
-    if (g_videoRecorderConfig.outputFd > 0) {
-        TestRecorder::SetVideoSource(g_videoRecorderConfig);
-        TestRecorder::SetOutputFormat(g_videoRecorderConfig);
-        TestRecorder::CameraServicesForVideo(g_videoRecorderConfig);
-        TestRecorder::SetCaptureRate(g_videoRecorderConfig, *reinterpret_cast<double *>(data));
-        TestRecorder::SetMaxFileSize(audioMaxFileSize, g_videoRecorderConfig);
-        TestRecorder::SetNextOutputFile(g_videoRecorderConfig);
-    }
-    close(g_videoRecorderConfig.outputFd);
+bool FuzzTestRecorderSetCaptureRate(uint8_t *data, size_t size) {
+  if (data == nullptr) {
     return true;
-}
-}
+  }
 
-bool FuzzTestRecorderSetCaptureRate(uint8_t *data, size_t size)
-{
-    if (data == nullptr) {
-        return true;
-    }
-
-    if (size < sizeof(double)) {
-        return true;
-    }
-    RecorderSetCaptureRateFuzzer testRecorder;
-    return testRecorder.FuzzRecorderSetCaptureRate(data, size);
+  if (size < sizeof(double)) {
+    return true;
+  }
+  RecorderSetCaptureRateFuzzer testRecorder;
+  return testRecorder.FuzzRecorderSetCaptureRate(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::FuzzTestRecorderSetCaptureRate(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::FuzzTestRecorderSetCaptureRate(data, size);
+  return 0;
 }
-

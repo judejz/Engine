@@ -34,10 +34,8 @@ const std::unordered_map<std::string, std::function<std::string(const ListItemCo
 void ListItemComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("sticky: ").append(GetSticky()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("editable: ").append(GetEditable()));
+    DumpLog::GetInstance().AddDesc(std::string("sticky: ").append(GetSticky()));
+    DumpLog::GetInstance().AddDesc(std::string("editable: ").append(GetEditable()));
 }
 
 std::unique_ptr<JsonValue> ListItemComposedElement::ToJsonObject() const

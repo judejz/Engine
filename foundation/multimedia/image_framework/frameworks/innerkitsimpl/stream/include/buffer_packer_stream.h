@@ -16,37 +16,32 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_STREAM_INCLUDE_BUFFER_PACKER_STREAM_H
 #define FRAMEWORKS_INNERKITSIMPL_STREAM_INCLUDE_BUFFER_PACKER_STREAM_H
 
-#include <string>
 #include "nocopyable.h"
 #include "packer_stream.h"
+#include <string>
 
 namespace OHOS {
 namespace Media {
 class BufferPackerStream : public PackerStream {
 public:
-    BufferPackerStream(uint8_t *outputData, uint32_t maxSize);
-    ~BufferPackerStream() = default;
-    bool Write(const uint8_t *buffer, uint32_t size) override;
-    int64_t BytesWritten() override;
-    bool GetCapicity(size_t &size) override;
+  BufferPackerStream(uint8_t *outputData, uint32_t maxSize);
+  ~BufferPackerStream() = default;
+  bool Write(const uint8_t *buffer, uint32_t size) override;
+  int64_t BytesWritten() override;
+  bool GetCapicity(size_t &size) override;
 
-    uint8_t* GetAddr() const override
-    {
-        return outputData_;
-    }
+  uint8_t *GetAddr() const override { return outputData_; }
 
-    void SetOffset(uint32_t offset) override
-    {
-        offset_ = offset;
-    }
+  void SetOffset(uint32_t offset) override { offset_ = offset; }
 
-    ImagePlugin::OutputStreamType GetType() override;
+  ImagePlugin::OutputStreamType GetType() override;
+
 private:
-    DISALLOW_COPY(BufferPackerStream);
+  DISALLOW_COPY(BufferPackerStream);
 
-    uint8_t *outputData_ = nullptr;
-    uint32_t maxSize_ = 0;
-    int64_t offset_ = 0;
+  uint8_t *outputData_ = nullptr;
+  uint32_t maxSize_ = 0;
+  int64_t offset_ = 0;
 };
 } // namespace Media
 } // namespace OHOS

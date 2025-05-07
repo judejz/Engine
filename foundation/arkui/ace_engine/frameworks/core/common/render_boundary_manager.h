@@ -31,6 +31,7 @@ public:
     ~RenderBoundaryManager() override = default;
 
     void PostTaskRenderBoundary(bool isDebugBoundary, const RefPtr<Container>& container);
+
 private:
     std::mutex renderLayoutBoundaryTaskMutex_;
     struct RenderLayoutBoundaryTask {
@@ -43,4 +44,3 @@ private:
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_RENDER_BOUNDARY_MANAGER_H
-

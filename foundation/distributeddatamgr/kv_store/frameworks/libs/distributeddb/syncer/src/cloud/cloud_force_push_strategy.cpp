@@ -17,45 +17,40 @@
 
 namespace DistributedDB {
 const std::string cloud_device_name = "cloud";
-OpType CloudForcePushStrategy::TagSyncDataStatus(bool existInLocal, bool isCloudWin, const LogInfo &localInfo,
-    const LogInfo &cloudInfo)
-{
-    if (CloudStorageUtils::IsDataLocked(localInfo.status)) {
-        return OpType::LOCKED_NOT_HANDLE;
-    }
-    bool isCloudDelete = IsDelete(cloudInfo);
-    if (!existInLocal) {
-        return OpType::NOT_HANDLE;
-    }
-
-    if (localInfo.cloudGid.empty()) {
-        // when cloud data is deleted, we think it is different data
-        return isCloudDelete ? OpType::NOT_HANDLE : OpType::ONLY_UPDATE_GID;
-    }
-
-    if (isCloudDelete) {
-        return OpType::CLEAR_GID;
-    }
-    if (localInfo.device == cloud_device_name) {
-        if (localInfo.timestamp == cloudInfo.timestamp) {
-            return OpType::SET_CLOUD_FORCE_PUSH_FLAG_ONE;
-        } else {
-            return OpType::SET_CLOUD_FORCE_PUSH_FLAG_ZERO;
-        }
-    }
-    if (IsLogNeedUpdate(cloudInfo, localInfo)) {
-        return OpType::ONLY_UPDATE_GID;
-    }
+OpType CloudForcePushStrategy::TagSyncDataStatus(bool existInLocal,
+                                                 bool isCloudWin,
+                                                 const LogInfo &localInfo,
+                                                 const LogInfo &cloudInfo) {
+  if (CloudStorageUtils::IsDataLocked(localInfo.status)) {
+    return OpType::LOCKED_NOT_HANDLE;
+  }
+  bool isCloudDelete = IsDelete(cloudInfo);
+  if (!existInLocal) {
     return OpType::NOT_HANDLE;
+  }
+
+  if (localInfo.cloudGid.empty()) {
+    // when cloud data is deleted, we think it is different data
+    return isCloudDelete ? OpType::NOT_HANDLE : OpType::ONLY_UPDATE_GID;
+  }
+
+  if (isCloudDelete) {
+    return OpType::CLEAR_GID;
+  }
+  if (localInfo.device == cloud_device_name) {
+    if (localInfo.timestamp == cloudInfo.timestamp) {
+      return OpType::SET_CLOUD_FORCE_PUSH_FLAG_ONE;
+    } else {
+      return OpType::SET_CLOUD_FORCE_PUSH_FLAG_ZERO;
+    }
+  }
+  if (IsLogNeedUpdate(cloudInfo, localInfo)) {
+    return OpType::ONLY_UPDATE_GID;
+  }
+  return OpType::NOT_HANDLE;
 }
 
-bool CloudForcePushStrategy::JudgeUpdateCursor()
-{
-    return false;
-}
+bool CloudForcePushStrategy::JudgeUpdateCursor() { return false; }
 
-bool CloudForcePushStrategy::JudgeUpload()
-{
-    return true;
-}
-}
+bool CloudForcePushStrategy::JudgeUpload() { return true; }
+} // namespace DistributedDB

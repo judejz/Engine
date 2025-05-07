@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "ui/rs_ui_display_soloist.h"
 
 using namespace testing;
@@ -21,12 +22,12 @@ using namespace testing::ext;
 
 namespace OHOS::Rosen {
 namespace {
-    constexpr uint32_t OLED_MIN_HZ = 0;
-    constexpr uint32_t OLED_120_HZ = 120;
-    constexpr uint32_t OLED_60_HZ = 60;
-    constexpr uint32_t OLED_30_HZ = 30;
-    constexpr uint32_t INTERVAL_TIME = 50000; // us
-}
+constexpr uint32_t OLED_MIN_HZ = 0;
+constexpr uint32_t OLED_120_HZ = 120;
+constexpr uint32_t OLED_60_HZ = 60;
+constexpr uint32_t OLED_30_HZ = 30;
+constexpr uint32_t INTERVAL_TIME = 50000; // us
+} // namespace
 class RSUIDisplaySoloistTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -83,9 +84,8 @@ HWTEST_F(RSUIDisplaySoloistTest, InsertAndRemoveSoloistTest002, TestSize.Level1)
     EXPECT_EQ(size, soloistManager.GetIdToSoloistMap().size());
 
     int32_t count = 0;
-    soloistManager.InsertOnVsyncCallback(soloistId, [&count](long long timestamp, long long targetTimestamp, void*) {
-        count = 1;
-    }, nullptr);
+    soloistManager.InsertOnVsyncCallback(
+        soloistId, [&count](long long timestamp, long long targetTimestamp, void*) { count = 1; }, nullptr);
 
     FrameRateRange frameRateRange(OLED_MIN_HZ, OLED_120_HZ, OLED_120_HZ);
     soloistManager.InsertFrameRateRange(soloistId, frameRateRange);

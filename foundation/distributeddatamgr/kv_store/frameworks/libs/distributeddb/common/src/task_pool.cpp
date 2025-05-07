@@ -19,23 +19,21 @@
 #include "task_pool_impl.h"
 
 namespace DistributedDB {
-TaskPool *TaskPool::Create(int maxThreads, int minThreads, int &errCode)
-{
-    TaskPool *taskPool = new (std::nothrow) TaskPoolImpl(maxThreads, minThreads);
-    if (taskPool == nullptr) {
-        LOGE("alloc task pool failed.");
-        errCode = -E_OUT_OF_MEMORY;
-        return nullptr;
-    }
-    errCode = E_OK;
-    return taskPool;
+TaskPool *TaskPool::Create(int maxThreads, int minThreads, int &errCode) {
+  TaskPool *taskPool = new (std::nothrow) TaskPoolImpl(maxThreads, minThreads);
+  if (taskPool == nullptr) {
+    LOGE("alloc task pool failed.");
+    errCode = -E_OUT_OF_MEMORY;
+    return nullptr;
+  }
+  errCode = E_OK;
+  return taskPool;
 }
 
-void TaskPool::Release(TaskPool *&taskPool)
-{
-    if (taskPool != nullptr) {
-        delete taskPool;
-        taskPool = nullptr;
-    }
+void TaskPool::Release(TaskPool *&taskPool) {
+  if (taskPool != nullptr) {
+    delete taskPool;
+    taskPool = nullptr;
+  }
 }
 } // namespace DistributedDB

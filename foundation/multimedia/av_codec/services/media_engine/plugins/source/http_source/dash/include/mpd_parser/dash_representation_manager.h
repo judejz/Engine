@@ -16,8 +16,8 @@
 #ifndef DASH_REPRESENTATION_MANAGER_H
 #define DASH_REPRESENTATION_MANAGER_H
 
-#include <cstdint>
 #include "dash_mpd_def.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace Media {
@@ -25,32 +25,35 @@ namespace Plugins {
 namespace HttpPlugin {
 class DashRepresentationManager {
 public:
-    explicit DashRepresentationManager(DashRepresentationInfo *representation);
-    DashRepresentationManager() = default;
-    ~DashRepresentationManager();
+  explicit DashRepresentationManager(DashRepresentationInfo *representation);
+  DashRepresentationManager() = default;
+  ~DashRepresentationManager();
 
-    void Reset();
-    void SetRepresentationInfo(DashRepresentationInfo *representation);
-    DashUrlType *GetInitSegment(int32_t &segTmpltFlag);
-    DashRepresentationInfo *GetRepresentationInfo();
-    DashRepresentationInfo *GetPreviousRepresentationInfo();
+  void Reset();
+  void SetRepresentationInfo(DashRepresentationInfo *representation);
+  DashUrlType *GetInitSegment(int32_t &segTmpltFlag);
+  DashRepresentationInfo *GetRepresentationInfo();
+  DashRepresentationInfo *GetPreviousRepresentationInfo();
 
 private:
-    void Init();
-    void Clear();
-    void ParseInitSegment();
-    void ParseInitSegmentBySegTmplt();
+  void Init();
+  void Clear();
+  void ParseInitSegment();
+  void ParseInitSegmentBySegTmplt();
 
-    DashRepresentationManager(const DashRepresentationManager &representationManager);
-    DashRepresentationManager &operator=(const DashRepresentationManager &representationManager);
+  DashRepresentationManager(
+      const DashRepresentationManager &representationManager);
+  DashRepresentationManager &
+  operator=(const DashRepresentationManager &representationManager);
 
-    DashUrlType *initSegment_{nullptr};
-    DashRepresentationInfo *representationInfo_{nullptr};
-    DashRepresentationInfo *previousRepresentationInfo_{nullptr};
-    int32_t segTmpltFlag_{0}; // indicate the initialization segment is get from SegmentTemplate@Initialization
+  DashUrlType *initSegment_{nullptr};
+  DashRepresentationInfo *representationInfo_{nullptr};
+  DashRepresentationInfo *previousRepresentationInfo_{nullptr};
+  int32_t segTmpltFlag_{0}; // indicate the initialization segment is get from
+                            // SegmentTemplate@Initialization
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_REPRESENTATION_MANAGER_H

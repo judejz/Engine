@@ -13,13 +13,13 @@
  * limitations under the License.
  */
 
+#include "screencaptureacquireaudiobuffer_ndk_fuzzer.h"
+#include "aw_common.h"
+#include "directory_ex.h"
+#include "media_errors.h"
+#include "string_ex.h"
 #include <cmath>
 #include <iostream>
-#include "aw_common.h"
-#include "string_ex.h"
-#include "media_errors.h"
-#include "directory_ex.h"
-#include "screencaptureacquireaudiobuffer_ndk_fuzzer.h"
 
 using namespace std;
 using namespace OHOS;
@@ -27,95 +27,82 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureAcquireAudioBufferNdkFuzzer::ScreenCaptureAcquireAudioBufferNdkFuzzer()
-{
+ScreenCaptureAcquireAudioBufferNdkFuzzer::
+    ScreenCaptureAcquireAudioBufferNdkFuzzer() {}
+
+ScreenCaptureAcquireAudioBufferNdkFuzzer::
+    ~ScreenCaptureAcquireAudioBufferNdkFuzzer() {}
+
+void SetConfig(OH_AVScreenCaptureConfig &config) {
+  OH_AudioCaptureInfo miccapinfo = {.audioSampleRate = 48000,
+                                    .audioChannels = 2,
+                                    .audioSource = OH_SOURCE_DEFAULT};
+
+  OH_VideoCaptureInfo videocapinfo = {.videoFrameWidth = 720,
+                                      .videoFrameHeight = 1280,
+                                      .videoSource =
+                                          OH_VIDEO_SOURCE_SURFACE_RGBA};
+
+  OH_AudioInfo audioinfo = {.micCapInfo = miccapinfo};
+
+  OH_VideoInfo videoinfo = {.videoCapInfo = videocapinfo};
+
+  config = {
+      .captureMode = OH_CAPTURE_HOME_SCREEN,
+      .dataType = OH_ORIGINAL_STREAM,
+      .audioInfo = audioinfo,
+      .videoInfo = videoinfo,
+  };
 }
 
-ScreenCaptureAcquireAudioBufferNdkFuzzer::~ScreenCaptureAcquireAudioBufferNdkFuzzer()
-{
-}
+bool ScreenCaptureAcquireAudioBufferNdkFuzzer::
+    FuzzScreenCaptureAcquireAudioBufferNdk(uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
+  screenCapture = OH_AVScreenCapture_Create();
 
-void SetConfig(OH_AVScreenCaptureConfig &config)
-{
-    OH_AudioCaptureInfo miccapinfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = OH_SOURCE_DEFAULT
-    };
+  OH_AVScreenCaptureConfig config;
+  SetConfig(config);
+  constexpr int32_t audioSourceTypesList = 5;
+  OH_AudioBuffer *audioBuffer =
+      static_cast<OH_AudioBuffer *>(malloc(sizeof(OH_AudioBuffer)));
+  if (audioBuffer == nullptr) {
+    cout << "audio buffer is nullptr" << endl;
+    return false;
+  }
+  const OH_AudioCaptureSourceType audioSourceType[audioSourceTypesList]{
+      OH_SOURCE_INVALID, OH_SOURCE_DEFAULT, OH_MIC,
+      OH_ALL_PLAYBACK,   OH_APP_PLAYBACK,
+  };
+  int32_t asourcesubscript =
+      (static_cast<int32_t>(*data)) % (audioSourceTypesList);
+  OH_AudioCaptureSourceType type = audioSourceType[asourcesubscript];
 
-    OH_VideoCaptureInfo videocapinfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1280,
-        .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
-    };
-
-    OH_AudioInfo audioinfo = {
-        .micCapInfo = miccapinfo
-    };
-
-    OH_VideoInfo videoinfo = {
-        .videoCapInfo = videocapinfo
-    };
-
-    config = {
-        .captureMode = OH_CAPTURE_HOME_SCREEN,
-        .dataType = OH_ORIGINAL_STREAM,
-        .audioInfo = audioinfo,
-        .videoInfo = videoinfo,
-    };
-}
-
-bool ScreenCaptureAcquireAudioBufferNdkFuzzer::FuzzScreenCaptureAcquireAudioBufferNdk(uint8_t *data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
-    screenCapture = OH_AVScreenCapture_Create();
-
-    OH_AVScreenCaptureConfig config;
-    SetConfig(config);
-    constexpr int32_t audioSourceTypesList = 5;
-    OH_AudioBuffer *audioBuffer = static_cast<OH_AudioBuffer*>(malloc(sizeof(OH_AudioBuffer)));
-    if (audioBuffer == nullptr) {
-        cout << "audio buffer is nullptr" << endl;
-        return false;
-    }
-    const OH_AudioCaptureSourceType audioSourceType[audioSourceTypesList] {
-        OH_SOURCE_INVALID,
-        OH_SOURCE_DEFAULT,
-        OH_MIC,
-        OH_ALL_PLAYBACK,
-        OH_APP_PLAYBACK,
-    };
-    int32_t asourcesubscript = (static_cast<int32_t>(*data)) % (audioSourceTypesList);
-    OH_AudioCaptureSourceType type = audioSourceType[asourcesubscript];
-
-    OH_AVScreenCapture_SetMicrophoneEnabled(screenCapture, true);
-    OH_AVScreenCapture_Init(screenCapture, config);
-    OH_AVScreenCapture_StartScreenCapture(screenCapture);
-    OH_AVScreenCapture_AcquireAudioBuffer(screenCapture, &audioBuffer, type);
-    OH_AVScreenCapture_ReleaseAudioBuffer(screenCapture, type);
-    OH_AVScreenCapture_StopScreenCapture(screenCapture);
-    OH_AVScreenCapture_Release(screenCapture);
-    return true;
+  OH_AVScreenCapture_SetMicrophoneEnabled(screenCapture, true);
+  OH_AVScreenCapture_Init(screenCapture, config);
+  OH_AVScreenCapture_StartScreenCapture(screenCapture);
+  OH_AVScreenCapture_AcquireAudioBuffer(screenCapture, &audioBuffer, type);
+  OH_AVScreenCapture_ReleaseAudioBuffer(screenCapture, type);
+  OH_AVScreenCapture_StopScreenCapture(screenCapture);
+  OH_AVScreenCapture_Release(screenCapture);
+  return true;
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureAcquireAudioBufferNdk(uint8_t *data, size_t size)
-{
-    if (data == nullptr) {
-        return true;
-    }
+bool FuzzTestScreenCaptureAcquireAudioBufferNdk(uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return true;
+  }
 
-    ScreenCaptureAcquireAudioBufferNdkFuzzer testScreenCapture;
-    return testScreenCapture.FuzzScreenCaptureAcquireAudioBufferNdk(data, size);
+  ScreenCaptureAcquireAudioBufferNdkFuzzer testScreenCapture;
+  return testScreenCapture.FuzzScreenCaptureAcquireAudioBufferNdk(data, size);
 }
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::FuzzTestScreenCaptureAcquireAudioBufferNdk(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::FuzzTestScreenCaptureAcquireAudioBufferNdk(data, size);
+  return 0;
 }

@@ -14,12 +14,12 @@
  */
 
 #include "core/components_v2/list/rosen_render_list.h"
-#include "core/components_v2/list/render_list_item_group.h"
 
 #include "render_service_client/core/ui/rs_node.h"
 
 #include "base/utils/utils.h"
 #include "core/components/common/painter/rosen_scroll_bar_painter.h"
+#include "core/components_v2/list/render_list_item_group.h"
 #ifdef USE_ROSEN_DRAWING
 #include "core/components_ng/render/drawing.h"
 #endif
@@ -57,12 +57,12 @@ void RosenRenderList::DrawDividerOnNode(const std::shared_ptr<RSNode>& rsNode, c
         });
 }
 #else
-void RosenRenderList::DrawDividerOnNode(const std::shared_ptr<RSNode>& rsNode, const RSPen& pen,
-    bool isVertical, double startCrossAxis, double mainAxis, double endCrossAxis)
+void RosenRenderList::DrawDividerOnNode(const std::shared_ptr<RSNode>& rsNode, const RSPen& pen, bool isVertical,
+    double startCrossAxis, double mainAxis, double endCrossAxis)
 {
     rsNode->DrawOnNode(Rosen::RSModifierType::CONTENT_STYLE,
-        [isVertical = vertical_, startX = startCrossAxis, startY = mainAxis, endX = endCrossAxis, endY = mainAxis,
-            pen](const std::shared_ptr<RSCanvas>& canvas) mutable {
+        [isVertical = vertical_, startX = startCrossAxis, startY = mainAxis, endX = endCrossAxis, endY = mainAxis, pen](
+            const std::shared_ptr<RSCanvas>& canvas) mutable {
             if (!canvas) {
                 LOGE("drawing canvas is nullptr when try pen divider for list");
                 return;
@@ -253,8 +253,8 @@ void RosenRenderList::PaintSelectedZone(RenderContext& context)
     canvas->drawRect(skRect, fillGeometry);
     canvas->drawRect(skRect, strokeGeometry);
 #else
-    RSRect rect = RSRect(
-        mouseStartOffset_.GetX(), mouseStartOffset_.GetY(), mouseEndOffset_.GetX(), mouseEndOffset_.GetY());
+    RSRect rect =
+        RSRect(mouseStartOffset_.GetX(), mouseStartOffset_.GetY(), mouseEndOffset_.GetX(), mouseEndOffset_.GetY());
 
     RSBrush fillGeometry;
     fillGeometry.SetAntiAlias(true);
@@ -306,20 +306,15 @@ void RosenRenderList::PaintItemZone(RenderContext& context, const RefPtr<RenderL
 
     canvas->drawRRect(rrect, fillGeometry);
 #else
-    RSRect rect = RSRect(item->GetPaintRect().GetOffset().GetX(),
-        item->GetPaintRect().GetOffset().GetY(),
+    RSRect rect = RSRect(item->GetPaintRect().GetOffset().GetX(), item->GetPaintRect().GetOffset().GetY(),
         item->GetPaintRect().Width() + item->GetPaintRect().GetOffset().GetX(),
         item->GetPaintRect().Height() + item->GetPaintRect().GetOffset().GetY());
 
     std::vector<RSPoint> rectRadii;
-    rectRadii.push_back(
-        RSPoint(NormalizeToPx(item->GetBorderRadius()), NormalizeToPx(item->GetBorderRadius())));
-    rectRadii.push_back(
-        RSPoint(NormalizeToPx(item->GetBorderRadius()), NormalizeToPx(item->GetBorderRadius())));
-    rectRadii.push_back(
-        RSPoint(NormalizeToPx(item->GetBorderRadius()), NormalizeToPx(item->GetBorderRadius())));
-    rectRadii.push_back(
-        RSPoint(NormalizeToPx(item->GetBorderRadius()), NormalizeToPx(item->GetBorderRadius())));
+    rectRadii.push_back(RSPoint(NormalizeToPx(item->GetBorderRadius()), NormalizeToPx(item->GetBorderRadius())));
+    rectRadii.push_back(RSPoint(NormalizeToPx(item->GetBorderRadius()), NormalizeToPx(item->GetBorderRadius())));
+    rectRadii.push_back(RSPoint(NormalizeToPx(item->GetBorderRadius()), NormalizeToPx(item->GetBorderRadius())));
+    rectRadii.push_back(RSPoint(NormalizeToPx(item->GetBorderRadius()), NormalizeToPx(item->GetBorderRadius())));
 
     RSRoundRect rrect(rect, rectRadii);
 

@@ -19,13 +19,13 @@
 #include <iostream>
 #include <map>
 
-#include "ffrt.h"
 #include "dns_resolv_config.h"
+#include "ffrt.h"
 #include "netnative_log_wrapper.h"
 #include "uid_range.h"
 #ifdef FEATURE_NET_FIREWALL_ENABLE
-#include "netfirewall_parcel.h"
 #include "i_netfirewall_callback.h"
+#include "netfirewall_parcel.h"
 #include "suffix_match_trie.h"
 #include <unordered_map>
 #endif

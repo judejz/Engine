@@ -27,10 +27,10 @@ namespace TextEngine {
 class VariantFontStyleSet {
 public:
     VariantFontStyleSet() noexcept(true) = default;
-    explicit VariantFontStyleSet(const std::shared_ptr<TexgineFontStyleSet> &tfss) noexcept(true);
-    explicit VariantFontStyleSet(const std::shared_ptr<DynamicFontStyleSet> &dfss) noexcept(true);
-    explicit VariantFontStyleSet(std::shared_ptr<TexgineFontStyleSet> &tfss) noexcept(true);
-    explicit VariantFontStyleSet(std::shared_ptr<DynamicFontStyleSet> &dfss) noexcept(true);
+    explicit VariantFontStyleSet(const std::shared_ptr<TexgineFontStyleSet>& tfss) noexcept(true);
+    explicit VariantFontStyleSet(const std::shared_ptr<DynamicFontStyleSet>& dfss) noexcept(true);
+    explicit VariantFontStyleSet(std::shared_ptr<TexgineFontStyleSet>& tfss) noexcept(true);
+    explicit VariantFontStyleSet(std::shared_ptr<DynamicFontStyleSet>& dfss) noexcept(true);
     explicit VariantFontStyleSet(std::nullptr_t) noexcept(true);
 
     std::shared_ptr<TexgineFontStyleSet> TryToTexgineFontStyleSet() const noexcept(false);
@@ -40,6 +40,7 @@ public:
     void GetStyle(int index, std::shared_ptr<TexgineFontStyle> style, std::shared_ptr<TexgineString> name);
     std::shared_ptr<TexgineTypeface> CreateTypeface(int index);
     std::shared_ptr<TexgineTypeface> MatchStyle(std::shared_ptr<TexgineFontStyle> pattern);
+
 private:
     void CheckPointer(bool nullable = false) const noexcept(false);
 

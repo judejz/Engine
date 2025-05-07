@@ -53,7 +53,7 @@ private:
     void InitBorderImageOutset();
     void ParseNegativeNumberToZeroOrCeil(double& value);
 
-    bool hasWidthProp_  = false;
+    bool hasWidthProp_ = false;
     BorderImageProperty borderImageProperty_;
     BorderWidthProperty widthProp_;
     SizeF paintSize_;

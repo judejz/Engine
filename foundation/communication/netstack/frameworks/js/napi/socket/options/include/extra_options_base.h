@@ -21,58 +21,58 @@
 namespace OHOS::NetStack::Socket {
 class ExtraOptionsBase {
 public:
-    ExtraOptionsBase();
+  ExtraOptionsBase();
 
-    ~ExtraOptionsBase() = default;
+  ~ExtraOptionsBase() = default;
 
-    void SetReceiveBufferSize(uint32_t receiveBufferSize);
+  void SetReceiveBufferSize(uint32_t receiveBufferSize);
 
-    void SetSendBufferSize(uint32_t sendBufferSize);
+  void SetSendBufferSize(uint32_t sendBufferSize);
 
-    void SetReuseAddress(bool reuseAddress);
+  void SetReuseAddress(bool reuseAddress);
 
-    void SetSocketTimeout(uint32_t socketTimeout);
+  void SetSocketTimeout(uint32_t socketTimeout);
 
-    [[nodiscard]] uint32_t GetReceiveBufferSize() const;
+  [[nodiscard]] uint32_t GetReceiveBufferSize() const;
 
-    [[nodiscard]] uint32_t GetSendBufferSize() const;
+  [[nodiscard]] uint32_t GetSendBufferSize() const;
 
-    [[nodiscard]] bool IsReuseAddress() const;
+  [[nodiscard]] bool IsReuseAddress() const;
 
-    [[nodiscard]] uint32_t GetSocketTimeout() const;
+  [[nodiscard]] uint32_t GetSocketTimeout() const;
 
-    [[nodiscard]] bool AlreadySetRecvBufSize() const;
+  [[nodiscard]] bool AlreadySetRecvBufSize() const;
 
-    void SetRecvBufSizeFlag(bool flag);
+  void SetRecvBufSizeFlag(bool flag);
 
-    [[nodiscard]] bool AlreadySetSendBufSize() const;
+  [[nodiscard]] bool AlreadySetSendBufSize() const;
 
-    void SetSendBufSizeFlag(bool flag);
+  void SetSendBufSizeFlag(bool flag);
 
-    [[nodiscard]] bool AlreadySetTimeout() const;
+  [[nodiscard]] bool AlreadySetTimeout() const;
 
-    void SetTimeoutFlag(bool flag);
+  void SetTimeoutFlag(bool flag);
 
-    [[nodiscard]] bool AlreadySetReuseAddr() const;
+  [[nodiscard]] bool AlreadySetReuseAddr() const;
 
-    void SetReuseaddrFlag(bool flag);
+  void SetReuseaddrFlag(bool flag);
 
 private:
-    uint32_t receiveBufferSize_;
+  uint32_t receiveBufferSize_;
 
-    uint32_t sendBufferSize_;
+  uint32_t sendBufferSize_;
 
-    bool reuseAddress_;
+  bool reuseAddress_;
 
-    uint32_t socketTimeout_;
+  uint32_t socketTimeout_;
 
-    bool recvBufSizeFlag_ = false;
+  bool recvBufSizeFlag_ = false;
 
-    bool sendBufSizeFlag_ = false;
+  bool sendBufSizeFlag_ = false;
 
-    bool timeoutFlag_ = false;
+  bool timeoutFlag_ = false;
 
-    bool reuseAddrFlag_ = false;
+  bool reuseAddrFlag_ = false;
 };
 } // namespace OHOS::NetStack::Socket
 

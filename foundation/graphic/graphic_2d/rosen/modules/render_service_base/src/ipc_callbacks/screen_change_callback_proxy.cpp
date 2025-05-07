@@ -22,8 +22,7 @@ namespace OHOS {
 namespace Rosen {
 RSScreenChangeCallbackProxy::RSScreenChangeCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<RSIScreenChangeCallback>(impl)
-{
-}
+{}
 
 void RSScreenChangeCallbackProxy::OnScreenChanged(ScreenId id, ScreenEvent event)
 {
@@ -31,7 +30,7 @@ void RSScreenChangeCallbackProxy::OnScreenChanged(ScreenId id, ScreenEvent event
     MessageParcel reply;
     MessageOption option;
 
-    if(!data.WriteInterfaceToken(RSIScreenChangeCallback::GetDescriptor())) {
+    if (!data.WriteInterfaceToken(RSIScreenChangeCallback::GetDescriptor())) {
         return;
     }
 

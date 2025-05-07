@@ -16,43 +16,44 @@
 #ifndef CODECLIST_SERVICE_STUB_MOCK_H
 #define CODECLIST_SERVICE_STUB_MOCK_H
 
-#include <gmock/gmock.h>
 #include "avcodec_errors.h"
 #include "ipc/av_codec_service_ipc_interface_code.h"
 #include "iremote_broker.h"
 #include "iremote_stub.h"
 #include "nocopyable.h"
+#include <gmock/gmock.h>
 
 namespace OHOS {
 namespace MediaAVCodec {
 class IStandardCodecListService : public IRemoteBroker {
 public:
-    virtual ~IStandardCodecListService() = default;
+  virtual ~IStandardCodecListService() = default;
 
-    virtual int32_t DestroyStub() = 0;
+  virtual int32_t DestroyStub() = 0;
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardCodecListService");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardCodecListService");
 };
 
 class CodecListServiceStub;
 class CodecListServiceStubMock {
 public:
-    CodecListServiceStubMock() = default;
-    ~CodecListServiceStubMock() = default;
+  CodecListServiceStubMock() = default;
+  ~CodecListServiceStubMock() = default;
 
-    MOCK_METHOD(void, CodecListServiceStubDtor, ());
-    MOCK_METHOD(CodecListServiceStub *, Create, ());
-    MOCK_METHOD(int32_t, DestroyStub, ());
+  MOCK_METHOD(void, CodecListServiceStubDtor, ());
+  MOCK_METHOD(CodecListServiceStub *, Create, ());
+  MOCK_METHOD(int32_t, DestroyStub, ());
 };
 
-class CodecListServiceStub : public IRemoteStub<IStandardCodecListService>, public NoCopyable {
+class CodecListServiceStub : public IRemoteStub<IStandardCodecListService>,
+                             public NoCopyable {
 public:
-    static void RegisterMock(std::shared_ptr<CodecListServiceStubMock> &mock);
+  static void RegisterMock(std::shared_ptr<CodecListServiceStubMock> &mock);
 
-    static sptr<CodecListServiceStub> Create();
-    CodecListServiceStub();
-    ~CodecListServiceStub();
-    int32_t DestroyStub() override;
+  static sptr<CodecListServiceStub> Create();
+  CodecListServiceStub();
+  ~CodecListServiceStub();
+  int32_t DestroyStub() override;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

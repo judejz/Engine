@@ -26,14 +26,14 @@ void SetDisturbanceField(ArkUINodeHandle node, const ArkUIInt32orFloat32* values
     std::vector<ParticleDisturbance> dataArray;
     for (ArkUI_Int32 i = 0; i < length / 10; i++) {
         ParticleDisturbance disturbanceField;
-        disturbanceField.strength = values[i*10].f32;
-        disturbanceField.shape = static_cast<ParticleDisturbanceShapeType>(values[i*10+1].i32);
-        disturbanceField.size[0] = values[i*10+2].i32, disturbanceField.size[1] = values[i*10+3].i32,
-        disturbanceField.position[0] = values[i*10+4].i32, disturbanceField.position[1] = values[i*10+5].i32,
-        disturbanceField.feather = values[i*10+6].i32;
-        disturbanceField.noiseScale = values[i*10+7].f32;
-        disturbanceField.noiseFrequency = values[i*10+8].f32;
-        disturbanceField.noiseAmplitude = values[i*10+9].f32;
+        disturbanceField.strength = values[i * 10].f32;
+        disturbanceField.shape = static_cast<ParticleDisturbanceShapeType>(values[i * 10 + 1].i32);
+        disturbanceField.size[0] = values[i * 10 + 2].i32, disturbanceField.size[1] = values[i * 10 + 3].i32,
+        disturbanceField.position[0] = values[i * 10 + 4].i32, disturbanceField.position[1] = values[i * 10 + 5].i32,
+        disturbanceField.feather = values[i * 10 + 6].i32;
+        disturbanceField.noiseScale = values[i * 10 + 7].f32;
+        disturbanceField.noiseFrequency = values[i * 10 + 8].f32;
+        disturbanceField.noiseAmplitude = values[i * 10 + 9].f32;
         dataArray.push_back(disturbanceField);
     }
     ParticleModelNG::DisturbanceField(dataArray, frameNode);
@@ -55,9 +55,9 @@ void setEmitter(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, ArkUI_I
     for (ArkUI_Int32 i = 0; i < length / 9; i++) {
         EmitterProperty prop;
 
-        //The numbers 0-9 represent each attribute in the object, corresponding to index，hasEmitRate，emitRate,
-        //hasPosition，positionX，positionY，hasSize，sizeX，sizeY. Among them, index 1, 3, and 6 are marker values,
-        // indicating whether the attributes following the markers exist.
+        // The numbers 0-9 represent each attribute in the object, corresponding to index，hasEmitRate，emitRate,
+        // hasPosition，positionX，positionY，hasSize，sizeX，sizeY. Among them, index 1, 3, and 6 are marker values,
+        //  indicating whether the attributes following the markers exist.
         prop.index = values[i * 9].i32;
         if (values[i * 9 + 1].i32 == 1) {
             prop.emitRate = values[i * 9 + 2].i32;
@@ -92,9 +92,8 @@ const ArkUIParticleModifier* GetParticleModifier()
 
 const CJUIParticleModifier* GetCJUIParticleModifier()
 {
-    static const CJUIParticleModifier modifier = {
-        SetDisturbanceField, ResetDisturbanceField, setEmitter, resetEmitter
-    };
+    static const CJUIParticleModifier modifier = { SetDisturbanceField, ResetDisturbanceField, setEmitter,
+        resetEmitter };
     return &modifier;
 }
 } // namespace NodeModifier

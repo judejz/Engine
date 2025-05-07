@@ -22,7 +22,8 @@ namespace OHOS::Ace {
 class DrawingColorFilterIos : public DrawingColorFilter {
 public:
     explicit DrawingColorFilterIos(std::shared_ptr<Rosen::Drawing::ColorFilter> colorFilter)
-        : colorFilter_(std::move(colorFilter)) {}
+        : colorFilter_(std::move(colorFilter))
+    {}
     ~DrawingColorFilterIos() override = default;
     void* GetDrawingColorFilterSptrAddr() override;
 

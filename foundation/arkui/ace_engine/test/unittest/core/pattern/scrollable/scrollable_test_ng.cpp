@@ -1787,7 +1787,7 @@ HWTEST_F(ScrollableTestNg, Fling001, TestSize.Level1)
     auto scrollable = scrollableEvent->GetScrollable();
     scrollable->SetFriction(friction);
     scrollPn->Fling(correctVelocity);
-    float finalPosition_= scrollable->finalPosition_;
+    float finalPosition_ = scrollable->finalPosition_;
     EXPECT_EQ(finalPosition_, finalPosition);
 }
 

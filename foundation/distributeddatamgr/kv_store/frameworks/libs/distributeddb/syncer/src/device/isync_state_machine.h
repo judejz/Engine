@@ -27,55 +27,62 @@
 namespace DistributedDB {
 class ISyncStateMachine {
 public:
-    virtual ~ISyncStateMachine() {};
+  virtual ~ISyncStateMachine(){};
 
-    // Init the SyncStateMachine, this function must be called before any other call.
-    virtual int Initialize(ISyncTaskContext *context, ISyncInterface *syncInterface,
-        const std::shared_ptr<Metadata> &metadata, ICommunicator *communicator) = 0;
+  // Init the SyncStateMachine, this function must be called before any other
+  // call.
+  virtual int Initialize(ISyncTaskContext *context,
+                         ISyncInterface *syncInterface,
+                         const std::shared_ptr<Metadata> &metadata,
+                         ICommunicator *communicator) = 0;
 
-    // start a sync step
-    virtual int StartSync() = 0;
+  // start a sync step
+  virtual int StartSync() = 0;
 
-    // send Message to the StateMachine
-    virtual int ReceiveMessageCallback(Message *inMsg) = 0;
+  // send Message to the StateMachine
+  virtual int ReceiveMessageCallback(Message *inMsg) = 0;
 
-    // call when timeout
-    virtual int TimeoutCallback(TimerId timerId) = 0;
+  // call when timeout
+  virtual int TimeoutCallback(TimerId timerId) = 0;
 
-    // Force stop the state machine
-    virtual void Abort() = 0;
+  // Force stop the state machine
+  virtual void Abort() = 0;
 
-    // Force stop the state machine now
-    virtual void AbortImmediately() = 0;
+  // Force stop the state machine now
+  virtual void AbortImmediately() = 0;
 
-    // Force stop current task with sessionId
-    virtual void InnerErrorAbort(uint32_t sessionId) = 0;
+  // Force stop current task with sessionId
+  virtual void InnerErrorAbort(uint32_t sessionId) = 0;
 
-    // Called by CommErrHandler, Sub class should realize this function to abort sync when handle err
-    virtual void CommErrAbort(uint32_t sessionId = 0) = 0;
+  // Called by CommErrHandler, Sub class should realize this function to abort
+  // sync when handle err
+  virtual void CommErrAbort(uint32_t sessionId = 0) = 0;
 
-    // start a timer to ResetWatchDog when sync data one (key,value) size bigger than mtu
-    virtual bool StartFeedDogForSync(uint32_t time, SyncDirectionFlag flag) = 0;
+  // start a timer to ResetWatchDog when sync data one (key,value) size bigger
+  // than mtu
+  virtual bool StartFeedDogForSync(uint32_t time, SyncDirectionFlag flag) = 0;
 
-    // stop timer to ResetWatchDog when sync data one (key,value) size bigger than mtu
-    virtual void StopFeedDogForSync(SyncDirectionFlag flag) = 0;
+  // stop timer to ResetWatchDog when sync data one (key,value) size bigger than
+  // mtu
+  virtual void StopFeedDogForSync(SyncDirectionFlag flag) = 0;
 
-    // check if need trigger query auto sync and get query from inMsg
-    virtual bool IsNeedTriggerQueryAutoSync(Message *inMsg, QuerySyncObject &query) = 0;
+  // check if need trigger query auto sync and get query from inMsg
+  virtual bool IsNeedTriggerQueryAutoSync(Message *inMsg,
+                                          QuerySyncObject &query) = 0;
 
-    // Notify machine is closing, should release some lock
-    virtual void NotifyClosing() = 0;
+  // Notify machine is closing, should release some lock
+  virtual void NotifyClosing() = 0;
 
-    // start a timer to ResetWatchDog when get data and send notify ack if need
-    virtual void StartFeedDogForGetData(uint32_t sessionId) = 0;
+  // start a timer to ResetWatchDog when get data and send notify ack if need
+  virtual void StartFeedDogForGetData(uint32_t sessionId) = 0;
 
-    // start a timer to ResetWatchDog when get data
-    virtual void StopFeedDogForGetData() = 0;
+  // start a timer to ResetWatchDog when get data
+  virtual void StopFeedDogForGetData() = 0;
 
-    // schema change and reset ability finish status
-    virtual void SchemaChange() = 0;
+  // schema change and reset ability finish status
+  virtual void SchemaChange() = 0;
 
-    virtual void TimeChange() = 0;
+  virtual void TimeChange() = 0;
 };
 } // namespace DistributedDB
 

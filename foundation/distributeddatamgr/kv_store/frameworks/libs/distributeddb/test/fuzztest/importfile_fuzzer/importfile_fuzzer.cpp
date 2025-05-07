@@ -14,11 +14,11 @@
  */
 
 #include "importfile_fuzzer.h"
-#include <fstream>
 #include "distributeddb_data_generate_unit_test.h"
 #include "distributeddb_tools_test.h"
 #include "platform_specific.h"
 #include "process_communicator_test_stub.h"
+#include <fstream>
 
 using namespace DistributedDB;
 using namespace DistributedDBTest;
@@ -27,59 +27,60 @@ using namespace std;
 static KvStoreConfig g_config;
 
 namespace OHOS {
-void SingerVerImport(const uint8_t *data, size_t size, const std::string &importFile)
-{
-    static auto kvManager = KvStoreDelegateManager("APP_ID", "USER_ID");
-    kvManager.SetKvStoreConfig(g_config);
-    kvManager.SetProcessLabel("FUZZ", "DISTRIBUTEDDB");
-    kvManager.SetProcessCommunicator(std::make_shared<ProcessCommunicatorTestStub>());
-    CipherPassword passwd;
-    passwd.SetValue(data, size);
-    KvStoreNbDelegate::Option option = {true, false, true, CipherType::DEFAULT, passwd};
+void SingerVerImport(const uint8_t *data, size_t size,
+                     const std::string &importFile) {
+  static auto kvManager = KvStoreDelegateManager("APP_ID", "USER_ID");
+  kvManager.SetKvStoreConfig(g_config);
+  kvManager.SetProcessLabel("FUZZ", "DISTRIBUTEDDB");
+  kvManager.SetProcessCommunicator(
+      std::make_shared<ProcessCommunicatorTestStub>());
+  CipherPassword passwd;
+  passwd.SetValue(data, size);
+  KvStoreNbDelegate::Option option = {true, false, true, CipherType::DEFAULT,
+                                      passwd};
 
-    KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
-    kvManager.GetKvStore("distributed_import_single", option,
-        [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
-            if (status == DBStatus::OK) {
-                kvNbDelegatePtr = kvNbDelegate;
-            }
-        });
-    if (kvNbDelegatePtr == nullptr) {
-        return;
-    }
+  KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
+  kvManager.GetKvStore(
+      "distributed_import_single", option,
+      [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate *kvNbDelegate) {
+        if (status == DBStatus::OK) {
+          kvNbDelegatePtr = kvNbDelegate;
+        }
+      });
+  if (kvNbDelegatePtr == nullptr) {
+    return;
+  }
 
-    kvNbDelegatePtr->Import(importFile, passwd);
-    kvManager.CloseKvStore(kvNbDelegatePtr);
-    kvManager.DeleteKvStore("distributed_import_single");
+  kvNbDelegatePtr->Import(importFile, passwd);
+  kvManager.CloseKvStore(kvNbDelegatePtr);
+  kvManager.DeleteKvStore("distributed_import_single");
 }
 
-bool MakeImportFile(const uint8_t *data, size_t size, const std::string &realPath)
-{
-    std::ofstream ofs(realPath, std::ofstream::out);
-    if (!ofs.is_open()) {
-        LOGE("the file open failed");
-        return false;
-    }
-    ofs.write(reinterpret_cast<const char *>(data), size);
-    return true;
+bool MakeImportFile(const uint8_t *data, size_t size,
+                    const std::string &realPath) {
+  std::ofstream ofs(realPath, std::ofstream::out);
+  if (!ofs.is_open()) {
+    LOGE("the file open failed");
+    return false;
+  }
+  ofs.write(reinterpret_cast<const char *>(data), size);
+  return true;
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    std::string dataDir;
-    std::string testDataDir(data, data + size);
-    DistributedDBToolsTest::TestDirInit(dataDir);
-    g_config.dataDir = dataDir;
-    std::string path = dataDir + "/fuzz" + testDataDir;
-    std::string realPath;
-    OS::GetRealPath(path, realPath);
-    if (OHOS::MakeImportFile(data, size, realPath)) {
-        OHOS::SingerVerImport(data, size, realPath);
-    }
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  std::string dataDir;
+  std::string testDataDir(data, data + size);
+  DistributedDBToolsTest::TestDirInit(dataDir);
+  g_config.dataDir = dataDir;
+  std::string path = dataDir + "/fuzz" + testDataDir;
+  std::string realPath;
+  OS::GetRealPath(path, realPath);
+  if (OHOS::MakeImportFile(data, size, realPath)) {
+    OHOS::SingerVerImport(data, size, realPath);
+  }
 
-    DistributedDBToolsTest::RemoveTestDbFiles(dataDir);
-    return 0;
+  DistributedDBToolsTest::RemoveTestDbFiles(dataDir);
+  return 0;
 }
-

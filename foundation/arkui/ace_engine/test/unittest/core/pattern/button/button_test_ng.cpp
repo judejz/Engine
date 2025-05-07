@@ -1431,7 +1431,8 @@ HWTEST_F(ButtonTestNg, ButtonPatternTest026, TestSize.Level1)
     /**
      * @tc.steps: step1. create button and get frameNode
      */
-    TestProperty testProperty;;
+    TestProperty testProperty;
+    ;
     auto frameNode = CreateLabelButtonParagraph(CREATE_VALUE, testProperty);
     ASSERT_NE(frameNode, nullptr);
     auto gesture = frameNode->GetOrCreateGestureEventHub();
@@ -1476,10 +1477,10 @@ HWTEST_F(ButtonTestNg, ButtonPatternTest027, TestSize.Level1)
     ASSERT_NE(buttonPattern, nullptr);
     buttonPattern->OnTouchDown();
     auto node = [](ButtonConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(CREATE_VALUE, config.label_);
-            EXPECT_EQ(true, config.pressed_);
-            return nullptr;
-        };
+        EXPECT_EQ(CREATE_VALUE, config.label_);
+        EXPECT_EQ(true, config.pressed_);
+        return nullptr;
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -1593,7 +1594,7 @@ HWTEST_F(ButtonTestNg, ButtonPatternTestModifier001, TestSize.Level1)
     /**
      * Mock the func, set the result to 'TEST_RESULT'.
      * when the func is excuted successfully, the result will be changed.
-    */
+     */
     std::string result;
     auto node = [&result](ButtonConfiguration config) -> RefPtr<FrameNode> {
         result = TEST_RESULT;
@@ -1637,7 +1638,7 @@ HWTEST_F(ButtonTestNg, ButtonPatternTestModifier002, TestSize.Level1)
      * Mock the func, set the result to 'TEST_RESULT'.
      * when the func is excuted successfully, the result will be changed.
      * when the func is excuted, it will generate a button node.
-    */
+     */
     std::string result;
     auto node = [&result, this](ButtonConfiguration config) -> RefPtr<FrameNode> {
         result = TEST_RESULT_CAPSULE;
@@ -1707,11 +1708,11 @@ HWTEST_F(ButtonTestNg, ButtonBuilderNameTest001, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [buttonLabel](ButtonConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(buttonLabel, config.label_);
-            EXPECT_EQ(true, config.pressed_);
-            EXPECT_EQ(true, config.enabled_);
-            return nullptr;
-        };
+        EXPECT_EQ(buttonLabel, config.label_);
+        EXPECT_EQ(true, config.pressed_);
+        EXPECT_EQ(true, config.enabled_);
+        return nullptr;
+    };
 
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
@@ -1749,11 +1750,11 @@ HWTEST_F(ButtonTestNg, ButtonBuilderNameTest002, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [buttonLabel](ButtonConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(buttonLabel, config.label_);
-            EXPECT_EQ(true, config.pressed_);
-            EXPECT_EQ(true, config.enabled_);
-            return nullptr;
-        };
+        EXPECT_EQ(buttonLabel, config.label_);
+        EXPECT_EQ(true, config.pressed_);
+        EXPECT_EQ(true, config.enabled_);
+        return nullptr;
+    };
 
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
@@ -1791,11 +1792,11 @@ HWTEST_F(ButtonTestNg, ButtonBuilderNameTest003, TestSize.Level1)
      * @tc.steps: step3. make builderFunc
      */
     auto node = [buttonLabel](ButtonConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(buttonLabel, config.label_);
-            EXPECT_EQ(true, config.pressed_);
-            EXPECT_EQ(true, config.enabled_);
-            return nullptr;
-        };
+        EXPECT_EQ(buttonLabel, config.label_);
+        EXPECT_EQ(true, config.pressed_);
+        EXPECT_EQ(true, config.enabled_);
+        return nullptr;
+    };
 
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc

@@ -38,7 +38,7 @@ public:
     int32_t RegisterNetConnCallback(const sptr<NetSpecifier> &netSpecifier, const sptr<INetConnCallback> callback,
                                     const uint32_t &timeoutMS) override;
     int32_t RequestNetConnection(const sptr<NetSpecifier> netSpecifier, const sptr<INetConnCallback> callback,
-                                    const uint32_t timeoutMS) override;
+                                 const uint32_t timeoutMS) override;
     int32_t UnregisterNetConnCallback(const sptr<INetConnCallback> &callback) override;
     int32_t UpdateNetStateForTest(const sptr<NetSpecifier> &netSpecifier, int32_t netState) override;
     int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo> &netSupplierInfo) override;
@@ -73,20 +73,18 @@ public:
                             const std::string &nextHop) override;
     int32_t RemoveNetworkRoute(int32_t netId, const std::string &ifName, const std::string &destination,
                                const std::string &nextHop) override;
-    int32_t AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                int32_t prefixLength) override;
-    int32_t DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                int32_t prefixLength) override;
+    int32_t AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr, int32_t prefixLength) override;
+    int32_t DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr, int32_t prefixLength) override;
     int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) override;
     int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) override;
     int32_t RegisterSlotType(uint32_t supplierId, int32_t type) override;
     int32_t GetSlotType(std::string &type) override;
     int32_t FactoryResetNetwork() override;
     int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback> &callback) override;
-    int32_t IsPreferCellularUrl(const std::string& url, bool& preferCellular) override;
+    int32_t IsPreferCellularUrl(const std::string &url, bool &preferCellular) override;
     int32_t RegisterPreAirplaneCallback(const sptr<IPreAirplaneCallback> callback) override;
     int32_t UnregisterPreAirplaneCallback(const sptr<IPreAirplaneCallback> callback) override;
-    int32_t UpdateSupplierScore(NetBearType bearerType, bool isBetter, uint32_t& supplierId) override;
+    int32_t UpdateSupplierScore(NetBearType bearerType, bool isBetter, uint32_t &supplierId) override;
 
 private:
     bool WriteInterfaceToken(MessageParcel &data);

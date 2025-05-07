@@ -20,7 +20,7 @@ namespace Rosen {
 namespace SPText {
 static const float MINLOSE = 1E-6;
 
-bool HMSymbolTxt::operator ==(HMSymbolTxt const &symbol) const
+bool HMSymbolTxt::operator==(HMSymbolTxt const& symbol) const
 {
     if (colorList_.size() != symbol.colorList_.size()) {
         return false;
@@ -29,10 +29,8 @@ bool HMSymbolTxt::operator ==(HMSymbolTxt const &symbol) const
         return false;
     }
     for (size_t i = 0; i < colorList_.size(); i++) {
-        if (abs(colorList_[i].a - symbol.colorList_[i].a) > MINLOSE ||
-            colorList_[i].r != symbol.colorList_[i].r ||
-            colorList_[i].g != symbol.colorList_[i].g ||
-            colorList_[i].b != symbol.colorList_[i].b) {
+        if (abs(colorList_[i].a - symbol.colorList_[i].a) > MINLOSE || colorList_[i].r != symbol.colorList_[i].r ||
+            colorList_[i].g != symbol.colorList_[i].g || colorList_[i].b != symbol.colorList_[i].b) {
             return false;
         }
     }
@@ -46,7 +44,7 @@ void HMSymbolTxt::SetRenderColor(const std::vector<RSSColor>& colorList)
 
 void HMSymbolTxt::SetRenderColor(const RSSColor& colorList)
 {
-    colorList_ = {colorList};
+    colorList_ = { colorList };
 }
 
 void HMSymbolTxt::SetRenderMode(RSSymbolRenderingStrategy renderMode)
@@ -113,6 +111,6 @@ Drawing::DrawingCommonSubType HMSymbolTxt::GetCommonSubType() const
 {
     return commonSubType_;
 }
-} // SPText
-} // Rosen
-} // OHOS
+} // namespace SPText
+} // namespace Rosen
+} // namespace OHOS

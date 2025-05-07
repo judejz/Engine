@@ -14,8 +14,9 @@
  */
 
 #include "core/common/container_scope.h"
-#include "core/common/container_consts.h"
+
 #include "base/utils/utils.h"
+#include "core/common/container_consts.h"
 
 namespace OHOS::Ace {
 namespace {
@@ -31,7 +32,7 @@ std::set<int32_t> containerSet_;
 thread_local int32_t currentId_(DEFAULT_ID);
 std::atomic<int32_t> recentActiveId_(DEFAULT_ID);
 std::atomic<int32_t> recentForegroundId_(DEFAULT_ID);
-}
+} // namespace
 
 int32_t ContainerScope::CurrentId()
 {

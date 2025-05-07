@@ -25,28 +25,29 @@ static const std::string RINGTONE_OPTIONS_NAPI_CLASS_NAME = "RingtoneOptions";
 
 class RingtoneOptionsNapi {
 public:
-    RingtoneOptionsNapi();
-    ~RingtoneOptionsNapi();
+  RingtoneOptionsNapi();
+  ~RingtoneOptionsNapi();
 
-    static napi_value Init(napi_env env, napi_value exports);
-    static napi_value CreateRingtoneOptionsWrapper(napi_env env, float volume, bool loop);
+  static napi_value Init(napi_env env, napi_value exports);
+  static napi_value CreateRingtoneOptionsWrapper(napi_env env, float volume,
+                                                 bool loop);
 
 private:
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
-    static napi_value Construct(napi_env env, napi_callback_info info);
-    static napi_value GetVolume(napi_env env, napi_callback_info info);
-    static napi_value SetVolume(napi_env env, napi_callback_info info);
-    static napi_value GetLoop(napi_env env, napi_callback_info info);
-    static napi_value SetLoop(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+  static napi_value Construct(napi_env env, napi_callback_info info);
+  static napi_value GetVolume(napi_env env, napi_callback_info info);
+  static napi_value SetVolume(napi_env env, napi_callback_info info);
+  static napi_value GetLoop(napi_env env, napi_callback_info info);
+  static napi_value SetLoop(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref sConstructor_;
+  static thread_local napi_ref sConstructor_;
 
-    static float sVolume_;
-    static bool sLoop_;
+  static float sVolume_;
+  static bool sLoop_;
 
-    float volume_;
-    bool loop_;
-    napi_env env_;
+  float volume_;
+  bool loop_;
+  napi_env env_;
 };
 } // namespace Media
 } // namespace OHOS

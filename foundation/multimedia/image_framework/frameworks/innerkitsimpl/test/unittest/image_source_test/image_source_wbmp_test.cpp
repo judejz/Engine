@@ -14,8 +14,6 @@
  */
 
 #define protected public
-#include <fstream>
-#include <gtest/gtest.h>
 #include "directory_ex.h"
 #include "image_packer.h"
 #include "image_source.h"
@@ -24,18 +22,21 @@
 #include "image_utils.h"
 #include "media_errors.h"
 #include "pixel_map.h"
+#include <fstream>
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 using namespace OHOS::Media;
 
 namespace OHOS {
 namespace Multimedia {
-static const std::string IMAGE_INPUT_WBMP_PATH = "/data/local/tmp/image/test.wbmp";
+static const std::string IMAGE_INPUT_WBMP_PATH =
+    "/data/local/tmp/image/test.wbmp";
 
 class ImageSourceWbmpTest : public testing::Test {
 public:
-    ImageSourceWbmpTest() {}
-    ~ImageSourceWbmpTest() {}
+  ImageSourceWbmpTest() {}
+  ~ImageSourceWbmpTest() {}
 };
 
 /**
@@ -43,28 +44,30 @@ public:
  * @tc.desc: Decode wbmp image from file source stream(default:RGBA_8888)
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode001, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by correct file path
-     * @tc.expected: step1. create image source success.
-     */
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    opts.formatHint = "image/vnd.wap.wbmp";
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. decode image source to pixel map by default decode options(RGBA_8888).
-     * @tc.expected: step2. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap.get(), nullptr);
-    pixelMap->imageInfo_.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
-    ASSERT_EQ(pixelMap->GetAlphaType(), AlphaType::IMAGE_ALPHA_TYPE_OPAQUE);
+HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode001, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by correct file path
+   * @tc.expected: step1. create image source success.
+   */
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  opts.formatHint = "image/vnd.wap.wbmp";
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. decode image source to pixel map by default decode
+   * options(RGBA_8888).
+   * @tc.expected: step2. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  std::unique_ptr<PixelMap> pixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap.get(), nullptr);
+  pixelMap->imageInfo_.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
+  ASSERT_EQ(pixelMap->GetAlphaType(), AlphaType::IMAGE_ALPHA_TYPE_OPAQUE);
 }
 
 /**
@@ -72,29 +75,32 @@ HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode001, TestSize.Level3)
  * @tc.desc: Decode wbmp image from file source stream(BGRA_8888)
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode002, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by correct bmp file path and bmp format hit.
-     * @tc.expected: step1. create image source success.
-     */
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    opts.formatHint = "image/vnd.wap.wbmp";
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. decode image source to pixel map using pixel format BGRA_8888.
-     * @tc.expected: step2. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    decodeOpts.desiredPixelFormat = PixelFormat::BGRA_8888;
-    std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap.get(), nullptr);
-    pixelMap->imageInfo_.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
-    ASSERT_EQ(pixelMap->GetAlphaType(), AlphaType::IMAGE_ALPHA_TYPE_OPAQUE);
+HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode002, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by correct bmp file path and bmp
+   * format hit.
+   * @tc.expected: step1. create image source success.
+   */
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  opts.formatHint = "image/vnd.wap.wbmp";
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. decode image source to pixel map using pixel format
+   * BGRA_8888.
+   * @tc.expected: step2. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  decodeOpts.desiredPixelFormat = PixelFormat::BGRA_8888;
+  std::unique_ptr<PixelMap> pixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap.get(), nullptr);
+  pixelMap->imageInfo_.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
+  ASSERT_EQ(pixelMap->GetAlphaType(), AlphaType::IMAGE_ALPHA_TYPE_OPAQUE);
 }
 
 /**
@@ -102,29 +108,32 @@ HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode002, TestSize.Level3)
  * @tc.desc: Decode wbmp image from file source stream(RGB_565)
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode003, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by correct bmp file path and bmp format hit.
-     * @tc.expected: step1. create image source success.
-     */
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    opts.formatHint = "image/vnd.wap.wbmp";
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. decode image source to pixel map using pixel format RGB_565.
-     * @tc.expected: step2. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    decodeOpts.desiredPixelFormat = PixelFormat::RGB_565;
-    std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap.get(), nullptr);
-    pixelMap->imageInfo_.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
-    ASSERT_EQ(pixelMap->GetAlphaType(), AlphaType::IMAGE_ALPHA_TYPE_OPAQUE);
+HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode003, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by correct bmp file path and bmp
+   * format hit.
+   * @tc.expected: step1. create image source success.
+   */
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  opts.formatHint = "image/vnd.wap.wbmp";
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. decode image source to pixel map using pixel format
+   * RGB_565.
+   * @tc.expected: step2. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  decodeOpts.desiredPixelFormat = PixelFormat::RGB_565;
+  std::unique_ptr<PixelMap> pixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap.get(), nullptr);
+  pixelMap->imageInfo_.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
+  ASSERT_EQ(pixelMap->GetAlphaType(), AlphaType::IMAGE_ALPHA_TYPE_OPAQUE);
 }
 
 /**
@@ -132,29 +141,32 @@ HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode003, TestSize.Level3)
  * @tc.desc: Decode wbmp image from file source stream(ARGB_8888)
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode004, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by correct bmp file path and bmp format hit.
-     * @tc.expected: step1. create image source success.
-     */
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    opts.formatHint = "image/vnd.wap.wbmp";
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. decode image source to pixel map using pixel format BGRA_8888.
-     * @tc.expected: step2. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    decodeOpts.desiredPixelFormat = PixelFormat::BGRA_8888;
-    std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap.get(), nullptr);
-    pixelMap->imageInfo_.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
-    ASSERT_EQ(pixelMap->GetAlphaType(), AlphaType::IMAGE_ALPHA_TYPE_OPAQUE);
+HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode004, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by correct bmp file path and bmp
+   * format hit.
+   * @tc.expected: step1. create image source success.
+   */
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  opts.formatHint = "image/vnd.wap.wbmp";
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. decode image source to pixel map using pixel format
+   * BGRA_8888.
+   * @tc.expected: step2. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  decodeOpts.desiredPixelFormat = PixelFormat::BGRA_8888;
+  std::unique_ptr<PixelMap> pixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap.get(), nullptr);
+  pixelMap->imageInfo_.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
+  ASSERT_EQ(pixelMap->GetAlphaType(), AlphaType::IMAGE_ALPHA_TYPE_OPAQUE);
 }
 
 /**
@@ -162,27 +174,28 @@ HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode004, TestSize.Level3)
  * @tc.desc: Create source by correct wbmp file path and default format hit.
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode005, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by correct bmp file path and default format hit.
-     * @tc.expected: step1. create image source success.
-     */
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. get image info from input image.
-     * @tc.expected: step2. get image info success.
-     */
-    ImageInfo imageInfo;
-    uint32_t ret = imageSource->GetImageInfo(0, imageInfo);
-    ASSERT_EQ(ret, SUCCESS);
-    ret = imageSource->GetImageInfo(imageInfo);
-    ASSERT_EQ(imageInfo.size.width, 472);
-    ASSERT_EQ(imageInfo.size.height, 75);
+HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode005, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by correct bmp file path and default
+   * format hit.
+   * @tc.expected: step1. create image source success.
+   */
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. get image info from input image.
+   * @tc.expected: step2. get image info success.
+   */
+  ImageInfo imageInfo;
+  uint32_t ret = imageSource->GetImageInfo(0, imageInfo);
+  ASSERT_EQ(ret, SUCCESS);
+  ret = imageSource->GetImageInfo(imageInfo);
+  ASSERT_EQ(imageInfo.size.width, 472);
+  ASSERT_EQ(imageInfo.size.height, 75);
 }
 
 /**
@@ -190,18 +203,19 @@ HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode005, TestSize.Level3)
  * @tc.desc: Create image source by correct wbmp file path and wrong format hit.
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode006, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by correct bmp file path and wrong format hit.
-     * @tc.expected: step1. create image source success.
-     */
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    opts.formatHint = "image/png";
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
+HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode006, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by correct bmp file path and wrong
+   * format hit.
+   * @tc.expected: step1. create image source success.
+   */
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  opts.formatHint = "image/png";
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
 }
 
 /**
@@ -209,41 +223,47 @@ HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode006, TestSize.Level3)
  * @tc.desc: Decode wbmp image from buffer source stream
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode007, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by buffer source stream and default format hit
-     * @tc.expected: step1. create image source success.
-     */
-    size_t bufferSize = 0;
-    bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_WBMP_PATH, bufferSize);
-    ASSERT_EQ(ret, true);
-    auto *buffer = reinterpret_cast<uint8_t *>(malloc(bufferSize));
-    ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_WBMP_PATH, buffer, bufferSize);
-    ASSERT_EQ(ret, true);
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(buffer, bufferSize, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. decode image source to pixel map by default decode options
-     * @tc.expected: step2. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap.get(), nullptr);
+HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode007, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by buffer source stream and default
+   * format hit
+   * @tc.expected: step1. create image source success.
+   */
+  size_t bufferSize = 0;
+  bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_WBMP_PATH, bufferSize);
+  ASSERT_EQ(ret, true);
+  auto *buffer = reinterpret_cast<uint8_t *>(malloc(bufferSize));
+  ASSERT_NE(buffer, nullptr);
+  ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_WBMP_PATH, buffer,
+                                                bufferSize);
+  ASSERT_EQ(ret, true);
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(buffer, bufferSize, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. decode image source to pixel map by default decode
+   * options
+   * @tc.expected: step2. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  std::unique_ptr<PixelMap> pixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap.get(), nullptr);
 
-    ImageInfo imageInfo;
-    pixelMap->GetImageInfo(imageInfo);
-    decodeOpts.CropRect = { imageInfo.size.width - 1, imageInfo.size.height - 1, 1, 1 };
-    std::unique_ptr<PixelMap> cropPixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_NE(pixelMap.get(), nullptr);
-    cropPixelMap->GetImageInfo(imageInfo);
-    ASSERT_EQ(imageInfo.size.width, 1);
-    ASSERT_EQ(imageInfo.size.height, 1);
+  ImageInfo imageInfo;
+  pixelMap->GetImageInfo(imageInfo);
+  decodeOpts.CropRect = {imageInfo.size.width - 1, imageInfo.size.height - 1, 1,
+                         1};
+  std::unique_ptr<PixelMap> cropPixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_NE(pixelMap.get(), nullptr);
+  cropPixelMap->GetImageInfo(imageInfo);
+  ASSERT_EQ(imageInfo.size.width, 1);
+  ASSERT_EQ(imageInfo.size.height, 1);
 }
 
 /**
@@ -251,29 +271,32 @@ HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode007, TestSize.Level3)
  * @tc.desc: Decode wbmp image from istream source stream
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode008, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by istream source stream and default format hit
-     * @tc.expected: step1. create image source success.
-     */
-    std::unique_ptr<std::fstream> fs = std::make_unique<std::fstream>();
-    fs->open(IMAGE_INPUT_WBMP_PATH, std::fstream::binary | std::fstream::in);
-    bool isOpen = fs->is_open();
-    ASSERT_EQ(isOpen, true);
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(std::move(fs), opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. decode image source to pixel map by default decode options
-     * @tc.expected: step2. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap.get(), nullptr);
+HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode008, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by istream source stream and default
+   * format hit
+   * @tc.expected: step1. create image source success.
+   */
+  std::unique_ptr<std::fstream> fs = std::make_unique<std::fstream>();
+  fs->open(IMAGE_INPUT_WBMP_PATH, std::fstream::binary | std::fstream::in);
+  bool isOpen = fs->is_open();
+  ASSERT_EQ(isOpen, true);
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(std::move(fs), opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. decode image source to pixel map by default decode
+   * options
+   * @tc.expected: step2. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  std::unique_ptr<PixelMap> pixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap.get(), nullptr);
 }
 
 /**
@@ -281,33 +304,37 @@ HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode008, TestSize.Level3)
  * @tc.desc: Decode wbmp image multiple times from one imageSource
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode009, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by bmp file path.
-     * @tc.expected: step1. create image source success.
-     */
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. decode image source to pixel map by default decode options.
-     * @tc.expected: step2. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    std::unique_ptr<PixelMap> pixelMap1 = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap1.get(), nullptr);
-    /**
-     * @tc.steps: step3. decode image source to pixel map by default decode options again.
-     * @tc.expected: step3. decode image source to pixel map success.
-     */
-    std::unique_ptr<PixelMap> pixelMap2 = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap1.get(), nullptr);
-    ASSERT_NE(pixelMap2.get(), nullptr);
+HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode009, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by bmp file path.
+   * @tc.expected: step1. create image source success.
+   */
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. decode image source to pixel map by default decode
+   * options.
+   * @tc.expected: step2. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  std::unique_ptr<PixelMap> pixelMap1 =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap1.get(), nullptr);
+  /**
+   * @tc.steps: step3. decode image source to pixel map by default decode
+   * options again.
+   * @tc.expected: step3. decode image source to pixel map success.
+   */
+  std::unique_ptr<PixelMap> pixelMap2 =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap1.get(), nullptr);
+  ASSERT_NE(pixelMap2.get(), nullptr);
 }
 
 /**
@@ -315,34 +342,38 @@ HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode009, TestSize.Level3)
  * @tc.desc: Decode wrong wbmp image from one imageSource
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode010, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by buffer source stream and default format hit, modify data buffer to wrong
-     * format.
-     * @tc.expected: step1. create image source success.
-     */
-    size_t bufferSize = 0;
-    bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_WBMP_PATH, bufferSize);
-    ASSERT_EQ(ret, true);
-    auto *buffer = reinterpret_cast<uint8_t *>(malloc(bufferSize));
-    ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_WBMP_PATH, buffer, bufferSize);
-    ASSERT_EQ(ret, true);
-    buffer[bufferSize] = 43;
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(buffer, bufferSize, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. decode image source to pixel map by default decode options
-     * @tc.expected: step2. decode image source to pixel map failed, because bmp format error.
-     */
-    DecodeOptions decodeOpts;
-    std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap.get(), nullptr);
+HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode010, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by buffer source stream and default
+   * format hit, modify data buffer to wrong format.
+   * @tc.expected: step1. create image source success.
+   */
+  size_t bufferSize = 0;
+  bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_WBMP_PATH, bufferSize);
+  ASSERT_EQ(ret, true);
+  auto *buffer = reinterpret_cast<uint8_t *>(malloc(bufferSize));
+  ASSERT_NE(buffer, nullptr);
+  ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_WBMP_PATH, buffer,
+                                                bufferSize);
+  ASSERT_EQ(ret, true);
+  buffer[bufferSize] = 43;
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(buffer, bufferSize, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. decode image source to pixel map by default decode
+   * options
+   * @tc.expected: step2. decode image source to pixel map failed, because bmp
+   * format error.
+   */
+  DecodeOptions decodeOpts;
+  std::unique_ptr<PixelMap> pixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap.get(), nullptr);
 }
 
 /**
@@ -350,45 +381,51 @@ HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode010, TestSize.Level3)
  * @tc.desc: Decode wrong wbmp image from one imageSource
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWbmpTest, WbmpGetEncodedFormat001, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by buffer source stream and default format hit, modify data buffer to wrong
-     * format.
-     * @tc.expected: step1. create image source success.
-     */
-    size_t bufferSize = 0;
-    std::string IMAGE_ENCODEDFORMAR = "image/vnd.wap.wbmp";
-    bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_WBMP_PATH, bufferSize);
-    ASSERT_EQ(ret, true);
-    auto *buffer = reinterpret_cast<uint8_t *>(malloc(bufferSize));
-    ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_WBMP_PATH, buffer, bufferSize);
-    ASSERT_EQ(ret, true);
-    buffer[bufferSize] = 43;
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(buffer, bufferSize, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. decode image source to pixel map by default decode options
-     * @tc.expected: step2. decode image source to pixel map failed, because bmp format error.
-     */
-    DecodeOptions decodeOpts;
-    std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap.get(), nullptr);
+HWTEST_F(ImageSourceWbmpTest, WbmpGetEncodedFormat001, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by buffer source stream and default
+   * format hit, modify data buffer to wrong format.
+   * @tc.expected: step1. create image source success.
+   */
+  size_t bufferSize = 0;
+  std::string IMAGE_ENCODEDFORMAR = "image/vnd.wap.wbmp";
+  bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_WBMP_PATH, bufferSize);
+  ASSERT_EQ(ret, true);
+  auto *buffer = reinterpret_cast<uint8_t *>(malloc(bufferSize));
+  ASSERT_NE(buffer, nullptr);
+  ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_WBMP_PATH, buffer,
+                                                bufferSize);
+  ASSERT_EQ(ret, true);
+  buffer[bufferSize] = 43;
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(buffer, bufferSize, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. decode image source to pixel map by default decode
+   * options
+   * @tc.expected: step2. decode image source to pixel map failed, because bmp
+   * format error.
+   */
+  DecodeOptions decodeOpts;
+  std::unique_ptr<PixelMap> pixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap.get(), nullptr);
 
-    /**
-     * @tc.steps: step3. get imageinfo encodedformat from imagesource.
-     * @tc.expected: step3. get imageinfo encodedformat success.
-     */
-    ImageInfo imageinfo1;
-    uint32_t ret1 = imageSource->GetImageInfo(imageinfo1);
-    ASSERT_EQ(ret1, SUCCESS);
-    EXPECT_EQ(imageinfo1.encodedFormat.empty(), false);
-    GTEST_LOG_(INFO) << "ImageSourceWbmpTest: WbmpGetEncodedFormat001 imageinfo1: " << imageinfo1.encodedFormat;
+  /**
+   * @tc.steps: step3. get imageinfo encodedformat from imagesource.
+   * @tc.expected: step3. get imageinfo encodedformat success.
+   */
+  ImageInfo imageinfo1;
+  uint32_t ret1 = imageSource->GetImageInfo(imageinfo1);
+  ASSERT_EQ(ret1, SUCCESS);
+  EXPECT_EQ(imageinfo1.encodedFormat.empty(), false);
+  GTEST_LOG_(INFO)
+      << "ImageSourceWbmpTest: WbmpGetEncodedFormat001 imageinfo1: "
+      << imageinfo1.encodedFormat;
 }
 
 /**
@@ -396,45 +433,52 @@ HWTEST_F(ImageSourceWbmpTest, WbmpGetEncodedFormat001, TestSize.Level3)
  * @tc.desc: Decode wbmp image from file source stream(ARGB_8888)
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceWbmpTest, WbmpGetEncodedFormat002, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. create image source by correct bmp file path and bmp format hit.
-     * @tc.expected: step1. create image source success.
-     */
-    uint32_t errorCode = 0;
-    SourceOptions opts;
-    std::string IMAGE_ENCODEDFORMAT = "image/vnd.wap.wbmp";
-    opts.formatHint = IMAGE_ENCODEDFORMAT;
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
-    /**
-     * @tc.steps: step2. decode image source to pixel map using pixel format BGRA_8888.
-     * @tc.expected: step2. decode image source to pixel map success.
-     */
-    DecodeOptions decodeOpts;
-    decodeOpts.desiredPixelFormat = PixelFormat::BGRA_8888;
-    std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap.get(), nullptr);
-    /**
-     * @tc.steps: step3. get imageinfo encodedformat from imagesource.
-     * @tc.expected: step3. get imageinfo encodedformat success.
-     */
-    ImageInfo imageinfo1;
-    uint32_t ret1 = imageSource->GetImageInfo(imageinfo1);
-    ASSERT_EQ(ret1, SUCCESS);
-    EXPECT_EQ(imageinfo1.encodedFormat.empty(), false);
-    GTEST_LOG_(INFO) << "ImageSourceWbmpTest: WbmpGetEncodedFormat002 imageinfo1: " << imageinfo1.encodedFormat;
-    /**
-     * @tc.steps: step4. get imageinfo encodedformat pixelmap.
-     * @tc.expected: step4. get imageinfo encodedformat success.
-     */
-    ImageInfo imageinfo2;
-    pixelMap->GetImageInfo(imageinfo2);
-    EXPECT_EQ(imageinfo2.encodedFormat.empty(), false);
-    GTEST_LOG_(INFO) << "ImageSourceWbmpTest: WbmpGetEncodedFormat002 imageinfo2: " << imageinfo2.encodedFormat;
+HWTEST_F(ImageSourceWbmpTest, WbmpGetEncodedFormat002, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. create image source by correct bmp file path and bmp
+   * format hit.
+   * @tc.expected: step1. create image source success.
+   */
+  uint32_t errorCode = 0;
+  SourceOptions opts;
+  std::string IMAGE_ENCODEDFORMAT = "image/vnd.wap.wbmp";
+  opts.formatHint = IMAGE_ENCODEDFORMAT;
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(IMAGE_INPUT_WBMP_PATH, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
+  /**
+   * @tc.steps: step2. decode image source to pixel map using pixel format
+   * BGRA_8888.
+   * @tc.expected: step2. decode image source to pixel map success.
+   */
+  DecodeOptions decodeOpts;
+  decodeOpts.desiredPixelFormat = PixelFormat::BGRA_8888;
+  std::unique_ptr<PixelMap> pixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap.get(), nullptr);
+  /**
+   * @tc.steps: step3. get imageinfo encodedformat from imagesource.
+   * @tc.expected: step3. get imageinfo encodedformat success.
+   */
+  ImageInfo imageinfo1;
+  uint32_t ret1 = imageSource->GetImageInfo(imageinfo1);
+  ASSERT_EQ(ret1, SUCCESS);
+  EXPECT_EQ(imageinfo1.encodedFormat.empty(), false);
+  GTEST_LOG_(INFO)
+      << "ImageSourceWbmpTest: WbmpGetEncodedFormat002 imageinfo1: "
+      << imageinfo1.encodedFormat;
+  /**
+   * @tc.steps: step4. get imageinfo encodedformat pixelmap.
+   * @tc.expected: step4. get imageinfo encodedformat success.
+   */
+  ImageInfo imageinfo2;
+  pixelMap->GetImageInfo(imageinfo2);
+  EXPECT_EQ(imageinfo2.encodedFormat.empty(), false);
+  GTEST_LOG_(INFO)
+      << "ImageSourceWbmpTest: WbmpGetEncodedFormat002 imageinfo2: "
+      << imageinfo2.encodedFormat;
 }
 } // namespace Multimedia
 } // namespace OHOS

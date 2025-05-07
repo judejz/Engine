@@ -101,4 +101,4 @@ HWTEST_F(BootAnimationControllerTest, BootAnimationControllerTest_005, TestSize.
     BootStrategyType type = controller.GetBootType();
     EXPECT_EQ(type, BootStrategyType::ASSOCIATIVE);
 }
-}
+} // namespace OHOS::Rosen

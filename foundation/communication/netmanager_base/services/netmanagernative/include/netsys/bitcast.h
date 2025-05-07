@@ -22,11 +22,12 @@ namespace OHOS {
 namespace nmd {
 namespace common {
 namespace internal_casts {
-template<class Dest, class Source>
+template <class Dest, class Source>
 struct is_bitcastable
-    : std::integral_constant<bool,
-          sizeof(Dest) == sizeof(Source) && std::is_trivially_copyable<Source>::value &&
-              std::is_trivially_copyable<Dest>::value && std::is_default_constructible<Dest>::value> {};
+    : std::integral_constant<bool, sizeof(Dest) == sizeof(Source) && std::is_trivially_copyable<Source>::value &&
+                                       std::is_trivially_copyable<Dest>::value &&
+                                       std::is_default_constructible<Dest>::value> {
+};
 } // namespace internal_casts
 } // namespace common
 } // namespace nmd

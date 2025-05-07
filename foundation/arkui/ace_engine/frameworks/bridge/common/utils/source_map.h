@@ -65,6 +65,6 @@ private:
     static bool VlqRevCode(const std::string& vStr, std::vector<int32_t>& ans);
 };
 
-}  // namespace OHOS::Ace::Framework
+} // namespace OHOS::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_SOURCE_MAP_H

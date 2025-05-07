@@ -18,13 +18,13 @@
 
 #include "base/resource/internal_resource.h"
 #include "base/utils/utils.h"
+#include "core/components/declaration/search/search_declaration.h"
 #include "core/components/image/image_component.h"
 #include "core/components/text_field/text_field_component.h"
+#include "core/components/text_field/textfield_theme.h"
 #include "core/pipeline/base/constants.h"
 #include "core/pipeline/base/element.h"
 #include "core/pipeline/base/sole_child_component.h"
-#include "core/components/declaration/search/search_declaration.h"
-#include "core/components/text_field/textfield_theme.h"
 
 namespace OHOS::Ace {
 

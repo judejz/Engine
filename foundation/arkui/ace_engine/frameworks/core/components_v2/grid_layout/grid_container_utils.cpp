@@ -44,8 +44,8 @@ RefPtr<GridSizeInfo> ParseBreakpoints(const RefPtr<BreakPoints>& breakpoints)
 
 } // namespace
 
-GridSizeType GridContainerUtils::ProcessGridSizeType(const V2::BreakPoints& breakpoints, const Size& size,
-    const WindowMode& mode, const RefPtr<PipelineBase>& pipeline)
+GridSizeType GridContainerUtils::ProcessGridSizeType(
+    const V2::BreakPoints& breakpoints, const Size& size, const WindowMode& mode, const RefPtr<PipelineBase>& pipeline)
 {
     auto threshold = ParseBreakpoints(breakpoints);
     double windowWidth = 0.0;

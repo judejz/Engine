@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_NAVIGATION_ROUTE_H
 
 #include <map>
+
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
 #include "core/event/package/package_change_listener.h"
@@ -36,6 +37,7 @@ struct RouteItem {
 
 class ACE_EXPORT NavigationRoute : public PackageChangeListener {
     DECLARE_ACE_TYPE(NavigationRoute, PackageChangeListener);
+
 public:
     NavigationRoute() = default;
     ~NavigationRoute() = default;

@@ -81,8 +81,8 @@ void BridgeCodecUtilReadAlignment(unsigned long* location, uint8_t alignment);
 
 CFStringRef BridgeCodecUtilReadUTF8(unsigned long* location, CFDataRef cData);
 
-CFTypeRef BridgeCodecUtilReadValueOfType(unsigned long* location, CFDataRef cData, uint8_t type,
-    CFTypeRef (*ReadValue)(CFTypeRef), CFTypeRef user_data);
+CFTypeRef BridgeCodecUtilReadValueOfType(
+    unsigned long* location, CFDataRef cData, uint8_t type, CFTypeRef (*ReadValue)(CFTypeRef), CFTypeRef user_data);
 
 #if defined(__cplusplus)
 }

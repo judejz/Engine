@@ -51,6 +51,7 @@ public:
     {
         pendingAppearingTransition_ = true;
     }
+
 protected:
     void OnOpacityAnimationCallback();
     void OnHiddenChanged(bool hidden) override;

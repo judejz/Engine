@@ -33,28 +33,27 @@ struct hb_blob_t;
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-#define DECLARE_CLASS_RMU(type) \
-    void type::ReportMemoryUsage(const std::string &member, bool needThis) const
+#define DECLARE_CLASS_RMU(type) void type::ReportMemoryUsage(const std::string& member, bool needThis) const
 
-#define DECLARE_RMU(type) \
-    void ReportMemoryUsage(const std::string &member, type const &that, bool needThis)
+#define DECLARE_RMU(type) void ReportMemoryUsage(const std::string& member, type const& that, bool needThis)
 
-#define MEMORY_USAGE_REPORT(member) \
-    OHOS::Rosen::TextEngine::ReportMemoryUsage(#member, currentVal.member, false)
+#define MEMORY_USAGE_REPORT(member) OHOS::Rosen::TextEngine::ReportMemoryUsage(#member, currentVal.member, false)
 
-#define MEMORY_USAGE_SCOPE(classname, var) \
+#define MEMORY_USAGE_SCOPE(classname, var)                     \
     MemoryUsageScope s(std::string(classname) + " " + member); \
-    if (needThis) { DoReportMemoryUsage("*this", sizeof(var)); } \
-    [[maybe_unused]] const auto &currentVal = (var)
+    if (needThis) {                                            \
+        DoReportMemoryUsage("*this", sizeof(var));             \
+    }                                                          \
+    [[maybe_unused]] const auto& currentVal = (var)
 
 template<class T>
 std::string GetTypeName()
 {
     std::string nameT = __PRETTY_FUNCTION__;
     nameT = nameT.substr(nameT.find("T = "));
-    nameT = nameT.substr(strlen("T = "),
-        nameT.length() - strlen("T = ") - 1 >= 0 ? nameT.length() - strlen("T = ") - 1 >= 0 : 0);
-    constexpr const char *str = "std::variant<std::shared_ptr<TextSpan>, std::shared_ptr<AnySpan> >";
+    nameT = nameT.substr(
+        strlen("T = "), nameT.length() - strlen("T = ") - 1 >= 0 ? nameT.length() - strlen("T = ") - 1 >= 0 : 0);
+    constexpr const char* str = "std::variant<std::shared_ptr<TextSpan>, std::shared_ptr<AnySpan> >";
     auto it = nameT.find(str);
     if (it != std::string::npos) {
         nameT = nameT.replace(it, strlen(str), "VariantSpan");
@@ -63,15 +62,15 @@ std::string GetTypeName()
 }
 
 template<class T>
-void ReportMemoryUsage(const std::string &member, const T &t, bool needThis = true);
+void ReportMemoryUsage(const std::string& member, const T& t, bool needThis = true);
 template<class T>
-void ReportMemoryUsage(const std::string &member, const std::vector<T> &vec, bool needThis = true);
+void ReportMemoryUsage(const std::string& member, const std::vector<T>& vec, bool needThis = true);
 template<class T>
-void ReportMemoryUsage(const std::string &member, const std::shared_ptr<T> &sp, bool needThis = true);
+void ReportMemoryUsage(const std::string& member, const std::shared_ptr<T>& sp, bool needThis = true);
 template<class T>
-void ReportMemoryUsage(const std::string &member, const std::unique_ptr<T> &up, bool needThis = true);
+void ReportMemoryUsage(const std::string& member, const std::unique_ptr<T>& up, bool needThis = true);
 template<class K, class V>
-void ReportMemoryUsage(const std::string &member, const std::map<K, V> &m, bool needThis = true);
+void ReportMemoryUsage(const std::string& member, const std::map<K, V>& m, bool needThis = true);
 
 struct StyledSpan;
 class CmapParser;
@@ -90,7 +89,7 @@ DECLARE_RMU(FontProviders);
 DECLARE_RMU(IFontProvider);
 DECLARE_RMU(TextSpan);
 DECLARE_RMU(Typeface);
-DECLARE_RMU(hb_blob_t *);
+DECLARE_RMU(hb_blob_t*);
 DECLARE_RMU(CharGroups);
 DECLARE_RMU(struct TextStyle);
 DECLARE_RMU(CmapParser);
@@ -98,10 +97,10 @@ DECLARE_RMU(FontFeatures);
 DECLARE_RMU(Ranges);
 
 #ifdef TEXGINE_ENABLE_MEMORY
-#define DEFINE_RMU(type) \
-    template<> \
-    DECLARE_RMU(type) \
-    { \
+#define DEFINE_RMU(type)                           \
+    template<>                                     \
+    DECLARE_RMU(type)                              \
+    {                                              \
         DoReportMemoryUsage(member, sizeof(that)); \
     }
 
@@ -115,13 +114,13 @@ DEFINE_RMU(struct Glyph);
 #endif
 
 template<class T>
-void ReportMemoryUsage(const std::string &member, const T &t, bool needThis)
+void ReportMemoryUsage(const std::string& member, const T& t, bool needThis)
 {
     DoReportMemoryUsage(member, sizeof(t));
 }
 
 template<class T>
-void ReportMemoryUsage(const std::string &member, const std::vector<T> &that, bool needThis)
+void ReportMemoryUsage(const std::string& member, const std::vector<T>& that, bool needThis)
 {
     auto nameT = GetTypeName<T>();
     MEMORY_USAGE_SCOPE("v<" + nameT + ">", that);
@@ -136,13 +135,13 @@ void ReportMemoryUsage(const std::string &member, const std::vector<T> &that, bo
 }
 
 template<class T>
-void ReportMemoryUsage(const std::string &member, const std::shared_ptr<T> &that, bool needThis)
+void ReportMemoryUsage(const std::string& member, const std::shared_ptr<T>& that, bool needThis)
 {
-    static std::set<void *> ptrs;
-    if (ptrs.find((void *)(that.get())) != ptrs.end()) {
+    static std::set<void*> ptrs;
+    if (ptrs.find((void*)(that.get())) != ptrs.end()) {
         return;
     }
-    ptrs.insert((void *)(that.get()));
+    ptrs.insert((void*)(that.get()));
 
     auto nameT = GetTypeName<T>();
     if (that != nullptr) {
@@ -151,13 +150,13 @@ void ReportMemoryUsage(const std::string &member, const std::shared_ptr<T> &that
 }
 
 template<class T>
-void ReportMemoryUsage(const std::string &member, const std::unique_ptr<T> &that, bool needThis)
+void ReportMemoryUsage(const std::string& member, const std::unique_ptr<T>& that, bool needThis)
 {
-    static std::set<void *> ptrs;
-    if (ptrs.find((void *)(that.get())) != ptrs.end()) {
+    static std::set<void*> ptrs;
+    if (ptrs.find((void*)(that.get())) != ptrs.end()) {
         return;
     }
-    ptrs.insert((void *)(that.get()));
+    ptrs.insert((void*)(that.get()));
 
     auto nameT = GetTypeName<T>();
     if (that != nullptr) {
@@ -166,7 +165,7 @@ void ReportMemoryUsage(const std::string &member, const std::unique_ptr<T> &that
 }
 
 template<class K, class V>
-void ReportMemoryUsage(const std::string &member, const std::map<K, V> &that, bool needThis)
+void ReportMemoryUsage(const std::string& member, const std::map<K, V>& that, bool needThis)
 {
     if (that.size()) {
         auto nameK = GetTypeName<K>();
@@ -177,8 +176,8 @@ void ReportMemoryUsage(const std::string &member, const std::map<K, V> &that, bo
         unsigned long memoryDelta = 8;
         unsigned long baseMemory = 40;
         unsigned long sizeLimit = 8;
-        DoReportMemoryUsage("*external", static_cast<int>(
-            that.size() * ((sizeof(K) < sizeLimit ? 0 : memoryDelta) + baseMemory + sizeof(K) + sizeof(V))));
+        DoReportMemoryUsage("*external", static_cast<int>(that.size() * ((sizeof(K) < sizeLimit ? 0 : memoryDelta) +
+                                                                            baseMemory + sizeof(K) + sizeof(V))));
     }
 }
 } // namespace TextEngine

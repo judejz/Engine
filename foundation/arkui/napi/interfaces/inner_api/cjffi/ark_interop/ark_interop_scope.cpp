@@ -16,7 +16,7 @@
 #include "ark_interop_scope.h"
 
 namespace CJ {
-std::vector<ARKTS_ScopeManager> ARKTS_ScopeManager::scopeStack_{};
+std::vector<ARKTS_ScopeManager> ARKTS_ScopeManager::scopeStack_ {};
 
 ARKTS_Scope ARKTS_ScopeManager::OpenScope(panda::ecmascript::EcmaVM* vm)
 {
@@ -37,7 +37,5 @@ bool ARKTS_ScopeManager::CloseScope(ARKTS_Scope target)
     return true;
 }
 
-ARKTS_ScopeManager::ARKTS_ScopeManager(panda::ecmascript::EcmaVM* vm): scope_(vm)
-{
-}
-}
+ARKTS_ScopeManager::ARKTS_ScopeManager(panda::ecmascript::EcmaVM* vm) : scope_(vm) {}
+} // namespace CJ

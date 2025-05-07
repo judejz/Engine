@@ -19,7 +19,6 @@
 #define protected public
 #define private public
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
-
 #include "test/unittest/core/pattern/scrollable/mock_scrollable.h"
 
 #include "frameworks/core/components_ng/base/frame_node.h"
@@ -240,7 +239,7 @@ HWTEST_F(ScrollableEventTest, SetOnDidScroll001, TestSize.Level1)
     EXPECT_EQ(didScrollOffset.Value(), offsetExpected);
     EXPECT_EQ(didScrollState, pattern_->GetScrollState());
 
-     /**
+    /**
      * @tc.steps: step5. Set onDidScroll callback to the ScrollableModelNG
      */
     ScrollableModelNG::SetOnDidScroll(OnScrollEvent());
@@ -274,9 +273,7 @@ HWTEST_F(ScrollableEventTest, SetOnScrollStart001, TestSize.Level1)
      * @tc.steps: step1. Initialize isScrollStartCalled flag and scrollStart callback function
      */
     bool isScrollStartCalled = false;
-    auto scrollStart = [&isScrollStartCalled]() {
-        isScrollStartCalled = true;
-    };
+    auto scrollStart = [&isScrollStartCalled]() { isScrollStartCalled = true; };
 
     /**
      * @tc.steps: step2. Set onScrollStart callback to the ScrollableModelNG
@@ -373,7 +370,7 @@ HWTEST_F(ScrollableEventTest, SetOnScrollFrameBegin001, TestSize.Level1)
         isOnScrollFrameBeginCalled = true;
         return ScrollFrameResult();
     };
-    
+
     /**
      * @tc.steps: step2. Set OnScrollFrameBegin callback using ScrollableModelNG::SetOnScrollFrameBegin
      * @tc.expected: Callback set successfully.

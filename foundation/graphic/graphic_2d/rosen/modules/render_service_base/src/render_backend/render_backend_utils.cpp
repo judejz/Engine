@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "utils/log.h"
-
 #include "render_backend_utils.h"
+
+#include "utils/log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -52,5 +52,5 @@ bool RenderBackendUtils::RenderBackendUtils::IsValidFrame(const std::shared_ptr<
 #endif
     return true;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

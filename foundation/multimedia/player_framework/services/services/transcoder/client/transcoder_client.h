@@ -16,46 +16,48 @@
 #ifndef TRANSCODER_SERVICE_CLIENT_H
 #define TRANSCODER_SERVICE_CLIENT_H
 
-#include <thread>
-#include "i_transcoder_service.h"
 #include "i_standard_transcoder_service.h"
-#include "transcoder_listener_stub.h"
+#include "i_transcoder_service.h"
 #include "monitor_client_object.h"
+#include "transcoder_listener_stub.h"
+#include <thread>
 
 namespace OHOS {
 namespace Media {
 class TransCoderClient : public ITransCoderService, public MonitorClientObject {
 public:
-    static std::shared_ptr<TransCoderClient> Create(const sptr<IStandardTransCoderService> &ipcProxy);
-    explicit TransCoderClient(const sptr<IStandardTransCoderService> &ipcProxy);
-    ~TransCoderClient();
-    // ITransCoderService override
-    int32_t SetVideoEncoder(VideoCodecFormat encoder) override;
-    int32_t SetVideoSize(int32_t width, int32_t height) override;
-    int32_t SetVideoEncodingBitRate(int32_t rate) override;
-    int32_t SetAudioEncoder(AudioCodecFormat encoder) override;
-    int32_t SetAudioEncodingBitRate(int32_t bitRate) override;
-    int32_t SetOutputFormat(OutputFormatType format) override;
-    int32_t SetInputFile(int32_t fd, int64_t offset, int64_t size) override;
-    int32_t SetOutputFile(int32_t fd) override;
-    int32_t SetTransCoderCallback(const std::shared_ptr<TransCoderCallback> &callback) override;
-    int32_t Prepare() override;
-    int32_t Start() override;
-    int32_t Pause() override;
-    int32_t Resume() override;
-    int32_t Cancel() override;
-    int32_t Release() override;
-    // TransCoderClient
-    void MediaServerDied();
+  static std::shared_ptr<TransCoderClient>
+  Create(const sptr<IStandardTransCoderService> &ipcProxy);
+  explicit TransCoderClient(const sptr<IStandardTransCoderService> &ipcProxy);
+  ~TransCoderClient();
+  // ITransCoderService override
+  int32_t SetVideoEncoder(VideoCodecFormat encoder) override;
+  int32_t SetVideoSize(int32_t width, int32_t height) override;
+  int32_t SetVideoEncodingBitRate(int32_t rate) override;
+  int32_t SetAudioEncoder(AudioCodecFormat encoder) override;
+  int32_t SetAudioEncodingBitRate(int32_t bitRate) override;
+  int32_t SetOutputFormat(OutputFormatType format) override;
+  int32_t SetInputFile(int32_t fd, int64_t offset, int64_t size) override;
+  int32_t SetOutputFile(int32_t fd) override;
+  int32_t SetTransCoderCallback(
+      const std::shared_ptr<TransCoderCallback> &callback) override;
+  int32_t Prepare() override;
+  int32_t Start() override;
+  int32_t Pause() override;
+  int32_t Resume() override;
+  int32_t Cancel() override;
+  int32_t Release() override;
+  // TransCoderClient
+  void MediaServerDied();
 
 private:
-    int32_t CreateListenerObject();
-    int32_t ExecuteWhen(int32_t ret, bool ok);
+  int32_t CreateListenerObject();
+  int32_t ExecuteWhen(int32_t ret, bool ok);
 
-    sptr<IStandardTransCoderService> transCoderProxy_ = nullptr;
-    sptr<TransCoderListenerStub> listenerStub_ = nullptr;
-    std::shared_ptr<TransCoderCallback> callback_ = nullptr;
-    std::mutex mutex_;
+  sptr<IStandardTransCoderService> transCoderProxy_ = nullptr;
+  sptr<TransCoderListenerStub> listenerStub_ = nullptr;
+  std::shared_ptr<TransCoderCallback> callback_ = nullptr;
+  std::mutex mutex_;
 };
 } // namespace Media
 } // namespace OHOS

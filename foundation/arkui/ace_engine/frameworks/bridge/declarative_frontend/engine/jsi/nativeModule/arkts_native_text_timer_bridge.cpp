@@ -13,14 +13,15 @@
  * limitations under the License.
  */
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_text_timer_bridge.h"
+
 #include "base/utils/string_utils.h"
 #include "base/utils/utils.h"
+#include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/pattern/texttimer/text_timer_model_ng.h"
 #include "frameworks/base/geometry/calc_dimension.h"
 #include "frameworks/base/geometry/dimension.h"
 #include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_value_conversions.h"
 #include "frameworks/bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
-#include "core/components_ng/base/frame_node.h"
-#include "core/components_ng/pattern/texttimer/text_timer_model_ng.h"
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -231,8 +232,8 @@ ArkUINativeModuleValue TextTimerBridge::SetTextShadow(ArkUIRuntimeCallInfo* runt
         vm, runtimeCallInfo->GetCallArgRef(NUM_5), offsetYArray.get(), length, ArkTSUtils::parseShadowOffset);
     bool fillParseResult = ArkTSUtils::ParseArray<uint32_t>(
         vm, runtimeCallInfo->GetCallArgRef(NUM_6), fillArray.get(), length, ArkTSUtils::parseShadowFill);
-    if (!radiusParseResult || !colorParseResult || !offsetXParseResult ||
-        !offsetYParseResult || !fillParseResult || !typeParseResult) {
+    if (!radiusParseResult || !colorParseResult || !offsetXParseResult || !offsetYParseResult || !fillParseResult ||
+        !typeParseResult) {
         return panda::JSValueRef::Undefined(vm);
     }
     auto textShadowArray = std::make_unique<ArkUITextShadowStruct[]>(length);
@@ -277,15 +278,13 @@ ArkUINativeModuleValue TextTimerBridge::SetContentModifierBuilder(ArkUIRuntimeCa
             ContainerScope scope(containerId);
             auto context = ArkTSUtils::GetContext(vm);
             CHECK_EQUAL_RETURN(context->IsUndefined(), true, nullptr);
-            const char* keysOfTextTimer[] = { "count", "isCountDown", "started", "enabled", "elapsedTime"};
-            Local<JSValueRef> valuesOfTextTimer[] = {
-                panda::NumberRef::New(vm, config.count_),
-                panda::BooleanRef::New(vm, config.isCountDown_),
-                panda::BooleanRef::New(vm, config.started_),
+            const char* keysOfTextTimer[] = { "count", "isCountDown", "started", "enabled", "elapsedTime" };
+            Local<JSValueRef> valuesOfTextTimer[] = { panda::NumberRef::New(vm, config.count_),
+                panda::BooleanRef::New(vm, config.isCountDown_), panda::BooleanRef::New(vm, config.started_),
                 panda::BooleanRef::New(vm, config.enabled_),
-                panda::NumberRef::New(vm, static_cast<int64_t>(config.elapsedTime_))};
-            auto textTimer = panda::ObjectRef::NewWithNamedProperties(vm,
-                ArraySize(keysOfTextTimer), keysOfTextTimer, valuesOfTextTimer);
+                panda::NumberRef::New(vm, static_cast<int64_t>(config.elapsedTime_)) };
+            auto textTimer = panda::ObjectRef::NewWithNamedProperties(
+                vm, ArraySize(keysOfTextTimer), keysOfTextTimer, valuesOfTextTimer);
             textTimer->SetNativePointerFieldCount(vm, 1);
             textTimer->SetNativePointerField(vm, 0, static_cast<void*>(frameNode));
             panda::Local<panda::JSValueRef> params[2] = { context, textTimer };

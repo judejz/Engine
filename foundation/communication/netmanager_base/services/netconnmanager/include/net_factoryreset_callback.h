@@ -20,11 +20,11 @@
 #include <string>
 #include <vector>
 
-#include "singleton.h"
-#include "refbase.h"
-#include "ffrt.h"
 #include "event_handler.h"
+#include "ffrt.h"
 #include "i_net_factoryreset_callback.h"
+#include "refbase.h"
+#include "singleton.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

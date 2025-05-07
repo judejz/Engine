@@ -16,19 +16,22 @@
 #ifndef NDK_INCLUDE_NATIVE_BUFFER_INNER_H_
 #define NDK_INCLUDE_NATIVE_BUFFER_INNER_H_
 
-#include <stdint.h>
-#include <buffer_handle.h>
 #include "native_buffer.h"
 #include "window.h"
+#include <buffer_handle.h>
+#include <stdint.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-const BufferHandle* OH_NativeBuffer_GetBufferHandle(const OH_NativeBuffer *buffer);
+const BufferHandle *
+OH_NativeBuffer_GetBufferHandle(const OH_NativeBuffer *buffer);
 
-void OH_NativeBuffer_GetNativeBufferConfig(const OH_NativeBuffer *buffer, OH_NativeBuffer_Config* config);
+void OH_NativeBuffer_GetNativeBufferConfig(const OH_NativeBuffer *buffer,
+                                           OH_NativeBuffer_Config *config);
 
-OH_NativeBuffer* OH_NativeBufferFromNativeWindowBuffer(OHNativeWindowBuffer* nativeWindowBuffer);
+OH_NativeBuffer *
+OH_NativeBufferFromNativeWindowBuffer(OHNativeWindowBuffer *nativeWindowBuffer);
 
 #ifdef __cplusplus
 }

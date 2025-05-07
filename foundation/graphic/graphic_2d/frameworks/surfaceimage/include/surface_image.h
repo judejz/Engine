@@ -16,15 +16,15 @@
 #ifndef FRAMEWORKS_SURFACE_IMAGE_H
 #define FRAMEWORKS_SURFACE_IMAGE_H
 
-#include <atomic>
-#include <mutex>
-#include <array>
-
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
 #include <GLES/gl.h>
 #include <GLES/glext.h>
 #include <GLES3/gl32.h>
+#include <array>
+#include <atomic>
+#include <mutex>
+
 #include "buffer_log.h"
 #include "consumer_surface.h"
 #include "native_window.h"
@@ -37,7 +37,7 @@ struct ImageCacheSeq {
 };
 
 static constexpr int64_t TRANSFORM_MATRIX_ELE_COUNT = 16;
-typedef void (*OnBufferAvailableListener)(void *context);
+typedef void (*OnBufferAvailableListener)(void* context);
 
 class SurfaceImage : public ConsumerSurface {
 public:
@@ -73,10 +73,10 @@ public:
 
     SurfaceError GetTransformMatrix(float matrix[16]);
     SurfaceError GetTransformMatrixV2(float matrix[16]);
-    SurfaceError SetOnBufferAvailableListener(void *context, OnBufferAvailableListener listener);
+    SurfaceError SetOnBufferAvailableListener(void* context, OnBufferAvailableListener listener);
     SurfaceError UnsetOnBufferAvailableListener();
     OnBufferAvailableListener listener_ = nullptr;
-    void *context_ = nullptr;
+    void* context_ = nullptr;
 
     SurfaceError AcquireNativeWindowBuffer(OHNativeWindowBuffer** nativeWindowBuffer, int32_t* fenceFd);
     SurfaceError ReleaseNativeWindowBuffer(OHNativeWindowBuffer* nativeWindowBuffer, int32_t fenceFd);
@@ -85,8 +85,8 @@ private:
     SurfaceError ValidateEglState();
     EGLImageKHR CreateEGLImage(EGLDisplay disp, const sptr<SurfaceBuffer>& buffer);
     SurfaceError UpdateEGLImageAndTexture(EGLDisplay disp, const sptr<SurfaceBuffer>& buffer);
-    void UpdateSurfaceInfo(uint32_t seqNum, sptr<SurfaceBuffer> buffer, const sptr<SyncFence> &acquireFence,
-                           int64_t timestamp, Rect damage);
+    void UpdateSurfaceInfo(uint32_t seqNum, sptr<SurfaceBuffer> buffer, const sptr<SyncFence>& acquireFence,
+        int64_t timestamp, Rect damage);
     void CheckImageCacheNeedClean(uint32_t seqNum);
     void DestroyEGLImage(uint32_t seqNum);
 
@@ -105,13 +105,13 @@ private:
     int64_t currentTimeStamp_;
     Rect currentCrop_ = {};
     GraphicTransformType currentTransformType_ = GraphicTransformType::GRAPHIC_ROTATE_NONE;
-    float currentTransformMatrix_[TRANSFORM_MATRIX_ELE_COUNT] = {0.0};
-    float currentTransformMatrixV2_[TRANSFORM_MATRIX_ELE_COUNT] = {0.0};
+    float currentTransformMatrix_[TRANSFORM_MATRIX_ELE_COUNT] = { 0.0 };
+    float currentTransformMatrixV2_[TRANSFORM_MATRIX_ELE_COUNT] = { 0.0 };
 };
 
 class SurfaceImageListener : public IBufferConsumerListener {
 public:
-    explicit SurfaceImageListener(const sptr<SurfaceImage> & surfaceImage) : surfaceImage_(surfaceImage)
+    explicit SurfaceImageListener(const sptr<SurfaceImage>& surfaceImage) : surfaceImage_(surfaceImage)
     {
         BLOGI("SurfaceImageListener");
     };

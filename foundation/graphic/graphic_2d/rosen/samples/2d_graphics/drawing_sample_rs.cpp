@@ -13,47 +13,44 @@
  * limitations under the License.
  */
 
+#include <cmath>
 #include <iostream>
 #include <surface.h>
-#include <cmath>
+
+#include "core/transaction/rs_interfaces.h"
+#include "core/ui/rs_display_node.h"
+#include "core/ui/rs_surface_node.h"
+#include "display_type.h"
 
 #include "command/rs_base_node_command.h"
 #include "command/rs_display_node_command.h"
 #include "command/rs_surface_node_command.h"
 #include "common/rs_common_def.h"
-#include "display_type.h"
 #include "pipeline/rs_render_result.h"
 #include "pipeline/rs_render_thread.h"
 #include "ui/rs_node.h"
 #include "ui/rs_surface_extractor.h"
 #include "ui/rs_ui_director.h"
-#include "core/transaction/rs_interfaces.h"
-#include "core/ui/rs_display_node.h"
-#include "core/ui/rs_surface_node.h"
 // temporary debug
 #include "foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/rs_surface_frame_ohos.h"
 #include "foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/rs_surface_ohos.h"
-
-#include "draw/color.h"
-
-#include "image/bitmap.h"
-#include "image/image.h"
-#include "image/picture.h"
+#include "image_type.h"
+#include "pixel_map.h"
 
 #include "draw/brush.h"
 #include "draw/canvas.h"
-#include "draw/pen.h"
-#include "draw/path.h"
 #include "draw/clip.h"
+#include "draw/color.h"
+#include "draw/path.h"
+#include "draw/pen.h"
 #include "effect/path_effect.h"
 #include "effect/shader_effect.h"
-#include "utils/rect.h"
-
-#include "utils/matrix.h"
+#include "image/bitmap.h"
+#include "image/image.h"
+#include "image/picture.h"
 #include "utils/camera3d.h"
-
-#include "image_type.h"
-#include "pixel_map.h"
+#include "utils/matrix.h"
+#include "utils/rect.h"
 
 using namespace OHOS;
 using namespace Media;
@@ -63,16 +60,16 @@ using namespace std;
 
 using TestFunc = std::function<void(Canvas&, uint32_t, uint32_t)>;
 namespace {
-#define LOG(fmt, ...) ::OHOS::HiviewDFX::HiLog::Info(             \
-    ::OHOS::HiviewDFX::HiLogLabel {LOG_CORE, 0, "DrawingSampleRS"}, \
-    "%{public}s: " fmt, __func__, ##__VA_ARGS__)
-}
+#define LOG(fmt, ...)               \
+    ::OHOS::HiviewDFX::HiLog::Info( \
+        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "DrawingSampleRS" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+} // namespace
 
 std::vector<TestFunc> testFuncVec;
 constexpr static int32_t WIDTH = 720;
 constexpr static int32_t HEIGHT = 1280;
 
-void TestDrawPath(Canvas &canvas, uint32_t width, uint32_t height)
+void TestDrawPath(Canvas& canvas, uint32_t width, uint32_t height)
 {
     LOGI("+++++++ TestDrawPath");
     Path path1;
@@ -94,7 +91,7 @@ void TestDrawPath(Canvas &canvas, uint32_t width, uint32_t height)
 
     Path path2;
     // Add oval to path, bounds of ellipse added is {200, 200, 600, 1000}.
-    path2.AddOval({200, 200, 600, 1000});
+    path2.AddOval({ 200, 200, 600, 1000 });
 
     Path dest;
     dest.Op(path1, path2, PathOp::UNION);
@@ -102,7 +99,7 @@ void TestDrawPath(Canvas &canvas, uint32_t width, uint32_t height)
     LOGI("+++++++ TestDrawPath");
 }
 
-void TestDrawPathPro(Canvas &canvas, uint32_t width, uint32_t height)
+void TestDrawPathPro(Canvas& canvas, uint32_t width, uint32_t height)
 {
     LOGI("+++++++ TestDrawPathPro");
     int len = 300;
@@ -147,7 +144,7 @@ void TestDrawPathPro(Canvas &canvas, uint32_t width, uint32_t height)
     LOGI("+++++++ TestDrawPathPro");
 }
 
-void TestDrawBase(Canvas &canvas, uint32_t width, uint32_t height)
+void TestDrawBase(Canvas& canvas, uint32_t width, uint32_t height)
 {
     LOGI("+++++++ TestDrawBase");
 
@@ -172,11 +169,11 @@ void TestDrawBase(Canvas &canvas, uint32_t width, uint32_t height)
     brush.SetColor(Drawing::Color::COLOR_BLUE);
     brush.Reset();
     canvas.AttachBrush(brush);
-    canvas.DrawRect({1200, 100, 1500, 700}); // rect is set to (fLeft, fTop, fRight, fBottom)
+    canvas.DrawRect({ 1200, 100, 1500, 700 }); // rect is set to (fLeft, fTop, fRight, fBottom)
     LOGI("------- TestDrawBase");
 }
 
-void TestDrawPathEffect(Canvas &canvas, uint32_t width, uint32_t height)
+void TestDrawPathEffect(Canvas& canvas, uint32_t width, uint32_t height)
 {
     LOGI("+++++++ TestDrawPathEffect");
 
@@ -184,7 +181,7 @@ void TestDrawPathEffect(Canvas &canvas, uint32_t width, uint32_t height)
     pen.SetAntiAlias(true);
     pen.SetColor(Drawing::Color::COLOR_RED);
     pen.SetWidth(10); // The thickness of the pen is 10
-    scalar vals[] = {10.0, 20.0};
+    scalar vals[] = { 10.0, 20.0 };
     // Number of elements in the intervals array is 2; offset into the intervals array is 25.
     pen.SetPathEffect(PathEffect::CreateDashPathEffect(vals, 2, 25));
     canvas.AttachPen(pen);
@@ -192,14 +189,14 @@ void TestDrawPathEffect(Canvas &canvas, uint32_t width, uint32_t height)
     Brush brush;
     brush.SetColor(Drawing::Color::COLOR_BLUE);
     canvas.AttachBrush(brush);
-    canvas.DrawRect({1200, 300, 1500, 600}); // rect is set to (fLeft, fTop, fRight, fBottom)
+    canvas.DrawRect({ 1200, 300, 1500, 600 }); // rect is set to (fLeft, fTop, fRight, fBottom)
 
     canvas.DetachPen();
-    canvas.DrawRect({1200, 700, 1500, 1000}); // rect is set to (fLeft, fTop, fRight, fBottom)
+    canvas.DrawRect({ 1200, 700, 1500, 1000 }); // rect is set to (fLeft, fTop, fRight, fBottom)
     LOGI("------- TestDrawPathEffect");
 }
 
-void TestDrawFilter(Canvas &canvas, uint32_t width, uint32_t height)
+void TestDrawFilter(Canvas& canvas, uint32_t width, uint32_t height)
 {
     LOGI("+++++++ TestDrawFilter");
 
@@ -208,7 +205,7 @@ void TestDrawFilter(Canvas &canvas, uint32_t width, uint32_t height)
     pen.SetColor(Drawing::Color::COLOR_BLUE);
     pen.SetColor(pen.GetColor4f(), Drawing::ColorSpace::CreateSRGBLinear());
     pen.SetAlpha(0x44); // alpha value is 0x44
-    pen.SetWidth(10); // The thickness of the pen is 10
+    pen.SetWidth(10);   // The thickness of the pen is 10
     Filter filter;
     filter.SetColorFilter(ColorFilter::CreateBlendModeColorFilter(Drawing::Color::COLOR_RED, BlendMode::SRC_ATOP));
     // Sigma value of the Gaussian blur to apply is 10.
@@ -223,18 +220,18 @@ void TestDrawFilter(Canvas &canvas, uint32_t width, uint32_t height)
     brush.SetBlendMode(BlendMode::SRC_ATOP);
     brush.SetFilter(filter);
     canvas.AttachBrush(brush);
-    canvas.DrawRect({1200, 300, 1500, 600}); // rect is set to (fLeft, fTop, fRight, fBottom)
+    canvas.DrawRect({ 1200, 300, 1500, 600 }); // rect is set to (fLeft, fTop, fRight, fBottom)
 
     canvas.DetachPen();
-    canvas.DrawRect({1200, 700, 1500, 1000}); // rect is set to (fLeft, fTop, fRight, fBottom)
+    canvas.DrawRect({ 1200, 700, 1500, 1000 }); // rect is set to (fLeft, fTop, fRight, fBottom)
     LOGI("------- TestDrawFilter");
 }
 
-void TestDrawBitmap(Canvas &canvas, uint32_t width, uint32_t height)
+void TestDrawBitmap(Canvas& canvas, uint32_t width, uint32_t height)
 {
     LOGI("+++++++ TestDrawBitmap");
     Bitmap bmp;
-    BitmapFormat format {COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+    BitmapFormat format { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
     bmp.Build(200, 200, format); // bitmap width and height
     bmp.ClearWithColor(Drawing::Color::COLOR_BLUE);
 
@@ -252,7 +249,7 @@ void TestDrawImage(Canvas& canvas, uint32_t width, uint32_t height)
 {
     LOGI("+++++++ TestDrawImage");
     Bitmap bmp;
-    BitmapFormat format {COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+    BitmapFormat format { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
     bmp.Build(300, 300, format); // bitmap width and height
     bmp.ClearWithColor(Drawing::Color::COLOR_BLUE);
 
@@ -266,8 +263,8 @@ void TestDrawImage(Canvas& canvas, uint32_t width, uint32_t height)
     matrix.Rotate(45, 0, 0);
     SamplingOptions sampling = SamplingOptions(Drawing::FilterMode::NEAREST, Drawing::MipmapMode::NEAREST);
     auto e = ShaderEffect::CreateImageShader(image, TileMode::REPEAT, TileMode::MIRROR, sampling, matrix);
-    LOGI("sampling useCubic = %{public}d, filter = %{public}d, mipmap = %{public}d",
-        sampling.GetUseCubic(), sampling.GetFilterMode(), sampling.GetMipmapMode());
+    LOGI("sampling useCubic = %{public}d, filter = %{public}d, mipmap = %{public}d", sampling.GetUseCubic(),
+        sampling.GetFilterMode(), sampling.GetMipmapMode());
     auto c = Drawing::ColorSpace::CreateRefImage(image);
 
     Pen pen;
@@ -286,7 +283,7 @@ void TestDrawImageRect(Canvas& canvas, uint32_t width, uint32_t height)
 {
     LOGI("+++++++ TestDrawImageRect");
     Bitmap bmp;
-    BitmapFormat format {COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+    BitmapFormat format { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
     bmp.Build(300, 300, format); // bitmap width and height
     bmp.ClearWithColor(Drawing::Color::COLOR_BLUE);
 
@@ -315,11 +312,11 @@ void TestPicture(Canvas& canvas, uint32_t width, uint32_t height)
     Brush brush;
     brush.SetColor(Drawing::Color::COLOR_BLUE);
     // Created image width and height are set by {50, 50}
-    image.BuildFromPicture(picture, {50, 50}, matrix, brush, BitDepth::KU8, srgbColorSpace);
+    image.BuildFromPicture(picture, { 50, 50 }, matrix, brush, BitDepth::KU8, srgbColorSpace);
 
     Drawing::Rect rect(1000, 0, 1300, 300); // The tile rectangle size in picture coordinates.
-    auto e = ShaderEffect::CreatePictureShader(picture, TileMode::REPEAT, TileMode::MIRROR,
-        FilterMode::NEAREST, matrix, rect);
+    auto e = ShaderEffect::CreatePictureShader(
+        picture, TileMode::REPEAT, TileMode::MIRROR, FilterMode::NEAREST, matrix, rect);
     Pen pen;
     pen.SetAntiAlias(true);
     pen.SetColor(Drawing::Color::COLOR_BLUE);
@@ -331,13 +328,13 @@ void TestPicture(Canvas& canvas, uint32_t width, uint32_t height)
     LOGI("------- TestPicture");
 }
 
-void TestMatrix(Canvas &canvas, uint32_t width, uint32_t height)
+void TestMatrix(Canvas& canvas, uint32_t width, uint32_t height)
 {
     LOGI("+++++++ TestMatrix");
     Brush brush;
     brush.SetColor(Drawing::Color::COLOR_BLUE);
     canvas.AttachBrush(brush);
-    canvas.DrawRect({1200, 100, 1500, 400}); // rect is set to (fLeft, fTop, fRight, fBottom)
+    canvas.DrawRect({ 1200, 100, 1500, 400 }); // rect is set to (fLeft, fTop, fRight, fBottom)
 
     brush.SetColor(Drawing::Color::COLOR_RED);
     canvas.AttachBrush(brush);
@@ -346,7 +343,7 @@ void TestMatrix(Canvas &canvas, uint32_t width, uint32_t height)
     m.Scale(0.5, 1.5, 0, 0);
 
     canvas.SetMatrix(m);
-    canvas.DrawRect({1000, 0, 1300, 300}); // rect is set to (fLeft, fTop, fRight, fBottom)
+    canvas.DrawRect({ 1000, 0, 1300, 300 }); // rect is set to (fLeft, fTop, fRight, fBottom)
 
     Matrix n;
     /* Set matrix to:
@@ -354,13 +351,11 @@ void TestMatrix(Canvas &canvas, uint32_t width, uint32_t height)
         | 0  1  300 |
         | 0  0   1  |
     */
-    n.SetMatrix(1, 0, 100,
-         0, 1, 300,
-         0, 0, 1);
+    n.SetMatrix(1, 0, 100, 0, 1, 300, 0, 0, 1);
     brush.SetColor(Drawing::Color::COLOR_GREEN);
     canvas.AttachBrush(brush);
     canvas.SetMatrix(n);
-    canvas.DrawRect({1200, 100, 1500, 400}); // rect is set to (fLeft, fTop, fRight, fBottom)
+    canvas.DrawRect({ 1200, 100, 1500, 400 }); // rect is set to (fLeft, fTop, fRight, fBottom)
 
     Matrix m1;
     Matrix m2;
@@ -372,11 +367,11 @@ void TestMatrix(Canvas &canvas, uint32_t width, uint32_t height)
     brush.SetColor(Drawing::Color::COLOR_BLACK);
     canvas.AttachBrush(brush);
     canvas.SetMatrix(m);
-    canvas.DrawRect({1200, 100, 1500, 400}); // rect is set to (fLeft, fTop, fRight, fBottom)
+    canvas.DrawRect({ 1200, 100, 1500, 400 }); // rect is set to (fLeft, fTop, fRight, fBottom)
 
     Matrix matrix;
-    matrix.Translate(100, 100); // 100 means offset size
-    std::vector<Point> point = {{0, 0}}; // {0, 0} means point position
+    matrix.Translate(100, 100);              // 100 means offset size
+    std::vector<Point> point = { { 0, 0 } }; // {0, 0} means point position
     matrix.MapPoints(point, point, point.size());
     for (size_t i = 0; i < point.size(); i++) {
         LOGI("mapped point fx = %{public}f, fy = %{public}f", point[i].GetX(), point[i].GetY());
@@ -385,7 +380,7 @@ void TestMatrix(Canvas &canvas, uint32_t width, uint32_t height)
     LOGI("------- TestMatrix");
 }
 
-void TestCamera(Canvas &canvas, uint32_t width, uint32_t height)
+void TestCamera(Canvas& canvas, uint32_t width, uint32_t height)
 {
     LOGI("+++++++ TestCamera");
 
@@ -395,9 +390,9 @@ void TestCamera(Canvas &canvas, uint32_t width, uint32_t height)
     canvas.SetMatrix(m0);
 
     Camera3D camera;
-    camera.RotateXDegrees(-25); // Set camera to rotate by degrees -25 at x-aixs.
-    camera.RotateYDegrees(45); // Set camera to rotate by degrees 45 at y-aixs.
-    camera.Translate(-50, 50, 50); // Set camera to translate by (-50, 50, 50).
+    camera.RotateXDegrees(-25);      // Set camera to rotate by degrees -25 at x-aixs.
+    camera.RotateYDegrees(45);       // Set camera to rotate by degrees 45 at y-aixs.
+    camera.Translate(-50, 50, 50);   // Set camera to translate by (-50, 50, 50).
     Drawing::Rect r(0, 0, 500, 500); // rect is set to (fLeft, fTop, fRight, fBottom)
 
     canvas.Save();
@@ -414,32 +409,33 @@ void TestCamera(Canvas &canvas, uint32_t width, uint32_t height)
     LOGI("------- TestCamera");
 }
 
-void TestDrawShader(Canvas &canvas, uint32_t width, uint32_t height)
+void TestDrawShader(Canvas& canvas, uint32_t width, uint32_t height)
 {
     LOGI("+++++++ TestDrawShader");
 
     Brush brush;
     brush.SetColor(Drawing::Color::COLOR_BLUE);
-    std::vector<ColorQuad> colors{Drawing::Color::COLOR_GREEN, Drawing::Color::COLOR_BLUE, Drawing::Color::COLOR_RED};
-    std::vector<scalar> pos{0.0, 0.5, 1.0};
+    std::vector<ColorQuad> colors { Drawing::Color::COLOR_GREEN, Drawing::Color::COLOR_BLUE,
+        Drawing::Color::COLOR_RED };
+    std::vector<scalar> pos { 0.0, 0.5, 1.0 };
     // The start and end points for the gradient: {1200, 700}, {1300, 800}.
-    auto e = ShaderEffect::CreateLinearGradient({1200, 700}, {1300, 800}, colors, pos, TileMode::MIRROR);
+    auto e = ShaderEffect::CreateLinearGradient({ 1200, 700 }, { 1300, 800 }, colors, pos, TileMode::MIRROR);
     brush.SetShaderEffect(e);
 
     canvas.AttachBrush(brush);
-    canvas.DrawRect({1200, 700, 1500, 1000}); // rect is set to (fLeft, fTop, fRight, fBottom)
+    canvas.DrawRect({ 1200, 700, 1500, 1000 }); // rect is set to (fLeft, fTop, fRight, fBottom)
     LOGI("------- TestDrawShader");
 }
 
-void TestDrawShadow(Canvas &canvas, uint32_t width, uint32_t height)
+void TestDrawShadow(Canvas& canvas, uint32_t width, uint32_t height)
 {
     LOGI("+++++++ TestDrawShadow");
 
     Path path;
     // Add oval to path, bounds of ellipse added is {200, 200, 600, 1000}.
-    path.AddOval({200, 200, 600, 1000});
+    path.AddOval({ 200, 200, 600, 1000 });
     Point3 planeParams = { 540.0, 0.0, 600.0 };
-    Point3 devLightPos = {0, 0, 0};
+    Point3 devLightPos = { 0, 0, 0 };
     scalar lightRadius = 0.5;
     Drawing::Color ambientColor = Drawing::Color::ColorQuadSetARGB(0, 0, 0, 0);
     Drawing::Color spotColor = Drawing::Color::COLOR_RED;
@@ -448,15 +444,15 @@ void TestDrawShadow(Canvas &canvas, uint32_t width, uint32_t height)
     LOGI("------- TestDrawShadow");
 }
 
-void TestDrawShadowStyle(Canvas &canvas, uint32_t width, uint32_t height)
+void TestDrawShadowStyle(Canvas& canvas, uint32_t width, uint32_t height)
 {
     LOGI("+++++++ TestDrawShadowStyle");
 
     Path path;
     // Add oval to path, bounds of ellipse added is {200, 200, 600, 1000}.
-    path.AddOval({200, 200, 600, 1000});
+    path.AddOval({ 200, 200, 600, 1000 });
     Point3 planeParams = { 540.0, 0.0, 600.0 };
-    Point3 devLightPos = {0, 0, 0};
+    Point3 devLightPos = { 0, 0, 0 };
     scalar lightRadius = 0.5;
     Drawing::Color ambientColor = Drawing::Color::ColorQuadSetARGB(0, 0, 0, 0);
     Drawing::Color spotColor = Drawing::Color::COLOR_RED;
@@ -478,17 +474,17 @@ std::unique_ptr<PixelMap> ConstructPixmap()
     info.colorSpace = Media::ColorSpace::SRGB;
     pixelMap->SetImageInfo(info);
     LOGI("Constructed pixelMap info: width = %{public}d, height = %{public}d, pixelformat = %{public}d, "
-        "alphatype = %{public}d, colorspace = %{public}d",
+         "alphatype = %{public}d, colorspace = %{public}d",
         info.size.width, info.size.height, info.pixelFormat, info.alphaType, info.colorSpace);
 
     uint32_t rowDataSize = pixelMapWidth;
     uint32_t bufferSize = rowDataSize * pixelMapHeight;
-    void *buffer = malloc(bufferSize);
+    void* buffer = malloc(bufferSize);
     if (buffer == nullptr) {
         LOGE("alloc memory size:[%{public}d] error.", bufferSize);
         return nullptr;
     }
-    char *ch = static_cast<char *>(buffer);
+    char* ch = static_cast<char*>(buffer);
     for (unsigned int i = 0; i < bufferSize; i++) {
         *(ch++) = static_cast<char>(i);
     }
@@ -498,7 +494,7 @@ std::unique_ptr<PixelMap> ConstructPixmap()
     return pixelMap;
 }
 
-void TestDrawPixelmap(Canvas &canvas, uint32_t width, uint32_t height)
+void TestDrawPixelmap(Canvas& canvas, uint32_t width, uint32_t height)
 {
     LOGI("+++++++ TestDrawPixelmap");
     std::unique_ptr<PixelMap> pixelmap = ConstructPixmap();
@@ -517,10 +513,10 @@ void TestDrawPixelmap(Canvas &canvas, uint32_t width, uint32_t height)
     LOGI("------- TestDrawPixelmap");
 }
 
-void DoDraw(uint8_t *addr, uint32_t width, uint32_t height, size_t index)
+void DoDraw(uint8_t* addr, uint32_t width, uint32_t height, size_t index)
 {
     Bitmap bitmap;
-    BitmapFormat format {COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+    BitmapFormat format { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
     bitmap.Build(width, height, format);
 
     Canvas canvas;
@@ -566,7 +562,7 @@ void DrawSurface(std::shared_ptr<RSSurfaceNode> surfaceNode, int32_t width, int3
         return;
     }
 
-    auto addr = static_cast<uint8_t *>(buffer->GetVirAddr());
+    auto addr = static_cast<uint8_t*>(buffer->GetVirAddr());
     LOGI("buffer width:%{public}d, height:%{public}d", buffer->GetWidth(), buffer->GetHeight());
     DoDraw(addr, buffer->GetWidth(), buffer->GetHeight(), index);
 

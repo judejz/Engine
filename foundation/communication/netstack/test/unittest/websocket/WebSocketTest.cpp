@@ -27,107 +27,99 @@
 
 class WebSocketTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
+  static void SetUpTestCase() {}
 
-    static void TearDownTestCase() {}
+  static void TearDownTestCase() {}
 
-    virtual void SetUp() {}
+  virtual void SetUp() {}
 
-    virtual void TearDown() {}
+  virtual void TearDown() {}
 };
 
 namespace {
 using namespace testing::ext;
 using namespace OHOS::NetStack::Websocket;
 
-HWTEST_F(WebSocketTest, WebSocketTest001, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    OHOS::NetStack::EventManager eventManager;
-    ConnectContext context(env, &eventManager);
-    bool ret = WebSocketExec::ExecConnect(&context);
-    EXPECT_EQ(ret, false);
+HWTEST_F(WebSocketTest, WebSocketTest001, TestSize.Level1) {
+  napi_env env = nullptr;
+  OHOS::NetStack::EventManager eventManager;
+  ConnectContext context(env, &eventManager);
+  bool ret = WebSocketExec::ExecConnect(&context);
+  EXPECT_EQ(ret, false);
 }
 
-HWTEST_F(WebSocketTest, WebSocketTest002, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    OHOS::NetStack::EventManager eventManager;
-    SendContext context(env, &eventManager);
-    bool ret = WebSocketExec::ExecSend(&context);
-    EXPECT_EQ(ret, false);
+HWTEST_F(WebSocketTest, WebSocketTest002, TestSize.Level1) {
+  napi_env env = nullptr;
+  OHOS::NetStack::EventManager eventManager;
+  SendContext context(env, &eventManager);
+  bool ret = WebSocketExec::ExecSend(&context);
+  EXPECT_EQ(ret, false);
 }
 
-HWTEST_F(WebSocketTest, WebSocketTest003, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    OHOS::NetStack::EventManager eventManager;
-    CloseContext context(env, &eventManager);
-    bool ret = WebSocketExec::ExecClose(&context);
-    EXPECT_EQ(ret, false);
+HWTEST_F(WebSocketTest, WebSocketTest003, TestSize.Level1) {
+  napi_env env = nullptr;
+  OHOS::NetStack::EventManager eventManager;
+  CloseContext context(env, &eventManager);
+  bool ret = WebSocketExec::ExecClose(&context);
+  EXPECT_EQ(ret, false);
 }
 
-HWTEST_F(WebSocketTest, WebSocketTest004, TestSize.Level1)
-{
-    bool ret = WebSocketExec::ExecConnect(nullptr);
-    EXPECT_EQ(ret, false);
+HWTEST_F(WebSocketTest, WebSocketTest004, TestSize.Level1) {
+  bool ret = WebSocketExec::ExecConnect(nullptr);
+  EXPECT_EQ(ret, false);
 }
 
-HWTEST_F(WebSocketTest, WebSocketTest005, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    OHOS::NetStack::EventManager eventManager;
-    ConnectContext context(env, &eventManager);
-    context.caPath_ = "/etc/ssl/certs/test_ca.crt";
-    bool ret = WebSocketExec::ExecConnect(&context);
-    EXPECT_EQ(ret, false);
+HWTEST_F(WebSocketTest, WebSocketTest005, TestSize.Level1) {
+  napi_env env = nullptr;
+  OHOS::NetStack::EventManager eventManager;
+  ConnectContext context(env, &eventManager);
+  context.caPath_ = "/etc/ssl/certs/test_ca.crt";
+  bool ret = WebSocketExec::ExecConnect(&context);
+  EXPECT_EQ(ret, false);
 }
 
-HWTEST_F(WebSocketTest, WebSocketTest006, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    OHOS::NetStack::EventManager eventManager;
-    ConnectContext context(env, &eventManager);
-    context.caPath_ = "";
-    bool ret = WebSocketExec::ExecConnect(&context);
-    EXPECT_EQ(ret, false);
+HWTEST_F(WebSocketTest, WebSocketTest006, TestSize.Level1) {
+  napi_env env = nullptr;
+  OHOS::NetStack::EventManager eventManager;
+  ConnectContext context(env, &eventManager);
+  context.caPath_ = "";
+  bool ret = WebSocketExec::ExecConnect(&context);
+  EXPECT_EQ(ret, false);
 }
 
-HWTEST_F(WebSocketTest, WebSocketTest007, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    OHOS::NetStack::EventManager eventManager;
-    ConnectContext context(env, &eventManager);
+HWTEST_F(WebSocketTest, WebSocketTest007, TestSize.Level1) {
+  napi_env env = nullptr;
+  OHOS::NetStack::EventManager eventManager;
+  ConnectContext context(env, &eventManager);
 
-    context.url = "ws://123.123.123.123:9000";
-    std::string myProtocol = "my-protocol";
-    context.SetProtocol(myProtocol);
-    std::string getMyProtocol = context.GetProtocol();
-    bool ret = WebSocketExec::ExecConnect(&context);
-    EXPECT_EQ(getMyProtocol, "my-protocol");
-    EXPECT_EQ(ret, false);
+  context.url = "ws://123.123.123.123:9000";
+  std::string myProtocol = "my-protocol";
+  context.SetProtocol(myProtocol);
+  std::string getMyProtocol = context.GetProtocol();
+  bool ret = WebSocketExec::ExecConnect(&context);
+  EXPECT_EQ(getMyProtocol, "my-protocol");
+  EXPECT_EQ(ret, false);
 }
 
-HWTEST_F(WebSocketTest, WebSocketTest008, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    OHOS::NetStack::EventManager eventManager;
-    ConnectContext context(env, &eventManager);
+HWTEST_F(WebSocketTest, WebSocketTest008, TestSize.Level1) {
+  napi_env env = nullptr;
+  OHOS::NetStack::EventManager eventManager;
+  ConnectContext context(env, &eventManager);
 
-    context.url = "ws://123.123.123.123:9000";
-    context.SetWebsocketProxyType(WebsocketProxyType::USE_SPECIFIED);
-    std::string host = "192.168.147.60";
-    int32_t port = 8888;
-    std::string exclusions = "www.httpbin.org";
-    context.SetSpecifiedWebsocketProxy(host, port, exclusions);
-    std::string getHost;
-    uint32_t getPort;
-    std::string getExclusions;
-    context.GetSpecifiedWebsocketProxy(getHost, getPort, getExclusions);
-    bool ret = WebSocketExec::ExecConnect(&context);
-    EXPECT_EQ(getHost, "192.168.147.60");
-    EXPECT_EQ(getPort, 8888);
-    EXPECT_EQ(getExclusions, "www.httpbin.org");
-    EXPECT_EQ(ret, false);
+  context.url = "ws://123.123.123.123:9000";
+  context.SetWebsocketProxyType(WebsocketProxyType::USE_SPECIFIED);
+  std::string host = "192.168.147.60";
+  int32_t port = 8888;
+  std::string exclusions = "www.httpbin.org";
+  context.SetSpecifiedWebsocketProxy(host, port, exclusions);
+  std::string getHost;
+  uint32_t getPort;
+  std::string getExclusions;
+  context.GetSpecifiedWebsocketProxy(getHost, getPort, getExclusions);
+  bool ret = WebSocketExec::ExecConnect(&context);
+  EXPECT_EQ(getHost, "192.168.147.60");
+  EXPECT_EQ(getPort, 8888);
+  EXPECT_EQ(getExclusions, "www.httpbin.org");
+  EXPECT_EQ(ret, false);
 }
 } // namespace

@@ -325,8 +325,7 @@ public:
     {
         auto timePickerLayoutProperty = GetLayoutProperty<TimePickerLayoutProperty>();
         CHECK_NULL_RETURN(timePickerLayoutProperty, prefixMinute_);
-        return static_cast<ZeroPrefixType>(
-            timePickerLayoutProperty->GetPrefixMinuteValue(0));
+        return static_cast<ZeroPrefixType>(timePickerLayoutProperty->GetPrefixMinuteValue(0));
     }
 
     void SetPrefixSecond(ZeroPrefixType value)
@@ -338,8 +337,7 @@ public:
     {
         auto timePickerLayoutProperty = GetLayoutProperty<TimePickerLayoutProperty>();
         CHECK_NULL_RETURN(timePickerLayoutProperty, prefixSecond_);
-        return static_cast<ZeroPrefixType>(
-            timePickerLayoutProperty->GetPrefixSecondValue(0));
+        return static_cast<ZeroPrefixType>(timePickerLayoutProperty->GetPrefixSecondValue(0));
     }
 
     bool GetWheelModeEnabled() const
@@ -357,9 +355,9 @@ public:
     RefPtr<FrameNode> GetColumn(int32_t tag) const
     {
         auto iter = std::find_if(timePickerColumns_.begin(), timePickerColumns_.end(), [tag](const auto& c) {
-                auto column = c.Upgrade();
-                return column && column->GetId() == tag;
-            });
+            auto column = c.Upgrade();
+            return column && column->GetId() == tag;
+        });
         return (iter == timePickerColumns_.end()) ? nullptr : (*iter).Upgrade();
     }
 
