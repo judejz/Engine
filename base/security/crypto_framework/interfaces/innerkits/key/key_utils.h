@@ -16,26 +16,31 @@
 #ifndef HCF_KEY_UTILS_H
 #define HCF_KEY_UTILS_H
 
-#include <stdint.h>
-#include "result.h"
 #include "detailed_dh_key_params.h"
 #include "detailed_ecc_key_params.h"
+#include "result.h"
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-HcfResult CopyAsyKeyParamsSpec(const HcfAsyKeyParamsSpec *srcSpec, HcfAsyKeyParamsSpec *destSpec);
+HcfResult CopyAsyKeyParamsSpec(const HcfAsyKeyParamsSpec *srcSpec,
+                               HcfAsyKeyParamsSpec *destSpec);
 
 HcfResult CopyPoint(const HcfPoint *src, HcfPoint *dest);
 
-HcfResult CopyEccCommonSpec(const HcfEccCommParamsSpec *srcSpec, HcfEccCommParamsSpec *destSpec);
+HcfResult CopyEccCommonSpec(const HcfEccCommParamsSpec *srcSpec,
+                            HcfEccCommParamsSpec *destSpec);
 
-HcfResult CreateEccCommonSpecImpl(const HcfEccCommParamsSpec *srcSpec, HcfEccCommParamsSpec **destSpec);
+HcfResult CreateEccCommonSpecImpl(const HcfEccCommParamsSpec *srcSpec,
+                                  HcfEccCommParamsSpec **destSpec);
 
-HcfResult CopyDhCommonSpec(const HcfDhCommParamsSpec *srcSpec, HcfDhCommParamsSpec *destSpec);
+HcfResult CopyDhCommonSpec(const HcfDhCommParamsSpec *srcSpec,
+                           HcfDhCommParamsSpec *destSpec);
 
-HcfResult CreateDhCommonSpecImpl(const HcfDhCommParamsSpec *srcSpec, HcfDhCommParamsSpec **destSpec);
+HcfResult CreateDhCommonSpecImpl(const HcfDhCommParamsSpec *srcSpec,
+                                 HcfDhCommParamsSpec **destSpec);
 
 #ifdef __cplusplus
 }

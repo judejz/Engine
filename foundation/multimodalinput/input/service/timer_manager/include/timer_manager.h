@@ -29,38 +29,41 @@
 namespace OHOS {
 namespace MMI {
 class TimerManager final {
-    DECLARE_DELAYED_SINGLETON(TimerManager);
+  DECLARE_DELAYED_SINGLETON(TimerManager);
 
 public:
-    DISALLOW_COPY_AND_MOVE(TimerManager);
-    int32_t AddTimer(int32_t intervalMs, int32_t repeatCount, std::function<void()> callback);
-    int32_t RemoveTimer(int32_t timerId);
-    int32_t ResetTimer(int32_t timerId);
-    bool IsExist(int32_t timerId);
-    int32_t CalcNextDelay();
-    void ProcessTimers();
+  DISALLOW_COPY_AND_MOVE(TimerManager);
+  int32_t AddTimer(int32_t intervalMs, int32_t repeatCount,
+                   std::function<void()> callback);
+  int32_t RemoveTimer(int32_t timerId);
+  int32_t ResetTimer(int32_t timerId);
+  bool IsExist(int32_t timerId);
+  int32_t CalcNextDelay();
+  void ProcessTimers();
 
 private:
-    struct TimerItem {
-        int32_t id { 0 };
-        int32_t intervalMs { 0 };
-        int32_t repeatCount { 0 };
-        int32_t callbackCount { 0 };
-        int64_t nextCallTime { 0 };
-        std::function<void()> callback;
-    };
-private:
-    int32_t TakeNextTimerId();
-    int32_t AddTimerInternal(int32_t intervalMs, int32_t repeatCount, std::function<void()> callback);
-    int32_t RemoveTimerInternal(int32_t timerId);
-    int32_t ResetTimerInternal(int32_t timerId);
-    bool IsExistInternal(int32_t timerId);
-    void InsertTimerInternal(std::unique_ptr<TimerItem>& timer);
-    int32_t CalcNextDelayInternal();
-    void ProcessTimersInternal();
+  struct TimerItem {
+    int32_t id{0};
+    int32_t intervalMs{0};
+    int32_t repeatCount{0};
+    int32_t callbackCount{0};
+    int64_t nextCallTime{0};
+    std::function<void()> callback;
+  };
 
 private:
-    std::list<std::unique_ptr<TimerItem>> timers_;
+  int32_t TakeNextTimerId();
+  int32_t AddTimerInternal(int32_t intervalMs, int32_t repeatCount,
+                           std::function<void()> callback);
+  int32_t RemoveTimerInternal(int32_t timerId);
+  int32_t ResetTimerInternal(int32_t timerId);
+  bool IsExistInternal(int32_t timerId);
+  void InsertTimerInternal(std::unique_ptr<TimerItem> &timer);
+  int32_t CalcNextDelayInternal();
+  void ProcessTimersInternal();
+
+private:
+  std::list<std::unique_ptr<TimerItem>> timers_;
 };
 
 #define TimerMgr ::OHOS::DelayedSingleton<TimerManager>::GetInstance()

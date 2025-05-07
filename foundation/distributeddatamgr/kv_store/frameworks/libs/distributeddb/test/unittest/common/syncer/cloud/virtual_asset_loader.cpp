@@ -16,50 +16,51 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-DBStatus VirtualAssetLoader::Download(const std::string &tableName, const std::string &gid, const Type &prefix,
-    std::map<std::string, Assets> &assets)
-{
-    {
-        std::lock_guard<std::mutex> autoLock(dataMutex_);
-        if (downloadStatus_ != OK) {
-            return downloadStatus_;
-        }
-    }
-    LOGD("Download GID:%s", gid.c_str());
-    if (downloadCallBack_) {
-        downloadCallBack_(assets);
-    }
-    for (auto &item: assets) {
-        for (auto &asset: item.second) {
-            LOGD("asset [name]:%s, [status]:%u, [flag]:%u", asset.name.c_str(), asset.status, asset.flag);
-            asset.status = static_cast<uint32_t>(AssetStatus::NORMAL);
-        }
-    }
-    return OK;
-}
-
-DBStatus VirtualAssetLoader::RemoveLocalAssets(const std::vector<Asset> &assets)
-{
-    if (removeAssetsCallBack_) {
-        return removeAssetsCallBack_(assets);
-    }
-    return DBStatus::OK;
-}
-
-void VirtualAssetLoader::SetDownloadStatus(DBStatus status)
-{
+DBStatus VirtualAssetLoader::Download(const std::string &tableName,
+                                      const std::string &gid,
+                                      const Type &prefix,
+                                      std::map<std::string, Assets> &assets) {
+  {
     std::lock_guard<std::mutex> autoLock(dataMutex_);
-    LOGD("[VirtualAssetLoader] set download status :%d", static_cast<int>(status));
-    downloadStatus_ = status;
+    if (downloadStatus_ != OK) {
+      return downloadStatus_;
+    }
+  }
+  LOGD("Download GID:%s", gid.c_str());
+  if (downloadCallBack_) {
+    downloadCallBack_(assets);
+  }
+  for (auto &item : assets) {
+    for (auto &asset : item.second) {
+      LOGD("asset [name]:%s, [status]:%u, [flag]:%u", asset.name.c_str(),
+           asset.status, asset.flag);
+      asset.status = static_cast<uint32_t>(AssetStatus::NORMAL);
+    }
+  }
+  return OK;
 }
 
-void VirtualAssetLoader::ForkDownload(const DownloadCallBack &callback)
-{
-    downloadCallBack_ = callback;
+DBStatus
+VirtualAssetLoader::RemoveLocalAssets(const std::vector<Asset> &assets) {
+  if (removeAssetsCallBack_) {
+    return removeAssetsCallBack_(assets);
+  }
+  return DBStatus::OK;
 }
 
-void VirtualAssetLoader::ForkRemoveLocalAssets(const RemoveAssetsCallBack &callback)
-{
-    removeAssetsCallBack_ = callback;
+void VirtualAssetLoader::SetDownloadStatus(DBStatus status) {
+  std::lock_guard<std::mutex> autoLock(dataMutex_);
+  LOGD("[VirtualAssetLoader] set download status :%d",
+       static_cast<int>(status));
+  downloadStatus_ = status;
 }
+
+void VirtualAssetLoader::ForkDownload(const DownloadCallBack &callback) {
+  downloadCallBack_ = callback;
 }
+
+void VirtualAssetLoader::ForkRemoveLocalAssets(
+    const RemoveAssetsCallBack &callback) {
+  removeAssetsCallBack_ = callback;
+}
+} // namespace DistributedDB

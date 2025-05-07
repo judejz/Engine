@@ -17,38 +17,31 @@
 
 namespace panda::es2panda::checker {
 
-void NeverType::ToString(std::stringstream &ss) const
-{
-    ss << "never";
-}
+void NeverType::ToString(std::stringstream &ss) const { ss << "never"; }
 
-TypeFacts NeverType::GetTypeFacts() const
-{
-    return TypeFacts::NONE;
-}
+TypeFacts NeverType::GetTypeFacts() const { return TypeFacts::NONE; }
 
-void NeverType::Identical(TypeRelation *relation, Type *other)
-{
-    if (other->IsNeverType()) {
-        relation->Result(true);
-    }
-}
-
-void NeverType::AssignmentTarget(TypeRelation *relation, [[maybe_unused]] Type *source)
-{
-    relation->Result(false);
-}
-
-bool NeverType::AssignmentSource(TypeRelation *relation, [[maybe_unused]] Type *target)
-{
+void NeverType::Identical(TypeRelation *relation, Type *other) {
+  if (other->IsNeverType()) {
     relation->Result(true);
-    return true;
+  }
 }
 
-Type *NeverType::Instantiate([[maybe_unused]] ArenaAllocator *allocator, [[maybe_unused]] TypeRelation *relation,
-                             [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    return this;
+void NeverType::AssignmentTarget(TypeRelation *relation,
+                                 [[maybe_unused]] Type *source) {
+  relation->Result(false);
 }
 
-}  // namespace panda::es2panda::checker
+bool NeverType::AssignmentSource(TypeRelation *relation,
+                                 [[maybe_unused]] Type *target) {
+  relation->Result(true);
+  return true;
+}
+
+Type *NeverType::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
+                             [[maybe_unused]] TypeRelation *relation,
+                             [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  return this;
+}
+
+} // namespace panda::es2panda::checker

@@ -26,12 +26,14 @@
 typedef struct HcfX509CertChainSpi HcfX509CertChainSpi;
 
 struct HcfX509CertChainSpi {
-    CfObjectBase base;
-    CfResult (*engineGetCertList)(HcfX509CertChainSpi *self, HcfX509CertificateArray *out);
-    CfResult (*engineValidate)(HcfX509CertChainSpi *self, const HcfX509CertChainValidateParams *params,
-        HcfX509CertChainValidateResult *result);
-    CfResult (*engineToString)(HcfX509CertChainSpi *self, CfBlob *out);
-    CfResult (*engineHashCode)(HcfX509CertChainSpi *self, CfBlob *out);
+  CfObjectBase base;
+  CfResult (*engineGetCertList)(HcfX509CertChainSpi *self,
+                                HcfX509CertificateArray *out);
+  CfResult (*engineValidate)(HcfX509CertChainSpi *self,
+                             const HcfX509CertChainValidateParams *params,
+                             HcfX509CertChainValidateResult *result);
+  CfResult (*engineToString)(HcfX509CertChainSpi *self, CfBlob *out);
+  CfResult (*engineHashCode)(HcfX509CertChainSpi *self, CfBlob *out);
 };
 
 #endif // CF_X509_CERT_CHAIN_SPI_H

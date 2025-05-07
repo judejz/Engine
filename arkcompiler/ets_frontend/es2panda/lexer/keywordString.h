@@ -23,15 +23,16 @@
 namespace panda::es2panda::lexer {
 
 struct KeywordString {
-    constexpr KeywordString(std::string_view s, TokenType t, TokenType k) : str(s), tokenType(t), keywordType(k) {}
+  constexpr KeywordString(std::string_view s, TokenType t, TokenType k)
+      : str(s), tokenType(t), keywordType(k) {}
 
-    explicit KeywordString(std::string_view &s) : str(s) {}
+  explicit KeywordString(std::string_view &s) : str(s) {}
 
-    std::string_view str;
-    TokenType tokenType {};
-    TokenType keywordType {};
+  std::string_view str;
+  TokenType tokenType{};
+  TokenType keywordType{};
 };
 
-}  // namespace panda::es2panda::lexer
+} // namespace panda::es2panda::lexer
 
 #endif

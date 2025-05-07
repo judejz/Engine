@@ -16,8 +16,8 @@
 
 #include "src/core/SkOpts.h"
 
-#include "platform/common/rs_log.h"
 #include "effect/color_matrix.h"
+#include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -37,10 +37,26 @@ std::shared_ptr<Drawing::ImageFilter> RSLightUpEffectFilter::CreateLightUpEffect
 {
     float normalizedDegree = lightUpDegree - 1.0;
     const Drawing::scalar lightUp[] = {
-        1.000000f, 0.000000f, 0.000000f, 0.000000f, normalizedDegree,
-        0.000000f, 1.000000f, 0.000000f, 0.000000f, normalizedDegree,
-        0.000000f, 0.000000f, 1.000000f, 0.000000f, normalizedDegree,
-        0.000000f, 0.000000f, 0.000000f, 1.000000f, 0.000000f,
+        1.000000f,
+        0.000000f,
+        0.000000f,
+        0.000000f,
+        normalizedDegree,
+        0.000000f,
+        1.000000f,
+        0.000000f,
+        0.000000f,
+        normalizedDegree,
+        0.000000f,
+        0.000000f,
+        1.000000f,
+        0.000000f,
+        normalizedDegree,
+        0.000000f,
+        0.000000f,
+        0.000000f,
+        1.000000f,
+        0.000000f,
     };
     std::shared_ptr<Drawing::ColorFilter> lightUpFilter = Drawing::ColorFilter::CreateFloatColorFilter(lightUp);
 

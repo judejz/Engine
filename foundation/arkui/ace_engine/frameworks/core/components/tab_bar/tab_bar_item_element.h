@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TAB_BAR_TAB_BAR_ITEM_ELEMENT_H
 
 #include "core/components/box/box_element.h"
-#include "core/focus/focus_node.h"
 #include "core/components/tab_bar/render_tab_bar_item.h"
+#include "core/focus/focus_node.h"
 
 namespace OHOS::Ace {
 

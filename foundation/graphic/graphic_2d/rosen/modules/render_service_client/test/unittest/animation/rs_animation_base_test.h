@@ -17,11 +17,12 @@
 #define ROSEN_MODULES_RENDER_SERVICE_CLIENT_TEST_UNITTEST_ANIMATION_RS_ANIMATION_BASE_TEST_H
 
 #include "gtest/gtest.h"
+#include "wm/window.h"
+
 #include "ui/rs_canvas_node.h"
+#include "ui/rs_root_node.h"
 #include "ui/rs_surface_node.h"
 #include "ui/rs_ui_director.h"
-#include "ui/rs_root_node.h"
-#include "wm/window.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -32,6 +33,7 @@ public:
     static void TearDownTestCase();
     void SetUp() override;
     void TearDown() override;
+
 protected:
     static sptr<Window> window;
     static std::shared_ptr<RSCanvasNode> canvasNode;

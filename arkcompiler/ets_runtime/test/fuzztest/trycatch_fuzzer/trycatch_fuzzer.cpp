@@ -22,69 +22,67 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void TryCatchNewFuzzerTest([[maybe_unused]]const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        TryCatch trycatch(vm);
-        JSNApi::DestroyJSVM(vm);
-    }
-
-    void TryCatchHasCaughtFuzzerTest([[maybe_unused]]const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        TryCatch trycatch(vm);
-        trycatch.HasCaught();
-        JSNApi::DestroyJSVM(vm);
-    }
-
-    void TryCatchRethrowFuzzerTest([[maybe_unused]]const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        TryCatch trycatch(vm);
-        trycatch.Rethrow();
-        JSNApi::DestroyJSVM(vm);
-    }
-
-    void GetAndClearExceptionFuzzTest([[maybe_unused]]const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        TryCatch trycatch(vm);
-        trycatch.GetAndClearException();
-        JSNApi::DestroyJSVM(vm);
-    }
+void TryCatchNewFuzzerTest([[maybe_unused]] const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  TryCatch trycatch(vm);
+  JSNApi::DestroyJSVM(vm);
 }
 
+void TryCatchHasCaughtFuzzerTest([[maybe_unused]] const uint8_t *data,
+                                 size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  TryCatch trycatch(vm);
+  trycatch.HasCaught();
+  JSNApi::DestroyJSVM(vm);
+}
+
+void TryCatchRethrowFuzzerTest([[maybe_unused]] const uint8_t *data,
+                               size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  TryCatch trycatch(vm);
+  trycatch.Rethrow();
+  JSNApi::DestroyJSVM(vm);
+}
+
+void GetAndClearExceptionFuzzTest([[maybe_unused]] const uint8_t *data,
+                                  size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  TryCatch trycatch(vm);
+  trycatch.GetAndClearException();
+  JSNApi::DestroyJSVM(vm);
+}
+} // namespace OHOS
+
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::TryCatchNewFuzzerTest(data, size);
-    OHOS::TryCatchHasCaughtFuzzerTest(data, size);
-    OHOS::TryCatchRethrowFuzzerTest(data, size);
-    OHOS::GetAndClearExceptionFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::TryCatchNewFuzzerTest(data, size);
+  OHOS::TryCatchHasCaughtFuzzerTest(data, size);
+  OHOS::TryCatchRethrowFuzzerTest(data, size);
+  OHOS::GetAndClearExceptionFuzzTest(data, size);
+  return 0;
 }

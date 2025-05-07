@@ -34,11 +34,10 @@ namespace {
 constexpr uint64_t SECOND_TO_MILLISECOND = 1000;
 }
 
-static std::vector<uintptr_t> g_callList = {
-    reinterpret_cast<uintptr_t>(SecurityComponentHandler::RegisterSecurityComponent),
+static std::vector<uintptr_t> g_callList = { reinterpret_cast<uintptr_t>(
+                                                 SecurityComponentHandler::RegisterSecurityComponent),
     reinterpret_cast<uintptr_t>(SecurityComponentHandler::UpdateSecurityComponent),
-    reinterpret_cast<uintptr_t>(SecurityComponentHandler::ReportSecurityComponentClickEventInner)
-};
+    reinterpret_cast<uintptr_t>(SecurityComponentHandler::ReportSecurityComponentClickEventInner) };
 
 SecurityComponentProbe SecurityComponentHandler::probe;
 SecurityComponent::SecCompUiRegister uiRegister(g_callList, &SecurityComponentHandler::probe);
@@ -57,8 +56,8 @@ bool SecurityComponentHandler::GetDisplayOffset(RefPtr<FrameNode>& node, double&
     return true;
 }
 
-bool SecurityComponentHandler::GetWindowRect(RefPtr<FrameNode>& node,
-    OHOS::Security::SecurityComponent::SecCompRect& winRect)
+bool SecurityComponentHandler::GetWindowRect(
+    RefPtr<FrameNode>& node, OHOS::Security::SecurityComponent::SecCompRect& winRect)
 {
     auto container = Container::Current();
     CHECK_NULL_RETURN(container, false);
@@ -77,8 +76,7 @@ bool SecurityComponentHandler::CheckOpacity(const RefPtr<FrameNode>& node, const
     if (node->GetTag() == V2::MENU_WRAPPER_ETS_TAG) {
         return false;
     }
-    if (renderContext->GetOpacity().has_value() &&
-        !NearEqual(renderContext->GetOpacity().value(), 1.0f)) {
+    if (renderContext->GetOpacity().has_value() && !NearEqual(renderContext->GetOpacity().value(), 1.0f)) {
         LOGW("SecurityComponentCheckFail: Parent %{public}s opacity is set, security component is invalid",
             node->GetTag().c_str());
         return true;
@@ -86,8 +84,8 @@ bool SecurityComponentHandler::CheckOpacity(const RefPtr<FrameNode>& node, const
     return false;
 }
 
-bool SecurityComponentHandler::CheckBrightness(const RefPtr<FrameNode>& node,
-    const RefPtr<RenderContext>& renderContext)
+bool SecurityComponentHandler::CheckBrightness(
+    const RefPtr<FrameNode>& node, const RefPtr<RenderContext>& renderContext)
 {
     if (renderContext->GetFrontBrightness().has_value() &&
         !NearEqual(renderContext->GetFrontBrightness().value().Value(), 1.0f)) {
@@ -120,8 +118,8 @@ bool SecurityComponentHandler::CheckBlur(const RefPtr<FrameNode>& node, const Re
     return false;
 }
 
-bool SecurityComponentHandler::CheckForegroundBlurStyle(const RefPtr<FrameNode>& node,
-    const RefPtr<RenderContext>& renderContext)
+bool SecurityComponentHandler::CheckForegroundBlurStyle(
+    const RefPtr<FrameNode>& node, const RefPtr<RenderContext>& renderContext)
 {
     auto blurStyleOption = renderContext->GetFrontBlurStyle();
     if (blurStyleOption.has_value() && (blurStyleOption->blurStyle != BlurStyle::NO_MATERIAL)) {
@@ -199,8 +197,8 @@ bool SecurityComponentHandler::CheckHueRotate(const RefPtr<FrameNode>& node, con
     return false;
 }
 
-bool SecurityComponentHandler::CheckColorBlend(const RefPtr<FrameNode>& node,
-    const RefPtr<RenderContext>& renderContext)
+bool SecurityComponentHandler::CheckColorBlend(
+    const RefPtr<FrameNode>& node, const RefPtr<RenderContext>& renderContext)
 {
     if (renderContext->GetFrontColorBlend().has_value() &&
         (renderContext->GetFrontColorBlend().value() != Color::TRANSPARENT)) {
@@ -221,8 +219,8 @@ bool SecurityComponentHandler::CheckClipMask(const RefPtr<FrameNode>& node, cons
     return false;
 }
 
-bool SecurityComponentHandler::CheckForegroundColor(const RefPtr<FrameNode>& node,
-    const RefPtr<RenderContext>& renderContext)
+bool SecurityComponentHandler::CheckForegroundColor(
+    const RefPtr<FrameNode>& node, const RefPtr<RenderContext>& renderContext)
 {
     if (renderContext->GetForegroundColor().has_value()) {
         LOGW("SecurityComponentCheckFail: Parent %{public}s foregroundColor is set, security component is invalid",
@@ -232,8 +230,8 @@ bool SecurityComponentHandler::CheckForegroundColor(const RefPtr<FrameNode>& nod
     return false;
 }
 
-bool SecurityComponentHandler::CheckSphericalEffect(const RefPtr<FrameNode>& node,
-    const RefPtr<RenderContext>& renderContext)
+bool SecurityComponentHandler::CheckSphericalEffect(
+    const RefPtr<FrameNode>& node, const RefPtr<RenderContext>& renderContext)
 {
     if (renderContext->GetSphericalEffect().has_value() &&
         !NearEqual(renderContext->GetSphericalEffect().value(), 0.0f)) {
@@ -244,8 +242,8 @@ bool SecurityComponentHandler::CheckSphericalEffect(const RefPtr<FrameNode>& nod
     return false;
 }
 
-bool SecurityComponentHandler::CheckLightUpEffect(const RefPtr<FrameNode>& node,
-    const RefPtr<RenderContext>& renderContext)
+bool SecurityComponentHandler::CheckLightUpEffect(
+    const RefPtr<FrameNode>& node, const RefPtr<RenderContext>& renderContext)
 {
     if (renderContext->GetLightUpEffect().has_value()) {
         LOGW("SecurityComponentCheckFail: Parent %{public}s lightUpEffect is set, security component is invalid",
@@ -255,8 +253,8 @@ bool SecurityComponentHandler::CheckLightUpEffect(const RefPtr<FrameNode>& node,
     return false;
 }
 
-bool SecurityComponentHandler::CheckPixelStretchEffect(const RefPtr<FrameNode>& node,
-    const RefPtr<RenderContext>& renderContext)
+bool SecurityComponentHandler::CheckPixelStretchEffect(
+    const RefPtr<FrameNode>& node, const RefPtr<RenderContext>& renderContext)
 {
     if (renderContext->GetPixelStretchEffect().has_value()) {
         LOGW("SecurityComponentCheckFail: Parent %{public}s pixelStretchEffect is set, security component is invalid",
@@ -276,12 +274,11 @@ bool SecurityComponentHandler::CheckRenderEffect(RefPtr<FrameNode>& node)
     if (CheckOpacity(node, renderContext) || CheckBrightness(node, renderContext) ||
         CheckVisibility(node, layoutProperty) || CheckBlur(node, renderContext) ||
         CheckGrayScale(node, renderContext) || CheckSaturate(node, renderContext) ||
-        CheckContrast(node, renderContext) || CheckInvert(node, renderContext) ||
-        CheckSepia(node, renderContext) || CheckHueRotate(node, renderContext) ||
-        CheckColorBlend(node, renderContext) || CheckClipMask(node, renderContext) ||
-        CheckForegroundColor(node, renderContext) || CheckSphericalEffect(node, renderContext) ||
-        CheckLightUpEffect(node, renderContext) || CheckPixelStretchEffect(node, renderContext) ||
-        CheckForegroundBlurStyle(node, renderContext)) {
+        CheckContrast(node, renderContext) || CheckInvert(node, renderContext) || CheckSepia(node, renderContext) ||
+        CheckHueRotate(node, renderContext) || CheckColorBlend(node, renderContext) ||
+        CheckClipMask(node, renderContext) || CheckForegroundColor(node, renderContext) ||
+        CheckSphericalEffect(node, renderContext) || CheckLightUpEffect(node, renderContext) ||
+        CheckPixelStretchEffect(node, renderContext) || CheckForegroundBlurStyle(node, renderContext)) {
         return true;
     }
     return false;
@@ -339,9 +336,9 @@ bool SecurityComponentHandler::IsOutOfParentWithRound(const RectF& visibleRect, 
     }
 
     return LessNotEqual(renderRect.Left() + 1.0, visibleRect.Left()) ||
-        GreatNotEqual(renderRect.Right(), visibleRect.Right() + 1.0) ||
-        LessNotEqual(renderRect.Top() + 1.0, visibleRect.Top()) ||
-        GreatNotEqual(renderRect.Bottom(), visibleRect.Bottom() + 1.0);
+           GreatNotEqual(renderRect.Right(), visibleRect.Right() + 1.0) ||
+           LessNotEqual(renderRect.Top() + 1.0, visibleRect.Top()) ||
+           GreatNotEqual(renderRect.Bottom(), visibleRect.Bottom() + 1.0);
 }
 
 bool SecurityComponentHandler::GetWindowSceneWindowId(RefPtr<FrameNode>& node, uint32_t& windId)
@@ -363,8 +360,8 @@ bool SecurityComponentHandler::GetWindowSceneWindowId(RefPtr<FrameNode>& node, u
     return true;
 }
 
-bool SecurityComponentHandler::InitBaseInfo(OHOS::Security::SecurityComponent::SecCompBase& buttonInfo,
-    RefPtr<FrameNode>& node)
+bool SecurityComponentHandler::InitBaseInfo(
+    OHOS::Security::SecurityComponent::SecCompBase& buttonInfo, RefPtr<FrameNode>& node)
 {
     CHECK_NULL_RETURN(node, false);
     auto layoutProperty = AceType::DynamicCast<SecurityComponentLayoutProperty>(node->GetLayoutProperty());
@@ -383,8 +380,7 @@ bool SecurityComponentHandler::InitBaseInfo(OHOS::Security::SecurityComponent::S
         layoutProperty->GetBackgroundBottomPadding().value_or(theme->GetBackgroundBottomPadding()).ConvertToVp();
     buttonInfo.padding_.left =
         layoutProperty->GetBackgroundLeftPadding().value_or(theme->GetBackgroundLeftPadding()).ConvertToVp();
-    buttonInfo.textIconSpace_ =
-        layoutProperty->GetTextIconSpace().value_or(theme->GetTextIconSpace()).ConvertToVp();
+    buttonInfo.textIconSpace_ = layoutProperty->GetTextIconSpace().value_or(theme->GetTextIconSpace()).ConvertToVp();
 
     if (!GetDisplayOffset(node, buttonInfo.rect_.x_, buttonInfo.rect_.y_)) {
         LOGW("InitBaseInfoWarning: Get display offset failed");
@@ -413,8 +409,8 @@ bool SecurityComponentHandler::InitBaseInfo(OHOS::Security::SecurityComponent::S
     return true;
 }
 
-bool SecurityComponentHandler::InitChildInfo(OHOS::Security::SecurityComponent::SecCompBase& buttonInfo,
-    RefPtr<FrameNode>& node)
+bool SecurityComponentHandler::InitChildInfo(
+    OHOS::Security::SecurityComponent::SecCompBase& buttonInfo, RefPtr<FrameNode>& node)
 {
     RefPtr<FrameNode> iconNode = GetSecCompChildNode(node, V2::IMAGE_ETS_TAG);
     if (iconNode != nullptr) {
@@ -423,8 +419,7 @@ bool SecurityComponentHandler::InitChildInfo(OHOS::Security::SecurityComponent::
         CHECK_NULL_RETURN(iconProp, false);
         buttonInfo.iconSize_ =
             iconProp->GetCalcLayoutConstraint()->selfIdealSize->Width()->GetDimension().ConvertToVp();
-        buttonInfo.iconColor_.value =
-            iconProp->GetImageSourceInfo().value().GetFillColor().value().GetValue();
+        buttonInfo.iconColor_.value = iconProp->GetImageSourceInfo().value().GetFillColor().value().GetValue();
     }
 
     RefPtr<FrameNode> textNode = GetSecCompChildNode(node, V2::TEXT_ETS_TAG);
@@ -479,8 +474,7 @@ bool SecurityComponentHandler::InitButtonInfo(std::string& componentInfo, RefPtr
         buttonInfo.parentEffect_ = CheckParentNodesEffect(node);
         buttonInfo.text_ = layoutProperty->GetSecurityComponentDescription().value();
         buttonInfo.icon_ = layoutProperty->GetIconStyle().value();
-        buttonInfo.bg_ = static_cast<SecCompBackground>(
-            layoutProperty->GetBackgroundType().value());
+        buttonInfo.bg_ = static_cast<SecCompBackground>(layoutProperty->GetBackgroundType().value());
         buttonInfo.type_ = SecCompType::LOCATION_COMPONENT;
         scType = SecCompType::LOCATION_COMPONENT;
         if (!InitChildInfo(buttonInfo, node)) {
@@ -492,8 +486,7 @@ bool SecurityComponentHandler::InitButtonInfo(std::string& componentInfo, RefPtr
         buttonInfo.parentEffect_ = CheckParentNodesEffect(node);
         buttonInfo.text_ = layoutProperty->GetSecurityComponentDescription().value();
         buttonInfo.icon_ = layoutProperty->GetIconStyle().value();
-        buttonInfo.bg_ = static_cast<SecCompBackground>(
-            layoutProperty->GetBackgroundType().value());
+        buttonInfo.bg_ = static_cast<SecCompBackground>(layoutProperty->GetBackgroundType().value());
         buttonInfo.type_ = SecCompType::PASTE_COMPONENT;
         scType = SecCompType::PASTE_COMPONENT;
         if (!InitChildInfo(buttonInfo, node)) {
@@ -505,8 +498,7 @@ bool SecurityComponentHandler::InitButtonInfo(std::string& componentInfo, RefPtr
         buttonInfo.parentEffect_ = CheckParentNodesEffect(node);
         buttonInfo.text_ = layoutProperty->GetSecurityComponentDescription().value();
         buttonInfo.icon_ = layoutProperty->GetIconStyle().value();
-        buttonInfo.bg_ = static_cast<SecCompBackground>(
-            layoutProperty->GetBackgroundType().value());
+        buttonInfo.bg_ = static_cast<SecCompBackground>(layoutProperty->GetBackgroundType().value());
         buttonInfo.type_ = SecCompType::SAVE_COMPONENT;
         scType = SecCompType::SAVE_COMPONENT;
         if (!InitChildInfo(buttonInfo, node)) {
@@ -527,8 +519,7 @@ int32_t SecurityComponentHandler::RegisterSecurityComponent(RefPtr<FrameNode>& n
     if (!InitButtonInfo(componentInfo, node, type)) {
         return -1;
     }
-    int32_t ret = SecCompKit::RegisterSecurityComponent(
-        type, componentInfo, scId);
+    int32_t ret = SecCompKit::RegisterSecurityComponent(type, componentInfo, scId);
     return ret;
 }
 
@@ -629,8 +620,7 @@ bool SecurityComponentHandler::CheckSecurityComponentStatus(const RefPtr<UINode>
 }
 
 bool SecurityComponentHandler::CheckRectIntersect(const RectF& dest, int32_t secNodeId,
-    const std::unordered_map<int32_t, NG::RectF>& nodeId2Rect,
-    std::unordered_map<int32_t, int32_t>& nodeId2Zindex)
+    const std::unordered_map<int32_t, NG::RectF>& nodeId2Rect, std::unordered_map<int32_t, int32_t>& nodeId2Zindex)
 {
     for (const auto& originRect : nodeId2Rect) {
         if (originRect.second.IsInnerIntersectWithRound(dest) &&
@@ -665,8 +655,8 @@ int32_t SecurityComponentHandler::GetNodeZIndex(const RefPtr<UINode>& root)
     return zIndex;
 }
 
-void SecurityComponentHandler::UpdateAllZindex(const RefPtr<UINode>& root,
-    std::unordered_map<int32_t, int32_t>& nodeId2Zindex)
+void SecurityComponentHandler::UpdateAllZindex(
+    const RefPtr<UINode>& root, std::unordered_map<int32_t, int32_t>& nodeId2Zindex)
 {
     if (nodeId2Zindex.count(root->GetId()) == 0) {
         nodeId2Zindex[root->GetId()] = GetNodeZIndex(root);
@@ -694,9 +684,8 @@ bool SecurityComponentHandler::CheckComponentCoveredStatus(int32_t secNodeId)
     return false;
 }
 
-int32_t SecurityComponentHandler::ReportSecurityComponentClickEventInner(int32_t& scId,
-    RefPtr<FrameNode>& node, SecCompClickEvent& event,
-    Security::SecurityComponent::OnFirstUseDialogCloseFunc&& callback)
+int32_t SecurityComponentHandler::ReportSecurityComponentClickEventInner(int32_t& scId, RefPtr<FrameNode>& node,
+    SecCompClickEvent& event, Security::SecurityComponent::OnFirstUseDialogCloseFunc&& callback)
 {
     std::string componentInfo;
     SecCompType type;
@@ -709,13 +698,11 @@ int32_t SecurityComponentHandler::ReportSecurityComponentClickEventInner(int32_t
     if (container->GetParentToken() != nullptr) {
         token = container->GetParentToken();
     }
-    return SecCompKit::ReportSecurityComponentClickEvent(scId,
-        componentInfo, event, token, std::move(callback));
+    return SecCompKit::ReportSecurityComponentClickEvent(scId, componentInfo, event, token, std::move(callback));
 }
 
-int32_t SecurityComponentHandler::ReportSecurityComponentClickEvent(int32_t& scId,
-    RefPtr<FrameNode>& node, GestureEvent& event,
-    Security::SecurityComponent::OnFirstUseDialogCloseFunc&& callback)
+int32_t SecurityComponentHandler::ReportSecurityComponentClickEvent(int32_t& scId, RefPtr<FrameNode>& node,
+    GestureEvent& event, Security::SecurityComponent::OnFirstUseDialogCloseFunc&& callback)
 {
     SecCompClickEvent secEvent;
     secEvent.type = ClickEventType::POINT_EVENT_TYPE;
@@ -738,8 +725,7 @@ int32_t SecurityComponentHandler::ReportSecurityComponentClickEvent(int32_t& scI
         }
         std::chrono::microseconds microseconds(pointerEvent->GetActionTime());
         TimeStamp time(microseconds);
-        secEvent.point.timestamp =
-            static_cast<uint64_t>(time.time_since_epoch().count()) / SECOND_TO_MILLISECOND;
+        secEvent.point.timestamp = static_cast<uint64_t>(time.time_since_epoch().count()) / SECOND_TO_MILLISECOND;
     }
 #endif
     auto layoutProperty = AceType::DynamicCast<SecurityComponentLayoutProperty>(node->GetLayoutProperty());
@@ -756,15 +742,13 @@ int32_t SecurityComponentHandler::ReportSecurityComponentClickEvent(int32_t& scI
     return ReportSecurityComponentClickEventInner(scId, node, secEvent, std::move(callback));
 }
 
-int32_t SecurityComponentHandler::ReportSecurityComponentClickEvent(int32_t& scId,
-    RefPtr<FrameNode>& node, const KeyEvent& event,
-    Security::SecurityComponent::OnFirstUseDialogCloseFunc&& callback)
+int32_t SecurityComponentHandler::ReportSecurityComponentClickEvent(int32_t& scId, RefPtr<FrameNode>& node,
+    const KeyEvent& event, Security::SecurityComponent::OnFirstUseDialogCloseFunc&& callback)
 {
     SecCompClickEvent secEvent;
     secEvent.type = ClickEventType::KEY_EVENT_TYPE;
 
-    secEvent.key.timestamp =
-        static_cast<uint64_t>(event.timeStamp.time_since_epoch().count()) / SECOND_TO_MILLISECOND;
+    secEvent.key.timestamp = static_cast<uint64_t>(event.timeStamp.time_since_epoch().count()) / SECOND_TO_MILLISECOND;
     secEvent.key.keyCode = static_cast<int32_t>(event.code);
     auto data = event.enhanceData;
     if (data.size() > 0) {

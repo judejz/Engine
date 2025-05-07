@@ -14,12 +14,12 @@
  */
 #include "core/interfaces/native/node/grid_row_modifier.h"
 
-#include "core/pipeline/base/element_register.h"
-#include "core/components_ng/base/frame_node.h"
-#include "core/components_ng/base/view_abstract.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/alignment.h"
+#include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/pattern/grid_row/grid_row_model_ng.h"
+#include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
 constexpr int XS = 0;
@@ -56,8 +56,7 @@ void ResetAlignItems(ArkUINodeHandle node)
     GridRowModelNG::SetAlignItems(frameNode, resetValue);
 }
 
-void InheritGridRowGutterOption(const RefPtr<V2::Gutter>& gutter,
-    int32_t *gutterSizeArray)
+void InheritGridRowGutterOption(const RefPtr<V2::Gutter>& gutter, int32_t* gutterSizeArray)
 {
     gutter->xXs = Dimension(gutterSizeArray[X_XS], DimensionUnit::VP);
     gutter->xSm = Dimension(gutterSizeArray[X_SM], DimensionUnit::VP);
@@ -73,8 +72,8 @@ void InheritGridRowGutterOption(const RefPtr<V2::Gutter>& gutter,
     gutter->yXXl = Dimension(gutterSizeArray[Y_XXL], DimensionUnit::VP);
 }
 
-void InheritGridRowOption(const RefPtr<OHOS::Ace::V2::GridContainerSize> &gridContainerSize,
-    int32_t *containerSizeArray, int32_t size, int32_t defaultVal)
+void InheritGridRowOption(const RefPtr<OHOS::Ace::V2::GridContainerSize>& gridContainerSize,
+    int32_t* containerSizeArray, int32_t size, int32_t defaultVal)
 {
     if (containerSizeArray[0] == -1) {
         containerSizeArray[0] = defaultVal;
@@ -109,8 +108,8 @@ void ResetDirection(ArkUINodeHandle node)
     GridRowModelNG::SetDirection(frameNode, direction);
 }
 
-void SetBreakpoints(ArkUINodeHandle node, int32_t reference, const ArkUI_Float32* pointValues,
-    const char* pointStr[], int32_t size)
+void SetBreakpoints(
+    ArkUINodeHandle node, int32_t reference, const ArkUI_Float32* pointValues, const char* pointStr[], int32_t size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -140,7 +139,7 @@ void ResetBreakpoints(ArkUINodeHandle node)
     GridRowModelNG::SetBreakpoints(frameNode, parsedBreakpoints);
 }
 
-void SetColumns(ArkUINodeHandle node, int32_t *containerSizeArray, int32_t size)
+void SetColumns(ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -157,7 +156,7 @@ void ResetColumns(ArkUINodeHandle node)
     GridRowModelNG::SetColumns(frameNode, parsedColumns);
 }
 
-void SetGutter(ArkUINodeHandle node, int32_t *containerSizeArray, int32_t size)
+void SetGutter(ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -189,7 +188,7 @@ void SetOnBreakpointChange(ArkUINodeHandle node, void* callback)
 
 void ResetOnBreakpointChange(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GridRowModelNG::SetOnBreakPointChange(frameNode, nullptr);
 }
@@ -198,8 +197,8 @@ namespace NodeModifier {
 const ArkUIGridRowModifier* GetGridRowModifier()
 {
     static const ArkUIGridRowModifier modifier = { SetAlignItems, ResetAlignItems, SetDirection, ResetDirection,
-        SetBreakpoints, ResetBreakpoints, SetColumns, ResetColumns, SetGutter, ResetGutter,
-        SetOnBreakpointChange, ResetOnBreakpointChange };
+        SetBreakpoints, ResetBreakpoints, SetColumns, ResetColumns, SetGutter, ResetGutter, SetOnBreakpointChange,
+        ResetOnBreakpointChange };
     return &modifier;
 }
 
@@ -209,5 +208,5 @@ const CJUIGridRowModifier* GetCJUIGridRowModifier()
         SetBreakpoints, ResetBreakpoints, SetColumns, ResetColumns, SetGutter, ResetGutter };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

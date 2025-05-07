@@ -22,33 +22,29 @@
 
 namespace panda::es2panda::ir {
 
-void ClassStaticBlock::Iterate(const NodeTraverser &cb) const
-{
-    cb(blockStatement_);
+void ClassStaticBlock::Iterate(const NodeTraverser &cb) const {
+  cb(blockStatement_);
 }
 
-void ClassStaticBlock::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ClassStaticBlock"},
-                 {"body", blockStatement_}});
+void ClassStaticBlock::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "ClassStaticBlock"}, {"body", blockStatement_}});
 }
 
-void ClassStaticBlock::Compile([[maybe_unused]] compiler::PandaGen *pg) const
-{
-    compiler::LabelTarget target(pg);
-    compiler::VariableEnvScope envScope(pg, scope_->AsVariableScope(), target);
-    blockStatement_->Compile(pg);
+void ClassStaticBlock::Compile([[maybe_unused]] compiler::PandaGen *pg) const {
+  compiler::LabelTarget target(pg);
+  compiler::VariableEnvScope envScope(pg, scope_->AsVariableScope(), target);
+  blockStatement_->Compile(pg);
 }
 
-checker::Type *ClassStaticBlock::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+ClassStaticBlock::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void ClassStaticBlock::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    blockStatement_ = std::get<ir::AstNode *>(cb(blockStatement_))->AsBlockStatement();
+void ClassStaticBlock::UpdateSelf(const NodeUpdater &cb,
+                                  [[maybe_unused]] binder::Binder *binder) {
+  blockStatement_ =
+      std::get<ir::AstNode *>(cb(blockStatement_))->AsBlockStatement();
 }
 
-}  // namespace panda::es2panda::ir
-
+} // namespace panda::es2panda::ir

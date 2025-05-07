@@ -15,9 +15,9 @@
 
 #include "baseptspausedsetdata_fuzzer.h"
 #include "ecmascript/napi/include/jsnapi.h"
+#include "test/fuzztest/common_fuzzer/common_fuzzer.h"
 #include "tooling/base/pt_events.h"
 #include "tooling/dispatcher.h"
-#include "test/fuzztest/common_fuzzer/common_fuzzer.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
@@ -26,28 +26,26 @@ using namespace panda::ecmascript::tooling;
 #define MAXBYTELEN sizeof(int32_t)
 
 namespace OHOS {
-    void BasePtsPausedSetDataFuzzTest(const uint8_t* data, size_t size)
-    {
-        auto cn = std::make_unique<common_fuzzer>();
-        auto vm = cn->GetEcvm();
-        if (size <= 0) {
-            return;
-        }
-        auto str = cn->GetString(data, size);
-        Paused paused;
-        std::vector<std::unique_ptr<CallFrame>> v;
-        paused.SetCallFrames(std::move(v)).SetReason(PauseReason::EXCEPTION);
-        std::unique_ptr<PtJson> json = paused.ToJson();
-        auto obj = std::unique_ptr<RemoteObject>();
-        paused.SetData(RemoteObject::Create(*json));
-        cn->DestroyEcvm(vm);
-    }
+void BasePtsPausedSetDataFuzzTest(const uint8_t *data, size_t size) {
+  auto cn = std::make_unique<common_fuzzer>();
+  auto vm = cn->GetEcvm();
+  if (size <= 0) {
+    return;
+  }
+  auto str = cn->GetString(data, size);
+  Paused paused;
+  std::vector<std::unique_ptr<CallFrame>> v;
+  paused.SetCallFrames(std::move(v)).SetReason(PauseReason::EXCEPTION);
+  std::unique_ptr<PtJson> json = paused.ToJson();
+  auto obj = std::unique_ptr<RemoteObject>();
+  paused.SetData(RemoteObject::Create(*json));
+  cn->DestroyEcvm(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::BasePtsPausedSetDataFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::BasePtsPausedSetDataFuzzTest(data, size);
+  return 0;
 }

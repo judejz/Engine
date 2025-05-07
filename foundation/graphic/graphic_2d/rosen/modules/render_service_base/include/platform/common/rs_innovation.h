@@ -42,7 +42,7 @@ private:
     static void GetParallelCompositionFunc();
     static void ResetParallelCompositionFunc();
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif // RENDER_SERVICE_BASE_COMMON_RS_INNOVATION_H

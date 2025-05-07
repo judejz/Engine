@@ -22,14 +22,16 @@ namespace panda::es2panda::checker {
 
 class ObjectLiteralType : public ObjectType {
 public:
-    explicit ObjectLiteralType(ObjectDescriptor *desc) : ObjectType(ObjectType::ObjectTypeKind::LITERAL, desc) {}
-    ObjectLiteralType() : ObjectType(ObjectType::ObjectTypeKind::LITERAL) {}
+  explicit ObjectLiteralType(ObjectDescriptor *desc)
+      : ObjectType(ObjectType::ObjectTypeKind::LITERAL, desc) {}
+  ObjectLiteralType() : ObjectType(ObjectType::ObjectTypeKind::LITERAL) {}
 
-    void ToString(std::stringstream &ss) const override;
-    TypeFacts GetTypeFacts() const override;
-    Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes) override;
+  void ToString(std::stringstream &ss) const override;
+  TypeFacts GetTypeFacts() const override;
+  Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation,
+                    GlobalTypesHolder *globalTypes) override;
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_OBJECT_LITERAL_TYPE_H */

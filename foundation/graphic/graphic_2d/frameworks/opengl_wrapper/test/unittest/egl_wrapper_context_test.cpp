@@ -16,7 +16,6 @@
 #include <gtest/gtest.h>
 
 #include "EGL/egl_wrapper_context.h"
-
 #include "EGL/egl_wrapper_display.h"
 
 using namespace testing;
@@ -39,7 +38,7 @@ public:
 HWTEST_F(EglWrapperContextTest, GetCurrentSurface001, Level1)
 {
     EGLDisplay display = nullptr;
-    EglWrapperDisplay *disp = EglWrapperDisplay::GetWrapperDisplay(display);
+    EglWrapperDisplay* disp = EglWrapperDisplay::GetWrapperDisplay(display);
     EGLContext context = nullptr;
     EglWrapperContext ctx(disp, context);
 
@@ -54,4 +53,4 @@ HWTEST_F(EglWrapperContextTest, GetCurrentSurface001, Level1)
     result = ctx.GetCurrentSurface(0);
     ASSERT_EQ(EGL_NO_SURFACE, result);
 }
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

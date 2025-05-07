@@ -61,20 +61,20 @@ class CodecableValue;
 
 using CodecableList = std::vector<CodecableValue>;
 using CodecableMap = std::map<CodecableValue, CodecableValue>;
-using CodecableVariant = std::variant<std::monostate,                                       // index 0
-                                        bool,                                               // index 1
-                                        int32_t,                                            // index 2
-                                        int64_t,                                            // index 3
-                                        double,                                             // index 4
-                                        std::string,                                        // index 5
-                                        std::vector<uint8_t>,                               // index 6
-                                        std::vector<bool>,                                  // index 7
-                                        std::vector<int32_t>,                               // index 8
-                                        std::vector<int64_t>,                               // index 9
-                                        std::vector<double>,                                // index 10
-                                        std::vector<std::string>,                           // index 11
-                                        CodecableMap,                                       // index 12
-                                        CodecableList>;                                     // index 13
+using CodecableVariant = std::variant<std::monostate, // index 0
+    bool,                                             // index 1
+    int32_t,                                          // index 2
+    int64_t,                                          // index 3
+    double,                                           // index 4
+    std::string,                                      // index 5
+    std::vector<uint8_t>,                             // index 6
+    std::vector<bool>,                                // index 7
+    std::vector<int32_t>,                             // index 8
+    std::vector<int64_t>,                             // index 9
+    std::vector<double>,                              // index 10
+    std::vector<std::string>,                         // index 11
+    CodecableMap,                                     // index 12
+    CodecableList>;                                   // index 13
 
 class CodecableValue : public CodecableVariant {
 public:
@@ -90,8 +90,9 @@ public:
         return *this;
     }
 
-    template <class T>
-    constexpr explicit CodecableValue(T&& t) noexcept : CodecableVariant(t) {}
+    template<class T>
+    constexpr explicit CodecableValue(T&& t) noexcept : CodecableVariant(t)
+    {}
 };
 } // namespace OHOS::Plugin::Bridge
 #endif

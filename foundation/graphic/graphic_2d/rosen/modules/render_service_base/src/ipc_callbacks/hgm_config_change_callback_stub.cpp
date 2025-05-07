@@ -39,8 +39,7 @@ int RSHgmConfigChangeCallbackStub::OnRemoteRequest(
             OnHgmConfigChanged(configData);
             break;
         }
-        case static_cast<uint32_t>(RSIHgmConfigChangeCallbackInterfaceCode::
-                                   ON_HGM_REFRESH_RATE_MODE_CHANGED): {
+        case static_cast<uint32_t>(RSIHgmConfigChangeCallbackInterfaceCode::ON_HGM_REFRESH_RATE_MODE_CHANGED): {
             int32_t refreshRateMode = data.ReadInt32();
             OnHgmRefreshRateModeChanged(refreshRateMode);
             break;
@@ -59,7 +58,7 @@ int RSHgmConfigChangeCallbackStub::OnRemoteRequest(
     return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSHgmConfigChangeCallbackStub::securityManager_ = \
+const RSInterfaceCodeSecurityManager RSHgmConfigChangeCallbackStub::securityManager_ =
     RSInterfaceCodeSecurityManager::CreateInstance<RSIHgmConfigChangeCallbackInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

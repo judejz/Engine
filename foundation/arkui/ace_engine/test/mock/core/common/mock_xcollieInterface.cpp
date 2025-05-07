@@ -21,5 +21,4 @@ XcollieInterface& XcollieInterface::GetInstance()
     static XcollieInterfaceImpl instance;
     return instance;
 }
-} //namespace OHOS::Ace
-
+} // namespace OHOS::Ace

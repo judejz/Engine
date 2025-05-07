@@ -19,10 +19,12 @@
  * @addtogroup RDB
  * @{
  *
- * @brief The relational database (RDB) store manages data based on relational models.
- * With the underlying SQLite database, the RDB store provides a complete mechanism for managing local databases.
- * To satisfy different needs in complicated scenarios, the RDB store offers a series of APIs for performing operations
- * such as adding, deleting, modifying, and querying data, and supports direct execution of SQL statements.
+ * @brief The relational database (RDB) store manages data based on relational
+ * models. With the underlying SQLite database, the RDB store provides a
+ * complete mechanism for managing local databases. To satisfy different needs
+ * in complicated scenarios, the RDB store offers a series of APIs for
+ * performing operations such as adding, deleting, modifying, and querying data,
+ * and supports direct execution of SQL statements.
  *
  * @since 11
  */
@@ -45,40 +47,40 @@ extern "C" {
  * @since 11
  */
 typedef enum Data_AssetStatus {
-    /**
-     * @brief Means the status of asset is null.
-     */
-    ASSET_NULL = 0,
+  /**
+   * @brief Means the status of asset is null.
+   */
+  ASSET_NULL = 0,
 
-    /**
-     * @brief Means the status of asset is normal.
-     */
-    ASSET_NORMAL,
+  /**
+   * @brief Means the status of asset is normal.
+   */
+  ASSET_NORMAL,
 
-    /**
-     * @brief Means the asset needs to be inserted.
-     */
-    ASSET_INSERT,
+  /**
+   * @brief Means the asset needs to be inserted.
+   */
+  ASSET_INSERT,
 
-    /**
-     * @brief Means the asset needs to be updated.
-     */
-    ASSET_UPDATE,
+  /**
+   * @brief Means the asset needs to be updated.
+   */
+  ASSET_UPDATE,
 
-    /**
-     * @brief Means the asset needs to be deleted.
-     */
-    ASSET_DELETE,
+  /**
+   * @brief Means the asset needs to be deleted.
+   */
+  ASSET_DELETE,
 
-    /**
-     * @brief Means the status of asset is abnormal.
-     */
-    ASSET_ABNORMAL,
+  /**
+   * @brief Means the status of asset is abnormal.
+   */
+  ASSET_ABNORMAL,
 
-    /**
-     * @brief Means the status of asset is downloading.
-     */
-    ASSET_DOWNLOADING
+  /**
+   * @brief Means the status of asset is downloading.
+   */
+  ASSET_DOWNLOADING
 } Data_AssetStatus;
 
 /**
@@ -178,7 +180,8 @@ int OH_Data_Asset_SetSize(Data_Asset *asset, size_t size);
  * @brief Set the status of the Data_Asset.
  *
  * @param asset Represents a pointer to an {@link Data_Asset} instance.
- * @param status Indicates the status to set. Specific status can be referenced {@link Data_AssetStatus}.
+ * @param status Indicates the status to set. Specific status can be referenced
+ * {@link Data_AssetStatus}.
  * @return Returns a specific error code.
  *     {@link RDB_OK} - success.
  *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
@@ -292,7 +295,8 @@ int OH_Data_Asset_GetSize(Data_Asset *asset, size_t *size);
  *
  * @param asset Represents a pointer to an {@link Data_Asset} instance.
  * @param status This parameter is the output parameter,
- * and the size of the status as a {@link Data_AssetStatus} is written to this variable.
+ * and the size of the status as a {@link Data_AssetStatus} is written to this
+ * variable.
  * @return Returns a specific error code.
  *     {@link RDB_OK} - success.
  *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
@@ -305,19 +309,21 @@ int OH_Data_Asset_GetStatus(Data_Asset *asset, Data_AssetStatus *status);
 /**
  * @brief Creates an {@link Data_Asset} instance.
  *
- * @return If the creation is successful, a pointer to the instance of the @link Data_Asset} structure is returned,
- * otherwise NULL is returned.
+ * @return If the creation is successful, a pointer to the instance of the @link
+ * Data_Asset} structure is returned, otherwise NULL is returned.
  * @see Data_Asset.
  * @since 11
  */
 Data_Asset *OH_Data_Asset_CreateOne(void);
 
 /**
- * @brief Destroy the {@link Data_Asset} object and reclaim the memory occupied by the object.
+ * @brief Destroy the {@link Data_Asset} object and reclaim the memory occupied
+ * by the object.
  *
  * @param asset Represents a pointer to an {@link Data_Asset} instance.
- * @return Returns the status code of the execution. Successful execution returns RDB_OK,
- * while failure returns a specific error code. Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ * @return Returns the status code of the execution. Successful execution
+ * returns RDB_OK, while failure returns a specific error code. Specific error
+ * codes can be referenced {@link OH_Rdb_ErrCode}.
  * @see Data_Asset, OH_Rdb_ErrCode.
  * @since 11
  */
@@ -327,20 +333,23 @@ int OH_Data_Asset_DestroyOne(Data_Asset *asset);
  * @brief Creates {@link Data_Asset} instances of given number.
  *
  * @param count Represents the count of {@link Data_Asset} to create.
- * @return If the creation is successful, a pointer to the instance of the {@link Data_Asset} structure is returned.
- *         If the creation is unsuccessful, nullptr is returned.
+ * @return If the creation is successful, a pointer to the instance of the
+ * {@link Data_Asset} structure is returned. If the creation is unsuccessful,
+ * nullptr is returned.
  * @see Data_Asset.
  * @since 11
  */
 Data_Asset **OH_Data_Asset_CreateMultiple(uint32_t count);
 
 /**
- * @brief Destroy the {@link Data_Asset} objects and reclaim the memory occupied by the objects.
+ * @brief Destroy the {@link Data_Asset} objects and reclaim the memory occupied
+ * by the objects.
  *
  * @param assets Represents a pointer to an {@link Data_Asset} instance.
  * @param count Represents the count of {@link Data_Asset} to destroy.
- * @return Returns the status code of the execution. Successful execution returns RDB_OK,
- * while failure returns a specific error code. Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ * @return Returns the status code of the execution. Successful execution
+ * returns RDB_OK, while failure returns a specific error code. Specific error
+ * codes can be referenced {@link OH_Rdb_ErrCode}.
  * @see Data_Asset, OH_Rdb_ErrCode.
  * @since 11
  */

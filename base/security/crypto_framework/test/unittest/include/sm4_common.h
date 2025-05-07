@@ -30,19 +30,22 @@ int32_t GenerateSymKeyForSm4(const char *algoName, HcfSymKey **key);
 
 // use ECB, test abnormal input
 int32_t Sm4EncryptWithInput(HcfCipher *cipher, HcfSymKey *key, HcfBlob *input,
-    uint8_t *cipherText, int *cipherTextLen);
+                            uint8_t *cipherText, int *cipherTextLen);
 
 // test encrypt and decrypt with null plain text
-int32_t Sm4DecryptEmptyMsg(HcfCipher *cipher, HcfSymKey *key, HcfParamsSpec *params,
-    uint8_t *cipherText, int cipherTextLen);
+int32_t Sm4DecryptEmptyMsg(HcfCipher *cipher, HcfSymKey *key,
+                           HcfParamsSpec *params, uint8_t *cipherText,
+                           int cipherTextLen);
 int32_t Sm4Encrypt(HcfCipher *cipher, HcfSymKey *key, HcfParamsSpec *params,
-    uint8_t *cipherText, int *cipherTextLen);
+                   uint8_t *cipherText, int *cipherTextLen);
 int32_t Sm4Decrypt(HcfCipher *cipher, HcfSymKey *key, HcfParamsSpec *params,
-    uint8_t *cipherText, int cipherTextLen);
-int32_t Sm4NoUpdateEncrypt(HcfCipher *cipher, HcfSymKey *key, HcfParamsSpec *params,
-    uint8_t *cipherText, int *cipherTextLen);
-int32_t Sm4NoUpdateDecrypt(HcfCipher *cipher, HcfSymKey *key, HcfParamsSpec *params,
-    uint8_t *cipherText, int cipherTextLen);
+                   uint8_t *cipherText, int cipherTextLen);
+int32_t Sm4NoUpdateEncrypt(HcfCipher *cipher, HcfSymKey *key,
+                           HcfParamsSpec *params, uint8_t *cipherText,
+                           int *cipherTextLen);
+int32_t Sm4NoUpdateDecrypt(HcfCipher *cipher, HcfSymKey *key,
+                           HcfParamsSpec *params, uint8_t *cipherText,
+                           int cipherTextLen);
 const char *GetMockClass(void);
 
 #ifdef __cplusplus

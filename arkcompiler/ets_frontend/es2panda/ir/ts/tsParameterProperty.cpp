@@ -19,40 +19,37 @@
 #include <ir/expression.h>
 
 namespace panda::es2panda::ir {
-void TSParameterProperty::Iterate(const NodeTraverser &cb) const
-{
-    cb(parameter_);
+void TSParameterProperty::Iterate(const NodeTraverser &cb) const {
+  cb(parameter_);
 }
 
-void TSParameterProperty::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add(
-        {{"type", "TSParameterProperty"},
-         {"accessibility", accessibility_ == AccessibilityOption::PUBLIC
-                               ? "public"
-                               : accessibility_ == AccessibilityOption::PRIVATE
-                                     ? "private"
-                                     : accessibility_ == AccessibilityOption::PROTECTED ? "protected" : "undefined"},
-         {"readonly", readonly_},
-         {"override", override_},
-         {"static", static_},
-         {"export", export_},
-         {"parameter", parameter_}});
+void TSParameterProperty::Dump(ir::AstDumper *dumper) const {
+  dumper->Add(
+      {{"type", "TSParameterProperty"},
+       {"accessibility",
+        accessibility_ == AccessibilityOption::PUBLIC      ? "public"
+        : accessibility_ == AccessibilityOption::PRIVATE   ? "private"
+        : accessibility_ == AccessibilityOption::PROTECTED ? "protected"
+                                                           : "undefined"},
+       {"readonly", readonly_},
+       {"override", override_},
+       {"static", static_},
+       {"export", export_},
+       {"parameter", parameter_}});
 }
 
-void TSParameterProperty::Compile(compiler::PandaGen *pg) const
-{
-    parameter_->Compile(pg);
+void TSParameterProperty::Compile(compiler::PandaGen *pg) const {
+  parameter_->Compile(pg);
 }
 
-checker::Type *TSParameterProperty::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSParameterProperty::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSParameterProperty::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    parameter_ = std::get<ir::AstNode *>(cb(parameter_))->AsExpression();
+void TSParameterProperty::UpdateSelf(const NodeUpdater &cb,
+                                     [[maybe_unused]] binder::Binder *binder) {
+  parameter_ = std::get<ir::AstNode *>(cb(parameter_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

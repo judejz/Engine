@@ -25,60 +25,42 @@ class TypeNode;
 
 class Expression : public AstNode {
 public:
-    bool IsGrouped() const
-    {
-        return grouped_;
-    }
+  bool IsGrouped() const { return grouped_; }
 
-    void SetGrouped()
-    {
-        grouped_ = true;
-    }
+  void SetGrouped() { grouped_ = true; }
 
-    const Literal *AsLiteral() const
-    {
-        ASSERT(IsLiteral());
-        return reinterpret_cast<const Literal *>(this);
-    }
+  const Literal *AsLiteral() const {
+    ASSERT(IsLiteral());
+    return reinterpret_cast<const Literal *>(this);
+  }
 
-    Literal *AsLiteral()
-    {
-        ASSERT(IsLiteral());
-        return reinterpret_cast<Literal *>(this);
-    }
+  Literal *AsLiteral() {
+    ASSERT(IsLiteral());
+    return reinterpret_cast<Literal *>(this);
+  }
 
-    virtual void SetTsTypeAnnotation([[maybe_unused]] Expression *typeAnnotation)
-    {
-        UNREACHABLE();
-    }
+  virtual void
+  SetTsTypeAnnotation([[maybe_unused]] Expression *typeAnnotation) {
+    UNREACHABLE();
+  }
 
-    virtual bool IsLiteral() const
-    {
-        return false;
-    }
+  virtual bool IsLiteral() const { return false; }
 
-    bool IsExpression() const override
-    {
-        return true;
-    }
+  bool IsExpression() const override { return true; }
 
-    TypeNode *AsTypeNode()
-    {
-        return reinterpret_cast<TypeNode *>(this);
-    }
+  TypeNode *AsTypeNode() { return reinterpret_cast<TypeNode *>(this); }
 
-    const TypeNode *AsTypeNode() const
-    {
-        return reinterpret_cast<const TypeNode *>(this);
-    }
+  const TypeNode *AsTypeNode() const {
+    return reinterpret_cast<const TypeNode *>(this);
+  }
 
 protected:
-    explicit Expression(AstNodeType type) : AstNode(type) {}
+  explicit Expression(AstNodeType type) : AstNode(type) {}
 
 private:
-    bool grouped_ {false};
+  bool grouped_{false};
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif /* ES2PANDA_IR_EXPRESSION_H */

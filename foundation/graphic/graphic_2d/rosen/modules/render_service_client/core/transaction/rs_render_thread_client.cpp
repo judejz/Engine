@@ -14,6 +14,7 @@
  */
 
 #include "rs_render_thread_client.h"
+
 #include <memory>
 
 #include "pipeline/rs_render_thread.h"

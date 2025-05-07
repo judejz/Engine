@@ -82,7 +82,7 @@ void ClearTimeoutOrInterval(const shared_ptr<JsRuntime>& runtime, const shared_p
     delegate->ClearTimer(std::to_string(callbackId));
 }
 
-}
+} // namespace
 
 shared_ptr<JsValue> SetTimeout(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& thisObj,
     const std::vector<shared_ptr<JsValue>>& argv, int32_t argc)
@@ -136,8 +136,8 @@ void JsiTimerModule::RemoveCallBack(uint32_t callBackId)
     }
 }
 
-bool JsiTimerModule::GetCallBack(uint32_t callBackId, shared_ptr<JsValue>& func,
-    std::vector<shared_ptr<JsValue>>& params)
+bool JsiTimerModule::GetCallBack(
+    uint32_t callBackId, shared_ptr<JsValue>& func, std::vector<shared_ptr<JsValue>>& params)
 {
     std::lock_guard<std::mutex> lock(moduleMutex_);
     auto iterFunc = callBackFuncMap_.find(callBackId);

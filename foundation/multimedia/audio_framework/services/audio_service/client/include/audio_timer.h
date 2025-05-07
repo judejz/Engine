@@ -27,93 +27,79 @@ const int WAIT_TIMEOUT_IN_SECS = 5;
 
 class AudioTimer {
 public:
-    AudioTimer()
+  AudioTimer() {
+    timeoutDuration = WAIT_TIMEOUT_IN_SECS;
+    isTimerStarted = false;
+    isTimedOut = false;
+    exitLoop = false;
+    timerLoop = std::thread(&AudioTimer::TimerLoopFunc, this);
+    pthread_setname_np(timerLoop.native_handle(), "OS_ATimer");
+  }
+
+  ~AudioTimer() {
     {
-        timeoutDuration = WAIT_TIMEOUT_IN_SECS;
-        isTimerStarted = false;
-        isTimedOut     = false;
-        exitLoop       =  false;
-        timerLoop = std::thread(&AudioTimer::TimerLoopFunc, this);
-        pthread_setname_np(timerLoop.native_handle(), "OS_ATimer");
+      std::unique_lock<std::mutex> lck(timerMutex);
+      exitLoop = true;
+      isTimerStarted = !isTimerStarted;
+      timerCtrl.notify_one();
     }
-
-    ~AudioTimer()
-    {
-        {
-            std::unique_lock<std::mutex> lck(timerMutex);
-            exitLoop = true;
-            isTimerStarted = !isTimerStarted;
-            timerCtrl.notify_one();
-        }
-        if (timerLoop.joinable()) {
-            timerLoop.join();
-        }
+    if (timerLoop.joinable()) {
+      timerLoop.join();
     }
+  }
 
-    void StartTimer(uint32_t duration)
-    {
-        std::unique_lock<std::mutex> lck(timerMutex);
-        timeoutDuration = duration;
-        isTimerStarted = true;
-        timerCtrl.notify_one();
+  void StartTimer(uint32_t duration) {
+    std::unique_lock<std::mutex> lck(timerMutex);
+    timeoutDuration = duration;
+    isTimerStarted = true;
+    timerCtrl.notify_one();
+  }
+
+  void StopTimer() {
+    std::unique_lock<std::mutex> lck(timerMutex);
+    isTimerStarted = false;
+    if (!isTimedOut) {
+      timerCtrl.notify_one();
     }
+  }
 
-    void StopTimer()
-    {
-        std::unique_lock<std::mutex> lck(timerMutex);
-        isTimerStarted = false;
-        if (!isTimedOut) {
-            timerCtrl.notify_one();
-        }
-    }
+  bool IsTimeOut() { return isTimedOut; }
 
-    bool IsTimeOut()
-    {
-        return isTimedOut;
-    }
+  virtual void OnTimeOut(){};
 
-    virtual void OnTimeOut() {};
-
-    volatile std::atomic<bool> isTimedOut;
+  volatile std::atomic<bool> isTimedOut;
 
 private:
-    std::thread timerLoop;
-    std::condition_variable timerCtrl;
-    volatile std::atomic<bool> isTimerStarted;
-    std::mutex timerMutex;
-    volatile bool exitLoop;
-    uint32_t timeoutDuration;
+  std::thread timerLoop;
+  std::condition_variable timerCtrl;
+  volatile std::atomic<bool> isTimerStarted;
+  std::mutex timerMutex;
+  volatile bool exitLoop;
+  uint32_t timeoutDuration;
 
-    void TimerLoopFunc()
-    {
-        while (true) {
-            std::unique_lock<std::mutex> lck(timerMutex);
-            if (exitLoop) {
-                break;
-            }
-            if (isTimerStarted) {
-                if (!timerCtrl.wait_for(lck, std::chrono::seconds(timeoutDuration),
-                    [this] { return CheckTimerStopped(); })) {
-                    isTimedOut = true;
-                    isTimerStarted = false;
-                    OnTimeOut();
-                }
-            } else {
-                timerCtrl.wait(lck, [this] { return CheckTimerStarted(); });
-                isTimedOut = false;
-            }
+  void TimerLoopFunc() {
+    while (true) {
+      std::unique_lock<std::mutex> lck(timerMutex);
+      if (exitLoop) {
+        break;
+      }
+      if (isTimerStarted) {
+        if (!timerCtrl.wait_for(lck, std::chrono::seconds(timeoutDuration),
+                                [this] { return CheckTimerStopped(); })) {
+          isTimedOut = true;
+          isTimerStarted = false;
+          OnTimeOut();
         }
+      } else {
+        timerCtrl.wait(lck, [this] { return CheckTimerStarted(); });
+        isTimedOut = false;
+      }
     }
+  }
 
-    bool CheckTimerStarted()
-    {
-        return this->isTimerStarted;
-    }
+  bool CheckTimerStarted() { return this->isTimerStarted; }
 
-    bool CheckTimerStopped()
-    {
-        return !this->isTimerStarted;
-    }
+  bool CheckTimerStopped() { return !this->isTimerStarted; }
 };
 } // namespace AudioStandard
 } // namespace OHOS

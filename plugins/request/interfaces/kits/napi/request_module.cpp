@@ -14,11 +14,10 @@
  */
 #include <cstddef>
 
-#include "napi/native_api.h"
-#include "napi/native_node_api.h"
-
 #include "constant.h"
 #include "log.h"
+#include "napi/native_api.h"
+#include "napi/native_node_api.h"
 #include "napi_task.h"
 #include "napi_utils.h"
 #include "plugin_utils.h"
@@ -27,7 +26,10 @@
 #include "java/jni/task_manager_jni.h"
 #endif
 
-#define DECLARE_NAPI_METHOD(name, func) { name, 0, func, 0, 0, 0, napi_default, 0 }
+#define DECLARE_NAPI_METHOD(name, func)         \
+    {                                           \
+        name, 0, func, 0, 0, 0, napi_default, 0 \
+    }
 
 namespace OHOS::Plugin::Request {
 static napi_value exception_permission = nullptr;
@@ -104,20 +106,20 @@ static void NapiCreateInt32(napi_env env)
     napi_create_int32(env, static_cast<int32_t>(SESSION_FAILED), &session_failed);
 }
 
-static void NapiCreateAction(napi_env env, napi_value &action)
+static void NapiCreateAction(napi_env env, napi_value& action)
 {
     napi_create_object(env, &action);
     NapiUtils::SetUint32Property(env, action, "DOWNLOAD", static_cast<uint32_t>(Action::DOWNLOAD));
     NapiUtils::SetUint32Property(env, action, "UPLOAD", static_cast<uint32_t>(Action::UPLOAD));
 }
 
-static void NapiCreateMode(napi_env env, napi_value &mode)
+static void NapiCreateMode(napi_env env, napi_value& mode)
 {
     napi_create_object(env, &mode);
     NapiUtils::SetUint32Property(env, mode, "FOREGROUND", static_cast<uint32_t>(Mode::FOREGROUND));
 }
 
-static void NapiCreateNetwork(napi_env env, napi_value &network)
+static void NapiCreateNetwork(napi_env env, napi_value& network)
 {
     napi_create_object(env, &network);
     NapiUtils::SetUint32Property(env, network, "ANY", static_cast<uint32_t>(Network::ANY));
@@ -125,7 +127,7 @@ static void NapiCreateNetwork(napi_env env, napi_value &network)
     NapiUtils::SetUint32Property(env, network, "CELLULAR", static_cast<uint32_t>(Network::CELLULAR));
 }
 
-static void NapiCreateState(napi_env env, napi_value &state)
+static void NapiCreateState(napi_env env, napi_value& state)
 {
     napi_create_object(env, &state);
     NapiUtils::SetUint32Property(env, state, "INITIALIZED", static_cast<uint32_t>(State::INITIALIZED));
@@ -139,7 +141,7 @@ static void NapiCreateState(napi_env env, napi_value &state)
     NapiUtils::SetUint32Property(env, state, "REMOVED", static_cast<uint32_t>(State::REMOVED));
 }
 
-static void NapiCreateFaults(napi_env env, napi_value &faults)
+static void NapiCreateFaults(napi_env env, napi_value& faults)
 {
     napi_create_object(env, &faults);
     NapiUtils::SetUint32Property(env, faults, "OTHERS", static_cast<uint32_t>(Faults::OTHERS));
@@ -188,8 +190,7 @@ static napi_value Init(napi_env env, napi_value exports)
     napi_create_object(env, &agent);
     InitAgent(env, agent);
 
-    napi_property_descriptor desc[] = {
-        DECLARE_NAPI_STATIC_PROPERTY("EXCEPTION_PERMISSION", exception_permission),
+    napi_property_descriptor desc[] = { DECLARE_NAPI_STATIC_PROPERTY("EXCEPTION_PERMISSION", exception_permission),
         DECLARE_NAPI_STATIC_PROPERTY("EXCEPTION_PARAMCHECK", exception_parameter_check),
         DECLARE_NAPI_STATIC_PROPERTY("EXCEPTION_UNSUPPORTED", exception_unsupported),
         DECLARE_NAPI_STATIC_PROPERTY("EXCEPTION_FILEIO", exception_file_IO),
@@ -227,8 +228,7 @@ static napi_value Init(napi_env env, napi_value exports)
         DECLARE_NAPI_PROPERTY("agent", agent),
 
         DECLARE_NAPI_METHOD("downloadFile", NapiTask::JsDownload),
-        DECLARE_NAPI_METHOD("uploadFile", NapiTask::JsUpload)
-    };
+        DECLARE_NAPI_METHOD("uploadFile", NapiTask::JsUpload) };
 
     napi_status status = napi_define_properties(env, exports, sizeof(desc) / sizeof(napi_property_descriptor), desc);
     REQUEST_HILOGI("init request %{public}d", status);
@@ -245,15 +245,13 @@ static void JSRegisterProgressResult()
 
 extern "C" __attribute__((constructor)) void RequestRegister()
 {
-    static napi_module module = {
-        .nm_version = 1,
+    static napi_module module = { .nm_version = 1,
         .nm_flags = 0,
         .nm_filename = nullptr,
         .nm_register_func = Init,
         .nm_modname = "request",
-        .nm_priv = ((void *)0),
-        .reserved = { 0 }
-    };
+        .nm_priv = ((void*)0),
+        .reserved = { 0 } };
 #ifdef ANDROID_PLATFORM
     JSRegisterProgressResult();
 #endif

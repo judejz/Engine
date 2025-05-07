@@ -16,26 +16,26 @@
 #ifndef HCF_MAC_H
 #define HCF_MAC_H
 
-#include <stdint.h>
 #include "blob.h"
+#include "object_base.h"
 #include "result.h"
 #include "sym_key.h"
-#include "object_base.h"
+#include <stdint.h>
 
 typedef struct HcfMac HcfMac;
 
 struct HcfMac {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    HcfResult (*init)(HcfMac *self, const HcfSymKey *key);
+  HcfResult (*init)(HcfMac *self, const HcfSymKey *key);
 
-    HcfResult (*update)(HcfMac *self, HcfBlob *input);
+  HcfResult (*update)(HcfMac *self, HcfBlob *input);
 
-    HcfResult (*doFinal)(HcfMac *self, HcfBlob *output);
+  HcfResult (*doFinal)(HcfMac *self, HcfBlob *output);
 
-    uint32_t (*getMacLength)(HcfMac *self);
+  uint32_t (*getMacLength)(HcfMac *self);
 
-    const char *(*getAlgoName)(HcfMac *self);
+  const char *(*getAlgoName)(HcfMac *self);
 };
 
 #ifdef __cplusplus

@@ -388,7 +388,7 @@ ArkUINativeModuleValue NavigationBridge::ResetBackButtonIcon(ArkUIRuntimeCallInf
     return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue NavigationBridge::SetIgnoreLayoutSafeArea(ArkUIRuntimeCallInfo *runtimeCallInfo)
+ArkUINativeModuleValue NavigationBridge::SetIgnoreLayoutSafeArea(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
     EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
@@ -401,14 +401,14 @@ ArkUINativeModuleValue NavigationBridge::SetIgnoreLayoutSafeArea(ArkUIRuntimeCal
     if (secondArg->IsString(vm)) {
         typeCppStr = secondArg->ToString(vm)->ToString(vm);
     } else {
-        //type system
+        // type system
         typeCppStr = "0";
     }
 
     if (thirdArg->IsString(vm)) {
         edgesCppStr = thirdArg->ToString(vm)->ToString(vm);
     } else {
-        //edge top and bottom
+        // edge top and bottom
         edgesCppStr = "0|1";
     }
     const char* typeStr = typeCppStr.c_str();

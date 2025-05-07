@@ -23,27 +23,28 @@ namespace OHOS {
 namespace UDMF {
 class API_EXPORT Link : public Text {
 public:
-    Link();
-    explicit Link(const std::string &url);
-    explicit Link(const std::string &url, const std::string &description);
-    Link(UDType type, ValueType value);
+  Link();
+  explicit Link(const std::string &url);
+  explicit Link(const std::string &url, const std::string &description);
+  Link(UDType type, ValueType value);
 
-    int64_t GetSize() override;
+  int64_t GetSize() override;
 
-    std::string GetUrl() const;
-    void SetUrl(const std::string &url);
-    std::string GetDescription() const;
-    void SetDescription(const std::string &description);
-    ValueType GetValue() override;
+  std::string GetUrl() const;
+  void SetUrl(const std::string &url);
+  std::string GetDescription() const;
+  void SetDescription(const std::string &description);
+  ValueType GetValue() override;
 
-    static bool CheckValue(const ValueType &value);
+  static bool CheckValue(const ValueType &value);
+
 private:
-    void InitObject();
+  void InitObject();
 
-    constexpr static const char *URL = "url";
-    constexpr static const char *DESCRIPTION = "description";
-    std::string url_;
-    std::string description_;
+  constexpr static const char *URL = "url";
+  constexpr static const char *DESCRIPTION = "description";
+  std::string url_;
+  std::string description_;
 };
 } // namespace UDMF
 } // namespace OHOS

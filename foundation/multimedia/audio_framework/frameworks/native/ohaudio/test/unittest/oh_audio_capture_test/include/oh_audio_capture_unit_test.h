@@ -16,26 +16,26 @@
 #ifndef AUDIO_OH_AUDIO_CAPTURE_UNIT_TEST_H
 #define AUDIO_OH_AUDIO_CAPTURE_UNIT_TEST_H
 
-#include "gtest/gtest.h"
 #include "audio_errors.h"
 #include "audio_info.h"
-#include "native_audiostreambuilder.h"
 #include "native_audiocapturer.h"
+#include "native_audiostreambuilder.h"
+#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace AudioStandard {
 class OHAudioCaptureUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
-    // create a capturer type builder
-    static OH_AudioStreamBuilder* CreateCapturerBuilder();
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
+  // create a capturer type builder
+  static OH_AudioStreamBuilder *CreateCapturerBuilder();
 };
 } // namespace AudioStandard
 } // namespace OHOS

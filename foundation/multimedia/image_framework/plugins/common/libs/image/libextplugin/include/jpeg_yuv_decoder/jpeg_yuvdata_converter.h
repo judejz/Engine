@@ -22,20 +22,15 @@ namespace OHOS {
 namespace ImagePlugin {
 
 #define YUVCOMPONENT_MAX 4
-enum YuvComponentIndex {
-    YCOM = 0,
-    UCOM = 1,
-    VCOM = 2,
-    UVCOM = 3
-};
+enum YuvComponentIndex { YCOM = 0, UCOM = 1, VCOM = 2, UVCOM = 3 };
 
 struct YuvPlaneInfo {
-    uint32_t imageWidth = 0;
-    uint32_t imageHeight = 0;
-    uint32_t planeWidth[YUVCOMPONENT_MAX] = { 0 };
-    uint32_t planeHeight[YUVCOMPONENT_MAX] = { 0 };
-    uint32_t strides[YUVCOMPONENT_MAX] = { 0 };
-    unsigned char *planes[YUVCOMPONENT_MAX] = { 0 };
+  uint32_t imageWidth = 0;
+  uint32_t imageHeight = 0;
+  uint32_t planeWidth[YUVCOMPONENT_MAX] = {0};
+  uint32_t planeHeight[YUVCOMPONENT_MAX] = {0};
+  uint32_t strides[YUVCOMPONENT_MAX] = {0};
+  unsigned char *planes[YUVCOMPONENT_MAX] = {0};
 };
 
 int I444ToI420_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest);
@@ -50,6 +45,6 @@ int I411ToI420_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest);
 int I411ToNV21_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest);
 
 int I400ToI420_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest);
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS
 #endif

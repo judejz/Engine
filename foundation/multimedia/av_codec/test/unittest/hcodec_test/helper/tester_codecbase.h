@@ -16,56 +16,60 @@
 #ifndef HCODEC_TESTER_CODECBASE_H
 #define HCODEC_TESTER_CODECBASE_H
 
-#include "tester_common.h"
 #include "codecbase.h"
+#include "tester_common.h"
 
 namespace OHOS::MediaAVCodec {
 struct TesterCodecBase : TesterCommon {
-    explicit TesterCodecBase(const CommandOpt& opt) : TesterCommon(opt) {}
+  explicit TesterCodecBase(const CommandOpt &opt) : TesterCommon(opt) {}
 
 protected:
-    bool Create() override;
-    bool SetCallback() override;
-    bool GetInputFormat() override;
-    bool GetOutputFormat() override;
-    bool Start() override;
-    bool Stop() override;
-    bool Release() override;
-    bool Flush() override;
-    void ClearAllBuffer() override;
-    bool WaitForInput(BufInfo& buf) override;
-    bool WaitForOutput(BufInfo& buf) override;
-    bool ReturnInput(const BufInfo& buf) override;
-    bool ReturnOutput(uint32_t idx) override;
-    void EnableHighPerf(Format& fmt) const;
+  bool Create() override;
+  bool SetCallback() override;
+  bool GetInputFormat() override;
+  bool GetOutputFormat() override;
+  bool Start() override;
+  bool Stop() override;
+  bool Release() override;
+  bool Flush() override;
+  void ClearAllBuffer() override;
+  bool WaitForInput(BufInfo &buf) override;
+  bool WaitForOutput(BufInfo &buf) override;
+  bool ReturnInput(const BufInfo &buf) override;
+  bool ReturnOutput(uint32_t idx) override;
+  void EnableHighPerf(Format &fmt) const;
 
-    bool ConfigureEncoder() override;
-    bool SetEncoderParameter(const SetParameterParams& param) override;
-    bool SetEncoderPerFrameParam(BufInfo& buf, const PerFrameParams& param) override;
-    sptr<Surface> CreateInputSurface() override;
-    bool NotifyEos() override;
-    bool RequestIDR() override;
-    std::optional<uint32_t> GetInputStride() override;
+  bool ConfigureEncoder() override;
+  bool SetEncoderParameter(const SetParameterParams &param) override;
+  bool SetEncoderPerFrameParam(BufInfo &buf,
+                               const PerFrameParams &param) override;
+  sptr<Surface> CreateInputSurface() override;
+  bool NotifyEos() override;
+  bool RequestIDR() override;
+  std::optional<uint32_t> GetInputStride() override;
 
-    bool SetOutputSurface(sptr<Surface>& surface) override;
-    bool ConfigureDecoder() override;
+  bool SetOutputSurface(sptr<Surface> &surface) override;
+  bool ConfigureDecoder() override;
 
-    struct CallBack : public MediaCodecCallback {
-        explicit CallBack(TesterCodecBase* tester) : tester_(tester) {}
-        ~CallBack() override = default;
-        void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-        void OnOutputFormatChanged(const Format &format) override;
-        void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
-        void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
-    private:
-        TesterCodecBase* tester_;
-    };
+  struct CallBack : public MediaCodecCallback {
+    explicit CallBack(TesterCodecBase *tester) : tester_(tester) {}
+    ~CallBack() override = default;
+    void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
+    void OnOutputFormatChanged(const Format &format) override;
+    void OnInputBufferAvailable(uint32_t index,
+                                std::shared_ptr<AVBuffer> buffer) override;
+    void OnOutputBufferAvailable(uint32_t index,
+                                 std::shared_ptr<AVBuffer> buffer) override;
 
-    std::shared_ptr<CodecBase> codec_;
-    std::list<std::pair<uint32_t, std::shared_ptr<AVBuffer>>> inputList_;
-    std::list<std::pair<uint32_t, std::shared_ptr<AVBuffer>>> outputList_;
+  private:
+    TesterCodecBase *tester_;
+  };
 
-    Format inputFmt_;
+  std::shared_ptr<CodecBase> codec_;
+  std::list<std::pair<uint32_t, std::shared_ptr<AVBuffer>>> inputList_;
+  std::list<std::pair<uint32_t, std::shared_ptr<AVBuffer>>> outputList_;
+
+  Format inputFmt_;
 };
-}
+} // namespace OHOS::MediaAVCodec
 #endif

@@ -22,23 +22,23 @@
 typedef struct HcfRsaCommParamsSpec HcfRsaCommParamsSpec;
 
 struct HcfRsaCommParamsSpec {
-    HcfAsyKeyParamsSpec base;
-    HcfBigInteger n;
+  HcfAsyKeyParamsSpec base;
+  HcfBigInteger n;
 };
 
 typedef struct HcfRsaPubKeyParamsSpec HcfRsaPubKeyParamsSpec;
 
 struct HcfRsaPubKeyParamsSpec {
-    HcfRsaCommParamsSpec base;
-    HcfBigInteger pk;
+  HcfRsaCommParamsSpec base;
+  HcfBigInteger pk;
 };
 
 typedef struct HcfRsaKeyPairParamsSpec HcfRsaKeyPairParamsSpec;
 
 struct HcfRsaKeyPairParamsSpec {
-    HcfRsaCommParamsSpec base;
-    HcfBigInteger pk;
-    HcfBigInteger sk;
+  HcfRsaCommParamsSpec base;
+  HcfBigInteger pk;
+  HcfBigInteger sk;
 };
 #ifdef __cplusplus
 extern "C" {

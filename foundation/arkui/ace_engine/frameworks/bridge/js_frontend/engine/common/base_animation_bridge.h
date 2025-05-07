@@ -62,6 +62,7 @@ public:
 
 class BaseAnimationBridge : public virtual AceType {
     DECLARE_ACE_TYPE(BaseAnimationBridge, AceType);
+
 public:
     virtual void OnJsEngineDestroy() {}
 

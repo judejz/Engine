@@ -60,15 +60,15 @@ public:
     UDate GetTimeInMillis(void);
     int32_t GetMinimalDaysInFirstWeek(void);
     int32_t GetFirstDayOfWeek(void);
-    bool IsWeekend(int64_t date, UErrorCode &status);
+    bool IsWeekend(int64_t date, UErrorCode& status);
     bool IsWeekend(void);
-    std::string GetDisplayName(std::string &displayLocaleTag);
+    std::string GetDisplayName(std::string& displayLocaleTag);
     int32_t CompareDays(UDate date);
 
 private:
-    icu::Calendar *calendar_;
-    void InitCalendar(const icu::Locale &locale, CalendarType type);
-    void InitCalendar2(const icu::Locale &locale, CalendarType type, UErrorCode &status);
+    icu::Calendar* calendar_;
+    void InitCalendar(const icu::Locale& locale, CalendarType type);
+    void InitCalendar2(const icu::Locale& locale, CalendarType type, UErrorCode& status);
 };
 } // namespace I18n
 } // namespace Global

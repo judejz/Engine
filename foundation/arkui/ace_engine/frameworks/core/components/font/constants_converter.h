@@ -17,11 +17,11 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_FONT_CONSTANTS_CONVERTER_H
 
 #ifndef USE_GRAPHIC_TEXT_GINE
+#include "include/core/SkColor.h"
 #include "txt/placeholder_run.h"
 #include "txt/text_baseline.h"
 #include "txt/text_decoration.h"
 #include "txt/text_style.h"
-#include "include/core/SkColor.h"
 #else
 #include "rosen_text/typography_types.h"
 #include "third_party/skia/include/core/SkColor.h"
@@ -112,13 +112,13 @@ OHOS::Rosen::TextDecoration ConvertTxtTextDecoration(TextDecoration textDecorati
 
 OHOS::Rosen::TextDecorationStyle ConvertTxtTextDecorationStyle(TextDecorationStyle textDecorationStyle);
 
-void ConvertTxtStyle(const TextStyle &textStyle,
-    const WeakPtr<PipelineBase> &context, OHOS::Rosen::TextStyle &txtStyle);
+void ConvertTxtStyle(
+    const TextStyle& textStyle, const WeakPtr<PipelineBase>& context, OHOS::Rosen::TextStyle& txtStyle);
 void ConvertTxtStyle(const TextStyle& textStyle, OHOS::Rosen::TextStyle& txtStyle);
 
 void ConvertSymbolTxtStyle(const TextStyle& textStyle, OHOS::Rosen::TextStyle& txtStyle);
 
-Rect ConvertSkRect(const Rosen::Drawing::RectF &skRect);
+Rect ConvertSkRect(const Rosen::Drawing::RectF& skRect);
 
 OHOS::Rosen::PlaceholderVerticalAlignment ConvertPlaceholderAlignment(PlaceholderAlignment textDecoration);
 

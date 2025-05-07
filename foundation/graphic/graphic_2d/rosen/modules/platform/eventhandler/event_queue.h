@@ -22,10 +22,10 @@
 #include <map>
 #include <mutex>
 
-#include "inner_event.h"
+#include "dumper.h"
 #include "event_handler_errors.h"
 #include "file_descriptor_listener.h"
-#include "dumper.h"
+#include "inner_event.h"
 #include "logger.h"
 
 namespace OHOS {
@@ -49,7 +49,7 @@ public:
     };
 
     EventQueue();
-    explicit EventQueue(const std::shared_ptr<IoWaiter> &ioWaiter);
+    explicit EventQueue(const std::shared_ptr<IoWaiter>& ioWaiter);
     ~EventQueue();
     DISALLOW_COPY_AND_MOVE(EventQueue);
 
@@ -62,7 +62,7 @@ public:
      *
      * @see #Priority
      */
-    void Insert(InnerEvent::Pointer &event, Priority priority = Priority::LOW);
+    void Insert(InnerEvent::Pointer& event, Priority priority = Priority::LOW);
 
     /**
      * Remove events if its owner is invalid.
@@ -74,7 +74,7 @@ public:
      *
      * @param owner Owner of the event which is point to an instance of 'EventHandler'.
      */
-    void Remove(const std::shared_ptr<EventHandler> &owner);
+    void Remove(const std::shared_ptr<EventHandler>& owner);
 
     /**
      * Remove events with specified requirements.
@@ -82,7 +82,7 @@ public:
      * @param owner Owner of the event which is point to an instance of 'EventHandler'.
      * @param innerEventId Remove events by event id.
      */
-    void Remove(const std::shared_ptr<EventHandler> &owner, uint32_t innerEventId);
+    void Remove(const std::shared_ptr<EventHandler>& owner, uint32_t innerEventId);
 
     /**
      * Remove events with specified requirements.
@@ -91,7 +91,7 @@ public:
      * @param innerEventId Remove events by event id.
      * @param param Remove events by value of param.
      */
-    void Remove(const std::shared_ptr<EventHandler> &owner, uint32_t innerEventId, int64_t param);
+    void Remove(const std::shared_ptr<EventHandler>& owner, uint32_t innerEventId, int64_t param);
 
     /**
      * Remove events with specified requirements.
@@ -99,7 +99,7 @@ public:
      * @param owner Owner of the event which is point to an instance of 'EventHandler'.
      * @param name Remove events by name of the task.
      */
-    void Remove(const std::shared_ptr<EventHandler> &owner, const std::string &name);
+    void Remove(const std::shared_ptr<EventHandler>& owner, const std::string& name);
 
     /**
      * Add file descriptor listener for a file descriptor.
@@ -110,14 +110,14 @@ public:
      * @return Return 'ERR_OK' on success.
      */
     ErrCode AddFileDescriptorListener(
-        int32_t fileDescriptor, uint32_t events, const std::shared_ptr<FileDescriptorListener> &listener);
+        int32_t fileDescriptor, uint32_t events, const std::shared_ptr<FileDescriptorListener>& listener);
 
     /**
      * Remove all file descriptor listeners for a specified owner.
      *
      * @param owner Owner of the event which is point to an instance of 'FileDescriptorListener'.
      */
-    void RemoveFileDescriptorListener(const std::shared_ptr<EventHandler> &owner);
+    void RemoveFileDescriptorListener(const std::shared_ptr<EventHandler>& owner);
 
     /**
      * Remove file descriptor listener for a file descriptor.
@@ -157,7 +157,7 @@ public:
      * @return Returns nullptr if none in event queue is expired.
      * Otherwise returns event instance.
      */
-    InnerEvent::Pointer GetExpiredEvent(InnerEvent::TimePoint &nextExpiredTime);
+    InnerEvent::Pointer GetExpiredEvent(InnerEvent::TimePoint& nextExpiredTime);
 
     /**
      * Prints out the internal information about an object in the specified format,
@@ -165,7 +165,7 @@ public:
      *
      * @param dumpr The Dumper object you have implemented to process the output internal information.
      */
-    void Dump(Dumper &dumper);
+    void Dump(Dumper& dumper);
 
     /**
      * Print out the internal information about an object in the specified format,
@@ -195,7 +195,7 @@ public:
      * @param owner Owner of the event which is point to an instance of 'EventHandler'.
      * @param innerEventId The id of the event.
      */
-    bool HasInnerEvent(const std::shared_ptr<EventHandler> &owner, uint32_t innerEventId);
+    bool HasInnerEvent(const std::shared_ptr<EventHandler>& owner, uint32_t innerEventId);
 
     /**
      * Check whether an event carrying the given param can be found among the events that have been sent but not
@@ -204,11 +204,11 @@ public:
      * @param owner The owner of the event which is point to an instance of 'EventHandler'.
      * @param param The basic parameter of the event.
      */
-    bool HasInnerEvent(const std::shared_ptr<EventHandler> &owner, int64_t param);
+    bool HasInnerEvent(const std::shared_ptr<EventHandler>& owner, int64_t param);
 
 private:
-    using RemoveFilter = std::function<bool(const InnerEvent::Pointer &)>;
-    using HasFilter = std::function<bool(const InnerEvent::Pointer &)>;
+    using RemoveFilter = std::function<bool(const InnerEvent::Pointer&)>;
+    using HasFilter = std::function<bool(const InnerEvent::Pointer&)>;
 
     /*
      * To avoid starvation of lower priority event queue, give a chance to process lower priority events,
@@ -221,21 +221,21 @@ private:
 
     struct SubEventQueue {
         std::list<InnerEvent::Pointer> queue;
-        uint32_t handledEventsCount{0};
-        uint32_t maxHandledEventsCount{DEFAULT_MAX_HANDLED_EVENT_COUNT};
+        uint32_t handledEventsCount { 0 };
+        uint32_t maxHandledEventsCount { DEFAULT_MAX_HANDLED_EVENT_COUNT };
     };
 
-    void Remove(const RemoveFilter &filter);
-    bool HasInnerEvent(const HasFilter &filter);
-    InnerEvent::Pointer PickEventLocked(const InnerEvent::TimePoint &now, InnerEvent::TimePoint &nextWakeUpTime);
-    InnerEvent::Pointer GetExpiredEventLocked(InnerEvent::TimePoint &nextExpiredTime);
-    void WaitUntilLocked(const InnerEvent::TimePoint &when, std::unique_lock<std::mutex> &lock);
+    void Remove(const RemoveFilter& filter);
+    bool HasInnerEvent(const HasFilter& filter);
+    InnerEvent::Pointer PickEventLocked(const InnerEvent::TimePoint& now, InnerEvent::TimePoint& nextWakeUpTime);
+    InnerEvent::Pointer GetExpiredEventLocked(InnerEvent::TimePoint& nextExpiredTime);
+    void WaitUntilLocked(const InnerEvent::TimePoint& when, std::unique_lock<std::mutex>& lock);
     void HandleFileDescriptorEvent(int32_t fileDescriptor, uint32_t events);
     bool EnsureIoWaiterSupportListerningFileDescriptorLocked();
 
     std::mutex queueLock_;
 
-    std::atomic_bool usable_ {true};
+    std::atomic_bool usable_ { true };
 
     // Sub event queues for different priority.
     std::array<SubEventQueue, SUB_EVENT_QUEUE_NUM> subEventQueues_;
@@ -249,10 +249,10 @@ private:
     // Mark if in idle mode, and record the start time of idle.
     InnerEvent::TimePoint idleTimeStamp_ { InnerEvent::Clock::now() };
 
-    bool isIdle_ {true};
+    bool isIdle_ { true };
 
     // Mark if the event queue is finished.
-    bool finished_ {true};
+    bool finished_ { true };
 
     // IO waiter used to block if no events while calling 'GetEvent'.
     std::shared_ptr<IoWaiter> ioWaiter_;
@@ -260,7 +260,7 @@ private:
     // File descriptor listeners to handle IO events.
     std::map<int32_t, std::shared_ptr<FileDescriptorListener>> listeners_;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_EVENT_QUEUE_H
+#endif // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_EVENT_QUEUE_H

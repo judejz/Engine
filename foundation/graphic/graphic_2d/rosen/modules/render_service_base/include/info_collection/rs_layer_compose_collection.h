@@ -27,12 +27,11 @@ struct LayerComposeInfo {
     int32_t uniformRenderFrameNumber = 0;
     int32_t offlineComposeFrameNumber = 0;
     int32_t redrawFrameNumber = 0;
-    LayerComposeInfo()
-        : uniformRenderFrameNumber(), offlineComposeFrameNumber(), redrawFrameNumber() {}
-    LayerComposeInfo(int32_t uniformRenderFrameNumber_, int32_t offlineComposeFrameNumber_,
-        int32_t redrawFrameNumber_)
+    LayerComposeInfo() : uniformRenderFrameNumber(), offlineComposeFrameNumber(), redrawFrameNumber() {}
+    LayerComposeInfo(int32_t uniformRenderFrameNumber_, int32_t offlineComposeFrameNumber_, int32_t redrawFrameNumber_)
         : uniformRenderFrameNumber(uniformRenderFrameNumber_), offlineComposeFrameNumber(offlineComposeFrameNumber_),
-          redrawFrameNumber(redrawFrameNumber_) {}
+          redrawFrameNumber(redrawFrameNumber_)
+    {}
 };
 
 class RSB_EXPORT LayerComposeCollection {

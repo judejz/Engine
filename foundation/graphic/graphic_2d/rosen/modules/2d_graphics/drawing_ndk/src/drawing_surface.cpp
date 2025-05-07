@@ -41,22 +41,21 @@ static GPUContext* CastToGpuContext(OH_Drawing_GpuContext* cGpuContext)
     return reinterpret_cast<GPUContext*>(cGpuContext);
 }
 
-OH_Drawing_Surface* OH_Drawing_SurfaceCreateFromGpuContext(OH_Drawing_GpuContext* cGpuContext,
-    bool budgeted, OH_Drawing_Image_Info cImageInfo)
+OH_Drawing_Surface* OH_Drawing_SurfaceCreateFromGpuContext(
+    OH_Drawing_GpuContext* cGpuContext, bool budgeted, OH_Drawing_Image_Info cImageInfo)
 {
     if (cGpuContext == nullptr) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    ImageInfo imageInfo(cImageInfo.width, cImageInfo.height,
-        static_cast<ColorType>(cImageInfo.colorType), static_cast<AlphaType>(cImageInfo.alphaType));
-    std::shared_ptr<Surface> surface = Surface::MakeRenderTarget(CastToGpuContext(cGpuContext),
-        budgeted, imageInfo);
+    ImageInfo imageInfo(cImageInfo.width, cImageInfo.height, static_cast<ColorType>(cImageInfo.colorType),
+        static_cast<AlphaType>(cImageInfo.alphaType));
+    std::shared_ptr<Surface> surface = Surface::MakeRenderTarget(CastToGpuContext(cGpuContext), budgeted, imageInfo);
     if (surface == nullptr) {
         return nullptr;
     }
     std::lock_guard<std::mutex> lock(g_surfaceMutex);
-    g_surfaceMap.insert({surface.get(), surface});
+    g_surfaceMap.insert({ surface.get(), surface });
     return (OH_Drawing_Surface*)(surface.get());
 }
 

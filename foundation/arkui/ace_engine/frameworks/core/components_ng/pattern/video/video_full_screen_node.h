@@ -27,17 +27,18 @@ class ACE_EXPORT VideoFullScreenNode : public VideoNode {
 
 public:
     VideoFullScreenNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot = false)
-        :VideoNode(tag, nodeId, pattern, isRoot) {}
-    
+        : VideoNode(tag, nodeId, pattern, isRoot)
+    {}
+
     ~VideoFullScreenNode() override = default;
 
     void InitVideoFullScreenNode(const RefPtr<VideoNode>& videoNode);
 
-    static RefPtr<VideoFullScreenNode> CreateFullScreenNode(const std::string& tag, int32_t nodeId,
-        const RefPtr<Pattern>& pattern);
+    static RefPtr<VideoFullScreenNode> CreateFullScreenNode(
+        const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern);
 
 private:
     void InitVideoParam(const RefPtr<VideoNode>& video);
 };
-}
+} // namespace OHOS::Ace::NG
 #endif

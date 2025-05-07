@@ -22,133 +22,112 @@ namespace panda::es2panda::checker {
 
 class InterfaceType : public ObjectType {
 public:
-    InterfaceType(ArenaAllocator *allocator, util::StringView name, ObjectDescriptor *desc)
-        : ObjectType(ObjectType::ObjectTypeKind::INTERFACE, desc),
-          name_(name),
-          bases_(allocator->Adapter()),
-          allocator_(allocator)
-    {
+  InterfaceType(ArenaAllocator *allocator, util::StringView name,
+                ObjectDescriptor *desc)
+      : ObjectType(ObjectType::ObjectTypeKind::INTERFACE, desc), name_(name),
+        bases_(allocator->Adapter()), allocator_(allocator) {}
+
+  void AddBase(ObjectType *base) { bases_.push_back(base); }
+
+  ArenaVector<ObjectType *> &Bases() { return bases_; }
+
+  const util::StringView &Name() const { return name_; }
+
+  void SetMergedTypeParams(
+      std::pair<std::vector<binder::Variable *>, size_t> &&mergedTypeParams) {
+    mergedTypeParams_ = std::move(mergedTypeParams);
+  }
+
+  const std::pair<std::vector<binder::Variable *>, size_t> &
+  GetMergedTypeParams() const {
+    return mergedTypeParams_;
+  }
+
+  void SetTypeParamTypes(std::vector<Type *> &&typeParamTypes) {
+    typeParamTypes_ = std::move(typeParamTypes);
+  }
+
+  const std::vector<Type *> &GetTypeParamTypes() const {
+    return typeParamTypes_;
+  }
+
+  binder::LocalVariable *
+  GetProperty(const util::StringView &name,
+              [[maybe_unused]] bool searchInBase) const override {
+    binder::LocalVariable *resultProp = ObjectType::GetProperty(name, false);
+
+    if (resultProp) {
+      return resultProp;
     }
 
-    void AddBase(ObjectType *base)
-    {
-        bases_.push_back(base);
+    if (!searchInBase) {
+      return nullptr;
     }
 
-    ArenaVector<ObjectType *> &Bases()
-    {
-        return bases_;
+    for (auto *base : bases_) {
+      resultProp = base->GetProperty(name, true);
+      if (resultProp) {
+        return resultProp;
+      }
     }
 
-    const util::StringView &Name() const
-    {
-        return name_;
-    }
+    return nullptr;
+  }
 
-    void SetMergedTypeParams(std::pair<std::vector<binder::Variable *>, size_t> &&mergedTypeParams)
-    {
-        mergedTypeParams_ = std::move(mergedTypeParams);
-    }
+  ArenaVector<Signature *> CallSignatures() override {
+    ArenaVector<Signature *> signatures(allocator_->Adapter());
+    CollectSignatures(&signatures, true);
+    return signatures;
+  }
 
-    const std::pair<std::vector<binder::Variable *>, size_t> &GetMergedTypeParams() const
-    {
-        return mergedTypeParams_;
-    }
+  ArenaVector<Signature *> ConstructSignatures() override {
+    ArenaVector<Signature *> signatures(allocator_->Adapter());
+    CollectSignatures(&signatures, false);
+    return signatures;
+  }
 
-    void SetTypeParamTypes(std::vector<Type *> &&typeParamTypes)
-    {
-        typeParamTypes_ = std::move(typeParamTypes);
-    }
+  const IndexInfo *StringIndexInfo() const override {
+    return FindIndexInfo(false);
+  }
 
-    const std::vector<Type *> &GetTypeParamTypes() const
-    {
-        return typeParamTypes_;
-    }
+  const IndexInfo *NumberIndexInfo() const override {
+    return FindIndexInfo(true);
+  }
 
-    binder::LocalVariable *GetProperty(const util::StringView &name, [[maybe_unused]] bool searchInBase) const override
-    {
-        binder::LocalVariable *resultProp = ObjectType::GetProperty(name, false);
+  IndexInfo *StringIndexInfo() override { return FindIndexInfo(false); }
 
-        if (resultProp) {
-            return resultProp;
-        }
+  IndexInfo *NumberIndexInfo() override { return FindIndexInfo(true); }
 
-        if (!searchInBase) {
-            return nullptr;
-        }
+  ArenaVector<binder::LocalVariable *> Properties() override {
+    ArenaVector<binder::LocalVariable *> properties(allocator_->Adapter());
+    CollectProperties(&properties);
+    return properties;
+  }
 
-        for (auto *base : bases_) {
-            resultProp = base->GetProperty(name, true);
-            if (resultProp) {
-                return resultProp;
-            }
-        }
+  void ToString(std::stringstream &ss) const override;
+  TypeFacts GetTypeFacts() const override;
+  void Identical(TypeRelation *relation, Type *other) override;
+  Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation,
+                    GlobalTypesHolder *globalTypes) override;
 
-        return nullptr;
-    }
-
-    ArenaVector<Signature *> CallSignatures() override
-    {
-        ArenaVector<Signature *> signatures(allocator_->Adapter());
-        CollectSignatures(&signatures, true);
-        return signatures;
-    }
-
-    ArenaVector<Signature *> ConstructSignatures() override
-    {
-        ArenaVector<Signature *> signatures(allocator_->Adapter());
-        CollectSignatures(&signatures, false);
-        return signatures;
-    }
-
-    const IndexInfo *StringIndexInfo() const override
-    {
-        return FindIndexInfo(false);
-    }
-
-    const IndexInfo *NumberIndexInfo() const override
-    {
-        return FindIndexInfo(true);
-    }
-
-    IndexInfo *StringIndexInfo() override
-    {
-        return FindIndexInfo(false);
-    }
-
-    IndexInfo *NumberIndexInfo() override
-    {
-        return FindIndexInfo(true);
-    }
-
-    ArenaVector<binder::LocalVariable *> Properties() override
-    {
-        ArenaVector<binder::LocalVariable *> properties(allocator_->Adapter());
-        CollectProperties(&properties);
-        return properties;
-    }
-
-    void ToString(std::stringstream &ss) const override;
-    TypeFacts GetTypeFacts() const override;
-    void Identical(TypeRelation *relation, Type *other) override;
-    Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes) override;
-
-    void CollectSignatures(ArenaVector<Signature *> *collectedSignatures, bool collectCallSignatures) const;
-    void CollectProperties(ArenaVector<binder::LocalVariable *> *collectedPropeties) const;
-    const IndexInfo *FindIndexInfo(bool findNumberInfo) const;
-    IndexInfo *FindIndexInfo(bool findNumberInfo);
+  void CollectSignatures(ArenaVector<Signature *> *collectedSignatures,
+                         bool collectCallSignatures) const;
+  void CollectProperties(
+      ArenaVector<binder::LocalVariable *> *collectedPropeties) const;
+  const IndexInfo *FindIndexInfo(bool findNumberInfo) const;
+  IndexInfo *FindIndexInfo(bool findNumberInfo);
 
 private:
-    util::StringView name_;
-    ArenaVector<ObjectType *> bases_;
-    ArenaAllocator *allocator_;
-    std::pair<std::vector<binder::Variable *>, size_t> mergedTypeParams_ {};
-    std::vector<Type *> typeParamTypes_ {};
+  util::StringView name_;
+  ArenaVector<ObjectType *> bases_;
+  ArenaAllocator *allocator_;
+  std::pair<std::vector<binder::Variable *>, size_t> mergedTypeParams_{};
+  std::vector<Type *> typeParamTypes_{};
 
-    bool IsPropertiesIdentical(TypeRelation *relation, InterfaceType *other);
-    bool IsIndexInfoIdentical(TypeRelation *relation, InterfaceType *other);
+  bool IsPropertiesIdentical(TypeRelation *relation, InterfaceType *other);
+  bool IsIndexInfoIdentical(TypeRelation *relation, InterfaceType *other);
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_INTERFACE_TYPE_H */

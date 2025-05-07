@@ -349,8 +349,8 @@ void ShowSocketInfo(NetDiagSocketsInfo &info)
             "ShowSocketInfo NeyDiagNetProtoSocketInfo protocol_:%{public}s"
             "state_:%{public}s user_:%{public}s programName_:%{public}s recvQueue_:%{public}d "
             "sendQueue_:%{public}d inode_:%{public}d",
-            lt.protocol_.c_str(), lt.state_.c_str(), lt.user_.c_str(),
-            lt.programName_.c_str(), lt.recvQueue_, lt.sendQueue_, lt.inode_);
+            lt.protocol_.c_str(), lt.state_.c_str(), lt.user_.c_str(), lt.programName_.c_str(), lt.recvQueue_,
+            lt.sendQueue_, lt.inode_);
     }
 
     for (const auto &lt : info.unixSocketsInfo_) {

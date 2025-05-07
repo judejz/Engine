@@ -37,8 +37,7 @@ ImageAnalyzerManager::ImageAnalyzerManager(const RefPtr<NG::FrameNode>& frameNod
     imageAnalyzerAdapter_ = std::shared_ptr<ImageAnalyzerAdapter>(CreateImageAnalyzerAdapter());
 }
 
-void ImageAnalyzerManager::CreateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap,
-    const NG::OffsetF& offset)
+void ImageAnalyzerManager::CreateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset)
 {
     CHECK_NULL_VOID(imageAnalyzerAdapter_);
     void* pixelmapNapiVal = nullptr;
@@ -89,8 +88,7 @@ void ImageAnalyzerManager::CreateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMa
     analyzerUIConfig_.onAnalyzed = std::nullopt;
 }
 
-void ImageAnalyzerManager::UpdateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap,
-    const NG::OffsetF& offset)
+void ImageAnalyzerManager::UpdateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset)
 {
     if (!isAnalyzerOverlayBuild_) {
         return;
@@ -130,7 +128,7 @@ void ImageAnalyzerManager::UpdateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMa
 void ImageAnalyzerManager::DestroyAnalyzerOverlay()
 {
     ReleaseImageAnalyzer();
-    
+
     if (!isAnalyzerOverlayBuild_) {
         return;
     }
@@ -201,8 +199,7 @@ void ImageAnalyzerManager::UpdateAnalyzerOverlayLayout()
     overlayLayoutProperty->UpdateMeasureType(NG::MeasureType::MATCH_PARENT);
     overlayLayoutProperty->UpdateAlignment(Alignment::TOP_LEFT);
     if (holder_ == ImageAnalyzerHolder::IMAGE || holder_ == ImageAnalyzerHolder::VIDEO_CUSTOM) {
-        overlayLayoutProperty->SetOverlayOffset(Dimension(padding.Offset().GetX()),
-                                                Dimension(padding.Offset().GetY()));
+        overlayLayoutProperty->SetOverlayOffset(Dimension(padding.Offset().GetX()), Dimension(padding.Offset().GetY()));
         if (holder_ == ImageAnalyzerHolder::IMAGE) {
             auto renderContext = overlayNode->GetRenderContext();
             CHECK_NULL_VOID(renderContext);
@@ -211,8 +208,8 @@ void ImageAnalyzerManager::UpdateAnalyzerOverlayLayout()
     }
 }
 
-void ImageAnalyzerManager::UpdateAnalyzerUIConfig(const RefPtr<NG::GeometryNode>& geometryNode,
-    const PixelMapInfo& info)
+void ImageAnalyzerManager::UpdateAnalyzerUIConfig(
+    const RefPtr<NG::GeometryNode>& geometryNode, const PixelMapInfo& info)
 {
     CHECK_NULL_VOID(geometryNode);
     auto node = frameNode_.Upgrade();
@@ -229,21 +226,21 @@ void ImageAnalyzerManager::UpdateAnalyzerUIConfig(const RefPtr<NG::GeometryNode>
             isUIConfigUpdate = true;
         }
     }
-    
+
     if (holder_ == ImageAnalyzerHolder::VIDEO_CUSTOM) {
         isUIConfigUpdate = UpdateVideoConfig(info);
     } else {
         auto padding = layoutProps->CreatePaddingAndBorder();
-        float paddingWidth = holder_ == ImageAnalyzerHolder::IMAGE ? padding.left.value_or(0) +
-                                                                     padding.right.value_or(0) : 0.0f;
-        float paddingHeight = holder_ == ImageAnalyzerHolder::IMAGE ? padding.top.value_or(0) +
-                                                                      padding.bottom.value_or(0) : 0.0f;
+        float paddingWidth =
+            holder_ == ImageAnalyzerHolder::IMAGE ? padding.left.value_or(0) + padding.right.value_or(0) : 0.0f;
+        float paddingHeight =
+            holder_ == ImageAnalyzerHolder::IMAGE ? padding.top.value_or(0) + padding.bottom.value_or(0) : 0.0f;
         NG::SizeF frameSize = geometryNode->GetFrameSize();
         bool shouldUpdateSize = analyzerUIConfig_.contentWidth != frameSize.Width() - paddingWidth ||
                                 analyzerUIConfig_.contentHeight != frameSize.Height() - paddingHeight;
         if (shouldUpdateSize) {
             analyzerUIConfig_.contentWidth = frameSize.Width() - paddingWidth;
-            analyzerUIConfig_.contentHeight = frameSize.Height()- paddingHeight;
+            analyzerUIConfig_.contentHeight = frameSize.Height() - paddingHeight;
             isUIConfigUpdate = true;
         }
     }

@@ -16,15 +16,16 @@
 #include "js_ability_delegator.h"
 
 #include <mutex>
+
 #include "ability_delegator_registry.h"
 #include "foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/ability/js_ability.h"
 #include "hilog_wrapper.h"
 #include "js_ability_delegator_utils.h"
 #include "js_context_utils.h"
-#include "js_runtime_utils.h"
-#include "napi_common_want.h"
-#include "napi_common_util.h"
 #include "js_error_utils.h"
+#include "js_runtime_utils.h"
+#include "napi_common_util.h"
+#include "napi_common_want.h"
 
 namespace OHOS {
 namespace AbilityDelegatorJs {
@@ -49,11 +50,11 @@ std::mutex g_mutexAbilityRecord;
 std::mutex g_mtxStageMonitorRecord;
 
 enum ERROR_CODE {
-    INCORRECT_PARAMETERS    = 401,
+    INCORRECT_PARAMETERS = 401,
 };
 
 std::unordered_map<int32_t, std::string> errorMap = {
-    {INCORRECT_PARAMETERS,  "Incorrect parameters."},
+    { INCORRECT_PARAMETERS, "Incorrect parameters." },
 };
 
 constexpr int COMMON_FAILED = 16000100;
@@ -65,7 +66,7 @@ napi_value ThrowJsError(napi_env env, int32_t errCode)
     return CreateJsUndefined(env);
 }
 
-void ResolveWithNoError(napi_env env, NapiAsyncTask &task, napi_value value = nullptr)
+void ResolveWithNoError(napi_env env, NapiAsyncTask& task, napi_value value = nullptr)
 {
     if (value == nullptr) {
         task.Resolve(env, CreateJsNull(env));
@@ -74,7 +75,7 @@ void ResolveWithNoError(napi_env env, NapiAsyncTask &task, napi_value value = nu
     }
 }
 
-napi_value AttachAppContext(napi_env env, void *value, void *)
+napi_value AttachAppContext(napi_env env, void* value, void*)
 {
     HILOG_INFO("AttachAppContext");
     if (value == nullptr) {
@@ -90,11 +91,13 @@ napi_value AttachAppContext(napi_env env, void *value, void *)
     napi_value object = CreateJsBaseContext(env, ptr, true);
     napi_coerce_to_native_binding_object(env, object, DetachCallbackFunc, AttachAppContext, value, nullptr);
     auto workContext = new (std::nothrow) std::weak_ptr<AbilityRuntime::Platform::Context>(ptr);
-    napi_wrap(env, object, workContext,
-        [](napi_env, void *data, void *) {
+    napi_wrap(
+        env, object, workContext,
+        [](napi_env, void* data, void*) {
             HILOG_INFO("Finalizer for weak_ptr app context is called");
-            delete static_cast<std::weak_ptr<AbilityRuntime::Platform::Context> *>(data);
-        }, nullptr, nullptr);
+            delete static_cast<std::weak_ptr<AbilityRuntime::Platform::Context>*>(data);
+        },
+        nullptr, nullptr);
     return object;
 }
 
@@ -102,7 +105,7 @@ JSAbilityDelegator::JSAbilityDelegator()
 {
     auto delegator = AbilityDelegatorRegistry::GetAbilityDelegator();
     if (delegator) {
-        auto clearFunc = [](const std::shared_ptr<ADelegatorAbilityProperty> &property) {
+        auto clearFunc = [](const std::shared_ptr<ADelegatorAbilityProperty>& property) {
             HILOG_INFO("Clear function is called");
             if (!property) {
                 HILOG_ERROR("Invalid property");
@@ -123,10 +126,10 @@ JSAbilityDelegator::JSAbilityDelegator()
     }
 }
 
-void JSAbilityDelegator::Finalizer(napi_env env, void *data, void *hint)
+void JSAbilityDelegator::Finalizer(napi_env env, void* data, void* hint)
 {
     HILOG_INFO("enter");
-    std::unique_ptr<JSAbilityDelegator>(static_cast<JSAbilityDelegator *>(data));
+    std::unique_ptr<JSAbilityDelegator>(static_cast<JSAbilityDelegator*>(data));
 }
 
 napi_value JSAbilityDelegator::AddAbilityMonitor(napi_env env, napi_callback_info info)
@@ -214,7 +217,7 @@ napi_value JSAbilityDelegator::OnAddAbilityMonitor(napi_env env, NapiCallbackInf
         return ThrowJsError(env, INCORRECT_PARAMETERS);
     }
 
-    NapiAsyncTask::CompleteCallback complete = [monitor](napi_env env, NapiAsyncTask &task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [monitor](napi_env env, NapiAsyncTask& task, int32_t status) {
         HILOG_INFO("OnAddAbilityMonitor NapiAsyncTask is called");
         auto delegator = AbilityDelegatorRegistry::GetAbilityDelegator();
         if (!delegator) {
@@ -227,8 +230,8 @@ napi_value JSAbilityDelegator::OnAddAbilityMonitor(napi_env env, NapiCallbackInf
 
     napi_value lastParam = (info.argc > ARGC_ONE) ? info.argv[INDEX_ONE] : nullptr;
     napi_value result = nullptr;
-    NapiAsyncTask::Schedule("JSAbilityDelegator::OnAddAbilityMonitor",
-        env, CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
+    NapiAsyncTask::Schedule("JSAbilityDelegator::OnAddAbilityMonitor", env,
+        CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
     return result;
 }
 
@@ -243,7 +246,7 @@ napi_value JSAbilityDelegator::OnAddAbilityStageMonitor(napi_env env, NapiCallba
         return ThrowJsError(env, INCORRECT_PARAMETERS);
     }
 
-    NapiAsyncTask::CompleteCallback complete = [monitor](napi_env env, NapiAsyncTask &task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [monitor](napi_env env, NapiAsyncTask& task, int32_t status) {
         HILOG_INFO("OnAddAbilityStageMonitor NapiAsyncTask is called");
         auto delegator = AbilityDelegatorRegistry::GetAbilityDelegator();
         if (!delegator) {
@@ -256,8 +259,8 @@ napi_value JSAbilityDelegator::OnAddAbilityStageMonitor(napi_env env, NapiCallba
 
     napi_value lastParam = (info.argc > ARGC_ONE) ? info.argv[INDEX_ONE] : nullptr;
     napi_value result = nullptr;
-    NapiAsyncTask::Schedule("JSAbilityDelegator::OnAddAbilityStageMonitor",
-        env, CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
+    NapiAsyncTask::Schedule("JSAbilityDelegator::OnAddAbilityStageMonitor", env,
+        CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
 
     if (!isExisted) {
         AddStageMonitorRecord(env, info.argv[INDEX_ZERO], monitor);
@@ -275,8 +278,7 @@ napi_value JSAbilityDelegator::OnRemoveAbilityMonitor(napi_env env, NapiCallback
         return ThrowJsError(env, INCORRECT_PARAMETERS);
     }
 
-    NapiAsyncTask::CompleteCallback complete =
-        [monitor](napi_env env, NapiAsyncTask &task, int32_t status) mutable {
+    NapiAsyncTask::CompleteCallback complete = [monitor](napi_env env, NapiAsyncTask& task, int32_t status) mutable {
         HILOG_INFO("OnRemoveAbilityMonitor NapiAsyncTask is called");
         auto delegator = AbilityDelegatorRegistry::GetAbilityDelegator();
         if (!delegator) {
@@ -289,9 +291,8 @@ napi_value JSAbilityDelegator::OnRemoveAbilityMonitor(napi_env env, NapiCallback
 
     napi_value lastParam = (info.argc > ARGC_ONE) ? info.argv[INDEX_ONE] : nullptr;
     napi_value result = nullptr;
-    NapiAsyncTask::Schedule("JSAbilityDelegator::OnRemoveAbilityMonitor",
-        env, CreateAsyncTaskWithLastParam(env,
-        lastParam, nullptr, std::move(complete), &result));
+    NapiAsyncTask::Schedule("JSAbilityDelegator::OnRemoveAbilityMonitor", env,
+        CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
 
     if (AbilityDelegatorRegistry::GetAbilityDelegator()) {
         for (auto iter = g_monitorRecord.begin(); iter != g_monitorRecord.end(); ++iter) {
@@ -318,8 +319,7 @@ napi_value JSAbilityDelegator::OnRemoveAbilityStageMonitor(napi_env env, NapiCal
         return ThrowJsError(env, INCORRECT_PARAMETERS);
     }
 
-    NapiAsyncTask::CompleteCallback complete =
-        [monitor](napi_env env, NapiAsyncTask &task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [monitor](napi_env env, NapiAsyncTask& task, int32_t status) {
         HILOG_INFO("OnRemoveAbilityStageMonitor NapiAsyncTask is called");
 
         auto delegator = AbilityDelegatorRegistry::GetAbilityDelegator();
@@ -347,7 +347,7 @@ napi_value JSAbilityDelegator::OnWaitAbilityMonitor(napi_env env, NapiCallbackIn
     HILOG_INFO("enter, argc = %{public}d", static_cast<int32_t>(info.argc));
 
     std::shared_ptr<AbilityMonitor> monitor = nullptr;
-    TimeoutCallback opt {false, false};
+    TimeoutCallback opt { false, false };
     int64_t timeout = 0;
     if (!ParseWaitAbilityMonitorPara(env, info, monitor, opt, timeout)) {
         HILOG_ERROR("Parse waitAbilityMonitor parameters failed");
@@ -368,8 +368,9 @@ napi_value JSAbilityDelegator::OnWaitAbilityMonitor(napi_env env, NapiCallbackIn
             return;
         }
 
-        std::shared_ptr<ADelegatorAbilityProperty> property = opt.hasTimeoutPara ?
-            delegator->WaitAbilityMonitor(monitor, timeout) : delegator->WaitAbilityMonitor(monitor);
+        std::shared_ptr<ADelegatorAbilityProperty> property = opt.hasTimeoutPara
+                                                                  ? delegator->WaitAbilityMonitor(monitor, timeout)
+                                                                  : delegator->WaitAbilityMonitor(monitor);
         if (!property || property->object_.expired()) {
             HILOG_ERROR("Invalid property");
             return;
@@ -380,8 +381,7 @@ napi_value JSAbilityDelegator::OnWaitAbilityMonitor(napi_env env, NapiCallbackIn
         g_abilityRecordInfo.emplace(property->object_, property->fullName_);
     };
 
-    NapiAsyncTask::CompleteCallback complete = [abilityObjectBox](
-        napi_env env, NapiAsyncTask &task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [abilityObjectBox](napi_env env, NapiAsyncTask& task, int32_t status) {
         HILOG_INFO("OnWaitAbilityMonitor NapiAsyncTask CompleteCallback is called");
         if (abilityObjectBox && !abilityObjectBox->object_.expired()) {
             ResolveWithNoError(env, task, abilityObjectBox->object_.lock()->GetNapiValue());
@@ -396,8 +396,8 @@ napi_value JSAbilityDelegator::OnWaitAbilityMonitor(napi_env env, NapiCallbackIn
     }
 
     napi_value result = nullptr;
-    NapiAsyncTask::Schedule("JSAbilityDelegator::OnWaitAbilityMonitor",
-        env, CreateAsyncTaskWithLastParam(env, lastParam, std::move(execute), std::move(complete), &result));
+    NapiAsyncTask::Schedule("JSAbilityDelegator::OnWaitAbilityMonitor", env,
+        CreateAsyncTaskWithLastParam(env, lastParam, std::move(execute), std::move(complete), &result));
     return result;
 }
 
@@ -406,7 +406,7 @@ napi_value JSAbilityDelegator::OnWaitAbilityStageMonitor(napi_env env, NapiCallb
     HILOG_INFO("enter, argc = %{public}d", static_cast<int32_t>(info.argc));
 
     std::shared_ptr<AbilityStageMonitor> monitor = nullptr;
-    TimeoutCallback opt {false, false};
+    TimeoutCallback opt { false, false };
     int64_t timeout = 0;
     if (!ParseWaitAbilityStageMonitorPara(env, info, monitor, opt, timeout)) {
         HILOG_ERROR("Parse waitAbilityStageMonitor parameters failed");
@@ -426,8 +426,8 @@ napi_value JSAbilityDelegator::OnWaitAbilityStageMonitor(napi_env env, NapiCallb
             return;
         }
         std::shared_ptr<DelegatorAbilityStageProperty> result;
-        result = opt.hasTimeoutPara ?
-            delegator->WaitAbilityStageMonitor(monitor, timeout) : delegator->WaitAbilityStageMonitor(monitor);
+        result = opt.hasTimeoutPara ? delegator->WaitAbilityStageMonitor(monitor, timeout)
+                                    : delegator->WaitAbilityStageMonitor(monitor);
         if (!result || result->object_.expired()) {
             HILOG_ERROR("WaitAbilityStageMonitor failed");
             return;
@@ -435,8 +435,7 @@ napi_value JSAbilityDelegator::OnWaitAbilityStageMonitor(napi_env env, NapiCallb
         abilityStageObjBox->object_ = result->object_;
     };
 
-    NapiAsyncTask::CompleteCallback complete = [abilityStageObjBox](
-        napi_env env, NapiAsyncTask &task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [abilityStageObjBox](napi_env env, NapiAsyncTask& task, int32_t status) {
         HILOG_INFO("OnWaitAbilityMonitor NapiAsyncTask CompleteCallback is called");
         if (abilityStageObjBox && !abilityStageObjBox->object_.expired()) {
             ResolveWithNoError(env, task, abilityStageObjBox->object_.lock()->GetNapiValue());
@@ -449,8 +448,8 @@ napi_value JSAbilityDelegator::OnWaitAbilityStageMonitor(napi_env env, NapiCallb
         lastParam = opt.hasTimeoutPara ? info.argv[INDEX_TWO] : info.argv[INDEX_ONE];
     }
     napi_value result = nullptr;
-    NapiAsyncTask::Schedule("JSAbilityDelegator::OnWaitAbilityStageMonitor",
-        env, CreateAsyncTaskWithLastParam(env, lastParam, std::move(execute), std::move(complete), &result));
+    NapiAsyncTask::Schedule("JSAbilityDelegator::OnWaitAbilityStageMonitor", env,
+        CreateAsyncTaskWithLastParam(env, lastParam, std::move(execute), std::move(complete), &result));
     return result;
 }
 
@@ -464,7 +463,7 @@ napi_value JSAbilityDelegator::OnPrint(napi_env env, NapiCallbackInfo& info)
         return ThrowJsError(env, INCORRECT_PARAMETERS);
     }
 
-    NapiAsyncTask::CompleteCallback complete = [msg](napi_env env, NapiAsyncTask &task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [msg](napi_env env, NapiAsyncTask& task, int32_t status) {
         HILOG_INFO("OnPrint NapiAsyncTask is called");
         auto delegator = AbilityDelegatorRegistry::GetAbilityDelegator();
         if (!delegator) {
@@ -477,8 +476,8 @@ napi_value JSAbilityDelegator::OnPrint(napi_env env, NapiCallbackInfo& info)
 
     napi_value lastParam = (info.argc > ARGC_ONE) ? info.argv[INDEX_ONE] : nullptr;
     napi_value result = nullptr;
-    NapiAsyncTask::Schedule("JSAbilityDelegator::OnPrint",
-        env, CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
+    NapiAsyncTask::Schedule("JSAbilityDelegator::OnPrint", env,
+        CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
     return result;
 }
 
@@ -519,11 +518,13 @@ napi_value JSAbilityDelegator::OnGetAppContext(napi_env env, NapiCallbackInfo& i
     napi_value value = CreateJsBaseContext(env, context, false);
     auto workContext = new (std::nothrow) std::weak_ptr<AbilityRuntime::Platform::Context>(context);
     napi_coerce_to_native_binding_object(env, value, DetachCallbackFunc, AttachAppContext, workContext, nullptr);
-    napi_wrap(env, value, workContext,
-        [](napi_env, void *data, void *) {
+    napi_wrap(
+        env, value, workContext,
+        [](napi_env, void* data, void*) {
             HILOG_INFO("Finalizer for weak_ptr app context is called");
-            delete static_cast<std::weak_ptr<AbilityRuntime::Platform::Context> *>(data);
-        }, nullptr, nullptr);
+            delete static_cast<std::weak_ptr<AbilityRuntime::Platform::Context>*>(data);
+        },
+        nullptr, nullptr);
     return value;
 }
 
@@ -562,7 +563,7 @@ napi_value JSAbilityDelegator::OnGetCurrentTopAbility(napi_env env, NapiCallback
         return ThrowJsError(env, INCORRECT_PARAMETERS);
     }
 
-    NapiAsyncTask::CompleteCallback complete = [this](napi_env env, NapiAsyncTask &task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [this](napi_env env, NapiAsyncTask& task, int32_t status) {
         HILOG_INFO("OnGetCurrentTopAbility NapiAsyncTask is called");
         auto delegator = AbilityDelegatorRegistry::GetAbilityDelegator();
         if (!delegator) {
@@ -586,8 +587,8 @@ napi_value JSAbilityDelegator::OnGetCurrentTopAbility(napi_env env, NapiCallback
 
     napi_value lastParam = (info.argc >= ARGC_ONE) ? info.argv[INDEX_ZERO] : nullptr;
     napi_value result = nullptr;
-    NapiAsyncTask::ScheduleHighQos("JSAbilityDelegator::OnGetCurrentTopAbility",
-        env, CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
+    NapiAsyncTask::ScheduleHighQos("JSAbilityDelegator::OnGetCurrentTopAbility", env,
+        CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
     return result;
 }
 
@@ -601,7 +602,7 @@ napi_value JSAbilityDelegator::OnStartAbility(napi_env env, NapiCallbackInfo& in
         return ThrowJsError(env, INCORRECT_PARAMETERS);
     }
 
-    NapiAsyncTask::CompleteCallback complete = [want](napi_env env, NapiAsyncTask &task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [want](napi_env env, NapiAsyncTask& task, int32_t status) {
         HILOG_INFO("OnStartAbility NapiAsyncTask is called");
         auto delegator = AbilityDelegatorRegistry::GetAbilityDelegator();
         if (!delegator) {
@@ -618,8 +619,8 @@ napi_value JSAbilityDelegator::OnStartAbility(napi_env env, NapiCallbackInfo& in
 
     napi_value lastParam = (info.argc > ARGC_ONE) ? info.argv[INDEX_ONE] : nullptr;
     napi_value result = nullptr;
-    NapiAsyncTask::ScheduleHighQos("JSAbilityDelegator::OnStartAbility",
-        env, CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
+    NapiAsyncTask::ScheduleHighQos("JSAbilityDelegator::OnStartAbility", env,
+        CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
     return result;
 }
 
@@ -633,7 +634,7 @@ napi_value JSAbilityDelegator::OnDoAbilityForeground(napi_env env, NapiCallbackI
         return ThrowJsError(env, INCORRECT_PARAMETERS);
     }
 
-    NapiAsyncTask::CompleteCallback complete = [fullName](napi_env env, NapiAsyncTask &task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [fullName](napi_env env, NapiAsyncTask& task, int32_t status) {
         HILOG_INFO("OnDoAbilityForeground NapiAsyncTask is called");
         auto delegator = AbilityDelegatorRegistry::GetAbilityDelegator();
         if (!delegator) {
@@ -649,8 +650,8 @@ napi_value JSAbilityDelegator::OnDoAbilityForeground(napi_env env, NapiCallbackI
 
     napi_value lastParam = (info.argc > ARGC_ONE) ? info.argv[INDEX_ONE] : nullptr;
     napi_value result = nullptr;
-    NapiAsyncTask::ScheduleHighQos("JSAbilityDelegator::OnDoAbilityForeground",
-        env, CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
+    NapiAsyncTask::ScheduleHighQos("JSAbilityDelegator::OnDoAbilityForeground", env,
+        CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
     return result;
 }
 
@@ -664,7 +665,7 @@ napi_value JSAbilityDelegator::OnDoAbilityBackground(napi_env env, NapiCallbackI
         return ThrowJsError(env, INCORRECT_PARAMETERS);
     }
 
-    NapiAsyncTask::CompleteCallback complete = [fullName](napi_env env, NapiAsyncTask &task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [fullName](napi_env env, NapiAsyncTask& task, int32_t status) {
         HILOG_INFO("OnDoAbilityBackground NapiAsyncTask is called");
         auto delegator = AbilityDelegatorRegistry::GetAbilityDelegator();
         if (!delegator) {
@@ -680,8 +681,8 @@ napi_value JSAbilityDelegator::OnDoAbilityBackground(napi_env env, NapiCallbackI
 
     napi_value lastParam = (info.argc > ARGC_ONE) ? info.argv[INDEX_ONE] : nullptr;
     napi_value result = nullptr;
-    NapiAsyncTask::ScheduleHighQos("JSAbilityDelegator::OnDoAbilityBackground",
-        env, CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
+    NapiAsyncTask::ScheduleHighQos("JSAbilityDelegator::OnDoAbilityBackground", env,
+        CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
     return result;
 }
 
@@ -696,7 +697,7 @@ napi_value JSAbilityDelegator::OnFinishTest(napi_env env, NapiCallbackInfo& info
         return ThrowJsError(env, INCORRECT_PARAMETERS);
     }
 
-    NapiAsyncTask::CompleteCallback complete = [msg, code](napi_env env, NapiAsyncTask &task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [msg, code](napi_env env, NapiAsyncTask& task, int32_t status) {
         HILOG_INFO("OnFinishTest NapiAsyncTask is called");
         auto delegator = AbilityDelegatorRegistry::GetAbilityDelegator();
         if (!delegator) {
@@ -708,13 +709,13 @@ napi_value JSAbilityDelegator::OnFinishTest(napi_env env, NapiCallbackInfo& info
     };
     napi_value lastParam = (info.argc > ARGC_TWO) ? info.argv[INDEX_TWO] : nullptr;
     napi_value result = nullptr;
-    NapiAsyncTask::Schedule("JSAbilityDelegator::OnFinishTest",
-        env, CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
+    NapiAsyncTask::Schedule("JSAbilityDelegator::OnFinishTest", env,
+        CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
     return result;
 }
 
 napi_value JSAbilityDelegator::ParseMonitorPara(
-    napi_env env, napi_value value, std::shared_ptr<AbilityMonitor> &monitor)
+    napi_env env, napi_value value, std::shared_ptr<AbilityMonitor>& monitor)
 {
     HILOG_INFO("enter, monitorRecord size = %{public}zu", g_monitorRecord.size());
 
@@ -770,7 +771,7 @@ napi_value JSAbilityDelegator::ParseMonitorPara(
 }
 
 napi_value JSAbilityDelegator::ParseStageMonitorPara(
-    napi_env env, napi_value value, std::shared_ptr<AbilityStageMonitor> &monitor, bool &isExisted)
+    napi_env env, napi_value value, std::shared_ptr<AbilityStageMonitor>& monitor, bool& isExisted)
 {
     HILOG_INFO("enter, stageMonitorRecord size = %{public}zu", g_stageMonitorRecord.size());
 
@@ -813,7 +814,7 @@ napi_value JSAbilityDelegator::ParseStageMonitorPara(
     return CreateJsNull(env);
 }
 
-napi_value JSAbilityDelegator::ParseAbilityParaInfo(napi_env env, napi_value value, std::string &fullName)
+napi_value JSAbilityDelegator::ParseAbilityParaInfo(napi_env env, napi_value value, std::string& fullName)
 {
     HILOG_INFO("enter");
 
@@ -823,7 +824,7 @@ napi_value JSAbilityDelegator::ParseAbilityParaInfo(napi_env env, napi_value val
             iter = g_abilityRecordInfo.erase(iter);
             continue;
         }
-        
+
         bool isEqual = false;
         napi_strict_equals(env, iter->first.lock()->GetNapiValue(), value, &isEqual);
         if (isEqual) {
@@ -841,7 +842,7 @@ napi_value JSAbilityDelegator::ParseAbilityParaInfo(napi_env env, napi_value val
 }
 
 void JSAbilityDelegator::AbilityLifecycleStateToJs(
-    const AbilityDelegator::AbilityState &lifeState, AbilityLifecycleState &abilityLifeState)
+    const AbilityDelegator::AbilityState& lifeState, AbilityLifecycleState& abilityLifeState)
 {
     HILOG_INFO("enter and lifeState = %{public}d", static_cast<int32_t>(lifeState));
     switch (lifeState) {
@@ -864,7 +865,7 @@ void JSAbilityDelegator::AbilityLifecycleStateToJs(
 }
 
 napi_value JSAbilityDelegator::ParseAbilityMonitorPara(
-    napi_env env, NapiCallbackInfo& info, std::shared_ptr<AbilityMonitor> &monitor)
+    napi_env env, NapiCallbackInfo& info, std::shared_ptr<AbilityMonitor>& monitor)
 {
     HILOG_INFO("enter");
     if (info.argc < ARGC_ONE) {
@@ -886,8 +887,8 @@ napi_value JSAbilityDelegator::ParseAbilityMonitorPara(
     return CreateJsNull(env);
 }
 
-napi_value JSAbilityDelegator::ParseAbilityStageMonitorPara(napi_env env, NapiCallbackInfo& info,
-    std::shared_ptr<AbilityStageMonitor> &monitor, bool &isExisted)
+napi_value JSAbilityDelegator::ParseAbilityStageMonitorPara(
+    napi_env env, NapiCallbackInfo& info, std::shared_ptr<AbilityStageMonitor>& monitor, bool& isExisted)
 {
     HILOG_INFO("enter");
     if (info.argc < ARGC_ONE) {
@@ -910,7 +911,7 @@ napi_value JSAbilityDelegator::ParseAbilityStageMonitorPara(napi_env env, NapiCa
 }
 
 napi_value JSAbilityDelegator::ParseWaitAbilityMonitorPara(napi_env env, NapiCallbackInfo& info,
-    std::shared_ptr<AbilityMonitor> &monitor, TimeoutCallback &opt, int64_t &timeout)
+    std::shared_ptr<AbilityMonitor>& monitor, TimeoutCallback& opt, int64_t& timeout)
 {
     HILOG_INFO("enter");
     if (info.argc < ARGC_ONE) {
@@ -931,7 +932,7 @@ napi_value JSAbilityDelegator::ParseWaitAbilityMonitorPara(napi_env env, NapiCal
 }
 
 napi_value JSAbilityDelegator::ParseWaitAbilityStageMonitorPara(napi_env env, NapiCallbackInfo& info,
-    std::shared_ptr<AbilityStageMonitor> &monitor, TimeoutCallback &opt, int64_t &timeout)
+    std::shared_ptr<AbilityStageMonitor>& monitor, TimeoutCallback& opt, int64_t& timeout)
 {
     HILOG_INFO("enter");
     if (info.argc < ARGC_ONE) {
@@ -955,7 +956,7 @@ napi_value JSAbilityDelegator::ParseWaitAbilityStageMonitorPara(napi_env env, Na
 }
 
 napi_value JSAbilityDelegator::ParseTimeoutCallbackPara(
-    napi_env env, NapiCallbackInfo& info, TimeoutCallback &opt, int64_t &timeout)
+    napi_env env, NapiCallbackInfo& info, TimeoutCallback& opt, int64_t& timeout)
 {
     HILOG_INFO("enter");
 
@@ -990,7 +991,7 @@ napi_value JSAbilityDelegator::ParseTimeoutCallbackPara(
     return CreateJsNull(env);
 }
 
-napi_value JSAbilityDelegator::ParsePrintPara(napi_env env, NapiCallbackInfo& info, std::string &msg)
+napi_value JSAbilityDelegator::ParsePrintPara(napi_env env, NapiCallbackInfo& info, std::string& msg)
 {
     HILOG_INFO("enter");
     if (info.argc < ARGC_ONE) {
@@ -1012,8 +1013,7 @@ napi_value JSAbilityDelegator::ParsePrintPara(napi_env env, NapiCallbackInfo& in
     return CreateJsNull(env);
 }
 
-napi_value JSAbilityDelegator::ParseAbilityCommonPara(
-    napi_env env, NapiCallbackInfo& info, std::string &fullName)
+napi_value JSAbilityDelegator::ParseAbilityCommonPara(napi_env env, NapiCallbackInfo& info, std::string& fullName)
 {
     HILOG_INFO("enter");
     if (info.argc < ARGC_ONE) {
@@ -1035,8 +1035,7 @@ napi_value JSAbilityDelegator::ParseAbilityCommonPara(
     return CreateJsNull(env);
 }
 
-napi_value JSAbilityDelegator::ParseStartAbilityPara(
-    napi_env env, NapiCallbackInfo& info, AAFwk::Want &want)
+napi_value JSAbilityDelegator::ParseStartAbilityPara(napi_env env, NapiCallbackInfo& info, AAFwk::Want& want)
 {
     HILOG_INFO("enter");
     if (info.argc < ARGC_ONE) {
@@ -1059,7 +1058,7 @@ napi_value JSAbilityDelegator::ParseStartAbilityPara(
 }
 
 napi_value JSAbilityDelegator::ParseFinishTestPara(
-    napi_env env, NapiCallbackInfo& info, std::string &msg, int64_t &code)
+    napi_env env, NapiCallbackInfo& info, std::string& msg, int64_t& code)
 {
     HILOG_INFO("enter");
     if (info.argc < ARGC_TWO) {
@@ -1087,7 +1086,7 @@ napi_value JSAbilityDelegator::ParseFinishTestPara(
 }
 
 void JSAbilityDelegator::AddStageMonitorRecord(
-    napi_env env, napi_value value, const std::shared_ptr<AbilityStageMonitor> &monitor)
+    napi_env env, napi_value value, const std::shared_ptr<AbilityStageMonitor>& monitor)
 {
     if (!value) {
         HILOG_ERROR("UpdateStageMonitorRecord value is empty");
@@ -1130,5 +1129,5 @@ void JSAbilityDelegator::RemoveStageMonitorRecord(napi_env env, napi_value value
         }
     }
 }
-}  // namespace AbilityDelegatorJs
-}  // namespace OHOS
+} // namespace AbilityDelegatorJs
+} // namespace OHOS

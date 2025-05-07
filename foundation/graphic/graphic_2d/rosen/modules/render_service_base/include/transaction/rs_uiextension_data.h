@@ -30,8 +30,8 @@ namespace Rosen {
 
 struct SecRectInfo {
     RectI relativeCoords = RectI();
-    Vector2f scale = {1.f, 1.f};
-    Vector2f anchor = {0.f, 0.f};
+    Vector2f scale = { 1.f, 1.f };
+    Vector2f anchor = { 0.f, 0.f };
 };
 
 struct SecSurfaceInfo {

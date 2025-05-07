@@ -27,118 +27,115 @@ class FieldLocation;
 
 class VirtualObject {
 public:
-    VirtualObject(size_t numIn, Chunk* chunk);
-    void SetEscaped();
-    bool IsEscaped() const;
-    ChunkVector<GateRef>& GetUsers();
-    void ClearUsers();
-    void AddUser(GateRef gate);
-    FieldLocation GetField(size_t offset);
+  VirtualObject(size_t numIn, Chunk *chunk);
+  void SetEscaped();
+  bool IsEscaped() const;
+  ChunkVector<GateRef> &GetUsers();
+  void ClearUsers();
+  void AddUser(GateRef gate);
+  FieldLocation GetField(size_t offset);
+
 private:
-    ChunkVector<FieldLocation> fields_;
-    // Gates which use this virtual object
-    ChunkVector<GateRef> users_;
-    bool escaped_ {false};
+  ChunkVector<FieldLocation> fields_;
+  // Gates which use this virtual object
+  ChunkVector<GateRef> users_;
+  bool escaped_{false};
 };
 
 class FieldLocation {
 public:
-    FieldLocation() : id_(maxid++) {}
-    FieldLocation(size_t id) : id_(id) {}
-    bool operator == (const FieldLocation &v) const
-    {
-        return id_ == v.id_;
-    }
-    bool operator != (const FieldLocation &v) const
-    {
-        return id_ != v.id_;
-    }
-    bool operator < (const FieldLocation &v) const
-    {
-        return id_ < v.id_;
-    }
-    static constexpr size_t invalid = -1;
-    static FieldLocation Invalid()
-    {
-        return FieldLocation(invalid);
-    }
+  FieldLocation() : id_(maxid++) {}
+  FieldLocation(size_t id) : id_(id) {}
+  bool operator==(const FieldLocation &v) const { return id_ == v.id_; }
+  bool operator!=(const FieldLocation &v) const { return id_ != v.id_; }
+  bool operator<(const FieldLocation &v) const { return id_ < v.id_; }
+  static constexpr size_t invalid = -1;
+  static FieldLocation Invalid() { return FieldLocation(invalid); }
+
 private:
-    static size_t maxid;
-    size_t id_;
+  static size_t maxid;
+  size_t id_;
 };
 
 class State {
 public:
-    explicit State(Chunk* chunk) : map_(chunk) {}
-    void SetFieldValue(FieldLocation field, GateRef gate);
-    GateRef GetFieldValue(FieldLocation field) const;
-    bool IsMapEqual(const State &state) const;
-    auto begin() const { return map_.begin(); }
-    auto end() const { return map_.end(); }
+  explicit State(Chunk *chunk) : map_(chunk) {}
+  void SetFieldValue(FieldLocation field, GateRef gate);
+  GateRef GetFieldValue(FieldLocation field) const;
+  bool IsMapEqual(const State &state) const;
+  auto begin() const { return map_.begin(); }
+  auto end() const { return map_.end(); }
+
 private:
-    ChunkMap<FieldLocation, GateRef> map_;
+  ChunkMap<FieldLocation, GateRef> map_;
 };
 
-// When we visit a gate, we first create a GateInfo which maintains results and all information
-// that may be used in this visit. After finishing this visit, virtual object and replacement
-// of this gate must be reset.
+// When we visit a gate, we first create a GateInfo which maintains results and
+// all information that may be used in this visit. After finishing this visit,
+// virtual object and replacement of this gate must be reset.
 class GateInfo {
 public:
-    GateInfo(Circuit* circuit, GateRef curGate, EscapeAnalysis* escapeAnalysis, Chunk* chunk);
-    ~GateInfo();
-    GateRef GetCurrentGate() const;
-    GateRef GetFieldValue(FieldLocation field) const;
-    void SetFieldValue(FieldLocation field, GateRef value);
-    void SetEliminated();
-    void SetVirtualObject(VirtualObject* object);
-    State MergeState(GateRef gate);
-    void SetReplacement(GateRef replacement);
+  GateInfo(Circuit *circuit, GateRef curGate, EscapeAnalysis *escapeAnalysis,
+           Chunk *chunk);
+  ~GateInfo();
+  GateRef GetCurrentGate() const;
+  GateRef GetFieldValue(FieldLocation field) const;
+  void SetFieldValue(FieldLocation field, GateRef value);
+  void SetEliminated();
+  void SetVirtualObject(VirtualObject *object);
+  State MergeState(GateRef gate);
+  void SetReplacement(GateRef replacement);
+
 private:
-    Circuit* circuit_;
-    GateAccessor acc_;
-    GateRef curGate_;
-    EscapeAnalysis* escapeAnalysis_;
-    State state_;
-    VirtualObject* object_ {nullptr};
-    GateRef replacement_ {Circuit::NullGate()};
+  Circuit *circuit_;
+  GateAccessor acc_;
+  GateRef curGate_;
+  EscapeAnalysis *escapeAnalysis_;
+  State state_;
+  VirtualObject *object_{nullptr};
+  GateRef replacement_{Circuit::NullGate()};
 };
 
 class EscapeAnalysis : public PassVisitor {
 public:
-    EscapeAnalysis(Circuit* circuit, RPOVisitor* visitor, Chunk* chunk, bool isTraced)
-        : PassVisitor(circuit, chunk, visitor), circuit_(circuit), replacements_(chunk), gateToVirtualObject_(chunk),
-          gateToState_(chunk), chunk_(chunk), isTraced_(isTraced) {}
-    
-    GateRef VisitGate(GateRef gate) override;
-    void SetEscaped(GateRef gate);
-    GateRef GetCurrentGate(GateRef gate) const;
-    void RevisitUser(VirtualObject* vObj);
-    GateRef TryGetReplacement(GateRef gate) const;
-    void SetReplacement(GateRef gate, GateRef replacement);
-    VirtualObject* TryGetVirtualObject(GateRef gate) const;
-    VirtualObject* TryGetVirtualObjectAndAddUser(GateRef gate, GateRef currentGate);
-    void SetVirtualObject(GateRef gate, VirtualObject* object);
-    VirtualObject* GetOrCreateVirtualObject(size_t numIn, GateInfo* info);
-    State& GetOrCreateState(GateRef gate);
-    void SetState(GateRef gate, State state);
-    void RevisitGate(GateRef gate);
-    void SetReplaceGate(GateRef gate);
+  EscapeAnalysis(Circuit *circuit, RPOVisitor *visitor, Chunk *chunk,
+                 bool isTraced)
+      : PassVisitor(circuit, chunk, visitor), circuit_(circuit),
+        replacements_(chunk), gateToVirtualObject_(chunk), gateToState_(chunk),
+        chunk_(chunk), isTraced_(isTraced) {}
+
+  GateRef VisitGate(GateRef gate) override;
+  void SetEscaped(GateRef gate);
+  GateRef GetCurrentGate(GateRef gate) const;
+  void RevisitUser(VirtualObject *vObj);
+  GateRef TryGetReplacement(GateRef gate) const;
+  void SetReplacement(GateRef gate, GateRef replacement);
+  VirtualObject *TryGetVirtualObject(GateRef gate) const;
+  VirtualObject *TryGetVirtualObjectAndAddUser(GateRef gate,
+                                               GateRef currentGate);
+  void SetVirtualObject(GateRef gate, VirtualObject *object);
+  VirtualObject *GetOrCreateVirtualObject(size_t numIn, GateInfo *info);
+  State &GetOrCreateState(GateRef gate);
+  void SetState(GateRef gate, State state);
+  void RevisitGate(GateRef gate);
+  void SetReplaceGate(GateRef gate);
+
 private:
-    GateRef VisitCreateObjectWithBuffer(GateRef gate, GateInfo* info);
-    GateRef VisitLoadProperty(GateRef gate, GateInfo* info);
-    GateRef VisitLoadConstOffset(GateRef gate, GateInfo* info);
-    GateRef VisitStoreProperty(GateRef gate, GateInfo* info);
-    GateRef VisitObjectTypeCheck(GateRef gate, GateInfo* info);
-    
-    Circuit *circuit_ {nullptr};
-    ChunkMap<GateRef, GateRef> replacements_;
-    ChunkMap<GateRef, VirtualObject*> gateToVirtualObject_;
-    ChunkMap<GateRef, State> gateToState_;
-    GateRef replaceGate_ {Circuit::NullGate()};
-    Chunk* chunk_;
-    bool isTraced_;
+  GateRef VisitCreateObjectWithBuffer(GateRef gate, GateInfo *info);
+  GateRef VisitLoadProperty(GateRef gate, GateInfo *info);
+  GateRef VisitLoadConstOffset(GateRef gate, GateInfo *info);
+  GateRef VisitStoreProperty(GateRef gate, GateInfo *info);
+  GateRef VisitObjectTypeCheck(GateRef gate, GateInfo *info);
+
+  Circuit *circuit_{nullptr};
+  ChunkMap<GateRef, GateRef> replacements_;
+  ChunkMap<GateRef, VirtualObject *> gateToVirtualObject_;
+  ChunkMap<GateRef, State> gateToState_;
+  GateRef replaceGate_{Circuit::NullGate()};
+  Chunk *chunk_;
+  bool isTraced_;
 };
 
-};
+}; // namespace panda::ecmascript::kungfu
 
 #endif

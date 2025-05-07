@@ -22,13 +22,10 @@
 #include "core/components/text/text_element.h"
 #include "core/components_v2/inspector/utils.h"
 
-
 namespace OHOS::Ace::V2 {
 
-const std::unordered_map<std::string, std::function<std::string(const ActionSheetDialogComposedElement &)>>
-    CREATE_JSON_MAP {
-        {"show", [](const ActionSheetDialogComposedElement &inspector) { return inspector.Show(); }}
-    };
+const std::unordered_map<std::string, std::function<std::string(const ActionSheetDialogComposedElement&)>>
+    CREATE_JSON_MAP { { "show", [](const ActionSheetDialogComposedElement& inspector) { return inspector.Show(); } } };
 
 void ActionSheetDialogComposedElement::Dump()
 {
@@ -39,7 +36,7 @@ void ActionSheetDialogComposedElement::Dump()
 std::unique_ptr<JsonValue> ActionSheetDialogComposedElement::ToJsonObject() const
 {
     auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto &value : CREATE_JSON_MAP) {
+    for (const auto& value : CREATE_JSON_MAP) {
         resultJson->Put(value.first.c_str(), value.second(*this).c_str());
     }
     return resultJson;
@@ -102,7 +99,7 @@ std::unique_ptr<JsonValue> ActionSheetDialogComposedElement::GetConfirm() const
     auto confirm = renderDialog->GetDialogProperties().buttons;
     auto jsonArray = JsonUtil::CreateArray(true);
     if (confirm.empty()) {
-        for (const auto &dialog : confirm) {
+        for (const auto& dialog : confirm) {
             auto item = JsonUtil::Create(true);
             item->Put("value", dialog.text.c_str());
             item->Put("fontColor", dialog.textColor.c_str());
@@ -137,7 +134,7 @@ std::unique_ptr<JsonValue> ActionSheetDialogComposedElement::GetSheets() const
     auto actionsheet = renderDialog->GetDialogProperties().sheetsInfo;
     auto jsonArray = JsonUtil::CreateArray(true);
     if (actionsheet.empty()) {
-        for (const auto &sheet : actionsheet) {
+        for (const auto& sheet : actionsheet) {
             auto item = JsonUtil::Create(true);
             item->Put("title", sheet.title.c_str());
             item->Put("icon", sheet.icon.c_str());

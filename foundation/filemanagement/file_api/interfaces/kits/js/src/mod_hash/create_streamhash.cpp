@@ -24,28 +24,29 @@ using namespace std;
 using namespace OHOS::FileManagement::LibN;
 const string HASH_STREAM_CLASS = "HashStream";
 
-napi_value CreateStreamHash::Hash(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE)) {
-        HILOGE("Number of arguments unmatched");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
-    }
-    const char moduleName[] = "@ohos.file.streamhash";
-    napi_value streamhash;
-    napi_load_module(env, moduleName, &streamhash);
-    napi_value constructor = nullptr;
-    napi_get_named_property(env, streamhash, HASH_STREAM_CLASS.c_str(), &constructor);
-    napi_value streamObj = nullptr;
+napi_value CreateStreamHash::Hash(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE)) {
+    HILOGE("Number of arguments unmatched");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
+  const char moduleName[] = "@ohos.file.streamhash";
+  napi_value streamhash;
+  napi_load_module(env, moduleName, &streamhash);
+  napi_value constructor = nullptr;
+  napi_get_named_property(env, streamhash, HASH_STREAM_CLASS.c_str(),
+                          &constructor);
+  napi_value streamObj = nullptr;
 
-    napi_value argv[NARG_CNT::ONE] = {funcArg[NARG_POS::FIRST]};
-    napi_status status = napi_new_instance(env, constructor, NARG_CNT::ONE, argv, &streamObj);
-    if (status != napi_ok) {
-        HILOGE("create stream obj fail");
-        return nullptr;
-    }
-    return NVal(env, streamObj).val_;
+  napi_value argv[NARG_CNT::ONE] = {funcArg[NARG_POS::FIRST]};
+  napi_status status =
+      napi_new_instance(env, constructor, NARG_CNT::ONE, argv, &streamObj);
+  if (status != napi_ok) {
+    HILOGE("create stream obj fail");
+    return nullptr;
+  }
+  return NVal(env, streamObj).val_;
 }
 } // namespace ModuleFileIO
 } // namespace FileManagement

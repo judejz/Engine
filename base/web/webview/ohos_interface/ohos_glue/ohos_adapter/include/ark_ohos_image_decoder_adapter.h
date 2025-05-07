@@ -62,10 +62,7 @@ public:
     virtual void ReleasePixelMap() = 0;
 
     /*--ark web()--*/
-    virtual bool Decode(const uint8_t* data,
-                        uint32_t size,
-                        uint32_t type,
-                        bool useYuv) = 0;
+    virtual bool Decode(const uint8_t* data, uint32_t size, uint32_t type, bool useYuv) = 0;
 };
 
 } // namespace OHOS::ArkWeb

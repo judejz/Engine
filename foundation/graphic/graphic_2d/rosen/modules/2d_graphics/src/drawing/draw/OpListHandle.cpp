@@ -14,6 +14,7 @@
  */
 
 #include "draw/OpListHandle.h"
+
 #include "impl_factory.h"
 
 namespace OHOS {

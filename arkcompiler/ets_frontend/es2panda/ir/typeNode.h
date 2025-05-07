@@ -21,15 +21,16 @@
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 class TypeNode : public Expression {
 public:
-    explicit TypeNode(AstNodeType type) : Expression(type) {}
+  explicit TypeNode(AstNodeType type) : Expression(type) {}
 
-    virtual checker::Type *GetType([[maybe_unused]] checker::Checker *checker) const = 0;
+  virtual checker::Type *
+  GetType([[maybe_unused]] checker::Checker *checker) const = 0;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif /* ES2PANDA_IR_TYPE_NODE_H */

@@ -15,20 +15,25 @@
 #ifndef RECORDER_PROFILES_UNIT_TEST_H
 #define RECORDER_PROFILES_UNIT_TEST_H
 
-#include "gtest/gtest.h"
 #include "recorder_profiles.h"
+#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace Media {
 class RecorderProfilesUnitTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp(void);
-    void TearDown(void);
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp(void);
+  void TearDown(void);
+
 protected:
-    bool CheckAudioRecorderCapsArray(const std::vector<std::shared_ptr<AudioRecorderCaps>> &audioRecorderArray) const;
-    bool CheckVideoRecorderCapsArray(const std::vector<std::shared_ptr<VideoRecorderCaps>> &videoRecorderArray) const;
+  bool CheckAudioRecorderCapsArray(
+      const std::vector<std::shared_ptr<AudioRecorderCaps>> &audioRecorderArray)
+      const;
+  bool CheckVideoRecorderCapsArray(
+      const std::vector<std::shared_ptr<VideoRecorderCaps>> &videoRecorderArray)
+      const;
 };
 } // namespace Media
 } // namespace OHOS

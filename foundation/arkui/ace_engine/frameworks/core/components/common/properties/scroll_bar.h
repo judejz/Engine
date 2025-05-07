@@ -43,7 +43,8 @@ public:
     ScrollBar() = default;
     explicit ScrollBar(
         DisplayMode displayMode, ShapeMode shapeMode = ShapeMode::RECT, PositionMode positionMode = PositionMode::RIGHT)
-        : displayMode_(displayMode), shapeMode_(shapeMode), positionMode_(positionMode) {}
+        : displayMode_(displayMode), shapeMode_(shapeMode), positionMode_(positionMode)
+    {}
     ~ScrollBar() override = default;
 
     bool InBarRegion(const Point& point) const;
@@ -260,7 +261,7 @@ public:
 
     bool IsPressed() const
     {
-        return barController_ ?  barController_->IsPressed() : false;
+        return barController_ ? barController_->IsPressed() : false;
     }
 
     void SetIsHover(bool isInBarRegion) const
@@ -285,9 +286,9 @@ private:
     Rect touchRegion_;
     Rect barRect_;
     Rect activeRect_;
-    Dimension minHeight_; // this is min static height
+    Dimension minHeight_;        // this is min static height
     Dimension minDynamicHeight_; // this is min dynamic height when on the top or bottom
-    Dimension reservedHeight_; // this is reservedHeight on the bottom
+    Dimension reservedHeight_;   // this is reservedHeight on the bottom
     Dimension inactiveWidth_;
     Dimension activeWidth_;
     Dimension normalWidth_;

@@ -19,60 +19,64 @@
 namespace panda::ecmascript::kungfu {
 class ICStubBuilder : public StubBuilder {
 public:
-    explicit ICStubBuilder(StubBuilder *parent)
-        : StubBuilder(parent) {}
-    ~ICStubBuilder() override = default;
-    NO_MOVE_SEMANTIC(ICStubBuilder);
-    NO_COPY_SEMANTIC(ICStubBuilder);
-    void GenerateCircuit() override {}
+  explicit ICStubBuilder(StubBuilder *parent) : StubBuilder(parent) {}
+  ~ICStubBuilder() override = default;
+  NO_MOVE_SEMANTIC(ICStubBuilder);
+  NO_COPY_SEMANTIC(ICStubBuilder);
+  void GenerateCircuit() override {}
 
-    void SetParameters(GateRef glue, GateRef receiver, GateRef profileTypeInfo,
-        GateRef value, GateRef slotId, ProfileOperation callback = ProfileOperation())
-    {
-        glue_ = glue;
-        receiver_ = receiver;
-        profileTypeInfo_ = profileTypeInfo;
-        value_ = value;
-        slotId_ = slotId;
-        callback_ = callback;
-    }
+  void SetParameters(GateRef glue, GateRef receiver, GateRef profileTypeInfo,
+                     GateRef value, GateRef slotId,
+                     ProfileOperation callback = ProfileOperation()) {
+    glue_ = glue;
+    receiver_ = receiver;
+    profileTypeInfo_ = profileTypeInfo;
+    value_ = value;
+    slotId_ = slotId;
+    callback_ = callback;
+  }
 
-    void SetParameters(GateRef glue, GateRef receiver, GateRef profileTypeInfo,
-        GateRef value, GateRef slotId, GateRef propKey, ProfileOperation callback = ProfileOperation())
-    {
-        SetParameters(glue, receiver, profileTypeInfo, value, slotId, callback);
-        propKey_ = propKey;
-    }
+  void SetParameters(GateRef glue, GateRef receiver, GateRef profileTypeInfo,
+                     GateRef value, GateRef slotId, GateRef propKey,
+                     ProfileOperation callback = ProfileOperation()) {
+    SetParameters(glue, receiver, profileTypeInfo, value, slotId, callback);
+    propKey_ = propKey;
+  }
 
-    void LoadICByName(Variable* result, Label* tryFastPath, Label *slowPath, Label *success,
-        ProfileOperation callback);
-    void StoreICByName(Variable* result, Label* tryFastPath, Label *slowPath, Label *success);
-    void LoadICByValue(Variable* result, Label* tryFastPath, Label *slowPath, Label *success,
-        ProfileOperation callback);
-    void StoreICByValue(Variable* result, Label* tryFastPath, Label *slowPath, Label *success);
-    void TryLoadGlobalICByName(Variable* result, Label* tryFastPath, Label *slowPath, Label *success);
-    void TryStoreGlobalICByName(Variable* result, Label* tryFastPath, Label *slowPath, Label *success);
+  void LoadICByName(Variable *result, Label *tryFastPath, Label *slowPath,
+                    Label *success, ProfileOperation callback);
+  void StoreICByName(Variable *result, Label *tryFastPath, Label *slowPath,
+                     Label *success);
+  void LoadICByValue(Variable *result, Label *tryFastPath, Label *slowPath,
+                     Label *success, ProfileOperation callback);
+  void StoreICByValue(Variable *result, Label *tryFastPath, Label *slowPath,
+                      Label *success);
+  void TryLoadGlobalICByName(Variable *result, Label *tryFastPath,
+                             Label *slowPath, Label *success);
+  void TryStoreGlobalICByName(Variable *result, Label *tryFastPath,
+                              Label *slowPath, Label *success);
+
 private:
-    void NamedICAccessor(Variable* cachedHandler, Label *tryICHandler);
-    void ValuedICAccessor(Variable* cachedHandler, Label *tryICHandler, Label* tryElementIC);
-    void SetLabels(Label* tryFastPath, Label *slowPath, Label *success)
-    {
-        tryFastPath_ = tryFastPath;
-        slowPath_ = slowPath;
-        success_ = success;
-    }
+  void NamedICAccessor(Variable *cachedHandler, Label *tryICHandler);
+  void ValuedICAccessor(Variable *cachedHandler, Label *tryICHandler,
+                        Label *tryElementIC);
+  void SetLabels(Label *tryFastPath, Label *slowPath, Label *success) {
+    tryFastPath_ = tryFastPath;
+    slowPath_ = slowPath;
+    success_ = success;
+  }
 
-    GateRef glue_ {Circuit::NullGate()};
-    GateRef receiver_ {0};
-    GateRef profileTypeInfo_ {0};
-    GateRef value_ {0};
-    GateRef slotId_ {0};
-    GateRef propKey_ {0};
-    ProfileOperation callback_;
+  GateRef glue_{Circuit::NullGate()};
+  GateRef receiver_{0};
+  GateRef profileTypeInfo_{0};
+  GateRef value_{0};
+  GateRef slotId_{0};
+  GateRef propKey_{0};
+  ProfileOperation callback_;
 
-    Label *tryFastPath_ {nullptr};
-    Label *slowPath_ {nullptr};
-    Label *success_ {nullptr};
+  Label *tryFastPath_{nullptr};
+  Label *slowPath_{nullptr};
+  Label *success_{nullptr};
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_IC_STUB_BUILDER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_IC_STUB_BUILDER_H

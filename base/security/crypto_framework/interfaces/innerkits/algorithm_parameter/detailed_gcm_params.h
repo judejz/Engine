@@ -16,17 +16,17 @@
 #ifndef HCF_DETAILED_GCM_PARAMS_H
 #define HCF_DETAILED_GCM_PARAMS_H
 
-#include <stdint.h>
 #include "algorithm_parameter.h"
 #include "blob.h"
+#include <stdint.h>
 
 typedef struct HcfGcmParamsSpec HcfGcmParamsSpec;
 
 struct HcfGcmParamsSpec {
-    HcfParamsSpec base;
-    HcfBlob iv;
-    HcfBlob aad;
-    HcfBlob tag;
+  HcfParamsSpec base;
+  HcfBlob iv;
+  HcfBlob aad;
+  HcfBlob tag;
 };
 
 #endif // HCF_DETAILED_GCM_PARAMS_H

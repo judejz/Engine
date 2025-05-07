@@ -15,24 +15,24 @@
 #ifndef ABS_IMAGE_DETECT_H
 #define ABS_IMAGE_DETECT_H
 
-#include <vector>
-#include <string>
 #include "plugin_service.h"
+#include <string>
+#include <vector>
 
 namespace OHOS {
 namespace PluginExample {
 class AbsImageDetector {
 public:
-    virtual bool Prepare() = 0;
-    virtual std::string Process() = 0;
-    virtual ~AbsImageDetector() {}
+  virtual bool Prepare() = 0;
+  virtual std::string Process() = 0;
+  virtual ~AbsImageDetector() {}
 
-    // define multiple subservices for this interface
-    static constexpr uint16_t SERVICE_LABEL = 0;
-    static constexpr uint16_t SERVICE_LANDMARK = 1;
-    static constexpr uint16_t SERVICE_FACE = 2;
-    static constexpr uint16_t SERVICE_TEXT = 3;
-    static constexpr uint16_t SERVICE_FLOWER = 4;
+  // define multiple subservices for this interface
+  static constexpr uint16_t SERVICE_LABEL = 0;
+  static constexpr uint16_t SERVICE_LANDMARK = 1;
+  static constexpr uint16_t SERVICE_FACE = 2;
+  static constexpr uint16_t SERVICE_TEXT = 3;
+  static constexpr uint16_t SERVICE_FLOWER = 4;
 };
 } // namespace PluginExample
 } // namespace OHOS

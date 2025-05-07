@@ -15,9 +15,9 @@
 #include <gtest/gtest.h>
 #include <string>
 
+#include "distributed_rdb_tools.h"
 #include "relational_store_delegate.h"
 #include "relational_store_manager.h"
-#include "distributed_rdb_tools.h"
 
 using namespace std;
 using namespace testing;
@@ -40,42 +40,41 @@ RelatetionalStoreDelegate *g_delegate1 = nullptr;
 
 class DistributedRDBExceptionTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
+
 private:
 };
 
-void DistributedRDBExceptionTest::SetUpTestCase(void)
-{
-    bool init1 = DistributedRdbTools::InitSqlite3Store(gdb, g_rdbParameter1);
-    ASSERT_EQ(init1, true);
-    bool init2 = DistributedRdbTools::InitTableDataAndTrigger(gdb);
-    ASSERT_EQ(init2, true);
-    g_manager = new (std::nothrow) RelatetionalStoreManager(g_rdbParameter1.appId, g_rdbParameter1.userId);
-    DBStatus status1 = DistributedRdbTools::GetOpenStoreStatus(g_manager, g_delegate, g_rdbParameter1);
-    ASSERT_EQ(status1, DBStatus::OK);
+void DistributedRDBExceptionTest::SetUpTestCase(void) {
+  bool init1 = DistributedRdbTools::InitSqlite3Store(gdb, g_rdbParameter1);
+  ASSERT_EQ(init1, true);
+  bool init2 = DistributedRdbTools::InitTableDataAndTrigger(gdb);
+  ASSERT_EQ(init2, true);
+  g_manager = new (std::nothrow)
+      RelatetionalStoreManager(g_rdbParameter1.appId, g_rdbParameter1.userId);
+  DBStatus status1 = DistributedRdbTools::GetOpenStoreStatus(
+      g_manager, g_delegate, g_rdbParameter1);
+  ASSERT_EQ(status1, DBStatus::OK);
 }
 
-void DistributedRDBExceptionTest::TearDownTestCase(void)
-{
-    CloseSqlite3Store(gdb);
+void DistributedRDBExceptionTest::TearDownTestCase(void) {
+  CloseSqlite3Store(gdb);
 }
 
-void DistributedRDBExceptionTest::SetUp(void)
-{
-    UnitTest *test = UnitTest::GetInstance();
-    ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
-    ASSERT_NE(testinfo, nullptr);
-    string testCaseName = string(testinfo->name());
-    MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
+void DistributedRDBExceptionTest::SetUp(void) {
+  UnitTest *test = UnitTest::GetInstance();
+  ASSERT_NE(test, nullptr);
+  const TestInfo *testinfo = test->current_test_info();
+  ASSERT_NE(testinfo, nullptr);
+  string testCaseName = string(testinfo->name());
+  MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
 }
 
-void DistributedRDBExceptionTest::TearDown(void)
-{
-    MST_LOG("TearDownTestCase after case.");
+void DistributedRDBExceptionTest::TearDown(void) {
+  MST_LOG("TearDownTestCase after case.");
 }
 
 /**
@@ -85,10 +84,10 @@ void DistributedRDBExceptionTest::TearDown(void)
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, dbPathException001, TestSize.Level4)
-{
-    DBStatus status = DistributedRdbTools::GetOpenStoreStatus(g_manager, g_delegate1, g_rdbParameter6);
-    ASSERT_EQ(status, DBStatus::INVALID_ARGS);
+HWTEST_F(DistributedRDBExceptionTest, dbPathException001, TestSize.Level4) {
+  DBStatus status = DistributedRdbTools::GetOpenStoreStatus(
+      g_manager, g_delegate1, g_rdbParameter6);
+  ASSERT_EQ(status, DBStatus::INVALID_ARGS);
 }
 
 /**
@@ -98,18 +97,20 @@ HWTEST_F(DistributedRDBExceptionTest, dbPathException001, TestSize.Level4)
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, dbPathException002, TestSize.Level4)
-{
-    sqlite3 *db = nullptr;
-    bool init1 = DistributedRdbTools::InitSqlite3Store(db, g_rdbParameter7);
-    ASSERT_EQ(init1, true);
-    bool bpermission = DBStributedDB::OS::SetFilePermissions(g_rdbParameter7.path, S_IWUSR | S_IXUSR);
-    ASSERT_EQ(bpermission, true);
-    DBStatus status = DistributedRdbTools::GetOpenStoreStatus(g_manager, g_delegate1, g_rdbParameter7);
-    ASSERT_EQ(status, DBStatus::INVALID_ARGS);
-    bpermission = DBStributedDB::OS::SetFilePermissions(g_rdbParameter7.path, S_IWUSR | S_IREAD | S_IXUSR);
-    ASSERT_EQ(bpermission, true);
-    CloseSqlite3Store(db);
+HWTEST_F(DistributedRDBExceptionTest, dbPathException002, TestSize.Level4) {
+  sqlite3 *db = nullptr;
+  bool init1 = DistributedRdbTools::InitSqlite3Store(db, g_rdbParameter7);
+  ASSERT_EQ(init1, true);
+  bool bpermission = DBStributedDB::OS::SetFilePermissions(g_rdbParameter7.path,
+                                                           S_IWUSR | S_IXUSR);
+  ASSERT_EQ(bpermission, true);
+  DBStatus status = DistributedRdbTools::GetOpenStoreStatus(
+      g_manager, g_delegate1, g_rdbParameter7);
+  ASSERT_EQ(status, DBStatus::INVALID_ARGS);
+  bpermission = DBStributedDB::OS::SetFilePermissions(
+      g_rdbParameter7.path, S_IWUSR | S_IREAD | S_IXUSR);
+  ASSERT_EQ(bpermission, true);
+  CloseSqlite3Store(db);
 }
 
 /**
@@ -119,18 +120,20 @@ HWTEST_F(DistributedRDBExceptionTest, dbPathException002, TestSize.Level4)
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, dbPathException003, TestSize.Level4)
-{
-    sqlite3 *db = nullptr;
-    bool init1 = DistributedRdbTools::InitSqlite3Store(db, g_rdbParameter8);
-    ASSERT_EQ(init1, true);
-    bool bpermission = DBStributedDB::OS::SetFilePermissions(g_rdbParameter8.path, S_IREAD  | S_IXUSR);
-    ASSERT_EQ(bpermission, true);
-    DBStatus status = DistributedRdbTools::GetOpenStoreStatus(g_manager, g_delegate1, g_rdbParameter8);
-    ASSERT_EQ(status, DBStatus::INVALID_ARGS);
-    bpermission = DBStributedDB::OS::SetFilePermissions(g_rdbParameter8.path, S_IWUSR | S_IREAD | S_IXUSR);
-    ASSERT_EQ(bpermission, true);
-    CloseSqlite3Store(db);
+HWTEST_F(DistributedRDBExceptionTest, dbPathException003, TestSize.Level4) {
+  sqlite3 *db = nullptr;
+  bool init1 = DistributedRdbTools::InitSqlite3Store(db, g_rdbParameter8);
+  ASSERT_EQ(init1, true);
+  bool bpermission = DBStributedDB::OS::SetFilePermissions(g_rdbParameter8.path,
+                                                           S_IREAD | S_IXUSR);
+  ASSERT_EQ(bpermission, true);
+  DBStatus status = DistributedRdbTools::GetOpenStoreStatus(
+      g_manager, g_delegate1, g_rdbParameter8);
+  ASSERT_EQ(status, DBStatus::INVALID_ARGS);
+  bpermission = DBStributedDB::OS::SetFilePermissions(
+      g_rdbParameter8.path, S_IWUSR | S_IREAD | S_IXUSR);
+  ASSERT_EQ(bpermission, true);
+  CloseSqlite3Store(db);
 }
 
 /**
@@ -140,10 +143,10 @@ HWTEST_F(DistributedRDBExceptionTest, dbPathException003, TestSize.Level4)
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, storeIdException001, TestSize.Level4)
-{
-    DBStatus status = DistributedRdbTools::GetOpenStoreStatus(g_manager, g_delegate1, g_rdbParameter2);
-    ASSERT_EQ(status, DBStatus::INVALID_ARGS);
+HWTEST_F(DistributedRDBExceptionTest, storeIdException001, TestSize.Level4) {
+  DBStatus status = DistributedRdbTools::GetOpenStoreStatus(
+      g_manager, g_delegate1, g_rdbParameter2);
+  ASSERT_EQ(status, DBStatus::INVALID_ARGS);
 }
 
 /**
@@ -153,10 +156,10 @@ HWTEST_F(DistributedRDBExceptionTest, storeIdException001, TestSize.Level4)
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, storeIdException002, TestSize.Level4)
-{
-    DBStatus status = DistributedRdbTools::GetOpenStoreStatus(g_manager, g_delegate1, g_rdbParameter5);
-    ASSERT_EQ(status, DBStatus::INVALID_ARGS);
+HWTEST_F(DistributedRDBExceptionTest, storeIdException002, TestSize.Level4) {
+  DBStatus status = DistributedRdbTools::GetOpenStoreStatus(
+      g_manager, g_delegate1, g_rdbParameter5);
+  ASSERT_EQ(status, DBStatus::INVALID_ARGS);
 }
 
 /**
@@ -166,10 +169,10 @@ HWTEST_F(DistributedRDBExceptionTest, storeIdException002, TestSize.Level4)
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, storeIdException003, TestSize.Level4)
-{
-    DBStatus status = DistributedRdbTools::GetOpenStoreStatus(g_manager, g_delegate1, g_rdbParameter3);
-    ASSERT_EQ(status, DBStatus::INVALID_ARGS);
+HWTEST_F(DistributedRDBExceptionTest, storeIdException003, TestSize.Level4) {
+  DBStatus status = DistributedRdbTools::GetOpenStoreStatus(
+      g_manager, g_delegate1, g_rdbParameter3);
+  ASSERT_EQ(status, DBStatus::INVALID_ARGS);
 }
 
 /**
@@ -179,24 +182,26 @@ HWTEST_F(DistributedRDBExceptionTest, storeIdException003, TestSize.Level4)
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, dbModeException001, TestSize.Level4)
-{
-    sqlite3 *db = nullptr;
-    bool init1 = DistributedRdbTools::InitSqlite3Store(db, g_rdbParameter4);
-    ASSERT_EQ(init1, true);
-    bool res1 = DistributedRdbTools::Sqlite3ExecOpration(db, SQL_JOURNAL_MODE);
-    ASSERT_EQ(res1, true);
-    DBStatus status1 = DistributedRdbTools::GetOpenStoreStatus(g_manager, g_delegate1, g_rdbParameter4);
-    ASSERT_EQ(status1, DBStatus::NOT_SUPPORT);
-    CloseSqlite3Store(db);
+HWTEST_F(DistributedRDBExceptionTest, dbModeException001, TestSize.Level4) {
+  sqlite3 *db = nullptr;
+  bool init1 = DistributedRdbTools::InitSqlite3Store(db, g_rdbParameter4);
+  ASSERT_EQ(init1, true);
+  bool res1 = DistributedRdbTools::Sqlite3ExecOpration(db, SQL_JOURNAL_MODE);
+  ASSERT_EQ(res1, true);
+  DBStatus status1 = DistributedRdbTools::GetOpenStoreStatus(
+      g_manager, g_delegate1, g_rdbParameter4);
+  ASSERT_EQ(status1, DBStatus::NOT_SUPPORT);
+  CloseSqlite3Store(db);
 
-    bool init2 = DistributedRdbTools::InitSqlite3Store(db, g_rdbParameter9);
-    ASSERT_EQ(init2, true);
-    bool res2 = DistributedRdbTools::Sqlite3ExecOpration(db, SQL_SYNCHRONOUS_MODE);
-    ASSERT_EQ(res2, true);
-    DBStatus status2 = DistributedRdbTools::GetOpenStoreStatus(g_manager, g_delegate1, g_rdbParameter4);
-    ASSERT_EQ(status2, DBStatus::NOT_SUPPORT);
-    CloseSqlite3Store(db);
+  bool init2 = DistributedRdbTools::InitSqlite3Store(db, g_rdbParameter9);
+  ASSERT_EQ(init2, true);
+  bool res2 =
+      DistributedRdbTools::Sqlite3ExecOpration(db, SQL_SYNCHRONOUS_MODE);
+  ASSERT_EQ(res2, true);
+  DBStatus status2 = DistributedRdbTools::GetOpenStoreStatus(
+      g_manager, g_delegate1, g_rdbParameter4);
+  ASSERT_EQ(status2, DBStatus::NOT_SUPPORT);
+  CloseSqlite3Store(db);
 }
 
 /**
@@ -206,23 +211,24 @@ HWTEST_F(DistributedRDBExceptionTest, dbModeException001, TestSize.Level4)
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, tableException001, TestSize.Level4)
-{
-    DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(g_delegate, NON_EXISTENT_TABLE);
-    ASSERT_EQ(status2, DBStatus::INVALID_ARGS);
+HWTEST_F(DistributedRDBExceptionTest, tableException001, TestSize.Level4) {
+  DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(
+      g_delegate, NON_EXISTENT_TABLE);
+  ASSERT_EQ(status2, DBStatus::INVALID_ARGS);
 }
 
 /**
  * @tc.name:  tableException002
- * @tc.desc: db create natrualbase_rdb_A relatinalTable, createDistributedTable failed.
+ * @tc.desc: db create natrualbase_rdb_A relatinalTable, createDistributedTable
+ * failed.
  * @tc.type: FUNC
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, tableException002, TestSize.Level4)
-{
-    DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(g_delegate, KEYWORD_START_TABLE);
-    ASSERT_EQ(status2, DBStatus::INVALID_ARGS);
+HWTEST_F(DistributedRDBExceptionTest, tableException002, TestSize.Level4) {
+  DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(
+      g_delegate, KEYWORD_START_TABLE);
+  ASSERT_EQ(status2, DBStatus::INVALID_ARGS);
 }
 
 /**
@@ -232,25 +238,26 @@ HWTEST_F(DistributedRDBExceptionTest, tableException002, TestSize.Level4)
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, tableException003, TestSize.Level4)
-{
-    DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(g_delegate, NORMAL_TABLE);
-    ASSERT_EQ(status2, DBStatus::NOT_SUPPORT);
+HWTEST_F(DistributedRDBExceptionTest, tableException003, TestSize.Level4) {
+  DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(
+      g_delegate, NORMAL_TABLE);
+  ASSERT_EQ(status2, DBStatus::NOT_SUPPORT);
 }
 
 /**
  * @tc.name:  tableMulCreate001
- * @tc.desc: db create RDB_1 RelatinalTable, multiple createDistributedTable successful.
+ * @tc.desc: db create RDB_1 RelatinalTable, multiple createDistributedTable
+ * successful.
  * @tc.type: FUNC
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, tableMulCreate001, TestSize.Level4)
-{
-    for (int i = 1; i <= 5; i++) {
-        DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(g_delegate, gtableNameList[0]);
-        ASSERT_EQ(status2, DBStatus::OK);
-    }
+HWTEST_F(DistributedRDBExceptionTest, tableMulCreate001, TestSize.Level4) {
+  for (int i = 1; i <= 5; i++) {
+    DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(
+        g_delegate, gtableNameList[0]);
+    ASSERT_EQ(status2, DBStatus::OK);
+  }
 }
 
 /**
@@ -261,16 +268,16 @@ HWTEST_F(DistributedRDBExceptionTest, tableMulCreate001, TestSize.Level4)
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, mulTableCreate001, TestSize.Level4)
-{
-    for (auto tableName: gtableNameList) {
-        DBStatus status = DistributedRdbTools::GetCreateDistributedTableStatus(g_delegate, tableName);
-        if (tableName == gtableNameList[32]) {
-            ASSERT_EQ(status, DBStatus::NOT_SUPPORT);
-        } else {
-            ASSERT_EQ(status, DBStatus::OK);
-        }
+HWTEST_F(DistributedRDBExceptionTest, mulTableCreate001, TestSize.Level4) {
+  for (auto tableName : gtableNameList) {
+    DBStatus status = DistributedRdbTools::GetCreateDistributedTableStatus(
+        g_delegate, tableName);
+    if (tableName == gtableNameList[32]) {
+      ASSERT_EQ(status, DBStatus::NOT_SUPPORT);
+    } else {
+      ASSERT_EQ(status, DBStatus::OK);
     }
+  }
 }
 
 /**
@@ -282,42 +289,46 @@ HWTEST_F(DistributedRDBExceptionTest, mulTableCreate001, TestSize.Level4)
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, mulTableCreate002, TestSize.Level4)
-{
-    RelatetionalStoreDelegate *delegateA = nullptr;
-    RelatetionalStoreDelegate *delegateB = nullptr;
-    DBStatus status = DistributedRdbTools::GetOpenStoreStatus(g_manager, delegateA, g_rdbParameter1);
-    ASSERT_EQ(status, DBStatus::OK);
-    status = DistributedRdbTools::GetOpenStoreStatus(g_manager, delegateB, g_rdbParameter1);
-    ASSERT_EQ(status, DBStatus::OK);
-    for (int index = 0; index < gtableNameList.size(); index++) {
-        if (index < 20) {
-            status = DistributedRdbTools::GetCreateDistributedTableStatus(delegateA, gtableNameList[index]);
-            ASSERT_EQ(status, DBStatus::OK);
-        } else if (index >= 20 && index < 32) {
-            status = DistributedRdbTools::GetCreateDistributedTableStatus(delegateB, gtableNameList[index]);
-            ASSERT_EQ(status, DBStatus::OK);
-        } else {
-            ASSERT_EQ(status, DBStatus::NOT_SUPPORT);
-        }
+HWTEST_F(DistributedRDBExceptionTest, mulTableCreate002, TestSize.Level4) {
+  RelatetionalStoreDelegate *delegateA = nullptr;
+  RelatetionalStoreDelegate *delegateB = nullptr;
+  DBStatus status = DistributedRdbTools::GetOpenStoreStatus(
+      g_manager, delegateA, g_rdbParameter1);
+  ASSERT_EQ(status, DBStatus::OK);
+  status = DistributedRdbTools::GetOpenStoreStatus(g_manager, delegateB,
+                                                   g_rdbParameter1);
+  ASSERT_EQ(status, DBStatus::OK);
+  for (int index = 0; index < gtableNameList.size(); index++) {
+    if (index < 20) {
+      status = DistributedRdbTools::GetCreateDistributedTableStatus(
+          delegateA, gtableNameList[index]);
+      ASSERT_EQ(status, DBStatus::OK);
+    } else if (index >= 20 && index < 32) {
+      status = DistributedRdbTools::GetCreateDistributedTableStatus(
+          delegateB, gtableNameList[index]);
+      ASSERT_EQ(status, DBStatus::OK);
+    } else {
+      ASSERT_EQ(status, DBStatus::NOT_SUPPORT);
     }
+  }
 }
 
 /**
  * @tc.name:  relatinalTable001
- * @tc.desc: db has RDB_1 relatinalTable, then alter RDB_1 and createDistributedTable failed.
+ * @tc.desc: db has RDB_1 relatinalTable, then alter RDB_1 and
+ * createDistributedTable failed.
  * @tc.type: FUNC
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, relatinalTable001, TestSize.Level4)
-{
-    bool result = DistributedRdbTools::AlterTableAttributes(gdb);
-    ASSERT_EQ(result, true);
-    for (int i = 0; i < 4; i++) {
-        DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(g_delegate, gtableNameList[i]);
-        ASSERT_EQ(status2, DBStatus::OK);
-    }
+HWTEST_F(DistributedRDBExceptionTest, relatinalTable001, TestSize.Level4) {
+  bool result = DistributedRdbTools::AlterTableAttributes(gdb);
+  ASSERT_EQ(result, true);
+  for (int i = 0; i < 4; i++) {
+    DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(
+        g_delegate, gtableNameList[i]);
+    ASSERT_EQ(status2, DBStatus::OK);
+  }
 }
 
 /**
@@ -327,26 +338,29 @@ HWTEST_F(DistributedRDBExceptionTest, relatinalTable001, TestSize.Level4)
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, constraintTable001, TestSize.Level4)
-{
-    DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(g_delegate, CONSTRAINT_TABLE);
-    ASSERT_EQ(status2, DBStatus::OK);
+HWTEST_F(DistributedRDBExceptionTest, constraintTable001, TestSize.Level4) {
+  DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(
+      g_delegate, CONSTRAINT_TABLE);
+  ASSERT_EQ(status2, DBStatus::OK);
 }
 
 /**
  * @tc.name:  constraintTable001
- * @tc.desc: db has relatinalTable RDB_5, then add data in local RDB_5 and createDistributedTable successful.
+ * @tc.desc: db has relatinalTable RDB_5, then add data in local RDB_5 and
+ * createDistributedTable successful.
  * @tc.type: FUNC
  * @tc.require: SR000DORPP
  * @tc.author: xuhongkang
  */
-HWTEST_F(DistributedRDBExceptionTest, constraintTable001, TestSize.Level4)
-{
-    DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(g_delegate, gtableNameList[4]);
-    ASSERT_EQ(status2, DBStatus::OK);
-    bool res1 = DistributedRdbTools::Sqlite3ExecOpration(db, SQL_INSERT_RDB5_TABLE);
-    ASSERT_EQ(res1, true);
-    DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(g_delegate, gtableNameList[4]);
-    ASSERT_EQ(status2, DBStatus::OK);
+HWTEST_F(DistributedRDBExceptionTest, constraintTable001, TestSize.Level4) {
+  DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(
+      g_delegate, gtableNameList[4]);
+  ASSERT_EQ(status2, DBStatus::OK);
+  bool res1 =
+      DistributedRdbTools::Sqlite3ExecOpration(db, SQL_INSERT_RDB5_TABLE);
+  ASSERT_EQ(res1, true);
+  DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(
+      g_delegate, gtableNameList[4]);
+  ASSERT_EQ(status2, DBStatus::OK);
 }
-}
+} // namespace DistributedRelatinalDBExceptionOperation

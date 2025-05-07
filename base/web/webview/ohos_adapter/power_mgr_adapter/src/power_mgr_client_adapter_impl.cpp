@@ -19,11 +19,9 @@ using namespace OHOS::PowerMgr;
 using namespace OHOS::NWeb;
 
 namespace {
-OHOS::PowerMgr::RunningLockType ConvertRunningLockType(
-    RunningLockAdapterType type)
+OHOS::PowerMgr::RunningLockType ConvertRunningLockType(RunningLockAdapterType type)
 {
-    OHOS::PowerMgr::RunningLockType rawType =
-        OHOS::PowerMgr::RunningLockType::RUNNINGLOCK_BUTT;
+    OHOS::PowerMgr::RunningLockType rawType = OHOS::PowerMgr::RunningLockType::RUNNINGLOCK_BUTT;
     switch (type) {
         case RunningLockAdapterType::SCREEN:
             rawType = OHOS::PowerMgr::RunningLockType::RUNNINGLOCK_SCREEN;
@@ -39,12 +37,10 @@ OHOS::PowerMgr::RunningLockType ConvertRunningLockType(
     }
     return rawType;
 }
-}
+} // namespace
 
 namespace OHOS::NWeb {
-RunningLockAdapterImpl::RunningLockAdapterImpl(
-    std::shared_ptr<OHOS::PowerMgr::RunningLock> lock)
-    : lock_(lock) {}
+RunningLockAdapterImpl::RunningLockAdapterImpl(std::shared_ptr<OHOS::PowerMgr::RunningLock> lock) : lock_(lock) {}
 
 bool RunningLockAdapterImpl::IsUsed()
 {
@@ -74,8 +70,7 @@ std::shared_ptr<RunningLockAdapter> PowerMgrClientAdapterImpl::CreateRunningLock
     const std::string& name, RunningLockAdapterType type)
 {
     RunningLockType rawType = ConvertRunningLockType(type);
-    std::shared_ptr<RunningLock> lock = PowerMgrClient::GetInstance().CreateRunningLock(
-        name, rawType);
+    std::shared_ptr<RunningLock> lock = PowerMgrClient::GetInstance().CreateRunningLock(name, rawType);
     return std::make_shared<RunningLockAdapterImpl>(lock);
 }
-}
+} // namespace OHOS::NWeb

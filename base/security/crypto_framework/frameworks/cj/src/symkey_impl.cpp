@@ -13,30 +13,28 @@
  * limitations under the License.
  */
 #include "symkey_impl.h"
-#include "result.h"
 #include "log.h"
+#include "result.h"
 
 namespace OHOS {
-    namespace CryptoFramework {
-        SymKeyImpl::SymKeyImpl(HcfSymKey *symKey) : KeyImpl(reinterpret_cast<HcfKey *>(symKey)) {}
+namespace CryptoFramework {
+SymKeyImpl::SymKeyImpl(HcfSymKey *symKey)
+    : KeyImpl(reinterpret_cast<HcfKey *>(symKey)) {}
 
-        SymKeyImpl::~SymKeyImpl()
-        {
-            HcfObjDestroy(this->hcfKey_);
-            this->hcfKey_ = nullptr;
-        }
-
-        HcfSymKey *SymKeyImpl::GetSymKey() const
-        {
-            return reinterpret_cast<HcfSymKey *>(KeyImpl::GetHcfKey());
-        }
-
-        void SymKeyImpl::ClearMem()
-        {
-            HcfSymKey *key = GetSymKey();
-            if (key != nullptr) {
-                key->clearMem(key);
-            }
-        }
-    }
+SymKeyImpl::~SymKeyImpl() {
+  HcfObjDestroy(this->hcfKey_);
+  this->hcfKey_ = nullptr;
 }
+
+HcfSymKey *SymKeyImpl::GetSymKey() const {
+  return reinterpret_cast<HcfSymKey *>(KeyImpl::GetHcfKey());
+}
+
+void SymKeyImpl::ClearMem() {
+  HcfSymKey *key = GetSymKey();
+  if (key != nullptr) {
+    key->clearMem(key);
+  }
+}
+} // namespace CryptoFramework
+} // namespace OHOS

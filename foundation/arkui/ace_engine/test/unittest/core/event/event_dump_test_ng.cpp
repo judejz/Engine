@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "core/common/event_dump.h"
 
 using namespace testing;
@@ -46,17 +47,13 @@ public:
         int32_t eventTreeRecordCount = 0, int32_t touchDownCount = 0, int32_t touchPointCount = 0);
 };
 
-void EventDumpTestNg::SetUp()
-{}
+void EventDumpTestNg::SetUp() {}
 
-void EventDumpTestNg::TearDown()
-{}
+void EventDumpTestNg::TearDown() {}
 
-void EventDumpTestNg::SetUpTestSuite()
-{}
+void EventDumpTestNg::SetUpTestSuite() {}
 
-void EventDumpTestNg::TearDownTestSuite()
-{}
+void EventDumpTestNg::TearDownTestSuite() {}
 
 std::shared_ptr<FrameNodeSnapshot> EventDumpTestNg::CreateFrameNodeSnapshotWithInitValue()
 {
@@ -199,8 +196,8 @@ HWTEST_F(EventDumpTestNg, EventDumpTestNg004, TestSize.Level2)
      * @tc.steps: step2. fill touch event vale to eventTree.
      * @tc.expected: list is not empty.
      */
-    FillTouchDownEventToEventTree(eventTreeRecord, event, MAX_EVENT_TREE_RECORD_CNT + 1,
-        MAX_EVENT_TREE_TOUCH_DOWN_CNT, MAX_EVENT_TREE_TOUCH_POINT_CNT + 1);
+    FillTouchDownEventToEventTree(eventTreeRecord, event, MAX_EVENT_TREE_RECORD_CNT + 1, MAX_EVENT_TREE_TOUCH_DOWN_CNT,
+        MAX_EVENT_TREE_TOUCH_POINT_CNT + 1);
     eventTreeRecord->AddTouchPoint(event);
     ASSERT_FALSE(eventTreeRecord->eventTreeList.empty());
     EXPECT_EQ(eventTreeRecord->eventTreeList.size(), MAX_EVENT_TREE_RECORD_CNT);
@@ -230,7 +227,7 @@ HWTEST_F(EventDumpTestNg, EventDumpTestNg005, TestSize.Level1)
     auto gestureSnapshot = AceType::MakeRefPtr<GestureSnapshot>();
     int32_t finger = 0;
     eventTreeRecord->AddGestureSnapshot(finger, std::move(gestureSnapshot));
-    
+
     EXPECT_FALSE(eventTreeRecord->eventTreeList.back().gestureTree.empty());
     EXPECT_FALSE(eventTreeRecord->eventTreeList.back().gestureMap.empty());
 }
@@ -255,8 +252,8 @@ HWTEST_F(EventDumpTestNg, EventDumpTestNg006, TestSize.Level2)
      * @tc.steps: step2. Invoke AddGestureSnapshot function.
      * @tc.expected: list is empty.
      */
-    FillTouchDownEventToEventTree(eventTreeRecord, event, MAX_EVENT_TREE_RECORD_CNT + 1,
-        MAX_EVENT_TREE_TOUCH_DOWN_CNT, MAX_EVENT_TREE_TOUCH_POINT_CNT + 1);
+    FillTouchDownEventToEventTree(eventTreeRecord, event, MAX_EVENT_TREE_RECORD_CNT + 1, MAX_EVENT_TREE_TOUCH_DOWN_CNT,
+        MAX_EVENT_TREE_TOUCH_POINT_CNT + 1);
 
     int32_t finger = 0;
     eventTreeRecord->AddGestureSnapshot(finger, nullptr);

@@ -20,40 +20,36 @@
 
 namespace panda::es2panda::checker {
 
-void EnumLiteralType::ToString(std::stringstream &ss) const
-{
-    ss << name_;
+void EnumLiteralType::ToString(std::stringstream &ss) const { ss << name_; }
+
+void EnumLiteralType::ToStringAsSrc(std::stringstream &ss) const {
+  ss << "typeof " << name_;
 }
 
-void EnumLiteralType::ToStringAsSrc(std::stringstream &ss) const
-{
-    ss << "typeof " << name_;
-}
+void EnumLiteralType::Identical([[maybe_unused]] TypeRelation *relation,
+                                [[maybe_unused]] Type *other) {}
 
-void EnumLiteralType::Identical([[maybe_unused]] TypeRelation *relation, [[maybe_unused]] Type *other) {}
+void EnumLiteralType::AssignmentTarget(TypeRelation *relation, Type *source) {
+  if (source->IsEnumType()) {
+    const EnumType *sourceEnumType = source->AsEnumType();
 
-void EnumLiteralType::AssignmentTarget(TypeRelation *relation, Type *source)
-{
-    if (source->IsEnumType()) {
-        const EnumType *sourceEnumType = source->AsEnumType();
-
-        if (variable_ == sourceEnumType->EnumVar()) {
-            relation->Result(true);
-        }
-    } else if (source->HasTypeFlag(TypeFlag::NUMBER_LIKE)) {
-        relation->Result(true);
+    if (variable_ == sourceEnumType->EnumVar()) {
+      relation->Result(true);
     }
+  } else if (source->HasTypeFlag(TypeFlag::NUMBER_LIKE)) {
+    relation->Result(true);
+  }
 }
 
-TypeFacts EnumLiteralType::GetTypeFacts() const
-{
-    return TypeFacts::NUMBER_FACTS;
+TypeFacts EnumLiteralType::GetTypeFacts() const {
+  return TypeFacts::NUMBER_FACTS;
 }
 
-Type *EnumLiteralType::Instantiate([[maybe_unused]] ArenaAllocator *allocator, [[maybe_unused]] TypeRelation *relation,
-                                   [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    return allocator->New<EnumLiteralType>(name_, scope_, kind_);
+Type *
+EnumLiteralType::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
+                             [[maybe_unused]] TypeRelation *relation,
+                             [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  return allocator->New<EnumLiteralType>(name_, scope_, kind_);
 }
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

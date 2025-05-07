@@ -941,7 +941,7 @@ void TextModelNG::ClearOnClick(FrameNode* frameNode)
     textPattern->SetOnClickEvent(nullptr);
 }
 
-void TextModelNG::SetOnDetectResultUpdate(FrameNode* frameNode,  std::function<void(const std::string&)>&& onResult)
+void TextModelNG::SetOnDetectResultUpdate(FrameNode* frameNode, std::function<void(const std::string&)>&& onResult)
 {
     CHECK_NULL_VOID(frameNode);
     auto textPattern = frameNode->GetPattern<TextPattern>();
@@ -983,8 +983,8 @@ Color TextModelNG::GetSelectedBackgroundColor(FrameNode* frameNode)
     auto theme = context->GetTheme<TextTheme>();
     CHECK_NULL_RETURN(theme, Color::BLACK);
     Color value = theme->GetSelectedColor();
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TextLayoutProperty, SelectedBackgroundColor, value, frameNode,
-        value);
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        TextLayoutProperty, SelectedBackgroundColor, value, frameNode, value);
     return value;
 }
 

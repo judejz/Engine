@@ -18,7 +18,7 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-TexgineRect::TexgineRect(): rect_(std::make_shared<RSRect>())
+TexgineRect::TexgineRect() : rect_(std::make_shared<RSRect>())
 {
     fBottom_ = &rect_->bottom_;
     fLeft_ = &rect_->left_;
@@ -51,10 +51,10 @@ TexgineRect TexgineRect::MakeRRect(float x, float y, float w, float h, const SkV
 {
     auto rect = std::make_shared<TexgineRect>();
     RSRect rsRect = { x, y, x + w, y + h };
-    RSPoint leftTop(skRadii[0].x(), skRadii[0].y()); // skRadii[0] is leftTop corner
-    RSPoint rightTop(skRadii[1].x(), skRadii[1].y()); // skRadii[1] is rightTop corner
+    RSPoint leftTop(skRadii[0].x(), skRadii[0].y());     // skRadii[0] is leftTop corner
+    RSPoint rightTop(skRadii[1].x(), skRadii[1].y());    // skRadii[1] is rightTop corner
     RSPoint rightBottom(skRadii[2].x(), skRadii[2].y()); // skRadii[2] is rightBottom corner
-    RSPoint leftBottom(skRadii[3].x(), skRadii[3].y()); // skRadii[3] is leftBottom corner
+    RSPoint leftBottom(skRadii[3].x(), skRadii[3].y());  // skRadii[3] is leftBottom corner
     std::vector<RSPoint> radiusXY = { leftTop, rightTop, rightBottom, leftBottom };
     rect->SetRRect(RSRoundRect { rsRect, radiusXY });
     return *rect;
@@ -70,7 +70,7 @@ std::shared_ptr<RSRoundRect> TexgineRect::GetRRect() const
     return rrect_;
 }
 
-void TexgineRect::SetRect(const RSRect &rect)
+void TexgineRect::SetRect(const RSRect& rect)
 {
     *rect_ = rect;
     fBottom_ = &rect_->bottom_;
@@ -79,7 +79,7 @@ void TexgineRect::SetRect(const RSRect &rect)
     fRight_ = &rect_->right_;
 }
 
-void TexgineRect::SetRRect(const RSRoundRect &rrect)
+void TexgineRect::SetRRect(const RSRoundRect& rrect)
 {
     rrect_ = std::make_shared<RSRoundRect>(std::move(rrect));
 }

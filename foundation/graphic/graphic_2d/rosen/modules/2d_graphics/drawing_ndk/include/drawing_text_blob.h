@@ -65,8 +65,8 @@ OH_Drawing_TextBlobBuilder* OH_Drawing_TextBlobBuilderCreate(void);
  * @since 12
  * @version 1.0
  */
-OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromText(const void* text, size_t byteLength,
-    const OH_Drawing_Font*, OH_Drawing_TextEncoding);
+OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromText(
+    const void* text, size_t byteLength, const OH_Drawing_Font*, OH_Drawing_TextEncoding);
 
 /**
  * @brief Creates an <b>OH_Drawing_TextBlob</b> object from pos text.
@@ -81,8 +81,8 @@ OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromText(const void* text, size_t 
  * @since 12
  * @version 1.0
  */
-OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromPosText(const void* text, size_t byteLength,
-    OH_Drawing_Point2D*, const OH_Drawing_Font*, OH_Drawing_TextEncoding);
+OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromPosText(
+    const void* text, size_t byteLength, OH_Drawing_Point2D*, const OH_Drawing_Font*, OH_Drawing_TextEncoding);
 
 /**
  * @brief Creates an <b>OH_Drawing_TextBlob</b> object from pos text.
@@ -95,8 +95,8 @@ OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromPosText(const void* text, size
  * @since 12
  * @version 1.0
  */
-OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromString(const char* str,
-    const OH_Drawing_Font*, OH_Drawing_TextEncoding);
+OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromString(
+    const char* str, const OH_Drawing_Font*, OH_Drawing_TextEncoding);
 
 /**
  * @brief Gets the bounds of textblob, assigned to the pointer to an <b>OH_Drawing_Rect</b> object.
@@ -149,8 +149,8 @@ typedef struct {
  * @since 11
  * @version 1.0
  */
-const OH_Drawing_RunBuffer* OH_Drawing_TextBlobBuilderAllocRunPos(OH_Drawing_TextBlobBuilder*, const OH_Drawing_Font*,
-    int32_t count, const OH_Drawing_Rect*);
+const OH_Drawing_RunBuffer* OH_Drawing_TextBlobBuilderAllocRunPos(
+    OH_Drawing_TextBlobBuilder*, const OH_Drawing_Font*, int32_t count, const OH_Drawing_Rect*);
 
 /**
  * @brief Make an <b>OH_Drawing_TextBlob</b> from <b>OH_Drawing_TextBlobBuilder</b>.

@@ -17,48 +17,49 @@
 #define ECMASCRIPT_COMPILER_LITECG_CODEGEN_H
 
 #include "ecmascript/compiler/binary_section.h"
-#include "ecmascript/compiler/codegen/maple/litecg_ir_builder.h"
 #include "ecmascript/compiler/code_generator.h"
+#include "ecmascript/compiler/codegen/maple/litecg_ir_builder.h"
 
 namespace panda::ecmascript::kungfu {
 class CompilerLog;
 
 class LiteCGAssembler : public Assembler {
 public:
-    explicit LiteCGAssembler(LMIRModule &module, CodeInfo::CodeSpaceOnDemand &codeSpaceOnDemand,
-                             const std::vector<std::string> &litecgOptions);
-    virtual ~LiteCGAssembler() = default;
-    void Run(const CompilerLog &log, bool fastCompileMode, bool isJit = false) override;
-    void CollectAnStackMap(CGStackMapInfo &stackMapInfo);
+  explicit LiteCGAssembler(LMIRModule &module,
+                           CodeInfo::CodeSpaceOnDemand &codeSpaceOnDemand,
+                           const std::vector<std::string> &litecgOptions);
+  virtual ~LiteCGAssembler() = default;
+  void Run(const CompilerLog &log, bool fastCompileMode,
+           bool isJit = false) override;
+  void CollectAnStackMap(CGStackMapInfo &stackMapInfo);
 
 private:
-    LMIRModule &lmirModule;
-    const std::vector<std::string> &litecgOptions;
+  LMIRModule &lmirModule;
+  const std::vector<std::string> &litecgOptions;
 };
 
 class LiteCGIRGeneratorImpl : public CodeGeneratorImpl {
 public:
-    LiteCGIRGeneratorImpl(LMIRModule *module, bool enableLog) : module_(module), enableLog_(enableLog) {}
-    ~LiteCGIRGeneratorImpl() override = default;
-    void GenerateCodeForStub(Circuit *circuit, const ControlFlowGraph &graph, size_t index,
-                             const CompilationConfig *cfg) override;
-    void GenerateCode(Circuit *circuit, const ControlFlowGraph &graph, const CompilationConfig *cfg,
-                      const MethodLiteral *methodLiteral, const JSPandaFile *jsPandaFile, const std::string &methodName,
-                      const FrameType frameType, bool enableOptInlining, bool enableBranchProfiling) override;
+  LiteCGIRGeneratorImpl(LMIRModule *module, bool enableLog)
+      : module_(module), enableLog_(enableLog) {}
+  ~LiteCGIRGeneratorImpl() override = default;
+  void GenerateCodeForStub(Circuit *circuit, const ControlFlowGraph &graph,
+                           size_t index, const CompilationConfig *cfg) override;
+  void GenerateCode(Circuit *circuit, const ControlFlowGraph &graph,
+                    const CompilationConfig *cfg,
+                    const MethodLiteral *methodLiteral,
+                    const JSPandaFile *jsPandaFile,
+                    const std::string &methodName, const FrameType frameType,
+                    bool enableOptInlining,
+                    bool enableBranchProfiling) override;
 
-    bool IsLogEnabled() const
-    {
-        return enableLog_;
-    }
+  bool IsLogEnabled() const { return enableLog_; }
 
-    LMIRModule *GetModule() const
-    {
-        return module_;
-    }
+  LMIRModule *GetModule() const { return module_; }
 
 private:
-    LMIRModule *module_;
-    bool enableLog_ {false};
+  LMIRModule *module_;
+  bool enableLog_{false};
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_LITECG_CODEGEN_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_LITECG_CODEGEN_H

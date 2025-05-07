@@ -19,4 +19,3 @@
 #define FUZZ_PROJECT_NAME "hashbase_fuzzer"
 
 #endif  // TESTS_FUZZTEST_HASHBASE_FUZZER_HASHBASE_FUZZER_H
-

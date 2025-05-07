@@ -37,20 +37,12 @@ double VideoCaptureRangeAdapterImpl::GetCurrent()
     return 0.0;
 }
 
-void VideoCaptureRangeAdapterImpl::SetMin(double min)
-{
-}
+void VideoCaptureRangeAdapterImpl::SetMin(double min) {}
 
-void VideoCaptureRangeAdapterImpl::SetMax(double max)
-{
-}
+void VideoCaptureRangeAdapterImpl::SetMax(double max) {}
 
-void VideoCaptureRangeAdapterImpl::SetStep(double step)
-{
-}
+void VideoCaptureRangeAdapterImpl::SetStep(double step) {}
 
-void VideoCaptureRangeAdapterImpl::SetCurrent(double current)
-{
-}
+void VideoCaptureRangeAdapterImpl::SetCurrent(double current) {}
 
 } // namespace OHOS::NWeb

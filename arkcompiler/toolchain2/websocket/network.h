@@ -19,24 +19,25 @@
 #include <string>
 
 namespace OHOS::ArkCompiler::Toolchain {
-// Receives a message of size `buffer.size()`. Clears the string buffer on error.
-bool Recv(int32_t client, std::string& buffer, int32_t flags);
+// Receives a message of size `buffer.size()`. Clears the string buffer on
+// error.
+bool Recv(int32_t client, std::string &buffer, int32_t flags);
 
-bool Recv(int32_t client, char* buf, size_t totalLen, int32_t flags);
+bool Recv(int32_t client, char *buf, size_t totalLen, int32_t flags);
 
-bool Recv(int32_t client, uint8_t* buf, size_t totalLen, int32_t flags);
+bool Recv(int32_t client, uint8_t *buf, size_t totalLen, int32_t flags);
 
-bool Send(int32_t client, const std::string& message, int32_t flags);
+bool Send(int32_t client, const std::string &message, int32_t flags);
 
-bool Send(int32_t client, const char* buf, size_t totalLen, int32_t flags);
+bool Send(int32_t client, const char *buf, size_t totalLen, int32_t flags);
 
-uint64_t NetToHostLongLong(uint8_t* buf, uint32_t len);
+uint64_t NetToHostLongLong(uint8_t *buf, uint32_t len);
 
-constexpr inline size_t GetBase64EncodingLength(size_t inputLength)
-{
-    size_t paddingOffset = 2;
-    // base64-encoding produces padded output of 4 characters for every 3 bytes input
-    return ((inputLength + paddingOffset) / 3) * 4;
+constexpr inline size_t GetBase64EncodingLength(size_t inputLength) {
+  size_t paddingOffset = 2;
+  // base64-encoding produces padded output of 4 characters for every 3 bytes
+  // input
+  return ((inputLength + paddingOffset) / 3) * 4;
 }
 } // namespace OHOS::ArkCompiler::Toolchain
 

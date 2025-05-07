@@ -19,18 +19,29 @@
 #include "hilog/log.h"
 
 namespace OHOS {
-static inline ::OHOS::HiviewDFX::HiLogLabel TEST_HEADER_HILOG_LABEL = { LOG_CORE, 0, "TEST" };
-#define WMT_CPRINTF(color, func, fmt, ...) \
-    func (TEST_HEADER_HILOG_LABEL, "\033[" #color "m" "<%{public}d>" fmt "\033[0m", __LINE__, ##__VA_ARGS__)
-#define WMTLOGI(color, fmt, ...) \
-    WMT_CPRINTF(color, HiviewDFX::HiLog::Info, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+static inline ::OHOS::HiviewDFX::HiLogLabel TEST_HEADER_HILOG_LABEL = {
+    LOG_CORE, 0, "TEST"};
+#define WMT_CPRINTF(color, func, fmt, ...)                                     \
+  func(TEST_HEADER_HILOG_LABEL,                                                \
+       "\033[" #color "m"                                                      \
+       "<%{public}d>" fmt "\033[0m",                                           \
+       __LINE__, ##__VA_ARGS__)
+#define WMTLOGI(color, fmt, ...)                                               \
+  WMT_CPRINTF(color, HiviewDFX::HiLog::Info, "%{public}s: " fmt, __func__,     \
+              ##__VA_ARGS__)
 
-#define PART(part) WMTLOGI(33, part); if (const char *strPart = part)
-#define STEP(desc) WMTLOGI(34, desc); if (const char *strDesc = desc)
+#define PART(part)                                                             \
+  WMTLOGI(33, part);                                                           \
+  if (const char *strPart = part)
+#define STEP(desc)                                                             \
+  WMTLOGI(34, desc);                                                           \
+  if (const char *strDesc = desc)
 
-#define STEP_CONDITION(condition) strPart << ": " << strDesc << " (" << condition << ")"
+#define STEP_CONDITION(condition)                                              \
+  strPart << ": " << strDesc << " (" << condition << ")"
 
-#define STEP_ASSERT_(l, r, func, opstr) ASSERT_##func(l, r) <<  STEP_CONDITION(#l " " opstr " " #r)
+#define STEP_ASSERT_(l, r, func, opstr)                                        \
+  ASSERT_##func(l, r) << STEP_CONDITION(#l " " opstr " " #r)
 
 #define STEP_ASSERT_EQ(l, r) STEP_ASSERT_(l, r, EQ, "==")
 #define STEP_ASSERT_NE(l, r) STEP_ASSERT_(l, r, NE, "!=")

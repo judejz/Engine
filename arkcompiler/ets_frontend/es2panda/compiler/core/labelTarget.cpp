@@ -20,8 +20,7 @@
 namespace panda::es2panda::compiler {
 
 LabelTarget::LabelTarget(PandaGen *pg)
-    : LabelPair(pg->AllocLabel(), pg->AllocLabel()), breakLabel_(BREAK_LABEL), continueLabel_(CONTINUE_LABEL)
-{
-}
+    : LabelPair(pg->AllocLabel(), pg->AllocLabel()), breakLabel_(BREAK_LABEL),
+      continueLabel_(CONTINUE_LABEL) {}
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler

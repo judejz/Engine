@@ -31,8 +31,8 @@ namespace Rosen {
 namespace SPText {
 class ParagraphBuilder {
 public:
-    static std::unique_ptr<ParagraphBuilder> Create(const ParagraphStyle& style,
-      std::shared_ptr<txt::FontCollection> fontCollection);
+    static std::unique_ptr<ParagraphBuilder> Create(
+        const ParagraphStyle& style, std::shared_ptr<txt::FontCollection> fontCollection);
 
     virtual ~ParagraphBuilder() = default;
 

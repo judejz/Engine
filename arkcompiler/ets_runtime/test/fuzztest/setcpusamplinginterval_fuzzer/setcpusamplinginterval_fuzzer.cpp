@@ -16,43 +16,41 @@
 #include "setcpusamplinginterval_fuzzer.h"
 
 #include "ecmascript/base/string_helper.h"
-#include "ecmascript/napi/include/jsnapi.h"
 #include "ecmascript/napi/include/dfx_jsnapi.h"
+#include "ecmascript/napi/include/jsnapi.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void SetCpuSamplingIntervalFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        int key = 0;
-        size_t maxByteLen = 4;
-        if (size > maxByteLen) {
-            size = maxByteLen;
-        }
-        if (memcpy_s(&key, maxByteLen, data, size) != EOK) {
-            std::cout << "memcpy_s failed!";
-            UNREACHABLE();
-        }
-        if (key <= 0 || key > 1024) { // 1024 : 1M in size
-            key = 1024; // 1024 : 1M in size
-        }
-        DFXJSNApi::SetCpuSamplingInterval(vm, key);
-        DFXJSNApi::StopCpuProfilerForFile(vm);
-        JSNApi::DestroyJSVM(vm);
-    }
+void SetCpuSamplingIntervalFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  int key = 0;
+  size_t maxByteLen = 4;
+  if (size > maxByteLen) {
+    size = maxByteLen;
+  }
+  if (memcpy_s(&key, maxByteLen, data, size) != EOK) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  if (key <= 0 || key > 1024) { // 1024 : 1M in size
+    key = 1024;                 // 1024 : 1M in size
+  }
+  DFXJSNApi::SetCpuSamplingInterval(vm, key);
+  DFXJSNApi::StopCpuProfilerForFile(vm);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::SetCpuSamplingIntervalFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::SetCpuSamplingIntervalFuzzTest(data, size);
+  return 0;
 }

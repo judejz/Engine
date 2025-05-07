@@ -16,17 +16,15 @@
 #include "fence_fd_test.h"
 
 #include <chrono>
-#include <sys/stat.h>
-#include <unistd.h>
-#include <thread>
-
 #include <linux/sync_file.h>
+#include <sys/stat.h>
+#include <thread>
+#include <unistd.h>
+
 #include "test_header.h"
 
 namespace OHOS {
-void FenceFdTest::SetUpTestCase()
-{
-}
+void FenceFdTest::SetUpTestCase() {}
 
 void FenceFdTest::TearDownTestCase()
 {
@@ -35,15 +33,15 @@ void FenceFdTest::TearDownTestCase()
     psurf = nullptr;
 }
 
-void FenceFdTest::OnBufferAvailable()
-{
-}
+void FenceFdTest::OnBufferAvailable() {}
 
 namespace {
 HWTEST_F(FenceFdTest, BufferQueueFenceItem, testing::ext::TestSize.Level0)
 {
-    PART("EnvConditions") {
-        STEP("surf create success.") {
+    PART("EnvConditions")
+    {
+        STEP("surf create success.")
+        {
             csurf = IConsumerSurface::Create();
             STEP_ASSERT_NE(csurf, nullptr);
             csurf->RegisterConsumerListener(this);
@@ -54,19 +52,22 @@ HWTEST_F(FenceFdTest, BufferQueueFenceItem, testing::ext::TestSize.Level0)
         }
     }
 
-    PART("CaseDescription") {
+    PART("CaseDescription")
+    {
         sptr<SurfaceBuffer> buffer = nullptr;
         int32_t releaseFence = 0;
         GSError ret = GSERROR_INTERNAL;
 
-        STEP("1. Check release fence fd") {
+        STEP("1. Check release fence fd")
+        {
             ret = psurf->RequestBuffer(buffer, releaseFence, requestConfig);
             STEP_ASSERT_EQ(ret, GSERROR_OK);
             STEP_ASSERT_EQ(releaseFence, -1);
             STEP_ASSERT_NE(buffer, nullptr);
         }
 
-        STEP("2. Check acquire fence from FlushBuffer to AcquireBuffer") {
+        STEP("2. Check acquire fence from FlushBuffer to AcquireBuffer")
+        {
             int32_t acquireFence = 1;
             ret = psurf->FlushBuffer(buffer, acquireFence, flushConfig);
             STEP_ASSERT_EQ(ret, GSERROR_OK);
@@ -77,7 +78,8 @@ HWTEST_F(FenceFdTest, BufferQueueFenceItem, testing::ext::TestSize.Level0)
             STEP_ASSERT_EQ(outAcquireFence, acquireFence);
         }
 
-        STEP("3. Check this release fence and the release fence of the next RequestBuffer") {
+        STEP("3. Check this release fence and the release fence of the next RequestBuffer")
+        {
             int32_t newReleaseFence = 2;
             ret = csurf->ReleaseBuffer(buffer, newReleaseFence);
             STEP_ASSERT_EQ(ret, GSERROR_OK);

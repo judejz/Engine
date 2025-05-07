@@ -20,35 +20,22 @@ namespace OHOS {
 namespace MediaAVCodec {
 namespace PostProcessing {
 
-static constexpr const char* STATE_NAMES[]{
-    "Disabled",
-    "Configured",
-    "Prepared",
-    "Running",
-    "Flushed",
-    "Stopped",
-    "Unknown"
-};
+static constexpr const char *STATE_NAMES[]{"Disabled", "Configured", "Prepared",
+                                           "Running",  "Flushed",    "Stopped",
+                                           "Unknown"};
 
 static constexpr size_t VALID_STATE_NUM{6};
 
-State StateMachine::Get() const
-{
-    return state_.load();
-}
+State StateMachine::Get() const { return state_.load(); }
 
-void StateMachine::Set(State state)
-{
-    state_.store(state);
-}
+void StateMachine::Set(State state) { state_.store(state); }
 
-const char* StateMachine::Name() const
-{
-    auto index = static_cast<size_t>(state_.load());
-    if (index >= VALID_STATE_NUM) {
-        index = VALID_STATE_NUM;
-    }
-    return STATE_NAMES[index];
+const char *StateMachine::Name() const {
+  auto index = static_cast<size_t>(state_.load());
+  if (index >= VALID_STATE_NUM) {
+    index = VALID_STATE_NUM;
+  }
+  return STATE_NAMES[index];
 }
 
 } // namespace PostProcessing

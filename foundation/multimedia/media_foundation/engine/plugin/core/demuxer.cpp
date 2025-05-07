@@ -19,30 +19,27 @@
 
 using namespace OHOS::Media::Plugin;
 
-Demuxer::Demuxer(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<DemuxerPlugin> plugin)
-    : Base(pkgVer, apiVer, plugin), demuxer_(std::move(plugin))
-{
+Demuxer::Demuxer(uint32_t pkgVer, uint32_t apiVer,
+                 std::shared_ptr<DemuxerPlugin> plugin)
+    : Base(pkgVer, apiVer, plugin), demuxer_(std::move(plugin)) {}
+
+Status Demuxer::SeekTo(int32_t trackId, int64_t seekTime, SeekMode mode,
+                       int64_t &realSeekTime) {
+  return demuxer_->SeekTo(trackId, seekTime, mode, realSeekTime);
 }
 
-Status Demuxer::SeekTo(int32_t trackId, int64_t seekTime, SeekMode mode, int64_t& realSeekTime)
-{
-    return demuxer_->SeekTo(trackId, seekTime, mode, realSeekTime);
+Status Demuxer::SetDataSource(const std::shared_ptr<DataSourceHelper> &source) {
+  return demuxer_->SetDataSource(
+      std::make_shared<DataSourceWrapper>(pkgVersion_, source));
 }
 
-Status Demuxer::SetDataSource(const std::shared_ptr<DataSourceHelper>& source)
-{
-    return demuxer_->SetDataSource(std::make_shared<DataSourceWrapper>(pkgVersion_, source));
+Status Demuxer::GetMediaInfo(MediaInfoHelper &mediaInfo) {
+  MediaInfo info;
+  demuxer_->GetMediaInfo(info);
+  ConvertToMediaInfoHelper(pkgVersion_, info, mediaInfo);
+  return Status::OK;
 }
 
-Status Demuxer::GetMediaInfo(MediaInfoHelper& mediaInfo)
-{
-    MediaInfo info;
-    demuxer_->GetMediaInfo(info);
-    ConvertToMediaInfoHelper(pkgVersion_, info, mediaInfo);
-    return Status::OK;
-}
-
-Status Demuxer::ReadFrame(Buffer& info, int32_t timeOutMs)
-{
-    return demuxer_->ReadFrame(info, timeOutMs);
+Status Demuxer::ReadFrame(Buffer &info, int32_t timeOutMs) {
+  return demuxer_->ReadFrame(info, timeOutMs);
 }

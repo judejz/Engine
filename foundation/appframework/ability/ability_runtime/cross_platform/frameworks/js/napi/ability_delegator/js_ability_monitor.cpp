@@ -21,14 +21,13 @@
 namespace OHOS {
 namespace AbilityDelegatorJs {
 using namespace OHOS::AbilityRuntime;
-JSAbilityMonitor::JSAbilityMonitor(const std::string &abilityName) : abilityName_(abilityName)
-{}
+JSAbilityMonitor::JSAbilityMonitor(const std::string& abilityName) : abilityName_(abilityName) {}
 
-JSAbilityMonitor::JSAbilityMonitor(const std::string &abilityName, const std::string &moduleName)
+JSAbilityMonitor::JSAbilityMonitor(const std::string& abilityName, const std::string& moduleName)
     : abilityName_(abilityName), moduleName_(moduleName)
 {}
 
-void JSAbilityMonitor::OnAbilityCreate(const std::weak_ptr<NativeReference> &abilityObj)
+void JSAbilityMonitor::OnAbilityCreate(const std::weak_ptr<NativeReference>& abilityObj)
 {
     RESMGR_HILOGI(RESMGR_TAG, "enter");
 
@@ -37,7 +36,7 @@ void JSAbilityMonitor::OnAbilityCreate(const std::weak_ptr<NativeReference> &abi
     RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void JSAbilityMonitor::OnAbilityForeground(const std::weak_ptr<NativeReference> &abilityObj)
+void JSAbilityMonitor::OnAbilityForeground(const std::weak_ptr<NativeReference>& abilityObj)
 {
     RESMGR_HILOGI(RESMGR_TAG, "enter");
 
@@ -46,7 +45,7 @@ void JSAbilityMonitor::OnAbilityForeground(const std::weak_ptr<NativeReference> 
     RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void JSAbilityMonitor::OnAbilityBackground(const std::weak_ptr<NativeReference> &abilityObj)
+void JSAbilityMonitor::OnAbilityBackground(const std::weak_ptr<NativeReference>& abilityObj)
 {
     RESMGR_HILOGI(RESMGR_TAG, "enter");
 
@@ -55,7 +54,7 @@ void JSAbilityMonitor::OnAbilityBackground(const std::weak_ptr<NativeReference> 
     RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void JSAbilityMonitor::OnAbilityDestroy(const std::weak_ptr<NativeReference> &abilityObj)
+void JSAbilityMonitor::OnAbilityDestroy(const std::weak_ptr<NativeReference>& abilityObj)
 {
     RESMGR_HILOGI(RESMGR_TAG, "enter");
 
@@ -64,7 +63,7 @@ void JSAbilityMonitor::OnAbilityDestroy(const std::weak_ptr<NativeReference> &ab
     RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void JSAbilityMonitor::OnWindowStageCreate(const std::weak_ptr<NativeReference> &abilityObj)
+void JSAbilityMonitor::OnWindowStageCreate(const std::weak_ptr<NativeReference>& abilityObj)
 {
     RESMGR_HILOGI(RESMGR_TAG, "enter");
 
@@ -73,7 +72,7 @@ void JSAbilityMonitor::OnWindowStageCreate(const std::weak_ptr<NativeReference> 
     RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void JSAbilityMonitor::OnWindowStageRestore(const std::weak_ptr<NativeReference> &abilityObj)
+void JSAbilityMonitor::OnWindowStageRestore(const std::weak_ptr<NativeReference>& abilityObj)
 {
     RESMGR_HILOGI(RESMGR_TAG, "enter");
 
@@ -82,7 +81,7 @@ void JSAbilityMonitor::OnWindowStageRestore(const std::weak_ptr<NativeReference>
     RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void JSAbilityMonitor::OnWindowStageDestroy(const std::weak_ptr<NativeReference> &abilityObj)
+void JSAbilityMonitor::OnWindowStageDestroy(const std::weak_ptr<NativeReference>& abilityObj)
 {
     RESMGR_HILOGI(RESMGR_TAG, "enter");
 
@@ -100,8 +99,8 @@ void JSAbilityMonitor::SetJsAbilityMonitor(napi_value jsAbilityMonitor)
     jsAbilityMonitor_ = std::unique_ptr<NativeReference>(reinterpret_cast<NativeReference*>(ref));
 }
 
-napi_value JSAbilityMonitor::CallLifecycleCBFunction(const std::string &functionName,
-    const std::weak_ptr<NativeReference> &abilityObj)
+napi_value JSAbilityMonitor::CallLifecycleCBFunction(
+    const std::string& functionName, const std::weak_ptr<NativeReference>& abilityObj)
 {
     if (functionName.empty()) {
         RESMGR_HILOGE(RESMGR_TAG, "Invalid function name");
@@ -136,5 +135,5 @@ napi_value JSAbilityMonitor::CallLifecycleCBFunction(const std::string &function
     napi_call_function(env_, obj, method, ArraySize(argv), argv, &callResult);
     return callResult;
 }
-}  // namespace AbilityDelegatorJs
-}  // namespace OHOS
+} // namespace AbilityDelegatorJs
+} // namespace OHOS

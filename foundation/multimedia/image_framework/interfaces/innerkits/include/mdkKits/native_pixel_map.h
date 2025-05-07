@@ -28,13 +28,14 @@ struct NativePixelMap_;
 
 namespace OHOS {
 namespace Media {
-PixelMapNapi *OH_PixelMapNative_GetPixelMapNapi(struct NativePixelMap_ *nativePixelMap);
+PixelMapNapi *
+OH_PixelMapNative_GetPixelMapNapi(struct NativePixelMap_ *nativePixelMap);
 
-std::shared_ptr<OHOS::Media::PixelMap> PixelMapNative_GetPixelMap(struct NativePixelMap_ *nativePixelMap)
-{
-    auto ptr = OH_PixelMapNative_GetPixelMapNapi(nativePixelMap);
-    return ptr == nullptr ? nullptr : ptr->GetPixelNapiInner();
+std::shared_ptr<OHOS::Media::PixelMap>
+PixelMapNative_GetPixelMap(struct NativePixelMap_ *nativePixelMap) {
+  auto ptr = OH_PixelMapNative_GetPixelMapNapi(nativePixelMap);
+  return ptr == nullptr ? nullptr : ptr->GetPixelNapiInner();
 }
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif // NATIVE_PIXEL_MAP_H

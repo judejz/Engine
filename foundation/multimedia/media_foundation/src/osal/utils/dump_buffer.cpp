@@ -13,49 +13,52 @@
  * limitations under the License.
  */
 
+#include "osal/utils/dump_buffer.h"
+#include "common/log.h"
+#include "osal/filesystem/file_system.h"
+#include "parameter.h"
 #include <cstdio>
 #include <cstring>
-#include <sstream>
 #include <dirent.h>
-#include "common/log.h"
-#include "osal/utils/dump_buffer.h"
-#include "parameter.h"
-#include "osal/filesystem/file_system.h"
+#include <sstream>
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "DumpBuffer" };
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION,
+                                               "DumpBuffer"};
 constexpr size_t DUMP_DATA_UNIT = 1; // data unit is 1 byte
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
-//std::map<std::string, FILE*> allDumpFileFds;
-void DumpAVBufferToFile(const std::string& para, const std::string& fileName, const std::shared_ptr<AVBuffer>& buffer)
-{
-    MEDIA_LOG_D("dump avbuffer to %{public}s", fileName.c_str());
-    if (buffer == nullptr || buffer->memory_ == nullptr) {
-        MEDIA_LOG_E("buffer or memory is nullptr.");
-        return;
-    }
-    FALSE_RETURN_MSG((para == "w" || para == "a") && !fileName.empty(), "para or fileName is invalid.");
-    size_t bufferSize = static_cast<size_t>(buffer->memory_->GetSize());
-    FALSE_RETURN((bufferSize != 0) && (buffer->memory_->GetAddr() != nullptr));
-    std::string mode = para + "b+";
-    std::string filePath = DUMP_FILE_DIR + fileName;
-    if (filePath == "") {
-        return;
-    }
-    FILE* dumpFile = std::fopen(filePath.c_str(), mode.c_str());
-    if (dumpFile == nullptr) {
-        MEDIA_LOG_E("dump buffer to file failed.");
-        return;
-    }
-    size_t ret =
-        fwrite(reinterpret_cast<const char*>(buffer->memory_->GetAddr()), DUMP_DATA_UNIT, bufferSize, dumpFile);
-    if (ret < 0) {
-        MEDIA_LOG_W("dump is fail.");
-    }
-    std::fclose(dumpFile);
+// std::map<std::string, FILE*> allDumpFileFds;
+void DumpAVBufferToFile(const std::string &para, const std::string &fileName,
+                        const std::shared_ptr<AVBuffer> &buffer) {
+  MEDIA_LOG_D("dump avbuffer to %{public}s", fileName.c_str());
+  if (buffer == nullptr || buffer->memory_ == nullptr) {
+    MEDIA_LOG_E("buffer or memory is nullptr.");
+    return;
+  }
+  FALSE_RETURN_MSG((para == "w" || para == "a") && !fileName.empty(),
+                   "para or fileName is invalid.");
+  size_t bufferSize = static_cast<size_t>(buffer->memory_->GetSize());
+  FALSE_RETURN((bufferSize != 0) && (buffer->memory_->GetAddr() != nullptr));
+  std::string mode = para + "b+";
+  std::string filePath = DUMP_FILE_DIR + fileName;
+  if (filePath == "") {
+    return;
+  }
+  FILE *dumpFile = std::fopen(filePath.c_str(), mode.c_str());
+  if (dumpFile == nullptr) {
+    MEDIA_LOG_E("dump buffer to file failed.");
+    return;
+  }
+  size_t ret =
+      fwrite(reinterpret_cast<const char *>(buffer->memory_->GetAddr()),
+             DUMP_DATA_UNIT, bufferSize, dumpFile);
+  if (ret < 0) {
+    MEDIA_LOG_W("dump is fail.");
+  }
+  std::fclose(dumpFile);
 }
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS

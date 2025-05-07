@@ -15,11 +15,12 @@
 
 #include "animation/rs_render_animation.h"
 
-#include "command/rs_animation_command.h"
-#include "pipeline/rs_canvas_render_node.h"
-#include "command/rs_message_processor.h"
-#include "platform/common/rs_log.h"
 #include "rs_profiler.h"
+
+#include "command/rs_animation_command.h"
+#include "command/rs_message_processor.h"
+#include "pipeline/rs_canvas_render_node.h"
+#include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -33,16 +34,15 @@ bool RSRenderAnimation::Marshalling(Parcel& parcel) const
     }
     // RSAnimationTimingProtocol
     if (!(parcel.WriteInt32(animationFraction_.GetDuration()) &&
-        parcel.WriteInt32(animationFraction_.GetStartDelay()) &&
-        parcel.WriteFloat(animationFraction_.GetSpeed()) &&
-        parcel.WriteInt32(animationFraction_.GetRepeatCount()) &&
-        parcel.WriteBool(animationFraction_.GetAutoReverse()) &&
-        parcel.WriteBool(animationFraction_.GetDirection()) &&
-        parcel.WriteInt32(static_cast<std::underlying_type<FillMode>::type>(animationFraction_.GetFillMode())) &&
-        parcel.WriteBool(animationFraction_.GetRepeatCallbackEnable()) &&
-        parcel.WriteInt32(animationFraction_.GetFrameRateRange().min_) &&
-        parcel.WriteInt32(animationFraction_.GetFrameRateRange().max_) &&
-        parcel.WriteInt32(animationFraction_.GetFrameRateRange().preferred_))) {
+            parcel.WriteInt32(animationFraction_.GetStartDelay()) && parcel.WriteFloat(animationFraction_.GetSpeed()) &&
+            parcel.WriteInt32(animationFraction_.GetRepeatCount()) &&
+            parcel.WriteBool(animationFraction_.GetAutoReverse()) &&
+            parcel.WriteBool(animationFraction_.GetDirection()) &&
+            parcel.WriteInt32(static_cast<std::underlying_type<FillMode>::type>(animationFraction_.GetFillMode())) &&
+            parcel.WriteBool(animationFraction_.GetRepeatCallbackEnable()) &&
+            parcel.WriteInt32(animationFraction_.GetFrameRateRange().min_) &&
+            parcel.WriteInt32(animationFraction_.GetFrameRateRange().max_) &&
+            parcel.WriteInt32(animationFraction_.GetFrameRateRange().preferred_))) {
         ROSEN_LOGE("RSRenderAnimation::Marshalling, write param failed");
         return false;
     }
@@ -102,7 +102,7 @@ bool RSRenderAnimation::ParseParam(Parcel& parcel)
     SetDirection(direction);
     SetFillMode(static_cast<FillMode>(fillMode));
     SetRepeatCallbackEnable(isRepeatCallbackEnable);
-    SetFrameRateRange({fpsMin, fpsMax, fpsPreferred});
+    SetFrameRateRange({ fpsMin, fpsMax, fpsPreferred });
     return true;
 }
 AnimationId RSRenderAnimation::GetAnimationId() const
@@ -266,7 +266,6 @@ void RSRenderAnimation::SetReversedAndContinue()
     Resume();
 }
 
-
 void RSRenderAnimation::SetReversed(bool isReversed)
 {
     if (!IsPaused() && !IsRunning()) {
@@ -307,8 +306,7 @@ void RSRenderAnimation::ProcessFillModeOnFinish(float endFraction)
 
 void RSRenderAnimation::ProcessOnRepeatFinish()
 {
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(targetId_, id_, REPEAT_FINISHED);
+    std::unique_ptr<RSCommand> command = std::make_unique<RSAnimationCallback>(targetId_, id_, REPEAT_FINISHED);
     RSMessageProcessor::Instance().AddUIMessage(ExtractPid(id_), command);
 }
 

@@ -47,6 +47,7 @@ public:
     {
         return GetContentElement<ScrollElement>(ScrollElement::TypeId());
     }
+
 private:
     RefPtr<RenderSingleChildScroll> GetRenderSingleChildScroll() const;
 };

@@ -16,8 +16,8 @@
 #ifndef BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_HELPER_H
 #define BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_HELPER_H
 
-#include "notification_request.h"
 #include "ans_notification.h"
+#include "notification_request.h"
 
 namespace OHOS {
 namespace Notification {
@@ -33,8 +33,8 @@ public:
      * @param asynccallbackinfo AsyncCallbackInfoPublish
      * @param callback NotificationCallback
      */
-    static void PublishNotification(const NotificationRequest &request,
-        void* asynccallbackinfo, NotificationCallback callback);
+    static void PublishNotification(
+        const NotificationRequest& request, void* asynccallbackinfo, NotificationCallback callback);
 
     /**
      * @brief Cancels a published notification matching the specified label and notificationId.
@@ -43,7 +43,7 @@ public:
      * @param notificationId Indicates the ID of the notification to cancel.
      * @return Returns cancel notification result.
      */
-    static ErrorCode CancelNotification(const std::string &label, int32_t notificationId);
+    static ErrorCode CancelNotification(const std::string& label, int32_t notificationId);
 
     /**
      * @brief Cancels all the published notifications.
@@ -77,7 +77,7 @@ public:
      */
     static void RequestEnableNotification(void* asynccallbackinfo, NotificationCallback callback);
 };
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS
 
-#endif  // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_HELPER_H
+#endif // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_HELPER_H

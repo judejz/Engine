@@ -20,7 +20,7 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 struct NET_SYMBOL_VISIBLE NetStatsInfo final : public Parcelable {
     uint32_t uid_ = 0;
     std::string iface_;
@@ -33,9 +33,9 @@ struct NET_SYMBOL_VISIBLE NetStatsInfo final : public Parcelable {
 
     inline const std::string UidData() const
     {
-        return std::to_string(uid_) + "," + ident_ + "," + iface_ + "," + std::to_string(date_) +
-               "," + std::to_string(rxBytes_) + "," + std::to_string(rxPackets_) + "," + std::to_string(txBytes_) +
-               "," + std::to_string(txPackets_);
+        return std::to_string(uid_) + "," + ident_ + "," + iface_ + "," + std::to_string(date_) + "," +
+               std::to_string(rxBytes_) + "," + std::to_string(rxPackets_) + "," + std::to_string(txBytes_) + "," +
+               std::to_string(txPackets_);
     }
 
     inline const std::string IfaceData() const

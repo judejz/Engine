@@ -17,9 +17,10 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CUSTOM_PAINT_OFFSCREEN_CANVAS_H
 
 #include <stack>
+
+#include "base/geometry/rect.h"
 #include "base/log/log.h"
 #include "base/memory/ace_type.h"
-#include "base/geometry/rect.h"
 #include "core/components/common/properties/paint_state.h"
 
 namespace OHOS::Ace {
@@ -257,6 +258,7 @@ public:
     virtual void ResetTransform() = 0;
     virtual void SetFillRuleForPath(const CanvasFillRule& rule) = 0;
     virtual void SetFillRuleForPath2D(const CanvasFillRule& rule) = 0;
+
 protected:
     int32_t width_;
     int32_t height_;
@@ -274,5 +276,4 @@ protected:
 };
 } // namespace OHOS::Ace
 
-#endif  // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CUSTOM_PAINT_OFFSCREEN_CANVAS_H
-
+#endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CUSTOM_PAINT_OFFSCREEN_CANVAS_H

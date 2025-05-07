@@ -22,6 +22,7 @@
 #include <optional>
 #include <sstream>
 
+#include "adapter/ohos/capability/html/span_to_html.h"
 #include "adapter/ohos/entrance/ace_container.h"
 #include "adapter/ohos/entrance/utils.h"
 #include "base/json/json_util.h"
@@ -29,9 +30,9 @@
 #include "base/log/log.h"
 #include "base/memory/referenced.h"
 #include "base/notification/eventhandler/interfaces/inner_api/event_handler.h"
+#include "base/perfmonitor/perf_monitor.h"
 #include "base/ressched/ressched_report.h"
 #include "base/utils/utils.h"
-#include "base/perfmonitor/perf_monitor.h"
 #include "core/accessibility/accessibility_manager.h"
 #include "core/components/container_modal/container_modal_constants.h"
 #include "core/components/web/render_web.h"
@@ -39,7 +40,6 @@
 #include "core/components/web/web_property.h"
 #include "core/components_ng/pattern/web/web_pattern.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "adapter/ohos/capability/html/span_to_html.h"
 #ifdef ENABLE_ROSEN_BACKEND
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 #endif
@@ -108,16 +108,11 @@ constexpr uint32_t DESTRUCT_DELAY_MILLISECONDS = 1000;
 constexpr uint32_t NO_NATIVE_FINGER_TYPE = 100;
 const std::string DEFAULT_NATIVE_EMBED_ID = "0";
 
-const std::vector<std::string> CANONICALENCODINGNAMES = {
-    "Big5",         "EUC-JP",       "EUC-KR",       "GB18030",
-    "GBK",          "IBM866",       "ISO-2022-JP",  "ISO-8859-10",
-    "ISO-8859-13",  "ISO-8859-14",  "ISO-8859-15",  "ISO-8859-16",
-    "ISO-8859-1",   "ISO-8859-2",   "ISO-8859-3",   "ISO-8859-4",
-    "ISO-8859-5",   "ISO-8859-6",   "ISO-8859-7",   "ISO-8859-8",
-    "ISO-8859-8-I", "KOI8-R",       "KOI8-U",       "macintosh",
-    "Shift_JIS",    "UTF-8",        "windows-1250", "windows-1251",
-    "windows-1252", "windows-1253", "windows-1254", "windows-1255",
-    "windows-1256", "windows-1257", "windows-1258", "windows-874" };
+const std::vector<std::string> CANONICALENCODINGNAMES = { "Big5", "EUC-JP", "EUC-KR", "GB18030", "GBK", "IBM866",
+    "ISO-2022-JP", "ISO-8859-10", "ISO-8859-13", "ISO-8859-14", "ISO-8859-15", "ISO-8859-16", "ISO-8859-1",
+    "ISO-8859-2", "ISO-8859-3", "ISO-8859-4", "ISO-8859-5", "ISO-8859-6", "ISO-8859-7", "ISO-8859-8", "ISO-8859-8-I",
+    "KOI8-R", "KOI8-U", "macintosh", "Shift_JIS", "UTF-8", "windows-1250", "windows-1251", "windows-1252",
+    "windows-1253", "windows-1254", "windows-1255", "windows-1256", "windows-1257", "windows-1258", "windows-874" };
 
 #define VISIBLERATIO_LENGTH 4
 #define VISIBLERATIO_FLOAT_TO_INT 100
@@ -729,7 +724,7 @@ void WebDelegate::UnRegisterScreenLockFunction()
     }
 }
 
-void WebDelegateObserver::OnAttachContext(const RefPtr<NG::PipelineContext> &context)
+void WebDelegateObserver::OnAttachContext(const RefPtr<NG::PipelineContext>& context)
 {
     context_ = context;
 }
@@ -781,8 +776,7 @@ void WebDelegate::ReleasePlatformResource()
 void WebGeolocationOhos::Invoke(const std::string& origin, const bool& allow, const bool& retain)
 {
     if (geolocationCallback_) {
-        geolocationCallback_->GeolocationCallbackInvoke(origin, allow, retain,
-            incognito_);
+        geolocationCallback_->GeolocationCallbackInvoke(origin, allow, retain, incognito_);
     }
 }
 
@@ -796,12 +790,14 @@ void WebDelegate::Stop()
     if (platformTaskExecutor.IsRunOnCurrentThread()) {
         UnregisterEvent();
     } else {
-        platformTaskExecutor.PostTask([weak = WeakClaim(this)] {
-            auto delegate = weak.Upgrade();
-            if (delegate) {
-                delegate->UnregisterEvent();
-            }
-        }, "ArkUIWebUnregisterEvent");
+        platformTaskExecutor.PostTask(
+            [weak = WeakClaim(this)] {
+                auto delegate = weak.Upgrade();
+                if (delegate) {
+                    delegate->UnregisterEvent();
+                }
+            },
+            "ArkUIWebUnregisterEvent");
     }
 }
 
@@ -1218,10 +1214,8 @@ void WebDelegate::AddJavascriptInterface(const std::string& objectName, const st
                 std::string permission;
                 // webcontroller not support object, so the object_id param
                 // assign error code
-                delegate->nweb_->RegisterArkJSfunction(
-                    objectName, methodList, asyncMethodList,
-                    static_cast<int32_t>(JavaScriptObjIdErrorCode::WEBCONTROLLERERROR),
-                    permission);
+                delegate->nweb_->RegisterArkJSfunction(objectName, methodList, asyncMethodList,
+                    static_cast<int32_t>(JavaScriptObjIdErrorCode::WEBCONTROLLERERROR), permission);
             }
         },
         TaskExecutor::TaskType::PLATFORM, "ArkUIWebAddJsInterface");
@@ -1321,8 +1315,7 @@ void WebDelegate::SetPortMessageCallback(std::string& port, std::function<void(c
                 }
                 auto context = delegate->context_.Upgrade();
                 if (context) {
-                    context->GetTaskExecutor()->PostTask(
-                        [callback = std::move(func), result]() { callback(result); },
+                    context->GetTaskExecutor()->PostTask([callback = std::move(func), result]() { callback(result); },
                         TaskExecutor::TaskType::JS, "ArkUIWebSetPortMessageCallback");
                 }
             });
@@ -1538,9 +1531,7 @@ bool WebDelegate::SaveCookieSync()
     return false;
 }
 
-bool WebDelegate::SetCookie(const std::string& url,
-                            const std::string& value,
-                            bool incognitoMode)
+bool WebDelegate::SetCookie(const std::string& url, const std::string& value, bool incognitoMode)
 {
     if (cookieManager_) {
         return cookieManager_->SetCookie(url, value, incognitoMode);
@@ -1548,8 +1539,7 @@ bool WebDelegate::SetCookie(const std::string& url,
     return false;
 }
 
-std::string WebDelegate::GetCookie(const std::string& url,
-                                   bool incognitoMode) const
+std::string WebDelegate::GetCookie(const std::string& url, bool incognitoMode) const
 {
     if (cookieManager_) {
         bool isValid = true;
@@ -1587,56 +1577,59 @@ void WebDelegate::CreatePluginResource(
         SingleTaskExecutor::Make(pipelineContext->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
     auto resRegister = pipelineContext->GetPlatformResRegister();
     auto weakRes = AceType::WeakClaim(AceType::RawPtr(resRegister));
-    platformTaskExecutor.PostTask([weakWeb = AceType::WeakClaim(this), weakRes, size, position] {
-        auto webDelegate = weakWeb.Upgrade();
-        if (webDelegate == nullptr) {
-            return;
-        }
-        auto webCom = webDelegate->webComponent_.Upgrade();
-        if (!webCom) {
-            webDelegate->OnError(NTC_ERROR, "fail to call WebDelegate::SetSrc PostTask");
-            return;
-        }
-        auto resRegister = weakRes.Upgrade();
-        if (!resRegister) {
-            if (webDelegate->onError_) {
-                webDelegate->onError_(WEB_ERROR_CODE_CREATEFAIL, WEB_ERROR_MSG_CREATEFAIL);
+    platformTaskExecutor.PostTask(
+        [weakWeb = AceType::WeakClaim(this), weakRes, size, position] {
+            auto webDelegate = weakWeb.Upgrade();
+            if (webDelegate == nullptr) {
+                return;
             }
-            return;
-        }
-        auto context = webDelegate->context_.Upgrade();
-        if (!context) {
-            return;
-        }
-
-        std::string pageUrl;
-        int32_t pageId;
-        OHOS::Ace::Framework::DelegateClient::GetInstance().GetWebPageUrl(pageUrl, pageId);
-
-        std::stringstream paramStream;
-        paramStream << NTC_PARAM_WEB << WEB_PARAM_EQUALS << webDelegate->id_ << WEB_PARAM_AND << NTC_PARAM_WIDTH
-                    << WEB_PARAM_EQUALS << size.Width() * context->GetViewScale() << WEB_PARAM_AND << NTC_PARAM_HEIGHT
-                    << WEB_PARAM_EQUALS << size.Height() * context->GetViewScale() << WEB_PARAM_AND << NTC_PARAM_LEFT
-                    << WEB_PARAM_EQUALS << position.GetX() * context->GetViewScale() << WEB_PARAM_AND << NTC_PARAM_TOP
-                    << WEB_PARAM_EQUALS << position.GetY() * context->GetViewScale() << WEB_PARAM_AND << NTC_PARAM_SRC
-                    << WEB_PARAM_EQUALS << webCom->GetSrc() << WEB_PARAM_AND << NTC_PARAM_PAGE_URL << WEB_PARAM_EQUALS
-                    << pageUrl;
-
-        std::string param = paramStream.str();
-        webDelegate->id_ = resRegister->CreateResource(WEB_CREATE, param);
-        if (webDelegate->id_ == WEB_INVALID_ID) {
-            if (webDelegate->onError_) {
-                webDelegate->onError_(WEB_ERROR_CODE_CREATEFAIL, WEB_ERROR_MSG_CREATEFAIL);
+            auto webCom = webDelegate->webComponent_.Upgrade();
+            if (!webCom) {
+                webDelegate->OnError(NTC_ERROR, "fail to call WebDelegate::SetSrc PostTask");
+                return;
             }
-            return;
-        }
-        webDelegate->state_ = State::CREATED;
-        webDelegate->hash_ = webDelegate->MakeResourceHash();
-        webDelegate->RegisterWebEvent();
-        webDelegate->BindRouterBackMethod();
-        webDelegate->BindPopPageSuccessMethod();
-        webDelegate->BindIsPagePathInvalidMethod();
-    }, "ArkUIWebCreatePluginResource");
+            auto resRegister = weakRes.Upgrade();
+            if (!resRegister) {
+                if (webDelegate->onError_) {
+                    webDelegate->onError_(WEB_ERROR_CODE_CREATEFAIL, WEB_ERROR_MSG_CREATEFAIL);
+                }
+                return;
+            }
+            auto context = webDelegate->context_.Upgrade();
+            if (!context) {
+                return;
+            }
+
+            std::string pageUrl;
+            int32_t pageId;
+            OHOS::Ace::Framework::DelegateClient::GetInstance().GetWebPageUrl(pageUrl, pageId);
+
+            std::stringstream paramStream;
+            paramStream << NTC_PARAM_WEB << WEB_PARAM_EQUALS << webDelegate->id_ << WEB_PARAM_AND << NTC_PARAM_WIDTH
+                        << WEB_PARAM_EQUALS << size.Width() * context->GetViewScale() << WEB_PARAM_AND
+                        << NTC_PARAM_HEIGHT << WEB_PARAM_EQUALS << size.Height() * context->GetViewScale()
+                        << WEB_PARAM_AND << NTC_PARAM_LEFT << WEB_PARAM_EQUALS
+                        << position.GetX() * context->GetViewScale() << WEB_PARAM_AND << NTC_PARAM_TOP
+                        << WEB_PARAM_EQUALS << position.GetY() * context->GetViewScale() << WEB_PARAM_AND
+                        << NTC_PARAM_SRC << WEB_PARAM_EQUALS << webCom->GetSrc() << WEB_PARAM_AND << NTC_PARAM_PAGE_URL
+                        << WEB_PARAM_EQUALS << pageUrl;
+
+            std::string param = paramStream.str();
+            webDelegate->id_ = resRegister->CreateResource(WEB_CREATE, param);
+            if (webDelegate->id_ == WEB_INVALID_ID) {
+                if (webDelegate->onError_) {
+                    webDelegate->onError_(WEB_ERROR_CODE_CREATEFAIL, WEB_ERROR_MSG_CREATEFAIL);
+                }
+                return;
+            }
+            webDelegate->state_ = State::CREATED;
+            webDelegate->hash_ = webDelegate->MakeResourceHash();
+            webDelegate->RegisterWebEvent();
+            webDelegate->BindRouterBackMethod();
+            webDelegate->BindPopPageSuccessMethod();
+            webDelegate->BindIsPagePathInvalidMethod();
+        },
+        "ArkUIWebCreatePluginResource");
 }
 
 void WebDelegate::InitWebEvent()
@@ -1751,8 +1744,7 @@ bool WebDelegate::PrepareInitOHOSWeb(const WeakPtr<PipelineBase>& context)
     if (!useNewPipe && !webCom) {
         return false;
     }
-    incognitoMode_ =
-        useNewPipe ? webPattern->GetIncognitoMode() : webCom->GetIncognitoMode();
+    incognitoMode_ = useNewPipe ? webPattern->GetIncognitoMode() : webCom->GetIncognitoMode();
     auto sharedRenderProcessToken =
         useNewPipe ? webPattern->GetSharedRenderProcessToken() : webCom->GetSharedRenderProcessToken();
     sharedRenderProcessToken_ = sharedRenderProcessToken ? sharedRenderProcessToken.value() : "";
@@ -1772,58 +1764,58 @@ bool WebDelegate::PrepareInitOHOSWeb(const WeakPtr<PipelineBase>& context)
 
         onPageFinishedV2_ = useNewPipe ? eventHub->GetOnPageFinishedEvent()
                                        : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                           webCom->GetPageFinishedEventId(), oldContext);
+                                             webCom->GetPageFinishedEventId(), oldContext);
         onPageStartedV2_ = useNewPipe ? eventHub->GetOnPageStartedEvent()
                                       : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                          webCom->GetPageStartedEventId(), oldContext);
+                                            webCom->GetPageStartedEventId(), oldContext);
         onTitleReceiveV2_ = useNewPipe ? eventHub->GetOnTitleReceiveEvent()
                                        : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                           webCom->GetTitleReceiveEventId(), oldContext);
+                                             webCom->GetTitleReceiveEventId(), oldContext);
         onFullScreenExitV2_ = useNewPipe ? eventHub->GetOnFullScreenExitEvent()
                                          : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                             webCom->GetOnFullScreenExitEventId(), oldContext);
+                                               webCom->GetOnFullScreenExitEventId(), oldContext);
         onGeolocationHideV2_ = useNewPipe ? eventHub->GetOnGeolocationHideEvent()
                                           : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                              webCom->GetGeolocationHideEventId(), oldContext);
+                                                webCom->GetGeolocationHideEventId(), oldContext);
         onGeolocationShowV2_ = useNewPipe ? eventHub->GetOnGeolocationShowEvent()
                                           : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                              webCom->GetGeolocationShowEventId(), oldContext);
+                                                webCom->GetGeolocationShowEventId(), oldContext);
         onErrorReceiveV2_ = useNewPipe ? eventHub->GetOnErrorReceiveEvent()
                                        : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                           webCom->GetPageErrorEventId(), oldContext);
+                                             webCom->GetPageErrorEventId(), oldContext);
         onHttpErrorReceiveV2_ = useNewPipe ? eventHub->GetOnHttpErrorReceiveEvent()
                                            : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                               webCom->GetHttpErrorEventId(), oldContext);
+                                                 webCom->GetHttpErrorEventId(), oldContext);
         onRequestFocusV2_ = useNewPipe ? eventHub->GetOnRequestFocusEvent()
                                        : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                           webCom->GetRequestFocusEventId(), oldContext);
+                                             webCom->GetRequestFocusEventId(), oldContext);
         onDownloadStartV2_ = useNewPipe ? eventHub->GetOnDownloadStartEvent()
                                         : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                            webCom->GetDownloadStartEventId(), oldContext);
+                                              webCom->GetDownloadStartEventId(), oldContext);
         onRenderExitedV2_ = useNewPipe ? eventHub->GetOnRenderExitedEvent()
                                        : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                           webCom->GetRenderExitedId(), oldContext);
+                                             webCom->GetRenderExitedId(), oldContext);
         onRefreshAccessedHistoryV2_ = useNewPipe ? eventHub->GetOnRefreshAccessedHistoryEvent()
                                                  : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                                     webCom->GetRefreshAccessedHistoryId(), oldContext);
+                                                       webCom->GetRefreshAccessedHistoryId(), oldContext);
         onResourceLoadV2_ = useNewPipe ? eventHub->GetOnResourceLoadEvent()
                                        : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                           webCom->GetResourceLoadId(), oldContext);
+                                             webCom->GetResourceLoadId(), oldContext);
         onScaleChangeV2_ = useNewPipe ? eventHub->GetOnScaleChangeEvent()
                                       : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                          webCom->GetScaleChangeId(), oldContext);
+                                            webCom->GetScaleChangeId(), oldContext);
         onPermissionRequestV2_ = useNewPipe ? eventHub->GetOnPermissionRequestEvent()
                                             : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                                webCom->GetPermissionRequestEventId(), oldContext);
+                                                  webCom->GetPermissionRequestEventId(), oldContext);
         onSearchResultReceiveV2_ = useNewPipe ? eventHub->GetOnSearchResultReceiveEvent()
                                               : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                                  webCom->GetSearchResultReceiveEventId(), oldContext);
+                                                    webCom->GetSearchResultReceiveEventId(), oldContext);
         onScrollV2_ = useNewPipe ? eventHub->GetOnScrollEvent()
                                  : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                     webCom->GetScrollId(), oldContext);
+                                       webCom->GetScrollId(), oldContext);
         onWindowExitV2_ = useNewPipe ? eventHub->GetOnWindowExitEvent()
                                      : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                         webCom->GetWindowExitEventId(), oldContext);
+                                           webCom->GetWindowExitEventId(), oldContext);
         onPageVisibleV2_ = useNewPipe ? eventHub->GetOnPageVisibleEvent() : nullptr;
         onTouchIconUrlV2_ = useNewPipe ? eventHub->GetOnTouchIconUrlEvent() : nullptr;
         onAudioStateChangedV2_ = GetAudioStateChangedCallback(useNewPipe, eventHub);
@@ -1833,36 +1825,37 @@ bool WebDelegate::PrepareInitOHOSWeb(const WeakPtr<PipelineBase>& context)
         onSafeBrowsingCheckResultV2_ = useNewPipe ? eventHub->GetOnSafeBrowsingCheckResultEvent() : nullptr;
         onOverScrollV2_ = useNewPipe ? eventHub->GetOnOverScrollEvent()
                                      : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                         webCom->GetOverScrollId(), oldContext);
+                                           webCom->GetOverScrollId(), oldContext);
         onScreenCaptureRequestV2_ = useNewPipe ? eventHub->GetOnScreenCaptureRequestEvent() : nullptr;
         onNavigationEntryCommittedV2_ = useNewPipe ? eventHub->GetOnNavigationEntryCommittedEvent() : nullptr;
         OnNativeEmbedAllDestoryV2_ = useNewPipe ? eventHub->GetOnNativeEmbedLifecycleChangeEvent() : nullptr;
-        OnNativeEmbedLifecycleChangeV2_ = useNewPipe ? eventHub->GetOnNativeEmbedLifecycleChangeEvent()
-                                            : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                                webCom->GetNativeEmbedLifecycleChangeId(), oldContext);
-        OnNativeEmbedVisibilityChangeV2_ = useNewPipe ? eventHub->GetOnNativeEmbedVisibilityChangeEvent()
-                                            : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                                webCom->GetNativeEmbedVisibilityChangeId(), oldContext);
+        OnNativeEmbedLifecycleChangeV2_ = useNewPipe
+                                              ? eventHub->GetOnNativeEmbedLifecycleChangeEvent()
+                                              : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
+                                                    webCom->GetNativeEmbedLifecycleChangeId(), oldContext);
+        OnNativeEmbedVisibilityChangeV2_ = useNewPipe
+                                               ? eventHub->GetOnNativeEmbedVisibilityChangeEvent()
+                                               : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
+                                                     webCom->GetNativeEmbedVisibilityChangeId(), oldContext);
         OnNativeEmbedGestureEventV2_ = useNewPipe ? eventHub->GetOnNativeEmbedGestureEvent()
-                                            : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                                webCom->GetNativeEmbedGestureEventId(), oldContext);
-        onIntelligentTrackingPreventionResultV2_ = useNewPipe ?
-            eventHub->GetOnIntelligentTrackingPreventionResultEvent() : nullptr;
+                                                  : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
+                                                        webCom->GetNativeEmbedGestureEventId(), oldContext);
+        onIntelligentTrackingPreventionResultV2_ =
+            useNewPipe ? eventHub->GetOnIntelligentTrackingPreventionResultEvent() : nullptr;
         onRenderProcessNotRespondingV2_ = useNewPipe
                                               ? eventHub->GetOnRenderProcessNotRespondingEvent()
-                                              : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::
-                                                Create(webCom->GetRenderProcessNotRespondingId(), oldContext);
+                                              : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
+                                                    webCom->GetRenderProcessNotRespondingId(), oldContext);
         onRenderProcessRespondingV2_ = useNewPipe ? eventHub->GetOnRenderProcessRespondingEvent()
-                                                  : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::
-                                                Create(webCom->GetRenderProcessRespondingId(), oldContext);
+                                                  : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
+                                                        webCom->GetRenderProcessRespondingId(), oldContext);
         onViewportFitChangedV2_ = useNewPipe ? eventHub->GetOnViewportFitChangedEvent()
-                                       : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                           webCom->GetViewportFitChangedId(), oldContext);
+                                             : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
+                                                   webCom->GetViewportFitChangedId(), oldContext);
         onAdsBlockedV2_ = useNewPipe ? eventHub->GetOnAdsBlockedEvent()
                                      : AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-                                         webCom->GetAdsBlockedEventId(), oldContext);
-        onInterceptKeyboardAttachV2_ = useNewPipe ? eventHub->GetOnInterceptKeyboardAttachEvent()
-                                                  : nullptr;
+                                           webCom->GetAdsBlockedEventId(), oldContext);
+        onInterceptKeyboardAttachV2_ = useNewPipe ? eventHub->GetOnInterceptKeyboardAttachEvent() : nullptr;
     }
     return true;
 }
@@ -2119,7 +2112,7 @@ void WebDelegate::RegisterConfigObserver()
             CHECK_NULL_VOID(abilityContext);
             delegate->configChangeObserver_ = std::make_shared<WebConfigurationObserver>(delegate);
             if (delegate->configChangeObserver_) {
-            abilityContext->RegisterEnvironmentCallback(delegate->configChangeObserver_);
+                abilityContext->RegisterEnvironmentCallback(delegate->configChangeObserver_);
             }
         },
         TaskExecutor::TaskType::PLATFORM, "ArkUIWebAddConfigObserver");
@@ -2163,52 +2156,64 @@ void WebDelegate::SetWebCallBack()
         auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
         webController->SetLoadUrlImpl([weak = WeakClaim(this), uiTaskExecutor](
                                           std::string url, const std::map<std::string, std::string>& httpHeaders) {
-            uiTaskExecutor.PostTask([weak, url, httpHeaders]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->LoadUrl(url, httpHeaders);
-                }
-            }, "ArkUIWebControllerLoadUrl");
+            uiTaskExecutor.PostTask(
+                [weak, url, httpHeaders]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->LoadUrl(url, httpHeaders);
+                    }
+                },
+                "ArkUIWebControllerLoadUrl");
         });
         webController->SetBackwardImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostTask([weak]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->Backward();
-                }
-            }, "ArkUIWebBackward");
+            uiTaskExecutor.PostTask(
+                [weak]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->Backward();
+                    }
+                },
+                "ArkUIWebBackward");
         });
         webController->SetForwardImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostTask([weak]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->Forward();
-                }
-            }, "ArkUIWebForward");
+            uiTaskExecutor.PostTask(
+                [weak]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->Forward();
+                    }
+                },
+                "ArkUIWebForward");
         });
         webController->SetClearHistoryImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostTask([weak]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->ClearHistory();
-                }
-            }, "ArkUIWebClearHistory");
+            uiTaskExecutor.PostTask(
+                [weak]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->ClearHistory();
+                    }
+                },
+                "ArkUIWebClearHistory");
         });
         webController->SetClearSslCacheImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostTask([weak]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->ClearSslCache();
-                }
-            }, "ArkUIWebControllerClearSslCache");
+            uiTaskExecutor.PostTask(
+                [weak]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->ClearSslCache();
+                    }
+                },
+                "ArkUIWebControllerClearSslCache");
         });
         webController->SetClearClientAuthenticationCacheImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostTask([weak]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->ClearClientAuthenticationCache();
-                }
-            }, "ArkUIWebControllerClearClientAuthnCache");
+            uiTaskExecutor.PostTask(
+                [weak]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->ClearClientAuthenticationCache();
+                    }
+                },
+                "ArkUIWebControllerClearClientAuthnCache");
         });
         webController->SetAccessStepImpl([weak = WeakClaim(this)](int32_t step) {
             auto delegate = weak.Upgrade();
@@ -2239,38 +2244,46 @@ void WebDelegate::SetWebCallBack()
         });
         webController->SetExecuteTypeScriptImpl([weak = WeakClaim(this), uiTaskExecutor](std::string jscode,
                                                     std::function<void(const std::string)>&& callback) {
-            uiTaskExecutor.PostTask([weak, jscode, callback]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->ExecuteTypeScript(jscode, std::move(callback));
-                }
-            }, "ArkUIWebExecuteTypeScript");
+            uiTaskExecutor.PostTask(
+                [weak, jscode, callback]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->ExecuteTypeScript(jscode, std::move(callback));
+                    }
+                },
+                "ArkUIWebExecuteTypeScript");
         });
         webController->SetLoadDataWithBaseUrlImpl(
             [weak = WeakClaim(this), uiTaskExecutor](std::string baseUrl, std::string data, std::string mimeType,
                 std::string encoding, std::string historyUrl) {
-                uiTaskExecutor.PostTask([weak, baseUrl, data, mimeType, encoding, historyUrl]() {
-                    auto delegate = weak.Upgrade();
-                    if (delegate) {
-                        delegate->LoadDataWithBaseUrl(baseUrl, data, mimeType, encoding, historyUrl);
-                    }
-                }, "ArkUIWebControllerLoadDataWithBaseUrl");
+                uiTaskExecutor.PostTask(
+                    [weak, baseUrl, data, mimeType, encoding, historyUrl]() {
+                        auto delegate = weak.Upgrade();
+                        if (delegate) {
+                            delegate->LoadDataWithBaseUrl(baseUrl, data, mimeType, encoding, historyUrl);
+                        }
+                    },
+                    "ArkUIWebControllerLoadDataWithBaseUrl");
             });
         webController->SetRefreshImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostTask([weak]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->Refresh();
-                }
-            }, "ArkUIWebControllerRefresh");
+            uiTaskExecutor.PostTask(
+                [weak]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->Refresh();
+                    }
+                },
+                "ArkUIWebControllerRefresh");
         });
         webController->SetStopLoadingImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostTask([weak]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->StopLoading();
-                }
-            }, "ArkUIWebControllerStopLoading");
+            uiTaskExecutor.PostTask(
+                [weak]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->StopLoading();
+                    }
+                },
+                "ArkUIWebControllerStopLoading");
         });
         webController->SetGetHitTestResultImpl([weak = WeakClaim(this)]() {
             auto delegate = weak.Upgrade();
@@ -2355,108 +2368,132 @@ void WebDelegate::SetWebCallBack()
         });
         webController->SetWebViewJavaScriptResultCallBackImpl(
             [weak = WeakClaim(this), uiTaskExecutor](WebController::JavaScriptCallBackImpl&& javaScriptCallBackImpl) {
-                uiTaskExecutor.PostTask([weak, javaScriptCallBackImpl]() {
-                    auto delegate = weak.Upgrade();
-                    if (delegate) {
-                        delegate->SetWebViewJavaScriptResultCallBack(std::move(javaScriptCallBackImpl));
-                    }
-                }, "ArkUIWebControllerSetJsResultCallBack");
+                uiTaskExecutor.PostTask(
+                    [weak, javaScriptCallBackImpl]() {
+                        auto delegate = weak.Upgrade();
+                        if (delegate) {
+                            delegate->SetWebViewJavaScriptResultCallBack(std::move(javaScriptCallBackImpl));
+                        }
+                    },
+                    "ArkUIWebControllerSetJsResultCallBack");
             });
         webController->SetAddJavascriptInterfaceImpl([weak = WeakClaim(this), uiTaskExecutor](std::string objectName,
                                                          const std::vector<std::string>& methodList) {
-            uiTaskExecutor.PostTask([weak, objectName, methodList]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->AddJavascriptInterface(objectName, methodList);
-                }
-            }, "ArkUIWebControllerAddJsInterface");
+            uiTaskExecutor.PostTask(
+                [weak, objectName, methodList]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->AddJavascriptInterface(objectName, methodList);
+                    }
+                },
+                "ArkUIWebControllerAddJsInterface");
         });
         webController->LoadInitJavascriptInterface();
         webController->SetRemoveJavascriptInterfaceImpl([weak = WeakClaim(this), uiTaskExecutor](std::string objectName,
                                                             const std::vector<std::string>& methodList) {
-            uiTaskExecutor.PostTask([weak, objectName, methodList]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->RemoveJavascriptInterface(objectName, methodList);
-                }
-            }, "ArkUIWebControllerRemoveJsInterface");
+            uiTaskExecutor.PostTask(
+                [weak, objectName, methodList]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->RemoveJavascriptInterface(objectName, methodList);
+                    }
+                },
+                "ArkUIWebControllerRemoveJsInterface");
         });
         webController->SetOnInactiveImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostTask([weak]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->OnInactive();
-                }
-            }, "ArkUIWebInactiveCallback");
+            uiTaskExecutor.PostTask(
+                [weak]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->OnInactive();
+                    }
+                },
+                "ArkUIWebInactiveCallback");
         });
         webController->SetOnActiveImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostTask([weak]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->OnActive();
-                }
-            }, "ArkUIWebActiveCallback");
+            uiTaskExecutor.PostTask(
+                [weak]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->OnActive();
+                    }
+                },
+                "ArkUIWebActiveCallback");
         });
         webController->SetZoomImpl([weak = WeakClaim(this), uiTaskExecutor](float factor) {
-            uiTaskExecutor.PostTask([weak, factor]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->Zoom(factor);
-                }
-            }, "ArkUIWebSetZoomFactor");
+            uiTaskExecutor.PostTask(
+                [weak, factor]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->Zoom(factor);
+                    }
+                },
+                "ArkUIWebSetZoomFactor");
         });
         webController->SetZoomInImpl([weak = WeakClaim(this), uiTaskExecutor]() {
             bool result = false;
-            uiTaskExecutor.PostSyncTask([weak, &result]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    result = delegate->ZoomIn();
-                }
-            }, "ArkUIWebControllerZoomIn");
+            uiTaskExecutor.PostSyncTask(
+                [weak, &result]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        result = delegate->ZoomIn();
+                    }
+                },
+                "ArkUIWebControllerZoomIn");
             return result;
         });
         webController->SetZoomOutImpl([weak = WeakClaim(this), uiTaskExecutor]() {
             bool result = false;
-            uiTaskExecutor.PostSyncTask([weak, &result]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    result = delegate->ZoomOut();
-                }
-            }, "ArkUIWebControllerZoomOut");
+            uiTaskExecutor.PostSyncTask(
+                [weak, &result]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        result = delegate->ZoomOut();
+                    }
+                },
+                "ArkUIWebControllerZoomOut");
             return result;
         });
         webController->SetRequestFocusImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostTask([weak]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->RequestFocus();
-                }
-            }, "ArkUIWebControllerRequestFocus");
+            uiTaskExecutor.PostTask(
+                [weak]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->RequestFocus();
+                    }
+                },
+                "ArkUIWebControllerRequestFocus");
         });
 
         webController->SetSearchAllAsyncImpl([weak = WeakClaim(this), uiTaskExecutor](const std::string& searchStr) {
-            uiTaskExecutor.PostTask([weak, searchStr]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->SearchAllAsync(searchStr);
-                }
-            }, "ArkUIWebControllerSearchAllAsync");
+            uiTaskExecutor.PostTask(
+                [weak, searchStr]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->SearchAllAsync(searchStr);
+                    }
+                },
+                "ArkUIWebControllerSearchAllAsync");
         });
         webController->SetClearMatchesImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostTask([weak]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->ClearMatches();
-                }
-            }, "ArkUIWebControllerClearMatches");
+            uiTaskExecutor.PostTask(
+                [weak]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->ClearMatches();
+                    }
+                },
+                "ArkUIWebControllerClearMatches");
         });
         webController->SetSearchNextImpl([weak = WeakClaim(this), uiTaskExecutor](bool forward) {
-            uiTaskExecutor.PostTask([weak, forward]() {
-                auto delegate = weak.Upgrade();
-                if (delegate) {
-                    delegate->SearchNext(forward);
-                }
-            }, "ArkUIWebControllerSearchNext");
+            uiTaskExecutor.PostTask(
+                [weak, forward]() {
+                    auto delegate = weak.Upgrade();
+                    if (delegate) {
+                        delegate->SearchNext(forward);
+                    }
+                },
+                "ArkUIWebControllerSearchNext");
         });
         webController->SetGetUrlImpl([weak = WeakClaim(this)]() {
             auto delegate = weak.Upgrade();
@@ -2493,10 +2530,8 @@ void WebDelegate::InitWebViewWithWindow()
             }
 
             initArgs->SetSharedRenderProcessToken(delegate->sharedRenderProcessToken_);
-            delegate->nweb_ =
-                OHOS::NWeb::NWebAdapterHelper::Instance().CreateNWeb(
-                    delegate->window_.GetRefPtr(), initArgs,
-                    delegate->incognitoMode_);
+            delegate->nweb_ = OHOS::NWeb::NWebAdapterHelper::Instance().CreateNWeb(
+                delegate->window_.GetRefPtr(), initArgs, delegate->incognitoMode_);
             if (delegate->nweb_ == nullptr) {
                 delegate->window_ = nullptr;
                 return;
@@ -2752,9 +2787,9 @@ void WebDelegate::RegisterSurfaceOcclusionChangeFun()
         return;
     }
     TAG_LOGI(AceLogTag::ACE_WEB,
-            "RegisterSurfaceOcclusionChangeCallback succeed, surfacenode id:%{public}" PRIu64 ""
-            ", ret: %{public}" PRIu32 "",
-            surfaceNodeId_, ret);
+        "RegisterSurfaceOcclusionChangeCallback succeed, surfacenode id:%{public}" PRIu64 ""
+        ", ret: %{public}" PRIu32 "",
+        surfaceNodeId_, ret);
 }
 
 void WebDelegate::RegisterAvoidAreaChangeListener()
@@ -2765,7 +2800,8 @@ void WebDelegate::RegisterAvoidAreaChangeListener()
     auto pipeline = container->GetPipelineContext();
     if (pipeline && pipeline->GetMinPlatformVersion() >= PLATFORM_VERSION_TEN &&
         (pipeline->GetIsAppWindow() || container->IsUIExtensionWindow())) {
-        if (avoidAreaChangedListener_) return;
+        if (avoidAreaChangedListener_)
+            return;
 
         systemSafeArea_ = container->GetViewSafeAreaByType(OHOS::Rosen::AvoidAreaType::TYPE_SYSTEM);
         cutoutSafeArea_ = container->GetViewSafeAreaByType(OHOS::Rosen::AvoidAreaType::TYPE_CUTOUT);
@@ -2775,7 +2811,7 @@ void WebDelegate::RegisterAvoidAreaChangeListener()
 
         avoidAreaChangedListener_ = new WebAvoidAreaChangedListener(AceType::WeakClaim(this));
         OHOS::Rosen::WMError regCode = container->RegisterAvoidAreaChangeListener(avoidAreaChangedListener_);
-        TAG_LOGI(AceLogTag::ACE_WEB, "RegisterAvoidAreaChangeListener result:%{public}d", (int) regCode);
+        TAG_LOGI(AceLogTag::ACE_WEB, "RegisterAvoidAreaChangeListener result:%{public}d", (int)regCode);
     } else {
         TAG_LOGI(AceLogTag::ACE_WEB, "CANNOT RegisterAvoidAreaChangeListener");
     }
@@ -2806,10 +2842,11 @@ void WebDelegate::UnregisterAvoidAreaChangeListener()
     auto pipeline = container->GetPipelineContext();
     if (pipeline && pipeline->GetMinPlatformVersion() >= PLATFORM_VERSION_TEN &&
         (pipeline->GetIsAppWindow() || container->IsUIExtensionWindow())) {
-        if (!avoidAreaChangedListener_) return;
+        if (!avoidAreaChangedListener_)
+            return;
         OHOS::Rosen::WMError regCode = container->UnregisterAvoidAreaChangeListener(avoidAreaChangedListener_);
         avoidAreaChangedListener_ = nullptr;
-        TAG_LOGI(AceLogTag::ACE_WEB, "UnregisterAvoidAreaChangeListener result:%{public}d", (int) regCode);
+        TAG_LOGI(AceLogTag::ACE_WEB, "UnregisterAvoidAreaChangeListener result:%{public}d", (int)regCode);
     } else {
         TAG_LOGI(AceLogTag::ACE_WEB, "CANNOT UnregisterAvoidAreaChangeListener");
     }
@@ -2830,10 +2867,10 @@ void WebDelegate::InitWebViewWithSurface()
                 std::make_shared<OHOS::NWeb::NWebEngineInitArgsImpl>();
             initArgs->AddArg(std::string("--user-data-dir=").append(delegate->bundleDataPath_));
             initArgs->AddArg(std::string("--bundle-installation-dir=").append(delegate->bundlePath_));
-            initArgs->AddArg(std::string("--lang=").append(AceApplicationInfo::GetInstance().GetLanguage() +
-                    "-" + AceApplicationInfo::GetInstance().GetCountryOrRegion()));
-            initArgs->AddArg(std::string("--user-api-version=").append(
-                std::to_string(AceApplicationInfo::GetInstance().GetApiTargetVersion())));
+            initArgs->AddArg(std::string("--lang=").append(AceApplicationInfo::GetInstance().GetLanguage() + "-" +
+                                                           AceApplicationInfo::GetInstance().GetCountryOrRegion()));
+            initArgs->AddArg(std::string("--user-api-version=")
+                                 .append(std::to_string(AceApplicationInfo::GetInstance().GetApiTargetVersion())));
             bool isEnhanceSurface = delegate->isEnhanceSurface_;
             initArgs->SetIsEnhanceSurface(isEnhanceSurface);
             initArgs->SetIsPopup(delegate->isPopup_);
@@ -2851,20 +2888,16 @@ void WebDelegate::InitWebViewWithSurface()
             if (!customScheme.empty()) {
                 initArgs->AddArg(std::string("--ohos-custom-scheme=").append(customScheme));
             }
-            initArgs->AddArg(std::string("--init-background-color=")
-                .append(std::to_string(delegate->backgroundColor_)));
+            initArgs->AddArg(
+                std::string("--init-background-color=").append(std::to_string(delegate->backgroundColor_)));
             if (delegate->richtextData_) {
                 // Created a richtext component
                 initArgs->AddArg(std::string("--init-richtext-data=").append(delegate->richtextData_.value()));
             }
             if (isEnhanceSurface) {
                 TAG_LOGD(AceLogTag::ACE_WEB, "Create webview with isEnhanceSurface");
-                delegate->nweb_ = OHOS::NWeb::NWebAdapterHelper::Instance().CreateNWeb(
-                    (void *)(&delegate->surfaceInfo_),
-                    initArgs,
-                    delegate->drawSize_.Width(),
-                    delegate->drawSize_.Height(),
-                    delegate->incognitoMode_);
+                delegate->nweb_ = OHOS::NWeb::NWebAdapterHelper::Instance().CreateNWeb((void*)(&delegate->surfaceInfo_),
+                    initArgs, delegate->drawSize_.Width(), delegate->drawSize_.Height(), delegate->incognitoMode_);
                 delegate->JavaScriptOnDocumentStart();
                 delegate->JavaScriptOnDocumentEnd();
             } else {
@@ -2872,12 +2905,8 @@ void WebDelegate::InitWebViewWithSurface()
                 wptr<Surface> surfaceWeak(delegate->surface_);
                 sptr<Surface> surface = surfaceWeak.promote();
                 CHECK_NULL_VOID(surface);
-                delegate->nweb_ = OHOS::NWeb::NWebAdapterHelper::Instance().CreateNWeb(
-                    surface,
-                    initArgs,
-                    delegate->drawSize_.Width(),
-                    delegate->drawSize_.Height(),
-                    delegate->incognitoMode_);
+                delegate->nweb_ = OHOS::NWeb::NWebAdapterHelper::Instance().CreateNWeb(surface, initArgs,
+                    delegate->drawSize_.Width(), delegate->drawSize_.Height(), delegate->incognitoMode_);
                 delegate->JavaScriptOnDocumentStart();
                 delegate->JavaScriptOnDocumentEnd();
 #endif
@@ -3635,7 +3664,7 @@ void WebDelegate::OnConfigurationUpdated(const OHOS::AppExecFwk::Configuration& 
             CHECK_NULL_VOID(nweb);
 
             std::shared_ptr<NWebSystemConfigurationImpl> configuration =
-                    std::make_shared<NWebSystemConfigurationImpl>(themeFlags);
+                std::make_shared<NWebSystemConfigurationImpl>(themeFlags);
             nweb->OnConfigurationUpdated(configuration);
 
             auto setting = nweb->GetPreference();
@@ -4493,9 +4522,7 @@ void WebDelegate::OnGeolocationPermissionsShowPrompt(
             // ace 2.0
             auto onGeolocationShowV2 = delegate->onGeolocationShowV2_;
             if (onGeolocationShowV2) {
-                auto geolocation =
-                    AceType::MakeRefPtr<WebGeolocationOhos>(callback,
-                                                            delegate->incognitoMode_);
+                auto geolocation = AceType::MakeRefPtr<WebGeolocationOhos>(callback, delegate->incognitoMode_);
                 onGeolocationShowV2(std::make_shared<LoadWebGeolocationShowEvent>(origin, geolocation));
             }
         },
@@ -4510,8 +4537,8 @@ void WebDelegate::OnPermissionRequestPrompt(const std::shared_ptr<OHOS::NWeb::NW
         [weak = WeakClaim(this), request]() {
             auto delegate = weak.Upgrade();
             CHECK_NULL_VOID(delegate);
-            if (static_cast<uint32_t>(request->ResourceAcessId())
-                & OHOS::NWeb::NWebAccessRequest::Resources::CLIPBOARD_READ_WRITE) {
+            if (static_cast<uint32_t>(request->ResourceAcessId()) &
+                OHOS::NWeb::NWebAccessRequest::Resources::CLIPBOARD_READ_WRITE) {
                 auto webPattern = delegate->webPattern_.Upgrade();
                 CHECK_NULL_VOID(webPattern);
                 auto clipboardCallback = webPattern->GetPermissionClipboardCallback();
@@ -4554,24 +4581,26 @@ bool WebDelegate::OnConsoleLog(std::shared_ptr<OHOS::NWeb::NWebConsoleLog> messa
     CHECK_NULL_RETURN(context, false);
     bool result = false;
     auto jsTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::JS);
-    jsTaskExecutor.PostSyncTask([weak = WeakClaim(this), message, &result]() {
-        auto delegate = weak.Upgrade();
-        CHECK_NULL_VOID(delegate);
-        auto param = std::make_shared<LoadWebConsoleLogEvent>(AceType::MakeRefPtr<ConsoleLogOhos>(message));
-        if (Container::IsCurrentUseNewPipeline()) {
-            auto webPattern = delegate->webPattern_.Upgrade();
-            CHECK_NULL_VOID(webPattern);
-            auto webEventHub = webPattern->GetWebEventHub();
-            CHECK_NULL_VOID(webEventHub);
-            auto propOnConsoleEvent = webEventHub->GetOnConsoleEvent();
-            CHECK_NULL_VOID(propOnConsoleEvent);
-            result = propOnConsoleEvent(param);
-        }
-        auto webCom = delegate->webComponent_.Upgrade();
-        CHECK_NULL_VOID(webCom);
-        result = webCom->OnConsole(param.get());
-        return;
-    }, "ArkUIWebConsoleLog");
+    jsTaskExecutor.PostSyncTask(
+        [weak = WeakClaim(this), message, &result]() {
+            auto delegate = weak.Upgrade();
+            CHECK_NULL_VOID(delegate);
+            auto param = std::make_shared<LoadWebConsoleLogEvent>(AceType::MakeRefPtr<ConsoleLogOhos>(message));
+            if (Container::IsCurrentUseNewPipeline()) {
+                auto webPattern = delegate->webPattern_.Upgrade();
+                CHECK_NULL_VOID(webPattern);
+                auto webEventHub = webPattern->GetWebEventHub();
+                CHECK_NULL_VOID(webEventHub);
+                auto propOnConsoleEvent = webEventHub->GetOnConsoleEvent();
+                CHECK_NULL_VOID(propOnConsoleEvent);
+                result = propOnConsoleEvent(param);
+            }
+            auto webCom = delegate->webComponent_.Upgrade();
+            CHECK_NULL_VOID(webCom);
+            result = webCom->OnConsole(param.get());
+            return;
+        },
+        "ArkUIWebConsoleLog");
     return result;
 }
 
@@ -4581,31 +4610,33 @@ bool WebDelegate::OnCommonDialog(const std::shared_ptr<BaseEventInfo>& info, Dia
     CHECK_NULL_RETURN(context, false);
     bool result = false;
     auto jsTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::JS);
-    jsTaskExecutor.PostSyncTask([weak = WeakClaim(this), info, dialogEventType, &result]() {
-        auto delegate = weak.Upgrade();
-        CHECK_NULL_VOID(delegate);
+    jsTaskExecutor.PostSyncTask(
+        [weak = WeakClaim(this), info, dialogEventType, &result]() {
+            auto delegate = weak.Upgrade();
+            CHECK_NULL_VOID(delegate);
 #ifdef NG_BUILD
-        auto webPattern = delegate->webPattern_.Upgrade();
-        CHECK_NULL_VOID(webPattern);
-        auto webEventHub = webPattern->GetWebEventHub();
-        CHECK_NULL_VOID(webEventHub);
-        result = webEventHub->FireOnCommonDialogEvent(info, dialogEventType);
-        return;
-#else
-        if (Container::IsCurrentUseNewPipeline()) {
             auto webPattern = delegate->webPattern_.Upgrade();
             CHECK_NULL_VOID(webPattern);
             auto webEventHub = webPattern->GetWebEventHub();
             CHECK_NULL_VOID(webEventHub);
             result = webEventHub->FireOnCommonDialogEvent(info, dialogEventType);
             return;
-        }
-        auto webCom = delegate->webComponent_.Upgrade();
-        CHECK_NULL_VOID(webCom);
-        result = webCom->OnCommonDialog(info.get(), dialogEventType);
-        return;
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                auto webPattern = delegate->webPattern_.Upgrade();
+                CHECK_NULL_VOID(webPattern);
+                auto webEventHub = webPattern->GetWebEventHub();
+                CHECK_NULL_VOID(webEventHub);
+                result = webEventHub->FireOnCommonDialogEvent(info, dialogEventType);
+                return;
+            }
+            auto webCom = delegate->webComponent_.Upgrade();
+            CHECK_NULL_VOID(webCom);
+            result = webCom->OnCommonDialog(info.get(), dialogEventType);
+            return;
 #endif
-    }, "ArkUIWebCommonDialogEvent");
+        },
+        "ArkUIWebCommonDialogEvent");
     return result;
 }
 
@@ -4618,9 +4649,8 @@ void WebDelegate::OnFullScreenEnter(
         [weak = WeakClaim(this), handler, videoNaturalWidth, videoNaturalHeight]() {
             auto delegate = weak.Upgrade();
             CHECK_NULL_VOID(delegate);
-            auto param =
-                std::make_shared<FullScreenEnterEvent>(AceType::MakeRefPtr<FullScreenExitHandlerOhos>(handler, weak),
-		    videoNaturalWidth, videoNaturalHeight);
+            auto param = std::make_shared<FullScreenEnterEvent>(
+                AceType::MakeRefPtr<FullScreenExitHandlerOhos>(handler, weak), videoNaturalWidth, videoNaturalHeight);
 #ifdef NG_BUILD
             auto webPattern = delegate->webPattern_.Upgrade();
             CHECK_NULL_VOID(webPattern);
@@ -4659,20 +4689,11 @@ bool WebDelegate::OnHttpAuthRequest(const std::shared_ptr<BaseEventInfo>& info)
     CHECK_NULL_RETURN(context, false);
     bool result = false;
     auto jsTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::JS);
-    jsTaskExecutor.PostSyncTask([weak = WeakClaim(this), info, &result]() {
-        auto delegate = weak.Upgrade();
-        CHECK_NULL_VOID(delegate);
+    jsTaskExecutor.PostSyncTask(
+        [weak = WeakClaim(this), info, &result]() {
+            auto delegate = weak.Upgrade();
+            CHECK_NULL_VOID(delegate);
 #ifdef NG_BUILD
-        auto webPattern = delegate->webPattern_.Upgrade();
-        CHECK_NULL_VOID(webPattern);
-        auto webEventHub = webPattern->GetWebEventHub();
-        CHECK_NULL_VOID(webEventHub);
-        auto propOnHttpAuthRequestEvent = webEventHub->GetOnHttpAuthRequestEvent();
-        CHECK_NULL_VOID(propOnHttpAuthRequestEvent);
-        result = propOnHttpAuthRequestEvent(info);
-        return;
-#else
-        if (Container::IsCurrentUseNewPipeline()) {
             auto webPattern = delegate->webPattern_.Upgrade();
             CHECK_NULL_VOID(webPattern);
             auto webEventHub = webPattern->GetWebEventHub();
@@ -4681,12 +4702,23 @@ bool WebDelegate::OnHttpAuthRequest(const std::shared_ptr<BaseEventInfo>& info)
             CHECK_NULL_VOID(propOnHttpAuthRequestEvent);
             result = propOnHttpAuthRequestEvent(info);
             return;
-        }
-        auto webCom = delegate->webComponent_.Upgrade();
-        CHECK_NULL_VOID(webCom);
-        result = webCom->OnHttpAuthRequest(info.get());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                auto webPattern = delegate->webPattern_.Upgrade();
+                CHECK_NULL_VOID(webPattern);
+                auto webEventHub = webPattern->GetWebEventHub();
+                CHECK_NULL_VOID(webEventHub);
+                auto propOnHttpAuthRequestEvent = webEventHub->GetOnHttpAuthRequestEvent();
+                CHECK_NULL_VOID(propOnHttpAuthRequestEvent);
+                result = propOnHttpAuthRequestEvent(info);
+                return;
+            }
+            auto webCom = delegate->webComponent_.Upgrade();
+            CHECK_NULL_VOID(webCom);
+            result = webCom->OnHttpAuthRequest(info.get());
 #endif
-    }, "ArkUIWebHttpAuthRequest");
+        },
+        "ArkUIWebHttpAuthRequest");
     return result;
 }
 
@@ -4696,20 +4728,11 @@ bool WebDelegate::OnSslErrorRequest(const std::shared_ptr<BaseEventInfo>& info)
     CHECK_NULL_RETURN(context, false);
     bool result = false;
     auto jsTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::JS);
-    jsTaskExecutor.PostSyncTask([weak = WeakClaim(this), info, &result]() {
-        auto delegate = weak.Upgrade();
-        CHECK_NULL_VOID(delegate);
+    jsTaskExecutor.PostSyncTask(
+        [weak = WeakClaim(this), info, &result]() {
+            auto delegate = weak.Upgrade();
+            CHECK_NULL_VOID(delegate);
 #ifdef NG_BUILD
-        auto webPattern = delegate->webPattern_.Upgrade();
-        CHECK_NULL_VOID(webPattern);
-        auto webEventHub = webPattern->GetWebEventHub();
-        CHECK_NULL_VOID(webEventHub);
-        auto propOnSslErrorEvent = webEventHub->GetOnSslErrorRequestEvent();
-        CHECK_NULL_VOID(propOnSslErrorEvent);
-        result = propOnSslErrorEvent(info);
-        return;
-#else
-        if (Container::IsCurrentUseNewPipeline()) {
             auto webPattern = delegate->webPattern_.Upgrade();
             CHECK_NULL_VOID(webPattern);
             auto webEventHub = webPattern->GetWebEventHub();
@@ -4718,12 +4741,23 @@ bool WebDelegate::OnSslErrorRequest(const std::shared_ptr<BaseEventInfo>& info)
             CHECK_NULL_VOID(propOnSslErrorEvent);
             result = propOnSslErrorEvent(info);
             return;
-        }
-        auto webCom = delegate->webComponent_.Upgrade();
-        CHECK_NULL_VOID(webCom);
-        result = webCom->OnSslErrorRequest(info.get());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                auto webPattern = delegate->webPattern_.Upgrade();
+                CHECK_NULL_VOID(webPattern);
+                auto webEventHub = webPattern->GetWebEventHub();
+                CHECK_NULL_VOID(webEventHub);
+                auto propOnSslErrorEvent = webEventHub->GetOnSslErrorRequestEvent();
+                CHECK_NULL_VOID(propOnSslErrorEvent);
+                result = propOnSslErrorEvent(info);
+                return;
+            }
+            auto webCom = delegate->webComponent_.Upgrade();
+            CHECK_NULL_VOID(webCom);
+            result = webCom->OnSslErrorRequest(info.get());
 #endif
-    }, "ArkUIWebSslErrorRequest");
+        },
+        "ArkUIWebSslErrorRequest");
     return result;
 }
 
@@ -4733,18 +4767,20 @@ bool WebDelegate::OnAllSslErrorRequest(const std::shared_ptr<BaseEventInfo>& inf
     CHECK_NULL_RETURN(context, false);
     bool result = false;
     auto jsTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::JS);
-    jsTaskExecutor.PostSyncTask([weak = WeakClaim(this), info, &result]() {
-        auto delegate = weak.Upgrade();
-        CHECK_NULL_VOID(delegate);
-        auto webPattern = delegate->webPattern_.Upgrade();
-        CHECK_NULL_VOID(webPattern);
-        auto webEventHub = webPattern->GetWebEventHub();
-        CHECK_NULL_VOID(webEventHub);
-        auto propOnAllSslErrorEvent = webEventHub->GetOnAllSslErrorRequestEvent();
-        CHECK_NULL_VOID(propOnAllSslErrorEvent);
-        result = propOnAllSslErrorEvent(info);
-        return;
-    }, "ArkUIWebAllSslErrorRequest");
+    jsTaskExecutor.PostSyncTask(
+        [weak = WeakClaim(this), info, &result]() {
+            auto delegate = weak.Upgrade();
+            CHECK_NULL_VOID(delegate);
+            auto webPattern = delegate->webPattern_.Upgrade();
+            CHECK_NULL_VOID(webPattern);
+            auto webEventHub = webPattern->GetWebEventHub();
+            CHECK_NULL_VOID(webEventHub);
+            auto propOnAllSslErrorEvent = webEventHub->GetOnAllSslErrorRequestEvent();
+            CHECK_NULL_VOID(propOnAllSslErrorEvent);
+            result = propOnAllSslErrorEvent(info);
+            return;
+        },
+        "ArkUIWebAllSslErrorRequest");
     return result;
 }
 
@@ -4754,20 +4790,11 @@ bool WebDelegate::OnSslSelectCertRequest(const std::shared_ptr<BaseEventInfo>& i
     CHECK_NULL_RETURN(context, false);
     bool result = false;
     auto jsTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::JS);
-    jsTaskExecutor.PostSyncTask([weak = WeakClaim(this), info, &result]() {
-        auto delegate = weak.Upgrade();
-        CHECK_NULL_VOID(delegate);
+    jsTaskExecutor.PostSyncTask(
+        [weak = WeakClaim(this), info, &result]() {
+            auto delegate = weak.Upgrade();
+            CHECK_NULL_VOID(delegate);
 #ifdef NG_BUILD
-        auto webPattern = delegate->webPattern_.Upgrade();
-        CHECK_NULL_VOID(webPattern);
-        auto webEventHub = webPattern->GetWebEventHub();
-        CHECK_NULL_VOID(webEventHub);
-        auto propOnSslSelectCertRequestEvent = webEventHub->GetOnSslSelectCertRequestEvent();
-        CHECK_NULL_VOID(propOnSslSelectCertRequestEvent);
-        result = propOnSslSelectCertRequestEvent(info);
-        return;
-#else
-        if (Container::IsCurrentUseNewPipeline()) {
             auto webPattern = delegate->webPattern_.Upgrade();
             CHECK_NULL_VOID(webPattern);
             auto webEventHub = webPattern->GetWebEventHub();
@@ -4776,12 +4803,23 @@ bool WebDelegate::OnSslSelectCertRequest(const std::shared_ptr<BaseEventInfo>& i
             CHECK_NULL_VOID(propOnSslSelectCertRequestEvent);
             result = propOnSslSelectCertRequestEvent(info);
             return;
-        }
-        auto webCom = delegate->webComponent_.Upgrade();
-        CHECK_NULL_VOID(webCom);
-        result = webCom->OnSslSelectCertRequest(info.get());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                auto webPattern = delegate->webPattern_.Upgrade();
+                CHECK_NULL_VOID(webPattern);
+                auto webEventHub = webPattern->GetWebEventHub();
+                CHECK_NULL_VOID(webEventHub);
+                auto propOnSslSelectCertRequestEvent = webEventHub->GetOnSslSelectCertRequestEvent();
+                CHECK_NULL_VOID(propOnSslSelectCertRequestEvent);
+                result = propOnSslSelectCertRequestEvent(info);
+                return;
+            }
+            auto webCom = delegate->webComponent_.Upgrade();
+            CHECK_NULL_VOID(webCom);
+            result = webCom->OnSslSelectCertRequest(info.get());
 #endif
-    }, "ArkUIWebSslSelectCertRequest");
+        },
+        "ArkUIWebSslSelectCertRequest");
     return result;
 }
 
@@ -4910,9 +4948,9 @@ void WebDelegate::OnErrorReceive(std::shared_ptr<OHOS::NWeb::NWebUrlResourceRequ
             auto webEventHub = webPattern->GetWebEventHub();
             CHECK_NULL_VOID(webEventHub);
             webEventHub->FireOnErrorReceiveEvent(std::make_shared<ReceivedErrorEvent>(
-                    AceType::MakeRefPtr<WebRequest>(request->RequestHeaders(), request->Method(), request->Url(),
-                        request->FromGesture(), request->IsAboutMainFrame(), request->IsRequestRedirect()),
-                    AceType::MakeRefPtr<WebError>(error->ErrorInfo(), error->ErrorCode())));
+                AceType::MakeRefPtr<WebRequest>(request->RequestHeaders(), request->Method(), request->Url(),
+                    request->FromGesture(), request->IsAboutMainFrame(), request->IsRequestRedirect()),
+                AceType::MakeRefPtr<WebError>(error->ErrorInfo(), error->ErrorCode())));
         },
         TaskExecutor::TaskType::JS, "ArkUIWebErrorReceive");
 }
@@ -4958,22 +4996,24 @@ RefPtr<WebResponse> WebDelegate::OnInterceptRequest(const std::shared_ptr<BaseEv
     CHECK_NULL_RETURN(context, nullptr);
     RefPtr<WebResponse> result = nullptr;
     auto jsTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::JS);
-    jsTaskExecutor.PostSyncTask([weak = WeakClaim(this), info, &result]() {
-        auto delegate = weak.Upgrade();
-        CHECK_NULL_VOID(delegate);
-        if (Container::IsCurrentUseNewPipeline()) {
-            auto webPattern = delegate->webPattern_.Upgrade();
-            CHECK_NULL_VOID(webPattern);
-            auto webEventHub = webPattern->GetWebEventHub();
-            CHECK_NULL_VOID(webEventHub);
-            auto propOnInterceptRequestEvent = webEventHub->GetOnInterceptRequestEvent();
-            CHECK_NULL_VOID(propOnInterceptRequestEvent);
-            result = propOnInterceptRequestEvent(info);
-        }
-        auto webCom = delegate->webComponent_.Upgrade();
-        CHECK_NULL_VOID(webCom);
-        result = webCom->OnInterceptRequest(info.get());
-    }, "ArkUIWebInterceptRequest");
+    jsTaskExecutor.PostSyncTask(
+        [weak = WeakClaim(this), info, &result]() {
+            auto delegate = weak.Upgrade();
+            CHECK_NULL_VOID(delegate);
+            if (Container::IsCurrentUseNewPipeline()) {
+                auto webPattern = delegate->webPattern_.Upgrade();
+                CHECK_NULL_VOID(webPattern);
+                auto webEventHub = webPattern->GetWebEventHub();
+                CHECK_NULL_VOID(webEventHub);
+                auto propOnInterceptRequestEvent = webEventHub->GetOnInterceptRequestEvent();
+                CHECK_NULL_VOID(propOnInterceptRequestEvent);
+                result = propOnInterceptRequestEvent(info);
+            }
+            auto webCom = delegate->webComponent_.Upgrade();
+            CHECK_NULL_VOID(webCom);
+            result = webCom->OnInterceptRequest(info.get());
+        },
+        "ArkUIWebInterceptRequest");
     return result;
 }
 
@@ -5080,36 +5120,40 @@ bool WebDelegate::OnFileSelectorShow(const std::shared_ptr<BaseEventInfo>& info)
     CHECK_NULL_RETURN(context, false);
     bool result = false;
     auto jsTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::JS);
-    jsTaskExecutor.PostSyncTask([weak = WeakClaim(this), info, &result]() {
-        auto delegate = weak.Upgrade();
-        CHECK_NULL_VOID(delegate);
-        if (Container::IsCurrentUseNewPipeline()) {
-            auto webPattern = delegate->webPattern_.Upgrade();
-            CHECK_NULL_VOID(webPattern);
-            auto webEventHub = webPattern->GetWebEventHub();
-            CHECK_NULL_VOID(webEventHub);
-            auto propOnFileSelectorShowEvent = webEventHub->GetOnFileSelectorShowEvent();
-            CHECK_NULL_VOID(propOnFileSelectorShowEvent);
-            result = propOnFileSelectorShowEvent(info);
-        }
-        auto webCom = delegate->webComponent_.Upgrade();
-        CHECK_NULL_VOID(webCom);
-        result = webCom->OnFileSelectorShow(info.get());
-    }, "ArkUIWebFileSelectorShow");
+    jsTaskExecutor.PostSyncTask(
+        [weak = WeakClaim(this), info, &result]() {
+            auto delegate = weak.Upgrade();
+            CHECK_NULL_VOID(delegate);
+            if (Container::IsCurrentUseNewPipeline()) {
+                auto webPattern = delegate->webPattern_.Upgrade();
+                CHECK_NULL_VOID(webPattern);
+                auto webEventHub = webPattern->GetWebEventHub();
+                CHECK_NULL_VOID(webEventHub);
+                auto propOnFileSelectorShowEvent = webEventHub->GetOnFileSelectorShowEvent();
+                CHECK_NULL_VOID(propOnFileSelectorShowEvent);
+                result = propOnFileSelectorShowEvent(info);
+            }
+            auto webCom = delegate->webComponent_.Upgrade();
+            CHECK_NULL_VOID(webCom);
+            result = webCom->OnFileSelectorShow(info.get());
+        },
+        "ArkUIWebFileSelectorShow");
 
     if (!result) {
         TAG_LOGI(AceLogTag::ACE_WEB, "default file selector show handled");
         auto jsTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::JS);
-        jsTaskExecutor.PostSyncTask([weak = WeakClaim(this), info, &result]() {
-            auto delegate = weak.Upgrade();
-            CHECK_NULL_VOID(delegate);
-            auto webPattern = delegate->webPattern_.Upgrade();
-            CHECK_NULL_VOID(webPattern);
-            auto fileSelectCallback = webPattern->GetDefaultFileSelectorShowCallback();
-            CHECK_NULL_VOID(fileSelectCallback);
-            fileSelectCallback(info);
-            result = true;
-            }, "ArkUIWebDefaultFileSelectorShow");
+        jsTaskExecutor.PostSyncTask(
+            [weak = WeakClaim(this), info, &result]() {
+                auto delegate = weak.Upgrade();
+                CHECK_NULL_VOID(delegate);
+                auto webPattern = delegate->webPattern_.Upgrade();
+                CHECK_NULL_VOID(webPattern);
+                auto fileSelectCallback = webPattern->GetDefaultFileSelectorShowCallback();
+                CHECK_NULL_VOID(fileSelectCallback);
+                fileSelectCallback(info);
+                result = true;
+            },
+            "ArkUIWebDefaultFileSelectorShow");
     }
     return result;
 }
@@ -5120,24 +5164,11 @@ bool WebDelegate::OnContextMenuShow(const std::shared_ptr<BaseEventInfo>& info)
     CHECK_NULL_RETURN(context, false);
     bool result = false;
     auto jsTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::JS);
-    jsTaskExecutor.PostSyncTask([weak = WeakClaim(this), info, &result]() {
-        auto delegate = weak.Upgrade();
-        CHECK_NULL_VOID(delegate);
+    jsTaskExecutor.PostSyncTask(
+        [weak = WeakClaim(this), info, &result]() {
+            auto delegate = weak.Upgrade();
+            CHECK_NULL_VOID(delegate);
 #ifdef NG_BUILD
-        auto webPattern = delegate->webPattern_.Upgrade();
-        CHECK_NULL_VOID(webPattern);
-        if (delegate->richtextData_) {
-            webPattern->OnContextMenuShow(info);
-            result = true;
-        }
-        auto webEventHub = webPattern->GetWebEventHub();
-        CHECK_NULL_VOID(webEventHub);
-        auto propOnContextMenuShowEvent = webEventHub->GetOnContextMenuShowEvent();
-        CHECK_NULL_VOID(propOnContextMenuShowEvent);
-        result = propOnContextMenuShowEvent(info);
-        return;
-#else
-        if (Container::IsCurrentUseNewPipeline()) {
             auto webPattern = delegate->webPattern_.Upgrade();
             CHECK_NULL_VOID(webPattern);
             if (delegate->richtextData_) {
@@ -5150,12 +5181,27 @@ bool WebDelegate::OnContextMenuShow(const std::shared_ptr<BaseEventInfo>& info)
             CHECK_NULL_VOID(propOnContextMenuShowEvent);
             result = propOnContextMenuShowEvent(info);
             return;
-        }
-        auto webCom = delegate->webComponent_.Upgrade();
-        CHECK_NULL_VOID(webCom);
-        result = webCom->OnContextMenuShow(info.get());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                auto webPattern = delegate->webPattern_.Upgrade();
+                CHECK_NULL_VOID(webPattern);
+                if (delegate->richtextData_) {
+                    webPattern->OnContextMenuShow(info);
+                    result = true;
+                }
+                auto webEventHub = webPattern->GetWebEventHub();
+                CHECK_NULL_VOID(webEventHub);
+                auto propOnContextMenuShowEvent = webEventHub->GetOnContextMenuShowEvent();
+                CHECK_NULL_VOID(propOnContextMenuShowEvent);
+                result = propOnContextMenuShowEvent(info);
+                return;
+            }
+            auto webCom = delegate->webComponent_.Upgrade();
+            CHECK_NULL_VOID(webCom);
+            result = webCom->OnContextMenuShow(info.get());
 #endif
-    }, "ArkUIWebContextMenuShow");
+        },
+        "ArkUIWebContextMenuShow");
     return result;
 }
 
@@ -5164,25 +5210,27 @@ void WebDelegate::OnContextMenuHide(const std::string& info)
     auto context = context_.Upgrade();
     CHECK_NULL_VOID(context);
     auto jsTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::JS);
-    jsTaskExecutor.PostSyncTask([weak = WeakClaim(this), info]() {
-        auto delegate = weak.Upgrade();
-        CHECK_NULL_VOID(delegate);
-        if (Container::IsCurrentUseNewPipeline()) {
-            auto webPattern = delegate->webPattern_.Upgrade();
-            CHECK_NULL_VOID(webPattern);
-            if (delegate->richtextData_) {
-                webPattern->OnContextMenuHide();
+    jsTaskExecutor.PostSyncTask(
+        [weak = WeakClaim(this), info]() {
+            auto delegate = weak.Upgrade();
+            CHECK_NULL_VOID(delegate);
+            if (Container::IsCurrentUseNewPipeline()) {
+                auto webPattern = delegate->webPattern_.Upgrade();
+                CHECK_NULL_VOID(webPattern);
+                if (delegate->richtextData_) {
+                    webPattern->OnContextMenuHide();
+                }
+                auto webEventHub = webPattern->GetWebEventHub();
+                CHECK_NULL_VOID(webEventHub);
+                auto propOnContextMenuHideEvent = webEventHub->GetOnContextMenuHideEvent();
+                CHECK_NULL_VOID(propOnContextMenuHideEvent);
+                propOnContextMenuHideEvent(std::make_shared<ContextMenuHideEvent>(info));
+                return;
+            } else {
+                TAG_LOGW(AceLogTag::ACE_WEB, "current is not new pipeline");
             }
-            auto webEventHub = webPattern->GetWebEventHub();
-            CHECK_NULL_VOID(webEventHub);
-            auto propOnContextMenuHideEvent = webEventHub->GetOnContextMenuHideEvent();
-            CHECK_NULL_VOID(propOnContextMenuHideEvent);
-            propOnContextMenuHideEvent(std::make_shared<ContextMenuHideEvent>(info));
-            return;
-        } else {
-            TAG_LOGW(AceLogTag::ACE_WEB, "current is not new pipeline");
-        }
-    }, "ArkUIWebContextMenuHide");
+        },
+        "ArkUIWebContextMenuHide");
     return;
 }
 
@@ -5192,23 +5240,25 @@ bool WebDelegate::OnHandleInterceptUrlLoading(const std::string& data)
     CHECK_NULL_RETURN(context, false);
     bool result = false;
     auto jsTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::JS);
-    jsTaskExecutor.PostSyncTask([weak = WeakClaim(this), data, &result]() {
-        auto delegate = weak.Upgrade();
-        CHECK_NULL_VOID(delegate);
-        auto param = std::make_shared<UrlLoadInterceptEvent>(data);
-        if (Container::IsCurrentUseNewPipeline()) {
-            auto webPattern = delegate->webPattern_.Upgrade();
-            CHECK_NULL_VOID(webPattern);
-            auto webEventHub = webPattern->GetWebEventHub();
-            CHECK_NULL_VOID(webEventHub);
-            auto propOnUrlLoadInterceptEvent = webEventHub->GetOnUrlLoadInterceptEvent();
-            CHECK_NULL_VOID(propOnUrlLoadInterceptEvent);
-            result = propOnUrlLoadInterceptEvent(param);
-        }
-        auto webCom = delegate->webComponent_.Upgrade();
-        CHECK_NULL_VOID(webCom);
-        result = webCom->OnUrlLoadIntercept(param.get());
-    }, "ArkUIWebHandleInterceptUrlLoading");
+    jsTaskExecutor.PostSyncTask(
+        [weak = WeakClaim(this), data, &result]() {
+            auto delegate = weak.Upgrade();
+            CHECK_NULL_VOID(delegate);
+            auto param = std::make_shared<UrlLoadInterceptEvent>(data);
+            if (Container::IsCurrentUseNewPipeline()) {
+                auto webPattern = delegate->webPattern_.Upgrade();
+                CHECK_NULL_VOID(webPattern);
+                auto webEventHub = webPattern->GetWebEventHub();
+                CHECK_NULL_VOID(webEventHub);
+                auto propOnUrlLoadInterceptEvent = webEventHub->GetOnUrlLoadInterceptEvent();
+                CHECK_NULL_VOID(propOnUrlLoadInterceptEvent);
+                result = propOnUrlLoadInterceptEvent(param);
+            }
+            auto webCom = delegate->webComponent_.Upgrade();
+            CHECK_NULL_VOID(webCom);
+            result = webCom->OnUrlLoadIntercept(param.get());
+        },
+        "ArkUIWebHandleInterceptUrlLoading");
     return result;
 }
 
@@ -5218,25 +5268,27 @@ bool WebDelegate::OnHandleInterceptLoading(std::shared_ptr<OHOS::NWeb::NWebUrlRe
     CHECK_NULL_RETURN(context, false);
     bool result = false;
     auto jsTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::JS);
-    jsTaskExecutor.PostSyncTask([weak = WeakClaim(this), request, &result]() {
-        auto delegate = weak.Upgrade();
-        CHECK_NULL_VOID(delegate);
-        auto webRequest = AceType::MakeRefPtr<WebRequest>(request->RequestHeaders(), request->Method(), request->Url(),
-            request->FromGesture(), request->IsAboutMainFrame(), request->IsRequestRedirect());
-        auto param = std::make_shared<LoadInterceptEvent>(webRequest);
-        if (Container::IsCurrentUseNewPipeline()) {
-            auto webPattern = delegate->webPattern_.Upgrade();
-            CHECK_NULL_VOID(webPattern);
-            auto webEventHub = webPattern->GetWebEventHub();
-            CHECK_NULL_VOID(webEventHub);
-            auto propOnLoadInterceptEvent = webEventHub->GetOnLoadInterceptEvent();
-            CHECK_NULL_VOID(propOnLoadInterceptEvent);
-            result = propOnLoadInterceptEvent(param);
-        }
-        auto webCom = delegate->webComponent_.Upgrade();
-        CHECK_NULL_VOID(webCom);
-        result = webCom->OnLoadIntercept(param.get());
-    }, "ArkUIWebHandleInterceptLoading");
+    jsTaskExecutor.PostSyncTask(
+        [weak = WeakClaim(this), request, &result]() {
+            auto delegate = weak.Upgrade();
+            CHECK_NULL_VOID(delegate);
+            auto webRequest = AceType::MakeRefPtr<WebRequest>(request->RequestHeaders(), request->Method(),
+                request->Url(), request->FromGesture(), request->IsAboutMainFrame(), request->IsRequestRedirect());
+            auto param = std::make_shared<LoadInterceptEvent>(webRequest);
+            if (Container::IsCurrentUseNewPipeline()) {
+                auto webPattern = delegate->webPattern_.Upgrade();
+                CHECK_NULL_VOID(webPattern);
+                auto webEventHub = webPattern->GetWebEventHub();
+                CHECK_NULL_VOID(webEventHub);
+                auto propOnLoadInterceptEvent = webEventHub->GetOnLoadInterceptEvent();
+                CHECK_NULL_VOID(propOnLoadInterceptEvent);
+                result = propOnLoadInterceptEvent(param);
+            }
+            auto webCom = delegate->webComponent_.Upgrade();
+            CHECK_NULL_VOID(webCom);
+            result = webCom->OnLoadIntercept(param.get());
+        },
+        "ArkUIWebHandleInterceptLoading");
     return result;
 }
 
@@ -5449,8 +5501,7 @@ void WebDelegate::OnLargestContentfulPaint(std::shared_ptr<OHOS::NWeb::NWebLarge
 void WebDelegate::OnSafeBrowsingCheckResult(int threat_type)
 {
     if (onSafeBrowsingCheckResultV2_) {
-        onSafeBrowsingCheckResultV2_(
-            std::make_shared<SafeBrowsingCheckResultEvent>(threat_type));
+        onSafeBrowsingCheckResultV2_(std::make_shared<SafeBrowsingCheckResultEvent>(threat_type));
     }
 }
 
@@ -5473,9 +5524,8 @@ void WebDelegate::OnNavigationEntryCommitted(std::shared_ptr<OHOS::NWeb::NWebLoa
 {
     if (onNavigationEntryCommittedV2_) {
         NavigationType type = static_cast<NavigationType>(details->GetNavigationType());
-        onNavigationEntryCommittedV2_(std::make_shared<NavigationEntryCommittedEvent>(details->GetURL(),
-            type, details->IsMainFrame(), details->IsSameDocument(),
-            details->DidReplaceEntry()));
+        onNavigationEntryCommittedV2_(std::make_shared<NavigationEntryCommittedEvent>(
+            details->GetURL(), type, details->IsMainFrame(), details->IsSameDocument(), details->DidReplaceEntry()));
     }
     auto webPattern = webPattern_.Upgrade();
     CHECK_NULL_VOID(webPattern);
@@ -5558,8 +5608,8 @@ void WebDelegate::HandleTouchMove(const int32_t& id, const double& x, const doub
     }
 }
 
-void WebDelegate::HandleTouchMove(const std::vector<std::shared_ptr<OHOS::NWeb::NWebTouchPointInfo>> &touch_point_infos,
-                                  bool from_overlay)
+void WebDelegate::HandleTouchMove(
+    const std::vector<std::shared_ptr<OHOS::NWeb::NWebTouchPointInfo>>& touch_point_infos, bool from_overlay)
 {
     ACE_DCHECK(nweb_ != nullptr);
     if (nweb_) {
@@ -5597,8 +5647,7 @@ bool WebDelegate::OnKeyEvent(int32_t keyCode, int32_t keyAction)
     return false;
 }
 
-bool WebDelegate::WebOnKeyEvent(int32_t keyCode, int32_t keyAction,
-    const std::vector<int32_t>& pressedCodes)
+bool WebDelegate::WebOnKeyEvent(int32_t keyCode, int32_t keyAction, const std::vector<int32_t>& pressedCodes)
 {
     CHECK_NULL_RETURN(nweb_, false);
     return nweb_->WebSendKeyEvent(keyCode, keyAction, pressedCodes);
@@ -5756,7 +5805,7 @@ void WebDelegate::HandleDragEvent(int32_t x, int32_t y, const DragAction& dragAc
 {
     if (nweb_) {
         std::shared_ptr<NWebDragEventImpl> dragEvent =
-	    std::make_shared<NWebDragEventImpl>(x, y, static_cast<OHOS::NWeb::DragAction>(dragAction));
+            std::make_shared<NWebDragEventImpl>(x, y, static_cast<OHOS::NWeb::DragAction>(dragAction));
         nweb_->SendDragEvent(dragEvent);
     }
 }
@@ -6098,8 +6147,7 @@ void WebDelegate::UpdateCopyOptionMode(const int copyOptionModeValue)
             CHECK_NULL_VOID(delegate->nweb_);
             std::shared_ptr<OHOS::NWeb::NWebPreference> setting = delegate->nweb_->GetPreference();
             CHECK_NULL_VOID(setting);
-            setting->PutCopyOptionMode(
-                static_cast<OHOS::NWeb::NWebPreference::CopyOptionMode>(copyOptionModeValue));
+            setting->PutCopyOptionMode(static_cast<OHOS::NWeb::NWebPreference::CopyOptionMode>(copyOptionModeValue));
         },
         TaskExecutor::TaskType::PLATFORM, "ArkUIWebUpdateCopyOptionMode");
 }
@@ -6263,8 +6311,8 @@ void WebDelegate::OnOverScroll(float xOffset, float yOffset)
         TaskExecutor::TaskType::JS, "ArkUIWebOverScroll");
 }
 
-void WebDelegate::SetTouchEventInfo(std::shared_ptr<OHOS::NWeb::NWebNativeEmbedTouchEvent> touchEvent,
-                                    TouchEventInfo& touchEventInfo)
+void WebDelegate::SetTouchEventInfo(
+    std::shared_ptr<OHOS::NWeb::NWebNativeEmbedTouchEvent> touchEvent, TouchEventInfo& touchEventInfo)
 {
     auto webPattern = webPattern_.Upgrade();
     CHECK_NULL_VOID(webPattern);
@@ -6292,7 +6340,7 @@ void WebDelegate::OnNativeEmbedAllDestory()
     auto iter = embedDataInfo_.begin();
     for (; iter != embedDataInfo_.end(); iter++) {
         EmbedInfo info;
-        std::shared_ptr<OHOS::NWeb::NWebNativeEmbedDataInfo> dataInfo  = iter->second;
+        std::shared_ptr<OHOS::NWeb::NWebNativeEmbedDataInfo> dataInfo = iter->second;
         if (dataInfo == nullptr) {
             continue;
         }
@@ -6301,15 +6349,13 @@ void WebDelegate::OnNativeEmbedAllDestory()
         std::string surfaceId = dataInfo->GetSurfaceId();
         auto embedInfo = dataInfo->GetNativeEmbedInfo();
         if (embedInfo) {
-            info = {embedInfo->GetId(), embedInfo->GetType(), embedInfo->GetSrc(),
-                embedInfo->GetUrl(), embedInfo->GetTag(), embedInfo->GetWidth(),
-                embedInfo->GetHeight(), embedInfo->GetX(), embedInfo->GetY(),
-                embedInfo->GetParams()};
+            info = { embedInfo->GetId(), embedInfo->GetType(), embedInfo->GetSrc(), embedInfo->GetUrl(),
+                embedInfo->GetTag(), embedInfo->GetWidth(), embedInfo->GetHeight(), embedInfo->GetX(),
+                embedInfo->GetY(), embedInfo->GetParams() };
         }
         if (OnNativeEmbedAllDestoryV2_) {
             OHOS::Ace::NativeEmbedStatus status = OHOS::Ace::NativeEmbedStatus::DESTROY;
-            OnNativeEmbedAllDestoryV2_(
-                std::make_shared<NativeEmbedDataInfo>(status, surfaceId, embedId, info));
+            OnNativeEmbedAllDestoryV2_(std::make_shared<NativeEmbedDataInfo>(status, surfaceId, embedId, info));
         }
     }
     embedDataInfo_.clear();
@@ -6332,10 +6378,9 @@ void WebDelegate::OnNativeEmbedLifecycleChange(std::shared_ptr<OHOS::NWeb::NWebN
 
         auto embedInfo = dataInfo->GetNativeEmbedInfo();
         if (embedInfo) {
-            info = {embedInfo->GetId(), embedInfo->GetType(), embedInfo->GetSrc(),
-                embedInfo->GetUrl(), embedInfo->GetTag(), embedInfo->GetWidth(),
-                embedInfo->GetHeight(), embedInfo->GetX(), embedInfo->GetY(),
-                embedInfo->GetParams()};
+            info = { embedInfo->GetId(), embedInfo->GetType(), embedInfo->GetSrc(), embedInfo->GetUrl(),
+                embedInfo->GetTag(), embedInfo->GetWidth(), embedInfo->GetHeight(), embedInfo->GetX(),
+                embedInfo->GetY(), embedInfo->GetParams() };
         }
 
         if (status == OHOS::Ace::NativeEmbedStatus::CREATE || status == OHOS::Ace::NativeEmbedStatus::UPDATE) {
@@ -6377,8 +6422,7 @@ void WebDelegate::OnNativeEmbedVisibilityChange(const std::string& embedId, bool
             CHECK_NULL_VOID(delegate);
             auto OnNativeEmbedVisibilityChangeV2_ = delegate->OnNativeEmbedVisibilityChangeV2_;
             if (OnNativeEmbedVisibilityChangeV2_) {
-                OnNativeEmbedVisibilityChangeV2_(
-                    std::make_shared<NativeEmbedVisibilityInfo>(visibility, embedId));
+                OnNativeEmbedVisibilityChangeV2_(std::make_shared<NativeEmbedVisibilityInfo>(visibility, embedId));
             }
         },
         TaskExecutor::TaskType::JS, "ArkUIWebNativeEmbedVisibilityChange");
@@ -6406,8 +6450,7 @@ void WebDelegate::OnNativeEmbedGestureEvent(std::shared_ptr<OHOS::NWeb::NWebNati
             CHECK_NULL_VOID(delegate);
             auto OnNativeEmbedGestureEventV2_ = delegate->OnNativeEmbedGestureEventV2_;
             if (OnNativeEmbedGestureEventV2_) {
-                OnNativeEmbedGestureEventV2_(
-                    std::make_shared<NativeEmbeadTouchInfo>(embedId, touchEventInfo, param));
+                OnNativeEmbedGestureEventV2_(std::make_shared<NativeEmbeadTouchInfo>(embedId, touchEventInfo, param));
                 if (!param->HasSendTask()) {
                     param->SetGestureEventResult(true);
                 }
@@ -6557,8 +6600,7 @@ void WebDelegate::SetAccessibilityState(bool state)
                 CHECK_NULL_VOID(delegate);
                 CHECK_NULL_VOID(delegate->nweb_);
                 delegate->nweb_->SetAccessibilityState(state);
-                auto accessibilityEventListenerImpl =
-                    std::make_shared<AccessibilityEventListenerImpl>();
+                auto accessibilityEventListenerImpl = std::make_shared<AccessibilityEventListenerImpl>();
                 CHECK_NULL_VOID(accessibilityEventListenerImpl);
                 accessibilityEventListenerImpl->SetWebDelegate(weak);
                 delegate->nweb_->PutAccessibilityIdGenerator(NG::UINode::GenerateAccessibilityId);
@@ -6610,8 +6652,7 @@ OHOS::NWeb::NWebPreference::CopyOptionMode WebDelegate::GetCopyOptionMode() cons
     return copyOption;
 }
 
-bool WebDelegate::OnOpenAppLink(
-    const std::string& url, std::shared_ptr<OHOS::NWeb::NWebAppLinkCallback> callback)
+bool WebDelegate::OnOpenAppLink(const std::string& url, std::shared_ptr<OHOS::NWeb::NWebAppLinkCallback> callback)
 {
     if (!callback) {
         TAG_LOGE(AceLogTag::ACE_WEB, "open app link callback is nullptr");
@@ -6621,17 +6662,19 @@ bool WebDelegate::OnOpenAppLink(
     CHECK_NULL_RETURN(context, false);
     bool result = false;
     auto jsTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::JS);
-    jsTaskExecutor.PostSyncTask([weak = WeakClaim(this), url, callback, &result]() {
-        auto delegate = weak.Upgrade();
-        CHECK_NULL_VOID(delegate);
-        auto webPattern = delegate->webPattern_.Upgrade();
-        CHECK_NULL_VOID(webPattern);
-        auto openAppLinkCallback = webPattern->GetOnOpenAppLinkCallback();
-        CHECK_NULL_VOID(openAppLinkCallback);
-        openAppLinkCallback(std::make_shared<WebAppLinkEvent>(url,
-            AceType::MakeRefPtr<WebAppLinkCallbackOhos>(callback)));
-        result = true;
-        }, "ArkUIWebOnOpenAppLink");
+    jsTaskExecutor.PostSyncTask(
+        [weak = WeakClaim(this), url, callback, &result]() {
+            auto delegate = weak.Upgrade();
+            CHECK_NULL_VOID(delegate);
+            auto webPattern = delegate->webPattern_.Upgrade();
+            CHECK_NULL_VOID(webPattern);
+            auto openAppLinkCallback = webPattern->GetOnOpenAppLinkCallback();
+            CHECK_NULL_VOID(openAppLinkCallback);
+            openAppLinkCallback(
+                std::make_shared<WebAppLinkEvent>(url, AceType::MakeRefPtr<WebAppLinkCallbackOhos>(callback)));
+            result = true;
+        },
+        "ArkUIWebOnOpenAppLink");
     return result;
 }
 
@@ -6640,8 +6683,7 @@ std::string WebDelegate::GetCanonicalEncodingName(const std::string& alias_name)
     const char* standards[3] = { "HTML", "MIME", "IANA" };
     for (auto* standard : standards) {
         UErrorCode errorCode = U_ZERO_ERROR;
-        const char* result =
-            ucnv_getStandardName(alias_name.c_str(), standard, &errorCode);
+        const char* result = ucnv_getStandardName(alias_name.c_str(), standard, &errorCode);
         if (!U_SUCCESS(errorCode) || !result)
             continue;
         std::string canonicalName(result);
@@ -6673,13 +6715,11 @@ void WebDelegate::UpdateDefaultTextEncodingFormat(const std::string& textEncodin
         TaskExecutor::TaskType::PLATFORM, "ArkUIWebUpdateDefaultTextEncodingFormat");
 }
 
-void WebDelegate::OnIntelligentTrackingPreventionResult(
-    const std::string& websiteHost, const std::string& trackerHost)
+void WebDelegate::OnIntelligentTrackingPreventionResult(const std::string& websiteHost, const std::string& trackerHost)
 {
     if (onIntelligentTrackingPreventionResultV2_) {
         onIntelligentTrackingPreventionResultV2_(
-            std::make_shared<IntelligentTrackingPreventionResultEvent>(
-                websiteHost, trackerHost));
+            std::make_shared<IntelligentTrackingPreventionResultEvent>(websiteHost, trackerHost));
     }
 }
 
@@ -6692,25 +6732,27 @@ bool WebDelegate::OnHandleOverrideLoading(std::shared_ptr<OHOS::NWeb::NWebUrlRes
     CHECK_NULL_RETURN(context, false);
     bool result = false;
     auto jsTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::JS);
-    jsTaskExecutor.PostSyncTask([weak = WeakClaim(this), request, &result]() {
-        auto delegate = weak.Upgrade();
-        CHECK_NULL_VOID(delegate);
-        auto webRequest = AceType::MakeRefPtr<WebRequest>(request->RequestHeaders(), request->Method(), request->Url(),
-            request->FromGesture(), request->IsAboutMainFrame(), request->IsRequestRedirect());
-        auto param = std::make_shared<LoadOverrideEvent>(webRequest);
-        if (Container::IsCurrentUseNewPipeline()) {
-            auto webPattern = delegate->webPattern_.Upgrade();
-            CHECK_NULL_VOID(webPattern);
-            auto webEventHub = webPattern->GetWebEventHub();
-            CHECK_NULL_VOID(webEventHub);
-            auto propOnOverrideUrlLoadingEvent = webEventHub->GetOnOverrideUrlLoadingEvent();
-            CHECK_NULL_VOID(propOnOverrideUrlLoadingEvent);
-            result = propOnOverrideUrlLoadingEvent(param);
-        }
-        auto webCom = delegate->webComponent_.Upgrade();
-        CHECK_NULL_VOID(webCom);
-        result = webCom->OnOverrideUrlLoading(param.get());
-        }, "ArkUIWebHandleOverrideLoading");
+    jsTaskExecutor.PostSyncTask(
+        [weak = WeakClaim(this), request, &result]() {
+            auto delegate = weak.Upgrade();
+            CHECK_NULL_VOID(delegate);
+            auto webRequest = AceType::MakeRefPtr<WebRequest>(request->RequestHeaders(), request->Method(),
+                request->Url(), request->FromGesture(), request->IsAboutMainFrame(), request->IsRequestRedirect());
+            auto param = std::make_shared<LoadOverrideEvent>(webRequest);
+            if (Container::IsCurrentUseNewPipeline()) {
+                auto webPattern = delegate->webPattern_.Upgrade();
+                CHECK_NULL_VOID(webPattern);
+                auto webEventHub = webPattern->GetWebEventHub();
+                CHECK_NULL_VOID(webEventHub);
+                auto propOnOverrideUrlLoadingEvent = webEventHub->GetOnOverrideUrlLoadingEvent();
+                CHECK_NULL_VOID(propOnOverrideUrlLoadingEvent);
+                result = propOnOverrideUrlLoadingEvent(param);
+            }
+            auto webCom = delegate->webComponent_.Upgrade();
+            CHECK_NULL_VOID(webCom);
+            result = webCom->OnOverrideUrlLoading(param.get());
+        },
+        "ArkUIWebHandleOverrideLoading");
     return result;
 }
 
@@ -6722,15 +6764,14 @@ void WebDelegate::OnDetachContext()
     CHECK_NULL_VOID(context);
     auto pipelineContext = DynamicCast<NG::PipelineContext>(context);
     CHECK_NULL_VOID(pipelineContext);
-    pipelineContext->AddAfterRenderTask(
-        [weak = WeakClaim(this)]() {
-            auto delegate = weak.Upgrade();
-            CHECK_NULL_VOID(delegate);
-            delegate->UnregisterAvoidAreaChangeListener();
-        });
+    pipelineContext->AddAfterRenderTask([weak = WeakClaim(this)]() {
+        auto delegate = weak.Upgrade();
+        CHECK_NULL_VOID(delegate);
+        delegate->UnregisterAvoidAreaChangeListener();
+    });
 }
 
-void WebDelegate::OnAttachContext(const RefPtr<NG::PipelineContext> &context)
+void WebDelegate::OnAttachContext(const RefPtr<NG::PipelineContext>& context)
 {
     instanceId_ = context->GetInstanceId();
     context_ = context;
@@ -6743,12 +6784,11 @@ void WebDelegate::OnAttachContext(const RefPtr<NG::PipelineContext> &context)
     }
     auto pipelineContext = DynamicCast<NG::PipelineContext>(context);
     CHECK_NULL_VOID(pipelineContext);
-    pipelineContext->AddAfterRenderTask(
-        [weak = WeakClaim(this)]() {
-            auto delegate = weak.Upgrade();
-            CHECK_NULL_VOID(delegate);
-            delegate->RegisterAvoidAreaChangeListener();
-        });
+    pipelineContext->AddAfterRenderTask([weak = WeakClaim(this)]() {
+        auto delegate = weak.Upgrade();
+        CHECK_NULL_VOID(delegate);
+        delegate->RegisterAvoidAreaChangeListener();
+    });
 }
 
 void WebDelegate::UpdateMetaViewport(bool isMetaViewportEnabled)
@@ -6795,8 +6835,8 @@ void WebDelegate::OnRenderProcessNotResponding(
             CHECK_NULL_VOID(delegate);
             auto onRenderProcessNotRespondingV2 = delegate->onRenderProcessNotRespondingV2_;
             if (onRenderProcessNotRespondingV2) {
-                onRenderProcessNotRespondingV2(std::make_shared<RenderProcessNotRespondingEvent>(
-                    jsStack, pid, static_cast<int>(reason)));
+                onRenderProcessNotRespondingV2(
+                    std::make_shared<RenderProcessNotRespondingEvent>(jsStack, pid, static_cast<int>(reason)));
             }
         },
         TaskExecutor::TaskType::JS, "ArkUIWebHandleRenderProcessNotResponding");
@@ -6838,7 +6878,7 @@ Offset WebDelegate::GetPosition(const std::string& embedId)
 {
     auto iter = embedDataInfo_.find(embedId);
     if (iter != embedDataInfo_.end()) {
-        std::shared_ptr<OHOS::NWeb::NWebNativeEmbedDataInfo> dataInfo  = iter->second;
+        std::shared_ptr<OHOS::NWeb::NWebNativeEmbedDataInfo> dataInfo = iter->second;
         if (dataInfo) {
             auto embedInfo = dataInfo->GetNativeEmbedInfo();
             return Offset(embedInfo->GetX(), embedInfo->GetY());
@@ -6922,7 +6962,7 @@ void WebDelegate::OnAvoidAreaChanged(const OHOS::Rosen::AvoidArea avoidArea, OHO
 
 void WebDelegate::OnInterceptKeyboardAttach(
     const std::shared_ptr<OHOS::NWeb::NWebCustomKeyboardHandler> keyboardHandler,
-    const std::map<std::string, std::string> &attributes, bool &useSystemKeyboard, int32_t &enterKeyType)
+    const std::map<std::string, std::string>& attributes, bool& useSystemKeyboard, int32_t& enterKeyType)
 {
     CHECK_NULL_VOID(onInterceptKeyboardAttachV2_);
     auto context = context_.Upgrade();
@@ -6980,7 +7020,7 @@ void WebDelegate::OnCursorUpdate(double x, double y, double width, double height
 
 void WebDelegate::OnSafeInsetsChange()
 {
-    NG::SafeAreaInsets resultSafeArea({0, 0}, {0, 0}, {0, 0}, {0, 0});
+    NG::SafeAreaInsets resultSafeArea({ 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 });
     resultSafeArea = resultSafeArea.Combine(systemSafeArea_);
     resultSafeArea = resultSafeArea.Combine(cutoutSafeArea_);
     resultSafeArea = resultSafeArea.Combine(navigationIndicatorSafeArea_);
@@ -6997,7 +7037,7 @@ void WebDelegate::OnSafeInsetsChange()
     if (resultSafeArea.right_.IsValid() && resultSafeArea.right_.start < currentArea_.Right()) {
         constexpr static int32_t CUTOUT_EDGES_BALANCE_FACTOR = 2;
         right = static_cast<int>(resultSafeArea.right_.end - resultSafeArea.right_.start +
-                (currentArea_.Right() - resultSafeArea.right_.end) * CUTOUT_EDGES_BALANCE_FACTOR);
+                                 (currentArea_.Right() - resultSafeArea.right_.end) * CUTOUT_EDGES_BALANCE_FACTOR);
     }
     int bottom = 0;
     if (resultSafeArea.bottom_.IsValid() && resultSafeArea.bottom_.start < currentArea_.Bottom()) {
@@ -7005,16 +7045,18 @@ void WebDelegate::OnSafeInsetsChange()
     }
 
     if (left < 0 || bottom < 0 || right < 0 || top < 0) {
-        TAG_LOGE(AceLogTag::ACE_WEB, "WebDelegate::OnSafeInsetsChange occur errors "
-                "ltrb:%{public}d,%{public}d,%{public}d,%{public}d", left, top, right, bottom);
+        TAG_LOGE(AceLogTag::ACE_WEB,
+            "WebDelegate::OnSafeInsetsChange occur errors "
+            "ltrb:%{public}d,%{public}d,%{public}d,%{public}d",
+            left, top, right, bottom);
         return;
     }
 
     TAG_LOGD(AceLogTag::ACE_WEB,
         "WebDelegate::OnSafeInsetsChange left:%{public}d top:%{public}d right:%{public}d bottom:%{public}d "
         "systemSafeArea:%{public}s cutoutSafeArea:%{public}s navigationIndicatorSafeArea:%{public}s "
-        "resultSafeArea:%{public}s currentArea:%{public}s", left, top, right, bottom,
-        systemSafeArea_.ToString().c_str(), cutoutSafeArea_.ToString().c_str(),
+        "resultSafeArea:%{public}s currentArea:%{public}s",
+        left, top, right, bottom, systemSafeArea_.ToString().c_str(), cutoutSafeArea_.ToString().c_str(),
         navigationIndicatorSafeArea_.ToString().c_str(), resultSafeArea.ToString().c_str(),
         currentArea_.ToString().c_str());
 
@@ -7038,12 +7080,7 @@ void WebDelegate::CreateOverlay(void* data, size_t len, int width, int height, i
     auto webPattern = webPattern_.Upgrade();
     CHECK_NULL_VOID(webPattern);
     webPattern->CreateOverlay(PixelMap::ConvertSkImageToPixmap(static_cast<const uint32_t*>(data), len, width, height),
-        offsetX,
-        offsetY,
-        rectWidth,
-        rectHeight,
-        pointX,
-        pointY);
+        offsetX, offsetY, rectWidth, rectHeight, pointX, pointY);
 }
 
 void WebDelegate::OnOverlayStateChanged(int offsetX, int offsetY, int rectWidth, int rectHeight)
@@ -7070,12 +7107,10 @@ void WebDelegate::OnDestroyImageAnalyzerOverlay()
 
 std::string WebDelegate::GetWebInfoType()
 {
-    std::string factoryLevel = NWebAdapterHelper::Instance()
-        .ParsePerfConfig("factoryConfig", "factoryLevel");
+    std::string factoryLevel = NWebAdapterHelper::Instance().ParsePerfConfig("factoryConfig", "factoryLevel");
     if (factoryLevel.empty()) {
         NWebAdapterHelper::Instance().ReadConfigIfNeeded();
-        factoryLevel = NWebAdapterHelper::Instance().
-            ParsePerfConfig("factoryConfig", "factoryLevel");
+        factoryLevel = NWebAdapterHelper::Instance().ParsePerfConfig("factoryConfig", "factoryLevel");
     }
     TAG_LOGD(AceLogTag::ACE_WEB, "read config factoryLevel: %{public}s ", factoryLevel.c_str());
     return factoryLevel;
@@ -7115,12 +7150,14 @@ void WebDelegate::SetSurfaceId(const std::string& surfaceId)
         TaskExecutor::TaskType::PLATFORM, "ArkUIWebSetSurfaceId");
 }
 
-std::string WebDelegate::SpanstringConvertHtml(const std::vector<uint8_t> &content)
+std::string WebDelegate::SpanstringConvertHtml(const std::vector<uint8_t>& content)
 {
     std::vector<uint8_t> tempVec(content.begin(), content.end());
     std::string htmlStr = OHOS::Ace::SpanToHtml::ToHtml(tempVec);
-    TAG_LOGD(AceLogTag::ACE_WEB, "pasteboard spasntring convert html success,"
-        " string length = %{public}u", static_cast<int32_t>(htmlStr.length()));
+    TAG_LOGD(AceLogTag::ACE_WEB,
+        "pasteboard spasntring convert html success,"
+        " string length = %{public}u",
+        static_cast<int32_t>(htmlStr.length()));
     return htmlStr;
 }
 } // namespace OHOS::Ace

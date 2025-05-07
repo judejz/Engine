@@ -13,14 +13,14 @@
  * limitations under the License.
  */
 
+#include "screencapturesetmicrophoneenabled_fuzzer.h"
+#include "aw_common.h"
+#include "directory_ex.h"
+#include "media_errors.h"
+#include "screen_capture.h"
+#include "string_ex.h"
 #include <cmath>
 #include <iostream>
-#include "aw_common.h"
-#include "string_ex.h"
-#include "media_errors.h"
-#include "directory_ex.h"
-#include "screen_capture.h"
-#include "screencapturesetmicrophoneenabled_fuzzer.h"
 
 using namespace std;
 using namespace OHOS;
@@ -28,87 +28,76 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureSetMicrophoneEnabledFuzzer::ScreenCaptureSetMicrophoneEnabledFuzzer()
-{
+ScreenCaptureSetMicrophoneEnabledFuzzer::
+    ScreenCaptureSetMicrophoneEnabledFuzzer() {}
+
+ScreenCaptureSetMicrophoneEnabledFuzzer::
+    ~ScreenCaptureSetMicrophoneEnabledFuzzer() {}
+
+void SetConfig(AVScreenCaptureConfig &config) {
+  AudioCaptureInfo miccapinfo = {.audioSampleRate = 48000,
+                                 .audioChannels = 2,
+                                 .audioSource = SOURCE_DEFAULT};
+
+  VideoCaptureInfo videocapinfo = {.videoFrameWidth = 720,
+                                   .videoFrameHeight = 1280,
+                                   .videoSource = VIDEO_SOURCE_SURFACE_RGBA};
+
+  AudioInfo audioinfo = {
+      .micCapInfo = miccapinfo,
+  };
+
+  VideoInfo videoinfo = {.videoCapInfo = videocapinfo};
+
+  config = {
+      .captureMode = CAPTURE_HOME_SCREEN,
+      .dataType = ORIGINAL_STREAM,
+      .audioInfo = audioinfo,
+      .videoInfo = videoinfo,
+  };
 }
 
-ScreenCaptureSetMicrophoneEnabledFuzzer::~ScreenCaptureSetMicrophoneEnabledFuzzer()
-{
-}
+bool ScreenCaptureSetMicrophoneEnabledFuzzer::
+    FuzzScreenCaptureSetMicrophoneEnabled(uint8_t *data, size_t size) {
+  if (data == nullptr || size < sizeof(bool)) {
+    return false;
+  }
+  bool retFlags = TestScreenCapture::CreateScreenCapture();
+  RETURN_IF(retFlags, false);
 
-void SetConfig(AVScreenCaptureConfig &config)
-{
-    AudioCaptureInfo miccapinfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = SOURCE_DEFAULT
-    };
+  AVScreenCaptureConfig config;
+  SetConfig(config);
+  constexpr uint32_t recorderTime = 3;
 
-    VideoCaptureInfo videocapinfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1280,
-        .videoSource = VIDEO_SOURCE_SURFACE_RGBA
-    };
-
-    AudioInfo audioinfo = {
-        .micCapInfo = miccapinfo,
-    };
-
-    VideoInfo videoinfo = {
-        .videoCapInfo = videocapinfo
-    };
-
-    config = {
-        .captureMode = CAPTURE_HOME_SCREEN,
-        .dataType = ORIGINAL_STREAM,
-        .audioInfo = audioinfo,
-        .videoInfo = videoinfo,
-    };
-}
-
-bool ScreenCaptureSetMicrophoneEnabledFuzzer::FuzzScreenCaptureSetMicrophoneEnabled(uint8_t *data, size_t size)
-{
-    if (data == nullptr || size < sizeof(bool)) {
-        return false;
-    }
-    bool retFlags = TestScreenCapture::CreateScreenCapture();
-    RETURN_IF(retFlags, false);
-
-    AVScreenCaptureConfig config;
-    SetConfig(config);
-    constexpr uint32_t recorderTime = 3;
-
-    std::shared_ptr<TestScreenCaptureCallbackTest> callbackobj
-        = std::make_shared<TestScreenCaptureCallbackTest>();
-    TestScreenCapture::SetMicrophoneEnabled(*reinterpret_cast<bool *>(data));
-    TestScreenCapture::SetScreenCaptureCallback(callbackobj);
-    TestScreenCapture::Init(config);
-    TestScreenCapture::StartScreenCapture();
-    sleep(recorderTime);
-    TestScreenCapture::StopScreenCapture();
-    TestScreenCapture::Release();
-    return true;
+  std::shared_ptr<TestScreenCaptureCallbackTest> callbackobj =
+      std::make_shared<TestScreenCaptureCallbackTest>();
+  TestScreenCapture::SetMicrophoneEnabled(*reinterpret_cast<bool *>(data));
+  TestScreenCapture::SetScreenCaptureCallback(callbackobj);
+  TestScreenCapture::Init(config);
+  TestScreenCapture::StartScreenCapture();
+  sleep(recorderTime);
+  TestScreenCapture::StopScreenCapture();
+  TestScreenCapture::Release();
+  return true;
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureSetMicrophoneEnabled(uint8_t *data, size_t size)
-{
-    if (data == nullptr) {
-        return true;
-    }
+bool FuzzTestScreenCaptureSetMicrophoneEnabled(uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return true;
+  }
 
-    if (size < sizeof(bool)) {
-        return true;
-    }
-    ScreenCaptureSetMicrophoneEnabledFuzzer testScreenCapture;
-    return testScreenCapture.FuzzScreenCaptureSetMicrophoneEnabled(data, size);
+  if (size < sizeof(bool)) {
+    return true;
+  }
+  ScreenCaptureSetMicrophoneEnabledFuzzer testScreenCapture;
+  return testScreenCapture.FuzzScreenCaptureSetMicrophoneEnabled(data, size);
 }
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::FuzzTestScreenCaptureSetMicrophoneEnabled(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::FuzzTestScreenCaptureSetMicrophoneEnabled(data, size);
+  return 0;
 }

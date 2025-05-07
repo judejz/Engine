@@ -23,97 +23,95 @@ namespace OHOS {
 namespace AAFwk {
 std::shared_ptr<AbilityManagerClient> AbilityManagerClient::instance_ = nullptr;
 
-Want &Want::SetElementName(const std::string &deviceId, const std::string &bundleName,
-    const std::string &abilityName, const std::string &moduleName)
-{
-    deviceId_ = deviceId;
-    bundleName_ = bundleName;
-    abilityName_ = abilityName;
-    moduleName_ = moduleName;
+Want &Want::SetElementName(const std::string &deviceId,
+                           const std::string &bundleName,
+                           const std::string &abilityName,
+                           const std::string &moduleName) {
+  deviceId_ = deviceId;
+  bundleName_ = bundleName;
+  abilityName_ = abilityName;
+  moduleName_ = moduleName;
 
-    return *this;
+  return *this;
 }
 
-Want &Want::SetAction(const std::string &action)
-{
-    action_ = action;
+Want &Want::SetAction(const std::string &action) {
+  action_ = action;
 
-    return *this;
+  return *this;
 }
 
-Want &Want::SetUri(const std::string &uri)
-{
-    uri_ = uri;
+Want &Want::SetUri(const std::string &uri) {
+  uri_ = uri;
 
-    return *this;
+  return *this;
 }
 
-Want &Want::SetType(const std::string &type)
-{
-    type_ = type;
+Want &Want::SetType(const std::string &type) {
+  type_ = type;
 
-    return *this;
+  return *this;
 }
 
-Want &Want::AddEntity(const std::string &entity)
-{
-    entities_.push_back(entity);
+Want &Want::AddEntity(const std::string &entity) {
+  entities_.push_back(entity);
 
-    return *this;
+  return *this;
 }
 
-Want &Want::SetParam(const std::string &key, const std::string &value)
-{
-    params_.emplace(key, value);
+Want &Want::SetParam(const std::string &key, const std::string &value) {
+  params_.emplace(key, value);
 
-    return *this;
+  return *this;
 }
 
-std::shared_ptr<AbilityManagerClient> AbilityManagerClient::GetInstance()
-{
-    if (instance_ == nullptr) {
-        instance_ = std::make_shared<AbilityManagerClient> ();
-    }
-    return instance_;
+std::shared_ptr<AbilityManagerClient> AbilityManagerClient::GetInstance() {
+  if (instance_ == nullptr) {
+    instance_ = std::make_shared<AbilityManagerClient>();
+  }
+  return instance_;
 }
 
-ErrCode AbilityManagerClient::StartAbility(const Want &want, int32_t requestCode, int32_t userId)
-{
-    (void)want;
-    (void)requestCode;
-    (void)userId;
+ErrCode AbilityManagerClient::StartAbility(const Want &want,
+                                           int32_t requestCode,
+                                           int32_t userId) {
+  (void)want;
+  (void)requestCode;
+  (void)userId;
 
-    MMI_HILOGI("StartAbility called");
-    if (callback_ != nullptr) {
-        callback_(want, err_);
-    }
+  MMI_HILOGI("StartAbility called");
+  if (callback_ != nullptr) {
+    callback_(want, err_);
+  }
 
-    return err_;
+  return err_;
 }
 
-ErrCode AbilityManagerClient::StartExtensionAbility(const Want &want, sptr<IRemoteObject> callerToken)
-{
-    (void)want;
-    (void)callerToken;
+ErrCode
+AbilityManagerClient::StartExtensionAbility(const Want &want,
+                                            sptr<IRemoteObject> callerToken) {
+  (void)want;
+  (void)callerToken;
 
-    return ERR_OK;
+  return ERR_OK;
 }
 
-void AbilityManagerClient::SetCallback(void (*cb)(const Want &want, ErrCode err))
-{
-    callback_ = cb;
+void AbilityManagerClient::SetCallback(void (*cb)(const Want &want,
+                                                  ErrCode err)) {
+  callback_ = cb;
 }
 
-void AbilityManagerClient::SetErrCode(ErrCode err)
-{
-    err_ = err;
-}
+void AbilityManagerClient::SetErrCode(ErrCode err) { err_ = err; }
 } // namespace AAFwk
 
 namespace EventFwk {
-    const std::string CommonEventSupport::COMMON_EVENT_SCREEN_OFF = "usual.event.SCREEN_OFF";
-    const std::string CommonEventSupport::COMMON_EVENT_SCREEN_ON = "usual.event.SCREEN_ON";
-    const std::string CommonEventSupport::COMMON_EVENT_SCREEN_LOCKED = "usual.event.SCREEN_LOCKED";
-    const std::string CommonEventSupport::COMMON_EVENT_SCREEN_UNLOCKED = "usual.event.SCREEN_UNLOCKED";
+const std::string CommonEventSupport::COMMON_EVENT_SCREEN_OFF =
+    "usual.event.SCREEN_OFF";
+const std::string CommonEventSupport::COMMON_EVENT_SCREEN_ON =
+    "usual.event.SCREEN_ON";
+const std::string CommonEventSupport::COMMON_EVENT_SCREEN_LOCKED =
+    "usual.event.SCREEN_LOCKED";
+const std::string CommonEventSupport::COMMON_EVENT_SCREEN_UNLOCKED =
+    "usual.event.SCREEN_UNLOCKED";
 } // namespace EventFwk
 } // namespace OHOS

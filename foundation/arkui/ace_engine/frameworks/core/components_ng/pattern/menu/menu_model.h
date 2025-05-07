@@ -30,7 +30,7 @@ public:
     virtual void SetFontWeight(FontWeight weight);
     virtual void SetFontStyle(Ace::FontStyle style);
     virtual void SetFontColor(const std::optional<Color>& color);
-    virtual void SetFontFamily(const std::vector<std::string> &families);
+    virtual void SetFontFamily(const std::vector<std::string>& families);
     virtual void ResetFontFamily() {};
     virtual void SetWidth(const Dimension& width);
     virtual void SetBorderRadius(const Dimension& radius);
@@ -41,6 +41,7 @@ public:
     virtual void SetExpandingMode(const NG::SubMenuExpandingMode& expandingMode) {};
     virtual void SetItemDivider(const V2::ItemDivider& divider) = 0;
     virtual void SetItemGroupDivider(const V2::ItemDivider& divider) = 0;
+
 private:
     static std::unique_ptr<MenuModel> instance_;
     static std::mutex mutex_;

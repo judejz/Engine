@@ -16,21 +16,21 @@
 #ifndef HCF_MD_SPI_H
 #define HCF_MD_SPI_H
 
-#include <stdint.h>
-#include "result.h"
 #include "blob.h"
 #include "object_base.h"
+#include "result.h"
+#include <stdint.h>
 
 typedef struct HcfMdSpi HcfMdSpi;
 
 struct HcfMdSpi {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    HcfResult (*engineUpdateMd)(HcfMdSpi *self, HcfBlob *input);
+  HcfResult (*engineUpdateMd)(HcfMdSpi *self, HcfBlob *input);
 
-    HcfResult (*engineDoFinalMd)(HcfMdSpi *self, HcfBlob *output);
+  HcfResult (*engineDoFinalMd)(HcfMdSpi *self, HcfBlob *output);
 
-    uint32_t (*engineGetMdLength)(HcfMdSpi *self);
+  uint32_t (*engineGetMdLength)(HcfMdSpi *self);
 };
 
 #endif

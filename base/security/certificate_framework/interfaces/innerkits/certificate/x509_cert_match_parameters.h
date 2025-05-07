@@ -25,34 +25,34 @@
 #include "cf_type.h"
 
 typedef struct {
-    CfGeneralNameType type;
-    CfBlob name;
+  CfGeneralNameType type;
+  CfBlob name;
 } SubjectAlternaiveNameData;
 
 typedef struct {
-    SubjectAlternaiveNameData *data;
-    uint32_t count;
+  SubjectAlternaiveNameData *data;
+  uint32_t count;
 } SubAltNameArray;
 
 typedef struct HcfX509CertMatchParams HcfX509CertMatchParams;
 struct HcfX509CertMatchParams {
-    HcfCertificate *x509Cert;
-    CfBlob *validDate;
-    CfBlob *issuer;
-    CfBlob *keyUsage;
-    CfBlob *serialNumber;
-    CfBlob *subject;
-    CfBlob *publicKey;
-    CfBlob *publicKeyAlgID;
-    SubAltNameArray *subjectAlternativeNames;
-    bool matchAllSubjectAltNames;
-    CfBlob *authorityKeyIdentifier;
-    int32_t minPathLenConstraint;
-    CfArray *extendedKeyUsage;
-    CfBlob *nameConstraints;
-    CfArray *certPolicy;
-    CfBlob *privateKeyValid;
-    CfBlob *subjectKeyIdentifier;
+  HcfCertificate *x509Cert;
+  CfBlob *validDate;
+  CfBlob *issuer;
+  CfBlob *keyUsage;
+  CfBlob *serialNumber;
+  CfBlob *subject;
+  CfBlob *publicKey;
+  CfBlob *publicKeyAlgID;
+  SubAltNameArray *subjectAlternativeNames;
+  bool matchAllSubjectAltNames;
+  CfBlob *authorityKeyIdentifier;
+  int32_t minPathLenConstraint;
+  CfArray *extendedKeyUsage;
+  CfBlob *nameConstraints;
+  CfArray *certPolicy;
+  CfBlob *privateKeyValid;
+  CfBlob *subjectKeyIdentifier;
 };
 
 #endif // X509_CERT_MATCH_PARAMETERS_H

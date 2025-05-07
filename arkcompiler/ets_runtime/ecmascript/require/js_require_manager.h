@@ -18,30 +18,29 @@
 
 #include "ecmascript/js_tagged_value-inl.h"
 #include "ecmascript/jspandafile/js_pandafile.h"
-#include "ecmascript/require/js_cjs_module_cache.h"
-#include "ecmascript/require/js_cjs_module.h"
-#include "ecmascript/require/js_cjs_require.h"
 #include "ecmascript/require/js_cjs_exports.h"
+#include "ecmascript/require/js_cjs_module.h"
+#include "ecmascript/require/js_cjs_module_cache.h"
+#include "ecmascript/require/js_cjs_require.h"
 
 namespace panda::ecmascript {
 struct CJSInfo {
-    JSHandle<CjsModule> moduleHdl;
-    JSHandle<JSTaggedValue> requireHdl;
-    JSHandle<CjsExports> exportsHdl;
-    JSHandle<JSTaggedValue> filenameHdl;
-    JSHandle<JSTaggedValue> dirnameHdl;
-    CJSInfo(JSHandle<CjsModule> &module,
-            JSHandle<JSTaggedValue> &require,
-            JSHandle<CjsExports> &exports,
-            JSHandle<JSTaggedValue> &filename,
-            JSHandle<JSTaggedValue> &dirname) : moduleHdl(module), requireHdl(require), exportsHdl(exports),
-                                                filenameHdl(filename), dirnameHdl(dirname) {}
+  JSHandle<CjsModule> moduleHdl;
+  JSHandle<JSTaggedValue> requireHdl;
+  JSHandle<CjsExports> exportsHdl;
+  JSHandle<JSTaggedValue> filenameHdl;
+  JSHandle<JSTaggedValue> dirnameHdl;
+  CJSInfo(JSHandle<CjsModule> &module, JSHandle<JSTaggedValue> &require,
+          JSHandle<CjsExports> &exports, JSHandle<JSTaggedValue> &filename,
+          JSHandle<JSTaggedValue> &dirname)
+      : moduleHdl(module), requireHdl(require), exportsHdl(exports),
+        filenameHdl(filename), dirnameHdl(dirname) {}
 };
 class RequireManager {
 public:
-    static void InitializeCommonJS(JSThread *thread, CJSInfo cjsInfo);
+  static void InitializeCommonJS(JSThread *thread, CJSInfo cjsInfo);
 
-    static void CollectExecutedExp(JSThread *thread, CJSInfo cjsInfo);
+  static void CollectExecutedExp(JSThread *thread, CJSInfo cjsInfo);
 };
 } // namespace panda::ecmascript
 #endif // ECMASCRIPT_REQUIRE_JS_REQUIRE_MANAGER_H

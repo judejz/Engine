@@ -21,13 +21,14 @@
 #include <tuple>
 #include <vector>
 
-#include "animation/rs_render_particle.h"
 #include "animation/rs_particle_noise_field.h"
+#include "animation/rs_render_particle.h"
 #include "common/rs_macros.h"
 #include "common/rs_matrix3.h"
 #include "common/rs_vector4.h"
 #include "effect/runtime_blender_builder.h"
 #include "modifier/rs_modifier_type.h"
+#include "property/rs_filter_cache_manager.h"
 #include "property/rs_properties_def.h"
 #include "render/rs_aibar_filter.h"
 #include "render/rs_border.h"
@@ -42,8 +43,6 @@
 #include "render/rs_shader.h"
 #include "render/rs_shadow.h"
 
-#include "property/rs_filter_cache_manager.h"
-
 namespace OHOS {
 namespace Rosen {
 class RSRenderNode;
@@ -53,7 +52,7 @@ class RSBackgroundImageDrawable;
 class RSBackgroundFilterDrawable;
 class RSShadowDrawable;
 class RSFilterDrawable;
-}
+} // namespace DrawableV2
 class RSB_EXPORT RSProperties final {
 public:
     RSProperties();
@@ -264,7 +263,7 @@ public:
     float GetFgBrightnessFract() const;
     void SetFgBrightnessParams(const std::optional<RSDynamicBrightnessPara>& params);
     std::optional<RSDynamicBrightnessPara> GetFgBrightnessParams() const;
-    
+
     void SetWaterRippleParams(const std::optional<RSWaterRipplePara>& params);
     std::optional<RSWaterRipplePara> GetWaterRippleParams() const;
     void SetWaterRippleProgress(const float& progress);
@@ -630,7 +629,7 @@ private:
     float spherizeDegree_ = 0.f;
     bool isSpherizeValid_ = false;
     float lightUpEffectDegree_ = 1.0f;
-    std::shared_ptr<RSFilter> foregroundFilter_ = nullptr; // view content filter
+    std::shared_ptr<RSFilter> foregroundFilter_ = nullptr;      // view content filter
     std::shared_ptr<RSFilter> foregroundFilterCache_ = nullptr; // view content filter via cache
     bool foregroundEffectDirty_ = false;
 
@@ -692,7 +691,7 @@ private:
     float frameOffsetX_ = 0.f;
     float frameOffsetY_ = 0.f;
     bool needFilter_ = false;
-    RRect rrect_ = RRect{};
+    RRect rrect_ = RRect {};
     Drawing::Matrix prevAbsMatrix_;
 
     RSRenderParticleVector particles_;

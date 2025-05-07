@@ -17,6 +17,7 @@
 #define PLUGINS_ABILITY_ACCESS_CONTROL_NAPI_COMMON_H
 #include <string>
 #include <vector>
+
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 namespace OHOS::Plugin {
@@ -24,10 +25,10 @@ struct AtManagerAsyncWorkData {
     explicit AtManagerAsyncWorkData(napi_env envValue);
     virtual ~AtManagerAsyncWorkData();
 
-    napi_env        env = nullptr;
+    napi_env env = nullptr;
     napi_async_work work = nullptr;
-    napi_deferred   deferred = nullptr;
-    napi_ref        callbackRef = nullptr;
+    napi_deferred deferred = nullptr;
+    napi_ref callbackRef = nullptr;
 };
 
 struct AtManagerAsyncContext : public AtManagerAsyncWorkData {

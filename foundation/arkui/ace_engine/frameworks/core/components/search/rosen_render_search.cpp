@@ -208,18 +208,17 @@ SkRRect RosenRenderSearch::MakeRRect(const Offset& offset, const Size& size, con
 #else
 RSRoundRect RosenRenderSearch::MakeRRect(const Offset& offset, const Size& size, const Border& border)
 {
-    RSRect rect(
-        offset.GetX(), offset.GetY(), offset.GetX() + size.Width(), offset.GetY() + size.Height());
+    RSRect rect(offset.GetX(), offset.GetY(), offset.GetX() + size.Width(), offset.GetY() + size.Height());
 
     std::vector<RSPoint> rectRadii(4);
-    rectRadii.at(RSRoundRect::CornerPos::TOP_LEFT_POS) = RSPoint(
-        NormalizeToPx(border.TopLeftRadius().GetX()), NormalizeToPx(border.TopLeftRadius().GetY()));
-    rectRadii.at(RSRoundRect::CornerPos::TOP_RIGHT_POS) = RSPoint(
-        NormalizeToPx(border.TopRightRadius().GetX()), NormalizeToPx(border.TopRightRadius().GetY()));
-    rectRadii.at(RSRoundRect::CornerPos::BOTTOM_RIGHT_POS) = RSPoint(
-        NormalizeToPx(border.BottomRightRadius().GetX()), NormalizeToPx(border.BottomRightRadius().GetY()));
-    rectRadii.at(RSRoundRect::CornerPos::BOTTOM_LEFT_POS) = RSPoint(
-        NormalizeToPx(border.BottomLeftRadius().GetX()), NormalizeToPx(border.BottomLeftRadius().GetY()));
+    rectRadii.at(RSRoundRect::CornerPos::TOP_LEFT_POS) =
+        RSPoint(NormalizeToPx(border.TopLeftRadius().GetX()), NormalizeToPx(border.TopLeftRadius().GetY()));
+    rectRadii.at(RSRoundRect::CornerPos::TOP_RIGHT_POS) =
+        RSPoint(NormalizeToPx(border.TopRightRadius().GetX()), NormalizeToPx(border.TopRightRadius().GetY()));
+    rectRadii.at(RSRoundRect::CornerPos::BOTTOM_RIGHT_POS) =
+        RSPoint(NormalizeToPx(border.BottomRightRadius().GetX()), NormalizeToPx(border.BottomRightRadius().GetY()));
+    rectRadii.at(RSRoundRect::CornerPos::BOTTOM_LEFT_POS) =
+        RSPoint(NormalizeToPx(border.BottomLeftRadius().GetX()), NormalizeToPx(border.BottomLeftRadius().GetY()));
 
     RSRoundRect rrect(rect, rectRadii);
     return rrect;

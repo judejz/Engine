@@ -13,38 +13,40 @@
  * limitations under the License.
  */
 #include "hcodec_loader.h"
-#include <dlfcn.h>
 #include "avcodec_errors.h"
 #include "avcodec_log.h"
+#include <dlfcn.h>
 
 namespace OHOS {
 namespace MediaAVCodec {
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "HCodecLoader"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK,
+                                               "HCodecLoader"};
 const char *HCODEC_LIB_PATH = "libhcodec.z.so";
 const char *HCODEC_CREATE_FUNC_NAME = "CreateHCodecByName";
 const char *HCODEC_GETCAPS_FUNC_NAME = "GetHCodecCapabilityList";
 } // namespace
-std::shared_ptr<CodecBase> HCodecLoader::CreateByName(const std::string &name)
-{
-    HCodecLoader &loader = GetInstance();
-    CHECK_AND_RETURN_RET_LOG(loader.Init() == AVCS_ERR_OK, nullptr, "Create codec by name failed: init error");
-    return loader.Create(name);
+std::shared_ptr<CodecBase> HCodecLoader::CreateByName(const std::string &name) {
+  HCodecLoader &loader = GetInstance();
+  CHECK_AND_RETURN_RET_LOG(loader.Init() == AVCS_ERR_OK, nullptr,
+                           "Create codec by name failed: init error");
+  return loader.Create(name);
 }
 
-int32_t HCodecLoader::GetCapabilityList(std::vector<CapabilityData> &caps)
-{
-    HCodecLoader &loader = GetInstance();
-    CHECK_AND_RETURN_RET_LOG(loader.Init() == AVCS_ERR_OK, AVCS_ERR_UNKNOWN, "Get capability failed: init error");
-    return loader.GetCaps(caps);
+int32_t HCodecLoader::GetCapabilityList(std::vector<CapabilityData> &caps) {
+  HCodecLoader &loader = GetInstance();
+  CHECK_AND_RETURN_RET_LOG(loader.Init() == AVCS_ERR_OK, AVCS_ERR_UNKNOWN,
+                           "Get capability failed: init error");
+  return loader.GetCaps(caps);
 }
 
-HCodecLoader::HCodecLoader() : VideoCodecLoader(HCODEC_LIB_PATH, HCODEC_CREATE_FUNC_NAME, HCODEC_GETCAPS_FUNC_NAME) {}
+HCodecLoader::HCodecLoader()
+    : VideoCodecLoader(HCODEC_LIB_PATH, HCODEC_CREATE_FUNC_NAME,
+                       HCODEC_GETCAPS_FUNC_NAME) {}
 
-HCodecLoader &HCodecLoader::GetInstance()
-{
-    static HCodecLoader loader;
-    return loader;
+HCodecLoader &HCodecLoader::GetInstance() {
+  static HCodecLoader loader;
+  return loader;
 }
 } // namespace MediaAVCodec
 } // namespace OHOS

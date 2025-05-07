@@ -16,45 +16,44 @@
 #include "ecmascript/ohos/tests/mock/mock_aot_runtime_info.h"
 
 namespace panda::test {
-MockAotRuntimeInfo::MockAotRuntimeInfo()
-{}
-MockAotRuntimeInfo::~MockAotRuntimeInfo()
-{}
-bool MockAotRuntimeInfo::GetRuntimeBuildId(char *buildId, int length) const
-{
-    char tmp[NAME_MAX] = "abcd1234567890";
-    if (strcpy_s(buildId, length, tmp) != 0) {
-        return false;
-    }
-    return true;
+MockAotRuntimeInfo::MockAotRuntimeInfo() {}
+MockAotRuntimeInfo::~MockAotRuntimeInfo() {}
+bool MockAotRuntimeInfo::GetRuntimeBuildId(char *buildId, int length) const {
+  char tmp[NAME_MAX] = "abcd1234567890";
+  if (strcpy_s(buildId, length, tmp) != 0) {
+    return false;
+  }
+  return true;
 }
 
-bool MockAotRuntimeInfo::GetMicrosecondsTimeStamp(char *timestamp, size_t length) const
-{
-    char tmp[ecmascript::ohos::AotRuntimeInfo::TIME_STAMP_SIZE] = "1970-01-01 00:00:00";
-    if (strcpy_s(timestamp, length, tmp) != 0) {
-        return false;
-    }
-    return true;
+bool MockAotRuntimeInfo::GetMicrosecondsTimeStamp(char *timestamp,
+                                                  size_t length) const {
+  char tmp[ecmascript::ohos::AotRuntimeInfo::TIME_STAMP_SIZE] =
+      "1970-01-01 00:00:00";
+  if (strcpy_s(timestamp, length, tmp) != 0) {
+    return false;
+  }
+  return true;
 }
 
-bool MockAotRuntimeInfo::GetCrashSandBoxRealPath(char *realOutPath, size_t length) const
-{
-    if (strcpy_s(realOutPath, length, SANBOX_DIR) != 0) {
-        return false;
-    }
-    if (strcat_s(realOutPath, length, "/") != 0) {
-        return false;
-    }
-    if (strcat_s(realOutPath, length, AOT_RUNTIME_INFO) != 0) {
-        return false;
-    }
-    return true;
+bool MockAotRuntimeInfo::GetCrashSandBoxRealPath(char *realOutPath,
+                                                 size_t length) const {
+  if (strcpy_s(realOutPath, length, SANBOX_DIR) != 0) {
+    return false;
+  }
+  if (strcat_s(realOutPath, length, "/") != 0) {
+    return false;
+  }
+  if (strcat_s(realOutPath, length, AOT_RUNTIME_INFO) != 0) {
+    return false;
+  }
+  return true;
 }
 
-bool MockAotRuntimeInfo::BuildRuntimeInfoPart(char *runtimeInfoPart, const char *soBuildId, const char *timestamp,
-    ecmascript::ohos::RuntimeInfoType type) const
-{
-    return ecmascript::ohos::AotRuntimeInfo::BuildRuntimeInfoPart(runtimeInfoPart, soBuildId, timestamp, type);
+bool MockAotRuntimeInfo::BuildRuntimeInfoPart(
+    char *runtimeInfoPart, const char *soBuildId, const char *timestamp,
+    ecmascript::ohos::RuntimeInfoType type) const {
+  return ecmascript::ohos::AotRuntimeInfo::BuildRuntimeInfoPart(
+      runtimeInfoPart, soBuildId, timestamp, type);
 }
-};
+}; // namespace panda::test

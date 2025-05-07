@@ -67,13 +67,15 @@ HWTEST_F(NetSettingsTest, IsUidForegroundTest002, TestSize.Level1)
     ASSERT_TRUE(ret);
 }
 
-HWTEST_F(NetSettingsTest, IsSystemTest001, TestSize.Level1) {
+HWTEST_F(NetSettingsTest, IsSystemTest001, TestSize.Level1)
+{
     uint32_t testSysUid = 500;
     bool ret = instance_.IsSystem(testSysUid);
     ASSERT_TRUE(ret);
 }
 
-HWTEST_F(NetSettingsTest, IsSystemTest002, TestSize.Level1) {
+HWTEST_F(NetSettingsTest, IsSystemTest002, TestSize.Level1)
+{
     bool ret = instance_.IsSystem(TEST_UID);
     ASSERT_FALSE(ret);
 }

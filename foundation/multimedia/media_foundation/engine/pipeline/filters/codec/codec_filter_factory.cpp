@@ -20,30 +20,33 @@
 #include "pipeline/filters/codec/audio_decoder/audio_decoder_filter.h"
 #include "pipeline/filters/codec/audio_encoder/audio_encoder_filter.h"
 #include "pipeline/filters/codec/codec_filter_base.h"
-#include "pipeline/filters/codec/video_decoder/video_decoder_filter.h"
 #include "pipeline/filters/codec/sync_mode.h"
+#include "pipeline/filters/codec/video_decoder/video_decoder_filter.h"
 
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
-std::shared_ptr<CodecFilterBase> CreateCodecFilter(const std::string& name, FilterCodecMode type)
-{
-    switch (type) {
-        case FilterCodecMode::AUDIO_SYNC_DECODER:
-            return std::make_shared<AudioDecoderFilter>(name, std::make_shared<SyncMode>("audioDec"));
-        case FilterCodecMode::AUDIO_ASYNC_DECODER:
-            return std::make_shared<AudioDecoderFilter>(name, std::make_shared<AsyncMode>("audioDec"));
+std::shared_ptr<CodecFilterBase> CreateCodecFilter(const std::string &name,
+                                                   FilterCodecMode type) {
+  switch (type) {
+  case FilterCodecMode::AUDIO_SYNC_DECODER:
+    return std::make_shared<AudioDecoderFilter>(
+        name, std::make_shared<SyncMode>("audioDec"));
+  case FilterCodecMode::AUDIO_ASYNC_DECODER:
+    return std::make_shared<AudioDecoderFilter>(
+        name, std::make_shared<AsyncMode>("audioDec"));
 #ifdef VIDEO_SUPPORT
-        case FilterCodecMode::VIDEO_SYNC_DECODER:
-            return std::make_shared<VideoDecoderFilter>(name, std::make_shared<SyncMode>("videoDec"));
-        case FilterCodecMode::VIDEO_ASYNC_DECODER:
-            return std::make_shared<VideoDecoderFilter>(name, std::make_shared<AsyncMode>("videoDec"));
+  case FilterCodecMode::VIDEO_SYNC_DECODER:
+    return std::make_shared<VideoDecoderFilter>(
+        name, std::make_shared<SyncMode>("videoDec"));
+  case FilterCodecMode::VIDEO_ASYNC_DECODER:
+    return std::make_shared<VideoDecoderFilter>(
+        name, std::make_shared<AsyncMode>("videoDec"));
 #endif
-        default:
-            return nullptr;
-    }
+  default:
+    return nullptr;
+  }
 }
-} // Pipeline
-} // Media
-} // OHOS
-
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS

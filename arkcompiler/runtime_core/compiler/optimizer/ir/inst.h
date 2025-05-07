@@ -677,7 +677,7 @@ public:
      * @return - new instruction
      */
     template <typename InstType, typename... Args>
-    [[nodiscard]] static InstType *New(ArenaAllocator *allocator, Args &&... args);
+    [[nodiscard]] static InstType *New(ArenaAllocator *allocator, Args &&...args);
 
     // NOLINTNEXTLINE(cppcoreguidelines-macro-usage)
 #define INST_DEF(opcode, base, ...) inline const base *CastTo##opcode() const;
@@ -2517,7 +2517,9 @@ public:
     IntrinsicInst(Opcode opcode, IntrinsicId intrinsic_id) : Base(opcode), intrinsic_id_(intrinsic_id) {}
 
     IntrinsicInst(Opcode opcode, DataType::Type type, uint32_t pc, IntrinsicId intrinsic_id)
-        : Base(opcode, type, pc), intrinsic_id_(intrinsic_id) {}
+        : Base(opcode, type, pc), intrinsic_id_(intrinsic_id)
+    {
+    }
 
     IntrinsicId GetIntrinsicId() const
     {
@@ -2869,7 +2871,7 @@ private:
 TryInst *GetTryBeginInst(const BasicBlock *try_begin_bb);
 
 template <typename InstType, typename... Args>
-InstType *Inst::New(ArenaAllocator *allocator, Args &&... args)
+InstType *Inst::New(ArenaAllocator *allocator, Args &&...args)
 {
     static_assert(alignof(InstType) >= alignof(uintptr_t));
     // NOLINTNEXTLINE(readability-braces-around-statements, bugprone-branch-clone)

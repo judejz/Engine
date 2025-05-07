@@ -22,13 +22,13 @@
 #include <string>
 #include <vector>
 
-#include "i_net_supplier_callback.h"
-#include "i_net_conn_callback.h"
 #include "http_proxy.h"
-#include "network.h"
+#include "i_net_conn_callback.h"
+#include "i_net_supplier_callback.h"
 #include "net_caps.h"
 #include "net_specifier.h"
 #include "net_supplier_info.h"
+#include "network.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

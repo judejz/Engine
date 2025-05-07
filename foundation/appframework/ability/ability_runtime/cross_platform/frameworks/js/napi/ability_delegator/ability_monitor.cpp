@@ -22,11 +22,11 @@
 namespace OHOS {
 namespace AbilityDelegatorJs {
 using namespace OHOS::AbilityRuntime;
-AbilityMonitor::AbilityMonitor(const std::string &name, const std::shared_ptr<JSAbilityMonitor> &jsAbilityMonitor)
+AbilityMonitor::AbilityMonitor(const std::string& name, const std::shared_ptr<JSAbilityMonitor>& jsAbilityMonitor)
     : IAbilityMonitor(name), jsMonitor_(jsAbilityMonitor)
 {}
 
-void AbilityMonitor::OnAbilityStart(const std::weak_ptr<NativeReference> &abilityObj)
+void AbilityMonitor::OnAbilityStart(const std::weak_ptr<NativeReference>& abilityObj)
 {
     RESMGR_HILOGI(RESMGR_TAG, "enter");
 
@@ -39,7 +39,7 @@ void AbilityMonitor::OnAbilityStart(const std::weak_ptr<NativeReference> &abilit
     RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void AbilityMonitor::OnAbilityForeground(const std::weak_ptr<NativeReference> &abilityObj)
+void AbilityMonitor::OnAbilityForeground(const std::weak_ptr<NativeReference>& abilityObj)
 {
     RESMGR_HILOGI(RESMGR_TAG, "enter");
 
@@ -52,7 +52,7 @@ void AbilityMonitor::OnAbilityForeground(const std::weak_ptr<NativeReference> &a
     RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void AbilityMonitor::OnAbilityBackground(const std::weak_ptr<NativeReference> &abilityObj)
+void AbilityMonitor::OnAbilityBackground(const std::weak_ptr<NativeReference>& abilityObj)
 {
     RESMGR_HILOGI(RESMGR_TAG, "enter");
 
@@ -65,7 +65,7 @@ void AbilityMonitor::OnAbilityBackground(const std::weak_ptr<NativeReference> &a
     RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void AbilityMonitor::OnAbilityStop(const std::weak_ptr<NativeReference> &abilityObj)
+void AbilityMonitor::OnAbilityStop(const std::weak_ptr<NativeReference>& abilityObj)
 {
     RESMGR_HILOGI(RESMGR_TAG, "enter");
 
@@ -78,7 +78,7 @@ void AbilityMonitor::OnAbilityStop(const std::weak_ptr<NativeReference> &ability
     RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void AbilityMonitor::OnWindowStageCreate(const std::weak_ptr<NativeReference> &abilityObj)
+void AbilityMonitor::OnWindowStageCreate(const std::weak_ptr<NativeReference>& abilityObj)
 {
     RESMGR_HILOGI(RESMGR_TAG, "enter");
 
@@ -91,7 +91,7 @@ void AbilityMonitor::OnWindowStageCreate(const std::weak_ptr<NativeReference> &a
     RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void AbilityMonitor::OnWindowStageRestore(const std::weak_ptr<NativeReference> &abilityObj)
+void AbilityMonitor::OnWindowStageRestore(const std::weak_ptr<NativeReference>& abilityObj)
 {
     RESMGR_HILOGI(RESMGR_TAG, "enter");
 
@@ -104,7 +104,7 @@ void AbilityMonitor::OnWindowStageRestore(const std::weak_ptr<NativeReference> &
     RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void AbilityMonitor::OnWindowStageDestroy(const std::weak_ptr<NativeReference> &abilityObj)
+void AbilityMonitor::OnWindowStageDestroy(const std::weak_ptr<NativeReference>& abilityObj)
 {
     RESMGR_HILOGI(RESMGR_TAG, "enter");
 
@@ -116,5 +116,5 @@ void AbilityMonitor::OnWindowStageDestroy(const std::weak_ptr<NativeReference> &
 
     RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
-}  // namespace AbilityDelegatorJs
-}  // namespace OHOS
+} // namespace AbilityDelegatorJs
+} // namespace OHOS

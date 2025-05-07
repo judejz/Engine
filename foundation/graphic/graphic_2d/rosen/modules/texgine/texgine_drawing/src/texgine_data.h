@@ -19,7 +19,6 @@
 #include <memory>
 
 #include "drawing.h"
-
 #include "texgine_canvas.h"
 #include "texgine_picture.h"
 
@@ -36,8 +35,8 @@ public:
     /*
      * @brief Set SkData to TexgineData
      */
-    void SetData(const std::shared_ptr<RSData> &data);
-    static std::shared_ptr<TexgineData> MakeFromFileName(const std::string &path);
+    void SetData(const std::shared_ptr<RSData>& data);
+    static std::shared_ptr<TexgineData> MakeFromFileName(const std::string& path);
 
 private:
     std::shared_ptr<RSData> data_ = nullptr;

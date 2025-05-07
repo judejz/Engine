@@ -47,40 +47,23 @@ bool DOMVideo::SetSpecializedAttr(const std::pair<std::string, std::string>& att
     // Operator map for attr
     static const std::unordered_map<std::string, void (*)(const RefPtr<VideoComponent>&, const std::string&)>
         attrOperators = {
-            { DOM_VIDEO_MUTED,
-                [](const RefPtr<VideoComponent>& video, const std::string& val) {
-                    video->SetMute(StringToBool(val));
-                } },
-            { DOM_VIDEO_SRC,
-                [](const RefPtr<VideoComponent>& video, const std::string& val) {
-                    video->SetSrc(val);
-                } },
-            { DOM_VIDEO_AUTOPLAY,
-                [](const RefPtr<VideoComponent>& video, const std::string& val) {
-                    video->SetAutoPlay(StringToBool(val));
-                } },
+            { DOM_VIDEO_MUTED, [](const RefPtr<VideoComponent>& video,
+                                   const std::string& val) { video->SetMute(StringToBool(val)); } },
+            { DOM_VIDEO_SRC, [](const RefPtr<VideoComponent>& video, const std::string& val) { video->SetSrc(val); } },
+            { DOM_VIDEO_AUTOPLAY, [](const RefPtr<VideoComponent>& video,
+                                      const std::string& val) { video->SetAutoPlay(StringToBool(val)); } },
             { DOM_VIDEO_POSTER,
-                [](const RefPtr<VideoComponent>& video, const std::string& val) {
-                    video->SetPoster(val);
-                } },
-            { DOM_VIDEO_CONTROLS,
-                [](const RefPtr<VideoComponent>& video, const std::string& val) {
-                    video->SetNeedControls(StringToBool(val));
-                } },
-            { DOM_VIDEO_LOOP,
-                [](const RefPtr<VideoComponent>& video, const std::string& val) {
-                    video->SetLoop(StringToBool(val));
-                } },
-            { DOM_VIDEO_START_TIME,
-                [](const RefPtr<VideoComponent>& video, const std::string& val) {
-                    video->SetStartTime(StringToInt(val));
-                } },
-            { DOM_VIDEO_SPEED, [](const RefPtr<VideoComponent>& video, const std::string& val) {
-                    video->SetSpeed(StringUtils::StringToDouble(val));
-                } },
-            { DOM_VIDEO_DIRECTION, [](const RefPtr<VideoComponent>& video, const std::string& val) {
-                    video->SetDirection(val);
-                } },
+                [](const RefPtr<VideoComponent>& video, const std::string& val) { video->SetPoster(val); } },
+            { DOM_VIDEO_CONTROLS, [](const RefPtr<VideoComponent>& video,
+                                      const std::string& val) { video->SetNeedControls(StringToBool(val)); } },
+            { DOM_VIDEO_LOOP, [](const RefPtr<VideoComponent>& video,
+                                  const std::string& val) { video->SetLoop(StringToBool(val)); } },
+            { DOM_VIDEO_START_TIME, [](const RefPtr<VideoComponent>& video,
+                                        const std::string& val) { video->SetStartTime(StringToInt(val)); } },
+            { DOM_VIDEO_SPEED, [](const RefPtr<VideoComponent>& video,
+                                   const std::string& val) { video->SetSpeed(StringUtils::StringToDouble(val)); } },
+            { DOM_VIDEO_DIRECTION,
+                [](const RefPtr<VideoComponent>& video, const std::string& val) { video->SetDirection(val); } },
         };
     auto operatorIter = attrOperators.find(attr.first);
     if (operatorIter != attrOperators.end()) {
@@ -97,10 +80,10 @@ bool DOMVideo::SetSpecializedStyle(const std::pair<std::string, std::string>& st
         styleOperators = {
             // Set video-fit
             { DOM_VIDEO_FIT, [](const RefPtr<VideoComponent>& video,
-                             const std::string& val) { video->SetFit(ConvertStrToFit(val)); } },
+                                 const std::string& val) { video->SetFit(ConvertStrToFit(val)); } },
             // Set video-position
             { DOM_VIDEO_POSITION, [](const RefPtr<VideoComponent>& video,
-                                const std::string& val) { video->SetImagePosition(ConvertStrToPosition(val)); } },
+                                      const std::string& val) { video->SetImagePosition(ConvertStrToPosition(val)); } },
         };
     auto operatorIter = styleOperators.find(style.first);
     if (operatorIter != styleOperators.end()) {
@@ -116,7 +99,7 @@ bool DOMVideo::AddSpecializedEvent(int32_t pageId, const std::string& event)
     static const std::unordered_map<std::string, void (*)(const RefPtr<VideoComponent>&, const EventMarker&)>
         eventOperators = {
             { DOM_VIDEO_EVENT_PREPARED, [](const RefPtr<VideoComponent>& video,
-                                        const EventMarker& event) { video->SetPreparedEventId(event); } },
+                                            const EventMarker& event) { video->SetPreparedEventId(event); } },
             { DOM_VIDEO_EVENT_START,
                 [](const RefPtr<VideoComponent>& video, const EventMarker& event) { video->SetStartEventId(event); } },
             { DOM_VIDEO_EVENT_PAUSE,
@@ -128,11 +111,11 @@ bool DOMVideo::AddSpecializedEvent(int32_t pageId, const std::string& event)
             { DOM_VIDEO_EVENT_ERROR,
                 [](const RefPtr<VideoComponent>& video, const EventMarker& event) { video->SetErrorEventId(event); } },
             { DOM_VIDEO_EVENT_SEEKING, [](const RefPtr<VideoComponent>& video,
-                                       const EventMarker& event) { video->SetSeekingEventId(event); } },
+                                           const EventMarker& event) { video->SetSeekingEventId(event); } },
             { DOM_VIDEO_EVENT_SEEKED,
                 [](const RefPtr<VideoComponent>& video, const EventMarker& event) { video->SetSeekedEventId(event); } },
             { DOM_VIDEO_EVENT_TIMEUPDATE, [](const RefPtr<VideoComponent>& video,
-                                          const EventMarker& event) { video->SetTimeUpdateEventId(event); } },
+                                              const EventMarker& event) { video->SetTimeUpdateEventId(event); } },
             { DOM_VIDEO_EVENT_FULLSCREENCHANGE,
                 [](const RefPtr<VideoComponent>& video, const EventMarker& event) {
                     video->SetFullscreenChangeEventId(event);
@@ -165,9 +148,9 @@ void DOMVideo::CallSpecializedMethod(const std::string& method, const std::strin
                 } },
             { DOM_VIDEO_METHOD_STOP,
                 [](const RefPtr<VideoComponent>& video, const std::string& args) {
-                  auto controller = video->GetVideoController();
-                  ACE_DCHECK(controller);
-                  controller->Stop();
+                    auto controller = video->GetVideoController();
+                    ACE_DCHECK(controller);
+                    controller->Stop();
                 } },
             { DOM_VIDEO_METHOD_SEEK_TO,
                 [](const RefPtr<VideoComponent>& video, const std::string& args) {

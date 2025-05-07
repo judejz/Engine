@@ -16,72 +16,49 @@
 #include "sync_target.h"
 
 #include "db_errno.h"
-#include "sync_operation.h"
 #include "log_print.h"
+#include "sync_operation.h"
 
 namespace DistributedDB {
-SyncTarget::~SyncTarget()
-{
-    operation_ = nullptr;
-}
+SyncTarget::~SyncTarget() { operation_ = nullptr; }
 
-int SyncTarget::GetSyncId() const
-{
-    if (operation_ == nullptr) {
-        return 0;
-    }
-    return operation_->GetSyncId();
-}
-
-void SyncTarget::SetTaskType(int taskType)
-{
-    taskType_ = taskType;
-}
-
-int SyncTarget::GetTaskType() const
-{
-    return taskType_;
-}
-
-void SyncTarget::SetMode(int mode)
-{
-    mode_ = mode;
-}
-
-int SyncTarget::GetMode() const
-{
-    return mode_;
-}
-
-void SyncTarget::SetSyncOperation(SyncOperation *operation)
-{
-    if ((operation != nullptr) && !operation->IsKilled()) {
-        operation_ = operation;
-        mode_ = operation->GetMode();
-        taskType_ = REQUEST;
-    }
-    operation_ = operation;
-}
-
-void SyncTarget::GetSyncOperation(SyncOperation *&operation) const
-{
-    if (operation_ == nullptr) {
-        LOGD("GetSyncOperation is nullptr");
-    }
-    operation = operation_;
-}
-
-bool SyncTarget::IsAutoSync() const
-{
-    if (operation_ == nullptr) {
-        return false;
-    }
-    return operation_->IsAutoSync();
-}
-
-uint32_t SyncTarget::GetResponseSessionId() const
-{
+int SyncTarget::GetSyncId() const {
+  if (operation_ == nullptr) {
     return 0;
+  }
+  return operation_->GetSyncId();
 }
-} // namespace DistributedDB
 
+void SyncTarget::SetTaskType(int taskType) { taskType_ = taskType; }
+
+int SyncTarget::GetTaskType() const { return taskType_; }
+
+void SyncTarget::SetMode(int mode) { mode_ = mode; }
+
+int SyncTarget::GetMode() const { return mode_; }
+
+void SyncTarget::SetSyncOperation(SyncOperation *operation) {
+  if ((operation != nullptr) && !operation->IsKilled()) {
+    operation_ = operation;
+    mode_ = operation->GetMode();
+    taskType_ = REQUEST;
+  }
+  operation_ = operation;
+}
+
+void SyncTarget::GetSyncOperation(SyncOperation *&operation) const {
+  if (operation_ == nullptr) {
+    LOGD("GetSyncOperation is nullptr");
+  }
+  operation = operation_;
+}
+
+bool SyncTarget::IsAutoSync() const {
+  if (operation_ == nullptr) {
+    return false;
+  }
+  return operation_->IsAutoSync();
+}
+
+uint32_t SyncTarget::GetResponseSessionId() const { return 0; }
+} // namespace DistributedDB

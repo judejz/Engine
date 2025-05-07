@@ -22,34 +22,32 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void JSNApiStartDebuggerFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        int32_t instanceId = 0;
-        const int32_t int32ByteLen = 4;
-        if (size > int32ByteLen) {
-            size = int32ByteLen;
-        }
-        if (memcpy_s(&instanceId, int32ByteLen, data, size) != 0) {
-            std::cout << "memcpy_s failed !" << std::endl;
-            UNREACHABLE();
-        }
-        JSNApi::DebugOption const debugOption = {nullptr, true, -1};
-        JSNApi::StartDebugger(vm, debugOption, instanceId);
-        JSNApi::StopDebugger(vm);
-        JSNApi::DestroyJSVM(vm);
-    }
+void JSNApiStartDebuggerFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  int32_t instanceId = 0;
+  const int32_t int32ByteLen = 4;
+  if (size > int32ByteLen) {
+    size = int32ByteLen;
+  }
+  if (memcpy_s(&instanceId, int32ByteLen, data, size) != 0) {
+    std::cout << "memcpy_s failed !" << std::endl;
+    UNREACHABLE();
+  }
+  JSNApi::DebugOption const debugOption = {nullptr, true, -1};
+  JSNApi::StartDebugger(vm, debugOption, instanceId);
+  JSNApi::StopDebugger(vm);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSNApiStartDebuggerFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSNApiStartDebuggerFuzzTest(data, size);
+  return 0;
 }

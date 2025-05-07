@@ -17,27 +17,29 @@
 
 #include <atomic>
 #include <condition_variable>
+#include <event_handler.h>
 #include <functional>
 #include <mutex>
 #include <thread>
 #include <unordered_map>
 #include <vector>
-#include <event_handler.h>
+
+#include "jank_detector/rs_jank_detector.h"
 
 #include "common/rs_thread_handler.h"
 #include "common/rs_thread_looper.h"
-#include "jank_detector/rs_jank_detector.h"
 #include "pipeline/rs_canvas_render_node.h"
 #include "pipeline/rs_render_thread_visitor.h"
 #include "platform/drawing/rs_vsync_client.h"
 #ifdef NEW_RENDER_CONTEXT
-#include "render_backend/render_context_factory.h"
 #include "drawing_context.h"
+#include "render_backend/render_context_factory.h"
 #else
 #include "render_context/render_context.h"
 #endif
-#include "transaction/rs_transaction_proxy.h"
 #include "vsync_receiver.h"
+
+#include "transaction/rs_transaction_proxy.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -89,7 +91,7 @@ public:
     }
     void SetHighContrast(bool enabled)
     {
-        isHighContrastEnabled_  = enabled;
+        isHighContrastEnabled_ = enabled;
     }
     bool isHighContrastEnabled() const
     {
@@ -108,8 +110,7 @@ public:
         }
     }
 
-    void AddSurfaceChangedCallBack(uint64_t id,
-        const std::function<void(float, float, float, float)>& callback)
+    void AddSurfaceChangedCallBack(uint64_t id, const std::function<void(float, float, float, float)>& callback)
     {
         if (visitor_ == nullptr) {
             visitor_ = std::make_shared<RSRenderThreadVisitor>();

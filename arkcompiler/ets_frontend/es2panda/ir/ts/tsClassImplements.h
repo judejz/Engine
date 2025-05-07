@@ -20,12 +20,12 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -33,31 +33,29 @@ class TSTypeParameterInstantiation;
 
 class TSClassImplements : public Expression {
 public:
-    explicit TSClassImplements(Expression *expression, TSTypeParameterInstantiation *typeParameters)
-        : Expression(AstNodeType::TS_CLASS_IMPLEMENTS), expression_(expression), typeParameters_(typeParameters)
-    {
-    }
+  explicit TSClassImplements(Expression *expression,
+                             TSTypeParameterInstantiation *typeParameters)
+      : Expression(AstNodeType::TS_CLASS_IMPLEMENTS), expression_(expression),
+        typeParameters_(typeParameters) {}
 
-    const Expression *Expr() const
-    {
-        return expression_;
-    }
+  const Expression *Expr() const { return expression_; }
 
-    const TSTypeParameterInstantiation *TypeParameters() const
-    {
-        return typeParameters_;
-    }
+  const TSTypeParameterInstantiation *TypeParameters() const {
+    return typeParameters_;
+  }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Expression *expression_;
-    TSTypeParameterInstantiation *typeParameters_;
+  Expression *expression_;
+  TSTypeParameterInstantiation *typeParameters_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

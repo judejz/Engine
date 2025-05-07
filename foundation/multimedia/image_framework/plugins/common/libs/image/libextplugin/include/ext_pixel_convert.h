@@ -24,17 +24,17 @@
 namespace OHOS {
 namespace ImagePlugin {
 struct ExtPixels {
-    uint8_t* data;
-    size_t byteCount;
-    size_t pixelCount;
+  uint8_t *data;
+  size_t byteCount;
+  size_t pixelCount;
 };
 
 class ExtPixelConvert {
 public:
-    static uint32_t RGBxToRGB(const ExtPixels &src, ExtPixels &dst);
-    static uint32_t RGBToRGBx(const ExtPixels &src, ExtPixels &dst);
+  static uint32_t RGBxToRGB(const ExtPixels &src, ExtPixels &dst);
+  static uint32_t RGBToRGBx(const ExtPixels &src, ExtPixels &dst);
 };
-} // namespace Media
+} // namespace ImagePlugin
 } // namespace OHOS
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_EXT_PIXEL_CONVERT_H

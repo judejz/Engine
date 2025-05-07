@@ -14,6 +14,7 @@
  */
 
 #include <cstddef>
+
 #include "gtest/gtest.h"
 #include "skia_adapter/skia_runtime_blender_builder.h"
 

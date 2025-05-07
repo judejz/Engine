@@ -24,6 +24,7 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT SheetDragBarPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(SheetDragBarPaintMethod, NodePaintMethod);
+
 public:
     SheetDragBarPaintMethod() = default;
     ~SheetDragBarPaintMethod() override = default;

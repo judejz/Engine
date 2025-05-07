@@ -16,22 +16,22 @@
 #ifndef HCF_RAND_H
 #define HCF_RAND_H
 
-#include <stdint.h>
-#include "result.h"
 #include "object_base.h"
+#include "result.h"
+#include <stdint.h>
 
 #include "blob.h"
 
 typedef struct HcfRand HcfRand;
 
 struct HcfRand {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    const char *(*getAlgoName)(HcfRand *self);
+  const char *(*getAlgoName)(HcfRand *self);
 
-    HcfResult (*generateRandom)(HcfRand *self, int32_t numBytes, HcfBlob *random);
+  HcfResult (*generateRandom)(HcfRand *self, int32_t numBytes, HcfBlob *random);
 
-    HcfResult (*setSeed)(HcfRand *self, HcfBlob *seed);
+  HcfResult (*setSeed)(HcfRand *self, HcfBlob *seed);
 };
 
 #ifdef __cplusplus

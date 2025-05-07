@@ -21,16 +21,16 @@
 namespace OHOS {
 namespace ImagePlugin {
 struct GridInfo {
-    uint32_t displayWidth = 0;
-    uint32_t displayHeight = 0;
-    bool enableGrid = false;
-    uint32_t cols = 0;
-    uint32_t rows = 0;
-    uint32_t tileWidth = 0;
-    uint32_t tileHeight = 0;
+  uint32_t displayWidth = 0;
+  uint32_t displayHeight = 0;
+  bool enableGrid = false;
+  uint32_t cols = 0;
+  uint32_t rows = 0;
+  uint32_t tileWidth = 0;
+  uint32_t tileHeight = 0;
 
-    bool IsValid() const;
+  bool IsValid() const;
 };
-}
-}
-#endif //IMAGE_CODEC_GRID_INFO_H
+} // namespace ImagePlugin
+} // namespace OHOS
+#endif // IMAGE_CODEC_GRID_INFO_H

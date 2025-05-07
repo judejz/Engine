@@ -22,9 +22,9 @@ class PandaGen;
 
 class Hoisting {
 public:
-    static void Hoist(PandaGen *pg);
+  static void Hoist(PandaGen *pg);
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

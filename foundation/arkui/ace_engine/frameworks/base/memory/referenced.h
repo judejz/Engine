@@ -142,9 +142,12 @@ public:
     }
     // Construct instance by other 'RefPtr' that inherited from type 'T'.
     template<class O>
-    ACE_REMOVE(explicit) RefPtr(const RefPtr<O>& other) : RefPtr(other.rawPtr_) {}
+    ACE_REMOVE(explicit)
+    RefPtr(const RefPtr<O>& other) : RefPtr(other.rawPtr_)
+    {}
     template<class O>
-    ACE_REMOVE(explicit) RefPtr(RefPtr<O>&& other) : rawPtr_(other.rawPtr_)
+    ACE_REMOVE(explicit)
+    RefPtr(RefPtr<O>&& other) : rawPtr_(other.rawPtr_)
     {
         other.rawPtr_ = nullptr;
     }
@@ -322,17 +325,21 @@ public:
     }
     // Construct instance by other 'WeakPtr' that inherited from type 'T'.
     template<class O>
-    ACE_REMOVE(explicit) WeakPtr(const WeakPtr<O>& other) : WeakPtr(other.unsafeRawPtr_, other.refCounter_) {}
+    ACE_REMOVE(explicit)
+    WeakPtr(const WeakPtr<O>& other) : WeakPtr(other.unsafeRawPtr_, other.refCounter_)
+    {}
     template<class O>
-    ACE_REMOVE(explicit) WeakPtr(WeakPtr<O>&& other)
-        : unsafeRawPtr_(other.unsafeRawPtr_), refCounter_(other.refCounter_)
+    ACE_REMOVE(explicit)
+    WeakPtr(WeakPtr<O>&& other) : unsafeRawPtr_(other.unsafeRawPtr_), refCounter_(other.refCounter_)
     {
         other.unsafeRawPtr_ = nullptr;
         other.refCounter_ = nullptr;
     }
     // Construct instance by 'RefPtr' that inherited from type 'T' or 'T' itself.
     template<class O>
-    ACE_REMOVE(explicit) WeakPtr(const RefPtr<O>& other) : WeakPtr(other.rawPtr_) {}
+    ACE_REMOVE(explicit)
+    WeakPtr(const RefPtr<O>& other) : WeakPtr(other.rawPtr_)
+    {}
     ACE_REMOVE(explicit) WeakPtr(const RefPtr<T>& other) : WeakPtr(other.rawPtr_) {}
 
     ~WeakPtr()

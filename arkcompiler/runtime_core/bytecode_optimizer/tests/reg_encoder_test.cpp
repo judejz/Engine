@@ -49,7 +49,7 @@ HWTEST_F(RegEncoderTest, reg_encoder_test_001, TestSize.Level1)
     const char *test_method_name = "func4";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pFile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pFile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -73,7 +73,7 @@ HWTEST_F(RegEncoderTest, reg_encoder_test_002, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pFile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pFile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }

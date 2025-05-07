@@ -22,16 +22,20 @@
 
 struct VideoProcessing_Callback {
 public:
-    static VideoProcessing_ErrorCode Create(VideoProcessing_Callback** instance);
-    static VideoProcessing_ErrorCode Destroy(VideoProcessing_Callback* instance);
+  static VideoProcessing_ErrorCode Create(VideoProcessing_Callback **instance);
+  static VideoProcessing_ErrorCode Destroy(VideoProcessing_Callback *instance);
 
-    std::shared_ptr<OHOS::Media::VideoProcessingEngine::VideoProcessingCallbackNative> GetObj() const;
+  std::shared_ptr<
+      OHOS::Media::VideoProcessingEngine::VideoProcessingCallbackNative>
+  GetObj() const;
 
 private:
-    VideoProcessing_Callback();
-    ~VideoProcessing_Callback();
+  VideoProcessing_Callback();
+  ~VideoProcessing_Callback();
 
-    std::shared_ptr<OHOS::Media::VideoProcessingEngine::VideoProcessingCallbackNative> videoProcessingCallback_{};
+  std::shared_ptr<
+      OHOS::Media::VideoProcessingEngine::VideoProcessingCallbackNative>
+      videoProcessingCallback_{};
 };
 
 #endif // VIDEO_PROCESSING_CALLBACK_IMPL_H

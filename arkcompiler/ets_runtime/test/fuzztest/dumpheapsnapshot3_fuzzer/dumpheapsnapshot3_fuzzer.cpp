@@ -15,10 +15,10 @@
 
 #include "dumpheapsnapshot3_fuzzer.h"
 
-#include "ecmascript/napi/include/jsnapi.h"
-#include "ecmascript/napi/include/dfx_jsnapi.h"
-#include "ecmascript/ecma_string-inl.h"
 #include "ecmascript/dfx/hprof/file_stream.h"
+#include "ecmascript/ecma_string-inl.h"
+#include "ecmascript/napi/include/dfx_jsnapi.h"
+#include "ecmascript/napi/include/jsnapi.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
@@ -27,36 +27,34 @@ using panda::ecmascript::FileStream;
 #define MAXBYTELEN sizeof(double)
 
 namespace OHOS {
-    void DumpHeapSnapshot3FuzzTest(const uint8_t* data, size_t size)
-    {
-        if (size <= 0) {
-            return;
-        }
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        size_t maxEnumNum = static_cast<size_t>(DumpFormat::OTHER) + 1;
-        DumpFormat dumpFormat = static_cast<DumpFormat>(size % maxEnumNum);
-        DumpSnapShotOption dumpOption;
-        dumpOption.dumpFormat = dumpFormat;
-        dumpOption.isVmMode = true;
-        dumpOption.isPrivate = false;
-        dumpOption.captureNumericValue = false;
-        if (size > MAXBYTELEN) {
-            size = MAXBYTELEN;
-        }
-        std::string path(data, data + size);
-        FileStream stream(path);
-        Progress *progress = nullptr;
-        DFXJSNApi::DumpHeapSnapshot(vm, &stream, dumpOption, progress);
-        JSNApi::DestroyJSVM(vm);
-    }
+void DumpHeapSnapshot3FuzzTest(const uint8_t *data, size_t size) {
+  if (size <= 0) {
+    return;
+  }
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  size_t maxEnumNum = static_cast<size_t>(DumpFormat::OTHER) + 1;
+  DumpFormat dumpFormat = static_cast<DumpFormat>(size % maxEnumNum);
+  DumpSnapShotOption dumpOption;
+  dumpOption.dumpFormat = dumpFormat;
+  dumpOption.isVmMode = true;
+  dumpOption.isPrivate = false;
+  dumpOption.captureNumericValue = false;
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  std::string path(data, data + size);
+  FileStream stream(path);
+  Progress *progress = nullptr;
+  DFXJSNApi::DumpHeapSnapshot(vm, &stream, dumpOption, progress);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::DumpHeapSnapshot3FuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::DumpHeapSnapshot3FuzzTest(data, size);
+  return 0;
 }

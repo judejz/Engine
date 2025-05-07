@@ -20,23 +20,23 @@
 namespace maplebe {
 class AArch64GenCfi : public GenCfi {
 public:
-    explicit AArch64GenCfi(CGFunc &func) : GenCfi(func)
-    {
-        useFP = func.UseFP();
-        if (func.GetMirModule().GetFlavor() == MIRFlavor::kFlavorLmbc) {
-            stackBaseReg = RFP;
-        } else {
-            stackBaseReg = useFP ? R29 : RSP;
-        }
+  explicit AArch64GenCfi(CGFunc &func) : GenCfi(func) {
+    useFP = func.UseFP();
+    if (func.GetMirModule().GetFlavor() == MIRFlavor::kFlavorLmbc) {
+      stackBaseReg = RFP;
+    } else {
+      stackBaseReg = useFP ? R29 : RSP;
     }
-    ~AArch64GenCfi() override = default;
+  }
+  ~AArch64GenCfi() override = default;
 
 private:
-    void GenerateRegisterSaveDirective(BB &bb, Insn &stackDefInsn) override;
-    void GenerateRegisterRestoreDirective(BB &bb, Insn &stackRevertInsn) override;
+  void GenerateRegisterSaveDirective(BB &bb, Insn &stackDefInsn) override;
+  void GenerateRegisterRestoreDirective(BB &bb, Insn &stackRevertInsn) override;
 
-    /* frame pointer(x29) is available as a general-purpose register if useFP is set as false */
-    AArch64reg stackBaseReg = RFP;
+  /* frame pointer(x29) is available as a general-purpose register if useFP is
+   * set as false */
+  AArch64reg stackBaseReg = RFP;
 };
 } /* namespace maplebe */
 #endif /* MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_CFI_GENERATOR_H */

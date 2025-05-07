@@ -21,16 +21,16 @@
 #include <condition_variable>
 
 #include "event_handler.h"
-#include "draw/canvas.h"
-#include "draw/surface.h"
-#include "utils/rect.h"
 
 #include "common/rs_macros.h"
 #include "common/rs_rect.h"
+#include "draw/canvas.h"
+#include "draw/surface.h"
 #include "pipeline/rs_dirty_region_manager.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "platform/common/rs_system_properties.h"
 #include "render/rs_filter.h"
+#include "utils/rect.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -67,7 +67,7 @@ public:
     // regenerate the cache or reuse the existing cache.
     // Note: If srcRect or dstRect is empty, we'll use the DeviceClipRect as the corresponding rect.
     void DrawFilter(RSPaintFilterCanvas& canvas, const std::shared_ptr<RSDrawingFilter>& filter,
-        const DrawFilterParams params = { true, false}, const std::optional<Drawing::RectI>& srcRect = std::nullopt,
+        const DrawFilterParams params = { true, false }, const std::optional<Drawing::RectI>& srcRect = std::nullopt,
         const std::optional<Drawing::RectI>& dstRect = std::nullopt);
 
     // This function is similar to DrawFilter(), but instead of drawing anything on the canvas, it simply returns the
@@ -78,10 +78,10 @@ public:
 
     uint8_t CalcDirectionBias(const Drawing::Matrix& mat);
     enum CacheType : uint8_t {
-        CACHE_TYPE_NONE              = 0,
-        CACHE_TYPE_SNAPSHOT          = 1,
+        CACHE_TYPE_NONE = 0,
+        CACHE_TYPE_SNAPSHOT = 1,
         CACHE_TYPE_FILTERED_SNAPSHOT = 2,
-        CACHE_TYPE_BOTH              = CACHE_TYPE_SNAPSHOT | CACHE_TYPE_FILTERED_SNAPSHOT,
+        CACHE_TYPE_BOTH = CACHE_TYPE_SNAPSHOT | CACHE_TYPE_FILTERED_SNAPSHOT,
     };
 
     // Call this function to manually invalidate the cache. The next time DrawFilter() is called, it will regenerate the
@@ -103,8 +103,8 @@ public:
     static void SetFilterInvalid(bool invalidFilter);
 
 private:
-    void TakeSnapshot(RSPaintFilterCanvas& canvas, const std::shared_ptr<RSDrawingFilter>& filter,
-        const Drawing::RectI& srcRect);
+    void TakeSnapshot(
+        RSPaintFilterCanvas& canvas, const std::shared_ptr<RSDrawingFilter>& filter, const Drawing::RectI& srcRect);
     void GenerateFilteredSnapshot(
         RSPaintFilterCanvas& canvas, const std::shared_ptr<RSDrawingFilter>& filter, const Drawing::RectI& dstRect);
     bool DrawFilterWithoutSnapshot(RSPaintFilterCanvas& canvas, const std::shared_ptr<RSDrawingFilter>& filter,

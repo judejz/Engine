@@ -16,15 +16,15 @@
 #ifndef HISTREAMER_FOUNDATION_OSAL_PIPELINETHREADPOOL_H
 #define HISTREAMER_FOUNDATION_OSAL_PIPELINETHREADPOOL_H
 
-#include <atomic>
-#include <functional>
-#include <string>
-#include <list>
-#include <map>
+#include "osal/task/autolock.h"
 #include "osal/task/condition_variable.h"
 #include "osal/task/mutex.h"
-#include "osal/task/autolock.h"
 #include "osal/task/thread.h"
+#include <atomic>
+#include <functional>
+#include <list>
+#include <map>
+#include <string>
 
 namespace OHOS {
 namespace Media {
@@ -33,37 +33,43 @@ class TaskInner;
 
 class PipeLineThread {
 public:
-    PipeLineThread(std::string groupId, TaskType type, TaskPriority priority);
-    ~PipeLineThread();
-    void Run();
-    void AddTask(std::shared_ptr<TaskInner> task);
-    void RemoveTask(std::shared_ptr<TaskInner> task);
-    void LockJobState();
-    void UnLockJobState(bool notifyChange);
-    void Exit();
-    bool IsRunningInSelf();
+  PipeLineThread(std::string groupId, TaskType type, TaskPriority priority);
+  ~PipeLineThread();
+  void Run();
+  void AddTask(std::shared_ptr<TaskInner> task);
+  void RemoveTask(std::shared_ptr<TaskInner> task);
+  void LockJobState();
+  void UnLockJobState(bool notifyChange);
+  void Exit();
+  bool IsRunningInSelf();
 
-    std::string groupId_;
-    std::string name_;
-    TaskType type_;
+  std::string groupId_;
+  std::string name_;
+  TaskType type_;
+
 private:
-    std::list<std::shared_ptr<TaskInner>> taskList_;
-    std::unique_ptr<Thread> loop_;
-    FairMutex mutex_;
-    ConditionVariable syncCond_;
-    std::atomic<bool> threadExit_;
+  std::list<std::shared_ptr<TaskInner>> taskList_;
+  std::unique_ptr<Thread> loop_;
+  FairMutex mutex_;
+  ConditionVariable syncCond_;
+  std::atomic<bool> threadExit_;
 };
 
 class PipeLineThreadPool {
 public:
-    static PipeLineThreadPool &GetInstance();
-    std::shared_ptr<PipeLineThread> FindThread(const std::string &groupId, TaskType taskType, TaskPriority priority);
-    void DestroyThread(const std::string &groupId);
+  static PipeLineThreadPool &GetInstance();
+  std::shared_ptr<PipeLineThread> FindThread(const std::string &groupId,
+                                             TaskType taskType,
+                                             TaskPriority priority);
+  void DestroyThread(const std::string &groupId);
+
 private:
-    PipeLineThreadPool() = default;
-    ~PipeLineThreadPool() = default;
-    std::map<std::string, std::shared_ptr<std::list<std::shared_ptr<PipeLineThread>>>> workerGroupMap;
-    Mutex mutex_;
+  PipeLineThreadPool() = default;
+  ~PipeLineThreadPool() = default;
+  std::map<std::string,
+           std::shared_ptr<std::list<std::shared_ptr<PipeLineThread>>>>
+      workerGroupMap;
+  Mutex mutex_;
 };
 } // namespace Media
 } // namespace OHOS

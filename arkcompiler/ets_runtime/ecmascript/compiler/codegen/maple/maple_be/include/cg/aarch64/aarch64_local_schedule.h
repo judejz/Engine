@@ -20,14 +20,13 @@
 namespace maplebe {
 class AArch64LocalSchedule : public LocalSchedule {
 public:
-    AArch64LocalSchedule(MemPool &mp, CGFunc &f, ControlDepAnalysis &cdAna, DataDepAnalysis &dda)
-        : LocalSchedule(mp, f, cdAna, dda)
-    {
-    }
-    ~AArch64LocalSchedule() override = default;
+  AArch64LocalSchedule(MemPool &mp, CGFunc &f, ControlDepAnalysis &cdAna,
+                       DataDepAnalysis &dda)
+      : LocalSchedule(mp, f, cdAna, dda) {}
+  ~AArch64LocalSchedule() override = default;
 
-    void FinishScheduling(CDGNode &cdgNode) override;
+  void FinishScheduling(CDGNode &cdgNode) override;
 };
 } /* namespace maplebe */
 
-#endif  // MAPLEBE_INCLUDE_CG_AARCH64_LOCAL_SCHEDULE_H
+#endif // MAPLEBE_INCLUDE_CG_AARCH64_LOCAL_SCHEDULE_H

@@ -23,14 +23,14 @@ namespace OHOS {
 namespace HiviewDFX {
 class HilogNapi : public HilogNapiBase, public NExporter {
 public:
-    inline static const std::string className = "hilog";
-    bool Export(napi_env env, napi_value exports) override;
-    std::string GetClassName() override;
-    HilogNapi(napi_env env, napi_value exports) : NExporter(env, exports) {}
-    explicit HilogNapi() {}
-    ~HilogNapi() override {};
+  inline static const std::string className = "hilog";
+  bool Export(napi_env env, napi_value exports) override;
+  std::string GetClassName() override;
+  HilogNapi(napi_env env, napi_value exports) : NExporter(env, exports) {}
+  explicit HilogNapi() {}
+  ~HilogNapi() override{};
 };
-}  // namespace HiviewDFX
-}  // namespace OHOS
+} // namespace HiviewDFX
+} // namespace OHOS
 
 #endif // HIVIEWDFX_NAPI_HILOG

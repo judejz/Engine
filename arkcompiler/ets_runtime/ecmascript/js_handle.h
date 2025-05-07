@@ -23,13 +23,15 @@
 #include "ecmascript/mem/assert_scope.h"
 
 /*
- * JSHandle: A JSHandle provides a reference to an object that survives relocation by the garbage collector.
+ * JSHandle: A JSHandle provides a reference to an object that survives
+ * relocation by the garbage collector.
  *
- * HandleStorage: Handles are only valid within a HandleScope. When a JSHandle is created for an object a cell is
- * allocated in the current HandleScope.
+ * HandleStorage: Handles are only valid within a HandleScope. When a JSHandle
+ * is created for an object a cell is allocated in the current HandleScope.
  *
- * HandleStorage: HandleStorage is the storage structure of the object pointer. GC will use the stored pointer as root
- * and update the stored value after the object is moved
+ * HandleStorage: HandleStorage is the storage structure of the object pointer.
+ * GC will use the stored pointer as root and update the stored value after the
+ * object is moved
  *
  *  JSHandle ---- HandleStorage -----  heap
  *    |               |               |
@@ -43,7 +45,8 @@
  *      JSHandle<T> jhandle(thread, obj7);
  *    }
  *
- *  // out of scope, The obj pointer in node will be free (obj7, obj6, obj5, obj4) and PopTopNode(top_node = prev_node)
+ *  // out of scope, The obj pointer in node will be free (obj7, obj6, obj5,
+ * obj4) and PopTopNode(top_node = prev_node)
  *
  *      |        |          |  obj5   |
  *      |        | scope2-> |  obj4   |
@@ -65,7 +68,7 @@
 
 namespace panda::test {
 class JSHandleTest;
-}  // namespace panda::test
+} // namespace panda::test
 
 namespace panda::ecmascript {
 class TaggedArray;
@@ -73,177 +76,151 @@ class LinkedHashMap;
 class LinkedHashSet;
 class NameDictionary;
 
-template <typename T>
-class JSHandle {
+template <typename T> class JSHandle {
 public:
-    inline JSHandle() : address_(reinterpret_cast<uintptr_t>(nullptr)) {}
-    ~JSHandle() = default;
-    DEFAULT_NOEXCEPT_MOVE_SEMANTIC(JSHandle);
-    DEFAULT_COPY_SEMANTIC(JSHandle);
+  inline JSHandle() : address_(reinterpret_cast<uintptr_t>(nullptr)) {}
+  ~JSHandle() = default;
+  DEFAULT_NOEXCEPT_MOVE_SEMANTIC(JSHandle);
+  DEFAULT_COPY_SEMANTIC(JSHandle);
 
-    JSHandle(const JSThread *thread, JSTaggedValue value)
-    {
-        address_ = EcmaHandleScope::NewHandle(const_cast<JSThread *>(thread), value.GetRawData());
+  JSHandle(const JSThread *thread, JSTaggedValue value) {
+    address_ = EcmaHandleScope::NewHandle(const_cast<JSThread *>(thread),
+                                          value.GetRawData());
+  }
+
+  JSHandle(const JSThread *thread, JSTaggedValue value, bool isPrimitive) {
+    if (LIKELY(isPrimitive)) {
+      address_ = EcmaHandleScope::NewPrimitiveHandle(
+          const_cast<JSThread *>(thread), value.GetRawData());
+      return;
     }
+    address_ = EcmaHandleScope::NewHandle(const_cast<JSThread *>(thread),
+                                          value.GetRawData());
+  }
 
-    JSHandle(const JSThread *thread, JSTaggedValue value, bool isPrimitive)
-    {
-        if (LIKELY(isPrimitive)) {
-            address_ = EcmaHandleScope::NewPrimitiveHandle(
-                const_cast<JSThread *>(thread), value.GetRawData());
-            return;
-        }
-        address_ = EcmaHandleScope::NewHandle(const_cast<JSThread *>(thread), value.GetRawData());
+  JSHandle(const JSThread *thread, const TaggedObject *value) {
+    address_ = EcmaHandleScope::NewHandle(const_cast<JSThread *>(thread),
+                                          JSTaggedValue(value).GetRawData());
+  }
+
+  inline uintptr_t GetAddress() const { return address_; }
+
+  template <typename S>
+  explicit JSHandle(const JSHandle<S> &handle)
+      : address_(handle.GetAddress()) {}
+
+  template <typename S>
+  inline static JSHandle<T> Cast(const JSHandle<S> &handle) {
+    T::Cast(handle.GetTaggedValue().GetTaggedObject());
+    return JSHandle<T>(handle.GetAddress());
+  }
+
+  inline JSTaggedValue GetTaggedValue() const {
+    CHECK_NO_DEREF_HANDLE;
+    if (GetAddress() == 0U) {
+      return JSTaggedValue::Undefined();
     }
+    return *(reinterpret_cast<JSTaggedValue *>(
+        GetAddress())); // NOLINT(clang-analyzer-core.NullDereference)
+  }
 
-    JSHandle(const JSThread *thread, const TaggedObject *value)
-    {
-        address_ = EcmaHandleScope::NewHandle(const_cast<JSThread *>(thread), JSTaggedValue(value).GetRawData());
+  inline JSTaggedType GetTaggedType() const {
+    CHECK_NO_DEREF_HANDLE;
+    if (GetAddress() == 0U) {
+      return JSTaggedValue::Undefined().GetRawData();
     }
+    return *reinterpret_cast<JSTaggedType *>(
+        GetAddress()); // NOLINT(clang-analyzer-core.NullDereference)
+  }
 
-    inline uintptr_t GetAddress() const
-    {
-        return address_;
+  inline T *operator*() const {
+    return T::Cast(GetTaggedValue().GetTaggedObject());
+  }
+
+  inline T *operator->() const {
+    return T::Cast(GetTaggedValue().GetTaggedObject());
+  }
+
+  inline bool operator==(const JSHandle<T> &other) const {
+    return GetTaggedType() == other.GetTaggedType();
+  }
+
+  inline bool operator!=(const JSHandle<T> &other) const {
+    return GetTaggedType() != other.GetTaggedType();
+  }
+
+  inline bool IsEmpty() const { return GetAddress() == 0U; }
+
+  template <typename R> R *GetObject() const {
+    return reinterpret_cast<R *>(GetTaggedValue().GetTaggedObject());
+  }
+
+  inline explicit JSHandle(uintptr_t slot) : address_(slot) {
+    if (!std::is_convertible<T *, JSTaggedValue *>::value) {
+      ASSERT(slot != 0);
+      if ((*reinterpret_cast<JSTaggedValue *>(slot)).IsHeapObject()) {
+        T::Cast((*reinterpret_cast<JSTaggedValue *>(slot)).GetTaggedObject());
+      }
     }
+  }
 
-    template <typename S>
-    explicit JSHandle(const JSHandle<S> &handle) : address_(handle.GetAddress()) {}
-
-    template <typename S>
-    inline static JSHandle<T> Cast(const JSHandle<S> &handle)
-    {
-        T::Cast(handle.GetTaggedValue().GetTaggedObject());
-        return JSHandle<T>(handle.GetAddress());
-    }
-
-    inline JSTaggedValue GetTaggedValue() const
-    {
-        CHECK_NO_DEREF_HANDLE;
-        if (GetAddress() == 0U) {
-            return JSTaggedValue::Undefined();
-        }
-        return *(reinterpret_cast<JSTaggedValue *>(GetAddress()));  // NOLINT(clang-analyzer-core.NullDereference)
-    }
-
-    inline JSTaggedType GetTaggedType() const
-    {
-        CHECK_NO_DEREF_HANDLE;
-        if (GetAddress() == 0U) {
-            return JSTaggedValue::Undefined().GetRawData();
-        }
-        return *reinterpret_cast<JSTaggedType *>(GetAddress());  // NOLINT(clang-analyzer-core.NullDereference)
-    }
-
-    inline T *operator*() const
-    {
-        return T::Cast(GetTaggedValue().GetTaggedObject());
-    }
-
-    inline T *operator->() const
-    {
-        return T::Cast(GetTaggedValue().GetTaggedObject());
-    }
-
-    inline bool operator==(const JSHandle<T> &other) const
-    {
-        return GetTaggedType() == other.GetTaggedType();
-    }
-
-    inline bool operator!=(const JSHandle<T> &other) const
-    {
-        return GetTaggedType() != other.GetTaggedType();
-    }
-
-    inline bool IsEmpty() const
-    {
-        return GetAddress() == 0U;
-    }
-
-    template <typename R>
-    R *GetObject() const
-    {
-        return reinterpret_cast<R *>(GetTaggedValue().GetTaggedObject());
-    }
-
-    inline explicit JSHandle(uintptr_t slot) : address_(slot)
-    {
-        if (!std::is_convertible<T *, JSTaggedValue *>::value) {
-            ASSERT(slot != 0);
-            if ((*reinterpret_cast<JSTaggedValue *>(slot)).IsHeapObject()) {
-                T::Cast((*reinterpret_cast<JSTaggedValue *>(slot)).GetTaggedObject());
-            }
-        }
-    }
-
-    void Dump() const DUMP_API_ATTR
-    {
-        GetTaggedValue().D();
-    }
+  void Dump() const DUMP_API_ATTR { GetTaggedValue().D(); }
 
 private:
-    inline explicit JSHandle(const JSTaggedType *slot) : address_(reinterpret_cast<uintptr_t>(slot)) {}
-    inline explicit JSHandle(const T *const *slot) : address_(reinterpret_cast<uintptr_t>(slot)) {}
+  inline explicit JSHandle(const JSTaggedType *slot)
+      : address_(reinterpret_cast<uintptr_t>(slot)) {}
+  inline explicit JSHandle(const T *const *slot)
+      : address_(reinterpret_cast<uintptr_t>(slot)) {}
 
-    uintptr_t address_;  // NOLINT(misc-non-private-member-variables-in-classes)
-    friend class EcmaVM;
-    friend class GlobalEnv;
-    friend class JSHandleTest;
-    friend class GlobalHandleCollection;
-    friend class RuntimeStubs;
+  uintptr_t address_; // NOLINT(misc-non-private-member-variables-in-classes)
+  friend class EcmaVM;
+  friend class GlobalEnv;
+  friend class JSHandleTest;
+  friend class GlobalHandleCollection;
+  friend class RuntimeStubs;
 };
 
-template <>
-inline JSTaggedValue *JSHandle<JSTaggedValue>::operator->() const
-{
-    return reinterpret_cast<JSTaggedValue *>(GetAddress());
+template <> inline JSTaggedValue *JSHandle<JSTaggedValue>::operator->() const {
+  return reinterpret_cast<JSTaggedValue *>(GetAddress());
 }
 
-template <>
-inline JSTaggedValue *JSHandle<JSTaggedValue>::operator*() const
-{
-    return reinterpret_cast<JSTaggedValue *>(GetAddress());
+template <> inline JSTaggedValue *JSHandle<JSTaggedValue>::operator*() const {
+  return reinterpret_cast<JSTaggedValue *>(GetAddress());
 }
 
-template <typename T>
-class JSMutableHandle : public JSHandle<T> {
+template <typename T> class JSMutableHandle : public JSHandle<T> {
 public:
-    JSMutableHandle() = default;
-    ~JSMutableHandle() = default;
-    DEFAULT_NOEXCEPT_MOVE_SEMANTIC(JSMutableHandle);
-    DEFAULT_COPY_SEMANTIC(JSMutableHandle);
+  JSMutableHandle() = default;
+  ~JSMutableHandle() = default;
+  DEFAULT_NOEXCEPT_MOVE_SEMANTIC(JSMutableHandle);
+  DEFAULT_COPY_SEMANTIC(JSMutableHandle);
 
-    JSMutableHandle(const JSThread *thread, JSTaggedValue value) : JSHandle<T>(thread, value) {}
-    JSMutableHandle(const JSThread *thread, const TaggedArray *value) : JSHandle<T>(thread, value) {}
-    template <typename S>
-    JSMutableHandle(const JSThread *thread, const JSHandle<S> &handle)
-        : JSHandle<T>(thread, handle.GetTaggedValue())
-    {
-    }
-    inline explicit JSMutableHandle(uintptr_t slot) : JSHandle<T>(slot)
-    {
-    }
+  JSMutableHandle(const JSThread *thread, JSTaggedValue value)
+      : JSHandle<T>(thread, value) {}
+  JSMutableHandle(const JSThread *thread, const TaggedArray *value)
+      : JSHandle<T>(thread, value) {}
+  template <typename S>
+  JSMutableHandle(const JSThread *thread, const JSHandle<S> &handle)
+      : JSHandle<T>(thread, handle.GetTaggedValue()) {}
+  inline explicit JSMutableHandle(uintptr_t slot) : JSHandle<T>(slot) {}
 
-    template <typename S>
-    inline static JSMutableHandle<T> Cast(const JSMutableHandle<S> &handle)
-    {
-        JSHandle<T>::Cast(handle);
-        return JSMutableHandle<T>(handle.GetAddress());
-    }
+  template <typename S>
+  inline static JSMutableHandle<T> Cast(const JSMutableHandle<S> &handle) {
+    JSHandle<T>::Cast(handle);
+    return JSMutableHandle<T>(handle.GetAddress());
+  }
 
-    void Update(JSTaggedValue value)
-    {
-        auto addr = reinterpret_cast<JSTaggedValue *>(this->GetAddress());
-        ASSERT(addr != nullptr);
-        *addr = value;
-    }
+  void Update(JSTaggedValue value) {
+    auto addr = reinterpret_cast<JSTaggedValue *>(this->GetAddress());
+    ASSERT(addr != nullptr);
+    *addr = value;
+  }
 
-    template <typename S>
-    void Update(const JSHandle<S> &handle)
-    {
-        auto addr = reinterpret_cast<JSTaggedValue *>(this->GetAddress());
-        *addr = handle.GetTaggedValue();
-    }
+  template <typename S> void Update(const JSHandle<S> &handle) {
+    auto addr = reinterpret_cast<JSTaggedValue *>(this->GetAddress());
+    *addr = handle.GetTaggedValue();
+  }
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JSHANDLE_H
+#endif // ECMASCRIPT_JSHANDLE_H

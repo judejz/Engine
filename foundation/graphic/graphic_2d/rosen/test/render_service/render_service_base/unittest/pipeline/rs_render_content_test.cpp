@@ -14,8 +14,9 @@
  */
 
 #include "gtest/gtest.h"
-#include "pipeline/rs_render_content.h"
+
 #include "pipeline/rs_recording_canvas.h"
+#include "pipeline/rs_render_content.h"
 
 using namespace testing;
 using namespace testing::ext;

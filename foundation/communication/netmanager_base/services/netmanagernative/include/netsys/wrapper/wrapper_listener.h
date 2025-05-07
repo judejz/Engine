@@ -17,7 +17,7 @@
 #define WRAPPER_LISTENER_H
 
 #include "ffrt.h"
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 
 namespace OHOS {
 namespace nmd {

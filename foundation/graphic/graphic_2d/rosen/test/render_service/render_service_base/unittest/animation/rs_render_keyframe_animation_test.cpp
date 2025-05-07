@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "animation/rs_render_keyframe_animation.h"
 
 using namespace testing;
@@ -70,8 +71,8 @@ HWTEST_F(RSRenderKeyframeAnimationTest, AddKeyframeTest001, Level1)
 HWTEST_F(RSRenderKeyframeAnimationTest, AddKeyframesTest, Level1)
 {
     auto originValue = std::make_shared<RSRenderPropertyBase>();
-    auto keyframes = std::vector<std::tuple<float, std::shared_ptr<RSRenderPropertyBase>,
-    std::shared_ptr<RSInterpolator>>>();
+    auto keyframes =
+        std::vector<std::tuple<float, std::shared_ptr<RSRenderPropertyBase>, std::shared_ptr<RSInterpolator>>>();
     RSRenderKeyframeAnimation rsRenderKeyframeAnimation(0, 0, originValue);
     rsRenderKeyframeAnimation.AddKeyframes(keyframes);
     EXPECT_NE(originValue, nullptr);
@@ -200,4 +201,4 @@ HWTEST_F(RSRenderKeyframeAnimationTest, OnAnimateTest, Level1)
     rsRenderKeyframeAnimation.OnAnimate(fraction);
     EXPECT_EQ(fraction, 0.0f);
 }
-}
+} // namespace OHOS::Rosen

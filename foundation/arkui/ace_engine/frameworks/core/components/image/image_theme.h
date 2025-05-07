@@ -75,7 +75,7 @@ public:
     {
         return draggable_;
     }
-    
+
     float GetMinEdgeAntialiasing() const
     {
         return minEdgeAntialiasing_;

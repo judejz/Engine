@@ -678,8 +678,8 @@ std::pair<int32_t, int32_t> GridPattern::GetNextIndexByStep(
         return { -1, -1 };
     }
     TAG_LOGI(AceLogTag::ACE_GRID,
-        "Current: (%{public}d,%{public}d)-[%{public}d,%{public}d]. axis: %{public}d, step: %{public}d",
-        curMainIndex, curCrossIndex, curMainSpan, curCrossSpan, gridLayoutInfo_.axis_, step);
+        "Current: (%{public}d,%{public}d)-[%{public}d,%{public}d]. axis: %{public}d, step: %{public}d", curMainIndex,
+        curCrossIndex, curMainSpan, curCrossSpan, gridLayoutInfo_.axis_, step);
     auto curMaxCrossCount = GetCrossCount();
     auto nextMainIndex = curMainIndex;
     auto nextCrossIndex = curCrossIndex;

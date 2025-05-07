@@ -24,16 +24,16 @@ namespace OHOS {
 namespace MMI {
 class MMIFdListener final : public AppExecFwk::FileDescriptorListener {
 public:
-    explicit MMIFdListener(MMIClientPtr client);
-    DISALLOW_COPY_AND_MOVE(MMIFdListener);
-    ~MMIFdListener() override = default;
+  explicit MMIFdListener(MMIClientPtr client);
+  DISALLOW_COPY_AND_MOVE(MMIFdListener);
+  ~MMIFdListener() override = default;
 
-    void OnReadable(int32_t fd) override;
-    void OnShutdown(int32_t fd) override;
-    void OnException(int32_t fd) override;
+  void OnReadable(int32_t fd) override;
+  void OnShutdown(int32_t fd) override;
+  void OnException(int32_t fd) override;
 
 private:
-    MMIClientPtr mmiClient_ { nullptr };
+  MMIClientPtr mmiClient_{nullptr};
 };
 } // namespace MMI
 } // namespace OHOS

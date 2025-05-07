@@ -14,9 +14,11 @@
  */
 
 #include <cstddef>
+
 #include "gtest/gtest.h"
 #include "skia_adapter/skia_runtime_effect.h"
 #include "skia_adapter/skia_runtime_shader_builder.h"
+
 #include "effect/runtime_effect.h"
 
 using namespace testing;

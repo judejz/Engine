@@ -14,10 +14,11 @@
  */
 
 #include "ohos_nweb/bridge/ark_web_custom_keyboard_handler_impl.h"
+
 #include "base/bridge/ark_web_bridge_macros.h"
 
 namespace OHOS::ArkWeb {
-void ArkWebCustomKeyboardHandlerImpl::InsertText(const ArkWebString &text)
+void ArkWebCustomKeyboardHandlerImpl::InsertText(const ArkWebString& text)
 {
     nweb_custom_keyboard_handler_->InsertText(ArkWebStringStructToClass(text));
 }
@@ -42,4 +43,4 @@ void ArkWebCustomKeyboardHandlerImpl::Close()
     nweb_custom_keyboard_handler_->Close();
 }
 
-}  // namespace OHOS::ArkWeb
+} // namespace OHOS::ArkWeb

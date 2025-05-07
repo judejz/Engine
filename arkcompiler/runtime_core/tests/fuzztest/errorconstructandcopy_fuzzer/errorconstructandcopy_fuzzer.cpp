@@ -17,20 +17,20 @@
 #include "libpandabase/os/error.h"
 
 namespace OHOS {
-    void ErrorConstructAndCopyFuzzTest(const uint8_t* data, size_t size)
-    {
-        if (data == nullptr || size < sizeof(int)) {
-            return;
-        }
-        // init error with int
-        int err = *(reinterpret_cast<const int*>(data));
-        panda::os::Error error_(err);
-        panda::os::Error error_copy(error_);
+void ErrorConstructAndCopyFuzzTest(const uint8_t *data, size_t size)
+{
+    if (data == nullptr || size < sizeof(int)) {
+        return;
     }
-} // namespace OHOS
+    // init error with int
+    int err = *(reinterpret_cast<const int *>(data));
+    panda::os::Error error_(err);
+    panda::os::Error error_copy(error_);
+}
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::ErrorConstructAndCopyFuzzTest(data, size);

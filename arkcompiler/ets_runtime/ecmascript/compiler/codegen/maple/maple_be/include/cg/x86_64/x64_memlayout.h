@@ -22,22 +22,16 @@
 namespace maplebe {
 class X64SymbolAlloc : public SymbolAlloc {
 public:
-    X64SymbolAlloc() = default;
+  X64SymbolAlloc() = default;
 
-    ~X64SymbolAlloc() = default;
+  ~X64SymbolAlloc() = default;
 
-    void SetRegisters(bool isR)
-    {
-        isRegister = isR;
-    }
+  void SetRegisters(bool isR) { isRegister = isR; }
 
-    inline bool IsRegister() const
-    {
-        return isRegister;
-    }
+  inline bool IsRegister() const { return isRegister; }
 
 private:
-    bool isRegister = false;
+  bool isRegister = false;
 };
 /*
  * On X64, stack frames are structured as follows:
@@ -91,79 +85,60 @@ private:
 
 class X64MemLayout : public MemLayout {
 public:
-    X64MemLayout(BECommon &b, MIRFunction &f, MapleAllocator &mallocator)
-        : MemLayout(b, f, mallocator, kX64StackPtrAlignment)
-    {
-    }
+  X64MemLayout(BECommon &b, MIRFunction &f, MapleAllocator &mallocator)
+      : MemLayout(b, f, mallocator, kX64StackPtrAlignment) {}
 
-    ~X64MemLayout() override = default;
+  ~X64MemLayout() override = default;
 
-    uint32 ComputeStackSpaceRequirementForCall(StmtNode &stmtNode, int32 &aggCopySize, bool isIcall) override;
-    void LayoutStackFrame(int32 &structCopySize, int32 &maxParmStackSize) override;
+  uint32 ComputeStackSpaceRequirementForCall(StmtNode &stmtNode,
+                                             int32 &aggCopySize,
+                                             bool isIcall) override;
+  void LayoutStackFrame(int32 &structCopySize,
+                        int32 &maxParmStackSize) override;
 
-    uint64 StackFrameSize() const;
+  uint64 StackFrameSize() const;
 
-    const MemSegment &Locals() const
-    {
-        return segLocals;
-    }
-    /*
-     * "Pseudo-registers can be regarded as local variables of a
-     * primitive type whose addresses are never taken"
-     */
-    virtual void AssignSpillLocationsToPseudoRegisters() override;
+  const MemSegment &Locals() const { return segLocals; }
+  /*
+   * "Pseudo-registers can be regarded as local variables of a
+   * primitive type whose addresses are never taken"
+   */
+  virtual void AssignSpillLocationsToPseudoRegisters() override;
 
-    uint32 GetSizeOfSpillReg() const
-    {
-        return segSpillReg.GetSize();
-    }
+  uint32 GetSizeOfSpillReg() const { return segSpillReg.GetSize(); }
 
-    uint32 GetSizeOfLocals() const
-    {
-        return segLocals.GetSize();
-    }
+  uint32 GetSizeOfLocals() const { return segLocals.GetSize(); }
 
-    void SetSizeOfGRSaveArea(uint32 sz)
-    {
-        segGrSaveArea.SetSize(sz);
-    }
+  void SetSizeOfGRSaveArea(uint32 sz) { segGrSaveArea.SetSize(sz); }
 
-    uint32 GetSizeOfGRSaveArea() const
-    {
-        return segGrSaveArea.GetSize();
-    }
+  uint32 GetSizeOfGRSaveArea() const { return segGrSaveArea.GetSize(); }
 
-    inline void SetSizeOfVRSaveArea(uint32 sz)
-    {
-        segVrSaveArea.SetSize(sz);
-    }
+  inline void SetSizeOfVRSaveArea(uint32 sz) { segVrSaveArea.SetSize(sz); }
 
-    uint32 GetSizeOfVRSaveArea() const
-    {
-        return segVrSaveArea.GetSize();
-    }
+  uint32 GetSizeOfVRSaveArea() const { return segVrSaveArea.GetSize(); }
 
-    int32 GetGRSaveAreaBaseLoc();
-    int32 GetVRSaveAreaBaseLoc();
+  int32 GetGRSaveAreaBaseLoc();
+  int32 GetVRSaveAreaBaseLoc();
 
 private:
-    /* Layout function */
-    void LayoutFormalParams();
-    void LayoutLocalVariables();
-    void LayoutVarargParams();
+  /* Layout function */
+  void LayoutFormalParams();
+  void LayoutLocalVariables();
+  void LayoutVarargParams();
 
-    /* util function */
-    void SetSizeAlignForTypeIdx(uint32 typeIdx, uint32 &size, uint32 &align) const;
-    void LayoutReturnRef(int32 &structCopySize, int32 &maxParmStackSize);
+  /* util function */
+  void SetSizeAlignForTypeIdx(uint32 typeIdx, uint32 &size,
+                              uint32 &align) const;
+  void LayoutReturnRef(int32 &structCopySize, int32 &maxParmStackSize);
 
-    MemSegment segLocals = MemSegment(kMsLocals); /* these are accessed via Frame Pointer */
-    MemSegment segGrSaveArea = MemSegment(kMsGrSaveArea);
-    MemSegment segVrSaveArea = MemSegment(kMsVrSaveArea);
+  MemSegment segLocals =
+      MemSegment(kMsLocals); /* these are accessed via Frame Pointer */
+  MemSegment segGrSaveArea = MemSegment(kMsGrSaveArea);
+  MemSegment segVrSaveArea = MemSegment(kMsVrSaveArea);
 
-    SymbolAlloc *CreateSymbolAlloc() const override
-    {
-        return memAllocator->GetMemPool()->New<X64SymbolAlloc>();
-    }
+  SymbolAlloc *CreateSymbolAlloc() const override {
+    return memAllocator->GetMemPool()->New<X64SymbolAlloc>();
+  }
 };
-}  // namespace maplebe
-#endif  // MAPLEBE_INCLUDE_CG_X86_64_MEMLAYOUT_H
+} // namespace maplebe
+#endif // MAPLEBE_INCLUDE_CG_X86_64_MEMLAYOUT_H

@@ -16,8 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_COMPONENT_GROUP_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_COMPONENT_GROUP_ELEMENT_H
 
-#include "core/pipeline/base/render_element.h"
 #include <map>
+
+#include "core/pipeline/base/render_element.h"
 
 namespace OHOS::Ace {
 

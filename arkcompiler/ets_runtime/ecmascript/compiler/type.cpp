@@ -18,10 +18,7 @@
 namespace panda::ecmascript::kungfu {
 Type::Type(GateType payload) : payload(payload) {}
 
-bool Type::IsBitset() const
-{
-    return (this->payload.Value() & 1U) == 1;
-}
+bool Type::IsBitset() const { return (this->payload.Value() & 1U) == 1; }
 
 Type::~Type() {}
-};  // namespace panda::ecmascript::kungfu
+}; // namespace panda::ecmascript::kungfu

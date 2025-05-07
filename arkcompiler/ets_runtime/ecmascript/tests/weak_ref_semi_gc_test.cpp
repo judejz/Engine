@@ -23,49 +23,46 @@
 using namespace panda::ecmascript;
 
 namespace panda::test {
-class WeakRefSemiGCTest : public BaseTestWithScope<false> {
-};
+class WeakRefSemiGCTest : public BaseTestWithScope<false> {};
 
-static TaggedArray *ArrayTestCreate(JSThread *thread)
-{
-    [[maybe_unused]] ecmascript::EcmaHandleScope scope(thread);
-    // 2 : test case
-    JSHandle<TaggedArray> array = thread->GetEcmaVM()->GetFactory()->NewTaggedArray(2);
-    return *array;
+static TaggedArray *ArrayTestCreate(JSThread *thread) {
+  [[maybe_unused]] ecmascript::EcmaHandleScope scope(thread);
+  // 2 : test case
+  JSHandle<TaggedArray> array =
+      thread->GetEcmaVM()->GetFactory()->NewTaggedArray(2);
+  return *array;
 }
 
-HWTEST_F_L0(WeakRefSemiGCTest, ArrayUndefined)
-{
-    EcmaTestCommon::ArrayUndefinedGcCommon(thread, TriggerGCType::YOUNG_GC);
+HWTEST_F_L0(WeakRefSemiGCTest, ArrayUndefined) {
+  EcmaTestCommon::ArrayUndefinedGcCommon(thread, TriggerGCType::YOUNG_GC);
 }
 
-HWTEST_F_L0(WeakRefSemiGCTest, ArrayKeep)
-{
-    EcmaTestCommon::ArrayKeepGcCommon(thread, TriggerGCType::YOUNG_GC);
+HWTEST_F_L0(WeakRefSemiGCTest, ArrayKeep) {
+  EcmaTestCommon::ArrayKeepGcCommon(thread, TriggerGCType::YOUNG_GC);
 }
 
-HWTEST_F_L0(WeakRefSemiGCTest, ObjectUndefined)
-{
-    JSHandle<JSObject> newObj1(thread, EcmaContainerCommon::JSObjectTestCreate(thread));
-    JSTaggedValue array(ArrayTestCreate(thread));
-    array.CreateWeakRef();
-    newObj1->SetElements(thread, array);
-    EXPECT_EQ(newObj1->GetElements(), array);
-    thread->GetEcmaVM()->CollectGarbage(TriggerGCType::YOUNG_GC);
-    EXPECT_EQ(newObj1->GetElements(), JSTaggedValue::Undefined());
+HWTEST_F_L0(WeakRefSemiGCTest, ObjectUndefined) {
+  JSHandle<JSObject> newObj1(thread,
+                             EcmaContainerCommon::JSObjectTestCreate(thread));
+  JSTaggedValue array(ArrayTestCreate(thread));
+  array.CreateWeakRef();
+  newObj1->SetElements(thread, array);
+  EXPECT_EQ(newObj1->GetElements(), array);
+  thread->GetEcmaVM()->CollectGarbage(TriggerGCType::YOUNG_GC);
+  EXPECT_EQ(newObj1->GetElements(), JSTaggedValue::Undefined());
 }
 
-HWTEST_F_L0(WeakRefSemiGCTest, ObjectKeep)
-{
-    JSHandle<JSObject> newObj1(thread, EcmaContainerCommon::JSObjectTestCreate(thread));
-    JSHandle<TaggedArray> array(thread, ArrayTestCreate(thread));
-    JSTaggedValue value = array.GetTaggedValue();
-    value.CreateWeakRef();
-    newObj1->SetElements(thread, value);
-    EXPECT_EQ(newObj1->GetElements(), value);
-    thread->GetEcmaVM()->CollectGarbage(TriggerGCType::YOUNG_GC);
-    value = array.GetTaggedValue();
-    value.CreateWeakRef();
-    EXPECT_EQ(newObj1->GetElements(), value);
+HWTEST_F_L0(WeakRefSemiGCTest, ObjectKeep) {
+  JSHandle<JSObject> newObj1(thread,
+                             EcmaContainerCommon::JSObjectTestCreate(thread));
+  JSHandle<TaggedArray> array(thread, ArrayTestCreate(thread));
+  JSTaggedValue value = array.GetTaggedValue();
+  value.CreateWeakRef();
+  newObj1->SetElements(thread, value);
+  EXPECT_EQ(newObj1->GetElements(), value);
+  thread->GetEcmaVM()->CollectGarbage(TriggerGCType::YOUNG_GC);
+  value = array.GetTaggedValue();
+  value.CreateWeakRef();
+  EXPECT_EQ(newObj1->GetElements(), value);
 }
-}  // namespace panda::test
+} // namespace panda::test

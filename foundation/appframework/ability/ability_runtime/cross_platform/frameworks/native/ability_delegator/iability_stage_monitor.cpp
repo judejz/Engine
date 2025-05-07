@@ -13,16 +13,17 @@
  * limitations under the License.
  */
 
-#include "hilog.h"
 #include "iability_stage_monitor.h"
+
+#include "hilog.h"
 
 namespace OHOS {
 namespace AppExecFwk {
-IAbilityStageMonitor::IAbilityStageMonitor(const std::string &moduleName, const std::string &srcEntrance)
+IAbilityStageMonitor::IAbilityStageMonitor(const std::string& moduleName, const std::string& srcEntrance)
     : moduleName_(moduleName), srcEntrance_(srcEntrance)
 {}
 
-bool IAbilityStageMonitor::Match(const std::shared_ptr<DelegatorAbilityStageProperty> &abilityStage, bool isNotify)
+bool IAbilityStageMonitor::Match(const std::shared_ptr<DelegatorAbilityStageProperty>& abilityStage, bool isNotify)
 {
     if (!abilityStage) {
         HILOG_ERROR("abilityStage to match is null");
@@ -71,5 +72,5 @@ std::shared_ptr<DelegatorAbilityStageProperty> IAbilityStageMonitor::WaitForAbil
     HILOG_INFO("WaitForAbilityStage timeout end");
     return matchedAbilityStage_;
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS

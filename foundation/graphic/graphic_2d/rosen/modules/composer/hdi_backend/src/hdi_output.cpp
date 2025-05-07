@@ -13,25 +13,27 @@
  * limitations under the License.
  */
 
+#include "hdi_output.h"
+
 #include <cstdint>
 #include <scoped_bytrace.h>
 #include <unordered_set>
+
+#include "metadata_helper.h"
 #include "rs_trace.h"
-#include "hdi_output.h"
 #include "vsync_generator.h"
 #include "vsync_sampler.h"
-#include "metadata_helper.h"
 // DISPLAYENGINE
 #include "syspara/parameters.h"
 
 using namespace OHOS::HDI::Display::Graphic::Common::V1_0;
 
-#define CHECK_DEVICE_NULL(device)                                   \
-    do {                                                            \
-        if ((device) == nullptr) {                                  \
-            HLOGD("[%{public}s]HdiDevice is nullptr.", __func__);   \
-            return ROSEN_ERROR_NOT_INIT;                            \
-        }                                                           \
+#define CHECK_DEVICE_NULL(device)                                 \
+    do {                                                          \
+        if ((device) == nullptr) {                                \
+            HLOGD("[%{public}s]HdiDevice is nullptr.", __func__); \
+            return ROSEN_ERROR_NOT_INIT;                          \
+        }                                                         \
     } while (0)
 
 namespace OHOS {
@@ -119,10 +121,10 @@ RosenError HdiOutput::SetHdiOutputDevice(HdiDevice* device)
     return ROSEN_ERROR_OK;
 }
 
-void HdiOutput::SetLayerInfo(const std::vector<LayerInfoPtr> &layerInfos)
+void HdiOutput::SetLayerInfo(const std::vector<LayerInfoPtr>& layerInfos)
 {
     std::unique_lock<std::mutex> lock(mutex_);
-    for (auto &layerInfo : layerInfos) {
+    for (auto& layerInfo : layerInfos) {
         if (layerInfo == nullptr || layerInfo->GetSurface() == nullptr) {
             HLOGE("current layerInfo or layerInfo's cSurface is null");
             continue;
@@ -131,7 +133,7 @@ void HdiOutput::SetLayerInfo(const std::vector<LayerInfoPtr> &layerInfos)
         uint64_t surfaceId = layerInfo->GetSurface()->GetUniqueId();
         auto iter = surfaceIdMap_.find(surfaceId);
         if (iter != surfaceIdMap_.end()) {
-            const LayerPtr &layer = iter->second;
+            const LayerPtr& layer = iter->second;
             layer->UpdateLayerInfo(layerInfo);
             continue;
         }
@@ -150,7 +152,7 @@ void HdiOutput::DeletePrevLayersLocked()
 {
     auto surfaceIter = surfaceIdMap_.begin();
     while (surfaceIter != surfaceIdMap_.end()) {
-        const LayerPtr &layer = surfaceIter->second;
+        const LayerPtr& layer = surfaceIter->second;
         if (!layer->GetLayerStatus()) {
             surfaceIdMap_.erase(surfaceIter++);
         } else {
@@ -160,7 +162,7 @@ void HdiOutput::DeletePrevLayersLocked()
 
     auto layerIter = layerIdMap_.begin();
     while (layerIter != layerIdMap_.end()) {
-        const LayerPtr &layer = layerIter->second;
+        const LayerPtr& layer = layerIter->second;
         if (!layer->GetLayerStatus()) {
             layerIdMap_.erase(layerIter++);
         } else {
@@ -176,7 +178,7 @@ void HdiOutput::ResetLayerStatusLocked()
     }
 }
 
-int32_t HdiOutput::CreateLayerLocked(uint64_t surfaceId, const LayerInfoPtr &layerInfo)
+int32_t HdiOutput::CreateLayerLocked(uint64_t surfaceId, const LayerInfoPtr& layerInfo)
 {
     LayerPtr layer = HdiLayer::CreateHdiLayer(screenId_);
     if (layer == nullptr || !layer->Init(layerInfo)) {
@@ -202,9 +204,9 @@ int32_t HdiOutput::CreateLayerLocked(uint64_t surfaceId, const LayerInfoPtr &lay
     const auto& validKeys = device_->GetSupportedLayerPerFrameParameterKey();
     if (std::find(validKeys.begin(), validKeys.end(), GENERIC_METADATA_KEY_ARSR_PRE_NEEDED) != validKeys.end()) {
         if (CheckIfDoArsrPre(layerInfo)) {
-            const std::vector<int8_t> valueBlob{static_cast<int8_t>(1)};
-            if (device_->SetLayerPerFrameParameter(screenId_,
-                layerId, GENERIC_METADATA_KEY_ARSR_PRE_NEEDED, valueBlob) != 0) {
+            const std::vector<int8_t> valueBlob { static_cast<int8_t>(1) };
+            if (device_->SetLayerPerFrameParameter(
+                    screenId_, layerId, GENERIC_METADATA_KEY_ARSR_PRE_NEEDED, valueBlob) != 0) {
                 HLOGE("SetLayerPerFrameParameter Fail!");
             }
         }
@@ -213,7 +215,7 @@ int32_t HdiOutput::CreateLayerLocked(uint64_t surfaceId, const LayerInfoPtr &lay
     return GRAPHIC_DISPLAY_SUCCESS;
 }
 
-void HdiOutput::SetOutputDamages(const std::vector<GraphicIRect> &outputDamages)
+void HdiOutput::SetOutputDamages(const std::vector<GraphicIRect>& outputDamages)
 {
     outputDamages_ = outputDamages;
 }
@@ -226,7 +228,7 @@ const std::vector<GraphicIRect>& HdiOutput::GetOutputDamages()
 void HdiOutput::GetComposeClientLayers(std::vector<LayerPtr>& clientLayers)
 {
     std::unique_lock<std::mutex> lock(mutex_);
-    for (const auto &[first, layer] : layerIdMap_) {
+    for (const auto& [first, layer] : layerIdMap_) {
         if (layer == nullptr) {
             continue;
         }
@@ -241,7 +243,7 @@ void HdiOutput::GetComposeClientLayers(std::vector<LayerPtr>& clientLayers)
 void HdiOutput::GetLayerInfos(std::vector<LayerInfoPtr>& layerInfos)
 {
     std::unique_lock<std::mutex> lock(mutex_);
-    for (const auto &it : layerIdMap_) {
+    for (const auto& it : layerIdMap_) {
         if (it.second != nullptr) {
             layerInfos.emplace_back(it.second->GetLayerInfo());
         }
@@ -332,11 +334,12 @@ int32_t HdiOutput::PreProcessLayersComp()
 
         uint32_t layersNum = layerIdMap_.size();
         // If doClientCompositionDirectly is true then layer->SetHdiLayerInfo and UpdateLayerCompType is no need to run.
-        doClientCompositionDirectly = directClientCompositionEnabled_ &&
+        doClientCompositionDirectly =
+            directClientCompositionEnabled_ &&
             ((layerCompCapacity_ != LAYER_COMPOSITION_CAPACITY_INVALID) && (layersNum > layerCompCapacity_));
 
         for (auto iter = layerIdMap_.begin(); iter != layerIdMap_.end(); ++iter) {
-            const LayerPtr &layer = iter->second;
+            const LayerPtr& layer = iter->second;
             if (doClientCompositionDirectly) {
                 layer->UpdateCompositionType(GraphicCompositionType::GRAPHIC_COMPOSITION_CLIENT);
                 continue;
@@ -382,7 +385,7 @@ int32_t HdiOutput::UpdateLayerCompType()
             continue;
         }
 
-        const LayerPtr &layer = iter->second;
+        const LayerPtr& layer = iter->second;
         layer->UpdateCompositionType(static_cast<GraphicCompositionType>(types[i]));
     }
 
@@ -410,7 +413,7 @@ bool HdiOutput::CheckAndUpdateClientBufferCahce(sptr<SurfaceBuffer> buffer, uint
 }
 
 // DISPLAY ENGINE
-bool HdiOutput::CheckIfDoArsrPre(const LayerInfoPtr &layerInfo)
+bool HdiOutput::CheckIfDoArsrPre(const LayerInfoPtr& layerInfo)
 {
     static const std::unordered_set<GraphicPixelFormat> yuvFormats {
         GRAPHIC_PIXEL_FMT_YUV_422_I,
@@ -439,14 +442,15 @@ bool HdiOutput::CheckIfDoArsrPre(const LayerInfoPtr &layerInfo)
     }
 
     if (((yuvFormats.count(static_cast<GraphicPixelFormat>(layerInfo->GetBuffer()->GetFormat())) > 0) ||
-        (videoLayers.count(layerInfo->GetSurface()->GetName()) > 0)) && layerInfo->GetLayerArsr()) {
+            (videoLayers.count(layerInfo->GetSurface()->GetName()) > 0)) &&
+        layerInfo->GetLayerArsr()) {
         return true;
     }
 
     return false;
 }
 
-int32_t HdiOutput::FlushScreen(std::vector<LayerPtr> &compClientLayers)
+int32_t HdiOutput::FlushScreen(std::vector<LayerPtr>& compClientLayers)
 {
     auto fbEntry = GetFramebuffer();
     if (fbEntry == nullptr) {
@@ -455,7 +459,7 @@ int32_t HdiOutput::FlushScreen(std::vector<LayerPtr> &compClientLayers)
     }
 
     const auto& fbAcquireFence = fbEntry->acquireFence;
-    for (auto &layer : compClientLayers) {
+    for (auto& layer : compClientLayers) {
         layer->MergeWithFramebufferFence(fbAcquireFence);
     }
 
@@ -494,20 +498,19 @@ int32_t HdiOutput::FlushScreen(std::vector<LayerPtr> &compClientLayers)
     return GRAPHIC_DISPLAY_SUCCESS;
 }
 
-int32_t HdiOutput::Commit(sptr<SyncFence> &fbFence)
+int32_t HdiOutput::Commit(sptr<SyncFence>& fbFence)
 {
     CHECK_DEVICE_NULL(device_);
     return device_->Commit(screenId_, fbFence);
 }
 
 int32_t HdiOutput::CommitAndGetReleaseFence(
-    sptr<SyncFence> &fbFence, int32_t &skipState, bool &needFlush, bool isValidated)
+    sptr<SyncFence>& fbFence, int32_t& skipState, bool& needFlush, bool isValidated)
 {
     CHECK_DEVICE_NULL(device_);
     layersId_.clear();
     fences_.clear();
-    return device_->CommitAndGetReleaseFence(
-        screenId_, fbFence, skipState, needFlush, layersId_, fences_, isValidated);
+    return device_->CommitAndGetReleaseFence(screenId_, fbFence, skipState, needFlush, layersId_, fences_, isValidated);
 }
 
 int32_t HdiOutput::UpdateInfosAfterCommit(sptr<SyncFence> fbFence)
@@ -529,7 +532,7 @@ int32_t HdiOutput::UpdateInfosAfterCommit(sptr<SyncFence> fbFence)
         bool presentTimeUpdated = false;
         LayerPtr uniRenderLayer = nullptr;
         for (auto iter = layerIdMap_.begin(); iter != layerIdMap_.end(); ++iter) {
-            const LayerPtr &layer = iter->second;
+            const LayerPtr& layer = iter->second;
             if (layer->RecordPresentTime(timestamp)) {
                 presentTimeUpdated = true;
             }
@@ -579,7 +582,7 @@ int32_t HdiOutput::ReleaseFramebuffer(const sptr<SyncFence>& releaseFence)
 void HdiOutput::ReleaseSurfaceBuffer(sptr<SyncFence>& releaseFence)
 {
     auto releaseBuffer = [](sptr<SurfaceBuffer> buffer, sptr<SyncFence> releaseFence,
-        sptr<IConsumerSurface> cSurface) -> void {
+                             sptr<IConsumerSurface> cSurface) -> void {
         if (cSurface == nullptr) {
             HLOGE("HdiOutput:: ReleaseBuffer failed, no consumer!");
             return;
@@ -667,7 +670,7 @@ std::map<LayerInfoPtr, sptr<SyncFence>> HdiOutput::GetLayersReleaseFenceLocked()
             continue;
         }
 
-        const LayerPtr &layer = iter->second;
+        const LayerPtr& layer = iter->second;
         layer->MergeWithLayerFence(fences_[i]);
         res[layer->GetLayerInfo()] = layer->GetReleaseFence();
     }
@@ -693,8 +696,8 @@ int32_t HdiOutput::StartVSyncSampler(bool forceReSample)
 
 void HdiOutput::SetPendingMode(int64_t period, int64_t timestamp)
 {
-    ScopedBytrace func("VSyncSampler::SetPendingMode period:" + std::to_string(period) +
-                        ", timestamp:" + std::to_string(timestamp));
+    ScopedBytrace func(
+        "VSyncSampler::SetPendingMode period:" + std::to_string(period) + ", timestamp:" + std::to_string(timestamp));
     if (sampler_ == nullptr) {
         sampler_ = CreateVSyncSampler();
     }
@@ -702,7 +705,7 @@ void HdiOutput::SetPendingMode(int64_t period, int64_t timestamp)
     CreateVSyncGenerator()->SetPendingMode(period, timestamp);
 }
 
-void HdiOutput::Dump(std::string &result) const
+void HdiOutput::Dump(std::string& result) const
 {
     std::vector<LayerDumpInfo> dumpLayerInfos;
     std::unique_lock<std::mutex> lock(mutex_);
@@ -711,16 +714,15 @@ void HdiOutput::Dump(std::string &result) const
     result.append("\n");
     result.append("-- LayerInfo\n");
 
-    for (const LayerDumpInfo &layerInfo : dumpLayerInfos) {
-        const LayerPtr &layer = layerInfo.layer;
-        if (layer == nullptr || layer->GetLayerInfo() == nullptr ||
-            layer->GetLayerInfo()->GetSurface() == nullptr) {
+    for (const LayerDumpInfo& layerInfo : dumpLayerInfos) {
+        const LayerPtr& layer = layerInfo.layer;
+        if (layer == nullptr || layer->GetLayerInfo() == nullptr || layer->GetLayerInfo()->GetSurface() == nullptr) {
             continue;
         }
         const std::string& name = layer->GetLayerInfo()->GetSurface()->GetName();
         auto info = layer->GetLayerInfo();
         result += "\n surface [" + name + "] NodeId[" + std::to_string(layerInfo.nodeId) + "]";
-        result +=  " LayerId[" + std::to_string(layer->GetLayerId()) + "]:\n";
+        result += " LayerId[" + std::to_string(layer->GetLayerId()) + "]:\n";
         info->Dump(result);
     }
 
@@ -733,7 +735,7 @@ void HdiOutput::Dump(std::string &result) const
     CreateVSyncSampler()->Dump(result);
 }
 
-void HdiOutput::DumpFps(std::string &result, const std::string &arg) const
+void HdiOutput::DumpFps(std::string& result, const std::string& arg) const
 {
     std::vector<LayerDumpInfo> dumpLayerInfos;
     std::unique_lock<std::mutex> lock(mutex_);
@@ -749,8 +751,8 @@ void HdiOutput::DumpFps(std::string &result, const std::string &arg) const
         return;
     }
 
-    for (const LayerDumpInfo &layerInfo : dumpLayerInfos) {
-        const LayerPtr &layer = layerInfo.layer;
+    for (const LayerDumpInfo& layerInfo : dumpLayerInfos) {
+        const LayerPtr& layer = layerInfo.layer;
         if (arg == "UniRender") {
             if (layer->GetLayerInfo()->GetUniRenderFlag()) {
                 result += "\n surface [" + arg + "] Id[" + std::to_string(layerInfo.surfaceId) + "]:\n";
@@ -778,14 +780,14 @@ void HdiOutput::DumpFps(std::string &result, const std::string &arg) const
     }
 }
 
-void HdiOutput::DumpHitchs(std::string &result, const std::string &arg) const
+void HdiOutput::DumpHitchs(std::string& result, const std::string& arg) const
 {
     std::vector<LayerDumpInfo> dumpLayerInfos;
     std::unique_lock<std::mutex> lock(mutex_);
     ReorderLayerInfoLocked(dumpLayerInfos);
     result.append("\n");
-    for (const LayerDumpInfo &layerInfo : dumpLayerInfos) {
-        const LayerPtr &layer = layerInfo.layer;
+    for (const LayerDumpInfo& layerInfo : dumpLayerInfos) {
+        const LayerPtr& layer = layerInfo.layer;
         if (layer->GetLayerInfo()->GetUniRenderFlag()) {
             result += "\n window [" + arg + "] Id[" + std::to_string(layerInfo.surfaceId) + "]:\n";
             layer->SelectHitchsInfo(arg, result);
@@ -793,7 +795,7 @@ void HdiOutput::DumpHitchs(std::string &result, const std::string &arg) const
     }
 }
 
-void HdiOutput::ClearFpsDump(std::string &result, const std::string &arg)
+void HdiOutput::ClearFpsDump(std::string& result, const std::string& arg)
 {
     std::vector<LayerDumpInfo> dumpLayerInfos;
     std::unique_lock<std::mutex> lock(mutex_);
@@ -806,23 +808,23 @@ void HdiOutput::ClearFpsDump(std::string &result, const std::string &arg)
         return;
     }
 
-    for (const LayerDumpInfo &layerInfo : dumpLayerInfos) {
-        const LayerPtr &layer = layerInfo.layer;
+    for (const LayerDumpInfo& layerInfo : dumpLayerInfos) {
+        const LayerPtr& layer = layerInfo.layer;
         const std::string& name = layer->GetLayerInfo()->GetSurface()->GetName();
         if (name == arg) {
-            result += "\n The fps info of surface [" + name + "] Id["
-                + std::to_string(layerInfo.surfaceId) + "] is cleared.\n";
+            result += "\n The fps info of surface [" + name + "] Id[" + std::to_string(layerInfo.surfaceId) +
+                      "] is cleared.\n";
             layer->ClearDump();
         }
     }
 }
 
-static inline bool Cmp(const LayerDumpInfo &layer1, const LayerDumpInfo &layer2)
+static inline bool Cmp(const LayerDumpInfo& layer1, const LayerDumpInfo& layer2)
 {
     return layer1.layer->GetLayerInfo()->GetZorder() < layer2.layer->GetLayerInfo()->GetZorder();
 }
 
-void HdiOutput::ReorderLayerInfoLocked(std::vector<LayerDumpInfo> &dumpLayerInfos) const
+void HdiOutput::ReorderLayerInfoLocked(std::vector<LayerDumpInfo>& dumpLayerInfos) const
 {
     for (auto iter = surfaceIdMap_.begin(); iter != surfaceIdMap_.end(); ++iter) {
         if (iter->second == nullptr || iter->second->GetLayerInfo() == nullptr) {

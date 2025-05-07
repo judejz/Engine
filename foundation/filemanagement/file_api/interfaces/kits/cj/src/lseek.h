@@ -22,9 +22,8 @@ namespace CJSystemapi {
 
 class LseekImpl {
 public:
-    static RetDataI64 Lseek(int32_t fd, int64_t offset, int pos);
+  static RetDataI64 Lseek(int32_t fd, int64_t offset, int pos);
 };
-
 
 } // namespace CJSystemapi
 } // namespace OHOS

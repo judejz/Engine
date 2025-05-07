@@ -14,8 +14,10 @@
  */
 
 #include "hilog_adapter.h"
-#include <unistd.h>
+
 #include <sys/types.h>
+#include <unistd.h>
+
 #include "hilog/log.h"
 
 namespace OHOS::NWeb {

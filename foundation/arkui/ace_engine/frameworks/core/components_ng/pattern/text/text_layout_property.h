@@ -148,7 +148,7 @@ public:
     }
     std::string GetCopyOptionString() const;
 
-    void UpdateTextColorByRender(const Color &value)
+    void UpdateTextColorByRender(const Color& value)
     {
         auto& groupProperty = GetOrCreateFontStyle();
         if (groupProperty->CheckTextColor(value)) {

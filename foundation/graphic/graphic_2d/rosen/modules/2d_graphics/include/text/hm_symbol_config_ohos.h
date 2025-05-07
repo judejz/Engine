@@ -17,6 +17,7 @@
 #define HM_SYMBOL_CONFIG_OHOS_H
 
 #include "hm_symbol.h"
+
 #include "utils/drawing_macros.h"
 
 namespace OHOS {
@@ -29,9 +30,8 @@ class DRAWING_API HmSymbolConfigOhos {
 public:
     static DrawingSymbolLayersGroups GetSymbolLayersGroups(uint16_t glyphId);
 
-    static std::vector<std::vector<DrawingPiecewiseParameter>> GetGroupParameters(
-        DrawingAnimationType type, uint16_t groupSum, uint16_t animationMode = 0,
-        DrawingCommonSubType commonSubType = DrawingCommonSubType::DOWN);
+    static std::vector<std::vector<DrawingPiecewiseParameter>> GetGroupParameters(DrawingAnimationType type,
+        uint16_t groupSum, uint16_t animationMode = 0, DrawingCommonSubType commonSubType = DrawingCommonSubType::DOWN);
 };
 
 } // namespace Drawing

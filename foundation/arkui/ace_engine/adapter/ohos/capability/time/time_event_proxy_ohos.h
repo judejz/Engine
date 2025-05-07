@@ -54,7 +54,7 @@ public:
 private:
     /**
      * @brief A set of time change listeners paired with their Container IDs.
-     * 
+     *
      * Need to switch to the correct container ID before notifying the listener.
      */
     std::set<std::pair<WeakPtr<TimeChangeListener>, int32_t>> listeners_;

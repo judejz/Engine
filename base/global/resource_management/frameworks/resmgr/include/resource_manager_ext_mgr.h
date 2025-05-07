@@ -14,7 +14,8 @@
  */
 #ifndef OHOS_RESOURCE_MANAGER_RESOURCEMANAGEREXTMGR_H
 #define OHOS_RESOURCE_MANAGER_RESOURCEMANAGEREXTMGR_H
-#if !defined(__WINNT__) && !defined(__IDE_PREVIEW__) && !defined(__ARKUI_CROSS__)
+#if !defined(__WINNT__) && !defined(__IDE_PREVIEW__) &&                        \
+    !defined(__ARKUI_CROSS__)
 
 #include "resource_manager.h"
 
@@ -22,17 +23,18 @@ namespace OHOS {
 namespace Global {
 namespace Resource {
 
-typedef int (*IResMgrExt) (std::shared_ptr<ResourceManager> &resMgrExt, const std::string &bundleName,
-    const int32_t appType);
+typedef int (*IResMgrExt)(std::shared_ptr<ResourceManager> &resMgrExt,
+                          const std::string &bundleName, const int32_t appType);
 class ResourceManagerExtMgr {
 public:
-    ResourceManagerExtMgr();
-    virtual ~ResourceManagerExtMgr();
-    bool Init(std::shared_ptr<ResourceManager> &resMgrExt, const std::string &bundleName, const int32_t appType);
+  ResourceManagerExtMgr();
+  virtual ~ResourceManagerExtMgr();
+  bool Init(std::shared_ptr<ResourceManager> &resMgrExt,
+            const std::string &bundleName, const int32_t appType);
 
 private:
-    void *handle_ = nullptr;
-    std::map<std::string, std::shared_ptr<ResourceManager>> resMgrExtMap_;
+  void *handle_ = nullptr;
+  std::map<std::string, std::shared_ptr<ResourceManager>> resMgrExtMap_;
 };
 } // namespace Resource
 } // namespace Global

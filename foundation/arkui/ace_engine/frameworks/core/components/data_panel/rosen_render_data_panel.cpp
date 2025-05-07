@@ -500,9 +500,8 @@ void PaintProgressFilterMask(RSCanvas* canvas, ArcData arcData)
     std::vector<RSColorQuad> colors = { arcData.startColor.ChangeAlpha(101).GetValue(),
         arcData.endColor.ChangeAlpha(101).GetValue() };
     std::vector<RSScalar> pos = { 0.0, 1.0 };
-    filterPen.SetShaderEffect(RSShaderEffect::CreateSweepGradient(
-        RSPoint(center.GetX(), center.GetY()), colors, pos, RSTileMode::DECAL,
-        startAngle, startAngle + sweepAngle, nullptr));
+    filterPen.SetShaderEffect(RSShaderEffect::CreateSweepGradient(RSPoint(center.GetX(), center.GetY()), colors, pos,
+        RSTileMode::DECAL, startAngle, startAngle + sweepAngle, nullptr));
     canvas->AttachPen(filterPen);
     canvas->DrawPath(rainbowFilterPath);
     canvas->DetachPen();

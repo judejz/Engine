@@ -14,11 +14,11 @@
  */
 
 #include "userfile_client.h"
-#include "photo_client.h"
 
-#include "medialibrary_errno.h"
-#include "log.h"
 #include "datashare_predicates.h"
+#include "log.h"
+#include "medialibrary_errno.h"
+#include "photo_client.h"
 
 using namespace std;
 
@@ -36,15 +36,15 @@ void UserFileClient::Init(napi_env env, napi_callback_info info)
     plugin = PhotoClient::GetInstance();
 }
 
-void UserFileClient::startPhotoPicker(std::string &type)
+void UserFileClient::startPhotoPicker(std::string& type)
 {
     if (plugin != nullptr) {
         plugin->startPhotoPicker(type);
     }
 }
 
-shared_ptr<ResultSet> UserFileClient::QueryAlbum(DataShare::DataSharePredicates &predicates,
-    std::vector<std::string> &columns, int &errCode)
+shared_ptr<ResultSet> UserFileClient::QueryAlbum(
+    DataShare::DataSharePredicates& predicates, std::vector<std::string>& columns, int& errCode)
 {
     if (!IsValid()) {
         LOGE("QueryAlbum fail, helper null");
@@ -53,8 +53,8 @@ shared_ptr<ResultSet> UserFileClient::QueryAlbum(DataShare::DataSharePredicates 
     return plugin->QueryAlbum(predicates, columns, errCode);
 }
 
-shared_ptr<ResultSet> UserFileClient::Query(DataShare::DataSharePredicates &predicates,
-    std::vector<std::string> &columns, int &errCode)
+shared_ptr<ResultSet> UserFileClient::Query(
+    DataShare::DataSharePredicates& predicates, std::vector<std::string>& columns, int& errCode)
 {
     if (!IsValid()) {
         LOGE("Query fail, helper null");
@@ -63,8 +63,8 @@ shared_ptr<ResultSet> UserFileClient::Query(DataShare::DataSharePredicates &pred
     return plugin->Query(predicates, columns, errCode);
 }
 
-int UserFileClient::Update(std::string &uri, const DataShare::DataSharePredicates &predicates,
-    const DataShare::DataShareValuesBucket &value)
+int UserFileClient::Update(
+    std::string& uri, const DataShare::DataSharePredicates& predicates, const DataShare::DataShareValuesBucket& value)
 {
     if (!IsValid()) {
         LOGE("update fail, helper null");
@@ -72,5 +72,5 @@ int UserFileClient::Update(std::string &uri, const DataShare::DataSharePredicate
     }
     return 0;
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

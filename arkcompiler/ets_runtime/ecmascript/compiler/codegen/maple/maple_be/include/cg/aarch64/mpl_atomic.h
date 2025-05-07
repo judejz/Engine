@@ -16,13 +16,13 @@
 #ifndef MAPLEBE_INCLUDE_CG_AARCH64_MPL_ATOMIC_H
 #define MAPLEBE_INCLUDE_CG_AARCH64_MPL_ATOMIC_H
 
-#include <cstdint>
-#include <array>
 #include "types_def.h"
+#include <array>
+#include <cstdint>
 
 namespace maple {
 enum class MemOrd : uint32 {
-    kNotAtomic = 0,
+  kNotAtomic = 0,
 #define ATTR(STR) STR,
 #include "memory_order_attrs.def"
 #undef ATTR

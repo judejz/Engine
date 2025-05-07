@@ -68,33 +68,17 @@ std::string BottomElement::ToString()
     return "Bottom";
 }
 
-ConstantElement::ConstantElement(bool val)
-    : LatticeElement(LatticeType::LATTICE_CONSTANT), value_(val)
-{
-}
+ConstantElement::ConstantElement(bool val) : LatticeElement(LatticeType::LATTICE_CONSTANT), value_(val) {}
 
-ConstantElement::ConstantElement(int32_t val)
-    : LatticeElement(LatticeType::LATTICE_CONSTANT), value_(val)
-{
-}
+ConstantElement::ConstantElement(int32_t val) : LatticeElement(LatticeType::LATTICE_CONSTANT), value_(val) {}
 
-ConstantElement::ConstantElement(int64_t val)
-    : LatticeElement(LatticeType::LATTICE_CONSTANT), value_(val)
-{
-}
+ConstantElement::ConstantElement(int64_t val) : LatticeElement(LatticeType::LATTICE_CONSTANT), value_(val) {}
 
-ConstantElement::ConstantElement(double val)
-    : LatticeElement(LatticeType::LATTICE_CONSTANT), value_(val)
-{
-}
+ConstantElement::ConstantElement(double val) : LatticeElement(LatticeType::LATTICE_CONSTANT), value_(val) {}
 
-ConstantElement::ConstantElement(std::string val)
-    : LatticeElement(LatticeType::LATTICE_CONSTANT), value_(val)
-{
-}
+ConstantElement::ConstantElement(std::string val) : LatticeElement(LatticeType::LATTICE_CONSTANT), value_(val) {}
 
-ConstantElement::ConstantElement(const ConstantValue &val)
-    : LatticeElement(LatticeType::LATTICE_CONSTANT), value_(val)
+ConstantElement::ConstantElement(const ConstantValue &val) : LatticeElement(LatticeType::LATTICE_CONSTANT), value_(val)
 {
 }
 

@@ -17,42 +17,51 @@
 #define MERGE_ABC_ASSEMBLY_FUNCTION_H
 
 #include "arena_allocator.h"
+#include "assembly-program.h"
 #include "assemblyDebugProto.h"
 #include "assemblyFileLocationProto.h"
 #include "assemblyFunction.pb.h"
 #include "assemblyInsProto.h"
 #include "assemblyLabelProto.h"
 #include "assemblyTypeProto.h"
-#include "assembly-program.h"
 #include "ideHelpersProto.h"
 #include "metaProto.h"
 
 namespace panda::proto {
 class CatchBlock {
 public:
-    static void Serialize(const panda::pandasm::Function::CatchBlock &block, protoPanda::CatchBlock &protoBlock);
-    static void Deserialize(const protoPanda::CatchBlock &protoBlock, panda::pandasm::Function::CatchBlock &block);
+  static void Serialize(const panda::pandasm::Function::CatchBlock &block,
+                        protoPanda::CatchBlock &protoBlock);
+  static void Deserialize(const protoPanda::CatchBlock &protoBlock,
+                          panda::pandasm::Function::CatchBlock &block);
 };
 
 class Parameter {
 public:
-    static void Serialize(const panda::pandasm::Function::Parameter &param, protoPanda::Parameter &protoParam);
-    static void Deserialize(const protoPanda::Parameter &protoParam, panda::pandasm::Function::Parameter &param,
-                            panda::ArenaAllocator *allocator);
+  static void Serialize(const panda::pandasm::Function::Parameter &param,
+                        protoPanda::Parameter &protoParam);
+  static void Deserialize(const protoPanda::Parameter &protoParam,
+                          panda::pandasm::Function::Parameter &param,
+                          panda::ArenaAllocator *allocator);
 };
 
 class Function {
 public:
-    static void Serialize(const panda::pandasm::Function &function, protoPanda::Function &protoFunction);
-    static void DeserializeLabels(const protoPanda::Function &protoFunction, panda::pandasm::Function &function,
+  static void Serialize(const panda::pandasm::Function &function,
+                        protoPanda::Function &protoFunction);
+  static void DeserializeLabels(const protoPanda::Function &protoFunction,
+                                panda::pandasm::Function &function,
+                                panda::ArenaAllocator *allocator);
+  static void DeserializeProtoIns(const protoPanda::Function &protoFunction,
+                                  panda::pandasm::Function &function,
                                   panda::ArenaAllocator *allocator);
-    static void DeserializeProtoIns(const protoPanda::Function &protoFunction, panda::pandasm::Function &function,
-                                    panda::ArenaAllocator *allocator);
-    static void DeserializeProtoLocalVariable(const protoPanda::Function &protoFunction,
-                                              panda::pandasm::Function &function,
-                                              panda::ArenaAllocator *allocator);
-    static void Deserialize(const protoPanda::Function &protoFunction, panda::pandasm::Function &function,
-                            panda::ArenaAllocator *allocator);
+  static void
+  DeserializeProtoLocalVariable(const protoPanda::Function &protoFunction,
+                                panda::pandasm::Function &function,
+                                panda::ArenaAllocator *allocator);
+  static void Deserialize(const protoPanda::Function &protoFunction,
+                          panda::pandasm::Function &function,
+                          panda::ArenaAllocator *allocator);
 };
-} // panda::proto
+} // namespace panda::proto
 #endif

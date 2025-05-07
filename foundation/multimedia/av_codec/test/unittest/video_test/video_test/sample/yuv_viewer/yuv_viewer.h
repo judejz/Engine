@@ -15,8 +15,8 @@
 
 #ifndef AVCODEC_SAMPLE_YUV_VIEWER_H
 #define AVCODEC_SAMPLE_YUV_VIEWER_H
-#include "sample_base.h"
 #include "data_producer_base.h"
+#include "sample_base.h"
 
 #include "../../window/window_manager/interfaces/innerkits/wm/window.h"
 
@@ -25,22 +25,22 @@ namespace MediaAVCodec {
 namespace Sample {
 class YuvViewer : public SampleBase {
 public:
-    ~YuvViewer() override;
+  ~YuvViewer() override;
 
-    int32_t Create(SampleInfo sampleInfo) override;
-    int32_t Start() override;
+  int32_t Create(SampleInfo sampleInfo) override;
+  int32_t Start() override;
 
 private:
-    int32_t CreateWindow();
-    void InputThread();
+  int32_t CreateWindow();
+  void InputThread();
 
-    sptr<Rosen::Window> rosenWindow_;
-    std::shared_ptr<NativeWindow> window_ = nullptr;
-    std::shared_ptr<DataProducerBase> dataProducer_ = nullptr;
-    std::shared_ptr<SampleInfo> sampleInfo_ = nullptr;
-    std::unique_ptr<std::thread> inputThread_ = nullptr;
+  sptr<Rosen::Window> rosenWindow_;
+  std::shared_ptr<NativeWindow> window_ = nullptr;
+  std::shared_ptr<DataProducerBase> dataProducer_ = nullptr;
+  std::shared_ptr<SampleInfo> sampleInfo_ = nullptr;
+  std::unique_ptr<std::thread> inputThread_ = nullptr;
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_YUV_VIEWER_H

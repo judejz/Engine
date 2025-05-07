@@ -24,24 +24,28 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 /**
-* @brief Generic plugin definition.
-* It can be used to represent any user defined plugin (T), which must derived from PluginBase.
-*
-* @since 1.0
-* @version 1.0
-*/
+ * @brief Generic plugin definition.
+ * It can be used to represent any user defined plugin (T), which must derived
+ * from PluginBase.
+ *
+ * @since 1.0
+ * @version 1.0
+ */
 struct GenericPluginDef : public PluginDefBase {
-    CapabilitySet inCaps {};                        ///< Plug-in input capability, For details, @see Capability.
-    CapabilitySet outCaps {};                       ///< Plug-in output capability, For details, @see Capability.
-    PluginCreatorFunc<PluginBase> creator {nullptr};      ///< Generic plugin create function.
-    uint32_t pkgVersion {};
-    std::string pkgName {};
-    LicenseType license {LicenseType::APACHE_V2};
-    GenericPluginDef()
-    {
-        apiVersion = 0;                           ///< Generic plugin version.
-        pluginType = PluginType::GENERIC_PLUGIN;  ///< Plugin type, MUST be GENERIC_PLUGIN.
-    }
+  CapabilitySet
+      inCaps{}; ///< Plug-in input capability, For details, @see Capability.
+  CapabilitySet
+      outCaps{}; ///< Plug-in output capability, For details, @see Capability.
+  PluginCreatorFunc<PluginBase> creator{
+      nullptr}; ///< Generic plugin create function.
+  uint32_t pkgVersion{};
+  std::string pkgName{};
+  LicenseType license{LicenseType::APACHE_V2};
+  GenericPluginDef() {
+    apiVersion = 0; ///< Generic plugin version.
+    pluginType =
+        PluginType::GENERIC_PLUGIN; ///< Plugin type, MUST be GENERIC_PLUGIN.
+  }
 };
 } // namespace Plugin
 } // namespace Media

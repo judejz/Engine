@@ -16,11 +16,11 @@
 #ifndef AVSESSION_BACKGROUND
 #define AVSESSION_BACKGROUND
 
-#include <mutex>
-#include <list>
-#include <map>
 #include "avsession_manager.h"
 #include "i_player_service.h"
+#include <list>
+#include <map>
+#include <mutex>
 
 namespace OHOS {
 namespace Media {
@@ -28,33 +28,33 @@ class AVsessionBackground
     : public AVSession::SessionListener,
       public std::enable_shared_from_this<AVsessionBackground> {
 public:
-    static AVsessionBackground &Instance();
-    void AddListener(std::weak_ptr<IPlayerService> player, int32_t uid);
-    AVsessionBackground();
-    ~AVsessionBackground();
+  static AVsessionBackground &Instance();
+  void AddListener(std::weak_ptr<IPlayerService> player, int32_t uid);
+  AVsessionBackground();
+  ~AVsessionBackground();
 
 private:
-    void Init();
-    void OnSessionCreate(const AVSession::AVSessionDescriptor &descriptor) override
-    {
-        (void)descriptor;
-    }
-    void OnSessionRelease(const AVSession::AVSessionDescriptor &descriptor) override
-    {
-        (void)descriptor;
-    }
-    void OnTopSessionChange(const AVSession::AVSessionDescriptor &descriptor) override
-    {
-        (void)descriptor;
-    }
-    void OnAudioSessionChecked(const int32_t uid) override;
+  void Init();
+  void
+  OnSessionCreate(const AVSession::AVSessionDescriptor &descriptor) override {
+    (void)descriptor;
+  }
+  void
+  OnSessionRelease(const AVSession::AVSessionDescriptor &descriptor) override {
+    (void)descriptor;
+  }
+  void OnTopSessionChange(
+      const AVSession::AVSessionDescriptor &descriptor) override {
+    (void)descriptor;
+  }
+  void OnAudioSessionChecked(const int32_t uid) override;
 
-    static std::shared_ptr<AVsessionBackground> instance_;
-    static std::once_flag onceFlag_;
-    bool init_ = false;
-    std::map<int32_t, std::list<std::weak_ptr<IPlayerService>>> playerMap_;
-    std::mutex mutex_;
+  static std::shared_ptr<AVsessionBackground> instance_;
+  static std::once_flag onceFlag_;
+  bool init_ = false;
+  std::map<int32_t, std::list<std::weak_ptr<IPlayerService>>> playerMap_;
+  std::mutex mutex_;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif // AVSESSION_BACKGROUND

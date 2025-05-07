@@ -18,12 +18,12 @@
 
 #ifdef VIDEO_SUPPORT
 
-#include <functional>
-#include <map>
 #include "foundation/osal/thread/task.h"
 #include "foundation/utils/blocking_queue.h"
 #include "plugin/convert/ffmpeg_convert.h"
 #include "plugin/interface/codec_plugin.h"
+#include <functional>
+#include <map>
 
 #ifdef __cplusplus
 extern "C" {
@@ -45,110 +45,110 @@ namespace Plugin {
 namespace Ffmpeg {
 class VideoFfmpegDecoderPlugin : public CodecPlugin {
 public:
-    explicit VideoFfmpegDecoderPlugin(std::string name);
-    ~VideoFfmpegDecoderPlugin() override = default;
+  explicit VideoFfmpegDecoderPlugin(std::string name);
+  ~VideoFfmpegDecoderPlugin() override = default;
 
-    Status Init() override;
-    Status Deinit() override;
-    Status Prepare() override;
-    Status Reset() override;
-    Status Start() override;
-    Status Stop() override;
-    Status GetParameter(Tag tag, ValueType& value) override;
-    Status SetParameter(Tag tag, const ValueType& value) override;
+  Status Init() override;
+  Status Deinit() override;
+  Status Prepare() override;
+  Status Reset() override;
+  Status Start() override;
+  Status Stop() override;
+  Status GetParameter(Tag tag, ValueType &value) override;
+  Status SetParameter(Tag tag, const ValueType &value) override;
 
-    std::shared_ptr<Allocator> GetAllocator() override;
+  std::shared_ptr<Allocator> GetAllocator() override;
 
-    Status SetCallback(Callback* cb) override
-    {
-        return Status::OK;
-    }
+  Status SetCallback(Callback *cb) override { return Status::OK; }
 
-    Status QueueInputBuffer(const std::shared_ptr<Buffer>& inputBuffer, int32_t timeoutMs) override;
+  Status QueueInputBuffer(const std::shared_ptr<Buffer> &inputBuffer,
+                          int32_t timeoutMs) override;
 
-    Status QueueOutputBuffer(const std::shared_ptr<Buffer>& outputBuffers, int32_t timeoutMs) override;
+  Status QueueOutputBuffer(const std::shared_ptr<Buffer> &outputBuffers,
+                           int32_t timeoutMs) override;
 
-    Status Flush() override;
+  Status Flush() override;
 
-    Status SetDataCallback(DataCallback* dataCallback) override
-    {
-        dataCb_ = dataCallback;
-        return Status::OK;
-    }
+  Status SetDataCallback(DataCallback *dataCallback) override {
+    dataCb_ = dataCallback;
+    return Status::OK;
+  }
 
 private:
-    Status CreateCodecContext();
+  Status CreateCodecContext();
 
-    void InitCodecContext();
+  void InitCodecContext();
 
-    void DeinitCodecContext();
+  void DeinitCodecContext();
 
-    void SetCodecExtraData();
+  void SetCodecExtraData();
 
-    Status OpenCodecContext();
+  Status OpenCodecContext();
 
-    Status CloseCodecContext();
+  Status CloseCodecContext();
 
-    Status ResetLocked();
+  Status ResetLocked();
 
-    template<typename T>
-    void FindInParameterMapThenAssignLocked(Tag tag, T& assign);
+  template <typename T>
+  void FindInParameterMapThenAssignLocked(Tag tag, T &assign);
 
-    Status SendBufferLocked(const std::shared_ptr<Buffer>& inputBuffer);
+  Status SendBufferLocked(const std::shared_ptr<Buffer> &inputBuffer);
 
-    Status ScaleVideoFrame();
+  Status ScaleVideoFrame();
 
-    Status WriteYuvData(const std::shared_ptr<Buffer>& frameBuffer);
+  Status WriteYuvData(const std::shared_ptr<Buffer> &frameBuffer);
 
-    Status WriteRgbData(const std::shared_ptr<Buffer>& frameBuffer);
+  Status WriteRgbData(const std::shared_ptr<Buffer> &frameBuffer);
 
 #ifndef OHOS_LITE
-    Status WriteYuvDataStride(const std::shared_ptr<Buffer>& frameBuffer, int32_t stride);
+  Status WriteYuvDataStride(const std::shared_ptr<Buffer> &frameBuffer,
+                            int32_t stride);
 
-    Status WriteRgbDataStride(const std::shared_ptr<Buffer>& frameBuffer, int32_t stride);
+  Status WriteRgbDataStride(const std::shared_ptr<Buffer> &frameBuffer,
+                            int32_t stride);
 #endif
 
-    Status FillFrameBuffer(const std::shared_ptr<Buffer>& frameBuffer);
+  Status FillFrameBuffer(const std::shared_ptr<Buffer> &frameBuffer);
 
-    Status ReceiveBufferLocked(const std::shared_ptr<Buffer>& frameBuffer);
+  Status ReceiveBufferLocked(const std::shared_ptr<Buffer> &frameBuffer);
 
-    void ReceiveFrameBuffer();
+  void ReceiveFrameBuffer();
 
 #ifdef DUMP_RAW_DATA
-    std::FILE* dumpFd_;
-    void DumpVideoRawOutData();
+  std::FILE *dumpFd_;
+  void DumpVideoRawOutData();
 #endif
 
-    void NotifyInputBufferDone(const std::shared_ptr<Buffer>& input);
+  void NotifyInputBufferDone(const std::shared_ptr<Buffer> &input);
 
-    void NotifyOutputBufferDone(const std::shared_ptr<Buffer>& output);
+  void NotifyOutputBufferDone(const std::shared_ptr<Buffer> &output);
 
-    std::shared_ptr<const AVCodec> avCodec_;
-    std::shared_ptr<struct SwsContext> swsCtx_ {nullptr};
-    std::map<Tag, ValueType> videoDecParams_ {};
-    std::vector<uint8_t> paddedBuffer_;
-    size_t paddedBufferSize_ {0};
-    std::shared_ptr<AVFrame> cachedFrame_ {nullptr};
-    std::shared_ptr<AVPacket> avPacket_ {};
-    uint8_t* scaleData_[AV_NUM_DATA_POINTERS];
-    int32_t scaleLineSize_[AV_NUM_DATA_POINTERS];
-    bool isAllocScaleData_ {false};
-    std::shared_ptr<Ffmpeg::Scale> scale_ {nullptr};
+  std::shared_ptr<const AVCodec> avCodec_;
+  std::shared_ptr<struct SwsContext> swsCtx_{nullptr};
+  std::map<Tag, ValueType> videoDecParams_{};
+  std::vector<uint8_t> paddedBuffer_;
+  size_t paddedBufferSize_{0};
+  std::shared_ptr<AVFrame> cachedFrame_{nullptr};
+  std::shared_ptr<AVPacket> avPacket_{};
+  uint8_t *scaleData_[AV_NUM_DATA_POINTERS];
+  int32_t scaleLineSize_[AV_NUM_DATA_POINTERS];
+  bool isAllocScaleData_{false};
+  std::shared_ptr<Ffmpeg::Scale> scale_{nullptr};
 
-    DataCallback* dataCb_ {};
-    uint32_t width_;
-    uint32_t height_;
-    VideoPixelFormat pixelFormat_;
+  DataCallback *dataCb_{};
+  uint32_t width_;
+  uint32_t height_;
+  VideoPixelFormat pixelFormat_;
 
-    mutable OSAL::Mutex avMutex_ {};
-    State state_ {State::CREATED};
-    std::shared_ptr<AVCodecContext> avCodecContext_ {};
-    OHOS::Media::BlockingQueue<std::shared_ptr<Buffer>> outBufferQ_;
-    std::shared_ptr<OHOS::Media::OSAL::Task> decodeTask_;
+  mutable OSAL::Mutex avMutex_{};
+  State state_{State::CREATED};
+  std::shared_ptr<AVCodecContext> avCodecContext_{};
+  OHOS::Media::BlockingQueue<std::shared_ptr<Buffer>> outBufferQ_;
+  std::shared_ptr<OHOS::Media::OSAL::Task> decodeTask_;
 };
-}
-}
-}
-}
+} // namespace Ffmpeg
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif
 #endif // HISTREAMER_VIDEO_FFMPEG_DECODER_PLUGIN_H

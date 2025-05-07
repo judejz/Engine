@@ -17,16 +17,16 @@
 #define ROSEN_TEXT_PROPERTIES_ROSEN_CONVERT_TXT_H_
 
 #include "minikin/LineBreaker.h"
-#include "rosen_text/properties/text_style.h"
-#include "rosen_text/properties/typography_style.h"
 #include "rosen_text/properties/placeholder_run.h"
+#include "rosen_text/properties/text_style.h"
 #include "rosen_text/properties/typography_properties.h"
+#include "rosen_text/properties/typography_style.h"
 #include "txt/font_weight.h"
-#include "txt/text_baseline.h"
-#include "txt/text_style.h"
 #include "txt/paragraph.h"
 #include "txt/paragraph_style.h"
 #include "txt/placeholder_run.h"
+#include "txt/text_baseline.h"
+#include "txt/text_style.h"
 
 namespace rosen {
 txt::FontWeight RosenConvertTxtFontWeight(FontWeight& fontWeight);

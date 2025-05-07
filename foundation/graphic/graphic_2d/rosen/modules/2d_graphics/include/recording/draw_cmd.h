@@ -25,9 +25,10 @@
 #include <unordered_map>
 #include <utility>
 
+#include "recording/cmd_list.h"
+
 #include "draw/canvas.h"
 #include "draw/paint.h"
-#include "recording/cmd_list.h"
 
 #define REGISTER_UNMARSHALLING_FUNC(name, type, func) \
     bool isRegistered##name = OHOS::Rosen::Drawing::UnmarshallingPlayer::RegisterUnmarshallingFunc(type, func)
@@ -111,9 +112,8 @@ public:
 
     std::string GetOpDesc();
 
-    static void SetBaseCallback(
-        std::function<void (std::shared_ptr<Drawing::Image> image)> holdDrawingImagefunc);
-    static std::function<void (std::shared_ptr<Drawing::Image> image)> holdDrawingImagefunc_;
+    static void SetBaseCallback(std::function<void(std::shared_ptr<Drawing::Image> image)> holdDrawingImagefunc);
+    static std::function<void(std::shared_ptr<Drawing::Image> image)> holdDrawingImagefunc_;
 
     static void SetTypefaceQueryCallBack(
         std::function<std::shared_ptr<Drawing::Typeface>(uint64_t)> customTypefaceQueryfunc);
@@ -123,7 +123,7 @@ public:
 static std::mutex UnmarshallingFuncMapMutex_;
 class UnmarshallingPlayer {
 public:
-    using UnmarshallingFunc = std::shared_ptr<DrawOpItem>(*)(const DrawCmdList& cmdList, void* handle);
+    using UnmarshallingFunc = std::shared_ptr<DrawOpItem> (*)(const DrawCmdList& cmdList, void* handle);
     DRAWING_API static bool RegisterUnmarshallingFunc(uint32_t type, UnmarshallingFunc func);
 
     UnmarshallingPlayer(const DrawCmdList& cmdList);
@@ -139,7 +139,7 @@ private:
 
 class GenerateCachedOpItemPlayer {
 public:
-    GenerateCachedOpItemPlayer(DrawCmdList &cmdList, Canvas* canvas = nullptr, const Rect* rect = nullptr);
+    GenerateCachedOpItemPlayer(DrawCmdList& cmdList, Canvas* canvas = nullptr, const Rect* rect = nullptr);
     ~GenerateCachedOpItemPlayer() = default;
 
     bool GenerateCachedOpItem(uint32_t type, void* handle);
@@ -156,6 +156,7 @@ public:
     ~DrawWithPaintOpItem() override = default;
     void Marshalling(DrawCmdList& cmdList) override {}
     void Playback(Canvas* canvas, const Rect* rect) override {}
+
 protected:
     Paint paint_;
 };
@@ -203,6 +204,7 @@ public:
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     Point3 planeParams_;
     Point3 devLightPos_;
@@ -218,19 +220,22 @@ class DrawPointOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const Point& point, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::POINT_OPITEM), point(point), paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::POINT_OPITEM), point(point), paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         Point point;
         PaintHandle paintHandle;
     };
     DrawPointOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     explicit DrawPointOpItem(const Point& point, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::POINT_OPITEM), point_(point) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::POINT_OPITEM), point_(point)
+    {}
     ~DrawPointOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     Point point_;
 };
@@ -239,7 +244,8 @@ class DrawPointsOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(PointMode mode, const std::pair<uint32_t, size_t>& pts, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::POINTS_OPITEM), mode(mode), pts(pts), paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::POINTS_OPITEM), mode(mode), pts(pts), paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         PointMode mode;
         std::pair<uint32_t, size_t> pts;
@@ -247,12 +253,14 @@ public:
     };
     DrawPointsOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     DrawPointsOpItem(PointMode mode, std::vector<Point>& pts, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::POINTS_OPITEM), mode_(mode), pts_(pts) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::POINTS_OPITEM), mode_(mode), pts_(pts)
+    {}
     ~DrawPointsOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     PointMode mode_;
     std::vector<Point> pts_;
@@ -262,7 +270,8 @@ class DrawLineOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const Point& startPt, const Point& endPt, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::LINE_OPITEM), startPt(startPt), endPt(endPt), paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::LINE_OPITEM), startPt(startPt), endPt(endPt), paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         Point startPt;
         Point endPt;
@@ -270,12 +279,14 @@ public:
     };
     DrawLineOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     DrawLineOpItem(const Point& startPt, const Point& endPt, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::LINE_OPITEM), startPt_(startPt), endPt_(endPt) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::LINE_OPITEM), startPt_(startPt), endPt_(endPt)
+    {}
     ~DrawLineOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     Point startPt_;
     Point endPt_;
@@ -285,19 +296,22 @@ class DrawRectOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const Rect& rect, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::RECT_OPITEM), rect(rect), paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::RECT_OPITEM), rect(rect), paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         Rect rect;
         PaintHandle paintHandle;
     };
     DrawRectOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     explicit DrawRectOpItem(const Rect& rect, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::RECT_OPITEM), rect_(rect) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::RECT_OPITEM), rect_(rect)
+    {}
     ~DrawRectOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     Rect rect_;
 };
@@ -306,19 +320,22 @@ class DrawRoundRectOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const RoundRect& rrect, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::ROUND_RECT_OPITEM), rrect(rrect), paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::ROUND_RECT_OPITEM), rrect(rrect), paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         RoundRect rrect;
         PaintHandle paintHandle;
     };
     DrawRoundRectOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     explicit DrawRoundRectOpItem(const RoundRect& rrect, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::ROUND_RECT_OPITEM), rrect_(rrect) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::ROUND_RECT_OPITEM), rrect_(rrect)
+    {}
     ~DrawRoundRectOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     RoundRect rrect_;
 };
@@ -327,8 +344,11 @@ class DrawNestedRoundRectOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const RoundRect& outerRRect, const RoundRect& innerRRect, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::NESTED_ROUND_RECT_OPITEM), outerRRect(outerRRect), innerRRect(innerRRect),
-              paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::NESTED_ROUND_RECT_OPITEM),
+              outerRRect(outerRRect),
+              innerRRect(innerRRect),
+              paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         RoundRect outerRRect;
         RoundRect innerRRect;
@@ -336,12 +356,14 @@ public:
     };
     DrawNestedRoundRectOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     DrawNestedRoundRectOpItem(const RoundRect& outer, const RoundRect& inner, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::NESTED_ROUND_RECT_OPITEM), outerRRect_(outer), innerRRect_(inner) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::NESTED_ROUND_RECT_OPITEM), outerRRect_(outer), innerRRect_(inner)
+    {}
     ~DrawNestedRoundRectOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     RoundRect outerRRect_;
     RoundRect innerRRect_;
@@ -351,8 +373,12 @@ class DrawArcOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const Rect& rect, scalar startAngle, scalar sweepAngle, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::ARC_OPITEM), rect(rect), startAngle(startAngle), sweepAngle(sweepAngle),
-              paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::ARC_OPITEM),
+              rect(rect),
+              startAngle(startAngle),
+              sweepAngle(sweepAngle),
+              paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         Rect rect;
         scalar startAngle;
@@ -361,13 +387,17 @@ public:
     };
     DrawArcOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     DrawArcOpItem(const Rect& oval, scalar startAngle, scalar sweepAngle, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::ARC_OPITEM), rect_(oval), startAngle_(startAngle),
-          sweepAngle_(sweepAngle) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::ARC_OPITEM),
+          rect_(oval),
+          startAngle_(startAngle),
+          sweepAngle_(sweepAngle)
+    {}
     ~DrawArcOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     Rect rect_;
     scalar startAngle_;
@@ -378,8 +408,12 @@ class DrawPieOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const Rect& rect, scalar startAngle, scalar sweepAngle, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::PIE_OPITEM), rect(rect), startAngle(startAngle), sweepAngle(sweepAngle),
-              paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::PIE_OPITEM),
+              rect(rect),
+              startAngle(startAngle),
+              sweepAngle(sweepAngle),
+              paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         Rect rect;
         scalar startAngle;
@@ -388,13 +422,17 @@ public:
     };
     DrawPieOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     DrawPieOpItem(const Rect& oval, scalar startAngle, scalar sweepAngle, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::PIE_OPITEM), rect_(oval), startAngle_(startAngle),
-          sweepAngle_(sweepAngle) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::PIE_OPITEM),
+          rect_(oval),
+          startAngle_(startAngle),
+          sweepAngle_(sweepAngle)
+    {}
     ~DrawPieOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     Rect rect_;
     scalar startAngle_;
@@ -405,19 +443,22 @@ class DrawOvalOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const Rect& rect, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::OVAL_OPITEM), rect(rect), paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::OVAL_OPITEM), rect(rect), paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         Rect rect;
         PaintHandle paintHandle;
     };
     DrawOvalOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     explicit DrawOvalOpItem(const Rect& oval, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::OVAL_OPITEM), rect_(oval) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::OVAL_OPITEM), rect_(oval)
+    {}
     ~DrawOvalOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     Rect rect_;
 };
@@ -426,7 +467,8 @@ class DrawCircleOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const Point& centerPt, scalar radius, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::CIRCLE_OPITEM), centerPt(centerPt), radius(radius), paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::CIRCLE_OPITEM), centerPt(centerPt), radius(radius), paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         Point centerPt;
         scalar radius;
@@ -434,12 +476,14 @@ public:
     };
     DrawCircleOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     DrawCircleOpItem(const Point& centerPt, scalar radius, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::CIRCLE_OPITEM), centerPt_(centerPt), radius_(radius) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::CIRCLE_OPITEM), centerPt_(centerPt), radius_(radius)
+    {}
     ~DrawCircleOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     Point centerPt_;
     scalar radius_;
@@ -449,19 +493,22 @@ class DrawPathOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const OpDataHandle& path, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::PATH_OPITEM), path(path), paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::PATH_OPITEM), path(path), paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         OpDataHandle path;
         PaintHandle paintHandle;
     };
     DrawPathOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     explicit DrawPathOpItem(const Path& path, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::PATH_OPITEM), path_(std::make_shared<Path>(path)) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::PATH_OPITEM), path_(std::make_shared<Path>(path))
+    {}
     ~DrawPathOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     std::shared_ptr<Path> path_;
 };
@@ -470,7 +517,8 @@ class DrawBackgroundOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const BrushHandle& brushHandle)
-            : OpItem(DrawOpItem::BACKGROUND_OPITEM), brushHandle(brushHandle) {}
+            : OpItem(DrawOpItem::BACKGROUND_OPITEM), brushHandle(brushHandle)
+        {}
         ~ConstructorHandle() override = default;
         BrushHandle brushHandle;
     };
@@ -481,6 +529,7 @@ public:
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     Brush brush_;
 };
@@ -490,8 +539,15 @@ public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const OpDataHandle& path, const Point3& planeParams, const Point3& devLightPos,
             scalar lightRadius, Color ambientColor, Color spotColor, ShadowFlags flag)
-            : OpItem(DrawOpItem::SHADOW_OPITEM), path(path), planeParams(planeParams), devLightPos(devLightPos),
-            lightRadius(lightRadius), ambientColor(ambientColor), spotColor(spotColor), flag(flag) {}
+            : OpItem(DrawOpItem::SHADOW_OPITEM),
+              path(path),
+              planeParams(planeParams),
+              devLightPos(devLightPos),
+              lightRadius(lightRadius),
+              ambientColor(ambientColor),
+              spotColor(spotColor),
+              flag(flag)
+        {}
         ~ConstructorHandle() override = default;
         OpDataHandle path;
         Point3 planeParams;
@@ -504,14 +560,21 @@ public:
     DrawShadowOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     DrawShadowOpItem(const Path& path, const Point3& planeParams, const Point3& devLightPos, scalar lightRadius,
         Color ambientColor, Color spotColor, ShadowFlags flag)
-        : DrawOpItem(DrawOpItem::SHADOW_OPITEM), planeParams_(planeParams), devLightPos_(devLightPos),
-          lightRadius_(lightRadius), ambientColor_(ambientColor), spotColor_(spotColor), flag_(flag),
-          path_(std::make_shared<Path>(path)) {}
+        : DrawOpItem(DrawOpItem::SHADOW_OPITEM),
+          planeParams_(planeParams),
+          devLightPos_(devLightPos),
+          lightRadius_(lightRadius),
+          ambientColor_(ambientColor),
+          spotColor_(spotColor),
+          flag_(flag),
+          path_(std::make_shared<Path>(path))
+    {}
     ~DrawShadowOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     Point3 planeParams_;
     Point3 devLightPos_;
@@ -526,19 +589,22 @@ class DrawRegionOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const OpDataHandle& region, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::REGION_OPITEM), region(region), paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::REGION_OPITEM), region(region), paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         OpDataHandle region;
         PaintHandle paintHandle;
     };
     DrawRegionOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     explicit DrawRegionOpItem(const Region& region, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::REGION_OPITEM), region_(std::make_shared<Region>(region)) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::REGION_OPITEM), region_(std::make_shared<Region>(region))
+    {}
     ~DrawRegionOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     std::shared_ptr<Region> region_;
 };
@@ -547,7 +613,8 @@ class DrawVerticesOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const OpDataHandle& vertices, BlendMode mode, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::VERTICES_OPITEM), vertices(vertices), mode(mode), paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::VERTICES_OPITEM), vertices(vertices), mode(mode), paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         OpDataHandle vertices;
         BlendMode mode;
@@ -555,13 +622,16 @@ public:
     };
     DrawVerticesOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     DrawVerticesOpItem(const Vertices& vertices, BlendMode mode, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::VERTICES_OPITEM), mode_(mode),
-          vertices_(std::make_shared<Vertices>(vertices)) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::VERTICES_OPITEM),
+          mode_(mode),
+          vertices_(std::make_shared<Vertices>(vertices))
+    {}
     ~DrawVerticesOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     BlendMode mode_;
     std::shared_ptr<Vertices> vertices_;
@@ -570,20 +640,21 @@ private:
 class DrawColorOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
-        ConstructorHandle(ColorQuad color, BlendMode mode)
-            : OpItem(DrawOpItem::COLOR_OPITEM), color(color), mode(mode) {}
+        ConstructorHandle(ColorQuad color, BlendMode mode) : OpItem(DrawOpItem::COLOR_OPITEM), color(color), mode(mode)
+        {}
         ~ConstructorHandle() override = default;
         ColorQuad color;
         BlendMode mode;
     };
     explicit DrawColorOpItem(ConstructorHandle* handle);
-    DrawColorOpItem(ColorQuad color, BlendMode mode)
-        : DrawOpItem(DrawOpItem::COLOR_OPITEM), color_(color), mode_(mode) {}
+    DrawColorOpItem(ColorQuad color, BlendMode mode) : DrawOpItem(DrawOpItem::COLOR_OPITEM), color_(color), mode_(mode)
+    {}
     ~DrawColorOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     ColorQuad color_;
     BlendMode mode_;
@@ -593,8 +664,15 @@ class DrawImageNineOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const OpDataHandle& image, const RectI& center, const Rect& dst, FilterMode filterMode,
-            const BrushHandle& brushHandle, bool hasBrush) : OpItem(DrawOpItem::IMAGE_NINE_OPITEM), image(image),
-            center(center), dst(dst), filter(filterMode), brushHandle(brushHandle), hasBrush(hasBrush) {}
+            const BrushHandle& brushHandle, bool hasBrush)
+            : OpItem(DrawOpItem::IMAGE_NINE_OPITEM),
+              image(image),
+              center(center),
+              dst(dst),
+              filter(filterMode),
+              brushHandle(brushHandle),
+              hasBrush(hasBrush)
+        {}
         ~ConstructorHandle() override = default;
         OpDataHandle image;
         RectI center;
@@ -604,8 +682,9 @@ public:
         bool hasBrush;
     };
     DrawImageNineOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
-    DrawImageNineOpItem(const Image* image, const RectI& center, const Rect& dst, FilterMode filterMode,
-        const Brush* brush) : DrawOpItem(DrawOpItem::IMAGE_NINE_OPITEM), center_(center), dst_(dst), filter_(filterMode)
+    DrawImageNineOpItem(
+        const Image* image, const RectI& center, const Rect& dst, FilterMode filterMode, const Brush* brush)
+        : DrawOpItem(DrawOpItem::IMAGE_NINE_OPITEM), center_(center), dst_(dst), filter_(filterMode)
     {
         if (brush) {
             hasBrush_ = true;
@@ -620,6 +699,7 @@ public:
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     RectI center_;
     Rect dst_;
@@ -633,8 +713,14 @@ class DrawImageLatticeOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const OpDataHandle& image, const LatticeHandle& latticeHandle, const Rect& dst,
-            FilterMode filterMode, const PaintHandle& paintHandle) : OpItem(DrawOpItem::IMAGE_LATTICE_OPITEM),
-            image(image), latticeHandle(latticeHandle), dst(dst), filter(filterMode), paintHandle(paintHandle) {}
+            FilterMode filterMode, const PaintHandle& paintHandle)
+            : OpItem(DrawOpItem::IMAGE_LATTICE_OPITEM),
+              image(image),
+              latticeHandle(latticeHandle),
+              dst(dst),
+              filter(filterMode),
+              paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         OpDataHandle image;
         LatticeHandle latticeHandle;
@@ -643,14 +729,20 @@ public:
         PaintHandle paintHandle;
     };
     DrawImageLatticeOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
-    DrawImageLatticeOpItem(const Image* image, const Lattice& lattice, const Rect& dst, FilterMode filterMode,
-        const Paint& paint) : DrawWithPaintOpItem(paint, DrawOpItem::IMAGE_LATTICE_OPITEM), lattice_(lattice),
-        dst_(dst), filter_(filterMode), image_(std::make_shared<Image>(*image)) {}
+    DrawImageLatticeOpItem(
+        const Image* image, const Lattice& lattice, const Rect& dst, FilterMode filterMode, const Paint& paint)
+        : DrawWithPaintOpItem(paint, DrawOpItem::IMAGE_LATTICE_OPITEM),
+          lattice_(lattice),
+          dst_(dst),
+          filter_(filterMode),
+          image_(std::make_shared<Image>(*image))
+    {}
     ~DrawImageLatticeOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     Lattice lattice_;
     Rect dst_;
@@ -665,9 +757,17 @@ public:
             const std::pair<uint32_t, size_t>& tex, const std::pair<uint32_t, size_t>& colors, BlendMode mode,
             const SamplingOptions& samplingOptions, bool hasCullRect, const Rect& cullRect,
             const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::ATLAS_OPITEM), atlas(atlas), xform(xform), tex(tex), colors(colors), mode(mode),
-              samplingOptions(samplingOptions), hasCullRect(hasCullRect), cullRect(cullRect),
-              paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::ATLAS_OPITEM),
+              atlas(atlas),
+              xform(xform),
+              tex(tex),
+              colors(colors),
+              mode(mode),
+              samplingOptions(samplingOptions),
+              hasCullRect(hasCullRect),
+              cullRect(cullRect),
+              paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         OpDataHandle atlas;
         std::pair<uint32_t, size_t> xform;
@@ -680,12 +780,19 @@ public:
         PaintHandle paintHandle;
     };
     DrawAtlasOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
-    DrawAtlasOpItem(const Image* atlas, const std::vector<RSXform>& xform,
-        const std::vector<Rect>& tex, const std::vector<ColorQuad>& colors, BlendMode mode,
-        const SamplingOptions& samplingOptions, bool hasCullRect, const Rect& cullRect, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::ATLAS_OPITEM), xform_(xform), tex_(tex), colors_(colors), mode_(mode),
-          samplingOptions_(samplingOptions), hasCullRect_(hasCullRect), cullRect_(cullRect),
-          atlas_(std::make_shared<Image>(*atlas)) {}
+    DrawAtlasOpItem(const Image* atlas, const std::vector<RSXform>& xform, const std::vector<Rect>& tex,
+        const std::vector<ColorQuad>& colors, BlendMode mode, const SamplingOptions& samplingOptions, bool hasCullRect,
+        const Rect& cullRect, const Paint& paint)
+        : DrawWithPaintOpItem(paint, DrawOpItem::ATLAS_OPITEM),
+          xform_(xform),
+          tex_(tex),
+          colors_(colors),
+          mode_(mode),
+          samplingOptions_(samplingOptions),
+          hasCullRect_(hasCullRect),
+          cullRect_(cullRect),
+          atlas_(std::make_shared<Image>(*atlas))
+    {}
     ~DrawAtlasOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
@@ -707,7 +814,8 @@ class DrawBitmapOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const ImageHandle& bitmap, scalar px, scalar py, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::BITMAP_OPITEM), bitmap(bitmap), px(px), py(py), paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::BITMAP_OPITEM), bitmap(bitmap), px(px), py(py), paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         ImageHandle bitmap;
         scalar px;
@@ -716,8 +824,11 @@ public:
     };
     DrawBitmapOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     DrawBitmapOpItem(const Bitmap& bitmap, const scalar px, const scalar py, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::BITMAP_OPITEM), px_(px), py_(py),
-          bitmap_(std::make_shared<Bitmap>(bitmap)) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::BITMAP_OPITEM),
+          px_(px),
+          py_(py),
+          bitmap_(std::make_shared<Bitmap>(bitmap))
+    {}
     ~DrawBitmapOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
@@ -735,8 +846,13 @@ public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const OpDataHandle& image, scalar px, scalar py, const SamplingOptions& samplingOptions,
             const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::IMAGE_OPITEM), image(image), px(px), py(py), samplingOptions(samplingOptions),
-              paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::IMAGE_OPITEM),
+              image(image),
+              px(px),
+              py(py),
+              samplingOptions(samplingOptions),
+              paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         OpDataHandle image;
         scalar px;
@@ -745,9 +861,14 @@ public:
         PaintHandle paintHandle;
     };
     DrawImageOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
-    DrawImageOpItem(const Image& image, const scalar px, const scalar py, const SamplingOptions& sampling,
-        const Paint& paint) : DrawWithPaintOpItem(paint, DrawOpItem::IMAGE_OPITEM), px_(px), py_(py),
-        samplingOptions_(sampling), image_(std::make_shared<Image>(image)) {}
+    DrawImageOpItem(
+        const Image& image, const scalar px, const scalar py, const SamplingOptions& sampling, const Paint& paint)
+        : DrawWithPaintOpItem(paint, DrawOpItem::IMAGE_OPITEM),
+          px_(px),
+          py_(py),
+          samplingOptions_(sampling),
+          image_(std::make_shared<Image>(image))
+    {}
     ~DrawImageOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
@@ -766,8 +887,15 @@ public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const OpDataHandle& image, const Rect& src, const Rect& dst, const SamplingOptions& sampling,
             SrcRectConstraint constraint, const PaintHandle& paintHandle, bool isForeground = false)
-            : OpItem(DrawOpItem::IMAGE_RECT_OPITEM), image(image), src(src), dst(dst),
-              sampling(sampling), constraint(constraint), paintHandle(paintHandle), isForeground(isForeground) {}
+            : OpItem(DrawOpItem::IMAGE_RECT_OPITEM),
+              image(image),
+              src(src),
+              dst(dst),
+              sampling(sampling),
+              constraint(constraint),
+              paintHandle(paintHandle),
+              isForeground(isForeground)
+        {}
         ~ConstructorHandle() override = default;
         OpDataHandle image;
         Rect src;
@@ -785,6 +913,7 @@ public:
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     Rect src_;
     Rect dst_;
@@ -803,12 +932,14 @@ public:
     };
     DrawPictureOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     explicit DrawPictureOpItem(const Picture& picture)
-        : DrawOpItem(DrawOpItem::PICTURE_OPITEM), picture_(std::make_shared<Picture>(picture)) {}
+        : DrawOpItem(DrawOpItem::PICTURE_OPITEM), picture_(std::make_shared<Picture>(picture))
+    {}
     ~DrawPictureOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     std::shared_ptr<Picture> picture_;
 };
@@ -816,10 +947,15 @@ private:
 class DrawTextBlobOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
-        ConstructorHandle(const OpDataHandle& textBlob, const uint64_t& globalUniqueId,
-            scalar x, scalar y, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::TEXT_BLOB_OPITEM), textBlob(textBlob), globalUniqueId(globalUniqueId),
-            x(x), y(y), paintHandle(paintHandle) {}
+        ConstructorHandle(const OpDataHandle& textBlob, const uint64_t& globalUniqueId, scalar x, scalar y,
+            const PaintHandle& paintHandle)
+            : OpItem(DrawOpItem::TEXT_BLOB_OPITEM),
+              textBlob(textBlob),
+              globalUniqueId(globalUniqueId),
+              x(x),
+              y(y),
+              paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         static bool GenerateCachedOpItem(DrawCmdList& cmdList, const TextBlob* textBlob, scalar x, scalar y, Paint& p);
         bool GenerateCachedOpItem(DrawCmdList& cmdList, Canvas* canvas);
@@ -831,8 +967,11 @@ public:
     };
     DrawTextBlobOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     DrawTextBlobOpItem(const TextBlob* blob, const scalar x, const scalar y, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::TEXT_BLOB_OPITEM), x_(x), y_(y),
-          textBlob_(std::make_shared<TextBlob>(*blob)) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::TEXT_BLOB_OPITEM),
+          x_(x),
+          y_(y),
+          textBlob_(std::make_shared<TextBlob>(*blob))
+    {}
     ~DrawTextBlobOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
@@ -840,11 +979,13 @@ public:
     void Playback(Canvas* canvas, const Rect* rect) override;
 
     std::shared_ptr<DrawImageRectOpItem> GenerateCachedOpItem(Canvas* canvas);
+
 protected:
     void DrawHighContrast(Canvas* canvas, bool offSreen = false) const;
     void DrawHighContrastEnabled(Canvas* canvas) const;
-    bool GetOffScreenSurfaceAndCanvas(const Canvas& canvas,
-        std::shared_ptr<Drawing::Surface>& offScreenSurface, std::shared_ptr<Canvas>& offScreenCanvas) const;
+    bool GetOffScreenSurfaceAndCanvas(const Canvas& canvas, std::shared_ptr<Drawing::Surface>& offScreenSurface,
+        std::shared_ptr<Canvas>& offScreenCanvas) const;
+
 private:
     scalar x_;
     scalar y_;
@@ -855,7 +996,8 @@ class DrawSymbolOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const SymbolOpHandle& symbolHandle, Point locate, const PaintHandle& paintHandle)
-            : OpItem(DrawOpItem::SYMBOL_OPITEM), symbolHandle(symbolHandle), locate(locate), paintHandle(paintHandle) {}
+            : OpItem(DrawOpItem::SYMBOL_OPITEM), symbolHandle(symbolHandle), locate(locate), paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         SymbolOpHandle symbolHandle;
         Point locate;
@@ -863,7 +1005,8 @@ public:
     };
     DrawSymbolOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     DrawSymbolOpItem(const DrawingHMSymbolData& symbol, Point locate, const Paint& paint)
-        : DrawWithPaintOpItem(paint, DrawOpItem::SYMBOL_OPITEM), symbol_(symbol), locate_(locate) {}
+        : DrawWithPaintOpItem(paint, DrawOpItem::SYMBOL_OPITEM), symbol_(symbol), locate_(locate)
+    {}
     ~DrawSymbolOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
@@ -871,8 +1014,7 @@ public:
     void Playback(Canvas* canvas, const Rect* rect) override;
 
 private:
-    static void MergeDrawingPath(
-        Path& multPath, DrawingRenderGroup& group, std::vector<Path>& pathLayers);
+    static void MergeDrawingPath(Path& multPath, DrawingRenderGroup& group, std::vector<Path>& pathLayers);
     DrawingHMSymbolData symbol_;
     Point locate_;
 };
@@ -881,7 +1023,8 @@ class ClipRectOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const Rect& rect, ClipOp op, bool doAntiAlias)
-            : OpItem(DrawOpItem::CLIP_RECT_OPITEM), rect(rect), clipOp(op), doAntiAlias(doAntiAlias) {}
+            : OpItem(DrawOpItem::CLIP_RECT_OPITEM), rect(rect), clipOp(op), doAntiAlias(doAntiAlias)
+        {}
         ~ConstructorHandle() override = default;
         Rect rect;
         ClipOp clipOp;
@@ -889,12 +1032,14 @@ public:
     };
     explicit ClipRectOpItem(ConstructorHandle* handle);
     ClipRectOpItem(const Rect& rect, ClipOp op, bool doAntiAlias)
-        : DrawOpItem(DrawOpItem::CLIP_RECT_OPITEM), rect_(rect), clipOp_(op), doAntiAlias_(doAntiAlias) {}
+        : DrawOpItem(DrawOpItem::CLIP_RECT_OPITEM), rect_(rect), clipOp_(op), doAntiAlias_(doAntiAlias)
+    {}
     ~ClipRectOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     Rect rect_;
     ClipOp clipOp_;
@@ -905,19 +1050,21 @@ class ClipIRectOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const RectI& rect, ClipOp op = ClipOp::INTERSECT)
-            : OpItem(DrawOpItem::CLIP_IRECT_OPITEM), rect(rect), clipOp(op) {}
+            : OpItem(DrawOpItem::CLIP_IRECT_OPITEM), rect(rect), clipOp(op)
+        {}
         ~ConstructorHandle() override = default;
         RectI rect;
         ClipOp clipOp;
     };
     explicit ClipIRectOpItem(ConstructorHandle* handle);
-    ClipIRectOpItem(const RectI& rect, ClipOp op)
-        : DrawOpItem(DrawOpItem::CLIP_IRECT_OPITEM), rect_(rect), clipOp_(op) {}
+    ClipIRectOpItem(const RectI& rect, ClipOp op) : DrawOpItem(DrawOpItem::CLIP_IRECT_OPITEM), rect_(rect), clipOp_(op)
+    {}
     ~ClipIRectOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     RectI rect_;
     ClipOp clipOp_;
@@ -927,7 +1074,8 @@ class ClipRoundRectOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const RoundRect& rrect, ClipOp op, bool doAntiAlias)
-            : OpItem(DrawOpItem::CLIP_ROUND_RECT_OPITEM), rrect(rrect), clipOp(op), doAntiAlias(doAntiAlias) {}
+            : OpItem(DrawOpItem::CLIP_ROUND_RECT_OPITEM), rrect(rrect), clipOp(op), doAntiAlias(doAntiAlias)
+        {}
         ~ConstructorHandle() override = default;
         RoundRect rrect;
         ClipOp clipOp;
@@ -935,12 +1083,14 @@ public:
     };
     explicit ClipRoundRectOpItem(ConstructorHandle* handle);
     ClipRoundRectOpItem(const RoundRect& roundRect, ClipOp op, bool doAntiAlias)
-        : DrawOpItem(DrawOpItem::CLIP_ROUND_RECT_OPITEM), rrect_(roundRect), clipOp_(op), doAntiAlias_(doAntiAlias) {}
+        : DrawOpItem(DrawOpItem::CLIP_ROUND_RECT_OPITEM), rrect_(roundRect), clipOp_(op), doAntiAlias_(doAntiAlias)
+    {}
     ~ClipRoundRectOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     RoundRect rrect_;
     ClipOp clipOp_;
@@ -951,7 +1101,8 @@ class ClipPathOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const OpDataHandle& path, ClipOp clipOp, bool doAntiAlias)
-            : OpItem(DrawOpItem::CLIP_PATH_OPITEM), path(path), clipOp(clipOp), doAntiAlias(doAntiAlias) {}
+            : OpItem(DrawOpItem::CLIP_PATH_OPITEM), path(path), clipOp(clipOp), doAntiAlias(doAntiAlias)
+        {}
         ~ConstructorHandle() override = default;
         OpDataHandle path;
         ClipOp clipOp;
@@ -959,13 +1110,17 @@ public:
     };
     ClipPathOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     ClipPathOpItem(const Path& path, ClipOp op, bool doAntiAlias)
-        : DrawOpItem(DrawOpItem::CLIP_PATH_OPITEM), clipOp_(op), doAntiAlias_(doAntiAlias),
-          path_(std::make_shared<Path>(path)) {}
+        : DrawOpItem(DrawOpItem::CLIP_PATH_OPITEM),
+          clipOp_(op),
+          doAntiAlias_(doAntiAlias),
+          path_(std::make_shared<Path>(path))
+    {}
     ~ClipPathOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     ClipOp clipOp_;
     bool doAntiAlias_;
@@ -976,19 +1131,22 @@ class ClipRegionOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const OpDataHandle& region, ClipOp clipOp = ClipOp::INTERSECT)
-            : OpItem(DrawOpItem::CLIP_REGION_OPITEM), region(region), clipOp(clipOp) {}
+            : OpItem(DrawOpItem::CLIP_REGION_OPITEM), region(region), clipOp(clipOp)
+        {}
         ~ConstructorHandle() override = default;
         OpDataHandle region;
         ClipOp clipOp;
     };
     ClipRegionOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     ClipRegionOpItem(const Region& region, ClipOp op)
-        : DrawOpItem(DrawOpItem::CLIP_REGION_OPITEM), clipOp_(op), region_(std::make_shared<Region>(region)) {}
+        : DrawOpItem(DrawOpItem::CLIP_REGION_OPITEM), clipOp_(op), region_(std::make_shared<Region>(region))
+    {}
     ~ClipRegionOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     ClipOp clipOp_;
     std::shared_ptr<Region> region_;
@@ -998,7 +1156,8 @@ class SetMatrixOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const Matrix::Buffer& matrixBuffer)
-            : OpItem(DrawOpItem::SET_MATRIX_OPITEM), matrixBuffer(matrixBuffer) {}
+            : OpItem(DrawOpItem::SET_MATRIX_OPITEM), matrixBuffer(matrixBuffer)
+        {}
         ~ConstructorHandle() override = default;
         Matrix::Buffer matrixBuffer;
     };
@@ -1009,6 +1168,7 @@ public:
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     Matrix matrix_;
 };
@@ -1031,7 +1191,8 @@ class ConcatMatrixOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const Matrix::Buffer& matrixBuffer)
-            : OpItem(DrawOpItem::CONCAT_MATRIX_OPITEM), matrixBuffer(matrixBuffer) {}
+            : OpItem(DrawOpItem::CONCAT_MATRIX_OPITEM), matrixBuffer(matrixBuffer)
+        {}
         ~ConstructorHandle() override = default;
         Matrix::Buffer matrixBuffer;
     };
@@ -1042,6 +1203,7 @@ public:
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     Matrix matrix_;
 };
@@ -1061,6 +1223,7 @@ public:
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     scalar dx_;
     scalar dy_;
@@ -1081,6 +1244,7 @@ public:
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     scalar sx_;
     scalar sy_;
@@ -1090,20 +1254,22 @@ class RotateOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(scalar deg, scalar sx, scalar sy)
-            : OpItem(DrawOpItem::ROTATE_OPITEM), deg(deg), sx(sx), sy(sy) {}
+            : OpItem(DrawOpItem::ROTATE_OPITEM), deg(deg), sx(sx), sy(sy)
+        {}
         ~ConstructorHandle() override = default;
         scalar deg;
         scalar sx;
         scalar sy;
     };
     explicit RotateOpItem(ConstructorHandle* handle);
-    RotateOpItem(scalar deg, scalar sx, scalar sy)
-        : DrawOpItem(DrawOpItem::ROTATE_OPITEM), deg_(deg), sx_(sx), sy_(sy) {}
+    RotateOpItem(scalar deg, scalar sx, scalar sy) : DrawOpItem(DrawOpItem::ROTATE_OPITEM), deg_(deg), sx_(sx), sy_(sy)
+    {}
     ~RotateOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     scalar deg_;
     scalar sx_;
@@ -1125,6 +1291,7 @@ public:
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     scalar sx_;
     scalar sy_;
@@ -1156,6 +1323,7 @@ public:
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     ColorQuad color_;
 };
@@ -1177,8 +1345,12 @@ class SaveLayerOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const Rect& rect, bool hasBrush, const BrushHandle& brushHandle, uint32_t saveLayerFlags)
-            : OpItem(DrawOpItem::SAVE_LAYER_OPITEM), rect(rect), hasBrush(hasBrush), brushHandle(brushHandle),
-              saveLayerFlags(saveLayerFlags) {}
+            : OpItem(DrawOpItem::SAVE_LAYER_OPITEM),
+              rect(rect),
+              hasBrush(hasBrush),
+              brushHandle(brushHandle),
+              saveLayerFlags(saveLayerFlags)
+        {}
         ~ConstructorHandle() override = default;
         Rect rect;
         bool hasBrush;
@@ -1203,6 +1375,7 @@ public:
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     uint32_t saveLayerFlags_;
     Rect rect_;
@@ -1240,17 +1413,20 @@ class ClipAdaptiveRoundRectOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
         ConstructorHandle(const std::pair<uint32_t, size_t>& radiusData)
-            : OpItem(DrawOpItem::CLIP_ADAPTIVE_ROUND_RECT_OPITEM), radiusData(radiusData) {}
+            : OpItem(DrawOpItem::CLIP_ADAPTIVE_ROUND_RECT_OPITEM), radiusData(radiusData)
+        {}
         ~ConstructorHandle() override = default;
         std::pair<uint32_t, size_t> radiusData;
     };
     ClipAdaptiveRoundRectOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     explicit ClipAdaptiveRoundRectOpItem(const std::vector<Point>& radiusData)
-        : DrawOpItem(DrawOpItem::CLIP_ADAPTIVE_ROUND_RECT_OPITEM),  radiusData_(radiusData) {}
+        : DrawOpItem(DrawOpItem::CLIP_ADAPTIVE_ROUND_RECT_OPITEM), radiusData_(radiusData)
+    {}
     ~ClipAdaptiveRoundRectOpItem() override = default;
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     std::vector<Point> radiusData_;
 };

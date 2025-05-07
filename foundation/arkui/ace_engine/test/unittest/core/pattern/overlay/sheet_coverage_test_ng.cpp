@@ -66,14 +66,15 @@ void SheetCoverageTestNg::SetUpTestCase()
 void SheetCoverageTestNg::SetSheetTheme(RefPtr<SheetTheme> sheetTheme)
 {
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(
-        [sheetTheme = AceType::WeakClaim(AceType::RawPtr(sheetTheme))](ThemeType type) -> RefPtr<Theme> {
-        if (type == SheetTheme::TypeId()) {
-            return sheetTheme.Upgrade();
-        } else {
-            return nullptr;
-        }
-    });
+    EXPECT_CALL(*themeManager, GetTheme(_))
+        .WillRepeatedly(
+            [sheetTheme = AceType::WeakClaim(AceType::RawPtr(sheetTheme))](ThemeType type) -> RefPtr<Theme> {
+                if (type == SheetTheme::TypeId()) {
+                    return sheetTheme.Upgrade();
+                } else {
+                    return nullptr;
+                }
+            });
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 }
 
@@ -137,7 +138,6 @@ HWTEST_F(SheetCoverageTestNg, InitClickEvent001, TestSize.Level1)
     ASSERT_NE(dragBarPattern, nullptr);
     EXPECT_EQ(dragBarPattern->clickListener_, nullptr);
     dragBarPattern->InitClickEvent();
-    
 
     EXPECT_NE(dragBarPattern->clickListener_, nullptr);
     dragBarPattern->InitClickEvent();
@@ -258,8 +258,8 @@ HWTEST_F(SheetCoverageTestNg, CreateOperationColumnNode001, TestSize.Level1)
     SheetCoverageTestNg::SetUpTestCase();
     auto titleBuilder = FrameNode::CreateFrameNode("Title", 101, AceType::MakeRefPtr<LinearLayoutPattern>(true));
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 201,
-        AceType::MakeRefPtr<SheetPresentationPattern>(301, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 201, AceType::MakeRefPtr<SheetPresentationPattern>(301, "SheetPresentation", std::move(callback)));
     auto sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     ASSERT_NE(sheetLayoutProperty, nullptr);
     NG::SheetStyle sheetStyle;
@@ -294,8 +294,8 @@ HWTEST_F(SheetCoverageTestNg, CreateOperationColumnNode002, TestSize.Level1)
     SheetCoverageTestNg::SetUpTestCase();
     auto titleBuilder = FrameNode::CreateFrameNode("Title", 101, AceType::MakeRefPtr<LinearLayoutPattern>(true));
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 201,
-        AceType::MakeRefPtr<SheetPresentationPattern>(301, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 201, AceType::MakeRefPtr<SheetPresentationPattern>(301, "SheetPresentation", std::move(callback)));
     auto sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     ASSERT_NE(sheetLayoutProperty, nullptr);
     NG::SheetStyle sheetStyle;
@@ -330,8 +330,8 @@ HWTEST_F(SheetCoverageTestNg, CreateDragBarNode001, TestSize.Level1)
     auto titleBuilder = FrameNode::CreateFrameNode("Title", 101, AceType::MakeRefPtr<LinearLayoutPattern>(true));
     auto operationColumn = FrameNode::CreateFrameNode("Column", 201, AceType::MakeRefPtr<LinearLayoutPattern>(true));
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 301,
-        AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 301, AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
     auto sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     ASSERT_NE(sheetLayoutProperty, nullptr);
     NG::SheetStyle sheetStyle;
@@ -375,8 +375,8 @@ HWTEST_F(SheetCoverageTestNg, CreateDragBarNode002, TestSize.Level1)
     SheetCoverageTestNg::SetUpTestCase();
     auto operationColumn = FrameNode::CreateFrameNode("Column", 201, AceType::MakeRefPtr<LinearLayoutPattern>(true));
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 301,
-        AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 301, AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
     auto sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     ASSERT_NE(sheetLayoutProperty, nullptr);
     NG::SheetStyle sheetStyle;
@@ -405,8 +405,8 @@ HWTEST_F(SheetCoverageTestNg, CreateCloseIconButtonNode001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     NG::SheetStyle sheetStyle;
     int32_t minPlatformVersion = PipelineBase::GetCurrentContext()->minPlatformVersion_;
     PipelineBase::GetCurrentContext()->minPlatformVersion_ = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
@@ -429,8 +429,8 @@ HWTEST_F(SheetCoverageTestNg, BuildMainTitle001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     NG::SheetStyle sheetStyle;
     EXPECT_FALSE(sheetStyle.sheetTitle.has_value());
     SheetView::BuildMainTitle(sheetNode, sheetStyle);
@@ -450,8 +450,8 @@ HWTEST_F(SheetCoverageTestNg, BuildSubTitle001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     NG::SheetStyle sheetStyle;
     EXPECT_FALSE(sheetStyle.sheetSubtitle.has_value());
     SheetView::BuildSubTitle(sheetNode, sheetStyle);
@@ -495,8 +495,8 @@ HWTEST_F(SheetCoverageTestNg, BuildTitleColumn001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     NG::SheetStyle sheetStyle;
     auto pipeline = PipelineContext::GetCurrentContext();
     ASSERT_NE(pipeline, nullptr);
@@ -542,15 +542,16 @@ HWTEST_F(SheetCoverageTestNg, BuildTitleColumn001, TestSize.Level1)
 HWTEST_F(SheetCoverageTestNg, OnScrollStartRecursive001, TestSize.Level1)
 {
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     sheetPattern->animation_ = nullptr;
     EXPECT_EQ(sheetPattern->animation_, nullptr);
     sheetPattern->OnScrollStartRecursive(0.0f, 0.0f);
 
     AnimationOption option;
-    sheetPattern->animation_ = AnimationUtils::StartAnimation(option, []() {}, []() {});
+    sheetPattern->animation_ = AnimationUtils::StartAnimation(
+        option, []() {}, []() {});
     sheetPattern->isAnimationProcess_ = false;
     EXPECT_NE(sheetPattern->animation_, nullptr);
     EXPECT_FALSE(sheetPattern->isAnimationProcess_);
@@ -569,8 +570,8 @@ HWTEST_F(SheetCoverageTestNg, OnScrollStartRecursive001, TestSize.Level1)
 HWTEST_F(SheetCoverageTestNg, HandleScroll001, TestSize.Level1)
 {
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     sheetPattern->currentOffset_ = -1.0f;
     sheetPattern->isSheetNeedScroll_ = true;
@@ -624,8 +625,8 @@ HWTEST_F(SheetCoverageTestNg, HandleScrollWithSheet001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     float scrollOffset = 0.0f;
     PipelineBase::GetCurrentContext()->minPlatformVersion_ = static_cast<int32_t>(PlatformVersion::VERSION_TEN);
@@ -634,7 +635,7 @@ HWTEST_F(SheetCoverageTestNg, HandleScrollWithSheet001, TestSize.Level1)
     sheetPattern->height_ = 0.0f;
     sheetPattern->sheetHeightUp_ = 0.0f;
     sheetPattern->sheetMaxHeight_ = 0.0f;
-    sheetPattern->scrollSizeMode_= ScrollSizeMode::FOLLOW_DETENT;
+    sheetPattern->scrollSizeMode_ = ScrollSizeMode::FOLLOW_DETENT;
     EXPECT_FALSE(NearZero(sheetPattern->currentOffset_));
     sheetPattern->HandleScrollWithSheet(scrollOffset);
 
@@ -645,7 +646,7 @@ HWTEST_F(SheetCoverageTestNg, HandleScrollWithSheet001, TestSize.Level1)
     sheetPattern->HandleScrollWithSheet(scrollOffset);
 
     scrollOffset = -1.0f;
-    sheetPattern->scrollSizeMode_= ScrollSizeMode::CONTINUOUS;
+    sheetPattern->scrollSizeMode_ = ScrollSizeMode::CONTINUOUS;
     EXPECT_TRUE(LessNotEqual(scrollOffset, 0.0f));
     sheetPattern->HandleScrollWithSheet(scrollOffset);
 
@@ -667,8 +668,8 @@ HWTEST_F(SheetCoverageTestNg, OnDirtyLayoutWrapperSwap001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     auto layoutProperty = sheetPattern->GetLayoutProperty<SheetPresentationProperty>();
     ASSERT_NE(layoutProperty, nullptr);
@@ -691,7 +692,7 @@ HWTEST_F(SheetCoverageTestNg, OnDirtyLayoutWrapperSwap001, TestSize.Level1)
     EXPECT_TRUE(NearEqual(sheetPattern->sheetOffsetY_, sheetLayoutAlgorithm->GetSheetOffsetY()));
     EXPECT_EQ(sheetPattern->GetSheetType(), SheetType::SHEET_POPUP);
     sheetPattern->OnDirtyLayoutWrapperSwap(dirty, config);
-    
+
     config.skipMeasure = true;
     config.skipLayout = false;
     sheetPattern->sheetOffsetY_ = sheetLayoutAlgorithm->sheetOffsetY_ + 1.0f;
@@ -726,14 +727,14 @@ HWTEST_F(SheetCoverageTestNg, CheckBuilderChange001, TestSize.Level1)
     SheetCoverageTestNg::SetUpTestCase();
     auto rootNode = FrameNode::CreateFrameNode("Root", 301, AceType::MakeRefPtr<RootPattern>());
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     sheetNode->MountToParent(rootNode);
     auto dragBarNode = FrameNode::CreateFrameNode("SheetDragBar", 401, AceType::MakeRefPtr<SheetDragBarPattern>());
     dragBarNode->MountToParent(sheetNode);
     auto scrollNode = FrameNode::CreateFrameNode("Scroll", 501, AceType::MakeRefPtr<ScrollPattern>());
-    auto contentNode = FrameNode::GetOrCreateFrameNode("SheetContent", 601,
-        []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
+    auto contentNode = FrameNode::GetOrCreateFrameNode(
+        "SheetContent", 601, []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
     contentNode->MountToParent(scrollNode);
     scrollNode->MountToParent(sheetNode);
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
@@ -766,8 +767,8 @@ HWTEST_F(SheetCoverageTestNg, OnAttachToFrameNode001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     sheetPattern->targetTag_ = "Sheet";
     sheetPattern->targetId_ = 101;
@@ -797,8 +798,8 @@ HWTEST_F(SheetCoverageTestNg, InitPanEvent001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     sheetPattern->InitPanEvent();
     GestureEvent event;
@@ -820,15 +821,17 @@ HWTEST_F(SheetCoverageTestNg, HandleDragStartAndOnCoordScrollStart001, TestSize.
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     sheetPattern->animation_ = nullptr;
     EXPECT_EQ(sheetPattern->animation_, nullptr);
     sheetPattern->HandleDragStart();
     sheetPattern->OnCoordScrollStart();
 
-    sheetPattern->animation_ = AnimationUtils::StartAnimation(AnimationOption(), []() {}, []() {});;
+    sheetPattern->animation_ = AnimationUtils::StartAnimation(
+        AnimationOption(), []() {}, []() {});
+    ;
     sheetPattern->isAnimationProcess_ = false;
     EXPECT_NE(sheetPattern->animation_, nullptr);
     EXPECT_FALSE(sheetPattern->isAnimationProcess_);
@@ -851,8 +854,8 @@ HWTEST_F(SheetCoverageTestNg, GetSheetType001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     int32_t minPlatformVersion = PipelineBase::GetCurrentContext()->minPlatformVersion_;
     auto layoutProperty = sheetPattern->GetLayoutProperty<SheetPresentationProperty>();
@@ -904,8 +907,8 @@ HWTEST_F(SheetCoverageTestNg, GetSheetTypeWithAuto001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     auto layoutProperty = sheetPattern->GetLayoutProperty<SheetPresentationProperty>();
     ASSERT_NE(layoutProperty, nullptr);
@@ -921,7 +924,7 @@ HWTEST_F(SheetCoverageTestNg, GetSheetTypeWithAuto001, TestSize.Level1)
     SheetType sheetType;
     sheetPattern->GetSheetTypeWithAuto(sheetType);
     EXPECT_EQ(sheetType, SheetType::SHEET_BOTTOM);
-    
+
     EXPECT_CALL(*foldablewindow, IsFoldExpand()).WillRepeatedly([]() -> bool { return true; });
     auto sheetTheme = AceType::MakeRefPtr<SheetTheme>();
     sheetTheme->sheetBottom_ = "bottom";
@@ -949,8 +952,8 @@ HWTEST_F(SheetCoverageTestNg, GetSheetTypeWithAuto002, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     auto layoutProperty = sheetPattern->GetLayoutProperty<SheetPresentationProperty>();
     ASSERT_NE(layoutProperty, nullptr);
@@ -992,8 +995,8 @@ HWTEST_F(SheetCoverageTestNg, GetSheetTypeWithPopup001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     auto layoutProperty = sheetPattern->GetLayoutProperty<SheetPresentationProperty>();
     ASSERT_NE(layoutProperty, nullptr);
@@ -1036,8 +1039,8 @@ HWTEST_F(SheetCoverageTestNg, GetSheetTypeWithPopup002, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 101,
-        AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 101, AceType::MakeRefPtr<SheetPresentationPattern>(201, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     auto layoutProperty = sheetPattern->GetLayoutProperty<SheetPresentationProperty>();
     ASSERT_NE(layoutProperty, nullptr);
@@ -1074,8 +1077,8 @@ HWTEST_F(SheetCoverageTestNg, IsTypeNeedAvoidAiBar001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 301,
-        AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 301, AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     SheetStyle sheetStyle;
     sheetStyle.showInPage = false;
@@ -1128,8 +1131,8 @@ HWTEST_F(SheetCoverageTestNg, OnScrollEndRecursiveAndHandleScrollVelocity001, Te
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 301,
-        AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 301, AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     sheetPattern->isSheetPosChanged_ = false;
     sheetPattern->OnScrollEndRecursive(std::nullopt);
@@ -1155,8 +1158,8 @@ HWTEST_F(SheetCoverageTestNg, FireOnTypeDidChange001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 301,
-        AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 301, AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     sheetPattern->sheetType_ = SheetType::SHEET_CENTER;
     sheetPattern->preType_ = SheetType::SHEET_CENTER;
@@ -1184,8 +1187,8 @@ HWTEST_F(SheetCoverageTestNg, GetOverlayRoot001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 301,
-        AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 301, AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     SheetStyle sheetStyle;
     sheetStyle.showInPage = true;
@@ -1210,8 +1213,8 @@ HWTEST_F(SheetCoverageTestNg, GetOverlayManagerAndDeleteOverlay001, TestSize.Lev
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 301,
-        AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 301, AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     SheetStyle sheetStyle;
     sheetStyle.showInPage = true;
@@ -1256,8 +1259,8 @@ HWTEST_F(SheetCoverageTestNg, OnWindowSizeChanged001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 301,
-        AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 301, AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     auto pipelineContext = PipelineContext::GetCurrentContext();
     auto windowManager = pipelineContext->windowManager_;
@@ -1268,7 +1271,7 @@ HWTEST_F(SheetCoverageTestNg, OnWindowSizeChanged001, TestSize.Level1)
     EXPECT_EQ(sheetPattern->GetSheetType(), SheetType::SHEET_POPUP);
     pipelineContext->windowManager_ = windowManager;
     pipelineContext->windowManager_->windowGetModeCallback_ = []() { return WindowMode::WINDOW_MODE_UNDEFINED; };
-    sheetPattern->OnWindowSizeChanged(0, 0,  WindowSizeChangeReason::ROTATION);
+    sheetPattern->OnWindowSizeChanged(0, 0, WindowSizeChangeReason::ROTATION);
 
     SheetCoverageTestNg::SetSheetType(sheetPattern, SheetType::SHEET_BOTTOMLANDSPACE);
     EXPECT_EQ(sheetPattern->GetSheetType(), SheetType::SHEET_BOTTOMLANDSPACE);
@@ -1295,8 +1298,8 @@ HWTEST_F(SheetCoverageTestNg, HandleFitContontChange001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 301,
-        AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 301, AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
     auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
     sheetPattern->height_ = sheetPattern->sheetFitContentHeight_ + 1.0f;
     float height = sheetPattern->sheetFitContentHeight_;
@@ -1323,10 +1326,10 @@ HWTEST_F(SheetCoverageTestNg, DismissTransition001, TestSize.Level1)
 {
     SheetCoverageTestNg::SetUpTestCase();
     auto callback = [](const std::string&) {};
-    auto sheetNode = FrameNode::CreateFrameNode("Sheet", 301,
-        AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
-    auto rootNode = FrameNode::CreateFrameNode("Root", 101,
-        AceType::MakeRefPtr<PagePattern>(AceType::MakeRefPtr<PageInfo>()));
+    auto sheetNode = FrameNode::CreateFrameNode(
+        "Sheet", 301, AceType::MakeRefPtr<SheetPresentationPattern>(401, "SheetPresentation", std::move(callback)));
+    auto rootNode =
+        FrameNode::CreateFrameNode("Root", 101, AceType::MakeRefPtr<PagePattern>(AceType::MakeRefPtr<PageInfo>()));
     auto stageNode = FrameNode::CreateFrameNode("Stage", 201, AceType::MakeRefPtr<StagePattern>());
     stageNode->MountToParent(rootNode);
     sheetNode->MountToParent(stageNode);

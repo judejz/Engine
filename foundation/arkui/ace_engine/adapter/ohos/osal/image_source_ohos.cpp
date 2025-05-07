@@ -116,8 +116,7 @@ RefPtr<PixelMap> ImageSourceOhos::CreatePixelMap()
     Media::DecodeOptions decodeOpts;
     auto pixelMap = imageSource_->CreatePixelMap(decodeOpts, errorCode);
     if (errorCode != Media::SUCCESS) {
-        TAG_LOGW(AceLogTag::ACE_IMAGE,
-            "create PixelMap from ImageSource failed, errorCode = %{public}u", errorCode);
+        TAG_LOGW(AceLogTag::ACE_IMAGE, "create PixelMap from ImageSource failed, errorCode = %{public}u", errorCode);
         return nullptr;
     }
     return PixelMap::Create(std::move(pixelMap));

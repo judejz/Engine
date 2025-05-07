@@ -121,24 +121,12 @@ void RenderFlexItem::ClearRenderObject()
 void RenderFlexItem::SetAligned(const AlignDirection& alignDirection)
 {
     static const std::unordered_map<AlignDirection, void (*)(RenderFlexItem&)> operators = {
-        { AlignDirection::LEFT, [](RenderFlexItem& item) {
-            item.relativeLeftAligned_ = true;
-        }},
-        { AlignDirection::RIGHT, [](RenderFlexItem& item) {
-            item.relativeRightAligned_ = true;
-        }},
-        { AlignDirection::MIDDLE, [](RenderFlexItem& item) {
-            item.relativeMiddleAligned_ = true;
-        }},
-        { AlignDirection::TOP, [](RenderFlexItem& item) {
-            item.relativeTopAligned_ = true;
-        }},
-        { AlignDirection::BOTTOM, [](RenderFlexItem& item) {
-            item.relativeBottomAligned_ = true;
-        }},
-        { AlignDirection::CENTER, [](RenderFlexItem& item) {
-            item.relativeCenterAligned_ = true;
-        }},
+        { AlignDirection::LEFT, [](RenderFlexItem& item) { item.relativeLeftAligned_ = true; } },
+        { AlignDirection::RIGHT, [](RenderFlexItem& item) { item.relativeRightAligned_ = true; } },
+        { AlignDirection::MIDDLE, [](RenderFlexItem& item) { item.relativeMiddleAligned_ = true; } },
+        { AlignDirection::TOP, [](RenderFlexItem& item) { item.relativeTopAligned_ = true; } },
+        { AlignDirection::BOTTOM, [](RenderFlexItem& item) { item.relativeBottomAligned_ = true; } },
+        { AlignDirection::CENTER, [](RenderFlexItem& item) { item.relativeCenterAligned_ = true; } },
     };
     auto operatorIter = operators.find(alignDirection);
     if (operatorIter != operators.end()) {
@@ -151,24 +139,12 @@ void RenderFlexItem::SetAligned(const AlignDirection& alignDirection)
 bool RenderFlexItem::GetAligned(AlignDirection& alignDirection)
 {
     static const std::unordered_map<AlignDirection, bool (*)(RenderFlexItem&)> operators = {
-        { AlignDirection::LEFT, [](RenderFlexItem& item) {
-            return item.relativeLeftAligned_;
-        }},
-        { AlignDirection::RIGHT, [](RenderFlexItem& item) {
-            return item.relativeRightAligned_;
-        }},
-        { AlignDirection::MIDDLE, [](RenderFlexItem& item) {
-            return item.relativeMiddleAligned_;
-        }},
-        { AlignDirection::TOP, [](RenderFlexItem& item) {
-            return item.relativeTopAligned_;
-        }},
-        { AlignDirection::BOTTOM, [](RenderFlexItem& item) {
-            return item.relativeBottomAligned_;
-        }},
-        { AlignDirection::CENTER, [](RenderFlexItem& item) {
-            return item.relativeCenterAligned_;
-        }},
+        { AlignDirection::LEFT, [](RenderFlexItem& item) { return item.relativeLeftAligned_; } },
+        { AlignDirection::RIGHT, [](RenderFlexItem& item) { return item.relativeRightAligned_; } },
+        { AlignDirection::MIDDLE, [](RenderFlexItem& item) { return item.relativeMiddleAligned_; } },
+        { AlignDirection::TOP, [](RenderFlexItem& item) { return item.relativeTopAligned_; } },
+        { AlignDirection::BOTTOM, [](RenderFlexItem& item) { return item.relativeBottomAligned_; } },
+        { AlignDirection::CENTER, [](RenderFlexItem& item) { return item.relativeCenterAligned_; } },
     };
     auto operatorIter = operators.find(alignDirection);
     if (operatorIter != operators.end()) {
@@ -181,24 +157,12 @@ bool RenderFlexItem::GetAligned(AlignDirection& alignDirection)
 double RenderFlexItem::GetAlignValue(AlignDirection& alignDirection)
 {
     static const std::unordered_map<AlignDirection, double (*)(RenderFlexItem&)> operators = {
-        { AlignDirection::LEFT, [](RenderFlexItem& item) {
-            return item.relativeLeft_;
-        }},
-        { AlignDirection::RIGHT, [](RenderFlexItem& item) {
-            return item.relativeRight_;
-        }},
-        { AlignDirection::MIDDLE, [](RenderFlexItem& item) {
-            return item.relativeMiddle_;
-        }},
-        { AlignDirection::TOP, [](RenderFlexItem& item) {
-            return item.relativeTop_;
-        }},
-        { AlignDirection::BOTTOM, [](RenderFlexItem& item) {
-            return item.relativeBottom_;
-        }},
-        { AlignDirection::CENTER, [](RenderFlexItem& item) {
-            return item.relativeCenter_;
-        }},
+        { AlignDirection::LEFT, [](RenderFlexItem& item) { return item.relativeLeft_; } },
+        { AlignDirection::RIGHT, [](RenderFlexItem& item) { return item.relativeRight_; } },
+        { AlignDirection::MIDDLE, [](RenderFlexItem& item) { return item.relativeMiddle_; } },
+        { AlignDirection::TOP, [](RenderFlexItem& item) { return item.relativeTop_; } },
+        { AlignDirection::BOTTOM, [](RenderFlexItem& item) { return item.relativeBottom_; } },
+        { AlignDirection::CENTER, [](RenderFlexItem& item) { return item.relativeCenter_; } },
     };
     auto operatorIter = operators.find(alignDirection);
     if (operatorIter != operators.end()) {
@@ -209,32 +173,38 @@ double RenderFlexItem::GetAlignValue(AlignDirection& alignDirection)
 }
 
 void RenderFlexItem::SetAlignValue(AlignDirection& alignDirection, double value)
-    {
+{
     static const std::unordered_map<AlignDirection, void (*)(double, RenderFlexItem&)> operators = {
-        { AlignDirection::LEFT, [](double inMapvalue, RenderFlexItem& item) {
-            item.relativeLeft_ = inMapvalue;
-            item.relativeLeftAligned_ = true;
-        }},
-        { AlignDirection::RIGHT, [](double inMapvalue, RenderFlexItem& item) {
-            item.relativeRight_ = inMapvalue;
-            item.relativeRightAligned_ = true;
-        }},
-        { AlignDirection::MIDDLE, [](double inMapvalue, RenderFlexItem& item) {
-            item.relativeMiddle_ = inMapvalue;
-            item.relativeMiddleAligned_ = true;
-        }},
-        { AlignDirection::TOP, [](double inMapvalue, RenderFlexItem& item) {
-            item.relativeTop_ = inMapvalue;
-            item.relativeTopAligned_ = true;
-        }},
-        { AlignDirection::BOTTOM, [](double inMapvalue, RenderFlexItem& item) {
-            item.relativeBottom_ = inMapvalue;
-            item.relativeBottomAligned_ = true;
-        }},
-        { AlignDirection::CENTER, [](double inMapvalue, RenderFlexItem& item) {
-            item.relativeCenter_ = inMapvalue;
-            item.relativeCenterAligned_ = true;
-        }},
+        { AlignDirection::LEFT,
+            [](double inMapvalue, RenderFlexItem& item) {
+                item.relativeLeft_ = inMapvalue;
+                item.relativeLeftAligned_ = true;
+            } },
+        { AlignDirection::RIGHT,
+            [](double inMapvalue, RenderFlexItem& item) {
+                item.relativeRight_ = inMapvalue;
+                item.relativeRightAligned_ = true;
+            } },
+        { AlignDirection::MIDDLE,
+            [](double inMapvalue, RenderFlexItem& item) {
+                item.relativeMiddle_ = inMapvalue;
+                item.relativeMiddleAligned_ = true;
+            } },
+        { AlignDirection::TOP,
+            [](double inMapvalue, RenderFlexItem& item) {
+                item.relativeTop_ = inMapvalue;
+                item.relativeTopAligned_ = true;
+            } },
+        { AlignDirection::BOTTOM,
+            [](double inMapvalue, RenderFlexItem& item) {
+                item.relativeBottom_ = inMapvalue;
+                item.relativeBottomAligned_ = true;
+            } },
+        { AlignDirection::CENTER,
+            [](double inMapvalue, RenderFlexItem& item) {
+                item.relativeCenter_ = inMapvalue;
+                item.relativeCenterAligned_ = true;
+            } },
     };
     auto operatorIter = operators.find(alignDirection);
     if (operatorIter != operators.end()) {

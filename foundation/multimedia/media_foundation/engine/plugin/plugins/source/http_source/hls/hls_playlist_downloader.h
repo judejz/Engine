@@ -16,8 +16,8 @@
 #ifndef HISTREAMER_HLS_PLAYLIST_DOWNLOADER_H
 #define HISTREAMER_HLS_PLAYLIST_DOWNLOADER_H
 
-#include "playlist_downloader.h"
 #include "m3u8.h"
+#include "playlist_downloader.h"
 
 namespace OHOS {
 namespace Media {
@@ -25,30 +25,30 @@ namespace Plugin {
 namespace HttpPlugin {
 class HlsPlayListDownloader : public PlayListDownloader {
 public:
-    HlsPlayListDownloader() = default;
-    ~HlsPlayListDownloader() override = default;
+  HlsPlayListDownloader() = default;
+  ~HlsPlayListDownloader() override = default;
 
-    void Open(const std::string& url) override;
-    void UpdateManifest() override;
-    void ParseManifest() override;
-    void PlayListUpdateLoop() override;
-    void SetPlayListCallback(PlayListChangeCallback* callback) override;
-    int64_t GetDuration() const override;
-    Seekable GetSeekable() const override;
-    void SelectBitRate(uint32_t bitRate) override;
-    std::vector<uint32_t> GetBitRates() override;
-    bool IsBitrateSame(uint32_t bitRate) override;
-    void NotifyListChange();
+  void Open(const std::string &url) override;
+  void UpdateManifest() override;
+  void ParseManifest() override;
+  void PlayListUpdateLoop() override;
+  void SetPlayListCallback(PlayListChangeCallback *callback) override;
+  int64_t GetDuration() const override;
+  Seekable GetSeekable() const override;
+  void SelectBitRate(uint32_t bitRate) override;
+  std::vector<uint32_t> GetBitRates() override;
+  bool IsBitrateSame(uint32_t bitRate) override;
+  void NotifyListChange();
 
 private:
-    std::string url_ {};
-    PlayListChangeCallback* callback_ {nullptr};
-    std::shared_ptr<M3U8MasterPlaylist> master_;
-    std::shared_ptr<M3U8VariantStream> currentVariant_;
-    std::shared_ptr<M3U8VariantStream> previousVariant_;
+  std::string url_{};
+  PlayListChangeCallback *callback_{nullptr};
+  std::shared_ptr<M3U8MasterPlaylist> master_;
+  std::shared_ptr<M3U8VariantStream> currentVariant_;
+  std::shared_ptr<M3U8VariantStream> previousVariant_;
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif

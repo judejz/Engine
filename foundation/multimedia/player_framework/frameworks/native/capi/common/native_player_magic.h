@@ -16,24 +16,24 @@
 #ifndef NATIVE_SCREEN_CAPTURE_MAGIC_H
 #define NATIVE_SCREEN_CAPTURE_MAGIC_H
 
-#include <refbase.h>
-#include "screen_capture.h"
 #include "player.h"
+#include "screen_capture.h"
+#include <refbase.h>
 
 struct OH_AVScreenCapture : public OHOS::RefBase {
-    OH_AVScreenCapture() = default;
-    virtual ~OH_AVScreenCapture() = default;
+  OH_AVScreenCapture() = default;
+  virtual ~OH_AVScreenCapture() = default;
 };
 
 struct OH_AVScreenCapture_ContentFilter : public OHOS::RefBase {
-    OH_AVScreenCapture_ContentFilter() = default;
-    virtual ~OH_AVScreenCapture_ContentFilter() = default;
+  OH_AVScreenCapture_ContentFilter() = default;
+  virtual ~OH_AVScreenCapture_ContentFilter() = default;
 };
 
 struct OH_AVPlayer : public OHOS::RefBase {
-    OH_AVPlayer() = default;
-    virtual ~OH_AVPlayer() = default;
-    OHOS::Media::PlayerStates state_ = OHOS::Media::PLAYER_IDLE;
+  OH_AVPlayer() = default;
+  virtual ~OH_AVPlayer() = default;
+  OHOS::Media::PlayerStates state_ = OHOS::Media::PLAYER_IDLE;
 };
 
 #endif // NATIVE_SCREEN_CAPTURE_MAGIC_H

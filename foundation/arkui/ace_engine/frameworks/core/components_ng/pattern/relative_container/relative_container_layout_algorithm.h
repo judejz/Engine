@@ -31,7 +31,6 @@ using ChildIdealSize = TwoAlignedValues;
 using GuidelineParams = std::pair<LineDirection, float>;
 using BarrierParams = std::pair<BarrierDirection, std::vector<std::string>>;
 
-
 class ACE_EXPORT RelativeContainerLayoutAlgorithm : public LayoutAlgorithm {
     DECLARE_ACE_TYPE(RelativeContainerLayoutAlgorithm, LayoutAlgorithm);
 
@@ -51,16 +50,14 @@ public:
         std::string id;
     };
 
-    struct BarrierRect
-    {
+    struct BarrierRect {
         float minLeft = Infinity<float>();
         float maxRight = 0.0f;
         float minTop = Infinity<float>();
         float maxBottom = 0.0f;
     };
 
-    struct ChainParam
-    {
+    struct ChainParam {
         std::vector<std::string> ids;
         std::map<std::string, std::optional<float>> itemSize;
         AlignRule anchorHead;
@@ -79,18 +76,18 @@ private:
     void GetDependencyRelationship();
     void GetDependencyRelationshipInChain(const std::string& anchor, const std::string& nodeName);
     void GetDependencyRelationshipInBarrier();
-    void CalcHorizontalGuideline(std::optional<CalcSize>& selfIdealSize, float containerHeight,
-        const GuidelineInfo& guidelineInfo);
-    void CalcVerticalGuideline(std::optional<CalcSize>& selfIdealSize, float containerWidth,
-        const GuidelineInfo& guidelineInfo);
+    void CalcHorizontalGuideline(
+        std::optional<CalcSize>& selfIdealSize, float containerHeight, const GuidelineInfo& guidelineInfo);
+    void CalcVerticalGuideline(
+        std::optional<CalcSize>& selfIdealSize, float containerWidth, const GuidelineInfo& guidelineInfo);
     void CalcGuideline(LayoutWrapper* layoutWrapper);
     void CalcBarrier(LayoutWrapper* layoutWrapper);
     bool IsGuideline(const std::string& id);
     bool IsBarrier(const std::string& id);
     BarrierRect GetBarrierRectByReferencedIds(const std::vector<std::string>& referencedIds);
     void MeasureBarrier(const std::string& barrierName);
-    void CheckNodeInHorizontalChain(std::string& currentNode, std::string& nextNode,
-        AlignRulesItem& currentAlignRules, std::vector<std::string>& chainNodes, AlignRule& rightAnchor);
+    void CheckNodeInHorizontalChain(std::string& currentNode, std::string& nextNode, AlignRulesItem& currentAlignRules,
+        std::vector<std::string>& chainNodes, AlignRule& rightAnchor);
     void CheckHorizontalChain(const ChildMeasureWrapper& measureParam);
     void CheckNodeInVerticalChain(std::string& currentNode, std::string& nextNode, AlignRulesItem& currentAlignRules,
         std::vector<std::string>& chainNodes, AlignRule& bottomAnchor);

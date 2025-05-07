@@ -22,11 +22,11 @@
 typedef struct HcfPBKDF2ParamsSpec HcfPBKDF2ParamsSpec;
 
 struct HcfPBKDF2ParamsSpec {
-    HcfKdfParamsSpec base;
-    HcfBlob password;
-    HcfBlob salt;
-    int iterations;
-    HcfBlob output;
+  HcfKdfParamsSpec base;
+  HcfBlob password;
+  HcfBlob salt;
+  int iterations;
+  HcfBlob output;
 };
 
 #endif // HCF_DETAILED_PBKDF2_PARAMS_H

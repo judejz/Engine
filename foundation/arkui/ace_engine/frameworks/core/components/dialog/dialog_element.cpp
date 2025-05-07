@@ -42,7 +42,7 @@ void DialogElement::PerformBuild()
         return;
     }
     animator->AddStopListener([weakTransition = AceType::WeakClaim(AceType::RawPtr(transitionElement)),
-        weakController = WeakClaim(RawPtr(animator))] {
+                                  weakController = WeakClaim(RawPtr(animator))] {
         auto transitionElement = weakTransition.Upgrade();
         if (transitionElement) {
             auto animator = weakController.Upgrade();

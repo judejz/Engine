@@ -17,6 +17,7 @@
 #define SCOPED_TRACE_FMT_H
 
 #include <hitrace_meter.h>
+
 #include "parameters.h"
 
 static bool g_debugTraceEnabled =

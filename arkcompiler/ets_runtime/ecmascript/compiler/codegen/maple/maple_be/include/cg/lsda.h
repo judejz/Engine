@@ -15,284 +15,229 @@
 
 #ifndef MAPLEBE_INCLUDE_CG_LSDA_H
 #define MAPLEBE_INCLUDE_CG_LSDA_H
-#include "types_def.h"
-#include "mir_nodes.h"
 #include "cgbb.h"
+#include "mir_nodes.h"
+#include "types_def.h"
 
 namespace maplebe {
 using namespace maple;
 
 class LabelPair {
 public:
-    LabelPair() = default;
-    LabelPair(LabelNode *startOffsetLbl, LabelNode *endOffsetLbl)
-    {
-        startOffset = startOffsetLbl;
-        endOffset = endOffsetLbl;
-    }
-    ~LabelPair() = default;
+  LabelPair() = default;
+  LabelPair(LabelNode *startOffsetLbl, LabelNode *endOffsetLbl) {
+    startOffset = startOffsetLbl;
+    endOffset = endOffsetLbl;
+  }
+  ~LabelPair() = default;
 
-    const LabelNode *GetStartOffset() const
-    {
-        return startOffset;
-    }
+  const LabelNode *GetStartOffset() const { return startOffset; }
 
-    void SetStartOffset(LabelNode *lableNode)
-    {
-        startOffset = lableNode;
-    }
+  void SetStartOffset(LabelNode *lableNode) { startOffset = lableNode; }
 
-    const LabelNode *GetEndOffset() const
-    {
-        return endOffset;
-    }
+  const LabelNode *GetEndOffset() const { return endOffset; }
 
-    void SetEndOffsetLabelIdx(LabelIdx index) const
-    {
-        endOffset->SetLabelIdx(index);
-    }
+  void SetEndOffsetLabelIdx(LabelIdx index) const {
+    endOffset->SetLabelIdx(index);
+  }
 
-    void SetEndOffset(LabelNode *labelNode)
-    {
-        endOffset = labelNode;
-    }
+  void SetEndOffset(LabelNode *labelNode) { endOffset = labelNode; }
 
 private:
-    LabelNode *startOffset;
-    LabelNode *endOffset;
+  LabelNode *startOffset;
+  LabelNode *endOffset;
 };
 
 class LSDAHeader {
 public:
-    const LabelNode *GetLSDALabel() const
-    {
-        return lsdaLabel;
-    }
+  const LabelNode *GetLSDALabel() const { return lsdaLabel; }
 
-    void SetLSDALabel(LabelNode &labelNode)
-    {
-        lsdaLabel = &labelNode;
-    }
+  void SetLSDALabel(LabelNode &labelNode) { lsdaLabel = &labelNode; }
 
-    uint8 GetLPStartEncoding() const
-    {
-        return lpStartEncoding;
-    }
+  uint8 GetLPStartEncoding() const { return lpStartEncoding; }
 
-    void SetLPStartEncoding(uint8 encoding)
-    {
-        lpStartEncoding = encoding;
-    }
+  void SetLPStartEncoding(uint8 encoding) { lpStartEncoding = encoding; }
 
-    uint8 GetTTypeEncoding() const
-    {
-        return tTypeEncoding;
-    }
+  uint8 GetTTypeEncoding() const { return tTypeEncoding; }
 
-    void SetTTypeEncoding(uint8 encoding)
-    {
-        tTypeEncoding = encoding;
-    }
+  void SetTTypeEncoding(uint8 encoding) { tTypeEncoding = encoding; }
 
-    const LabelPair &GetTTypeOffset() const
-    {
-        return tTypeOffset;
-    }
+  const LabelPair &GetTTypeOffset() const { return tTypeOffset; }
 
-    void SetTTypeOffset(LabelNode *start, LabelNode *end)
-    {
-        tTypeOffset.SetStartOffset(start);
-        tTypeOffset.SetEndOffset(end);
-    }
+  void SetTTypeOffset(LabelNode *start, LabelNode *end) {
+    tTypeOffset.SetStartOffset(start);
+    tTypeOffset.SetEndOffset(end);
+  }
 
-    uint8 GetCallSiteEncoding() const
-    {
-        return callSiteEncoding;
-    }
+  uint8 GetCallSiteEncoding() const { return callSiteEncoding; }
 
-    void SetCallSiteEncoding(uint8 encoding)
-    {
-        callSiteEncoding = encoding;
-    }
+  void SetCallSiteEncoding(uint8 encoding) { callSiteEncoding = encoding; }
 
 private:
-    LabelNode *lsdaLabel;
-    uint8 lpStartEncoding;
-    uint8 tTypeEncoding;
-    LabelPair tTypeOffset;
-    uint8 callSiteEncoding;
+  LabelNode *lsdaLabel;
+  uint8 lpStartEncoding;
+  uint8 tTypeEncoding;
+  LabelPair tTypeOffset;
+  uint8 callSiteEncoding;
 };
 
 struct LSDACallSite {
-    LabelPair csStart;
-    LabelPair csLength;
-    LabelPair csLandingPad;
-    uint32 csAction;
+  LabelPair csStart;
+  LabelPair csLength;
+  LabelPair csLandingPad;
+  uint32 csAction;
 
 public:
-    void Init(const LabelPair &start, const LabelPair &length, const LabelPair &landingPad, uint32 action)
-    {
-        csStart = start;
-        csLength = length;
-        csLandingPad = landingPad;
-        csAction = action;
-    }
+  void Init(const LabelPair &start, const LabelPair &length,
+            const LabelPair &landingPad, uint32 action) {
+    csStart = start;
+    csLength = length;
+    csLandingPad = landingPad;
+    csAction = action;
+  }
 };
 
 class LSDAAction {
 public:
-    LSDAAction(uint8 idx, uint8 filter) : actionIndex(idx), actionFilter(filter) {}
-    ~LSDAAction() = default;
+  LSDAAction(uint8 idx, uint8 filter)
+      : actionIndex(idx), actionFilter(filter) {}
+  ~LSDAAction() = default;
 
-    uint8 GetActionIndex() const
-    {
-        return actionIndex;
-    }
+  uint8 GetActionIndex() const { return actionIndex; }
 
-    uint8 GetActionFilter() const
-    {
-        return actionFilter;
-    }
+  uint8 GetActionFilter() const { return actionFilter; }
 
 private:
-    uint8 actionIndex;
-    uint8 actionFilter;
+  uint8 actionIndex;
+  uint8 actionFilter;
 };
 
 class LSDACallSiteTable {
 public:
-    explicit LSDACallSiteTable(MapleAllocator &alloc) : callSiteTable(alloc.Adapter())
-    {
-        csTable.SetStartOffset(nullptr);
-        csTable.SetEndOffset(nullptr);
-    }
-    ~LSDACallSiteTable() = default;
+  explicit LSDACallSiteTable(MapleAllocator &alloc)
+      : callSiteTable(alloc.Adapter()) {
+    csTable.SetStartOffset(nullptr);
+    csTable.SetEndOffset(nullptr);
+  }
+  ~LSDACallSiteTable() = default;
 
-    const MapleVector<LSDACallSite *> &GetCallSiteTable() const
-    {
-        return callSiteTable;
-    }
+  const MapleVector<LSDACallSite *> &GetCallSiteTable() const {
+    return callSiteTable;
+  }
 
-    void PushBack(LSDACallSite &lsdaCallSite)
-    {
-        callSiteTable.emplace_back(&lsdaCallSite);
-    }
+  void PushBack(LSDACallSite &lsdaCallSite) {
+    callSiteTable.emplace_back(&lsdaCallSite);
+  }
 
-    const LabelPair &GetCSTable() const
-    {
-        return csTable;
-    }
+  const LabelPair &GetCSTable() const { return csTable; }
 
-    void SetCSTable(LabelNode *start, LabelNode *end)
-    {
-        csTable.SetStartOffset(start);
-        csTable.SetEndOffset(end);
-    }
+  void SetCSTable(LabelNode *start, LabelNode *end) {
+    csTable.SetStartOffset(start);
+    csTable.SetEndOffset(end);
+  }
 
-    void UpdateCallSite(const BB &oldBB, const BB &newBB)
-    {
-        for (auto *callSite : callSiteTable) {
-            if (callSite->csStart.GetEndOffset() != nullptr) {
-                if (callSite->csStart.GetEndOffset()->GetLabelIdx() == oldBB.GetLabIdx()) {
-                    callSite->csStart.SetEndOffsetLabelIdx(newBB.GetLabIdx());
-                }
-            }
-
-            CHECK_NULL_FATAL(callSite->csLength.GetEndOffset());
-            if (callSite->csLength.GetEndOffset()->GetLabelIdx() == oldBB.GetLabIdx()) {
-                callSite->csLength.SetEndOffsetLabelIdx(newBB.GetLabIdx());
-            }
-
-            if (callSite->csLandingPad.GetEndOffset() != nullptr) {
-                if (callSite->csLandingPad.GetEndOffset()->GetLabelIdx() == oldBB.GetLabIdx()) {
-                    callSite->csLandingPad.SetEndOffsetLabelIdx(newBB.GetLabIdx());
-                }
-            }
+  void UpdateCallSite(const BB &oldBB, const BB &newBB) {
+    for (auto *callSite : callSiteTable) {
+      if (callSite->csStart.GetEndOffset() != nullptr) {
+        if (callSite->csStart.GetEndOffset()->GetLabelIdx() ==
+            oldBB.GetLabIdx()) {
+          callSite->csStart.SetEndOffsetLabelIdx(newBB.GetLabIdx());
         }
-    }
+      }
 
-    void RemoveCallSite(const BB &bb)
-    {
-        for (int32 i = static_cast<int32>(callSiteTable.size()) - 1; i > -1; --i) {
-            if (callSiteTable[i]->csStart.GetEndOffset() != nullptr) {
-                if (callSiteTable[i]->csStart.GetEndOffset()->GetLabelIdx() == bb.GetLabIdx()) {
-                    callSiteTable.erase(callSiteTable.begin() + i);
-                    continue;
-                }
-            }
-            if (callSiteTable[i]->csLandingPad.GetEndOffset() != nullptr) {
-                if (callSiteTable[i]->csLandingPad.GetEndOffset()->GetLabelIdx() == bb.GetLabIdx()) {
-                    callSiteTable.erase(callSiteTable.begin() + i);
-                    continue;
-                }
-            }
+      CHECK_NULL_FATAL(callSite->csLength.GetEndOffset());
+      if (callSite->csLength.GetEndOffset()->GetLabelIdx() ==
+          oldBB.GetLabIdx()) {
+        callSite->csLength.SetEndOffsetLabelIdx(newBB.GetLabIdx());
+      }
+
+      if (callSite->csLandingPad.GetEndOffset() != nullptr) {
+        if (callSite->csLandingPad.GetEndOffset()->GetLabelIdx() ==
+            oldBB.GetLabIdx()) {
+          callSite->csLandingPad.SetEndOffsetLabelIdx(newBB.GetLabIdx());
         }
+      }
     }
+  }
 
-    /* return true if label is in callSiteTable */
-    bool InCallSiteTable(LabelIdx label) const
-    {
-        for (auto *callSite : callSiteTable) {
-            if (label == callSite->csStart.GetEndOffset()->GetLabelIdx() ||
-                label == callSite->csStart.GetStartOffset()->GetLabelIdx()) {
-                return true;
-            }
-            if (label == callSite->csLength.GetEndOffset()->GetLabelIdx() ||
-                label == callSite->csLength.GetStartOffset()->GetLabelIdx()) {
-                return true;
-            }
-            if (callSite->csLandingPad.GetStartOffset()) {
-                if (label == callSite->csLandingPad.GetEndOffset()->GetLabelIdx() ||
-                    label == callSite->csLandingPad.GetStartOffset()->GetLabelIdx()) {
-                    return true;
-                }
-            }
+  void RemoveCallSite(const BB &bb) {
+    for (int32 i = static_cast<int32>(callSiteTable.size()) - 1; i > -1; --i) {
+      if (callSiteTable[i]->csStart.GetEndOffset() != nullptr) {
+        if (callSiteTable[i]->csStart.GetEndOffset()->GetLabelIdx() ==
+            bb.GetLabIdx()) {
+          callSiteTable.erase(callSiteTable.begin() + i);
+          continue;
         }
-        return false;
-    }
-
-    bool IsTryBlock(const BB &bb) const
-    {
-        for (auto *callSite : callSiteTable) {
-            if (callSite->csLength.GetStartOffset()->GetLabelIdx() == bb.GetLabIdx()) {
-                return true;
-            }
+      }
+      if (callSiteTable[i]->csLandingPad.GetEndOffset() != nullptr) {
+        if (callSiteTable[i]->csLandingPad.GetEndOffset()->GetLabelIdx() ==
+            bb.GetLabIdx()) {
+          callSiteTable.erase(callSiteTable.begin() + i);
+          continue;
         }
-        return false;
+      }
     }
+  }
 
-    void SortCallSiteTable(std::function<bool(LSDACallSite *site1, LSDACallSite *site2)> const &func)
-    {
-        std::sort(callSiteTable.begin(), callSiteTable.end(), func);
+  /* return true if label is in callSiteTable */
+  bool InCallSiteTable(LabelIdx label) const {
+    for (auto *callSite : callSiteTable) {
+      if (label == callSite->csStart.GetEndOffset()->GetLabelIdx() ||
+          label == callSite->csStart.GetStartOffset()->GetLabelIdx()) {
+        return true;
+      }
+      if (label == callSite->csLength.GetEndOffset()->GetLabelIdx() ||
+          label == callSite->csLength.GetStartOffset()->GetLabelIdx()) {
+        return true;
+      }
+      if (callSite->csLandingPad.GetStartOffset()) {
+        if (label == callSite->csLandingPad.GetEndOffset()->GetLabelIdx() ||
+            label == callSite->csLandingPad.GetStartOffset()->GetLabelIdx()) {
+          return true;
+        }
+      }
     }
+    return false;
+  }
+
+  bool IsTryBlock(const BB &bb) const {
+    for (auto *callSite : callSiteTable) {
+      if (callSite->csLength.GetStartOffset()->GetLabelIdx() ==
+          bb.GetLabIdx()) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  void SortCallSiteTable(std::function<bool(LSDACallSite *site1,
+                                            LSDACallSite *site2)> const &func) {
+    std::sort(callSiteTable.begin(), callSiteTable.end(), func);
+  }
 
 private:
-    MapleVector<LSDACallSite *> callSiteTable;
-    LabelPair csTable;
+  MapleVector<LSDACallSite *> callSiteTable;
+  LabelPair csTable;
 };
 
 class LSDAActionTable {
 public:
-    explicit LSDAActionTable(MapleAllocator &alloc) : actionTable(alloc.Adapter()) {}
-    virtual ~LSDAActionTable() = default;
+  explicit LSDAActionTable(MapleAllocator &alloc)
+      : actionTable(alloc.Adapter()) {}
+  virtual ~LSDAActionTable() = default;
 
-    const MapleVector<LSDAAction *> &GetActionTable() const
-    {
-        return actionTable;
-    }
+  const MapleVector<LSDAAction *> &GetActionTable() const {
+    return actionTable;
+  }
 
-    void PushBack(LSDAAction &lsdaAction)
-    {
-        actionTable.emplace_back(&lsdaAction);
-    }
+  void PushBack(LSDAAction &lsdaAction) {
+    actionTable.emplace_back(&lsdaAction);
+  }
 
-    size_t Size() const
-    {
-        return actionTable.size();
-    }
+  size_t Size() const { return actionTable.size(); }
 
 private:
-    MapleVector<LSDAAction *> actionTable;
+  MapleVector<LSDAAction *> actionTable;
 };
 } /* namespace maplebe */
 

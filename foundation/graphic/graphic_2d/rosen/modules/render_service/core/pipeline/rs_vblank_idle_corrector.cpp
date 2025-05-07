@@ -16,14 +16,15 @@
 #include "pipeline/rs_vblank_idle_corrector.h"
 
 #include "hgm_core.h"
-#include "platform/common/rs_log.h"
 #include "rs_trace.h"
+
+#include "platform/common/rs_log.h"
 #include "screen_manager/rs_screen_manager.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace {
-    constexpr uint32_t IDLE_FRAME_COUNT_THRESHOLD = 2;
+constexpr uint32_t IDLE_FRAME_COUNT_THRESHOLD = 2;
 };
 
 void RSVBlankIdleCorrector::SetScreenVBlankIdle(ScreenId id)
@@ -57,8 +58,8 @@ void RSVBlankIdleCorrector::ProcessScreenConstraint(uint64_t timestamp, uint64_t
         uint64_t pipelineOffset = static_cast<uint64_t>(HgmCore::Instance().GetPipelineOffset());
         if (idleFrameCount_ > 0) {
             uint64_t absoluteTime = timestamp + pipelineOffset;
-            screenManager->SetScreenConstraint(currIdleScreenId_,
-                absoluteTime, ScreenConstraintType::CONSTRAINT_ABSOLUTE);
+            screenManager->SetScreenConstraint(
+                currIdleScreenId_, absoluteTime, ScreenConstraintType::CONSTRAINT_ABSOLUTE);
         } else {
             screenManager->SetScreenConstraint(currIdleScreenId_, 0, ScreenConstraintType::CONSTRAINT_NONE);
         }
@@ -69,11 +70,11 @@ void RSVBlankIdleCorrector::ProcessScreenConstraint(uint64_t timestamp, uint64_t
             isVBlankIdle_ = false;
         }
     } else if (constraintRelativeTime > 0) {
-        screenManager->SetScreenConstraint(defaultScreenId,
-            constraintRelativeTime, ScreenConstraintType::CONSTRAINT_RELATIVE);
+        screenManager->SetScreenConstraint(
+            defaultScreenId, constraintRelativeTime, ScreenConstraintType::CONSTRAINT_RELATIVE);
     } else {
         screenManager->SetScreenConstraint(defaultScreenId, 0, ScreenConstraintType::CONSTRAINT_NONE);
     }
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

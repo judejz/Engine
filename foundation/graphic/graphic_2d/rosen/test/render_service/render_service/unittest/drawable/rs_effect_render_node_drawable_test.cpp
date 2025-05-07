@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "drawable/rs_effect_render_node_drawable.h"
 #include "pipeline/rs_context.h"
 #include "pipeline/rs_effect_render_node.h"
@@ -50,4 +51,4 @@ HWTEST(RSEffectRenderNodeDrawableTest, CreateEffectRenderNodeDrawable, TestSize.
     auto drawable = RSEffectRenderNodeDrawable::OnGenerate(effectNode);
     ASSERT_NE(drawable, nullptr);
 }
-}
+} // namespace OHOS::Rosen

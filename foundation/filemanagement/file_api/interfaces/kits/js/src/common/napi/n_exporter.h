@@ -22,14 +22,14 @@ namespace OHOS {
 namespace DistributedFS {
 class NExporter {
 public:
-    NExporter(napi_env env, napi_value exports) : exports_(env, exports) {};
-    virtual ~NExporter() = default;
+  NExporter(napi_env env, napi_value exports) : exports_(env, exports){};
+  virtual ~NExporter() = default;
 
-    virtual bool Export() = 0;
-    virtual std::string GetClassName() = 0;
+  virtual bool Export() = 0;
+  virtual std::string GetClassName() = 0;
 
 protected:
-    NVal exports_;
+  NVal exports_;
 };
 } // namespace DistributedFS
 } // namespace OHOS

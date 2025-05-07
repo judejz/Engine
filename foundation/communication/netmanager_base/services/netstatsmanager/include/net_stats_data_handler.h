@@ -16,8 +16,8 @@
 #ifndef NET_STATS_DATA_HANDLER_H
 #define NET_STATS_DATA_HANDLER_H
 
-#include "net_stats_info.h"
 #include "net_stats_database_defines.h"
+#include "net_stats_info.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

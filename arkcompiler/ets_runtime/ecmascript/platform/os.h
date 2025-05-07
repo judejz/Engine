@@ -16,10 +16,10 @@
 #ifndef ECMASCRIPT_PLATFORM_OS_H
 #define ECMASCRIPT_PLATFORM_OS_H
 
+#include "ecmascript/common.h"
 #include <cstddef>
 #include <cstdint>
 #include <string>
-#include "ecmascript/common.h"
 
 namespace panda::ecmascript {
 const char XATTR_KEY[] = {"user.security"};
@@ -31,7 +31,7 @@ size_t PhysicalSize();
 int PrctlSetVMA(const void *p, const size_t size, const char *tag);
 long PtracePeektext(int pid, uintptr_t addr);
 PUBLIC_API void BindSmallCpuCore();
-PUBLIC_API void SetSecurityLabel(const std::string& path);
+PUBLIC_API void SetSecurityLabel(const std::string &path);
 void PUBLIC_API *PageMapExecFortSpace(void *addr, size_t size, int prot);
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_PLATFORM_OS_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_PLATFORM_OS_H

@@ -19,11 +19,11 @@
 
 #include "base/geometry/rect.h"
 #include "base/utils/utils.h"
+#include "core/components/text/text_theme.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_ng/pattern/text_drag/text_drag_pattern.h"
 #include "core/components_ng/render/adapter/pixelmap_image.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
-#include "core/components/text/text_theme.h"
 
 namespace OHOS::Ace::NG {
 constexpr float DEFAULT_LIGHT_HEIGHT = 600.0f;
@@ -63,10 +63,10 @@ void TextDragOverlayModifier::PaintShadow(const RSPath& path, const Shadow& shad
     canvas.Restore();
 }
 
-void TextDragOverlayModifier::PaintBackground(const RSPath& path, RSCanvas& canvas,
-    RefPtr<TextDragPattern> textDragPattern)
+void TextDragOverlayModifier::PaintBackground(
+    const RSPath& path, RSCanvas& canvas, RefPtr<TextDragPattern> textDragPattern)
 {
-    auto shadow = Shadow(DEFAULT_ELEVATION, {0.0, 0.0}, Color(DEFAULT_SHADOW_COLOR), ShadowStyle::OuterFloatingSM);
+    auto shadow = Shadow(DEFAULT_ELEVATION, { 0.0, 0.0 }, Color(DEFAULT_SHADOW_COLOR), ShadowStyle::OuterFloatingSM);
     PaintShadow(path, shadow, canvas);
     auto pattern = DynamicCast<TextDragPattern>(pattern_.Upgrade());
     CHECK_NULL_VOID(pattern);

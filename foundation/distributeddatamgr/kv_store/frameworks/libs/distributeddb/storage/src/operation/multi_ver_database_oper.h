@@ -23,41 +23,48 @@
 namespace DistributedDB {
 class MultiVerDatabaseOper : public DatabaseOper {
 public:
-    MultiVerDatabaseOper(MultiVerNaturalStore *multiVerNaturalStore, IKvDBMultiVerDataStorage *multiVerData,
-        IKvDBCommitStorage *commitHistory, MultiVerKvDataStorage *multiVerKvStorage);
-    ~MultiVerDatabaseOper() override {};
+  MultiVerDatabaseOper(MultiVerNaturalStore *multiVerNaturalStore,
+                       IKvDBMultiVerDataStorage *multiVerData,
+                       IKvDBCommitStorage *commitHistory,
+                       MultiVerKvDataStorage *multiVerKvStorage);
+  ~MultiVerDatabaseOper() override{};
 
-    int Rekey(const CipherPassword &passwd) override;
+  int Rekey(const CipherPassword &passwd) override;
 
-    int Import(const std::string &filePath, const CipherPassword &passwd) override;
+  int Import(const std::string &filePath,
+             const CipherPassword &passwd) override;
 
-    int Export(const std::string &filePath, const CipherPassword &passwd) const override;
+  int Export(const std::string &filePath,
+             const CipherPassword &passwd) const override;
 
 protected:
-    bool RekeyPreHandle(const CipherPassword &passwd, int &errCode) override;
+  bool RekeyPreHandle(const CipherPassword &passwd, int &errCode) override;
 
-    int BackupDb(const CipherPassword &passwd) const override;
+  int BackupDb(const CipherPassword &passwd) const override;
 
-    int CloseStorages() override;
+  int CloseStorages() override;
 
-    int RekeyPostHandle(const CipherPassword &passwd) override;
+  int RekeyPostHandle(const CipherPassword &passwd) override;
 
-    int ExportAllDatabases(const std::string &currentDir, const CipherPassword &passwd,
-        const std::string &dbDir) const override;
+  int ExportAllDatabases(const std::string &currentDir,
+                         const CipherPassword &passwd,
+                         const std::string &dbDir) const override;
 
-    int BackupCurrentDatabase(const ImportFileInfo &info) const override;
+  int BackupCurrentDatabase(const ImportFileInfo &info) const override;
 
-    int ImportUnpackedDatabase(const ImportFileInfo &info, const CipherPassword &srcPasswd) const override;
+  int ImportUnpackedDatabase(const ImportFileInfo &info,
+                             const CipherPassword &srcPasswd) const override;
 
-    int ImportPostHandle() const override;
+  int ImportPostHandle() const override;
 
 private:
-    int ImportDatabase(const std::string &dir, const CipherPassword &passwd) const;
+  int ImportDatabase(const std::string &dir,
+                     const CipherPassword &passwd) const;
 
-    MultiVerNaturalStore *multiVerNaturalStore_;
-    IKvDBMultiVerDataStorage *multiVerData_;
-    IKvDBCommitStorage *commitHistory_;
-    MultiVerKvDataStorage *multiVerKvStorage_;
+  MultiVerNaturalStore *multiVerNaturalStore_;
+  IKvDBMultiVerDataStorage *multiVerData_;
+  IKvDBCommitStorage *commitHistory_;
+  MultiVerKvDataStorage *multiVerKvStorage_;
 };
 } // namespace DistributedDB
 #endif // MULTI_VER_DATABASE_OPER_H

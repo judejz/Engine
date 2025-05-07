@@ -29,7 +29,7 @@ public:
     /**
      * Indicates that the default timeout is 5 seconds.
      */
-    static constexpr int64_t MAX_TIME_OUT {5000};
+    static constexpr int64_t MAX_TIME_OUT { 5000 };
 
 public:
     /**
@@ -39,7 +39,7 @@ public:
      * of the abilityStage.
      * @param srcEntrance Indicates the path of the abilityStage.
      */
-    explicit IAbilityStageMonitor(const std::string &moduleName, const std::string &srcEntrance);
+    explicit IAbilityStageMonitor(const std::string& moduleName, const std::string& srcEntrance);
 
     /**
      * Default deconstructor used to deconstruct.
@@ -53,7 +53,7 @@ public:
      * @param isNotify Indicates whether to notify the matched abilityStage to the object who waited.
      * @return true if match is successful; returns false otherwise.
      */
-    virtual bool Match(const std::shared_ptr<DelegatorAbilityStageProperty> &abilityStage, bool isNotify = false);
+    virtual bool Match(const std::shared_ptr<DelegatorAbilityStageProperty>& abilityStage, bool isNotify = false);
 
     /**
      * Waits for and returns the started AbilityStage object that matches the conditions specified in this monitor
@@ -84,6 +84,6 @@ private:
     std::condition_variable cvMatch_;
     std::mutex mtxMatch_;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_RUNTIME_IABILITY_STAGE_MONITORE_H
+} // namespace AppExecFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_RUNTIME_IABILITY_STAGE_MONITORE_H

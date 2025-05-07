@@ -79,67 +79,67 @@ using SectionIndex = uint16_t;
 using Sxword = int64_t;
 
 typedef struct {
-    unsigned char e_ident[EI_NIDENT]; /* ELF "magic number" */
-    uint16_t e_type;
-    uint16_t e_machine;
-    uint32_t e_version;
-    uint64_t e_entry; /* Entry point virtual address */
-    uint64_t e_phoff; /* Program header table file offset */
-    uint64_t e_shoff; /* Section header table file offset */
-    uint32_t e_flags;
-    uint16_t e_ehsize;
-    uint16_t e_phentsize;
-    uint16_t e_phnum;
-    uint16_t e_shentsize;
-    uint16_t e_shnum;
-    uint16_t e_shstrndx;
+  unsigned char e_ident[EI_NIDENT]; /* ELF "magic number" */
+  uint16_t e_type;
+  uint16_t e_machine;
+  uint32_t e_version;
+  uint64_t e_entry; /* Entry point virtual address */
+  uint64_t e_phoff; /* Program header table file offset */
+  uint64_t e_shoff; /* Section header table file offset */
+  uint32_t e_flags;
+  uint16_t e_ehsize;
+  uint16_t e_phentsize;
+  uint16_t e_phnum;
+  uint16_t e_shentsize;
+  uint16_t e_shnum;
+  uint16_t e_shstrndx;
 } FileHeader;
 
 typedef struct {
-    uint32_t sh_name;      /* Section name, index in string tbl */
-    uint32_t sh_type;      /* Type of section */
-    uint64_t sh_flags;     /* Miscellaneous section attributes */
-    uint64_t sh_addr;      /* Section virtual addr at execution */
-    uint64_t sh_offset;    /* Section file offset */
-    uint64_t sh_size;      /* Size of section in bytes */
-    uint32_t sh_link;      /* Index of another section */
-    uint32_t sh_info;      /* Additional section information */
-    uint64_t sh_addralign; /* Section alignment */
-    uint64_t sh_entsize;   /* Entry size if section holds table */
+  uint32_t sh_name;      /* Section name, index in string tbl */
+  uint32_t sh_type;      /* Type of section */
+  uint64_t sh_flags;     /* Miscellaneous section attributes */
+  uint64_t sh_addr;      /* Section virtual addr at execution */
+  uint64_t sh_offset;    /* Section file offset */
+  uint64_t sh_size;      /* Size of section in bytes */
+  uint32_t sh_link;      /* Index of another section */
+  uint32_t sh_info;      /* Additional section information */
+  uint64_t sh_addralign; /* Section alignment */
+  uint64_t sh_entsize;   /* Entry size if section holds table */
 } SectionHeader;
 
 typedef struct {
-    uint32_t st_name;       /* Symbol name, index in string tbl */
-    unsigned char st_info;  /* Type and binding attributes */
-    unsigned char st_other; /* No defined meaning, 0 */
-    uint16_t st_shndx;      /* Associated section index */
-    uint64_t st_value;      /* Value of the symbol */
-    uint64_t st_size;       /* Associated symbol size */
+  uint32_t st_name;       /* Symbol name, index in string tbl */
+  unsigned char st_info;  /* Type and binding attributes */
+  unsigned char st_other; /* No defined meaning, 0 */
+  uint16_t st_shndx;      /* Associated section index */
+  uint64_t st_value;      /* Value of the symbol */
+  uint64_t st_size;       /* Associated symbol size */
 } Symbol;
 
 typedef struct {
-    uint32_t p_type;
-    uint32_t p_flags;
-    uint64_t p_offset;
-    uint64_t p_vaddr;
-    uint64_t p_paddr;
-    uint64_t p_filesz;
-    uint64_t p_memsz;
-    uint64_t p_align;
+  uint32_t p_type;
+  uint32_t p_flags;
+  uint64_t p_offset;
+  uint64_t p_vaddr;
+  uint64_t p_paddr;
+  uint64_t p_filesz;
+  uint64_t p_memsz;
+  uint64_t p_align;
 } SegmentHeader;
 
 typedef struct {
-    int64_t d_tag; /* entry tag value */
-    union {
-        uint64_t d_val;
-        uint64_t d_ptr;
-    } d_un;
+  int64_t d_tag; /* entry tag value */
+  union {
+    uint64_t d_val;
+    uint64_t d_ptr;
+  } d_un;
 } DynSectionEntry;
 
 typedef struct {
-    uint64_t r_offset; /* Location at which to apply the action */
-    uint64_t r_info;   /* index and type of relocation */
-    int64_t r_addend;  /* Constant addend used to compute value */
+  uint64_t r_offset; /* Location at which to apply the action */
+  uint64_t r_info;   /* index and type of relocation */
+  int64_t r_addend;  /* Constant addend used to compute value */
 } Rela;
-}  // namespace maplebe
+} // namespace maplebe
 #endif /* MAPLEBE_INCLUDE_CG_IFILE_TYPE_H */

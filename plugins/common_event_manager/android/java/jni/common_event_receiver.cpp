@@ -17,6 +17,7 @@
 
 #include "inner_api/plugin_utils_inner.h"
 #include "log.h"
+
 #include "plugins/common_event_manager/common_event.h"
 
 namespace OHOS {

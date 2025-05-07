@@ -29,56 +29,63 @@ namespace OHOS {
 namespace RdbJsKit {
 class ResultSetProxy final : public JSProxy::JSProxy<NativeRdb::ResultSet> {
 public:
-    ResultSetProxy() = default;
-    ~ResultSetProxy();
-    ResultSetProxy(std::shared_ptr<NativeRdb::ResultSet> resultSet);
-    ResultSetProxy &operator=(std::shared_ptr<NativeRdb::ResultSet> resultSet);
-    static napi_value NewInstance(napi_env env, std::shared_ptr<NativeRdb::ResultSet> resultSet,
-        int version = AppDataMgrJsKit::APIVERSION_8);
-    static napi_value GetConstructor(napi_env env, int version);
-    int apiversion = AppDataMgrJsKit::APIVERSION_8;
+  ResultSetProxy() = default;
+  ~ResultSetProxy();
+  ResultSetProxy(std::shared_ptr<NativeRdb::ResultSet> resultSet);
+  ResultSetProxy &operator=(std::shared_ptr<NativeRdb::ResultSet> resultSet);
+  static napi_value NewInstance(napi_env env,
+                                std::shared_ptr<NativeRdb::ResultSet> resultSet,
+                                int version = AppDataMgrJsKit::APIVERSION_8);
+  static napi_value GetConstructor(napi_env env, int version);
+  int apiversion = AppDataMgrJsKit::APIVERSION_8;
 
 private:
-    static ResultSetProxy *GetInnerResultSet(napi_env env, napi_callback_info info, int &version);
-    static ResultSetProxy *ParseInt32FieldByName(
-        napi_env env, napi_callback_info info, int32_t &field, const std::string& fieldName);
-    static ResultSetProxy *ParseFieldByName(napi_env env, napi_callback_info info, std::string &field);
+  static ResultSetProxy *
+  GetInnerResultSet(napi_env env, napi_callback_info info, int &version);
+  static ResultSetProxy *ParseInt32FieldByName(napi_env env,
+                                               napi_callback_info info,
+                                               int32_t &field,
+                                               const std::string &fieldName);
+  static ResultSetProxy *ParseFieldByName(napi_env env, napi_callback_info info,
+                                          std::string &field);
 
-    static napi_value InnerInitialize(napi_env env, napi_callback_info info,
-        int version = AppDataMgrJsKit::APIVERSION_8);
-    static napi_value Initialize(napi_env env, napi_callback_info info);
-    static napi_value InitializeV9(napi_env env, napi_callback_info info);
-    static napi_value GetAllColumnNames(napi_env env, napi_callback_info info);
-    static napi_value GoToRow(napi_env env, napi_callback_info info);
-    static napi_value GetColumnCount(napi_env env, napi_callback_info info);
-    static napi_value GetLong(napi_env env, napi_callback_info info);
-    static napi_value GetColumnType(napi_env env, napi_callback_info info);
-    static napi_value GoTo(napi_env env, napi_callback_info info);
-    static napi_value GetColumnIndex(napi_env env, napi_callback_info info);
-    static napi_value GetInt(napi_env env, napi_callback_info info);
-    static napi_value GetColumnName(napi_env env, napi_callback_info info);
-    static napi_value Close(napi_env env, napi_callback_info info);
-    static napi_value GetRowCount(napi_env env, napi_callback_info info);
-    static napi_value GetRowIndex(napi_env env, napi_callback_info info);
-    static napi_value IsEnded(napi_env env, napi_callback_info info);
-    static napi_value IsBegin(napi_env env, napi_callback_info info);
-    static napi_value GoToFirstRow(napi_env env, napi_callback_info info);
-    static napi_value GoToLastRow(napi_env env, napi_callback_info info);
-    static napi_value GoToNextRow(napi_env env, napi_callback_info info);
-    static napi_value GoToPreviousRow(napi_env env, napi_callback_info info);
-    static napi_value IsAtFirstRow(napi_env env, napi_callback_info info);
-    static napi_value IsAtLastRow(napi_env env, napi_callback_info info);
-    static napi_value GetBlob(napi_env env, napi_callback_info info);
-    static napi_value GetString(napi_env env, napi_callback_info info);
-    static napi_value GetDouble(napi_env env, napi_callback_info info);
-    static napi_value IsColumnNull(napi_env env, napi_callback_info info);
-    static napi_value IsClosed(napi_env env, napi_callback_info info);
+  static napi_value
+  InnerInitialize(napi_env env, napi_callback_info info,
+                  int version = AppDataMgrJsKit::APIVERSION_8);
+  static napi_value Initialize(napi_env env, napi_callback_info info);
+  static napi_value InitializeV9(napi_env env, napi_callback_info info);
+  static napi_value GetAllColumnNames(napi_env env, napi_callback_info info);
+  static napi_value GoToRow(napi_env env, napi_callback_info info);
+  static napi_value GetColumnCount(napi_env env, napi_callback_info info);
+  static napi_value GetLong(napi_env env, napi_callback_info info);
+  static napi_value GetColumnType(napi_env env, napi_callback_info info);
+  static napi_value GoTo(napi_env env, napi_callback_info info);
+  static napi_value GetColumnIndex(napi_env env, napi_callback_info info);
+  static napi_value GetInt(napi_env env, napi_callback_info info);
+  static napi_value GetColumnName(napi_env env, napi_callback_info info);
+  static napi_value Close(napi_env env, napi_callback_info info);
+  static napi_value GetRowCount(napi_env env, napi_callback_info info);
+  static napi_value GetRowIndex(napi_env env, napi_callback_info info);
+  static napi_value IsEnded(napi_env env, napi_callback_info info);
+  static napi_value IsBegin(napi_env env, napi_callback_info info);
+  static napi_value GoToFirstRow(napi_env env, napi_callback_info info);
+  static napi_value GoToLastRow(napi_env env, napi_callback_info info);
+  static napi_value GoToNextRow(napi_env env, napi_callback_info info);
+  static napi_value GoToPreviousRow(napi_env env, napi_callback_info info);
+  static napi_value IsAtFirstRow(napi_env env, napi_callback_info info);
+  static napi_value IsAtLastRow(napi_env env, napi_callback_info info);
+  static napi_value GetBlob(napi_env env, napi_callback_info info);
+  static napi_value GetString(napi_env env, napi_callback_info info);
+  static napi_value GetDouble(napi_env env, napi_callback_info info);
+  static napi_value IsColumnNull(napi_env env, napi_callback_info info);
+  static napi_value IsClosed(napi_env env, napi_callback_info info);
 
-    static napi_value GetSharedBlockName(napi_env env, napi_callback_info info);
-    static napi_value GetSharedBlockAshmemFd(napi_env env, napi_callback_info info);
+  static napi_value GetSharedBlockName(napi_env env, napi_callback_info info);
+  static napi_value GetSharedBlockAshmemFd(napi_env env,
+                                           napi_callback_info info);
 
-    std::string sharedBlockName_;
-    int32_t sharedBlockAshmemFd_ = -1;
+  std::string sharedBlockName_;
+  int32_t sharedBlockAshmemFd_ = -1;
 };
 } // namespace RdbJsKit
 } // namespace OHOS

@@ -14,8 +14,9 @@
  */
 
 #include <string>
-#include "log.h"
+
 #include "inner_api/plugin_utils_napi.h"
+#include "log.h"
 #include "plugin_utils.h"
 #include "trace.h"
 
@@ -35,7 +36,7 @@ namespace {
 static std::unique_ptr<Trace> tracePlugin;
 constexpr int ARGC_NUMBER_TWO = 2;
 constexpr int NAME_MAX_SIZE = 1024;
-}
+} // namespace
 static napi_value JSHiTraceMeterStart(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGC_NUMBER_TWO;
@@ -47,7 +48,7 @@ static napi_value JSHiTraceMeterStart(napi_env env, napi_callback_info info)
     napi_valuetype valueType;
     NAPI_CALL(env, napi_typeof(env, argv[0], &valueType));
     NAPI_ASSERT(env, valueType == napi_string, "First arg type error, should is string");
-    char buf[NAME_MAX_SIZE] = {0};
+    char buf[NAME_MAX_SIZE] = { 0 };
     size_t len = 0;
     napi_get_value_string_utf8(env, argv[0], buf, NAME_MAX_SIZE, &len);
     std::string name(buf);
@@ -76,7 +77,7 @@ static napi_value JSHiTraceMeterFinish(napi_env env, napi_callback_info info)
     napi_valuetype valueType;
     NAPI_CALL(env, napi_typeof(env, argv[0], &valueType));
     NAPI_ASSERT(env, valueType == napi_string, "First arg type error, should is string");
-    char buf[NAME_MAX_SIZE] = {0};
+    char buf[NAME_MAX_SIZE] = { 0 };
     size_t len = 0;
     napi_get_value_string_utf8(env, argv[0], buf, NAME_MAX_SIZE, &len);
     std::string name(buf);
@@ -96,10 +97,8 @@ static napi_value JSHiTraceMeterFinish(napi_env env, napi_callback_info info)
 
 static napi_value HiTraceMeterExport(napi_env env, napi_value exports)
 {
-    static napi_property_descriptor desc[] = {
-        DECLARE_NAPI_FUNCTION("startTrace", JSHiTraceMeterStart),
-        DECLARE_NAPI_FUNCTION("finishTrace", JSHiTraceMeterFinish)
-    };
+    static napi_property_descriptor desc[] = { DECLARE_NAPI_FUNCTION("startTrace", JSHiTraceMeterStart),
+        DECLARE_NAPI_FUNCTION("finishTrace", JSHiTraceMeterFinish) };
     NAPI_CALL(env, napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc));
     return exports;
 }
@@ -118,4 +117,4 @@ extern "C" __attribute__((constructor)) void HiTraceMeterRegister()
 {
     napi_module_register(&hiTraceMeterModule);
 }
-} // namespace OHOS::Ace::Napi
+} // namespace OHOS::Plugin

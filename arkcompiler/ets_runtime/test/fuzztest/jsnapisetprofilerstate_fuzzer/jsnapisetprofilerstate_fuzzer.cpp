@@ -13,34 +13,32 @@
  * limitations under the License.
  */
 
+#include "jsnapisetprofilerstate_fuzzer.h"
 #include "ecmascript/js_runtime_options.h"
 #include "ecmascript/napi/include/jsnapi.h"
-#include "jsnapisetprofilerstate_fuzzer.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void JSNApiSetProfilerStateFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (data == nullptr || size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        uint8_t *ptr = nullptr;
-        ptr = const_cast<uint8_t*>(data);
-        JSNApi::SetProfilerState(vm, (bool)size);
-        JSNApi::DestroyJSVM(vm);
-    }
+void JSNApiSetProfilerStateFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  uint8_t *ptr = nullptr;
+  ptr = const_cast<uint8_t *>(data);
+  JSNApi::SetProfilerState(vm, (bool)size);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSNApiSetProfilerStateFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSNApiSetProfilerStateFuzzTest(data, size);
+  return 0;
 }

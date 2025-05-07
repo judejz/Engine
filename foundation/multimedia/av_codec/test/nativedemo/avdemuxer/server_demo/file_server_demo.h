@@ -16,8 +16,11 @@
 #ifndef FILE_SERVER_DEMO_H
 #define FILE_SERVER_DEMO_H
 
+#include "nocopyable.h"
+#include <arpa/inet.h>
 #include <atomic>
 #include <cerrno>
+#include <condition_variable>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -26,48 +29,49 @@
 #include <iostream>
 #include <map>
 #include <mutex>
+#include <netinet/in.h>
+#include <netinet/tcp.h>
 #include <regex>
 #include <securec.h>
 #include <sstream>
 #include <string>
-#include <thread>
-#include <unistd.h>
-#include <vector>
-#include <arpa/inet.h>
-#include <condition_variable>
-#include <netinet/in.h>
-#include <netinet/tcp.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <thread>
 #include <thread_pool.h>
-#include "nocopyable.h"
+#include <unistd.h>
+#include <vector>
 
 namespace OHOS {
 namespace MediaAVCodec {
 class FileServerDemo {
 public:
-    explicit FileServerDemo();
-    virtual ~FileServerDemo();
-    void StartServer();
-    void StopServer();
+  explicit FileServerDemo();
+  virtual ~FileServerDemo();
+  void StartServer();
+  void StopServer();
 
 private:
-    void ServerLoopFunc();
-    static void FileReadFunc(int32_t connFd);
+  void ServerLoopFunc();
+  static void FileReadFunc(int32_t connFd);
 
-    static void CloseFd(int32_t &connFd, int32_t &fileFd, bool connCond, bool fileCond);
-    static void GetRange(const std::string &recvStr, int32_t &startPos, int32_t &endPos);
-    static void GetKeepAlive(const std::string &recvStr, int32_t &keep);
-    static void GetFilePath(const std::string &recvStr, std::string &path);
+  static void CloseFd(int32_t &connFd, int32_t &fileFd, bool connCond,
+                      bool fileCond);
+  static void GetRange(const std::string &recvStr, int32_t &startPos,
+                       int32_t &endPos);
+  static void GetKeepAlive(const std::string &recvStr, int32_t &keep);
+  static void GetFilePath(const std::string &recvStr, std::string &path);
 
-    static int32_t SendRequestSize(int32_t &connFd, int32_t &fileFd, const std::string &recvStr);
-    static int32_t SetKeepAlive(int32_t &connFd, int32_t &keepAlive, int32_t &keepIdle);
+  static int32_t SendRequestSize(int32_t &connFd, int32_t &fileFd,
+                                 const std::string &recvStr);
+  static int32_t SetKeepAlive(int32_t &connFd, int32_t &keepAlive,
+                              int32_t &keepIdle);
 
-    std::atomic<bool> isRunning_ = false;
-    std::unique_ptr<std::thread> serverLoop_ = nullptr;
-    std::unique_ptr<ThreadPool> threadPool_ = nullptr;
-    int32_t listenFd_ = 0;
+  std::atomic<bool> isRunning_ = false;
+  std::unique_ptr<std::thread> serverLoop_ = nullptr;
+  std::unique_ptr<ThreadPool> threadPool_ = nullptr;
+  int32_t listenFd_ = 0;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

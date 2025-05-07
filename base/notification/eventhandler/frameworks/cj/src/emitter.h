@@ -16,52 +16,52 @@
 #ifndef EMITTER_H
 #define EMITTER_H
 
-#include "emitter_log.h"
 #include "emitter_common.h"
+#include "emitter_log.h"
 
 namespace OHOS::EventsEmitter {
 class CallbackImpl {
 public:
-    CallbackImpl(std::string name, std::function<void(CEventData)> callback);
+  CallbackImpl(std::string name, std::function<void(CEventData)> callback);
 
-    std::string name;
-    std::function<void(CEventData)> callback = nullptr;
+  std::string name;
+  std::function<void(CEventData)> callback = nullptr;
 };
 
 struct CallbackInfo {
-    std::atomic<bool> once = false;
-    std::atomic<bool> isDeleted = false;
-    std::atomic<bool> processed = false;
-    CallbackImpl *callbackImpl = nullptr;
-    ~CallbackInfo();
+  std::atomic<bool> once = false;
+  std::atomic<bool> isDeleted = false;
+  std::atomic<bool> processed = false;
+  CallbackImpl *callbackImpl = nullptr;
+  ~CallbackInfo();
 };
 
 class Emitter {
 public:
-    static int32_t On(uint32_t eventId, CallbackImpl *callback);
+  static int32_t On(uint32_t eventId, CallbackImpl *callback);
 
-    static int32_t On(char* eventId, CallbackImpl *callback);
+  static int32_t On(char *eventId, CallbackImpl *callback);
 
-    static int32_t Once(uint32_t eventId, CallbackImpl *callback);
+  static int32_t Once(uint32_t eventId, CallbackImpl *callback);
 
-    static int32_t Once(char* eventId, CallbackImpl *callback);
+  static int32_t Once(char *eventId, CallbackImpl *callback);
 
-    static void Off(uint32_t eventId);
+  static void Off(uint32_t eventId);
 
-    static void Off(char* eventId);
+  static void Off(char *eventId);
 
-    static void Off(uint32_t eventId, CallbackImpl *callback);
+  static void Off(uint32_t eventId, CallbackImpl *callback);
 
-    static void Off(char* eventId, CallbackImpl *callback);
+  static void Off(char *eventId, CallbackImpl *callback);
 
-    static void Emit(uint32_t eventId, uint32_t priority, CEventData data);
+  static void Emit(uint32_t eventId, uint32_t priority, CEventData data);
 
-    static void Emit(char* eventId, uint32_t priority, CEventData data);
+  static void Emit(char *eventId, uint32_t priority, CEventData data);
 
-    static uint32_t GetListenerCount(uint32_t eventId);
+  static uint32_t GetListenerCount(uint32_t eventId);
 
-    static uint32_t GetListenerCount(std::string eventId);
+  static uint32_t GetListenerCount(std::string eventId);
 };
-}
+} // namespace OHOS::EventsEmitter
 
 #endif

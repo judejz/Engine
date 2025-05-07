@@ -16,83 +16,105 @@
 #ifndef DISTRIBUTED_KV_STORE_FFI_H
 #define DISTRIBUTED_KV_STORE_FFI_H
 
-#include <cstdint>
-#include "napi_base_context.h"
-#include "ffi_remote_data.h"
 #include "cj_common_ffi.h"
 #include "data_query.h"
+#include "ffi_remote_data.h"
+#include "napi_base_context.h"
+#include <cstdint>
 
-#include "distributed_kv_store_log.h"
 #include "distributed_kv_store_impl.h"
+#include "distributed_kv_store_log.h"
 
 namespace OHOS {
 namespace DistributedKVStore {
-    
+
 extern "C" {
-    FFI_EXPORT int64_t FfiOHOSDistributedKVStoreCreateKVManager(const char* boudleName,
-        OHOS::AbilityRuntime::Context* context);
+FFI_EXPORT int64_t FfiOHOSDistributedKVStoreCreateKVManager(
+    const char *boudleName, OHOS::AbilityRuntime::Context *context);
 
-    FFI_EXPORT int64_t FfiOHOSDistributedKVStoreGetKVStore(int64_t id, const char* storeId,
-        CJOptions options, int32_t* errCode);
+FFI_EXPORT int64_t FfiOHOSDistributedKVStoreGetKVStore(int64_t id,
+                                                       const char *storeId,
+                                                       CJOptions options,
+                                                       int32_t *errCode);
 
-    FFI_EXPORT int32_t FfiOHOSDistributedKVStoreCloseKVStore(int64_t id, const char* appId, const char* storeId);
+FFI_EXPORT int32_t FfiOHOSDistributedKVStoreCloseKVStore(int64_t id,
+                                                         const char *appId,
+                                                         const char *storeId);
 
-    FFI_EXPORT int32_t FfiOHOSDistributedKVStoreDeleteKVStore(int64_t id, const char* appId, const char* storeId);
+FFI_EXPORT int32_t FfiOHOSDistributedKVStoreDeleteKVStore(int64_t id,
+                                                          const char *appId,
+                                                          const char *storeId);
 
-    FFI_EXPORT CArrStr FfiOHOSDistributedKVStoreGetAllKVStoreId(int64_t id, const char* appId, int32_t* errCode);
+FFI_EXPORT CArrStr FfiOHOSDistributedKVStoreGetAllKVStoreId(int64_t id,
+                                                            const char *appId,
+                                                            int32_t *errCode);
 
-    FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStorePut(int64_t id, const char* key, ValueType value);
+FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStorePut(int64_t id,
+                                                             const char *key,
+                                                             ValueType value);
 
-    FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStorePutBatch(int64_t id, const CArrEntry cArrEntry);
+FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStorePutBatch(
+    int64_t id, const CArrEntry cArrEntry);
 
-    FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStoreDelete(int64_t id, const char* key);
+FFI_EXPORT int32_t
+FfiOHOSDistributedKVStoreSingleKVStoreDelete(int64_t id, const char *key);
 
-    FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStoreDeleteBatch(int64_t id, const CArrStr cArrStr);
+FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStoreDeleteBatch(
+    int64_t id, const CArrStr cArrStr);
 
-    FFI_EXPORT ValueType FfiOHOSDistributedKVStoreSingleKVStoreGet(int64_t id, const char* key, int32_t* errCode);
+FFI_EXPORT ValueType FfiOHOSDistributedKVStoreSingleKVStoreGet(
+    int64_t id, const char *key, int32_t *errCode);
 
-    FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStoreBackup(int64_t id, const char* file);
+FFI_EXPORT int32_t
+FfiOHOSDistributedKVStoreSingleKVStoreBackup(int64_t id, const char *file);
 
-    FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStoreRestore(int64_t id, const char* file);
+FFI_EXPORT int32_t
+FfiOHOSDistributedKVStoreSingleKVStoreRestore(int64_t id, const char *file);
 
-    FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStoreStartTransaction(int64_t id);
+FFI_EXPORT int32_t
+FfiOHOSDistributedKVStoreSingleKVStoreStartTransaction(int64_t id);
 
-    FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStoreCommit(int64_t id);
+FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStoreCommit(int64_t id);
 
-    FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStoreRollback(int64_t id);
+FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStoreRollback(int64_t id);
 
-    FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStoreEnableSync(int64_t id, bool enabled);
+FFI_EXPORT int32_t
+FfiOHOSDistributedKVStoreSingleKVStoreEnableSync(int64_t id, bool enabled);
 
-    FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStoreSetSyncParam(int64_t id, uint32_t defaultAllowedDelayMs);
+FFI_EXPORT int32_t FfiOHOSDistributedKVStoreSingleKVStoreSetSyncParam(
+    int64_t id, uint32_t defaultAllowedDelayMs);
 
-    FFI_EXPORT int64_t FfiOHOSDistributedKVStoreQueryConstructor();
+FFI_EXPORT int64_t FfiOHOSDistributedKVStoreQueryConstructor();
 
-    FFI_EXPORT void FfiOHOSDistributedKVStoreQueryReset(int64_t id);
+FFI_EXPORT void FfiOHOSDistributedKVStoreQueryReset(int64_t id);
 
-    FFI_EXPORT void FfiOHOSDistributedKVStoreQueryEqualTo(int64_t id, const char* field, ValueType value);
+FFI_EXPORT void FfiOHOSDistributedKVStoreQueryEqualTo(int64_t id,
+                                                      const char *field,
+                                                      ValueType value);
 
-    FFI_EXPORT ValueType FfiOHOSDistributedKVStoreDeviceKVStoreGet(int64_t id, const char* deviceId, const char* key,
-        int32_t* errCode);
+FFI_EXPORT ValueType FfiOHOSDistributedKVStoreDeviceKVStoreGet(
+    int64_t id, const char *deviceId, const char *key, int32_t *errCode);
 
-    FFI_EXPORT CArrEntry FfiOHOSDistributedKVStoreDeviceKVStoreGetEntries(int64_t id, const char* deviceId,
-        const char* keyPrefix, int32_t* errCode);
+FFI_EXPORT CArrEntry FfiOHOSDistributedKVStoreDeviceKVStoreGetEntries(
+    int64_t id, const char *deviceId, const char *keyPrefix, int32_t *errCode);
 
-    FFI_EXPORT CArrEntry FfiOHOSDistributedKVStoreDeviceKVStoreGetEntriesQuery(int64_t id, const char* deviceId,
-        int64_t queryId, int32_t* errCode);
+FFI_EXPORT CArrEntry FfiOHOSDistributedKVStoreDeviceKVStoreGetEntriesQuery(
+    int64_t id, const char *deviceId, int64_t queryId, int32_t *errCode);
 
-    FFI_EXPORT int64_t FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSet(int64_t id, const char* deviceId,
-        const char* keyPrefix, int32_t* errCode);
+FFI_EXPORT int64_t FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSet(
+    int64_t id, const char *deviceId, const char *keyPrefix, int32_t *errCode);
 
-    FFI_EXPORT int64_t FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSetQuery(int64_t id, const char* deviceId,
-        int64_t queryId, int32_t* errCode);
+FFI_EXPORT int64_t FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSetQuery(
+    int64_t id, const char *deviceId, int64_t queryId, int32_t *errCode);
 
-    FFI_EXPORT int32_t FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSize(int64_t id, const char* deviceId,
-        int64_t queryId, int32_t* errCode);
+FFI_EXPORT int32_t FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSize(
+    int64_t id, const char *deviceId, int64_t queryId, int32_t *errCode);
 
-    FFI_EXPORT int32_t FfiOHOSDistributedKVStoreKVStoreResultSetGetCount(int64_t id);
+FFI_EXPORT int32_t
+FfiOHOSDistributedKVStoreKVStoreResultSetGetCount(int64_t id);
 }
 
-}
-}
+} // namespace DistributedKVStore
+} // namespace OHOS
 
 #endif

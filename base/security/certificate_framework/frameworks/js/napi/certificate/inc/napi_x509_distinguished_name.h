@@ -24,26 +24,26 @@ namespace OHOS {
 namespace CertFramework {
 class NapiX509DistinguishedName {
 public:
-    explicit NapiX509DistinguishedName(HcfX509DistinguishedName *x509Name_);
-    ~NapiX509DistinguishedName();
+  explicit NapiX509DistinguishedName(HcfX509DistinguishedName *x509Name_);
+  ~NapiX509DistinguishedName();
 
-    static void DefineX509DistinguishedNameJSClass(napi_env env, napi_value exports);
-    static napi_value NapiCreateX509DistinguishedName(napi_env env, napi_callback_info info);
-    static void CreateDistinguishedNameExecute(napi_env env, void *data);
-    static void CreateDistinguishedNameComplete(napi_env env, napi_status status, void *data);
-    static napi_value CreateX509DistinguishedName(napi_env env);
+  static void DefineX509DistinguishedNameJSClass(napi_env env,
+                                                 napi_value exports);
+  static napi_value NapiCreateX509DistinguishedName(napi_env env,
+                                                    napi_callback_info info);
+  static void CreateDistinguishedNameExecute(napi_env env, void *data);
+  static void CreateDistinguishedNameComplete(napi_env env, napi_status status,
+                                              void *data);
+  static napi_value CreateX509DistinguishedName(napi_env env);
 
-    napi_value GetName(napi_env env, napi_callback_info info);
-    napi_value GetEncoded(napi_env env, napi_callback_info info);
-    HcfX509DistinguishedName *GetX509DistinguishedName()
-    {
-        return x509Name_;
-    }
+  napi_value GetName(napi_env env, napi_callback_info info);
+  napi_value GetEncoded(napi_env env, napi_callback_info info);
+  HcfX509DistinguishedName *GetX509DistinguishedName() { return x509Name_; }
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 
 private:
-    HcfX509DistinguishedName *x509Name_ = nullptr;
+  HcfX509DistinguishedName *x509Name_ = nullptr;
 };
 } // namespace CertFramework
 } // namespace OHOS

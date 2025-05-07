@@ -33,6 +33,7 @@ public:
     sk_sp<SkSurface> AcquireSurface(const std::shared_ptr<RSRenderSurfaceFrame>& frame);
     bool SetUpDrawingContext();
     GPUContext* GetDrawingContext() const;
+
 private:
     sk_sp<SkSurface> AcquireSurfaceInGLES(const std::shared_ptr<RSRenderSurfaceFrame>& frame);
     sk_sp<SkSurface> AcquireSurfaceInRaster(const std::shared_ptr<RSRenderSurfaceFrame>& frame);
@@ -41,6 +42,6 @@ private:
     std::shared_ptr<GPUContext> gpuContext_ = nullptr;
     RenderType renderType_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

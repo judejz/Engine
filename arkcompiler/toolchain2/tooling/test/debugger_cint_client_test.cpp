@@ -23,56 +23,51 @@
 
 namespace panda::ecmascript::tooling::test {
 using panda::test::TestHelper;
-static int g_port = 9003;  // 9003: socket port
+static int g_port = 9003; // 9003: socket port
 class DebuggerCIntClientTest : public testing::TestWithParam<const char *> {
 public:
-    static void SetUpTestCase()
-    {
-        GTEST_LOG_(INFO) << "SetUpTestCase";
-        if (signal(SIGPIPE, SIG_IGN) == SIG_ERR) {
-            GTEST_LOG_(ERROR) << "Reset SIGPIPE failed.";
-        }
+  static void SetUpTestCase() {
+    GTEST_LOG_(INFO) << "SetUpTestCase";
+    if (signal(SIGPIPE, SIG_IGN) == SIG_ERR) {
+      GTEST_LOG_(ERROR) << "Reset SIGPIPE failed.";
     }
+  }
 
-    static void TearDownTestCase()
-    {
-        GTEST_LOG_(INFO) << "TearDownCase";
+  static void TearDownTestCase() { GTEST_LOG_(INFO) << "TearDownCase"; }
+
+  void SetUp() override {
+    g_port += 1;
+    SetCurrentTestName(GetParam());
+    TestHelper::CreateEcmaVMWithScope(instance, thread, scope, false, true);
+    TestUtil::ForkSocketClient(g_port, GetParam());
+    JSNApi::DebugOption debugOption = {DEBUGGER_LIBRARY, true, g_port};
+    JSNApi::StartDebugger(instance, debugOption);
+    if (instance->GetJsDebuggerManager() != nullptr) {
+      instance->GetJsDebuggerManager()->DisableObjectHashDisplay();
     }
+  }
 
-    void SetUp() override
-    {
-        g_port += 1;
-        SetCurrentTestName(GetParam());
-        TestHelper::CreateEcmaVMWithScope(instance, thread, scope, false, true);
-        TestUtil::ForkSocketClient(g_port, GetParam());
-        JSNApi::DebugOption debugOption = {DEBUGGER_LIBRARY, true, g_port};
-        JSNApi::StartDebugger(instance, debugOption);
-        if (instance->GetJsDebuggerManager() != nullptr) {
-            instance->GetJsDebuggerManager()->DisableObjectHashDisplay();
-        }
-    }
+  void TearDown() override {
+    std::this_thread::sleep_for(
+        std::chrono::microseconds(500000)); // 500000: 500ms
+    JSNApi::StopDebugger(instance);
+    TestHelper::DestroyEcmaVMWithScope(instance, scope);
+  }
 
-    void TearDown() override
-    {
-        std::this_thread::sleep_for(std::chrono::microseconds(500000)); // 500000: 500ms
-        JSNApi::StopDebugger(instance);
-        TestHelper::DestroyEcmaVMWithScope(instance, scope);
-    }
-
-    EcmaVM *instance {nullptr};
-    EcmaHandleScope *scope {nullptr};
-    JSThread *thread {nullptr};
+  EcmaVM *instance{nullptr};
+  EcmaHandleScope *scope{nullptr};
+  JSThread *thread{nullptr};
 };
 
-HWTEST_P_L0(DebuggerCIntClientTest, DebuggerSuite)
-{
-    std::string testName = GetCurrentTestName();
-    std::cout << "Running " << testName << std::endl;
-    ASSERT_NE(instance, nullptr);
-    auto [pandaFile, entryPoint] = GetTestEntryPoint(testName);
-    auto res = JSNApi::Execute(instance, pandaFile.c_str(), entryPoint.c_str());
-    ASSERT_TRUE(res);
+HWTEST_P_L0(DebuggerCIntClientTest, DebuggerSuite) {
+  std::string testName = GetCurrentTestName();
+  std::cout << "Running " << testName << std::endl;
+  ASSERT_NE(instance, nullptr);
+  auto [pandaFile, entryPoint] = GetTestEntryPoint(testName);
+  auto res = JSNApi::Execute(instance, pandaFile.c_str(), entryPoint.c_str());
+  ASSERT_TRUE(res);
 }
 
-INSTANTIATE_TEST_SUITE_P(DebuggerCIntClientAbcTest, DebuggerCIntClientTest, testing::ValuesIn(GetTestList()));
-}  // namespace panda::ecmascript::tooling::test
+INSTANTIATE_TEST_SUITE_P(DebuggerCIntClientAbcTest, DebuggerCIntClientTest,
+                         testing::ValuesIn(GetTestList()));
+} // namespace panda::ecmascript::tooling::test

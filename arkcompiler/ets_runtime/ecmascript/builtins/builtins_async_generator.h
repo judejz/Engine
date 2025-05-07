@@ -21,17 +21,18 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsAsyncGenerator : public base::BuiltinsBase {
 public:
-    // ecma 27.6.1.1
-    static JSTaggedValue AsyncGeneratorFunctionConstructor(EcmaRuntimeCallInfo *argv);
+  // ecma 27.6.1.1
+  static JSTaggedValue
+  AsyncGeneratorFunctionConstructor(EcmaRuntimeCallInfo *argv);
 
-    // ecma 27.6.1.2 AsyncGenerator.prototype.next
-    static JSTaggedValue AsyncGeneratorPrototypeNext(EcmaRuntimeCallInfo *argv);
+  // ecma 27.6.1.2 AsyncGenerator.prototype.next
+  static JSTaggedValue AsyncGeneratorPrototypeNext(EcmaRuntimeCallInfo *argv);
 
-    // ecma 27.6.1.3 AsyncGenerator.prototype.return
-    static JSTaggedValue AsyncGeneratorPrototypeReturn(EcmaRuntimeCallInfo *argv);
+  // ecma 27.6.1.3 AsyncGenerator.prototype.return
+  static JSTaggedValue AsyncGeneratorPrototypeReturn(EcmaRuntimeCallInfo *argv);
 
-    // ecma 27.6.1.4 AsyncGenerator.prototype.throw
-    static JSTaggedValue AsyncGeneratorPrototypeThrow(EcmaRuntimeCallInfo *argv);
+  // ecma 27.6.1.4 AsyncGenerator.prototype.throw
+  static JSTaggedValue AsyncGeneratorPrototypeThrow(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_ASYNC_GENERATOR_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_ASYNC_GENERATOR_H

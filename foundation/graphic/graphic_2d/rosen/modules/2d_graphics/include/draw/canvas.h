@@ -56,6 +56,7 @@ public:
     virtual void SetUICapture(bool isUICapture);
 
     virtual bool GetUICapture() const;
+
 protected:
     std::vector<Canvas*> pCanvasList_;
     bool recordingState_ = false;

@@ -111,7 +111,7 @@ void DeclarativeFrontendNG::InitializeDelegate(const RefPtr<TaskExecutor>& taskE
     };
 
     auto mediaQueryCallback = [weakEngine = WeakPtr<Framework::JsEngine>(jsEngine_)](
-                                         const std::string& callbackId, const std::string& args) {
+                                  const std::string& callbackId, const std::string& args) {
         auto jsEngine = weakEngine.Upgrade();
         if (!jsEngine) {
             return;
@@ -170,7 +170,7 @@ void DeclarativeFrontendNG::InitializeDelegate(const RefPtr<TaskExecutor>& taskE
     };
 
     auto onRestoreDataCallBack = [weakEngine = WeakPtr<Framework::JsEngine>(jsEngine_)](
-                                            const std::string& data) -> bool {
+                                     const std::string& data) -> bool {
         auto jsEngine = weakEngine.Upgrade();
         if (!jsEngine) {
             return false;
@@ -179,7 +179,7 @@ void DeclarativeFrontendNG::InitializeDelegate(const RefPtr<TaskExecutor>& taskE
     };
 
     auto destroyApplicationCallback = [weakEngine = WeakPtr<Framework::JsEngine>(jsEngine_)](
-                                                 const std::string& packageName) {
+                                          const std::string& packageName) {
         auto jsEngine = weakEngine.Upgrade();
         if (!jsEngine) {
             return;
@@ -188,7 +188,7 @@ void DeclarativeFrontendNG::InitializeDelegate(const RefPtr<TaskExecutor>& taskE
     };
 
     auto updateApplicationStateCallback = [weakEngine = WeakPtr<Framework::JsEngine>(jsEngine_)](
-                                                     const std::string& packageName, Frontend::State state) {
+                                              const std::string& packageName, Frontend::State state) {
         auto jsEngine = weakEngine.Upgrade();
         if (!jsEngine) {
             return;
@@ -197,7 +197,7 @@ void DeclarativeFrontendNG::InitializeDelegate(const RefPtr<TaskExecutor>& taskE
     };
 
     auto onWindowDisplayModeChangedCallBack = [weakEngine = WeakPtr<Framework::JsEngine>(jsEngine_)](
-                                                         bool isShownInMultiWindow, const std::string& data) {
+                                                  bool isShownInMultiWindow, const std::string& data) {
         auto jsEngine = weakEngine.Upgrade();
         if (!jsEngine) {
             return;
@@ -206,8 +206,7 @@ void DeclarativeFrontendNG::InitializeDelegate(const RefPtr<TaskExecutor>& taskE
     };
 
     auto externalEventCallback = [weakEngine = WeakPtr<Framework::JsEngine>(jsEngine_)](
-                                            const std::string& componentId, const uint32_t nodeId,
-                                            const bool isDestroy) {
+                                     const std::string& componentId, const uint32_t nodeId, const bool isDestroy) {
         auto jsEngine = weakEngine.Upgrade();
         if (!jsEngine) {
             return;
@@ -216,7 +215,7 @@ void DeclarativeFrontendNG::InitializeDelegate(const RefPtr<TaskExecutor>& taskE
     };
 
     auto timerCallback = [weakEngine = WeakPtr<Framework::JsEngine>(jsEngine_)](
-                                    const std::string& callbackId, const std::string& delay, bool isInterval) {
+                             const std::string& callbackId, const std::string& delay, bool isInterval) {
         auto jsEngine = weakEngine.Upgrade();
         if (!jsEngine) {
             return;
@@ -426,7 +425,6 @@ void DeclarativeFrontendNG::PushPage(const std::string& url, const std::string& 
         delegate_->Push(url, params);
     }
 }
-
 
 napi_value DeclarativeFrontendNG::GetContextValue()
 {

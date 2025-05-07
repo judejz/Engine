@@ -19,8 +19,8 @@
 #include <iostream>
 #include <memory>
 
-#include "animation/rs_property_animation.h"
 #include "animation/rs_animation_timing_curve.h"
+#include "animation/rs_property_animation.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -43,7 +43,10 @@ public:
 
     void SetInitialVelocity(const std::shared_ptr<RSPropertyBase>& velocity) override;
 
-    bool IsSupportInteractiveAnimator() override { return false; }
+    bool IsSupportInteractiveAnimator() override
+    {
+        return false;
+    }
 
 protected:
     void OnStart() override;

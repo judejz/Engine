@@ -15,8 +15,8 @@
 #ifndef ECMASCRIPT_COMPILER_PGO_TYPE_PGO_TYPE_ID_H
 #define ECMASCRIPT_COMPILER_PGO_TYPE_PGO_TYPE_ID_H
 
-#include "ecmascript/pgo_profiler/types/pgo_profile_type.h"
 #include "ecmascript/mem/c_string.h"
+#include "ecmascript/pgo_profiler/types/pgo_profile_type.h"
 
 namespace panda::ecmascript {
 class JSPandaFile;
@@ -28,63 +28,49 @@ using ProfileTypeTuple = std::tuple<ProfileType, ProfileType, uint64_t>;
 
 class PGOTypeLocation {
 public:
-    enum class Type : uint8_t {
-        LOCAL,
-        PROTOTYPE,
-        CONSTRUCTOR,
-    };
+  enum class Type : uint8_t {
+    LOCAL,
+    PROTOTYPE,
+    CONSTRUCTOR,
+  };
 
-    explicit PGOTypeLocation(const JSPandaFile *jsPandaFile, uint32_t methodOffset,
-                             int32_t bcIdx);
-    explicit PGOTypeLocation(const CString &abcName, uint32_t methodOffset,
-                             int32_t bcIdx)
-        : abcName_(abcName), methodOffset_(methodOffset), bcIdx_(bcIdx) {}
+  explicit PGOTypeLocation(const JSPandaFile *jsPandaFile,
+                           uint32_t methodOffset, int32_t bcIdx);
+  explicit PGOTypeLocation(const CString &abcName, uint32_t methodOffset,
+                           int32_t bcIdx)
+      : abcName_(abcName), methodOffset_(methodOffset), bcIdx_(bcIdx) {}
 
-    bool operator==(const PGOTypeLocation &loc) const
-    {
-        return abcName_ == loc.abcName_ &&
-               methodOffset_ == loc.methodOffset_ &&
-               bcIdx_ == loc.bcIdx_ &&
-               type_ == loc.type_;
-    }
+  bool operator==(const PGOTypeLocation &loc) const {
+    return abcName_ == loc.abcName_ && methodOffset_ == loc.methodOffset_ &&
+           bcIdx_ == loc.bcIdx_ && type_ == loc.type_;
+  }
 
-    PGOTypeLocation ChangeType(Type type) const
-    {
-        auto loc = *this;
-        loc.type_ = type;
-        return loc;
-    }
+  PGOTypeLocation ChangeType(Type type) const {
+    auto loc = *this;
+    loc.type_ = type;
+    return loc;
+  }
 
-    const CString& GetAbcName() const
-    {
-        return abcName_;
-    }
+  const CString &GetAbcName() const { return abcName_; }
 
-    uint32_t GetMethodOffset() const
-    {
-        return methodOffset_;
-    }
+  uint32_t GetMethodOffset() const { return methodOffset_; }
 
-    int32_t GetBcIdx() const
-    {
-        return bcIdx_;
-    }
+  int32_t GetBcIdx() const { return bcIdx_; }
 
 private:
-    CString abcName_;
-    uint32_t methodOffset_;
-    int32_t bcIdx_;
-    Type type_ { Type::LOCAL };
+  CString abcName_;
+  uint32_t methodOffset_;
+  int32_t bcIdx_;
+  Type type_{Type::LOCAL};
 };
 
 struct HashPGOTypeLocation {
-    size_t operator()(const PGOTypeLocation &loc) const
-    {
-        return std::hash<CString>()(loc.GetAbcName()) ^
-               std::hash<uint32_t>()(loc.GetMethodOffset()) ^
-               std::hash<int32_t>()(loc.GetBcIdx());
-    }
+  size_t operator()(const PGOTypeLocation &loc) const {
+    return std::hash<CString>()(loc.GetAbcName()) ^
+           std::hash<uint32_t>()(loc.GetMethodOffset()) ^
+           std::hash<int32_t>()(loc.GetBcIdx());
+  }
 };
-}  // panda::ecmascript::kungfu
-}
+} // namespace kungfu
+} // namespace panda::ecmascript
 #endif // ECMASCRIPT_COMPILER_PGO_TYPE_PGO_TYPE_ID_H

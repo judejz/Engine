@@ -16,6 +16,9 @@
 #ifndef COMMUNICATOR_H
 #define COMMUNICATOR_H
 
+#include "communicator_aggregator.h"
+#include "icommunicator.h"
+#include "serial_buffer.h"
 #include <chrono>
 #include <condition_variable>
 #include <cstdint>
@@ -23,70 +26,76 @@
 #include <mutex>
 #include <set>
 #include <string>
-#include "communicator_aggregator.h"
-#include "icommunicator.h"
-#include "serial_buffer.h"
 
 namespace DistributedDB {
 class Communicator : public ICommunicator {
 public:
-    Communicator(CommunicatorAggregator *inCommAggregator, const LabelType &inLabel);
-    ~Communicator() override;
+  Communicator(CommunicatorAggregator *inCommAggregator,
+               const LabelType &inLabel);
+  ~Communicator() override;
 
-    DISABLE_COPY_ASSIGN_MOVE(Communicator);
+  DISABLE_COPY_ASSIGN_MOVE(Communicator);
 
-    int RegOnMessageCallback(const OnMessageCallback &onMessage, const Finalizer &inOper) override;
-    int RegOnConnectCallback(const OnConnectCallback &onConnect, const Finalizer &inOper) override;
-    int RegOnSendableCallback(const std::function<void(void)> &onSendable, const Finalizer &inOper) override;
+  int RegOnMessageCallback(const OnMessageCallback &onMessage,
+                           const Finalizer &inOper) override;
+  int RegOnConnectCallback(const OnConnectCallback &onConnect,
+                           const Finalizer &inOper) override;
+  int RegOnSendableCallback(const std::function<void(void)> &onSendable,
+                            const Finalizer &inOper) override;
 
-    void Activate() override;
+  void Activate() override;
 
-    uint32_t GetCommunicatorMtuSize() const override;
-    uint32_t GetCommunicatorMtuSize(const std::string &target) const override;
+  uint32_t GetCommunicatorMtuSize() const override;
+  uint32_t GetCommunicatorMtuSize(const std::string &target) const override;
 
-    uint32_t GetTimeout() const override;
-    uint32_t GetTimeout(const std::string &target) const override;
-    bool IsDeviceOnline(const std::string &device) const override;
-    int GetLocalIdentity(std::string &outTarget) const override;
-    // Get the protocol version of remote target. Return -E_NOT_FOUND if no record.
-    int GetRemoteCommunicatorVersion(const std::string &target, uint16_t &outVersion) const override;
+  uint32_t GetTimeout() const override;
+  uint32_t GetTimeout(const std::string &target) const override;
+  bool IsDeviceOnline(const std::string &device) const override;
+  int GetLocalIdentity(std::string &outTarget) const override;
+  // Get the protocol version of remote target. Return -E_NOT_FOUND if no
+  // record.
+  int GetRemoteCommunicatorVersion(const std::string &target,
+                                   uint16_t &outVersion) const override;
 
-    int SendMessage(const std::string &dstTarget, const Message *inMsg, const SendConfig &config) override;
-    int SendMessage(const std::string &dstTarget, const Message *inMsg, const SendConfig &config,
-        const OnSendEnd &onEnd) override;
+  int SendMessage(const std::string &dstTarget, const Message *inMsg,
+                  const SendConfig &config) override;
+  int SendMessage(const std::string &dstTarget, const Message *inMsg,
+                  const SendConfig &config, const OnSendEnd &onEnd) override;
 
-    // Call by CommunicatorAggregator directly
-    void OnBufferReceive(const std::string &srcTarget, const SerialBuffer *inBuf);
+  // Call by CommunicatorAggregator directly
+  void OnBufferReceive(const std::string &srcTarget, const SerialBuffer *inBuf);
 
-    // Call by CommunicatorAggregator directly
-    void OnConnectChange(const std::string &target, bool isConnect);
+  // Call by CommunicatorAggregator directly
+  void OnConnectChange(const std::string &target, bool isConnect);
 
-    // Call by CommunicatorAggregator directly
-    void OnSendAvailable();
+  // Call by CommunicatorAggregator directly
+  void OnSendAvailable();
 
-    // Call by CommunicatorAggregator directly
-    LabelType GetCommunicatorLabel() const;
+  // Call by CommunicatorAggregator directly
+  LabelType GetCommunicatorLabel() const;
 
 private:
-    void TriggerVersionNegotiation(const std::string &dstTarget);
-    void TriggerUnknownMessageFeedback(const std::string &dstTarget, Message* &oriMsg);
+  void TriggerVersionNegotiation(const std::string &dstTarget);
+  void TriggerUnknownMessageFeedback(const std::string &dstTarget,
+                                     Message *&oriMsg);
 
-    DECLARE_OBJECT_TAG(Communicator);
+  DECLARE_OBJECT_TAG(Communicator);
 
-    CommunicatorAggregator *commAggrHandle_ = nullptr;
-    LabelType commLabel_;
+  CommunicatorAggregator *commAggrHandle_ = nullptr;
+  LabelType commLabel_;
 
-    std::set<std::string> onlineTargets_; // Actually protected by connectHandleMutex_
+  std::set<std::string>
+      onlineTargets_; // Actually protected by connectHandleMutex_
 
-    OnMessageCallback onMessageHandle_;
-    OnConnectCallback onConnectHandle_;
-    std::function<void(void)> onSendableHandle_;
-    Finalizer onMessageFinalizer_;
-    Finalizer onConnectFinalizer_;
-    Finalizer onSendableFinalizer_;
-    std::mutex messageHandleMutex_;
-    std::mutex connectHandleMutex_;
-    std::mutex sendableHandleMutex_;
+  OnMessageCallback onMessageHandle_;
+  OnConnectCallback onConnectHandle_;
+  std::function<void(void)> onSendableHandle_;
+  Finalizer onMessageFinalizer_;
+  Finalizer onConnectFinalizer_;
+  Finalizer onSendableFinalizer_;
+  std::mutex messageHandleMutex_;
+  std::mutex connectHandleMutex_;
+  std::mutex sendableHandleMutex_;
 };
 } // namespace DistributedDB
 

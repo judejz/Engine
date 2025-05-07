@@ -22,4 +22,4 @@
 namespace OHOS::Plugin::PlatformView {
 napi_value JsCreate(napi_env env, napi_callback_info info);
 } // namespace OHOS::Plugin::PlatformView
-#endif //PLUGINS_COMPONENT_PLATFORMVIEW_PLATFORMVIEW_NAPI_H
+#endif // PLUGINS_COMPONENT_PLATFORMVIEW_PLATFORMVIEW_NAPI_H

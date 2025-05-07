@@ -16,14 +16,14 @@
 #ifndef SCREENCAPTUREVIDEOSOURCETYPE_FUZZER
 #define SCREENCAPTUREVIDEOSOURCETYPE_FUZZER
 
+#include "test_screen_capture.h"
+#include <climits>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <fcntl.h>
 #include <securec.h>
 #include <unistd.h>
-#include <cstdint>
-#include <climits>
-#include <cstdio>
-#include <cstdlib>
-#include "test_screen_capture.h"
 
 #define FUZZ_PROJECT_NAME "screencapturevideosourcetype_fuzzer"
 
@@ -31,10 +31,10 @@ namespace OHOS {
 namespace Media {
 class ScreenCaptureVideoSourceTypeFuzzer : public TestScreenCapture {
 public:
-    ScreenCaptureVideoSourceTypeFuzzer();
-    ~ScreenCaptureVideoSourceTypeFuzzer();
-    bool FuzzScreenCaptureVideoSourceType(uint8_t *data, size_t size);
-    std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
+  ScreenCaptureVideoSourceTypeFuzzer();
+  ~ScreenCaptureVideoSourceTypeFuzzer();
+  bool FuzzScreenCaptureVideoSourceType(uint8_t *data, size_t size);
+  std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
 };
 } // namespace Media
 bool FuzzTestScreenCaptureVideoSourceType(uint8_t *data, size_t size);

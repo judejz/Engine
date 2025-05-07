@@ -22,33 +22,40 @@
 namespace OHOS {
 namespace MMI {
 class ProcessingFingerDevice : public DeviceBase {
-    struct TouchPadCoordinates {
-        int32_t xPos { 0 };
-        int32_t yPos { 0 };
-    };
+  struct TouchPadCoordinates {
+    int32_t xPos{0};
+    int32_t yPos{0};
+  };
 
-    struct TouchPadInputEvent {
-        uint32_t groupNumber { 0 };
-        std::vector<TouchPadCoordinates> events;
-    };
+  struct TouchPadInputEvent {
+    uint32_t groupNumber{0};
+    std::vector<TouchPadCoordinates> events;
+  };
 
-    struct TouchPadInputEvents {
-        uint64_t eventNumber { 0 };
-        std::vector<TouchPadInputEvent> eventArray;
-    };
+  struct TouchPadInputEvents {
+    uint64_t eventNumber{0};
+    std::vector<TouchPadInputEvent> eventArray;
+  };
+
 public:
-    ProcessingFingerDevice() = default;
-    DISALLOW_COPY_AND_MOVE(ProcessingFingerDevice);
-    ~ProcessingFingerDevice() = default;
-    int32_t TransformJsonDataToInputData(const DeviceItem &inputEventArrays, InputEventArray &inputEventArray);
+  ProcessingFingerDevice() = default;
+  DISALLOW_COPY_AND_MOVE(ProcessingFingerDevice);
+  ~ProcessingFingerDevice() = default;
+  int32_t TransformJsonDataToInputData(const DeviceItem &inputEventArrays,
+                                       InputEventArray &inputEventArray);
+
 private:
-    void AnalysisTouchPadFingerDate(const std::vector<DeviceEvent> &inputData,
-                                    TouchPadInputEvents &touchPadInputEvents);
-    void AnalysisTouchPadFingerPressData(InputEventArray &inputEventArray,
-                                         const TouchPadInputEvent &touchPadInputEvent);
-    void AnalysisTouchPadFingerMoveData(InputEventArray &inputEventArray, const TouchPadInputEvent &touchPadInputEvent);
-    void AnalysisTouchPadFingerReleaseData(InputEventArray &inputEventArray,
-                                           const TouchPadInputEvent &touchPadInputEvent);
+  void AnalysisTouchPadFingerDate(const std::vector<DeviceEvent> &inputData,
+                                  TouchPadInputEvents &touchPadInputEvents);
+  void
+  AnalysisTouchPadFingerPressData(InputEventArray &inputEventArray,
+                                  const TouchPadInputEvent &touchPadInputEvent);
+  void
+  AnalysisTouchPadFingerMoveData(InputEventArray &inputEventArray,
+                                 const TouchPadInputEvent &touchPadInputEvent);
+  void AnalysisTouchPadFingerReleaseData(
+      InputEventArray &inputEventArray,
+      const TouchPadInputEvent &touchPadInputEvent);
 };
 } // namespace MMI
 } // namespace OHOS

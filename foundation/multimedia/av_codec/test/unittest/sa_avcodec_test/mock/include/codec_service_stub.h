@@ -16,49 +16,54 @@
 #ifndef CODEC_SERVICE_STUB_MOCK_H
 #define CODEC_SERVICE_STUB_MOCK_H
 
-#include <gmock/gmock.h>
-#include <map>
 #include "avcodec_errors.h"
 #include "avcodec_info.h"
 #include "ipc/av_codec_service_ipc_interface_code.h"
 #include "iremote_broker.h"
 #include "iremote_stub.h"
 #include "nocopyable.h"
+#include <gmock/gmock.h>
+#include <map>
 
 namespace OHOS {
 namespace MediaAVCodec {
 class IStandardCodecService : public IRemoteBroker {
 public:
-    virtual ~IStandardCodecService() = default;
-    virtual int32_t Init(AVCodecType type, bool isMimeType, const std::string &name) = 0;
-    virtual int32_t DestroyStub() = 0;
+  virtual ~IStandardCodecService() = default;
+  virtual int32_t Init(AVCodecType type, bool isMimeType,
+                       const std::string &name) = 0;
+  virtual int32_t DestroyStub() = 0;
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardCodecService");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardCodecService");
 };
 
 class CodecServiceStub;
 class CodecServiceStubMock {
 public:
-    CodecServiceStubMock() = default;
-    ~CodecServiceStubMock() = default;
+  CodecServiceStubMock() = default;
+  ~CodecServiceStubMock() = default;
 
-    MOCK_METHOD(void, CodecServiceStubDtor, ());
-    MOCK_METHOD(CodecServiceStub *, Create, ());
-    MOCK_METHOD(int32_t, Init, (AVCodecType type, bool isMimeType, const std::string &name));
-    MOCK_METHOD(int32_t, DestroyStub, ());
-    MOCK_METHOD(int32_t, Dump, (int32_t fd, const std::vector<std::u16string>& args));
+  MOCK_METHOD(void, CodecServiceStubDtor, ());
+  MOCK_METHOD(CodecServiceStub *, Create, ());
+  MOCK_METHOD(int32_t, Init,
+              (AVCodecType type, bool isMimeType, const std::string &name));
+  MOCK_METHOD(int32_t, DestroyStub, ());
+  MOCK_METHOD(int32_t, Dump,
+              (int32_t fd, const std::vector<std::u16string> &args));
 };
 
-class CodecServiceStub : public IRemoteStub<IStandardCodecService>, public NoCopyable {
+class CodecServiceStub : public IRemoteStub<IStandardCodecService>,
+                         public NoCopyable {
 public:
-    static void RegisterMock(std::shared_ptr<CodecServiceStubMock> &mock);
+  static void RegisterMock(std::shared_ptr<CodecServiceStubMock> &mock);
 
-    static sptr<CodecServiceStub> Create();
-    CodecServiceStub();
-    ~CodecServiceStub();
-    int32_t Init(AVCodecType type, bool isMimeType, const std::string &name) override;
-    int32_t DestroyStub() override;
-    int32_t Dump(int32_t fd, const std::vector<std::u16string>& args);
+  static sptr<CodecServiceStub> Create();
+  CodecServiceStub();
+  ~CodecServiceStub();
+  int32_t Init(AVCodecType type, bool isMimeType,
+               const std::string &name) override;
+  int32_t DestroyStub() override;
+  int32_t Dump(int32_t fd, const std::vector<std::u16string> &args);
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

@@ -15,11 +15,11 @@
 #ifndef NAPI_AUDIO_VOLUME_KEY_EVENT_CALLBACK_H
 #define NAPI_AUDIO_VOLUME_KEY_EVENT_CALLBACK_H
 
-#include <uv.h>
+#include "audio_system_manager.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 #include "napi_async_work.h"
-#include "audio_system_manager.h"
+#include <uv.h>
 
 namespace OHOS {
 namespace AudioStandard {
@@ -28,26 +28,27 @@ const std::string VOLUME_KEY_EVENT_CALLBACK_NAME = "volumeChange";
 
 class NapiAudioVolumeKeyEvent : public VolumeKeyEventCallback {
 public:
-    explicit NapiAudioVolumeKeyEvent(napi_env env);
-    virtual ~NapiAudioVolumeKeyEvent();
-    void OnVolumeKeyEvent(VolumeEvent volumeEvent) override;
-    void SaveCallbackReference(const std::string &callbackName, napi_value args);
-    bool ContainSameJsCallback(napi_value args);
-    
+  explicit NapiAudioVolumeKeyEvent(napi_env env);
+  virtual ~NapiAudioVolumeKeyEvent();
+  void OnVolumeKeyEvent(VolumeEvent volumeEvent) override;
+  void SaveCallbackReference(const std::string &callbackName, napi_value args);
+  bool ContainSameJsCallback(napi_value args);
+
 private:
-    struct AudioVolumeKeyEventJsCallback {
-        std::shared_ptr<AutoRef> callback = nullptr;
-        std::string callbackName = "unknown";
-        VolumeEvent volumeEvent;
-    };
+  struct AudioVolumeKeyEventJsCallback {
+    std::shared_ptr<AutoRef> callback = nullptr;
+    std::string callbackName = "unknown";
+    VolumeEvent volumeEvent;
+  };
 
-    void OnJsCallbackVolumeEvent(std::unique_ptr<AudioVolumeKeyEventJsCallback> &jsCb);
+  void
+  OnJsCallbackVolumeEvent(std::unique_ptr<AudioVolumeKeyEventJsCallback> &jsCb);
 
-    std::shared_ptr<AutoRef> audioVolumeKeyEventJsCallback_ = nullptr;
-    std::mutex mutex_;
-    napi_env env_;
-    napi_ref callback_;
-    static napi_ref sConstructor_;
+  std::shared_ptr<AutoRef> audioVolumeKeyEventJsCallback_ = nullptr;
+  std::mutex mutex_;
+  napi_env env_;
+  napi_ref callback_;
+  static napi_ref sConstructor_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

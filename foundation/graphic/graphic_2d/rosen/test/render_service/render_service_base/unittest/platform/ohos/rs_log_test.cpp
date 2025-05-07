@@ -14,8 +14,9 @@
  */
 
 #include <gtest/gtest.h>
-#include "platform/common/rs_log.h"
 #include <hilog/log.h>
+
+#include "platform/common/rs_log.h"
 
 using namespace testing;
 using namespace testing::ext;

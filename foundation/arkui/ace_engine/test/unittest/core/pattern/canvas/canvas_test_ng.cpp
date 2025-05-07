@@ -18,9 +18,10 @@
 #include <optional>
 #include <utility>
 
+#include "gtest/gtest.h"
+
 #include "base/image/image_source.h"
 #include "base/image/pixel_map.h"
-#include "gtest/gtest.h"
 
 #define protected public
 #define private public
@@ -254,7 +255,7 @@ HWTEST_F(CanvasTestNg, CanvasPatternTest005, TestSize.Level1)
     geometryNode->SetContentSize(SizeF(100.0f, 100.0f));
     geometryNode->SetContentOffset(OffsetF(0.0f, 0.0f));
     auto pattern = frameNode->GetPattern<CanvasPattern>();
-    
+
     RefPtr<CanvasLayoutAlgorithm> canvasLayoutAlgorithm = AceType::MakeRefPtr<CanvasLayoutAlgorithm>();
     LayoutConstraintF layoutConstraint;
     LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode, geometryNode, frameNode->GetLayoutProperty());

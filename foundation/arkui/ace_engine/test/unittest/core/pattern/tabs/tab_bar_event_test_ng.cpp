@@ -14,6 +14,7 @@
  */
 
 #include "tabs_test_ng.h"
+
 #include "core/components_ng/pattern/dialog/dialog_layout_property.h"
 
 namespace OHOS::Ace::NG {
@@ -791,7 +792,7 @@ HWTEST_F(TabBarEventTestNg, ScrollableEvent001, TestSize.Level1)
     TabsModelNG model = CreateTabs();
     model.SetTabBarMode(TabBarMode::SCROLLABLE);
     // Set tabs width less than total barItems width, make tabBar scrollable
-    const float tabsWidth  = BARITEM_SIZE * (TABCONTENT_NUMBER - 1);
+    const float tabsWidth = BARITEM_SIZE * (TABCONTENT_NUMBER - 1);
     ViewAbstract::SetWidth(CalcLength(tabsWidth));
     CreateTabContentsWithBuilder(TABCONTENT_NUMBER);
     CreateTabsDone(model);
@@ -816,8 +817,8 @@ HWTEST_F(TabBarEventTestNg, ScrollableEvent001, TestSize.Level1)
      */
     tabBarPattern_->visibleItemPosition_.clear();
     tabBarPattern_->visibleItemPosition_[1] = { -outOffset, -outOffset + BARITEM_SIZE };
-    tabBarPattern_->visibleItemPosition_[TABCONTENT_NUMBER - 1] =
-        { -outOffset + BARITEM_SIZE * 2, -outOffset + tabsWidth };
+    tabBarPattern_->visibleItemPosition_[TABCONTENT_NUMBER - 1] = { -outOffset + BARITEM_SIZE * 2,
+        -outOffset + tabsWidth };
     dragOffset = -100.f;
     scrollable->UpdateScrollPosition(dragOffset, SCROLL_FROM_UPDATE);
     EXPECT_LT(tabBarPattern_->currentDelta_, 0.0f);

@@ -19,7 +19,5 @@
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 
-
-namespace OHOS::Ace::Napi {
-}
+namespace OHOS::Ace::Napi {}
 #endif // INTERFACES_KITS_JS_NAPI_DECLARE_NAPI_PERF_MONITOR_H

@@ -32,7 +32,6 @@ public:
     void Layout(LayoutWrapper* layoutWrapper) override;
 
 private:
-
     ACE_DISALLOW_COPY_AND_MOVE(RootLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG

@@ -23,25 +23,27 @@ using namespace maple;
 
 class X64GenProEpilog : public GenProEpilog {
 public:
-    explicit X64GenProEpilog(CGFunc &func) : GenProEpilog(func) {}
-    ~X64GenProEpilog() override = default;
+  explicit X64GenProEpilog(CGFunc &func) : GenProEpilog(func) {}
+  ~X64GenProEpilog() override = default;
 
-    bool NeedProEpilog() override;
-    void Run() override;
+  bool NeedProEpilog() override;
+  void Run() override;
 
 private:
-    void GenerateProlog(BB &bb);
-    void GenerateEpilog(BB &bb);
-    void GenerateCalleeSavedRegs(bool isPush);
-    void GeneratePushCalleeSavedRegs(RegOperand &regOpnd, MemOperand &memOpnd, uint32 regSize);
-    void GeneratePopCalleeSavedRegs(RegOperand &regOpnd, MemOperand &memOpnd, uint32 regSize);
-    void GeneratePushUnnamedVarargRegs();
-    void GeneratePushRbpInsn();
-    void GenerateMovRspToRbpInsn();
-    void GenerateSubFrameSizeFromRspInsn();
-    void GenerateAddFrameSizeToRspInsn();
-    void GeneratePopInsn();
-    void GenerateRetInsn();
+  void GenerateProlog(BB &bb);
+  void GenerateEpilog(BB &bb);
+  void GenerateCalleeSavedRegs(bool isPush);
+  void GeneratePushCalleeSavedRegs(RegOperand &regOpnd, MemOperand &memOpnd,
+                                   uint32 regSize);
+  void GeneratePopCalleeSavedRegs(RegOperand &regOpnd, MemOperand &memOpnd,
+                                  uint32 regSize);
+  void GeneratePushUnnamedVarargRegs();
+  void GeneratePushRbpInsn();
+  void GenerateMovRspToRbpInsn();
+  void GenerateSubFrameSizeFromRspInsn();
+  void GenerateAddFrameSizeToRspInsn();
+  void GeneratePopInsn();
+  void GenerateRetInsn();
 };
 } /* namespace maplebe */
 

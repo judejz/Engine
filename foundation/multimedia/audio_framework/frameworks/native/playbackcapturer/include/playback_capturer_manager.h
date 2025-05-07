@@ -16,13 +16,13 @@
 #ifndef PLAYBACK_CAPTURER_MANAGER_H
 #define PLAYBACK_CAPTURER_MANAGER_H
 
-#include <cstdio>
-#include <cstdint>
 #include <cstddef>
-#include <unordered_set>
+#include <cstdint>
+#include <cstdio>
 #include <memory>
 #include <mutex>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
 #include "audio_info.h"
@@ -32,43 +32,49 @@ namespace OHOS {
 namespace AudioStandard {
 class ICapturerFilterListener {
 public:
-    virtual ~ICapturerFilterListener() = default;
+  virtual ~ICapturerFilterListener() = default;
 
-    // This will be called when a filter is first enabled or changed.
-    virtual int32_t OnCapturerFilterChange(uint32_t sessionId, const AudioPlaybackCaptureConfig &newConfig) = 0;
+  // This will be called when a filter is first enabled or changed.
+  virtual int32_t
+  OnCapturerFilterChange(uint32_t sessionId,
+                         const AudioPlaybackCaptureConfig &newConfig) = 0;
 
-    // This will be called when a filter released.
-    virtual int32_t OnCapturerFilterRemove(uint32_t sessionId) = 0;
+  // This will be called when a filter released.
+  virtual int32_t OnCapturerFilterRemove(uint32_t sessionId) = 0;
 };
 
 class PlaybackCapturerManager {
 public:
-    PlaybackCapturerManager();
-    ~PlaybackCapturerManager();
-    static PlaybackCapturerManager *GetInstance();
-    void SetSupportStreamUsage(std::vector<int32_t> usage);
-    bool IsStreamSupportInnerCapturer(int32_t streamUsage);
-    bool IsPrivacySupportInnerCapturer(int32_t privacyType);
-    void SetCaptureSilentState(bool state);
-    bool IsCaptureSilently();
-    bool GetInnerCapturerState();
-    void SetInnerCapturerState(bool state);
+  PlaybackCapturerManager();
+  ~PlaybackCapturerManager();
+  static PlaybackCapturerManager *GetInstance();
+  void SetSupportStreamUsage(std::vector<int32_t> usage);
+  bool IsStreamSupportInnerCapturer(int32_t streamUsage);
+  bool IsPrivacySupportInnerCapturer(int32_t privacyType);
+  void SetCaptureSilentState(bool state);
+  bool IsCaptureSilently();
+  bool GetInnerCapturerState();
+  void SetInnerCapturerState(bool state);
 
-    // add for new playback-capturer
-    std::vector<StreamUsage> GetDefaultUsages();
-    bool RegisterCapturerFilterListener(ICapturerFilterListener *listener);
-    int32_t SetPlaybackCapturerFilterInfo(uint32_t sessionId, const AudioPlaybackCaptureConfig &config);
-    int32_t RemovePlaybackCapturerFilterInfo(uint32_t sessionId);
+  // add for new playback-capturer
+  std::vector<StreamUsage> GetDefaultUsages();
+  bool RegisterCapturerFilterListener(ICapturerFilterListener *listener);
+  int32_t
+  SetPlaybackCapturerFilterInfo(uint32_t sessionId,
+                                const AudioPlaybackCaptureConfig &config);
+  int32_t RemovePlaybackCapturerFilterInfo(uint32_t sessionId);
+
 private:
-    std::mutex setMutex_;
-    std::unordered_set<int32_t> supportStreamUsageSet_;
-    std::vector<StreamUsage> defaultUsages_ = { STREAM_USAGE_MEDIA, STREAM_USAGE_MUSIC, STREAM_USAGE_MOVIE,
-        STREAM_USAGE_GAME, STREAM_USAGE_AUDIOBOOK };
-    bool isCaptureSilently_ = false;
-    bool isInnerCapturerRunning_ = false;
-    ICapturerFilterListener *listener_ = nullptr;
+  std::mutex setMutex_;
+  std::unordered_set<int32_t> supportStreamUsageSet_;
+  std::vector<StreamUsage> defaultUsages_ = {
+      STREAM_USAGE_MEDIA, STREAM_USAGE_MUSIC, STREAM_USAGE_MOVIE,
+      STREAM_USAGE_GAME, STREAM_USAGE_AUDIOBOOK};
+  bool isCaptureSilently_ = false;
+  bool isInnerCapturerRunning_ = false;
+  ICapturerFilterListener *listener_ = nullptr;
 };
 
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // PLAYBACK_CAPTURER_MANAGER_H

@@ -21,31 +21,27 @@
 namespace OHOS {
 namespace MultimediaPlugin {
 enum class PriorityType : int32_t {
-    PRIORITY_TYPE_NULL,
-    PRIORITY_ORDER_BY_ATTR_ASCENDING,
-    PRIORITY_ORDER_BY_ATTR_DESCENDING
+  PRIORITY_TYPE_NULL,
+  PRIORITY_ORDER_BY_ATTR_ASCENDING,
+  PRIORITY_ORDER_BY_ATTR_DESCENDING
 };
 
 class PriorityScheme final {
 public:
-    PriorityScheme() : type_(PriorityType::PRIORITY_TYPE_NULL) {}
-    PriorityScheme(PriorityType type, const std::string &attrKey) : type_(type), attrKey_(attrKey) {}
-    PriorityScheme(PriorityType type, std::string &&attrKey) : type_(type), attrKey_(std::move(attrKey)) {}
-    ~PriorityScheme() = default;
+  PriorityScheme() : type_(PriorityType::PRIORITY_TYPE_NULL) {}
+  PriorityScheme(PriorityType type, const std::string &attrKey)
+      : type_(type), attrKey_(attrKey) {}
+  PriorityScheme(PriorityType type, std::string &&attrKey)
+      : type_(type), attrKey_(std::move(attrKey)) {}
+  ~PriorityScheme() = default;
 
-    PriorityType GetPriorityType() const
-    {
-        return type_;
-    }
+  PriorityType GetPriorityType() const { return type_; }
 
-    const std::string &GetAttrKey() const
-    {
-        return attrKey_;
-    }
+  const std::string &GetAttrKey() const { return attrKey_; }
 
 private:
-    PriorityType type_;
-    std::string attrKey_;
+  PriorityType type_;
+  std::string attrKey_;
 };
 } // namespace MultimediaPlugin
 } // namespace OHOS

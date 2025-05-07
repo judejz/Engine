@@ -16,14 +16,14 @@
 #ifndef HISTREAMER_AUDIO_G711MU_DECODER_PLUGIN_H
 #define HISTREAMER_AUDIO_G711MU_DECODER_PLUGIN_H
 
-#include <functional>
-#include <mutex>
-#include <vector>
 #include "buffer/avbuffer.h"
 #include "meta/meta.h"
 #include "nocopyable.h"
 #include "plugin/codec_plugin.h"
 #include "plugin/plugin_definition.h"
+#include <functional>
+#include <mutex>
+#include <vector>
 
 namespace OHOS {
 namespace Media {
@@ -31,57 +31,58 @@ namespace Plugins {
 namespace G711mu {
 class AudioG711muDecoderPlugin : public CodecPlugin {
 public:
-    explicit AudioG711muDecoderPlugin(const std::string& name);
+  explicit AudioG711muDecoderPlugin(const std::string &name);
 
-    ~AudioG711muDecoderPlugin();
+  ~AudioG711muDecoderPlugin();
 
-    Status Init() override;
+  Status Init() override;
 
-    Status Prepare() override;
+  Status Prepare() override;
 
-    Status Reset() override;
+  Status Reset() override;
 
-    Status Start() override;
+  Status Start() override;
 
-    Status Stop() override;
+  Status Stop() override;
 
-    Status SetParameter(const std::shared_ptr<Meta> &parameter) override;
+  Status SetParameter(const std::shared_ptr<Meta> &parameter) override;
 
-    Status GetParameter(std::shared_ptr<Meta> &parameter) override;
+  Status GetParameter(std::shared_ptr<Meta> &parameter) override;
 
-    Status QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer) override;
+  Status
+  QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer) override;
 
-    Status QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer) override;
+  Status QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer) override;
 
-    Status GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers) override;
+  Status GetInputBuffers(
+      std::vector<std::shared_ptr<AVBuffer>> &inputBuffers) override;
 
-    Status GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers) override;
+  Status GetOutputBuffers(
+      std::vector<std::shared_ptr<AVBuffer>> &outputBuffers) override;
 
-    Status Flush() override;
+  Status Flush() override;
 
-    Status Release() override;
+  Status Release() override;
 
-    Status SetDataCallback(DataCallback* dataCallback) override
-    {
-        dataCallback_ = dataCallback;
-        return Status::OK;
-    }
+  Status SetDataCallback(DataCallback *dataCallback) override {
+    dataCallback_ = dataCallback;
+    return Status::OK;
+  }
 
 private:
+  bool CheckFormat();
+  Meta audioParameter_;
+  mutable std::mutex avMutex_{};
+  DataCallback *dataCallback_{nullptr};
 
-    bool CheckFormat();
-    Meta audioParameter_ ;
-    mutable std::mutex avMutex_ {};
-    DataCallback* dataCallback_ {nullptr};
+  int16_t G711MuLawDecode(uint8_t muLawValue);
 
-    int16_t G711MuLawDecode(uint8_t muLawValue);
-
-    std::vector<int16_t> decodeResult_;
-    int32_t channels_;
-    int32_t sampleRate_;
-    int64_t pts_;
-    int32_t maxInputSize_;
-    int32_t maxOutputSize_;
+  std::vector<int16_t> decodeResult_;
+  int32_t channels_;
+  int32_t sampleRate_;
+  int64_t pts_;
+  int32_t maxInputSize_;
+  int32_t maxOutputSize_;
 };
 } // namespace G711mu
 } // namespace Plugins

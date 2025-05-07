@@ -20,23 +20,23 @@
 #include <cstddef>
 #include <string>
 /* MapleIR headers. */
-#include "operand.h"
-#include "insn.h"
-#include "cgfunc.h"
-#include "live.h"
 #include "cg_option.h"
-#include "opcode_info.h"
+#include "cgfunc.h"
 #include "global_tables.h"
-#include "mir_function.h"
+#include "insn.h"
+#include "live.h"
 #include "mad.h"
-#include "target_machine.h"
+#include "mir_function.h"
+#include "opcode_info.h"
+#include "operand.h"
 #include "proepilog.h"
+#include "target_machine.h"
 
 namespace maplebe {
-#define ADDTARGETPHASE(PhaseName, condition)  \
-    if (!CGOptions::IsSkipPhase(PhaseName)) { \
-        pm->AddPhase(PhaseName, condition);   \
-    }
+#define ADDTARGETPHASE(PhaseName, condition)                                   \
+  if (!CGOptions::IsSkipPhase(PhaseName)) {                                    \
+    pm->AddPhase(PhaseName, condition);                                        \
+  }
 /* subtarget opt phase -- cyclic Dependency, use Forward declaring */
 class CGSSAInfo;
 class PhiEliminate;
@@ -61,534 +61,375 @@ class LoopAnalysis;
 
 class Globals {
 public:
-    static Globals *GetInstance()
-    {
-        static Globals instance;
-        return &instance;
-    }
+  static Globals *GetInstance() {
+    static Globals instance;
+    return &instance;
+  }
 
-    ~Globals() = default;
+  ~Globals() = default;
 
-    void SetBECommon(BECommon &bc)
-    {
-        beCommon = &bc;
-    }
+  void SetBECommon(BECommon &bc) { beCommon = &bc; }
 
-    BECommon *GetBECommon()
-    {
-        return beCommon;
-    }
+  BECommon *GetBECommon() { return beCommon; }
 
-    const BECommon *GetBECommon() const
-    {
-        return beCommon;
-    }
+  const BECommon *GetBECommon() const { return beCommon; }
 
-    void SetMAD(MAD &m)
-    {
-        mad = &m;
-    }
+  void SetMAD(MAD &m) { mad = &m; }
 
-    MAD *GetMAD()
-    {
-        return mad;
-    }
+  MAD *GetMAD() { return mad; }
 
-    void ClearMAD()
-    {
-        mad = nullptr;
-    }
+  void ClearMAD() { mad = nullptr; }
 
-    const MAD *GetMAD() const
-    {
-        return mad;
-    }
+  const MAD *GetMAD() const { return mad; }
 
-    void SetOptimLevel(int32 opLevel)
-    {
-        optimLevel = opLevel;
-    }
+  void SetOptimLevel(int32 opLevel) { optimLevel = opLevel; }
 
-    int32 GetOptimLevel() const
-    {
-        return optimLevel;
-    }
+  int32 GetOptimLevel() const { return optimLevel; }
 
-    void SetTarget(CG &target);
-    const CG *GetTarget() const;
+  void SetTarget(CG &target);
+  const CG *GetTarget() const;
 
 private:
-    BECommon *beCommon = nullptr;
-    MAD *mad = nullptr;
-    int32 optimLevel = 0;
-    CG *cg = nullptr;
-    Globals() = default;
+  BECommon *beCommon = nullptr;
+  MAD *mad = nullptr;
+  int32 optimLevel = 0;
+  CG *cg = nullptr;
+  Globals() = default;
 };
 
 class GCTIBKey {
 public:
-    GCTIBKey(MapleAllocator &allocator, uint32 rcHeader, const std::vector<uint64> &patternWords)
-        : header(rcHeader),
-          bitMapWords(allocator.Adapter())
-    {
-        (void)bitMapWords.insert(bitMapWords.cbegin(), patternWords.cbegin(), patternWords.cend());
-    }
+  GCTIBKey(MapleAllocator &allocator, uint32 rcHeader,
+           const std::vector<uint64> &patternWords)
+      : header(rcHeader), bitMapWords(allocator.Adapter()) {
+    (void)bitMapWords.insert(bitMapWords.cbegin(), patternWords.cbegin(),
+                             patternWords.cend());
+  }
 
-    ~GCTIBKey() = default;
+  ~GCTIBKey() = default;
 
-    uint32 GetHeader() const
-    {
-        return header;
-    }
+  uint32 GetHeader() const { return header; }
 
-    const MapleVector<uint64> &GetBitmapWords() const
-    {
-        return bitMapWords;
-    }
+  const MapleVector<uint64> &GetBitmapWords() const { return bitMapWords; }
 
 private:
-    uint32 header;
-    MapleVector<uint64> bitMapWords;
+  uint32 header;
+  MapleVector<uint64> bitMapWords;
 };
 
 class Hasher {
 public:
-    size_t operator()(const GCTIBKey *key) const
-    {
-        CHECK_NULL_FATAL(key);
-        size_t hash = key->GetHeader();
-        return hash;
-    }
+  size_t operator()(const GCTIBKey *key) const {
+    CHECK_NULL_FATAL(key);
+    size_t hash = key->GetHeader();
+    return hash;
+  }
 };
 
 class EqualFn {
 public:
-    bool operator()(const GCTIBKey *firstKey, const GCTIBKey *secondKey) const
-    {
-        CHECK_NULL_FATAL(firstKey);
-        CHECK_NULL_FATAL(secondKey);
-        const MapleVector<uint64> &firstWords = firstKey->GetBitmapWords();
-        const MapleVector<uint64> &secondWords = secondKey->GetBitmapWords();
+  bool operator()(const GCTIBKey *firstKey, const GCTIBKey *secondKey) const {
+    CHECK_NULL_FATAL(firstKey);
+    CHECK_NULL_FATAL(secondKey);
+    const MapleVector<uint64> &firstWords = firstKey->GetBitmapWords();
+    const MapleVector<uint64> &secondWords = secondKey->GetBitmapWords();
 
-        if ((firstKey->GetHeader() != secondKey->GetHeader()) || (firstWords.size() != secondWords.size())) {
-            return false;
-        }
-
-        for (size_t i = 0; i < firstWords.size(); ++i) {
-            if (firstWords[i] != secondWords[i]) {
-                return false;
-            }
-        }
-        return true;
+    if ((firstKey->GetHeader() != secondKey->GetHeader()) ||
+        (firstWords.size() != secondWords.size())) {
+      return false;
     }
+
+    for (size_t i = 0; i < firstWords.size(); ++i) {
+      if (firstWords[i] != secondWords[i]) {
+        return false;
+      }
+    }
+    return true;
+  }
 };
 
 class GCTIBPattern {
 public:
-    GCTIBPattern(GCTIBKey &patternKey, MemPool &mp)
-        : name(&mp)
-    {
-        key = &patternKey;
-        id = GetId();
-        name = GCTIB_PREFIX_STR + std::string("PTN_") + std::to_string(id);
-    }
+  GCTIBPattern(GCTIBKey &patternKey, MemPool &mp) : name(&mp) {
+    key = &patternKey;
+    id = GetId();
+    name = GCTIB_PREFIX_STR + std::string("PTN_") + std::to_string(id);
+  }
 
-    ~GCTIBPattern() = default;
+  ~GCTIBPattern() = default;
 
-    int GetId() const
-    {
-        static int createNum = 0;
-        return createNum++;
-    }
+  int GetId() const {
+    static int createNum = 0;
+    return createNum++;
+  }
 
-    std::string GetName() const
-    {
-        return std::string(name.c_str());
-    }
+  std::string GetName() const { return std::string(name.c_str()); }
 
-    void SetName(const std::string &ptnName)
-    {
-        name = ptnName;
-    }
+  void SetName(const std::string &ptnName) { name = ptnName; }
 
 private:
-    int id = 0;
-    MapleString name;
-    GCTIBKey *key = nullptr;
+  int id = 0;
+  MapleString name;
+  GCTIBKey *key = nullptr;
 };
 
 class CG {
 public:
-    using GenerateFlag = uint64;
+  using GenerateFlag = uint64;
 
 public:
-    CG(MIRModule &mod, const CGOptions &cgOptions)
-        : memPool(memPoolCtrler.NewMemPool("maplecg mempool", false /* isLocalPool */)),
-          allocator(memPool),
-          mirModule(&mod),
-          emitter(nullptr),
-          labelOrderCnt(0),
-          cgOption(cgOptions),
-          instrumentationFunction(nullptr),
-          fileGP(nullptr)
-    {
-        isLibcore = false;
-        DefineDebugTraceFunctions();
-        isLmbc = (mirModule->GetFlavor() == MIRFlavor::kFlavorLmbc);
+  CG(MIRModule &mod, const CGOptions &cgOptions)
+      : memPool(memPoolCtrler.NewMemPool("maplecg mempool",
+                                         false /* isLocalPool */)),
+        allocator(memPool), mirModule(&mod), emitter(nullptr), labelOrderCnt(0),
+        cgOption(cgOptions), instrumentationFunction(nullptr), fileGP(nullptr) {
+    isLibcore = false;
+    DefineDebugTraceFunctions();
+    isLmbc = (mirModule->GetFlavor() == MIRFlavor::kFlavorLmbc);
+  }
+
+  virtual ~CG();
+
+  /* enroll all code generator phases for target machine */
+  virtual void EnrollTargetPhases(MaplePhaseManager *pm) const = 0;
+
+  void GenExtraTypeMetadata(const std::string &classListFileName,
+                            const std::string &outputBaseName);
+  void GenPrimordialObjectList(const std::string &outputBaseName);
+  const std::string ExtractFuncName(const std::string &str);
+
+  virtual Insn &BuildPhiInsn(RegOperand &defOpnd, Operand &listParam) = 0;
+  virtual PhiOperand &CreatePhiOperand(MemPool &mp,
+                                       MapleAllocator &mAllocator) = 0;
+
+  virtual CGFunc *CreateCGFunc(MIRModule &mod, MIRFunction &, BECommon &,
+                               MemPool &, StackMemPool &, MapleAllocator &,
+                               uint32) = 0;
+
+  bool IsExclusiveEH() const { return CGOptions::IsExclusiveEH(); }
+
+  virtual bool IsExclusiveFunc(MIRFunction &mirFunc) = 0;
+
+  /* NOTE: Consider making be_common a field of CG. */
+  virtual void GenerateObjectMaps(BECommon &beCommon) = 0;
+
+  /* Used for GCTIB pattern merging */
+  virtual std::string FindGCTIBPatternName(const std::string &name) const = 0;
+
+  bool GenerateVerboseAsm() const { return cgOption.GenerateVerboseAsm(); }
+
+  bool GenerateVerboseCG() const { return cgOption.GenerateVerboseCG(); }
+
+  bool DoPrologueEpilogue() const { return cgOption.DoPrologueEpilogue(); }
+
+  bool DoTailCall() const { return cgOption.DoTailCall(); }
+
+  bool DoCheckSOE() const { return cgOption.DoCheckSOE(); }
+
+  bool GenerateDebugFriendlyCode() const {
+    return cgOption.GenerateDebugFriendlyCode();
+  }
+
+  int32 GetOptimizeLevel() const { return cgOption.GetOptimizeLevel(); }
+
+  bool UseFastUnwind() const { return true; }
+
+  bool IsStackProtectorStrong() const {
+    return cgOption.IsStackProtectorStrong();
+  }
+
+  bool IsStackProtectorAll() const { return cgOption.IsStackProtectorAll(); }
+
+  bool NeedInsertInstrumentationFunction() const {
+    return cgOption.NeedInsertInstrumentationFunction();
+  }
+
+  void SetInstrumentationFunction(const std::string &name);
+  const MIRSymbol *GetInstrumentationFunction() const {
+    return instrumentationFunction;
+  }
+
+  bool InstrumentWithDebugTraceCall() const {
+    return cgOption.InstrumentWithDebugTraceCall();
+  }
+
+  bool InstrumentWithProfile() const {
+    return cgOption.InstrumentWithProfile();
+  }
+
+  bool DoPatchLongBranch() const { return cgOption.DoPatchLongBranch(); }
+
+  uint8 GetRematLevel() const { return CGOptions::GetRematLevel(); }
+
+  bool GenYieldPoint() const { return cgOption.GenYieldPoint(); }
+
+  bool GenLocalRC() const { return cgOption.GenLocalRC(); }
+
+  bool GenerateExceptionHandlingCode() const {
+    return cgOption.GenerateExceptionHandlingCode();
+  }
+
+  bool DoConstFold() const { return cgOption.DoConstFold(); }
+
+  void AddStackGuardvar();
+  void DefineDebugTraceFunctions();
+  MIRModule *GetMIRModule() { return mirModule; }
+
+  void SetEmitter(Emitter &emitter) { this->emitter = &emitter; }
+
+  Emitter *GetEmitter() const { return emitter; }
+
+  MIRModule *GetMIRModule() const { return mirModule; }
+
+  void SetTargetMachine(TargetMachine &targetMachine) {
+    this->targetMachine = &targetMachine;
+  }
+
+  TargetMachine *GetTargetMachine() const { return targetMachine; }
+
+  void IncreaseLabelOrderCnt() { labelOrderCnt++; }
+
+  LabelIDOrder GetLabelOrderCnt() const { return labelOrderCnt; }
+
+  const CGOptions &GetCGOptions() const { return cgOption; }
+
+  void UpdateCGOptions(const CGOptions &newOption) {
+    cgOption.SetOptionFlag(newOption.GetOptionFlag());
+  }
+
+  bool IsLibcore() const { return isLibcore; }
+
+  bool IsLmbc() const { return isLmbc; }
+
+  MIRSymbol *GetDebugTraceEnterFunction() { return dbgTraceEnter; }
+
+  const MIRSymbol *GetDebugTraceEnterFunction() const { return dbgTraceEnter; }
+
+  MIRSymbol *GetProfileFunction() { return dbgFuncProfile; }
+
+  const MIRSymbol *GetProfileFunction() const { return dbgFuncProfile; }
+
+  const MIRSymbol *GetDebugTraceExitFunction() const { return dbgTraceExit; }
+
+  /* Init SubTarget phase */
+  virtual LiveAnalysis *CreateLiveAnalysis(MemPool &mp, CGFunc &f) const {
+    return nullptr;
+  };
+  virtual ReachingDefinition *CreateReachingDefinition(MemPool &mp,
+                                                       CGFunc &f) const {
+    return nullptr;
+  };
+  virtual GenProEpilog *
+  CreateGenProEpilog(CGFunc &func, MemPool &mp,
+                     MemPool *tempMemPool = nullptr) const = 0;
+  virtual CGPeepHole *CreateCGPeepHole(MemPool &mp, CGFunc &f) const = 0;
+  virtual MoveRegArgs *CreateMoveRegArgs(MemPool &mp, CGFunc &f) const {
+    return nullptr;
+  };
+  virtual AlignAnalysis *CreateAlignAnalysis(MemPool &mp, CGFunc &f,
+                                             LoopAnalysis &loop) const {
+    return nullptr;
+  };
+  virtual MPISel *CreateMPIsel(MemPool &mp, MapleAllocator &allocator,
+                               CGFunc &f) const {
+    return nullptr;
+  }
+  virtual Standardize *CreateStandardize(MemPool &mp, CGFunc &f) const {
+    return nullptr;
+  }
+  virtual ValidBitOpt *CreateValidBitOpt(MemPool &mp, CGFunc &f,
+                                         CGSSAInfo &ssaInfo) const {
+    return nullptr;
+  }
+
+  /* Init SubTarget optimization */
+  virtual CGSSAInfo *CreateCGSSAInfo(MemPool &mp, CGFunc &f, DomAnalysis &da,
+                                     MemPool &tmp) const {
+    return nullptr;
+  };
+  virtual LiveIntervalAnalysis *CreateLLAnalysis(MemPool &mp, CGFunc &f) const {
+    return nullptr;
+  };
+  virtual PhiEliminate *CreatePhiElimintor(MemPool &mp, CGFunc &f,
+                                           CGSSAInfo &ssaInfo) const {
+    return nullptr;
+  };
+  virtual CGProp *CreateCGProp(MemPool &mp, CGFunc &f, CGSSAInfo &ssaInfo,
+                               LiveIntervalAnalysis &ll) const {
+    return nullptr;
+  };
+  virtual CGDce *CreateCGDce(MemPool &mp, CGFunc &f, CGSSAInfo &ssaInfo) const {
+    return nullptr;
+  };
+  virtual LocalSchedule *CreateLocalSchedule(MemPool &mp, CGFunc &f,
+                                             ControlDepAnalysis &cda,
+                                             DataDepAnalysis &dda) const {
+    return nullptr;
+  }
+  virtual LocalOpt *CreateLocalOpt(MemPool &mp, CGFunc &f,
+                                   ReachingDefinition &) const {
+    return nullptr;
+  };
+  virtual CFGOptimizer *CreateCFGOptimizer(MemPool &mp, CGFunc &f,
+                                           LoopAnalysis &loop) const {
+    return nullptr;
+  }
+
+  /* Object map generation helper */
+  std::vector<int64> GetReferenceOffsets64(const BECommon &beCommon,
+                                           MIRStructType &structType);
+
+  void SetGP(MIRSymbol *sym) { fileGP = sym; }
+  MIRSymbol *GetGP() const { return fileGP; }
+
+  static bool IsInFuncWrapLabels(MIRFunction *func) {
+    return funcWrapLabels.find(func) != funcWrapLabels.end();
+  }
+
+  static void SetFuncWrapLabels(MIRFunction *func,
+                                const std::pair<LabelIdx, LabelIdx> labels) {
+    if (!IsInFuncWrapLabels(func)) {
+      funcWrapLabels[func] = labels;
     }
+  }
 
-    virtual ~CG();
+  static std::map<MIRFunction *, std::pair<LabelIdx, LabelIdx>> &
+  GetFuncWrapLabels() {
+    return funcWrapLabels;
+  }
+  static void SetCurCGFunc(CGFunc &cgFunc) { currentCGFunction = &cgFunc; }
 
-    /* enroll all code generator phases for target machine */
-    virtual void EnrollTargetPhases(MaplePhaseManager *pm) const = 0;
+  static const CGFunc *GetCurCGFunc() { return currentCGFunction; }
 
-    void GenExtraTypeMetadata(const std::string &classListFileName, const std::string &outputBaseName);
-    void GenPrimordialObjectList(const std::string &outputBaseName);
-    const std::string ExtractFuncName(const std::string &str);
+  static CGFunc *GetCurCGFuncNoConst() { return currentCGFunction; }
 
-    virtual Insn &BuildPhiInsn(RegOperand &defOpnd, Operand &listParam) = 0;
-    virtual PhiOperand &CreatePhiOperand(MemPool &mp, MapleAllocator &mAllocator) = 0;
-
-    virtual CGFunc *CreateCGFunc(MIRModule &mod, MIRFunction &, BECommon &, MemPool &, StackMemPool &, MapleAllocator &,
-                                 uint32) = 0;
-
-    bool IsExclusiveEH() const
-    {
-        return CGOptions::IsExclusiveEH();
-    }
-
-    virtual bool IsExclusiveFunc(MIRFunction &mirFunc) = 0;
-
-    /* NOTE: Consider making be_common a field of CG. */
-    virtual void GenerateObjectMaps(BECommon &beCommon) = 0;
-
-    /* Used for GCTIB pattern merging */
-    virtual std::string FindGCTIBPatternName(const std::string &name) const = 0;
-
-    bool GenerateVerboseAsm() const
-    {
-        return cgOption.GenerateVerboseAsm();
-    }
-
-    bool GenerateVerboseCG() const
-    {
-        return cgOption.GenerateVerboseCG();
-    }
-
-    bool DoPrologueEpilogue() const
-    {
-        return cgOption.DoPrologueEpilogue();
-    }
-
-    bool DoTailCall() const
-    {
-        return cgOption.DoTailCall();
-    }
-
-    bool DoCheckSOE() const
-    {
-        return cgOption.DoCheckSOE();
-    }
-
-    bool GenerateDebugFriendlyCode() const
-    {
-        return cgOption.GenerateDebugFriendlyCode();
-    }
-
-    int32 GetOptimizeLevel() const
-    {
-        return cgOption.GetOptimizeLevel();
-    }
-
-    bool UseFastUnwind() const
-    {
-        return true;
-    }
-
-    bool IsStackProtectorStrong() const
-    {
-        return cgOption.IsStackProtectorStrong();
-    }
-
-    bool IsStackProtectorAll() const
-    {
-        return cgOption.IsStackProtectorAll();
-    }
-
-    bool NeedInsertInstrumentationFunction() const
-    {
-        return cgOption.NeedInsertInstrumentationFunction();
-    }
-
-    void SetInstrumentationFunction(const std::string &name);
-    const MIRSymbol *GetInstrumentationFunction() const
-    {
-        return instrumentationFunction;
-    }
-
-    bool InstrumentWithDebugTraceCall() const
-    {
-        return cgOption.InstrumentWithDebugTraceCall();
-    }
-
-    bool InstrumentWithProfile() const
-    {
-        return cgOption.InstrumentWithProfile();
-    }
-
-    bool DoPatchLongBranch() const
-    {
-        return cgOption.DoPatchLongBranch();
-    }
-
-    uint8 GetRematLevel() const
-    {
-        return CGOptions::GetRematLevel();
-    }
-
-    bool GenYieldPoint() const
-    {
-        return cgOption.GenYieldPoint();
-    }
-
-    bool GenLocalRC() const
-    {
-        return cgOption.GenLocalRC();
-    }
-
-    bool GenerateExceptionHandlingCode() const
-    {
-        return cgOption.GenerateExceptionHandlingCode();
-    }
-
-    bool DoConstFold() const
-    {
-        return cgOption.DoConstFold();
-    }
-
-    void AddStackGuardvar();
-    void DefineDebugTraceFunctions();
-    MIRModule *GetMIRModule()
-    {
-        return mirModule;
-    }
-
-    void SetEmitter(Emitter &emitter)
-    {
-        this->emitter = &emitter;
-    }
-
-    Emitter *GetEmitter() const
-    {
-        return emitter;
-    }
-
-    MIRModule *GetMIRModule() const
-    {
-        return mirModule;
-    }
-
-    void SetTargetMachine(TargetMachine &targetMachine)
-    {
-        this->targetMachine = &targetMachine;
-    }
-	
-    TargetMachine *GetTargetMachine() const
-    {
-        return targetMachine;
-    }
-	
-    void IncreaseLabelOrderCnt()
-    {
-        labelOrderCnt++;
-    }
-
-    LabelIDOrder GetLabelOrderCnt() const
-    {
-        return labelOrderCnt;
-    }
-
-    const CGOptions &GetCGOptions() const
-    {
-        return cgOption;
-    }
-
-    void UpdateCGOptions(const CGOptions &newOption)
-    {
-        cgOption.SetOptionFlag(newOption.GetOptionFlag());
-    }
-
-    bool IsLibcore() const
-    {
-        return isLibcore;
-    }
-
-    bool IsLmbc() const
-    {
-        return isLmbc;
-    }
-
-    MIRSymbol *GetDebugTraceEnterFunction()
-    {
-        return dbgTraceEnter;
-    }
-
-    const MIRSymbol *GetDebugTraceEnterFunction() const
-    {
-        return dbgTraceEnter;
-    }
-
-    MIRSymbol *GetProfileFunction()
-    {
-        return dbgFuncProfile;
-    }
-
-    const MIRSymbol *GetProfileFunction() const
-    {
-        return dbgFuncProfile;
-    }
-
-    const MIRSymbol *GetDebugTraceExitFunction() const
-    {
-        return dbgTraceExit;
-    }
-
-    /* Init SubTarget phase */
-    virtual LiveAnalysis *CreateLiveAnalysis(MemPool &mp, CGFunc &f) const
-    {
-        return nullptr;
-    };
-    virtual ReachingDefinition *CreateReachingDefinition(MemPool &mp, CGFunc &f) const
-    {
-        return nullptr;
-    };
-    virtual GenProEpilog *CreateGenProEpilog(CGFunc &func, MemPool &mp, MemPool *tempMemPool = nullptr) const = 0;
-    virtual CGPeepHole *CreateCGPeepHole(MemPool &mp, CGFunc &f) const = 0;
-    virtual MoveRegArgs *CreateMoveRegArgs(MemPool &mp, CGFunc &f) const
-    {
-        return nullptr;
-    };
-    virtual AlignAnalysis *CreateAlignAnalysis(MemPool &mp, CGFunc &f, LoopAnalysis &loop) const
-    {
-        return nullptr;
-    };
-    virtual MPISel *CreateMPIsel(MemPool &mp, MapleAllocator &allocator, CGFunc &f) const
-    {
-        return nullptr;
-    }
-    virtual Standardize *CreateStandardize(MemPool &mp, CGFunc &f) const
-    {
-        return nullptr;
-    }
-    virtual ValidBitOpt *CreateValidBitOpt(MemPool &mp, CGFunc &f, CGSSAInfo &ssaInfo) const
-    {
-        return nullptr;
-    }
-
-    /* Init SubTarget optimization */
-    virtual CGSSAInfo *CreateCGSSAInfo(MemPool &mp, CGFunc &f, DomAnalysis &da, MemPool &tmp) const
-    {
-        return nullptr;
-    };
-    virtual LiveIntervalAnalysis *CreateLLAnalysis(MemPool &mp, CGFunc &f) const
-    {
-        return nullptr;
-    };
-    virtual PhiEliminate *CreatePhiElimintor(MemPool &mp, CGFunc &f, CGSSAInfo &ssaInfo) const
-    {
-        return nullptr;
-    };
-    virtual CGProp *CreateCGProp(MemPool &mp, CGFunc &f, CGSSAInfo &ssaInfo, LiveIntervalAnalysis &ll) const
-    {
-        return nullptr;
-    };
-    virtual CGDce *CreateCGDce(MemPool &mp, CGFunc &f, CGSSAInfo &ssaInfo) const
-    {
-        return nullptr;
-    };
-    virtual LocalSchedule *CreateLocalSchedule(MemPool &mp, CGFunc &f, ControlDepAnalysis &cda,
-                                               DataDepAnalysis &dda) const
-    {
-        return nullptr;
-    }
-    virtual LocalOpt *CreateLocalOpt(MemPool &mp, CGFunc &f, ReachingDefinition &) const
-    {
-        return nullptr;
-    };
-    virtual CFGOptimizer *CreateCFGOptimizer(MemPool &mp, CGFunc &f, LoopAnalysis &loop) const
-    {
-        return nullptr;
-    }
-
-    /* Object map generation helper */
-    std::vector<int64> GetReferenceOffsets64(const BECommon &beCommon, MIRStructType &structType);
-
-    void SetGP(MIRSymbol *sym)
-    {
-        fileGP = sym;
-    }
-    MIRSymbol *GetGP() const
-    {
-        return fileGP;
-    }
-
-    static bool IsInFuncWrapLabels(MIRFunction *func)
-    {
-        return funcWrapLabels.find(func) != funcWrapLabels.end();
-    }
-
-    static void SetFuncWrapLabels(MIRFunction *func, const std::pair<LabelIdx, LabelIdx> labels)
-    {
-        if (!IsInFuncWrapLabels(func)) {
-            funcWrapLabels[func] = labels;
-        }
-    }
-
-    static std::map<MIRFunction *, std::pair<LabelIdx, LabelIdx>> &GetFuncWrapLabels()
-    {
-        return funcWrapLabels;
-    }
-    static void SetCurCGFunc(CGFunc &cgFunc)
-    {
-        currentCGFunction = &cgFunc;
-    }
-
-    static const CGFunc *GetCurCGFunc()
-    {
-        return currentCGFunction;
-    }
-
-    static CGFunc *GetCurCGFuncNoConst()
-    {
-        return currentCGFunction;
-    }
-
-    virtual const InsnDesc &GetTargetMd(MOperator mOp) const = 0;
-    virtual bool IsEffectiveCopy(Insn &insn) const = 0;
-    virtual bool IsTargetInsn(MOperator mOp) const = 0;
-    virtual bool IsClinitInsn(MOperator mOp) const = 0;
-    virtual bool IsPseudoInsn(MOperator mOp) const = 0;
-    virtual void DumpTargetOperand(Operand &opnd, const OpndDesc &opndDesc) const = 0;
+  virtual const InsnDesc &GetTargetMd(MOperator mOp) const = 0;
+  virtual bool IsEffectiveCopy(Insn &insn) const = 0;
+  virtual bool IsTargetInsn(MOperator mOp) const = 0;
+  virtual bool IsClinitInsn(MOperator mOp) const = 0;
+  virtual bool IsPseudoInsn(MOperator mOp) const = 0;
+  virtual void DumpTargetOperand(Operand &opnd,
+                                 const OpndDesc &opndDesc) const = 0;
 
 protected:
-    MemPool *memPool;
-    MapleAllocator allocator;
+  MemPool *memPool;
+  MapleAllocator allocator;
 
 private:
-    MIRModule *mirModule;
-    Emitter *emitter;
-    TargetMachine *targetMachine = nullptr;
-    LabelIDOrder labelOrderCnt;
-    static CGFunc *currentCGFunction; /* current cg function being compiled */
-    CGOptions cgOption;
-    MIRSymbol *instrumentationFunction;
-    MIRSymbol *dbgTraceEnter = nullptr;
-    MIRSymbol *dbgTraceExit = nullptr;
-    MIRSymbol *dbgFuncProfile = nullptr;
-    MIRSymbol *fileGP; /* for lmbc, one local %GP per file */
-    static std::map<MIRFunction *, std::pair<LabelIdx, LabelIdx>> funcWrapLabels;
-    bool isLibcore;
-    bool isLmbc;
+  MIRModule *mirModule;
+  Emitter *emitter;
+  TargetMachine *targetMachine = nullptr;
+  LabelIDOrder labelOrderCnt;
+  static CGFunc *currentCGFunction; /* current cg function being compiled */
+  CGOptions cgOption;
+  MIRSymbol *instrumentationFunction;
+  MIRSymbol *dbgTraceEnter = nullptr;
+  MIRSymbol *dbgTraceExit = nullptr;
+  MIRSymbol *dbgFuncProfile = nullptr;
+  MIRSymbol *fileGP; /* for lmbc, one local %GP per file */
+  static std::map<MIRFunction *, std::pair<LabelIdx, LabelIdx>> funcWrapLabels;
+  bool isLibcore;
+  bool isLmbc;
 }; /* class CG */
 } /* namespace maplebe */
 

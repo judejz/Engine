@@ -53,11 +53,7 @@ enum class NodeStatus : char {
     BUILDER_NODE_ON_MAINTREE = 2   // Indicates it is a BuilderNode and is attach to the mainTree;
 };
 
-enum class RootNodeType : int32_t {
-    PAGE_ETS_TAG = 0,
-    NAVDESTINATION_VIEW_ETS_TAG = 1,
-    WINDOW_SCENE_ETS_TAG = 2
-};
+enum class RootNodeType : int32_t { PAGE_ETS_TAG = 0, NAVDESTINATION_VIEW_ETS_TAG = 1, WINDOW_SCENE_ETS_TAG = 2 };
 
 class InspectorFilter;
 class PipelineContext;
@@ -159,8 +155,7 @@ public:
 
     void GenerateOneDepthVisibleFrame(std::list<RefPtr<FrameNode>>& visibleList);
     void GenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<FrameNode>>& visibleList);
-    void GenerateOneDepthVisibleFrameWithOffset(
-        std::list<RefPtr<FrameNode>>& visibleList, OffsetF& offset);
+    void GenerateOneDepthVisibleFrameWithOffset(std::list<RefPtr<FrameNode>>& visibleList, OffsetF& offset);
     void GenerateOneDepthAllFrame(std::list<RefPtr<FrameNode>>& visibleList);
 
     int32_t GetChildIndexById(int32_t id);
@@ -420,8 +415,8 @@ public:
         newChild->MountToParent(AceType::Claim(this), slot, false);
     }
     virtual void FastPreviewUpdateChildDone() {}
-    virtual RefPtr<UINode> GetFrameChildByIndex(uint32_t index, bool needBuild, bool isCache = false,
-        bool addToRenderTree = false);
+    virtual RefPtr<UINode> GetFrameChildByIndex(
+        uint32_t index, bool needBuild, bool isCache = false, bool addToRenderTree = false);
     virtual RefPtr<UINode> GetFrameChildByIndexWithoutExpanded(uint32_t index);
     // Get current frameNode index with or without expanded all LazyForEachNode;
     virtual int32_t GetFrameNodeIndex(const RefPtr<FrameNode>& node, bool isExpanded = true);
@@ -640,7 +635,7 @@ public:
     {
         rootNodeId_ = rootNodeId;
     }
-    
+
     virtual bool HasVirtualNodeAccessibilityProperty()
     {
         return false;
@@ -782,8 +777,7 @@ protected:
 
     virtual void OnGenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<FrameNode>>& visibleList);
 
-    virtual void OnGenerateOneDepthVisibleFrameWithOffset(
-        std::list<RefPtr<FrameNode>>& visibleList, OffsetF& offset);
+    virtual void OnGenerateOneDepthVisibleFrameWithOffset(std::list<RefPtr<FrameNode>>& visibleList, OffsetF& offset);
 
     virtual void OnGenerateOneDepthAllFrame(std::list<RefPtr<FrameNode>>& allList)
     {
@@ -821,8 +815,8 @@ protected:
     // update visible change signal to children
     void UpdateChildrenVisible(VisibleType preVisibility, VisibleType currentVisibility) const;
 
-    void CollectRemovedChildren(const std::list<RefPtr<UINode>>& children,
-        std::list<int32_t>& removedElmtId, bool isEntry);
+    void CollectRemovedChildren(
+        const std::list<RefPtr<UINode>>& children, std::list<int32_t>& removedElmtId, bool isEntry);
     void CollectRemovedChild(const RefPtr<UINode>& child, std::list<int32_t>& removedElmtId);
 
     bool needCallChildrenUpdate_ = true;
@@ -842,7 +836,7 @@ protected:
      * @param id the accessibilityId of child.
      */
     int32_t CalcAbsPosition(int32_t changeIdx, int64_t id) const;
-    
+
 private:
     void DoAddChild(std::list<RefPtr<UINode>>::iterator& it, const RefPtr<UINode>& child, bool silently = false,
         bool addDefaultTransition = false);

@@ -19,26 +19,24 @@
 namespace OHOS::ArkCompiler {
 namespace {
 const std::map<int32_t, std::string> ERR_MSG_MAP = {
-    { ERR_OK,                             "success" },
-    { ERR_AOT_COMPILER_PARAM_FAILED,      "aot compiler arguments error" },
-    { ERR_AOT_COMPILER_CONNECT_FAILED,    "connect failed" },
-    { ERR_AOT_COMPILER_CALL_FAILED,       "call failed" },
-    { ERR_AOT_COMPILER_SIGNATURE_FAILED,  "local code sign failed" },
-    { ERR_AOT_COMPILER_SIGNATURE_DISABLE, "local code sign disable" },
-    { ERR_OK_NO_AOT_FILE,                 "no aot file save" },
-    { ERR_AOT_COMPILER_STOP_FAILED,       "aot compiler stop error" }
-};
+    {ERR_OK, "success"},
+    {ERR_AOT_COMPILER_PARAM_FAILED, "aot compiler arguments error"},
+    {ERR_AOT_COMPILER_CONNECT_FAILED, "connect failed"},
+    {ERR_AOT_COMPILER_CALL_FAILED, "call failed"},
+    {ERR_AOT_COMPILER_SIGNATURE_FAILED, "local code sign failed"},
+    {ERR_AOT_COMPILER_SIGNATURE_DISABLE, "local code sign disable"},
+    {ERR_OK_NO_AOT_FILE, "no aot file save"},
+    {ERR_AOT_COMPILER_STOP_FAILED, "aot compiler stop error"}};
 } // namespace
 
-std::string AotCompilerErrorUtil::GetErrorMessage(int32_t errCode)
-{
-    std::string errMsg;
-    auto iter = ERR_MSG_MAP.find(errCode);
-    if (iter != ERR_MSG_MAP.end()) {
-        errMsg = iter->second;
-    } else {
-        errMsg = "invalid errCode";
-    }
-    return errMsg;
+std::string AotCompilerErrorUtil::GetErrorMessage(int32_t errCode) {
+  std::string errMsg;
+  auto iter = ERR_MSG_MAP.find(errCode);
+  if (iter != ERR_MSG_MAP.end()) {
+    errMsg = iter->second;
+  } else {
+    errMsg = "invalid errCode";
+  }
+  return errMsg;
 }
 } // namespace OHOS::ArkCompiler

@@ -15,30 +15,34 @@
 #ifndef MEDIA_PIPELINE_CODEC_CAPABILITY_ADAPTER_H
 #define MEDIA_PIPELINE_CODEC_CAPABILITY_ADAPTER_H
 
+#include "avcodec_list.h"
 #include "common/status.h"
 #include "osal/task/task.h"
-#include "avcodec_list.h"
 
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
 class CodecCapabilityAdapter {
 public:
-    explicit CodecCapabilityAdapter();
-    ~CodecCapabilityAdapter();
+  explicit CodecCapabilityAdapter();
+  ~CodecCapabilityAdapter();
 
-    void Init();
+  void Init();
 
-    Status GetAvailableEncoder(std::vector<MediaAVCodec::CapabilityData*> &encoderInfo);
-    Status IsWatermarkSupported(std::string &CodecMimeType, bool &isWatermarkSupported);
+  Status
+  GetAvailableEncoder(std::vector<MediaAVCodec::CapabilityData *> &encoderInfo);
+  Status IsWatermarkSupported(std::string &CodecMimeType,
+                              bool &isWatermarkSupported);
+
 private:
-    Status GetVideoEncoder(std::vector<MediaAVCodec::CapabilityData*> &encoderInfo);
+  Status
+  GetVideoEncoder(std::vector<MediaAVCodec::CapabilityData *> &encoderInfo);
 
-    Status GetAudioEncoder(std::vector<MediaAVCodec::CapabilityData*> &encoderInfo);
-    std::shared_ptr<MediaAVCodec::AVCodecList> codeclist_ {nullptr};
+  Status
+  GetAudioEncoder(std::vector<MediaAVCodec::CapabilityData *> &encoderInfo);
+  std::shared_ptr<MediaAVCodec::AVCodecList> codeclist_{nullptr};
 };
 } // namespace Pipeline
 } // namespace Media
 } // namespace OHOS
 #endif // MEDIA_PIPELINE_CODEC_CAPABILITY_Adapter_H
-

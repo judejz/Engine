@@ -23,11 +23,11 @@
 using namespace OHOS::NWeb;
 
 namespace OHOS {
-    bool AudioRendererAdapterFuzzTest(const uint8_t* data, size_t size)
-    {
-        if ((data == nullptr) || (size == 0)) {
-            return false;
-        }
+bool AudioRendererAdapterFuzzTest(const uint8_t* data, size_t size)
+{
+    if ((data == nullptr) || (size == 0)) {
+        return false;
+    }
     AudioRendererAdapterImpl audioRendererAdapterImpl;
     uint8_t buffer[100];
     size_t bufferSize = sizeof(buffer);
@@ -59,8 +59,8 @@ namespace OHOS {
     audioRendererAdapterImpl.GetAudioContentType(contentType);
     audioRendererAdapterImpl.GetAudioStreamUsage(streamUsage);
     return true;
-    }
 }
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

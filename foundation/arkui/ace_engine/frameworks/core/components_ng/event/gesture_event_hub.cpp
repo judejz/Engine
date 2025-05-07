@@ -19,13 +19,14 @@
 #include <list>
 #include <memory>
 #include <string>
+
 #include "drag_event.h"
 
+#include "base/image/image_source.h"
 #include "base/log/log_wrapper.h"
 #include "base/memory/ace_type.h"
 #include "base/subwindow/subwindow_manager.h"
 #include "base/utils/time_util.h"
-#include "base/image/image_source.h"
 #include "core/common/container.h"
 #include "core/common/interaction/interaction_data.h"
 #include "core/common/interaction/interaction_interface.h"
@@ -44,10 +45,10 @@
 #include "core/components_ng/gestures/recognizers/swipe_recognizer.h"
 #include "core/components_ng/manager/drag_drop/drag_drop_manager.h"
 #include "core/components_ng/manager/drag_drop/utils/drag_animation_helper.h"
-#include "core/components_ng/pattern/image/image_pattern.h"
-#include "core/components_ng/pattern/text_drag/text_drag_base.h"
-#include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
+#include "core/components_ng/pattern/image/image_pattern.h"
+#include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
+#include "core/components_ng/pattern/text_drag/text_drag_base.h"
 #include "core/gestures/gesture_info.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
@@ -204,8 +205,8 @@ void GestureEventHub::OnModifyDone()
     }
 }
 
-RefPtr<NGGestureRecognizer> GestureEventHub::PackInnerRecognizer(
-    const Offset& offset, std::list<RefPtr<NGGestureRecognizer>>& innerRecognizers, int32_t touchId,
+RefPtr<NGGestureRecognizer> GestureEventHub::PackInnerRecognizer(const Offset& offset,
+    std::list<RefPtr<NGGestureRecognizer>>& innerRecognizers, int32_t touchId,
     const RefPtr<TargetComponent>& targetComponent)
 {
     RefPtr<NGGestureRecognizer> current;
@@ -552,7 +553,7 @@ void GestureEventHub::StartDragTaskForWeb()
 {
     if (!isReceivedDragGestureInfo_) {
         TAG_LOGW(AceLogTag::ACE_WEB, "DragDrop StartDragTaskForWeb failed,"
-            "because not recv gesture info");
+                                     "because not recv gesture info");
         return;
     }
 
@@ -614,8 +615,7 @@ OffsetF GestureEventHub::GetPixelMapOffset(
     if (result.GetY() + size.Height() <= 0.0f) {
         result.SetY(1.0f - size.Height());
     }
-    TAG_LOGD(AceLogTag::ACE_DRAG, "Get pixelMap offset is %{public}f and %{public}f.",
-        result.GetX(), result.GetY());
+    TAG_LOGD(AceLogTag::ACE_DRAG, "Get pixelMap offset is %{public}f and %{public}f.", result.GetX(), result.GetY());
     return result;
 }
 
@@ -726,12 +726,12 @@ void GestureEventHub::HandleOnDragStart(const GestureEvent& info)
     auto pattern = frameNode->GetPattern();
     CHECK_NULL_VOID(pattern);
     if (!IsAllowedDrag(eventHub)) {
-        TAG_LOGI(AceLogTag::ACE_DRAG, "FrameNode is not allow drag, tag is %{public}s, id is %{public}s,"
+        TAG_LOGI(AceLogTag::ACE_DRAG,
+            "FrameNode is not allow drag, tag is %{public}s, id is %{public}s,"
             "draggable is %{public}d, drag start event is %{public}d,"
             "default support drag is %{public}d, user set is %{public}d.",
-            frameNode->GetTag().c_str(), frameNode->GetInspectorId()->c_str(),
-            frameNode->IsDraggable(), eventHub->HasOnDragStart(),
-            pattern->DefaultSupportDrag(), frameNode->IsUserSet());
+            frameNode->GetTag().c_str(), frameNode->GetInspectorId()->c_str(), frameNode->IsDraggable(),
+            eventHub->HasOnDragStart(), pattern->DefaultSupportDrag(), frameNode->IsUserSet());
         HandleNotallowDrag(info);
         return;
     }
@@ -763,8 +763,9 @@ void GestureEventHub::HandleOnDragStart(const GestureEvent& info)
 
     auto frameTag = frameNode->GetTag();
     auto hostPattern = frameNode->GetPattern<TextDragBase>();
-    if (hostPattern && GetTextDraggable() && (frameTag == V2::RICH_EDITOR_ETS_TAG || frameTag == V2::TEXT_ETS_TAG ||
-                        frameTag == V2::TEXTINPUT_ETS_TAG || frameTag == V2::SEARCH_Field_ETS_TAG)) {
+    if (hostPattern && GetTextDraggable() &&
+        (frameTag == V2::RICH_EDITOR_ETS_TAG || frameTag == V2::TEXT_ETS_TAG || frameTag == V2::TEXTINPUT_ETS_TAG ||
+            frameTag == V2::SEARCH_Field_ETS_TAG)) {
         frameNodeOffset_ = hostPattern->GetDragUpperLeftCoordinates();
         frameNodeSize_ = SizeF(0.0f, 0.0f);
     } else {
@@ -775,8 +776,8 @@ void GestureEventHub::HandleOnDragStart(const GestureEvent& info)
             frameNodeSize_ = SizeF(0.0f, 0.0f);
         }
         auto rectCenter = frameNode->GetPaintRectCenter();
-        frameNodeOffset_ = OffsetF(rectCenter.GetX() - frameNodeSize_.Width() / 2.0f,
-            rectCenter.GetY() - frameNodeSize_.Height() / 2.0f);
+        frameNodeOffset_ = OffsetF(
+            rectCenter.GetX() - frameNodeSize_.Width() / 2.0f, rectCenter.GetY() - frameNodeSize_.Height() / 2.0f);
 #ifdef WEB_SUPPORTED
         if (frameTag == V2::WEB_ETS_TAG) {
             auto webPattern = frameNode->GetPattern<WebPattern>();
@@ -952,8 +953,8 @@ void GestureEventHub::OnDragStart(const GestureEvent& info, const RefPtr<Pipelin
     auto windowScale = dragDropManager->GetWindowScale();
     float scale = windowScale * defaultPixelMapScale;
     auto focusHub = frameNode->GetFocusHub();
-    bool hasContextMenu = focusHub == nullptr
-                              ? false : focusHub->FindContextMenuOnKeyEvent(OnKeyEventType::CONTEXT_MENU);
+    bool hasContextMenu =
+        focusHub == nullptr ? false : focusHub->FindContextMenuOnKeyEvent(OnKeyEventType::CONTEXT_MENU);
     bool isBindMenuPreview = GetPreviewMode() != MenuPreviewMode::NONE;
     if (IsNeedSwitchToSubWindow() || isMenuShow) {
         imageNode = overlayManager->GetPixelMapContentNode();
@@ -1087,8 +1088,8 @@ void GestureEventHub::OnDragStart(const GestureEvent& info, const RefPtr<Pipelin
     }
     if (isSwitchToSubWindow && subWindowOverlayManager) {
         std::vector<GatherNodeChildInfo> gatherNodeChildrenInfo;
-        auto gatherNode = DragEventActuator::GetOrCreateGatherNode(overlayManager,
-            dragEventActuator_, gatherNodeChildrenInfo);
+        auto gatherNode =
+            DragEventActuator::GetOrCreateGatherNode(overlayManager, dragEventActuator_, gatherNodeChildrenInfo);
         DragEventActuator::MountGatherNode(subWindowOverlayManager, frameNode, gatherNode, gatherNodeChildrenInfo);
         DragEventActuator::UpdatePreviewPositionAndScale(
             imageNode, imageNode->GetOffsetInSubwindow(window->GetRect().GetOffset()));
@@ -1101,7 +1102,7 @@ void GestureEventHub::OnDragStart(const GestureEvent& info, const RefPtr<Pipelin
         DragAnimationHelper::ShowBadgeAnimation(textNode);
         dragDropManager->DoDragStartAnimation(subWindowOverlayManager, info, isMenuShow);
         if (hasContextMenu) {
-            //response: 0.347, dampingRatio: 0.99, blendDuration: 0.0
+            // response: 0.347, dampingRatio: 0.99, blendDuration: 0.0
             const RefPtr<Curve> curve = AceType::MakeRefPtr<ResponsiveSpringMotion>(0.347f, 0.99f, 0.0f);
             AnimationOption option;
             option.SetCurve(curve);
@@ -1139,9 +1140,8 @@ void GestureEventHub::OnDragStart(const GestureEvent& info, const RefPtr<Pipelin
         }
     } else if (info.GetInputEventType() == InputEventType::MOUSE_BUTTON) {
         if (!dragDropManager->IsNeedDisplayInSubwindow() && !isMenuShow) {
-            pipeline->AddDragWindowVisibleTask([]() {
-                InteractionInterface::GetInstance()->SetDragWindowVisible(true);
-            });
+            pipeline->AddDragWindowVisibleTask(
+                []() { InteractionInterface::GetInstance()->SetDragWindowVisible(true); });
         }
         dragDropManager->SetIsDragWindowShow(true);
     }
@@ -1155,8 +1155,8 @@ void GestureEventHub::OnDragStart(const GestureEvent& info, const RefPtr<Pipelin
     }
 }
 
-void GestureEventHub::UpdateExtraInfo(const RefPtr<FrameNode>& frameNode,
-    std::unique_ptr<JsonValue>& arkExtraInfoJson, float scale)
+void GestureEventHub::UpdateExtraInfo(
+    const RefPtr<FrameNode>& frameNode, std::unique_ptr<JsonValue>& arkExtraInfoJson, float scale)
 {
     double opacity = frameNode->GetDragPreviewOption().options.opacity;
     auto optionInfo = frameNode->GetDragPreviewOption().options;
@@ -1674,16 +1674,15 @@ void GestureEventHub::CopyEvent(const RefPtr<GestureEventHub>& gestureEventHub)
             RemoveClickEvent(showMenu_);
         }
         auto originalGetGestureEventFunc = originalShowMenu->GetGestureEventFunc();
-        showMenu_= MakeRefPtr<ClickEvent>(std::move(originalGetGestureEventFunc));
+        showMenu_ = MakeRefPtr<ClickEvent>(std::move(originalGetGestureEventFunc));
         AddClickEvent(showMenu_);
     }
 }
 
 bool GestureEventHub::IsTextCategoryComponent(const std::string& frameTag)
 {
-    return frameTag == V2::TEXTAREA_ETS_TAG || frameTag == V2::TEXT_ETS_TAG ||
-           frameTag == V2::TEXTINPUT_ETS_TAG || frameTag == V2::SEARCH_Field_ETS_TAG ||
-           frameTag == V2::RICH_EDITOR_ETS_TAG;
+    return frameTag == V2::TEXTAREA_ETS_TAG || frameTag == V2::TEXT_ETS_TAG || frameTag == V2::TEXTINPUT_ETS_TAG ||
+           frameTag == V2::SEARCH_Field_ETS_TAG || frameTag == V2::RICH_EDITOR_ETS_TAG;
 }
 
 void GestureEventHub::SetDragForbiddenForcely(bool isDragForbidden)
@@ -1718,8 +1717,10 @@ DragDropInfo GestureEventHub::GetDragDropInfo(const GestureEvent& info, const Re
 
     auto frameTag = frameNode->GetTag();
     if (GetTextDraggable() && IsTextCategoryComponent(frameTag)) {
-        TAG_LOGD(AceLogTag::ACE_DRAG, "Get drag drop info, pixelmap and customNode are set to null "
-            "when frameTag is %{public}s", frameTag.c_str());
+        TAG_LOGD(AceLogTag::ACE_DRAG,
+            "Get drag drop info, pixelmap and customNode are set to null "
+            "when frameTag is %{public}s",
+            frameTag.c_str());
         dragDropInfo.pixelMap = nullptr;
         dragDropInfo.customNode = nullptr;
     } else {
@@ -1728,8 +1729,8 @@ DragDropInfo GestureEventHub::GetDragDropInfo(const GestureEvent& info, const Re
     return dragDropInfo;
 }
 
-RefPtr<UnifiedData> GestureEventHub::GetUnifiedData(const std::string& frameTag, DragDropInfo& dragDropInfo,
-    const RefPtr<OHOS::Ace::DragEvent>& dragEvent)
+RefPtr<UnifiedData> GestureEventHub::GetUnifiedData(
+    const std::string& frameTag, DragDropInfo& dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& dragEvent)
 {
     auto eventHub = eventHub_.Upgrade();
     CHECK_NULL_RETURN(eventHub, nullptr);
@@ -2014,9 +2015,9 @@ void GestureEventHub::StartDragForCustomBuilder(const GestureEvent& info, const 
         return;
     }
     TAG_LOGI(AceLogTag::ACE_DRAG, "Snapshot createSync failed, get thumbnail by async.");
-    auto callback = [id = Container::CurrentId(), pipeline, info, gestureEventHubPtr = AceType::Claim(this),
-                        frameNode, dragDropInfo, event](
-                        std::shared_ptr<Media::PixelMap> pixelMap, int32_t arg, std::function<void()>) mutable {
+    auto callback = [id = Container::CurrentId(), pipeline, info, gestureEventHubPtr = AceType::Claim(this), frameNode,
+                        dragDropInfo,
+                        event](std::shared_ptr<Media::PixelMap> pixelMap, int32_t arg, std::function<void()>) mutable {
         ContainerScope scope(id);
         TAG_LOGI(AceLogTag::ACE_DRAG, "Get thumbnail callback executed.");
         if (pixelMap != nullptr) {

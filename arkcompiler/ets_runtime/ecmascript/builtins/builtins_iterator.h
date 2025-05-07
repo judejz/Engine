@@ -22,17 +22,18 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsIterator : public base::BuiltinsBase {
 public:
-    static JSTaggedValue IteratorConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue IteratorConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue Throw(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Throw(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue Return(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Return(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue ReturnInternal(JSThread *thread, JSHandle<JSTaggedValue> thisValue);
+  static JSTaggedValue ReturnInternal(JSThread *thread,
+                                      JSHandle<JSTaggedValue> thisValue);
 
-    static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_ITERATOR_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_ITERATOR_H

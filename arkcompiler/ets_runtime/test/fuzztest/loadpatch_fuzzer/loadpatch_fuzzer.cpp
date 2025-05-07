@@ -22,26 +22,24 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void LoadPatchFuzzTest([[maybe_unused]]const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        std::string baseFileName = "index.abc";
-        std::string patchFileName = "index.abc";
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        JSNApi::LoadPatch(vm, patchFileName, baseFileName);
-        JSNApi::DestroyJSVM(vm);
-    }
+void LoadPatchFuzzTest([[maybe_unused]] const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  std::string baseFileName = "index.abc";
+  std::string patchFileName = "index.abc";
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  JSNApi::LoadPatch(vm, patchFileName, baseFileName);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::LoadPatchFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::LoadPatchFuzzTest(data, size);
+  return 0;
 }

@@ -13,20 +13,19 @@
  * limitations under the License.
  */
 
-
 #ifndef MOCK_NATIVE_INCLUDE_MESSAGE_PARCEL_H
 #define MOCK_NATIVE_INCLUDE_MESSAGE_PARCEL_H
-#include <string>
 #include "parcel.h"
+#include <string>
 
 namespace OHOS {
 class IRemoteObject;
 class MessageParcel : public Parcel {
 public:
-    MessageParcel();
-    ~MessageParcel();
-    bool WriteFileDescriptor(int fd);
-    int  ReadFileDescriptor();
+  MessageParcel();
+  ~MessageParcel();
+  bool WriteFileDescriptor(int fd);
+  int ReadFileDescriptor();
 };
 } // namespace OHOS
 #endif // MOCK_NATIVE_INCLUDE_MESSAGE_PARCEL_H

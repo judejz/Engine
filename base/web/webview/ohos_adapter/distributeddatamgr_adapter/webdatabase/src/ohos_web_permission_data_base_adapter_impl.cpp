@@ -34,13 +34,12 @@ const std::string GEOLOCATION_TABLE_NAME = "geolocation";
 const std::string PERMISSION_ORIGIN_COL = "origin";
 const std::string PERMISSION_RESULT_COL = "result";
 
-const std::string CREATE_TABLE = "CREATE TABLE " + GEOLOCATION_TABLE_NAME
-    + " (" + ID_COL + " INTEGER PRIMARY KEY, "
-    + PERMISSION_ORIGIN_COL + " TEXT, " + PERMISSION_RESULT_COL + " INTEGER, "
-    + " UNIQUE (" + PERMISSION_ORIGIN_COL + ") ON CONFLICT REPLACE);";
+const std::string CREATE_TABLE = "CREATE TABLE " + GEOLOCATION_TABLE_NAME + " (" + ID_COL + " INTEGER PRIMARY KEY, " +
+                                 PERMISSION_ORIGIN_COL + " TEXT, " + PERMISSION_RESULT_COL + " INTEGER, " +
+                                 " UNIQUE (" + PERMISSION_ORIGIN_COL + ") ON CONFLICT REPLACE);";
 
 const std::string WEB_PATH = "/web";
-}
+} // namespace
 
 int32_t PermissionDataBaseRdbOpenCallBack::OnCreate(OHOS::NativeRdb::RdbStore& store)
 {
@@ -48,8 +47,8 @@ int32_t PermissionDataBaseRdbOpenCallBack::OnCreate(OHOS::NativeRdb::RdbStore& s
     return store.ExecuteSql(CREATE_TABLE);
 }
 
-int32_t PermissionDataBaseRdbOpenCallBack::OnUpgrade(OHOS::NativeRdb::RdbStore& rdbStore,
-    int32_t currentVersion, int32_t targetVersion)
+int32_t PermissionDataBaseRdbOpenCallBack::OnUpgrade(
+    OHOS::NativeRdb::RdbStore& rdbStore, int32_t currentVersion, int32_t targetVersion)
 {
     WVLOG_I("web permission database upgrade");
     return OHOS::NativeRdb::E_OK;
@@ -135,8 +134,8 @@ bool OhosWebPermissionDataBaseAdapterImpl::ExistPermissionByOrigin(
     return true;
 }
 
-bool OhosWebPermissionDataBaseAdapterImpl::GetPermissionResultByOrigin(const std::string& origin,
-    const WebPermissionType& key, bool& result)
+bool OhosWebPermissionDataBaseAdapterImpl::GetPermissionResultByOrigin(
+    const std::string& origin, const WebPermissionType& key, bool& result)
 {
     WVLOG_I("web permission database get permissions origin=%{public}s info", origin.c_str());
     if (rdbStore_ == nullptr || origin.empty()) {
@@ -164,8 +163,8 @@ bool OhosWebPermissionDataBaseAdapterImpl::GetPermissionResultByOrigin(const std
     return true;
 }
 
-void OhosWebPermissionDataBaseAdapterImpl::SetPermissionByOrigin(const std::string& origin,
-    const WebPermissionType& key, bool result)
+void OhosWebPermissionDataBaseAdapterImpl::SetPermissionByOrigin(
+    const std::string& origin, const WebPermissionType& key, bool result)
 {
     WVLOG_I("web permission database set info origin:%{public}s key:%{public}d", origin.c_str(), key);
     if (rdbStore_ == nullptr || origin.empty()) {
@@ -185,8 +184,8 @@ void OhosWebPermissionDataBaseAdapterImpl::SetPermissionByOrigin(const std::stri
     WVLOG_I("web permission database set info end, errCode=%{public}d", errCode);
 }
 
-void OhosWebPermissionDataBaseAdapterImpl::ClearPermissionByOrigin(const std::string& origin,
-    const WebPermissionType& key)
+void OhosWebPermissionDataBaseAdapterImpl::ClearPermissionByOrigin(
+    const std::string& origin, const WebPermissionType& key)
 {
     if (rdbStore_ == nullptr || origin.empty()) {
         return;
@@ -220,8 +219,8 @@ void OhosWebPermissionDataBaseAdapterImpl::ClearAllPermission(const WebPermissio
     WVLOG_I("web permission database clear all info: ret=%{public}d, deletedRows=%{public}d", ret, deletedRows);
 }
 
-void OhosWebPermissionDataBaseAdapterImpl::GetOriginsByPermission(const WebPermissionType& key,
-    std::vector<std::string>& origins)
+void OhosWebPermissionDataBaseAdapterImpl::GetOriginsByPermission(
+    const WebPermissionType& key, std::vector<std::string>& origins)
 {
     if (rdbStore_ == nullptr) {
         return;

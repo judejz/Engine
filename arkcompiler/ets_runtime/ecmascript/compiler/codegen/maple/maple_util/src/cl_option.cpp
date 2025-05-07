@@ -20,19 +20,19 @@
 
 using namespace maplecl;
 
-void OptionInterface::FinalizeInitialization(const std::vector<std::string> &optnames, const std::string &descr,
-                                             const std::vector<OptionCategoryRefWrp> &optionCategories)
-{
-    optDescription = descr;
-    auto &cl = CommandLine::GetCommandLine();
+void OptionInterface::FinalizeInitialization(
+    const std::vector<std::string> &optnames, const std::string &descr,
+    const std::vector<OptionCategoryRefWrp> &optionCategories) {
+  optDescription = descr;
+  auto &cl = CommandLine::GetCommandLine();
 
-    std::copy(optnames.begin(), optnames.end(), std::back_inserter(names));
+  std::copy(optnames.begin(), optnames.end(), std::back_inserter(names));
 
-    if (optionCategories.empty()) {
-        cl.Register(optnames, *this, cl.defaultCategory);
-    } else {
-        for (auto &cat : optionCategories) {
-            cl.Register(optnames, *this, cat.get());
-        }
+  if (optionCategories.empty()) {
+    cl.Register(optnames, *this, cl.defaultCategory);
+  } else {
+    for (auto &cat : optionCategories) {
+      cl.Register(optnames, *this, cat.get());
     }
+  }
 }

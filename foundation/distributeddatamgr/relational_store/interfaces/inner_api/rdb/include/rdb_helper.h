@@ -28,37 +28,38 @@ namespace OHOS {
 namespace NativeRdb {
 class API_EXPORT RdbHelper final {
 public:
-    /**
-     * @brief Obtains an RDB store.
-     *
-     * You can set parameters of the RDB store as required. In general, this method is recommended
-     * to obtain a rdb store. BundleName is mandatory and must be the same for different RDB stores
-     * of the same application.
-     *
-     * @param config Indicates the {@link RdbStoreConfig} configuration of the database related to this RDB store.
-     * @param version Indicates the database version for upgrade or downgrade.
-     * @param openCallback version the database version for upgrade or downgrade.
-     * @param errCode Indicates the {@link RdbOpenCallback} callback of the store.
-     *
-     * @return Returns the RDB store {@link RdbStore}.
-     */
-    API_EXPORT static std::shared_ptr<RdbStore> GetRdbStore(
-        const RdbStoreConfig &config, int version, RdbOpenCallback &openCallback, int &errCode);
+  /**
+   * @brief Obtains an RDB store.
+   *
+   * You can set parameters of the RDB store as required. In general, this
+   * method is recommended to obtain a rdb store. BundleName is mandatory and
+   * must be the same for different RDB stores of the same application.
+   *
+   * @param config Indicates the {@link RdbStoreConfig} configuration of the
+   * database related to this RDB store.
+   * @param version Indicates the database version for upgrade or downgrade.
+   * @param openCallback version the database version for upgrade or downgrade.
+   * @param errCode Indicates the {@link RdbOpenCallback} callback of the store.
+   *
+   * @return Returns the RDB store {@link RdbStore}.
+   */
+  API_EXPORT static std::shared_ptr<RdbStore>
+  GetRdbStore(const RdbStoreConfig &config, int version,
+              RdbOpenCallback &openCallback, int &errCode);
 
-    /**
-     * @brief Deletes the database with a specified name.
-     *
-     * @param path Indicates the database path.
-     */
-    API_EXPORT static int DeleteRdbStore(const std::string &path);
+  /**
+   * @brief Deletes the database with a specified name.
+   *
+   * @param path Indicates the database path.
+   */
+  API_EXPORT static int DeleteRdbStore(const std::string &path);
 
-    API_EXPORT static int DeleteRdbStore(const RdbStoreConfig &config);
+  API_EXPORT static int DeleteRdbStore(const RdbStoreConfig &config);
 
-    /**
-     * @brief Clear Cache.
-     */
-    API_EXPORT static void ClearCache();
-
+  /**
+   * @brief Clear Cache.
+   */
+  API_EXPORT static void ClearCache();
 };
 } // namespace NativeRdb
 } // namespace OHOS

@@ -16,41 +16,44 @@
 #ifndef KVSTORE_SYNC_CALLBACK_H
 #define KVSTORE_SYNC_CALLBACK_H
 
-#include <map>
 #include "types.h"
+#include <map>
 
 namespace OHOS {
 namespace DistributedKv {
 // client implement this class to watch kvstore change.
 class KvStoreSyncCallback {
 public:
-    /**
-     * @brief Constructor.
-     */
-    API_EXPORT KvStoreSyncCallback() = default;
+  /**
+   * @brief Constructor.
+   */
+  API_EXPORT KvStoreSyncCallback() = default;
 
-    /**
-     * @brief Destructor.
-     */
-    API_EXPORT virtual ~KvStoreSyncCallback()  {}
+  /**
+   * @brief Destructor.
+   */
+  API_EXPORT virtual ~KvStoreSyncCallback() {}
 
-    /**
-     * @brief This virtual function will be called on sync callback.
-     *
-     * client should override this function to receive sync results.
-     *
-     * @param results sync results for devices set in sync function.
-    */
-    API_EXPORT virtual void SyncCompleted(const std::map<std::string, Status> &results) = 0;
+  /**
+   * @brief This virtual function will be called on sync callback.
+   *
+   * client should override this function to receive sync results.
+   *
+   * @param results sync results for devices set in sync function.
+   */
+  API_EXPORT virtual void
+  SyncCompleted(const std::map<std::string, Status> &results) = 0;
 
-    /**
-     * @brief This virtual function will be called on sync callback.
-     *
-     * @param results sync results for devices set in sync function.
-     * @param sequenceId sequence Id of current synchronization.
-    */
-    API_EXPORT virtual void SyncCompleted(const std::map<std::string, Status> &results, uint64_t sequenceId) {}
+  /**
+   * @brief This virtual function will be called on sync callback.
+   *
+   * @param results sync results for devices set in sync function.
+   * @param sequenceId sequence Id of current synchronization.
+   */
+  API_EXPORT virtual void
+  SyncCompleted(const std::map<std::string, Status> &results,
+                uint64_t sequenceId) {}
 };
-}  // namespace DistributedKv
-}  // namespace OHOS
-#endif  // KVSTORE_SYNC_CALLBACK_H
+} // namespace DistributedKv
+} // namespace OHOS
+#endif // KVSTORE_SYNC_CALLBACK_H

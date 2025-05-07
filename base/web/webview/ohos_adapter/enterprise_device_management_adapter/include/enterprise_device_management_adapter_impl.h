@@ -16,25 +16,25 @@
 #ifndef ENTERPRISE_DEVICE_MANAGEMENT_ADAPTER_IMPL_H
 #define ENTERPRISE_DEVICE_MANAGEMENT_ADAPTER_IMPL_H
 
-#include "enterprise_device_management_adapter.h"
-
 #include "common_event_manager.h"
+#include "common_event_subscriber.h"
 #include "common_event_support.h"
+#include "enterprise_device_management_adapter.h"
 #include "matching_skills.h"
 #include "want.h"
-#include "common_event_subscriber.h"
 
 namespace OHOS::NWeb {
 
 #if defined(NWEB_ENTERPRISE_DEVICE_MANAGER_ENABLE)
 class NWebEdmEventSubscriber : public EventFwk::CommonEventSubscriber {
 public:
-    NWebEdmEventSubscriber(EventFwk::CommonEventSubscribeInfo& in,
-                           std::shared_ptr<EdmPolicyChangedEventCallbackAdapter> cb);
+    NWebEdmEventSubscriber(
+        EventFwk::CommonEventSubscribeInfo& in, std::shared_ptr<EdmPolicyChangedEventCallbackAdapter> cb);
 
     ~NWebEdmEventSubscriber() override = default;
 
     void OnReceiveEvent(const EventFwk::CommonEventData& data) override;
+
 private:
     std::shared_ptr<EdmPolicyChangedEventCallbackAdapter> eventCallback_;
 };
@@ -76,6 +76,6 @@ private:
     std::shared_ptr<EventFwk::CommonEventSubscriber> commonEventSubscriber_ = nullptr;
 };
 
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb
 
-#endif  // ENTERPRISE_DEVICE_MANAGEMENT_ADAPTER_IMPL_H
+#endif // ENTERPRISE_DEVICE_MANAGEMENT_ADAPTER_IMPL_H

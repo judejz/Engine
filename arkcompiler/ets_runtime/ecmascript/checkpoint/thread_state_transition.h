@@ -20,133 +20,129 @@
 
 namespace panda::ecmascript {
 
-template<typename T, ThreadState newState>
+template <typename T, ThreadState newState>
 class ThreadStateTransitionScope final {
-    static_assert(std::is_base_of_v<JSThread, T>);
-    static_assert(!std::is_same_v<JitThread, T>);
-public:
-    explicit ThreadStateTransitionScope(T* self)
-        : self_(self)
-        {
-            ASSERT(self_ != nullptr);
-            oldState_ = self_->GetState();
-            if constexpr (std::is_same_v<DaemonThread, T>) {
-                if (oldState_ != newState) {
-                    ASSERT(hasSwitchState_ == false);
-                    hasSwitchState_ = true;
-                    if constexpr (newState == ThreadState::RUNNING) {
-                        self_->TransferDaemonThreadToRunning();
-                    } else {
-                        self_->UpdateState(newState);
-                    }
-                }
-            } else {
-#if ECMASCRIPT_ENABLE_SCOPE_LOCK_STAT
-                auto vm = self_->GetEcmaVM();
-                bool isCollectingStats = vm->IsCollectingScopeLockStats();
-                if (isCollectingStats) {
-                    vm->IncreaseEnterThreadManagedScopeCount();
-                }
-#endif
-                if (oldState_ != newState) {
-#if ECMASCRIPT_ENABLE_SCOPE_LOCK_STAT
-                    if (isCollectingStats) {
-                        vm->IncreaseUpdateThreadStateTransCount();
-                    }
-#endif
-                    ASSERT(hasSwitchState_ == false);
-                    hasSwitchState_ = true;
-                    self_->UpdateState(newState);
-                }
-            }
-        }
+  static_assert(std::is_base_of_v<JSThread, T>);
+  static_assert(!std::is_same_v<JitThread, T>);
 
-    ~ThreadStateTransitionScope()
-    {
-        if (hasSwitchState_) {
-            if constexpr (std::is_same_v<DaemonThread, T>) {
-                if (oldState_ == ThreadState::RUNNING) {
-                    self_->TransferDaemonThreadToRunning();
-                } else {
-                    self_->UpdateState(oldState_);
-                }
-            } else {
-                self_->UpdateState(oldState_);
-            }
+public:
+  explicit ThreadStateTransitionScope(T *self) : self_(self) {
+    ASSERT(self_ != nullptr);
+    oldState_ = self_->GetState();
+    if constexpr (std::is_same_v<DaemonThread, T>) {
+      if (oldState_ != newState) {
+        ASSERT(hasSwitchState_ == false);
+        hasSwitchState_ = true;
+        if constexpr (newState == ThreadState::RUNNING) {
+          self_->TransferDaemonThreadToRunning();
+        } else {
+          self_->UpdateState(newState);
         }
+      }
+    } else {
+#if ECMASCRIPT_ENABLE_SCOPE_LOCK_STAT
+      auto vm = self_->GetEcmaVM();
+      bool isCollectingStats = vm->IsCollectingScopeLockStats();
+      if (isCollectingStats) {
+        vm->IncreaseEnterThreadManagedScopeCount();
+      }
+#endif
+      if (oldState_ != newState) {
+#if ECMASCRIPT_ENABLE_SCOPE_LOCK_STAT
+        if (isCollectingStats) {
+          vm->IncreaseUpdateThreadStateTransCount();
+        }
+#endif
+        ASSERT(hasSwitchState_ == false);
+        hasSwitchState_ = true;
+        self_->UpdateState(newState);
+      }
     }
+  }
+
+  ~ThreadStateTransitionScope() {
+    if (hasSwitchState_) {
+      if constexpr (std::is_same_v<DaemonThread, T>) {
+        if (oldState_ == ThreadState::RUNNING) {
+          self_->TransferDaemonThreadToRunning();
+        } else {
+          self_->UpdateState(oldState_);
+        }
+      } else {
+        self_->UpdateState(oldState_);
+      }
+    }
+  }
 
 private:
-    T* self_;
-    ThreadState oldState_;
-    bool hasSwitchState_ {false};
-    NO_COPY_SEMANTIC(ThreadStateTransitionScope);
+  T *self_;
+  ThreadState oldState_;
+  bool hasSwitchState_{false};
+  NO_COPY_SEMANTIC(ThreadStateTransitionScope);
 };
 
 class ThreadSuspensionScope final {
 public:
-    explicit ThreadSuspensionScope(JSThread* self) : scope_(self)
-    {
-        ASSERT(self->GetState() == ThreadState::IS_SUSPENDED);
-    }
+  explicit ThreadSuspensionScope(JSThread *self) : scope_(self) {
+    ASSERT(self->GetState() == ThreadState::IS_SUSPENDED);
+  }
 
-    ~ThreadSuspensionScope() = default;
+  ~ThreadSuspensionScope() = default;
 
 private:
-    ThreadStateTransitionScope<JSThread, ThreadState::IS_SUSPENDED> scope_;
-    NO_COPY_SEMANTIC(ThreadSuspensionScope);
+  ThreadStateTransitionScope<JSThread, ThreadState::IS_SUSPENDED> scope_;
+  NO_COPY_SEMANTIC(ThreadSuspensionScope);
 };
 
 class ThreadNativeScope final {
 public:
-    explicit ThreadNativeScope(JSThread* self) : scope_(self)
-    {
-        ASSERT(self->GetState() == ThreadState::NATIVE);
-    }
+  explicit ThreadNativeScope(JSThread *self) : scope_(self) {
+    ASSERT(self->GetState() == ThreadState::NATIVE);
+  }
 
-    ~ThreadNativeScope() = default;
+  ~ThreadNativeScope() = default;
 
 private:
-    ThreadStateTransitionScope<JSThread, ThreadState::NATIVE> scope_;
-    NO_COPY_SEMANTIC(ThreadNativeScope);
+  ThreadStateTransitionScope<JSThread, ThreadState::NATIVE> scope_;
+  NO_COPY_SEMANTIC(ThreadNativeScope);
 };
 
-template<typename T>
-class ThreadManagedScope final {
-    static_assert(std::is_base_of_v<JSThread, T>);
-    static_assert(!std::is_same_v<JitThread, T>);
+template <typename T> class ThreadManagedScope final {
+  static_assert(std::is_base_of_v<JSThread, T>);
+  static_assert(!std::is_same_v<JitThread, T>);
+
 public:
-    explicit ThreadManagedScope(T* self) : scope_(self) {}
+  explicit ThreadManagedScope(T *self) : scope_(self) {}
 
-    ~ThreadManagedScope() = default;
+  ~ThreadManagedScope() = default;
 
 private:
-    ThreadStateTransitionScope<T, ThreadState::RUNNING> scope_;
-    NO_COPY_SEMANTIC(ThreadManagedScope);
+  ThreadStateTransitionScope<T, ThreadState::RUNNING> scope_;
+  NO_COPY_SEMANTIC(ThreadManagedScope);
 };
 
-template<typename T>
-class SuspendAllScope final {
-    static_assert(std::is_base_of_v<JSThread, T>);
-    static_assert(!std::is_same_v<JitThread, T>);
+template <typename T> class SuspendAllScope final {
+  static_assert(std::is_base_of_v<JSThread, T>);
+  static_assert(!std::is_same_v<JitThread, T>);
+
 public:
-    explicit SuspendAllScope(T* self)
-        : self_(self), scope_(self)
-    {
-        TRACE_GC(GCStats::Scope::ScopeId::SuspendAll, SharedHeap::GetInstance()->GetEcmaGCStats());
-        ECMA_BYTRACE_NAME(HITRACE_TAG_ARK, "SuspendAll");
-        Runtime::GetInstance()->SuspendAll(self_);
-    }
-    ~SuspendAllScope()
-    {
-        TRACE_GC(GCStats::Scope::ScopeId::ResumeAll, SharedHeap::GetInstance()->GetEcmaGCStats());
-        ECMA_BYTRACE_NAME(HITRACE_TAG_ARK, "ResumeAll");
-        Runtime::GetInstance()->ResumeAll(self_);
-    }
+  explicit SuspendAllScope(T *self) : self_(self), scope_(self) {
+    TRACE_GC(GCStats::Scope::ScopeId::SuspendAll,
+             SharedHeap::GetInstance()->GetEcmaGCStats());
+    ECMA_BYTRACE_NAME(HITRACE_TAG_ARK, "SuspendAll");
+    Runtime::GetInstance()->SuspendAll(self_);
+  }
+  ~SuspendAllScope() {
+    TRACE_GC(GCStats::Scope::ScopeId::ResumeAll,
+             SharedHeap::GetInstance()->GetEcmaGCStats());
+    ECMA_BYTRACE_NAME(HITRACE_TAG_ARK, "ResumeAll");
+    Runtime::GetInstance()->ResumeAll(self_);
+  }
+
 private:
-    T* self_;
-    ThreadStateTransitionScope<T, ThreadState::IS_SUSPENDED> scope_;
-    NO_COPY_SEMANTIC(SuspendAllScope);
+  T *self_;
+  ThreadStateTransitionScope<T, ThreadState::IS_SUSPENDED> scope_;
+  NO_COPY_SEMANTIC(SuspendAllScope);
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_CHECKPOINT_THREAD_STATE_TRANSITION_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_CHECKPOINT_THREAD_STATE_TRANSITION_H

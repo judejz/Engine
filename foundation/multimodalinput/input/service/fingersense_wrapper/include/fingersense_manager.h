@@ -22,24 +22,25 @@
 namespace OHOS {
 namespace MMI {
 struct TouchType {
-    int32_t id { 0 };
-    float x { 0 };
-    float y { 0 };
-    float touch_major { 0 };
-    float touch_minor { 0 };
-    float pressure { 0 };
-    float orientation { 0 };
-    float tool_major { 0 };
-    float tool_minor { 0 };
-    int32_t touch_kind { 0 };
+  int32_t id{0};
+  float x{0};
+  float y{0};
+  float touch_major{0};
+  float touch_minor{0};
+  float pressure{0};
+  float orientation{0};
+  float tool_major{0};
+  float tool_minor{0};
+  int32_t touch_kind{0};
 };
 
 class FingersenseManager final {
-    DECLARE_DELAYED_SINGLETON(FingersenseManager);
+  DECLARE_DELAYED_SINGLETON(FingersenseManager);
+
 public:
-    DISALLOW_COPY_AND_MOVE(FingersenseManager);
-    void Init();
-    void KnuckleClassifyTouch(TouchType *rawTouch);
+  DISALLOW_COPY_AND_MOVE(FingersenseManager);
+  void Init();
+  void KnuckleClassifyTouch(TouchType *rawTouch);
 };
 } // namespace MMI
 } // namespace OHOS

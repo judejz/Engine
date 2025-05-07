@@ -15,8 +15,8 @@
 
 #include "net_stats_callback_test.h"
 
-#include "net_stats_constants.h"
 #include "net_mgr_log_wrapper.h"
+#include "net_stats_constants.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

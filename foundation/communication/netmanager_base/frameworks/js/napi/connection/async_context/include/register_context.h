@@ -21,8 +21,8 @@
 #include <napi/native_api.h>
 
 #include "base_context.h"
-#include "netconnection.h"
 #include "i_net_conn_callback.h"
+#include "netconnection.h"
 
 namespace OHOS::NetManagerStandard {
 class RegisterContext final : public BaseContext {

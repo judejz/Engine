@@ -16,13 +16,13 @@
 #ifndef HISTREAMER_PLUGIN_INTF_SOURCE_PLUGIN_H
 #define HISTREAMER_PLUGIN_INTF_SOURCE_PLUGIN_H
 
-#include <map>
-#include <string>
 #include "plugin/common/media_source.h"
 #include "plugin/common/plugin_caps.h"
 #include "plugin/common/plugin_source_tags.h"
 #include "plugin/interface/plugin_base.h"
 #include "plugin/interface/plugin_definition.h"
+#include <map>
+#include <string>
 
 namespace OHOS {
 namespace Media {
@@ -36,111 +36,109 @@ namespace Plugin {
  * @version 1.0
  */
 struct SourcePlugin : public PluginBase {
-    /// constructor
-    explicit SourcePlugin(std::string name): PluginBase(std::move(name)) {}
-    /**
-     * @brief Set the data source to source plugin.
-     *
-     * The function is valid only in the CREATED state.
-     *
-     * @param source data source, uri or stream source
-     * @return  Execution status return
-     *  @retval OK: Plugin SetSource succeeded.
-     *  @retval ERROR_WRONG_STATE: Call this function in non wrong state
-     *  @retval ERROR_NOT_EXISTED: Uri is not existed.
-     *  @retval ERROR_UNSUPPORTED_FORMAT: Uri is not supported.
-     *  @retval ERROR_INVALID_PARAMETER: Uri is invalid.
-     */
-    virtual OHOS::Media::Plugin::Status SetSource(std::shared_ptr<MediaSource> source) = 0;
+  /// constructor
+  explicit SourcePlugin(std::string name) : PluginBase(std::move(name)) {}
+  /**
+   * @brief Set the data source to source plugin.
+   *
+   * The function is valid only in the CREATED state.
+   *
+   * @param source data source, uri or stream source
+   * @return  Execution status return
+   *  @retval OK: Plugin SetSource succeeded.
+   *  @retval ERROR_WRONG_STATE: Call this function in non wrong state
+   *  @retval ERROR_NOT_EXISTED: Uri is not existed.
+   *  @retval ERROR_UNSUPPORTED_FORMAT: Uri is not supported.
+   *  @retval ERROR_INVALID_PARAMETER: Uri is invalid.
+   */
+  virtual OHOS::Media::Plugin::Status
+  SetSource(std::shared_ptr<MediaSource> source) = 0;
 
-    /**
-     * @brief Read data from data source.
-     *
-     * The function is valid only after RUNNING state.
-     *
-     * @param buffer Buffer to store the data, it can be nullptr or empty to get the buffer from plugin.
-     * @param expectedLen   Expected data size to be read
-     * @return  Execution status return
-     *  @retval OK: Plugin Read succeeded.
-     *  @retval ERROR_NOT_ENOUGH_DATA: Data not enough
-     *  @retval END_OF_STREAM: End of stream
-     */
-    virtual Status Read(std::shared_ptr<Buffer>& buffer, size_t expectedLen) = 0;
+  /**
+   * @brief Read data from data source.
+   *
+   * The function is valid only after RUNNING state.
+   *
+   * @param buffer Buffer to store the data, it can be nullptr or empty to get
+   * the buffer from plugin.
+   * @param expectedLen   Expected data size to be read
+   * @return  Execution status return
+   *  @retval OK: Plugin Read succeeded.
+   *  @retval ERROR_NOT_ENOUGH_DATA: Data not enough
+   *  @retval END_OF_STREAM: End of stream
+   */
+  virtual Status Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen) = 0;
 
-    /**
-     * @brief Get data source size.
-     *
-     * The function is valid only after INITIALIZED state.
-     *
-     * @param size data source size.
-     * @return  Execution status return.
-     *  @retval OK: Plugin GetSize succeeded.
-     */
-    virtual Status GetSize(uint64_t& size) = 0;
+  /**
+   * @brief Get data source size.
+   *
+   * The function is valid only after INITIALIZED state.
+   *
+   * @param size data source size.
+   * @return  Execution status return.
+   *  @retval OK: Plugin GetSize succeeded.
+   */
+  virtual Status GetSize(uint64_t &size) = 0;
 
-    /**
-     * @brief Indicates that the current source can be seek.
-     *
-     * The function is valid only after INITIALIZED state.
-     *
-     * @return  Execution status return
-     *  @retval OK: Plugin GetSeekable succeeded.
-     */
-    virtual Seekable GetSeekable() = 0;
+  /**
+   * @brief Indicates that the current source can be seek.
+   *
+   * The function is valid only after INITIALIZED state.
+   *
+   * @return  Execution status return
+   *  @retval OK: Plugin GetSeekable succeeded.
+   */
+  virtual Seekable GetSeekable() = 0;
 
-    /**
-     * @brief Seeks for a specified position for the source.
-     *
-     * After being started, the source seeks for a specified position to read data frames.
-     *
-     * The function is valid only after RUNNING state.
-     *
-     * @param offset position to read data frames
-     * @return  Execution status return
-     *  @retval OK: Plugin SeekTo succeeded.
-     *  @retval ERROR_INVALID_DATA: The offset is invalid.
-     */
-    virtual Status SeekToPos(int64_t offset)
-    {
-        return Status::ERROR_UNIMPLEMENTED;
-    }
+  /**
+   * @brief Seeks for a specified position for the source.
+   *
+   * After being started, the source seeks for a specified position to read data
+   * frames.
+   *
+   * The function is valid only after RUNNING state.
+   *
+   * @param offset position to read data frames
+   * @return  Execution status return
+   *  @retval OK: Plugin SeekTo succeeded.
+   *  @retval ERROR_INVALID_DATA: The offset is invalid.
+   */
+  virtual Status SeekToPos(int64_t offset) {
+    return Status::ERROR_UNIMPLEMENTED;
+  }
 
-    /**
-     * @brief seek to pos by time
-     * @return Execution status return
-     */
-    virtual Status SeekToTime(int64_t offset)
-    {
-        return Status::ERROR_UNIMPLEMENTED;
-    }
+  /**
+   * @brief seek to pos by time
+   * @return Execution status return
+   */
+  virtual Status SeekToTime(int64_t offset) {
+    return Status::ERROR_UNIMPLEMENTED;
+  }
 
-    /**
-     * @brief Get duration from current source
-     * @return Execution status return
-     */
-    virtual Status GetDuration(int64_t& duration) 
-    {
-        return Status::ERROR_UNIMPLEMENTED;
-    }
+  /**
+   * @brief Get duration from current source
+   * @return Execution status return
+   */
+  virtual Status GetDuration(int64_t &duration) {
+    return Status::ERROR_UNIMPLEMENTED;
+  }
 
-    /**
-     * @brief Get bitrates that current source supports
-     * @return Execution status return
-    */
-    virtual Status GetBitRates(std::vector<uint32_t>& bitRates) 
-    {
-        return Status::ERROR_UNIMPLEMENTED;
-    }
-    
-    /**
-     * @brief Select bitrate for current source 
-     * @param bitRate user selects a bitrate
-     * @return Execution status return
-    */
-    virtual Status SelectBitRate(uint32_t bitRate) 
-    {
-        return Status::ERROR_UNIMPLEMENTED;
-    }
+  /**
+   * @brief Get bitrates that current source supports
+   * @return Execution status return
+   */
+  virtual Status GetBitRates(std::vector<uint32_t> &bitRates) {
+    return Status::ERROR_UNIMPLEMENTED;
+  }
+
+  /**
+   * @brief Select bitrate for current source
+   * @param bitRate user selects a bitrate
+   * @return Execution status return
+   */
+  virtual Status SelectBitRate(uint32_t bitRate) {
+    return Status::ERROR_UNIMPLEMENTED;
+  }
 };
 
 /// Source plugin api major number.
@@ -150,7 +148,8 @@ struct SourcePlugin : public PluginBase {
 #define SOURCE_API_VERSION_MINOR (0)
 
 /// Source plugin version
-#define SOURCE_API_VERSION MAKE_VERSION(SOURCE_API_VERSION_MAJOR, SOURCE_API_VERSION_MINOR)
+#define SOURCE_API_VERSION                                                     \
+  MAKE_VERSION(SOURCE_API_VERSION_MAJOR, SOURCE_API_VERSION_MINOR)
 
 /**
  * @brief Describes the source plugin information.
@@ -159,15 +158,17 @@ struct SourcePlugin : public PluginBase {
  * @version 1.0
  */
 struct SourcePluginDef : public PluginDefBase {
-    std::vector<ProtocolType> protocol;      ///< Protocols supported by playback source
-    SrcInputType inputType;                   ///< Input type supported by record source
-    CapabilitySet outCaps;                   ///< Plug-in output capability, For details, @see Capability.
-    PluginCreatorFunc<SourcePlugin> creator {nullptr}; ///< Source plugin create function.
-    SourcePluginDef()
-    {
-        apiVersion = SOURCE_API_VERSION; ///< Source plugin version.
-        pluginType = PluginType::SOURCE; ///< Plugin type, MUST be SOURCE.
-    }
+  std::vector<ProtocolType>
+      protocol;           ///< Protocols supported by playback source
+  SrcInputType inputType; ///< Input type supported by record source
+  CapabilitySet
+      outCaps; ///< Plug-in output capability, For details, @see Capability.
+  PluginCreatorFunc<SourcePlugin> creator{
+      nullptr}; ///< Source plugin create function.
+  SourcePluginDef() {
+    apiVersion = SOURCE_API_VERSION; ///< Source plugin version.
+    pluginType = PluginType::SOURCE; ///< Plugin type, MUST be SOURCE.
+  }
 };
 } // namespace Plugin
 } // namespace Media

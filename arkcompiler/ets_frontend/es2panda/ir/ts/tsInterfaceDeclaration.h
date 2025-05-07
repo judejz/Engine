@@ -21,16 +21,16 @@
 namespace panda::es2panda::binder {
 class LocalScope;
 class Variable;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -41,56 +41,40 @@ class TSTypeParameterDeclaration;
 
 class TSInterfaceDeclaration : public Statement {
 public:
-    explicit TSInterfaceDeclaration(binder::LocalScope *scope, Identifier *id, TSTypeParameterDeclaration *typeParams,
-                                    TSInterfaceBody *body, ArenaVector<TSInterfaceHeritage *> &&extends)
-        : Statement(AstNodeType::TS_INTERFACE_DECLARATION),
-          scope_(scope),
-          id_(id),
-          typeParams_(typeParams),
-          body_(body),
-          extends_(std::move(extends))
-    {
-    }
+  explicit TSInterfaceDeclaration(binder::LocalScope *scope, Identifier *id,
+                                  TSTypeParameterDeclaration *typeParams,
+                                  TSInterfaceBody *body,
+                                  ArenaVector<TSInterfaceHeritage *> &&extends)
+      : Statement(AstNodeType::TS_INTERFACE_DECLARATION), scope_(scope),
+        id_(id), typeParams_(typeParams), body_(body),
+        extends_(std::move(extends)) {}
 
-    binder::LocalScope *Scope() const
-    {
-        return scope_;
-    }
+  binder::LocalScope *Scope() const { return scope_; }
 
-    const TSInterfaceBody *Body() const
-    {
-        return body_;
-    }
+  const TSInterfaceBody *Body() const { return body_; }
 
-    const Identifier *Id() const
-    {
-        return id_;
-    }
+  const Identifier *Id() const { return id_; }
 
-    const TSTypeParameterDeclaration *TypeParams() const
-    {
-        return typeParams_;
-    }
+  const TSTypeParameterDeclaration *TypeParams() const { return typeParams_; }
 
-    const ArenaVector<TSInterfaceHeritage *> &Extends() const
-    {
-        return extends_;
-    }
+  const ArenaVector<TSInterfaceHeritage *> &Extends() const { return extends_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    checker::Type *InferType(checker::Checker *checker, binder::Variable *bindingVar) const;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  checker::Type *InferType(checker::Checker *checker,
+                           binder::Variable *bindingVar) const;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    binder::LocalScope *scope_;
-    Identifier *id_;
-    TSTypeParameterDeclaration *typeParams_;
-    TSInterfaceBody *body_;
-    ArenaVector<TSInterfaceHeritage *> extends_;
+  binder::LocalScope *scope_;
+  Identifier *id_;
+  TSTypeParameterDeclaration *typeParams_;
+  TSInterfaceBody *body_;
+  ArenaVector<TSInterfaceHeritage *> extends_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

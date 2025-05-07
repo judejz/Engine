@@ -16,7 +16,6 @@
 #include <gtest/gtest.h>
 
 #include "EGL/egl_core.h"
-
 #include "egl_defs.h"
 
 using namespace testing;
@@ -57,4 +56,4 @@ HWTEST_F(EglCoreTest, EglCoreInit002, Level2)
 
     gWrapperHook.isLoad = temp;
 }
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

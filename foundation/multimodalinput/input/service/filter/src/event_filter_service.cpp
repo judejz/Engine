@@ -29,31 +29,29 @@
 
 namespace OHOS {
 namespace MMI {
-int32_t EventFilterService::GetNextId()
-{
-    std::lock_guard<std::mutex> guard(mutex_);
-    if (filterIdSeed_ == std::numeric_limits<int32_t>::max()) {
-        filterIdSeed_ = 0;
-    }
-    return filterIdSeed_++;
+int32_t EventFilterService::GetNextId() {
+  std::lock_guard<std::mutex> guard(mutex_);
+  if (filterIdSeed_ == std::numeric_limits<int32_t>::max()) {
+    filterIdSeed_ = 0;
+  }
+  return filterIdSeed_++;
 }
 
-bool EventFilterService::HandleKeyEvent(const std::shared_ptr<KeyEvent> event)
-{
-    if (filter_ == nullptr) {
-        MMI_HILOGE("Filter is nullptr");
-        return false;
-    }
-    return filter_->OnInputEvent(event);
+bool EventFilterService::HandleKeyEvent(const std::shared_ptr<KeyEvent> event) {
+  if (filter_ == nullptr) {
+    MMI_HILOGE("Filter is nullptr");
+    return false;
+  }
+  return filter_->OnInputEvent(event);
 }
 
-bool EventFilterService::HandlePointerEvent(const std::shared_ptr<PointerEvent> event)
-{
-    if (filter_ == nullptr) {
-        MMI_HILOGE("Filter is nullptr");
-        return false;
-    }
-    return filter_->OnInputEvent(event);
+bool EventFilterService::HandlePointerEvent(
+    const std::shared_ptr<PointerEvent> event) {
+  if (filter_ == nullptr) {
+    MMI_HILOGE("Filter is nullptr");
+    return false;
+  }
+  return filter_->OnInputEvent(event);
 }
 } // namespace MMI
 } // namespace OHOS

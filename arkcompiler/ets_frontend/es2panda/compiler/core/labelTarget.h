@@ -16,15 +16,15 @@
 #ifndef ES2PANDA_COMPILER_CORE_LABEL_TARGET_H
 #define ES2PANDA_COMPILER_CORE_LABEL_TARGET_H
 
-#include <ir/irnode.h>
 #include <compiler/core/labelPair.h>
+#include <ir/irnode.h>
 
 #include <unordered_map>
 
 namespace panda::es2panda::ir {
 class AstNode;
 class Identifier;
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 namespace panda::es2panda::compiler {
 
@@ -32,58 +32,42 @@ class LabelTarget;
 class PandaGen;
 
 enum class ControlFlowChange {
-    CONTINUE,
-    BREAK,
+  CONTINUE,
+  BREAK,
 };
 
 class LabelTarget : public LabelPair {
 public:
-    explicit LabelTarget(PandaGen *pg);
-    explicit LabelTarget(const util::StringView &label) : LabelTarget(nullptr, label) {}
-    explicit LabelTarget(Label *target, const util::StringView &label)
-        : LabelPair(target, nullptr), breakLabel_(label), continueLabel_(label)
-    {
-    }
-    LabelTarget() : LabelPair(nullptr, nullptr) {};
+  explicit LabelTarget(PandaGen *pg);
+  explicit LabelTarget(const util::StringView &label)
+      : LabelTarget(nullptr, label) {}
+  explicit LabelTarget(Label *target, const util::StringView &label)
+      : LabelPair(target, nullptr), breakLabel_(label), continueLabel_(label) {}
+  LabelTarget() : LabelPair(nullptr, nullptr){};
 
-    ~LabelTarget() = default;
-    DEFAULT_COPY_SEMANTIC(LabelTarget);
-    DEFAULT_MOVE_SEMANTIC(LabelTarget);
+  ~LabelTarget() = default;
+  DEFAULT_COPY_SEMANTIC(LabelTarget);
+  DEFAULT_MOVE_SEMANTIC(LabelTarget);
 
-    const util::StringView &BreakLabel() const
-    {
-        return breakLabel_;
-    }
+  const util::StringView &BreakLabel() const { return breakLabel_; }
 
-    Label *BreakTarget() const
-    {
-        return begin_;
-    }
+  Label *BreakTarget() const { return begin_; }
 
-    void SetBreakTarget(Label *label)
-    {
-        begin_ = label;
-    }
+  void SetBreakTarget(Label *label) { begin_ = label; }
 
-    const util::StringView &ContinueLabel() const
-    {
-        return continueLabel_;
-    }
+  const util::StringView &ContinueLabel() const { return continueLabel_; }
 
-    Label *ContinueTarget() const
-    {
-        return end_;
-    }
+  Label *ContinueTarget() const { return end_; }
 
-    static constexpr std::string_view BREAK_LABEL = "#b";
-    static constexpr std::string_view CONTINUE_LABEL = "#c";
-    static constexpr std::string_view RETURN_LABEL = "#r";
+  static constexpr std::string_view BREAK_LABEL = "#b";
+  static constexpr std::string_view CONTINUE_LABEL = "#c";
+  static constexpr std::string_view RETURN_LABEL = "#r";
 
 private:
-    util::StringView breakLabel_ {};
-    util::StringView continueLabel_ {};
+  util::StringView breakLabel_{};
+  util::StringView continueLabel_{};
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

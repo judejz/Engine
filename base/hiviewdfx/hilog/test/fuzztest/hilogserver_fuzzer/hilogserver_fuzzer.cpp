@@ -12,34 +12,33 @@ limitations under the License.
 */
 #include "hilogserver_fuzzer.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <ctime>
-#include <sys/types.h>
-#include <unistd.h>
-#include <sys/syscall.h>
 #include "hilog/log.h"
 #include "hilog_common.h"
 #include "log_collector.h"
+#include <cstddef>
+#include <cstdint>
+#include <ctime>
+#include <sys/syscall.h>
+#include <sys/types.h>
+#include <unistd.h>
 
 namespace OHOS {
-    void DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
-    {
-        HiviewDFX::HilogBuffer hilogBuffer(true);
-        HiviewDFX::LogCollector logCollector(hilogBuffer);
-        std::vector<char> fuzzerData(reinterpret_cast<const char*>(data), reinterpret_cast<const char*>(data) + size);
-        logCollector.onDataRecv(fuzzerData, size);
-    }
+void DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size) {
+  HiviewDFX::HilogBuffer hilogBuffer(true);
+  HiviewDFX::LogCollector logCollector(hilogBuffer);
+  std::vector<char> fuzzerData(reinterpret_cast<const char *>(data),
+                               reinterpret_cast<const char *>(data) + size);
+  logCollector.onDataRecv(fuzzerData, size);
 }
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size == 0) {
-        std::cout << "invalid data" << std::endl;
-        return 0;
-    }
-    /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  if (data == nullptr || size == 0) {
+    std::cout << "invalid data" << std::endl;
     return 0;
+  }
+  /* Run your code on data */
+  OHOS::DoSomethingInterestingWithMyAPI(data, size);
+  return 0;
 }

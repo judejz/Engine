@@ -18,8 +18,8 @@
 
 #include <cstdint>
 
-#include "bridge/cj_frontend/interfaces/cj_ffi/cj_text_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_text_ffi.h"
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkSpanCreate(const char* content);

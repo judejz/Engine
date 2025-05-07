@@ -14,13 +14,12 @@
  */
 
 #include "transaction/rs_occlusion_data.h"
+
 #include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
-RSOcclusionData::~RSOcclusionData() noexcept
-{
-}
+RSOcclusionData::~RSOcclusionData() noexcept {}
 
 RSOcclusionData* RSOcclusionData::Unmarshalling(Parcel& parcel)
 {
@@ -29,8 +28,8 @@ RSOcclusionData* RSOcclusionData::Unmarshalling(Parcel& parcel)
     size_t readableSize = parcel.GetReadableBytes() / (sizeof(uint64_t) + sizeof(uint32_t));
     size_t len = static_cast<size_t>(size);
     if (len > readableSize || len > data->visibleData_.max_size()) {
-        RS_LOGE("RSOcclusionData Unmarshalling Failed read vector, size:%{public}zu, readableSize:%{public}zu",
-            len, readableSize);
+        RS_LOGE("RSOcclusionData Unmarshalling Failed read vector, size:%{public}zu, readableSize:%{public}zu", len,
+            readableSize);
         return data;
     }
     for (uint32_t i = 0; i < size; i++) {

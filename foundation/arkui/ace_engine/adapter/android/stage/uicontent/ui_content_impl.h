@@ -16,17 +16,16 @@
 #ifndef FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_UI_CONTENT_IMPL_H
 #define FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_UI_CONTENT_IMPL_H
 
-#include "adapter/android/entrance/java/jni/virtual_rs_window.h"
-
-#include "base/utils/macros.h"
-#include "core/accessibility/accessibility_node.h"
-#include "core/event/key_event.h"
 #include "foundation/appframework/arkui/uicontent/component_info.h"
 #include "foundation/appframework/arkui/uicontent/ui_content.h"
 #include "interfaces/inner_api/ace/viewport_config.h"
 #include "native_engine/native_engine.h"
 #include "native_engine/native_value.h"
 
+#include "adapter/android/entrance/java/jni/virtual_rs_window.h"
+#include "base/utils/macros.h"
+#include "core/accessibility/accessibility_node.h"
+#include "core/event/key_event.h"
 #include "core/event/touch_event.h"
 
 namespace OHOS {
@@ -86,8 +85,7 @@ public:
     void NotifyMemoryLevel(int32_t level) override;
 
 private:
-    void InitializeInner(
-        OHOS::Rosen::Window* window, const std::string& url, napi_value storage, bool isNamedRouter);
+    void InitializeInner(OHOS::Rosen::Window* window, const std::string& url, napi_value storage, bool isNamedRouter);
     void CommonInitialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage);
     void InitializeSubWindow();
     void DestroyCallback() const;

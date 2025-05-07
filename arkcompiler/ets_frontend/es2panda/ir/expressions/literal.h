@@ -20,58 +20,55 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 // must be kept in sync with panda::panda_file::LiteralTag
 enum class LiteralTag {
-    TAGVALUE,
-    BOOLEAN,
-    INTEGER,
-    FLOAT,
-    DOUBLE,
-    STRING,
-    METHOD,
-    GENERATOR_METHOD,
-    ACCESSOR,
-    METHODAFFILIATE,
-    // 0x0a - 0x15 for ARRAY_Type
-    ASYNC_GENERATOR_METHOD = 22,
-    LITERALBUFFERINDEX = 23,
-    LITERALARRAY = 24,
-    BUILTINTYPEINDEX = 25,
-    GETTER = 26,
-    SETTER = 27,
-    NULL_VALUE = 255,
+  TAGVALUE,
+  BOOLEAN,
+  INTEGER,
+  FLOAT,
+  DOUBLE,
+  STRING,
+  METHOD,
+  GENERATOR_METHOD,
+  ACCESSOR,
+  METHODAFFILIATE,
+  // 0x0a - 0x15 for ARRAY_Type
+  ASYNC_GENERATOR_METHOD = 22,
+  LITERALBUFFERINDEX = 23,
+  LITERALARRAY = 24,
+  BUILTINTYPEINDEX = 25,
+  GETTER = 26,
+  SETTER = 27,
+  NULL_VALUE = 255,
 };
 
 class Literal : public Expression {
 public:
-    bool IsLiteral() const override
-    {
-        return true;
-    }
+  bool IsLiteral() const override { return true; }
 
-    virtual LiteralTag Tag() const = 0;
+  virtual LiteralTag Tag() const = 0;
 
-    bool GetBoolean() const;
-    uint32_t GetInt() const;
-    double GetDouble() const;
-    const util::StringView &GetString() const;
-    const util::StringView &GetMethod() const;
-    uint16_t GetMethodAffiliate() const;
-    std::optional<util::StringView> GetName() const;
+  bool GetBoolean() const;
+  uint32_t GetInt() const;
+  double GetDouble() const;
+  const util::StringView &GetString() const;
+  const util::StringView &GetMethod() const;
+  uint16_t GetMethodAffiliate() const;
+  std::optional<util::StringView> GetName() const;
 
 protected:
-    explicit Literal(AstNodeType type) : Expression(type) {}
+  explicit Literal(AstNodeType type) : Expression(type) {}
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

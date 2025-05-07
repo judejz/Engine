@@ -23,14 +23,15 @@ namespace FileManagement {
 namespace LibN {
 class NAsyncWorkCallback : public NAsyncWork {
 public:
-    NAsyncWorkCallback(napi_env env, NVal thisPtr, NVal cb);
-    ~NAsyncWorkCallback();
-    NVal Schedule(std::string procedureName, NContextCBExec cbExec, NContextCBComplete cbComplete) final;
-    void ThreadSafeSchedule(NContextCBComplete cbComplete);
-    explicit operator bool() const;
+  NAsyncWorkCallback(napi_env env, NVal thisPtr, NVal cb);
+  ~NAsyncWorkCallback();
+  NVal Schedule(std::string procedureName, NContextCBExec cbExec,
+                NContextCBComplete cbComplete) final;
+  void ThreadSafeSchedule(NContextCBComplete cbComplete);
+  explicit operator bool() const;
 
 private:
-    NAsyncContextCallback *ctx_ = nullptr;
+  NAsyncContextCallback *ctx_ = nullptr;
 };
 } // namespace LibN
 } // namespace FileManagement

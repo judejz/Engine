@@ -38,148 +38,114 @@
 namespace panda::ecmascript::pgo {
 class PGOProfileTypePool {
 public:
-    class Entry : public PGOFileDataInterface {
-    public:
-        explicit Entry(ProfileType type) : type_(type) {}
-        Entry() = default;
-        ApEntityId GetEntryId() const
-        {
-            return entryId_;
-        }
+  class Entry : public PGOFileDataInterface {
+  public:
+    explicit Entry(ProfileType type) : type_(type) {}
+    Entry() = default;
+    ApEntityId GetEntryId() const { return entryId_; }
 
-        void SetEntryId(ApEntityId entryId)
-        {
-            entryId_ = entryId;
-        }
+    void SetEntryId(ApEntityId entryId) { entryId_ = entryId; }
 
-        ProfileType GetProfileType() const
-        {
-            return type_;
-        }
+    ProfileType GetProfileType() const { return type_; }
 
-        const ProfileType &GetData() const
-        {
-            return type_;
-        }
+    const ProfileType &GetData() const { return type_; }
 
-        uint32_t ProcessToBinary([[maybe_unused]] PGOContext &context, std::fstream &stream) override
-        {
-            auto profileType = type_.GetRaw();
-            stream.write(reinterpret_cast<const char *>(&(profileType)), sizeof(ProfileType));
-            return 1;
-        }
-
-        uint32_t ParseFromBinary([[maybe_unused]] PGOContext &context, void **buffer,
-                                 [[maybe_unused]] PGOProfilerHeader const *header) override
-        {
-            type_ = base::ReadBuffer<ProfileType>(buffer, sizeof(ProfileType));
-            return 1;
-        }
-
-        bool ProcessToText(std::ofstream &stream) override
-        {
-            stream << type_.GetTypeString();
-            return true;
-        }
-
-        void Remap(PGOContext &context)
-        {
-            type_.Remap(context);
-        }
-
-    private:
-        ApEntityId entryId_ {0};
-        ProfileType type_;
-    };
-
-    using PoolType = PoolTemplate<Entry, ProfileType>;
-
-    enum class ReservedType : uint8_t { NONE_CLASS_TYPE_REF = 0, END };
-    static constexpr uint32_t RESERVED_COUNT = 64;
-
-    static_assert(static_cast<uint32_t>(ReservedType::END) < RESERVED_COUNT);
-
-    static bool IsReserved(const ProfileType &value)
-    {
-        return value.IsNone();
+    uint32_t ProcessToBinary([[maybe_unused]] PGOContext &context,
+                             std::fstream &stream) override {
+      auto profileType = type_.GetRaw();
+      stream.write(reinterpret_cast<const char *>(&(profileType)),
+                   sizeof(ProfileType));
+      return 1;
     }
 
-    static ApEntityId GetReservedId([[maybe_unused]] const ProfileType &value)
-    {
-        ASSERT(value.IsNone());
-        return ApEntityId(static_cast<uint32_t>(ReservedType::NONE_CLASS_TYPE_REF));
+    uint32_t
+    ParseFromBinary([[maybe_unused]] PGOContext &context, void **buffer,
+                    [[maybe_unused]] PGOProfilerHeader const *header) override {
+      type_ = base::ReadBuffer<ProfileType>(buffer, sizeof(ProfileType));
+      return 1;
     }
 
-    static bool Support(PGOProfilerHeader const *header)
-    {
-        return header->SupportWideProfileType();
+    bool ProcessToText(std::ofstream &stream) override {
+      stream << type_.GetTypeString();
+      return true;
     }
 
-    static SectionInfo *GetSection(PGOProfilerHeader const *header)
-    {
-        return header->GetProfileTypeSection();
-    }
+    void Remap(PGOContext &context) { type_.Remap(context); }
 
-    PGOProfileTypePool()
-    {
-        pool_ = std::make_shared<PoolType>("ProfileTypePool", RESERVED_COUNT);
-        pool_->SetIsReservedCb(IsReserved);
-        pool_->SetGetReservedIdCb(GetReservedId);
-        pool_->SetGetSectionCb(GetSection);
-        pool_->SetSupportCb(Support);
-    }
-    ~PGOProfileTypePool()
-    {
-        Clear();
-    }
+  private:
+    ApEntityId entryId_{0};
+    ProfileType type_;
+  };
 
-    bool TryAdd(const ProfileType &profileType, ApEntityId &entryId)
-    {
-        return pool_->TryAdd(profileType, entryId);
-    }
+  using PoolType = PoolTemplate<Entry, ProfileType>;
 
-    bool GetEntryId(const ProfileType &profileType, ApEntityId &entryId) const
-    {
-        return pool_->GetEntryId(profileType, entryId);
-    }
+  enum class ReservedType : uint8_t { NONE_CLASS_TYPE_REF = 0, END };
+  static constexpr uint32_t RESERVED_COUNT = 64;
 
-    const Entry *GetEntry(ApEntityId entryId) const
-    {
-        return pool_->GetEntry(entryId);
-    }
+  static_assert(static_cast<uint32_t>(ReservedType::END) < RESERVED_COUNT);
 
-    void Clear()
-    {
-        pool_->Clear();
-    }
+  static bool IsReserved(const ProfileType &value) { return value.IsNone(); }
 
-    void Merge(const PGOProfileTypePool &profileTypePool, std::map<ApEntityId, ApEntityId> &idMapping)
-    {
-        pool_->Merge(*profileTypePool.pool_, [&](ApEntityId oldEntryId, ApEntityId newEntryId) {
-            idMapping.try_emplace(oldEntryId, newEntryId);
-        });
-    }
+  static ApEntityId GetReservedId([[maybe_unused]] const ProfileType &value) {
+    ASSERT(value.IsNone());
+    return ApEntityId(static_cast<uint32_t>(ReservedType::NONE_CLASS_TYPE_REF));
+  }
 
-    void Remap(PGOContext &context)
-    {
-        auto &valueToId = pool_->GetValueToId();
-        valueToId.clear();
-        for (auto &entry : pool_->GetPool()) {
-            entry.second.Remap(context);
-            valueToId[entry.second.GetData()] = entry.first;
-        }
-    }
+  static bool Support(PGOProfilerHeader const *header) {
+    return header->SupportWideProfileType();
+  }
 
-    std::shared_ptr<PoolType> &GetPool()
-    {
-        return pool_;
+  static SectionInfo *GetSection(PGOProfilerHeader const *header) {
+    return header->GetProfileTypeSection();
+  }
+
+  PGOProfileTypePool() {
+    pool_ = std::make_shared<PoolType>("ProfileTypePool", RESERVED_COUNT);
+    pool_->SetIsReservedCb(IsReserved);
+    pool_->SetGetReservedIdCb(GetReservedId);
+    pool_->SetGetSectionCb(GetSection);
+    pool_->SetSupportCb(Support);
+  }
+  ~PGOProfileTypePool() { Clear(); }
+
+  bool TryAdd(const ProfileType &profileType, ApEntityId &entryId) {
+    return pool_->TryAdd(profileType, entryId);
+  }
+
+  bool GetEntryId(const ProfileType &profileType, ApEntityId &entryId) const {
+    return pool_->GetEntryId(profileType, entryId);
+  }
+
+  const Entry *GetEntry(ApEntityId entryId) const {
+    return pool_->GetEntry(entryId);
+  }
+
+  void Clear() { pool_->Clear(); }
+
+  void Merge(const PGOProfileTypePool &profileTypePool,
+             std::map<ApEntityId, ApEntityId> &idMapping) {
+    pool_->Merge(*profileTypePool.pool_,
+                 [&](ApEntityId oldEntryId, ApEntityId newEntryId) {
+                   idMapping.try_emplace(oldEntryId, newEntryId);
+                 });
+  }
+
+  void Remap(PGOContext &context) {
+    auto &valueToId = pool_->GetValueToId();
+    valueToId.clear();
+    for (auto &entry : pool_->GetPool()) {
+      entry.second.Remap(context);
+      valueToId[entry.second.GetData()] = entry.first;
     }
+  }
+
+  std::shared_ptr<PoolType> &GetPool() { return pool_; }
 
 private:
-    NO_COPY_SEMANTIC(PGOProfileTypePool);
-    NO_MOVE_SEMANTIC(PGOProfileTypePool);
+  NO_COPY_SEMANTIC(PGOProfileTypePool);
+  NO_MOVE_SEMANTIC(PGOProfileTypePool);
 
-    std::shared_ptr<PoolType> pool_;
+  std::shared_ptr<PoolType> pool_;
 };
-}  // namespace panda::ecmascript::pgo
-#endif  // ECMASCRIPT_PGO_PROFILER_AP_FILE_PGO_PROFILE_TYPE_POOL_H
+} // namespace panda::ecmascript::pgo
+#endif // ECMASCRIPT_PGO_PROFILER_AP_FILE_PGO_PROFILE_TYPE_POOL_H

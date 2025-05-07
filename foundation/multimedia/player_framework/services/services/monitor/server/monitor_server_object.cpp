@@ -14,57 +14,50 @@
  */
 
 #include "monitor_server_object.h"
-#include "media_log.h"
 #include "media_errors.h"
+#include "media_log.h"
 #include "monitor_server.h"
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MonitorServerObject"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER,
+                                               "MonitorServerObject"};
 }
 
 namespace OHOS {
 namespace Media {
-int32_t MonitorServerObject::RegisterMonitor(int32_t pid)
-{
-    MEDIA_LOGI("0x%{public}06" PRIXPTR " Pid %{public}d RegisterMonitor", FAKE_POINTER(this), pid);
-    return MonitorServer::GetInstance().RegisterObj(pid, wptr(this));
+int32_t MonitorServerObject::RegisterMonitor(int32_t pid) {
+  MEDIA_LOGI("0x%{public}06" PRIXPTR " Pid %{public}d RegisterMonitor",
+             FAKE_POINTER(this), pid);
+  return MonitorServer::GetInstance().RegisterObj(pid, wptr(this));
 }
 
-int32_t MonitorServerObject::CancellationMonitor(int32_t pid)
-{
-    MEDIA_LOGI("0x%{public}06" PRIXPTR " Pid %{public}d CancellationMonitor", FAKE_POINTER(this), pid);
-    return MonitorServer::GetInstance().CancellationObj(pid, wptr(this));
+int32_t MonitorServerObject::CancellationMonitor(int32_t pid) {
+  MEDIA_LOGI("0x%{public}06" PRIXPTR " Pid %{public}d CancellationMonitor",
+             FAKE_POINTER(this), pid);
+  return MonitorServer::GetInstance().CancellationObj(pid, wptr(this));
 }
 
-int32_t MonitorServerObject::IpcAbnormality()
-{
-    std::lock_guard<std::mutex> lock(monitorMutex_);
-    if (alarmed_) {
-        return MSERR_OK;
-    }
+int32_t MonitorServerObject::IpcAbnormality() {
+  std::lock_guard<std::mutex> lock(monitorMutex_);
+  if (alarmed_) {
+    return MSERR_OK;
+  }
 
-    MEDIA_LOGE("IpcAbnormality");
-    return DoIpcAbnormality();
+  MEDIA_LOGE("IpcAbnormality");
+  return DoIpcAbnormality();
 }
 
-int32_t MonitorServerObject::IpcRecovery(bool fromMonitor)
-{
-    std::lock_guard<std::mutex> lock(monitorMutex_);
-    if (!alarmed_) {
-        return MSERR_OK;
-    }
+int32_t MonitorServerObject::IpcRecovery(bool fromMonitor) {
+  std::lock_guard<std::mutex> lock(monitorMutex_);
+  if (!alarmed_) {
+    return MSERR_OK;
+  }
 
-    MEDIA_LOGE("IpcRecovery %{public}d ", fromMonitor);
-    return DoIpcRecovery(fromMonitor);
+  MEDIA_LOGE("IpcRecovery %{public}d ", fromMonitor);
+  return DoIpcRecovery(fromMonitor);
 }
 
-void MonitorServerObject::SetIpcAlarmedFlag()
-{
-    alarmed_ = true;
-}
+void MonitorServerObject::SetIpcAlarmedFlag() { alarmed_ = true; }
 
-void MonitorServerObject::UnSetIpcAlarmedFlag()
-{
-    alarmed_ = false;
-}
+void MonitorServerObject::UnSetIpcAlarmedFlag() { alarmed_ = false; }
 } // namespace Media
 } // namespace OHOS

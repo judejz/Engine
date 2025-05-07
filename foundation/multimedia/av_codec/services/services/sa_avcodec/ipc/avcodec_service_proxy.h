@@ -20,16 +20,19 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-class AVCodecServiceProxy : public IRemoteProxy<IStandardAVCodecService>, public NoCopyable {
+class AVCodecServiceProxy : public IRemoteProxy<IStandardAVCodecService>,
+                            public NoCopyable {
 public:
-    explicit AVCodecServiceProxy(const sptr<IRemoteObject> &impl);
-    virtual ~AVCodecServiceProxy();
+  explicit AVCodecServiceProxy(const sptr<IRemoteObject> &impl);
+  virtual ~AVCodecServiceProxy();
 
-    int32_t GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
-                                const sptr<IRemoteObject> &listener, sptr<IRemoteObject> &object) override;
+  int32_t
+  GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
+                      const sptr<IRemoteObject> &listener,
+                      sptr<IRemoteObject> &object) override;
 
 private:
-    static inline BrokerDelegator<AVCodecServiceProxy> delegator_;
+  static inline BrokerDelegator<AVCodecServiceProxy> delegator_;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

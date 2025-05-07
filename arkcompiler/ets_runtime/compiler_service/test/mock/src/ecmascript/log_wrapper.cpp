@@ -19,9 +19,8 @@
 #include "ecmascript/log_wrapper.h"
 
 namespace OHOS::ArkCompiler {
-std::ostringstream LOG_SA(const Level level)
-{
-    std::ostringstream stream_;
-    return stream_;
+std::ostringstream LOG_SA(const Level level) {
+  std::ostringstream stream_;
+  return stream_;
 }
 } // namespace OHOS::ArkCompiler

@@ -25,63 +25,59 @@
 #include "ecmascript/log_wrapper.h"
 
 namespace panda::ecmascript {
-size_t MallocUsableSize(void *p)
-{
-    return malloc_size(p);
+size_t MallocUsableSize(void *p) { return malloc_size(p); }
+
+uint32_t NumberOfCpuCore() {
+  return static_cast<uint32_t>(sysconf(_SC_NPROCESSORS_ONLN));
 }
 
-uint32_t NumberOfCpuCore()
-{
-    return static_cast<uint32_t>(sysconf(_SC_NPROCESSORS_ONLN));
+size_t PhysicalSize() {
+  static constexpr int MIB_LENGTH = 2;
+  int mib[2];
+  mib[0] = CTL_HW;
+  mib[1] = HW_MEMSIZE;
+  int64_t size = 0;
+  size_t bufferLength = sizeof(size);
+  if (sysctl(mib, MIB_LENGTH, &size, &bufferLength, nullptr, 0) != 0) {
+    LOG_ECMA(FATAL) << "sysctl error";
+  }
+  return static_cast<size_t>(size);
 }
 
-size_t PhysicalSize()
-{
-    static constexpr int MIB_LENGTH = 2;
-    int mib[2];
-    mib[0] = CTL_HW;
-    mib[1] = HW_MEMSIZE;
-    int64_t size = 0;
-    size_t bufferLength = sizeof(size);
-    if (sysctl(mib, MIB_LENGTH, &size, &bufferLength, nullptr, 0) != 0) {
-        LOG_ECMA(FATAL) << "sysctl error";
-    }
-    return static_cast<size_t>(size);
+int PrctlSetVMA([[maybe_unused]] const void *p,
+                [[maybe_unused]] const size_t size,
+                [[maybe_unused]] const char *tag) {
+  return -1;
 }
 
-int PrctlSetVMA([[maybe_unused]] const void *p, [[maybe_unused]] const size_t size, [[maybe_unused]] const char *tag)
-{
-    return -1;
+long PtracePeektext([[maybe_unused]] int pid, [[maybe_unused]] uintptr_t addr) {
+  return static_cast<long>(-1);
 }
 
-long PtracePeektext([[maybe_unused]] int pid, [[maybe_unused]] uintptr_t addr)
-{
-    return static_cast<long>(-1);
+void BindSmallCpuCore() {
+  LOG_ECMA(INFO) << "Bind Small Core in macos not support";
 }
 
-void BindSmallCpuCore()
-{
-    LOG_ECMA(INFO) << "Bind Small Core in macos not support";
+void *PageMapExecFortSpace(void *addr, [[maybe_unused]] size_t size,
+                           [[maybe_unused]] int prot) {
+  // basically no op
+  return addr;
 }
 
-void *PageMapExecFortSpace(void *addr, [[maybe_unused]] size_t size, [[maybe_unused]] int prot)
-{
-    // basically no op
-    return addr;
-}
+void SetSecurityLabel(const std::string &path) {
+  const std::string dataLevel = DEFAULT_DATA_LEVEL;
+  auto xattrValueSize = getxattr(path.c_str(), XATTR_KEY, nullptr, 0, 0, 0);
+  if (xattrValueSize == static_cast<ssize_t>(DEFAULT_DATA_LENGTH)) {
+    char xattrValue[DEFAULT_DATA_LENGTH + 1];
+    xattrValueSize =
+        getxattr(path.c_str(), XATTR_KEY, xattrValue, xattrValueSize, 0, 0);
+    xattrValue[DEFAULT_DATA_LENGTH] = '\0';
+  }
 
-void SetSecurityLabel(const std::string& path)
-{
-    const std::string dataLevel = DEFAULT_DATA_LEVEL;
-    auto xattrValueSize = getxattr(path.c_str(), XATTR_KEY, nullptr, 0, 0, 0);
-    if (xattrValueSize == static_cast<ssize_t>(DEFAULT_DATA_LENGTH)) {
-        char xattrValue[DEFAULT_DATA_LENGTH + 1];
-        xattrValueSize = getxattr(path.c_str(), XATTR_KEY, xattrValue, xattrValueSize, 0, 0);
-        xattrValue[DEFAULT_DATA_LENGTH] = '\0';
-    }
-
-    if (setxattr(path.c_str(), XATTR_KEY, dataLevel.c_str(), dataLevel.size(), 0, 0) < 0) {
-        LOG_ECMA(WARN) << "set label failed! level: " << dataLevel << ", file: " << path;
-    }
+  if (setxattr(path.c_str(), XATTR_KEY, dataLevel.c_str(), dataLevel.size(), 0,
+               0) < 0) {
+    LOG_ECMA(WARN) << "set label failed! level: " << dataLevel
+                   << ", file: " << path;
+  }
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

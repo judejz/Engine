@@ -18,8 +18,8 @@
 
 #include <atomic>
 
-#include <vector>
 #include "nocopyable.h"
+#include <vector>
 
 #include "event_handler.h"
 #include "event_runner.h"
@@ -32,127 +32,97 @@ const uint32_t RUN_EVENT_ID = 10;
 /**
  * Function: Create random number for uint32_t type.
  */
-inline uint32_t Random()
-{
-    return static_cast<uint32_t>(std::rand());
-}
+inline uint32_t Random() { return static_cast<uint32_t>(std::rand()); }
 
 enum class SmartPointerType {
-    SHARED_PTR = 0,
-    WEAK_PTR,
-    LVALUE_REFERENCE_UNIQUE_PTR,
-    RVALUE_REFERENCE_UNIQUE_PTR,
+  SHARED_PTR = 0,
+  WEAK_PTR,
+  LVALUE_REFERENCE_UNIQUE_PTR,
+  RVALUE_REFERENCE_UNIQUE_PTR,
 };
 
 class CommonUtils {
 public:
-    CommonUtils() = delete;
-    ~CommonUtils() = delete;
-    DISALLOW_COPY_AND_MOVE(CommonUtils);
+  CommonUtils() = delete;
+  ~CommonUtils() = delete;
+  DISALLOW_COPY_AND_MOVE(CommonUtils);
 
-    /**
-     * Function: Get the processed result of event.
-     * @return Returns true if event has been processed.
-     */
-    static inline bool EventRunGet()
-    {
-        return eventRun_.load();
-    }
+  /**
+   * Function: Get the processed result of event.
+   * @return Returns true if event has been processed.
+   */
+  static inline bool EventRunGet() { return eventRun_.load(); }
 
-    /**
-     * Function: Set the processed result of event.
-     * @param run Set false or true for processed result.
-     */
-    static inline void EventRunSet(bool run)
-    {
-        eventRun_.store(run);
-    }
+  /**
+   * Function: Set the processed result of event.
+   * @param run Set false or true for processed result.
+   */
+  static inline void EventRunSet(bool run) { eventRun_.store(run); }
 
-    /**
-     * Function: Get the called result of task.
-     * @return Returns true if task has been called.
-     */
-    static inline bool TaskCalledGet()
-    {
-        return taskCalled_.load();
-    }
+  /**
+   * Function: Get the called result of task.
+   * @return Returns true if task has been called.
+   */
+  static inline bool TaskCalledGet() { return taskCalled_.load(); }
 
-    /**
-     * Function: Set the called result of task.
-     * @param run Set false or true for called result.
-     */
-    static inline void TaskCalledSet(bool called)
-    {
-        taskCalled_.store(called);
-    }
+  /**
+   * Function: Set the called result of task.
+   * @param run Set false or true for called result.
+   */
+  static inline void TaskCalledSet(bool called) { taskCalled_.store(called); }
 
-    /**
-     * Function: Get the processed times of event.
-     * @return Returns processed times.
-     */
-    static inline uint32_t EventRunCount()
-    {
-        return eventRunTimes_;
-    }
+  /**
+   * Function: Get the processed times of event.
+   * @return Returns processed times.
+   */
+  static inline uint32_t EventRunCount() { return eventRunTimes_; }
 
-    /**
-     * Function: Increment of event processed times.
-     */
-    static inline void EventRunCountIncrement()
-    {
-        eventRunTimes_++;
-    }
+  /**
+   * Function: Increment of event processed times.
+   */
+  static inline void EventRunCountIncrement() { eventRunTimes_++; }
 
-    /**
-     * Function: Reset the count of event processed to 0.
-     */
-    static inline void EventRunCountReset()
-    {
-        eventRunTimes_ = 0;
-    }
+  /**
+   * Function: Reset the count of event processed to 0.
+   */
+  static inline void EventRunCountReset() { eventRunTimes_ = 0; }
 
-    /**
-     * Function: Reset the thread of vector.
-     */
-    static inline void ThreadIdsReset()
-    {
-        threads_.clear();
-    }
+  /**
+   * Function: Reset the thread of vector.
+   */
+  static inline void ThreadIdsReset() { threads_.clear(); }
 
-    /**
-     * Function: push back thread Id.
-     */
-    static inline void PushbackThread(const std::string threadId)
-    {
-        threads_.push_back(threadId);
-    }
+  /**
+   * Function: push back thread Id.
+   */
+  static inline void PushbackThread(const std::string threadId) {
+    threads_.push_back(threadId);
+  }
 
-    /**
-     * Get thread Id.
-     */
-    static inline std::vector<std::string> GetThreads()
-    {
-        return threads_;
-    }
+  /**
+   * Get thread Id.
+   */
+  static inline std::vector<std::string> GetThreads() { return threads_; }
 
 private:
-    static std::vector<std::string> threads_;
-    static std::atomic<bool> eventRun_;
-    static std::atomic<bool> taskCalled_;
-    static std::atomic<uint32_t> eventRunTimes_;
+  static std::vector<std::string> threads_;
+  static std::atomic<bool> eventRun_;
+  static std::atomic<bool> taskCalled_;
+  static std::atomic<uint32_t> eventRunTimes_;
 };
 
 class MyEventHandler : public EventHandler {
 public:
-    explicit MyEventHandler(const std::shared_ptr<EventRunner> &runner);
-    ~MyEventHandler();
+  explicit MyEventHandler(const std::shared_ptr<EventRunner> &runner);
+  ~MyEventHandler();
 
-    /**
-     * Function: Process the event. Override the method of base class.
-     * @param event The event need to be processed.
-     */
-    void ProcessEvent(const InnerEvent::Pointer &event) override;
+  /**
+   * Function: Process the event. Override the method of base class.
+   * @param event The event need to be processed.
+   */
+  void ProcessEvent(const InnerEvent::Pointer &event) override;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
-#endif  // #ifndef FOUNDATION_APPEXECFWK_LIBS_TEST_MODULETEST_COMMON_EVENT_HANDLER_EVENT_HANDLER_TEST_COMMON_H
+} // namespace AppExecFwk
+} // namespace OHOS
+#endif // #ifndef
+       // FOUNDATION_APPEXECFWK_LIBS_TEST_MODULETEST_COMMON_EVENT_HANDLER_EVENT_HANDLER_TEST_COMMON_H

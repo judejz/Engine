@@ -16,38 +16,41 @@
 #ifndef MEDIA_SERVICE_STUB_H
 #define MEDIA_SERVICE_STUB_H
 
-#include <map>
-#include "i_standard_media_service.h"
 #include "i_standard_media_listener.h"
+#include "i_standard_media_service.h"
 #include "media_death_recipient.h"
 #include "nocopyable.h"
+#include <map>
 
 namespace OHOS {
 namespace Media {
-using MediaStubFunc = std::function<int32_t (MessageParcel &, MessageParcel &)>;
-class MediaServiceStub : public IRemoteStub<IStandardMediaService>, public NoCopyable {
+using MediaStubFunc = std::function<int32_t(MessageParcel &, MessageParcel &)>;
+class MediaServiceStub : public IRemoteStub<IStandardMediaService>,
+                         public NoCopyable {
 public:
-    MediaServiceStub();
-    virtual ~MediaServiceStub();
+  MediaServiceStub();
+  virtual ~MediaServiceStub();
 
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
 
 protected:
-    int32_t SetDeathListener(const sptr<IRemoteObject> &object);
+  int32_t SetDeathListener(const sptr<IRemoteObject> &object);
 
 private:
-    void Init();
-    int32_t GetSystemAbility(MessageParcel &data, MessageParcel &reply);
-    void ClientDied(pid_t pid);
-    int32_t DestroyStubForPid(pid_t pid);
+  void Init();
+  int32_t GetSystemAbility(MessageParcel &data, MessageParcel &reply);
+  void ClientDied(pid_t pid);
+  int32_t DestroyStubForPid(pid_t pid);
 
-    int32_t HandleMediaRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
-    MediaStubFunc GetMediaStubFunc(uint32_t code);
+  int32_t HandleMediaRequest(uint32_t code, MessageParcel &data,
+                             MessageParcel &reply, MessageOption &option);
+  MediaStubFunc GetMediaStubFunc(uint32_t code);
 
-    std::map<uint32_t, MediaStubFunc> mediaFuncs_;
-    std::map<pid_t, sptr<MediaDeathRecipient>> deathRecipientMap_;
-    std::map<pid_t, sptr<IStandardMediaListener>> mediaListenerMap_;
-    std::mutex mutex_;
+  std::map<uint32_t, MediaStubFunc> mediaFuncs_;
+  std::map<pid_t, sptr<MediaDeathRecipient>> deathRecipientMap_;
+  std::map<pid_t, sptr<IStandardMediaListener>> mediaListenerMap_;
+  std::mutex mutex_;
 };
 } // namespace Media
 } // namespace OHOS

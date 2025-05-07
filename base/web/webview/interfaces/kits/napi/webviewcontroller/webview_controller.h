@@ -28,30 +28,16 @@
 #include "nweb.h"
 #include "nweb_helper.h"
 #include "nweb_web_message.h"
-#include "web_errors.h"
-#include "webview_javascript_result_callback.h"
 #include "print_manager_adapter.h"
-
+#include "web_errors.h"
 #include "web_scheme_handler_request.h"
+#include "webview_javascript_result_callback.h"
 
 namespace OHOS {
 namespace NWeb {
-enum class WebHitTestType : int {
-    EDIT = 0,
-    EMAIL,
-    HTTP,
-    HTTP_IMG,
-    IMG,
-    MAP,
-    PHONE,
-    UNKNOWN
-};
+enum class WebHitTestType : int { EDIT = 0, EMAIL, HTTP, HTTP_IMG, IMG, MAP, PHONE, UNKNOWN };
 
-enum class SecureDnsModeType : int {
-    OFF = 0,
-    AUTO,
-    SECURE_ONLY
-};
+enum class SecureDnsModeType : int { OFF = 0, AUTO, SECURE_ONLY };
 
 enum class ResourceType : uint32_t {
     COLOR = 10001,
@@ -67,49 +53,17 @@ enum class ResourceType : uint32_t {
     RAWFILE = 30000
 };
 
-enum class WebMessageType : int {
-    NOTSUPPORT = 0,
-    STRING,
-    NUMBER,
-    BOOLEAN,
-    ARRAYBUFFER,
-    ARRAY,
-    ERROR
-};
+enum class WebMessageType : int { NOTSUPPORT = 0, STRING, NUMBER, BOOLEAN, ARRAYBUFFER, ARRAY, ERROR };
 
-enum class MediaPlaybackState : int {
-    NONE = 0,
-    PLAYING,
-    PAUSED,
-    STOP
-};
+enum class MediaPlaybackState : int { NONE = 0, PLAYING, PAUSED, STOP };
 
-enum class SecurityLevel : int {
-    NONE = 0,
-    SECURE,
-    WARNING,
-    DANGEROUS
-};
+enum class SecurityLevel : int { NONE = 0, SECURE, WARNING, DANGEROUS };
 
-enum class CoreSecurityLevel : int {
-    NONE = 0,
-    SECURE = 3,
-    WARNING = 6,
-    DANGEROUS = 5
-};
+enum class CoreSecurityLevel : int { NONE = 0, SECURE = 3, WARNING = 6, DANGEROUS = 5 };
 
-enum class OfflineResourceType : int {
-    IMAGE = 0,
-    CSS,
-    CLASSIC_JS,
-    MODULE_JS
-};
+enum class OfflineResourceType : int { IMAGE = 0, CSS, CLASSIC_JS, MODULE_JS };
 
-enum class ParseURLResult : int {
-    OK = 0,
-    FAILED,
-    INVALID_URL
-};
+enum class ParseURLResult : int { OK = 0, FAILED, INVALID_URL };
 
 enum class UrlListSetResult : int {
     INIT_ERROR = -2,
@@ -171,9 +125,9 @@ public:
 
     ErrCode BackOrForward(int32_t step);
 
-    void StoreWebArchiveCallback(const std::string &baseName, bool autoName, napi_env env, napi_ref jsCallback);
+    void StoreWebArchiveCallback(const std::string& baseName, bool autoName, napi_env env, napi_ref jsCallback);
 
-    void StoreWebArchivePromise(const std::string &baseName, bool autoName, napi_env env, napi_deferred deferred);
+    void StoreWebArchivePromise(const std::string& baseName, bool autoName, napi_env env, napi_deferred deferred);
 
     std::vector<std::string> CreateWebMessagePorts();
 
@@ -189,8 +143,8 @@ public:
 
     ErrCode LoadUrl(std::string url, std::map<std::string, std::string> httpHeaders);
 
-    ErrCode LoadData(std::string data, std::string mimeType, std::string encoding,
-        std::string baseUrl, std::string historyUrl);
+    ErrCode LoadData(
+        std::string data, std::string mimeType, std::string encoding, std::string baseUrl, std::string historyUrl);
 
     int GetHitTest();
 
@@ -214,12 +168,11 @@ public:
 
     void RegisterJavaScriptProxy(RegisterJavaScriptProxyParam& param);
 
-    ErrCode DeleteJavaScriptRegister(const std::string& objName,
-        const std::vector<std::string>& methodList);
+    ErrCode DeleteJavaScriptRegister(const std::string& objName, const std::vector<std::string>& methodList);
 
-    void RunJavaScriptCallback(const std::string &script, napi_env env, napi_ref jsCallback, bool extention);
+    void RunJavaScriptCallback(const std::string& script, napi_env env, napi_ref jsCallback, bool extention);
 
-    void RunJavaScriptPromise(const std::string &script, napi_env env, napi_deferred deferred, bool extention);
+    void RunJavaScriptPromise(const std::string& script, napi_env env, napi_deferred deferred, bool extention);
 
     void RunJavaScriptCallbackExt(
         const int fd, const size_t scriptLength, napi_env env, napi_ref jsCallback, bool extention);
@@ -246,11 +199,11 @@ public:
     std::shared_ptr<NWebHistoryList> GetHistoryList();
 
     bool GetFavicon(
-        const void **data, size_t &width, size_t &height, ImageColorType &colorType, ImageAlphaType &alphaType);
+        const void** data, size_t& width, size_t& height, ImageColorType& colorType, ImageAlphaType& alphaType);
 
     std::vector<uint8_t> SerializeWebState();
 
-    bool RestoreWebState(const std::vector<uint8_t> &state);
+    bool RestoreWebState(const std::vector<uint8_t>& state);
 
     void ScrollPageDown(bool bottom);
 
@@ -268,15 +221,15 @@ public:
 
     bool GetScrollable();
 
-    void InnerSetHapPath(const std::string &hapPath);
+    void InnerSetHapPath(const std::string& hapPath);
 
-    bool GetCertChainDerData(std::vector<std::string> &certChainDerData);
+    bool GetCertChainDerData(std::vector<std::string>& certChainDerData);
 
     ErrCode SetAudioMuted(bool muted);
 
     ErrCode PrefetchPage(std::string& url, std::map<std::string, std::string> additionalHttpHeaders);
 
-    void* CreateWebPrintDocumentAdapter(const std::string &jobName);
+    void* CreateWebPrintDocumentAdapter(const std::string& jobName);
 
     ErrCode PostUrl(std::string& url, std::vector<char>& postData);
 
@@ -298,8 +251,7 @@ public:
 
     int32_t ClearWebSchemeHandler();
 
-    static bool SetWebServiveWorkerSchemeHandler(
-        const char* scheme, WebSchemeHandler* handler);
+    static bool SetWebServiveWorkerSchemeHandler(const char* scheme, WebSchemeHandler* handler);
 
     static int32_t ClearWebServiceWorkerSchemeHandler();
 
@@ -327,18 +279,14 @@ public:
 
     void OnCreateNativeMediaPlayer(napi_env env, napi_ref callback);
 
-    bool ParseScriptContent(napi_env env, napi_value value, std::string &script);
+    bool ParseScriptContent(napi_env env, napi_value value, std::string& script);
 
     std::shared_ptr<CacheOptions> ParseCacheOptions(napi_env env, napi_value value);
 
-    void PrecompileJavaScriptPromise(napi_env env,
-                                     napi_deferred deferred,
-                                     const std::string &url, const std::string &script,
-                                     std::shared_ptr<CacheOptions> cacheOptions);
+    void PrecompileJavaScriptPromise(napi_env env, napi_deferred deferred, const std::string& url,
+        const std::string& script, std::shared_ptr<CacheOptions> cacheOptions);
 
-    bool ParseResponseHeaders(napi_env env,
-                              napi_value value,
-                              std::map<std::string, std::string> &responseHeaders);
+    bool ParseResponseHeaders(napi_env env, napi_value value, std::map<std::string, std::string>& responseHeaders);
 
     ParseURLResult ParseURLList(napi_env env, napi_value value, std::vector<std::string>& urlList);
 
@@ -346,10 +294,8 @@ public:
 
     std::vector<uint8_t> ParseUint8Array(napi_env env, napi_value value);
 
-    void InjectOfflineResource(const std::vector<std::string>& urlList,
-                               const std::vector<uint8_t>& resource,
-                               const std::map<std::string, std::string>& response_headers,
-                               const uint32_t type);
+    void InjectOfflineResource(const std::vector<std::string>& urlList, const std::vector<uint8_t>& resource,
+        const std::map<std::string, std::string>& response_headers, const uint32_t type);
 
     ErrCode SetUrlTrustList(const std::string& urlTrustList, std::string& detailErrMsg);
 
@@ -360,44 +306,34 @@ public:
 
     bool IsAdsBlockEnabledForCurPage();
 
-    bool ParseJsLengthToInt(napi_env env,
-                            napi_value jsLength,
-                            PixelUnit& type,
-                            int32_t& result);
+    bool ParseJsLengthToInt(napi_env env, napi_value jsLength, PixelUnit& type, int32_t& result);
 
-    ErrCode WebPageSnapshot(const char* id,
-                            PixelUnit type,
-                            int32_t width,
-                            int32_t height,
-                            const WebSnapshotCallback callback);
+    ErrCode WebPageSnapshot(
+        const char* id, PixelUnit type, int32_t width, int32_t height, const WebSnapshotCallback callback);
 
     void UpdateInstanceId(int32_t newId);
 
     void SetBackForwardCacheOptions(int32_t size, int32_t timeToLive);
 
-    void SetPathAllowingUniversalAccess(const std::vector<std::string>& pathList,
-                                        std::string& errorPath);
+    void SetPathAllowingUniversalAccess(const std::vector<std::string>& pathList, std::string& errorPath);
 
-    void ScrollToWithAnime(float x, float y, int32_t duration) ;
+    void ScrollToWithAnime(float x, float y, int32_t duration);
 
-    void ScrollByWithAnime(float deltaX, float deltaY, int32_t duration) ;
+    void ScrollByWithAnime(float deltaX, float deltaY, int32_t duration);
 
     bool ScrollByWithResult(float deltaX, float deltaY);
 
 private:
     int ConverToWebHitTestType(int hitType);
 
-    bool GetRawFileUrl(const std::string &fileName,
-        const std::string& bundleName, const std::string& moduleName, std::string &result);
+    bool GetRawFileUrl(
+        const std::string& fileName, const std::string& bundleName, const std::string& moduleName, std::string& result);
 
     bool ParseRawFileUrl(napi_env env, napi_value urlObj, std::string& result);
 
     bool GetResourceUrl(napi_env env, napi_value urlObj, std::string& result);
 
-    bool ParseJsLengthResourceToInt(napi_env env,
-                                    napi_value jsLength,
-                                    PixelUnit& type,
-                                    int32_t& result);
+    bool ParseJsLengthResourceToInt(napi_env env, napi_value jsLength, PixelUnit& type, int32_t& result);
     bool GetHapModuleInfo();
 
 public:

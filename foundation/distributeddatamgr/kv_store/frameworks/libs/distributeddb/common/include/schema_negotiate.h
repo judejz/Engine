@@ -21,47 +21,57 @@
 
 namespace DistributedDB {
 struct SyncOpinion {
-    bool permitSync = false;
-    bool requirePeerConvert = false;
-    bool checkOnReceive = false;
+  bool permitSync = false;
+  bool requirePeerConvert = false;
+  bool checkOnReceive = false;
 };
 
 struct SyncStrategy {
-    bool permitSync = false;
-    bool convertOnSend = false;
-    bool convertOnReceive = false;
-    bool checkOnReceive = false;
+  bool permitSync = false;
+  bool convertOnSend = false;
+  bool convertOnReceive = false;
+  bool checkOnReceive = false;
 };
 
-using RelationalSyncOpinion = std::map<std::string, SyncOpinion, CaseInsensitiveComparator>;
-using RelationalSyncStrategy = std::map<std::string, SyncStrategy, CaseInsensitiveComparator>;
+using RelationalSyncOpinion =
+    std::map<std::string, SyncOpinion, CaseInsensitiveComparator>;
+using RelationalSyncStrategy =
+    std::map<std::string, SyncStrategy, CaseInsensitiveComparator>;
 
 class SchemaNegotiate {
 public:
-    // The remoteSchemaType may beyond local SchemaType definition
-    static SyncOpinion MakeLocalSyncOpinion(const SchemaObject &localSchema, const std::string &remoteSchema,
-        uint8_t remoteSchemaType);
+  // The remoteSchemaType may beyond local SchemaType definition
+  static SyncOpinion MakeLocalSyncOpinion(const SchemaObject &localSchema,
+                                          const std::string &remoteSchema,
+                                          uint8_t remoteSchemaType);
 
-    // The remoteOpinion.checkOnReceive is ignored
-    static SyncStrategy ConcludeSyncStrategy(const SyncOpinion &localOpinion, const SyncOpinion &remoteOpinion);
+  // The remoteOpinion.checkOnReceive is ignored
+  static SyncStrategy ConcludeSyncStrategy(const SyncOpinion &localOpinion,
+                                           const SyncOpinion &remoteOpinion);
 
-    static RelationalSyncOpinion MakeLocalSyncOpinion(const RelationalSchemaObject &localSchema,
-        const std::string &remoteSchema, uint8_t remoteSchemaType);
+  static RelationalSyncOpinion
+  MakeLocalSyncOpinion(const RelationalSchemaObject &localSchema,
+                       const std::string &remoteSchema,
+                       uint8_t remoteSchemaType);
 
-    // The remoteOpinion.checkOnReceive is ignored
-    static RelationalSyncStrategy ConcludeSyncStrategy(const RelationalSyncOpinion &localOpinion,
-        const RelationalSyncOpinion &remoteOpinion);
+  // The remoteOpinion.checkOnReceive is ignored
+  static RelationalSyncStrategy
+  ConcludeSyncStrategy(const RelationalSyncOpinion &localOpinion,
+                       const RelationalSyncOpinion &remoteOpinion);
 
-    static uint32_t CalculateParcelLen(const RelationalSyncOpinion &opinions);
-    static int SerializeData(const RelationalSyncOpinion &opinions, Parcel &parcel);
-    static int DeserializeData(Parcel &parcel, RelationalSyncOpinion &opinion);
+  static uint32_t CalculateParcelLen(const RelationalSyncOpinion &opinions);
+  static int SerializeData(const RelationalSyncOpinion &opinions,
+                           Parcel &parcel);
+  static int DeserializeData(Parcel &parcel, RelationalSyncOpinion &opinion);
+
 private:
-    SchemaNegotiate() = default;
-    ~SchemaNegotiate() = default;
+  SchemaNegotiate() = default;
+  ~SchemaNegotiate() = default;
 
-    static RelationalSyncOpinion MakeOpinionEachTable(const RelationalSchemaObject &localSchema,
-        const RelationalSchemaObject &remoteSchema);
+  static RelationalSyncOpinion
+  MakeOpinionEachTable(const RelationalSchemaObject &localSchema,
+                       const RelationalSchemaObject &remoteSchema);
 };
-}
+} // namespace DistributedDB
 
 #endif // SCHEMA_NEGOTIATE_H

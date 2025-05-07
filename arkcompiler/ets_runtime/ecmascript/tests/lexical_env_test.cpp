@@ -21,12 +21,11 @@
 using namespace panda::ecmascript;
 
 namespace panda::test {
-class LexicalEnvTest : public BaseTestWithScope<false> {
-};
+class LexicalEnvTest : public BaseTestWithScope<false> {};
 
-HWTEST_F_L0(LexicalEnvTest, LexicalEnv_Create)
-{
-    JSHandle<LexicalEnv> lexicalEnv = thread->GetEcmaVM()->GetFactory()->NewLexicalEnv(0);
-    EXPECT_TRUE(lexicalEnv.GetTaggedValue().IsObject());
+HWTEST_F_L0(LexicalEnvTest, LexicalEnv_Create) {
+  JSHandle<LexicalEnv> lexicalEnv =
+      thread->GetEcmaVM()->GetFactory()->NewLexicalEnv(0);
+  EXPECT_TRUE(lexicalEnv.GetTaggedValue().IsObject());
 }
-}  // namespace panda::test
+} // namespace panda::test

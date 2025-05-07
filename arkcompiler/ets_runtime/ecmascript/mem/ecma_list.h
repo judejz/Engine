@@ -22,134 +22,114 @@ namespace panda::ecmascript {
 //  Invoking std::list will cause cross invoking, which is time-consuming.
 //  Therefore, we implement ecma list inside the vm.
 
-template<class T>
-class EcmaList {
+template <class T> class EcmaList {
 public:
-    EcmaList() : first_(nullptr), last_(nullptr) {}
+  EcmaList() : first_(nullptr), last_(nullptr) {}
 
-    explicit EcmaList(T *node) : first_(node), last_(node)
-    {
-        node->LinkPrev(nullptr);
-        node->LinkNext(nullptr);
+  explicit EcmaList(T *node) : first_(node), last_(node) {
+    node->LinkPrev(nullptr);
+    node->LinkNext(nullptr);
+  }
+  ~EcmaList() = default;
+  NO_COPY_SEMANTIC(EcmaList);
+  NO_MOVE_SEMANTIC(EcmaList);
+  void AddNode(T *node) {
+    ASSERT(node != nullptr);
+    if (LIKELY(first_ != nullptr)) {
+      T *lastNext = last_->GetNext();
+      node->LinkNext(lastNext);
+      node->LinkPrev(last_);
+      last_->LinkNext(node);
+      if (lastNext) {
+        lastNext->LinkPrev(node);
+      } else {
+        last_ = node;
+      }
+    } else {
+      node->LinkPrev(nullptr);
+      node->LinkNext(nullptr);
+      first_ = last_ = node;
     }
-    ~EcmaList() = default;
-    NO_COPY_SEMANTIC(EcmaList);
-    NO_MOVE_SEMANTIC(EcmaList);
-    void AddNode(T *node)
-    {
-        ASSERT(node != nullptr);
-        if (LIKELY(first_ != nullptr)) {
-            T *lastNext = last_->GetNext();
-            node->LinkNext(lastNext);
-            node->LinkPrev(last_);
-            last_->LinkNext(node);
-            if (lastNext) {
-                lastNext->LinkPrev(node);
-            } else {
-                last_ = node;
-            }
-        } else {
-            node->LinkPrev(nullptr);
-            node->LinkNext(nullptr);
-            first_ = last_ = node;
-        }
-        length_++;
-    }
+    length_++;
+  }
 
-    void AddNodeToFront(T *node)
-    {
-        ASSERT(node != nullptr);
-        if (LIKELY(last_ != nullptr)) {
-            node->LinkNext(first_);
-            node->LinkPrev(first_->GetPrev());
-            first_->LinkPrev(node);
-            first_ = node;
-        } else {
-            node->LinkPrev(nullptr);
-            node->LinkNext(nullptr);
-            first_ = last_ = node;
-        }
-        length_++;
+  void AddNodeToFront(T *node) {
+    ASSERT(node != nullptr);
+    if (LIKELY(last_ != nullptr)) {
+      node->LinkNext(first_);
+      node->LinkPrev(first_->GetPrev());
+      first_->LinkPrev(node);
+      first_ = node;
+    } else {
+      node->LinkPrev(nullptr);
+      node->LinkNext(nullptr);
+      first_ = last_ = node;
     }
+    length_++;
+  }
 
-    T *PopBack()
-    {
-        T *node = last_;
-        RemoveNode(last_);
-        return node;
-    }
+  T *PopBack() {
+    T *node = last_;
+    RemoveNode(last_);
+    return node;
+  }
 
-    void RemoveNode(T *node)
-    {
-        ASSERT(HasNode(node));
-        if (last_ == node) {
-            // NOLINTNEXTLINE(clang-analyzer-core.CallAndMessage)
-            last_ = node->GetPrev();
-        }
-        if (first_ == node) {
-            // NOLINTNEXTLINE(clang-analyzer-core.CallAndMessage)
-            first_ = node->GetNext();
-        }
-        // NOLINTNEXTLINE(clang-analyzer-core.CallAndMessage)
-        T *next = node->GetNext();
-        // NOLINTNEXTLINE(clang-analyzer-core.CallAndMessage)
-        T *prev = node->GetPrev();
-        if (next != nullptr) {
-            next->LinkPrev(prev);
-        }
-        if (prev != nullptr) {
-            prev->LinkNext(next);
-        }
-        // NOLINTNEXTLINE(clang-analyzer-core.CallAndMessage)
-        node->LinkPrev(nullptr);
-        // NOLINTNEXTLINE(clang-analyzer-core.CallAndMessage)
-        node->LinkNext(nullptr);
-        length_--;
+  void RemoveNode(T *node) {
+    ASSERT(HasNode(node));
+    if (last_ == node) {
+      // NOLINTNEXTLINE(clang-analyzer-core.CallAndMessage)
+      last_ = node->GetPrev();
     }
+    if (first_ == node) {
+      // NOLINTNEXTLINE(clang-analyzer-core.CallAndMessage)
+      first_ = node->GetNext();
+    }
+    // NOLINTNEXTLINE(clang-analyzer-core.CallAndMessage)
+    T *next = node->GetNext();
+    // NOLINTNEXTLINE(clang-analyzer-core.CallAndMessage)
+    T *prev = node->GetPrev();
+    if (next != nullptr) {
+      next->LinkPrev(prev);
+    }
+    if (prev != nullptr) {
+      prev->LinkNext(next);
+    }
+    // NOLINTNEXTLINE(clang-analyzer-core.CallAndMessage)
+    node->LinkPrev(nullptr);
+    // NOLINTNEXTLINE(clang-analyzer-core.CallAndMessage)
+    node->LinkNext(nullptr);
+    length_--;
+  }
 
-    bool HasNode(T *node)
-    {
-        T *it = first_;
-        while (it != nullptr) {
-            if (it == node) {
-                return true;
-            }
-            it = it->GetNext();
-        }
-        return false;
+  bool HasNode(T *node) {
+    T *it = first_;
+    while (it != nullptr) {
+      if (it == node) {
+        return true;
+      }
+      it = it->GetNext();
     }
+    return false;
+  }
 
-    T *GetFirst() const
-    {
-        return first_;
-    }
+  T *GetFirst() const { return first_; }
 
-    T *GetLast() const
-    {
-        return last_;
-    }
+  T *GetLast() const { return last_; }
 
-    bool IsEmpty() const
-    {
-        return last_ == nullptr;
-    }
+  bool IsEmpty() const { return last_ == nullptr; }
 
-    void Clear()
-    {
-        first_ = last_ = nullptr;
-        length_ = 0;
-    }
+  void Clear() {
+    first_ = last_ = nullptr;
+    length_ = 0;
+  }
 
-    uint32_t GetLength() const
-    {
-        return length_;
-    }
+  uint32_t GetLength() const { return length_; }
 
 private:
-    T *first_;
-    T *last_;
-    uint32_t length_{0};
+  T *first_;
+  T *last_;
+  uint32_t length_{0};
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_MEM_ECMALIST_H
+#endif // ECMASCRIPT_MEM_ECMALIST_H

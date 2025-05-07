@@ -51,8 +51,8 @@ void SubMenuLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     auto parentItemPattern = parentMenuItem->GetPattern<MenuItemPattern>();
     CHECK_NULL_VOID(parentItemPattern);
     auto expandingMode = parentItemPattern->GetExpandingMode();
-    OffsetF position = GetSubMenuLayoutOffset(layoutWrapper, parentMenuItem, size,
-        expandingMode == SubMenuExpandingMode::STACK);
+    OffsetF position =
+        GetSubMenuLayoutOffset(layoutWrapper, parentMenuItem, size, expandingMode == SubMenuExpandingMode::STACK);
     geometryNode->SetMarginFrameOffset(position);
     if (parentMenuItem) {
         auto parentPattern = parentMenuItem->GetPattern<MenuItemPattern>();
@@ -80,8 +80,8 @@ void SubMenuLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     child->Layout();
 }
 
-OffsetF SubMenuLayoutAlgorithm::GetSubMenuLayoutOffset(LayoutWrapper* layoutWrapper,
-    const RefPtr<FrameNode>& parentMenuItem, const SizeF& size, bool stacked)
+OffsetF SubMenuLayoutAlgorithm::GetSubMenuLayoutOffset(
+    LayoutWrapper* layoutWrapper, const RefPtr<FrameNode>& parentMenuItem, const SizeF& size, bool stacked)
 {
     OffsetF position;
     auto layoutDirection = layoutWrapper->GetLayoutProperty()->GetNonAutoLayoutDirection();
@@ -92,8 +92,8 @@ OffsetF SubMenuLayoutAlgorithm::GetSubMenuLayoutOffset(LayoutWrapper* layoutWrap
     return position;
 }
 
-OffsetF SubMenuLayoutAlgorithm::MenuLayoutAvoidAlgorithm(const RefPtr<FrameNode>& parentMenuItem,
-    const SizeF& size, bool stacked)
+OffsetF SubMenuLayoutAlgorithm::MenuLayoutAvoidAlgorithm(
+    const RefPtr<FrameNode>& parentMenuItem, const SizeF& size, bool stacked)
 {
     auto pipelineContext = PipelineContext::GetMainPipelineContext();
     CHECK_NULL_RETURN(pipelineContext, NG::OffsetF(0.0f, 0.0f));
@@ -122,10 +122,9 @@ OffsetF SubMenuLayoutAlgorithm::GetSubMenuPosition(const RefPtr<FrameNode>& pare
         if (parentItemPattern != nullptr) {
             auto parentMenu = parentItemPattern->GetMenu();
             position = parentMenu == nullptr
-                ? parentMenuItem->GetPaintRectOffset() + OffsetF(parentItemFrameSize.Width(), 0.0)
-                : OffsetF(parentMenu->GetPaintRectOffset().GetX(),
-                    parentMenuItem->GetPaintRectOffset().GetY() +
-                    parentItemFrameSize.Height()); // * 0.95
+                           ? parentMenuItem->GetPaintRectOffset() + OffsetF(parentItemFrameSize.Width(), 0.0)
+                           : OffsetF(parentMenu->GetPaintRectOffset().GetX(),
+                                 parentMenuItem->GetPaintRectOffset().GetY() + parentItemFrameSize.Height()); // * 0.95
         }
     } else {
         position = parentMenuItem->GetPaintRectOffset() + OffsetF(parentItemFrameSize.Width(), 0.0);
@@ -207,8 +206,7 @@ float SubMenuLayoutAlgorithm::VerticalLayoutSubMenu(const SizeF& size, float pos
 }
 
 // returns submenu horizontal offset
-float SubMenuLayoutAlgorithm::HorizontalLayoutSubMenu(
-    const SizeF& size, float position, const SizeF& menuItemSize)
+float SubMenuLayoutAlgorithm::HorizontalLayoutSubMenu(const SizeF& size, float position, const SizeF& menuItemSize)
 {
     float wrapperWidth = wrapperSize_.Width();
     float rightSpace = wrapperWidth - position;

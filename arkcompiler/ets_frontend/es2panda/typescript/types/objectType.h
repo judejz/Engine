@@ -18,15 +18,15 @@
 
 #include "type.h"
 
-#include <typescript/types/objectDescriptor.h>
 #include <binder/variable.h>
+#include <typescript/types/objectDescriptor.h>
 
-#include <util/ustring.h>
 #include <util/enumbitops.h>
+#include <util/ustring.h>
 
 namespace panda::es2panda::binder {
 class LocalVariable;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::checker {
 
@@ -38,173 +38,140 @@ OBJECT_TYPE_MAPPING(DECLARE_OBJECT_TYPENAMES)
 #undef DECLARE_OBJECT_TYPENAMES
 
 enum class ObjectFlags : uint8_t {
-    NO_OPTS = 0,
-    CHECK_EXCESS_PROPS = 1 << 0,
-    RESOLVED_MEMBERS = 1 << 1,
-    RESOLVED_BASE_TYPES = 1 << 2,
-    RESOLVED_DECLARED_MEMBERS = 1 << 3,
+  NO_OPTS = 0,
+  CHECK_EXCESS_PROPS = 1 << 0,
+  RESOLVED_MEMBERS = 1 << 1,
+  RESOLVED_BASE_TYPES = 1 << 2,
+  RESOLVED_DECLARED_MEMBERS = 1 << 3,
 };
 
 DEFINE_BITOPS(ObjectFlags)
 
 class ObjectType : public Type {
 public:
-    enum class ObjectTypeKind {
-        LITERAL,
-        CLASS,
-        INTERFACE,
-        TUPLE,
-        FUNCTION,
-    };
+  enum class ObjectTypeKind {
+    LITERAL,
+    CLASS,
+    INTERFACE,
+    TUPLE,
+    FUNCTION,
+  };
 
-#define OBJECT_TYPE_IS_CHECKS(objectKind, typeName)  \
-    bool Is##typeName() const                        \
-    {                                                \
-        return kind_ == objectKind;                  \
-    }
-    OBJECT_TYPE_MAPPING(OBJECT_TYPE_IS_CHECKS)
+#define OBJECT_TYPE_IS_CHECKS(objectKind, typeName)                            \
+  bool Is##typeName() const { return kind_ == objectKind; }
+  OBJECT_TYPE_MAPPING(OBJECT_TYPE_IS_CHECKS)
 #undef OBJECT_TYPE_IS_CHECKS
 
-#define OBJECT_TYPE_AS_CASTS(objectKind, typeName)       \
-    typeName *As##typeName()                             \
-    {                                                    \
-        ASSERT(Is##typeName());                          \
-        return reinterpret_cast<typeName *>(this);       \
-    }                                                    \
-    const typeName *As##typeName() const                 \
-    {                                                    \
-        ASSERT(Is##typeName());                          \
-        return reinterpret_cast<const typeName *>(this); \
-    }
-    OBJECT_TYPE_MAPPING(OBJECT_TYPE_AS_CASTS)
+#define OBJECT_TYPE_AS_CASTS(objectKind, typeName)                             \
+  typeName *As##typeName() {                                                   \
+    ASSERT(Is##typeName());                                                    \
+    return reinterpret_cast<typeName *>(this);                                 \
+  }                                                                            \
+  const typeName *As##typeName() const {                                       \
+    ASSERT(Is##typeName());                                                    \
+    return reinterpret_cast<const typeName *>(this);                           \
+  }
+  OBJECT_TYPE_MAPPING(OBJECT_TYPE_AS_CASTS)
 #undef OBJECT_TYPE_AS_CASTS
 
-    explicit ObjectType(ObjectType::ObjectTypeKind kind)
-        : Type(TypeFlag::OBJECT), kind_(kind), desc_(nullptr), objFlag_(ObjectFlags::NO_OPTS)
-    {
+  explicit ObjectType(ObjectType::ObjectTypeKind kind)
+      : Type(TypeFlag::OBJECT), kind_(kind), desc_(nullptr),
+        objFlag_(ObjectFlags::NO_OPTS) {}
+
+  ObjectType(ObjectType::ObjectTypeKind kind, ObjectDescriptor *desc)
+      : Type(TypeFlag::OBJECT), kind_(kind), desc_(desc),
+        objFlag_(ObjectFlags::NO_OPTS) {}
+
+  ObjectType::ObjectTypeKind Kind() const { return kind_; }
+
+  virtual ArenaVector<Signature *> CallSignatures() {
+    return desc_->callSignatures;
+  }
+
+  virtual ArenaVector<Signature *> ConstructSignatures() {
+    return desc_->constructSignatures;
+  }
+
+  virtual const IndexInfo *StringIndexInfo() const {
+    return desc_->stringIndexInfo;
+  }
+
+  virtual const IndexInfo *NumberIndexInfo() const {
+    return desc_->numberIndexInfo;
+  }
+
+  virtual IndexInfo *StringIndexInfo() { return desc_->stringIndexInfo; }
+
+  virtual IndexInfo *NumberIndexInfo() { return desc_->numberIndexInfo; }
+
+  virtual ArenaVector<binder::LocalVariable *> Properties() {
+    return desc_->properties;
+  }
+
+  ObjectDescriptor *Desc() { return desc_; }
+
+  const ObjectDescriptor *Desc() const { return desc_; }
+
+  void AddProperty(binder::LocalVariable *prop) {
+    desc_->properties.push_back(prop);
+  }
+
+  virtual binder::LocalVariable *
+  GetProperty(const util::StringView &name,
+              [[maybe_unused]] bool searchInBase) const {
+    for (auto *it : desc_->properties) {
+      if (name == it->Name()) {
+        return it;
+      }
     }
 
-    ObjectType(ObjectType::ObjectTypeKind kind, ObjectDescriptor *desc)
-        : Type(TypeFlag::OBJECT), kind_(kind), desc_(desc), objFlag_(ObjectFlags::NO_OPTS)
-    {
-    }
+    return nullptr;
+  }
 
-    ObjectType::ObjectTypeKind Kind() const
-    {
-        return kind_;
-    }
+  void AddCallSignature(Signature *signature) {
+    desc_->callSignatures.push_back(signature);
+  }
 
-    virtual ArenaVector<Signature *> CallSignatures()
-    {
-        return desc_->callSignatures;
-    }
+  void AddConstructSignature(Signature *signature) {
+    desc_->constructSignatures.push_back(signature);
+  }
 
-    virtual ArenaVector<Signature *> ConstructSignatures()
-    {
-        return desc_->constructSignatures;
-    }
+  void AddObjectFlag(ObjectFlags flag) { objFlag_ |= flag; }
 
-    virtual const IndexInfo *StringIndexInfo() const
-    {
-        return desc_->stringIndexInfo;
-    }
+  void RemoveObjectFlag(ObjectFlags flag) { flag &= ~flag; }
 
-    virtual const IndexInfo *NumberIndexInfo() const
-    {
-        return desc_->numberIndexInfo;
-    }
+  bool HasObjectFlag(ObjectFlags flag) const { return (objFlag_ & flag) != 0; }
 
-    virtual IndexInfo *StringIndexInfo()
-    {
-        return desc_->stringIndexInfo;
-    }
+  static bool
+  SignatureRelatedToSomeSignature(TypeRelation *relation,
+                                  Signature *sourceSignature,
+                                  ArenaVector<Signature *> *targetSignatures);
 
-    virtual IndexInfo *NumberIndexInfo()
-    {
-        return desc_->numberIndexInfo;
-    }
+  static bool EachSignatureRelatedToSomeSignature(
+      TypeRelation *relation, const ArenaVector<Signature *> &sourceSignatures,
+      const ArenaVector<Signature *> &targetSignatures);
 
-    virtual ArenaVector<binder::LocalVariable *> Properties()
-    {
-        return desc_->properties;
-    }
+  void Identical(TypeRelation *relation, Type *other) override;
+  void AssignmentTarget(TypeRelation *relation, Type *source) override;
 
-    ObjectDescriptor *Desc()
-    {
-        return desc_;
-    }
-
-    const ObjectDescriptor *Desc() const
-    {
-        return desc_;
-    }
-
-    void AddProperty(binder::LocalVariable *prop)
-    {
-        desc_->properties.push_back(prop);
-    }
-
-    virtual binder::LocalVariable *GetProperty(const util::StringView &name, [[maybe_unused]] bool searchInBase) const
-    {
-        for (auto *it : desc_->properties) {
-            if (name == it->Name()) {
-                return it;
-            }
-        }
-
-        return nullptr;
-    }
-
-    void AddCallSignature(Signature *signature)
-    {
-        desc_->callSignatures.push_back(signature);
-    }
-
-    void AddConstructSignature(Signature *signature)
-    {
-        desc_->constructSignatures.push_back(signature);
-    }
-
-    void AddObjectFlag(ObjectFlags flag)
-    {
-        objFlag_ |= flag;
-    }
-
-    void RemoveObjectFlag(ObjectFlags flag)
-    {
-        flag &= ~flag;
-    }
-
-    bool HasObjectFlag(ObjectFlags flag) const
-    {
-        return (objFlag_ & flag) != 0;
-    }
-
-    static bool SignatureRelatedToSomeSignature(TypeRelation *relation, Signature *sourceSignature,
-                                                ArenaVector<Signature *> *targetSignatures);
-
-    static bool EachSignatureRelatedToSomeSignature(TypeRelation *relation,
-                                                    const ArenaVector<Signature *> &sourceSignatures,
-                                                    const ArenaVector<Signature *> &targetSignatures);
-
-    void Identical(TypeRelation *relation, Type *other) override;
-    void AssignmentTarget(TypeRelation *relation, Type *source) override;
-
-    void checkExcessProperties(TypeRelation *relation, ObjectType *source);
-    void AssignProperties(TypeRelation *relation, ObjectType *source);
-    void AssignSignatures(TypeRelation *relation, ObjectType *source, bool assignCallSignatures = true);
-    void AssignIndexInfo(TypeRelation *relation, ObjectType *source, bool assignNumberInfo = true);
+  void checkExcessProperties(TypeRelation *relation, ObjectType *source);
+  void AssignProperties(TypeRelation *relation, ObjectType *source);
+  void AssignSignatures(TypeRelation *relation, ObjectType *source,
+                        bool assignCallSignatures = true);
+  void AssignIndexInfo(TypeRelation *relation, ObjectType *source,
+                       bool assignNumberInfo = true);
 
 protected:
-    ObjectTypeKind kind_;
-    ObjectDescriptor *desc_;
-    ObjectFlags objFlag_;
+  ObjectTypeKind kind_;
+  ObjectDescriptor *desc_;
+  ObjectFlags objFlag_;
 
 private:
-    bool IsPropertiesIdentical(TypeRelation *relation, ObjectType *otherObj);
-    bool IsIndexInfosIdentical(TypeRelation *relation, IndexInfo *descIndexInfo, IndexInfo *otherIndexInfo);
+  bool IsPropertiesIdentical(TypeRelation *relation, ObjectType *otherObj);
+  bool IsIndexInfosIdentical(TypeRelation *relation, IndexInfo *descIndexInfo,
+                             IndexInfo *otherIndexInfo);
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_OBJECT_TYPE_H */

@@ -16,8 +16,8 @@
 #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_INNER_EVENT_H
 #define BASE_EVENTHANDLER_INTERFACES_INNER_API_INNER_EVENT_H
 
-#include <cstdint>
 #include <chrono>
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <string>
@@ -42,7 +42,7 @@ public:
     using Clock = std::chrono::steady_clock;
     using TimePoint = std::chrono::time_point<Clock>;
     using Callback = std::function<void()>;
-    using Pointer = std::unique_ptr<InnerEvent, void (*)(InnerEvent *)>;
+    using Pointer = std::unique_ptr<InnerEvent, void (*)(InnerEvent*)>;
 
     class Waiter {
     public:
@@ -74,7 +74,7 @@ public:
      * @return Returns the pointer of InnerEvent instance.
      */
     template<typename T>
-    static inline Pointer Get(uint32_t innerEventId, const std::shared_ptr<T> &object, int64_t param = 0)
+    static inline Pointer Get(uint32_t innerEventId, const std::shared_ptr<T>& object, int64_t param = 0)
     {
         auto event = Get(innerEventId, param);
         event->SaveSharedPtr(object);
@@ -90,7 +90,7 @@ public:
      * @return Returns the pointer of InnerEvent instance.
      */
     template<typename T>
-    static inline Pointer Get(uint32_t innerEventId, const std::weak_ptr<T> &object, int64_t param = 0)
+    static inline Pointer Get(uint32_t innerEventId, const std::weak_ptr<T>& object, int64_t param = 0)
     {
         auto event = Get(innerEventId, param);
         event->SaveSharedPtr(object);
@@ -106,7 +106,7 @@ public:
      * @return Returns the pointer of InnerEvent instance.
      */
     template<typename T, typename D>
-    static inline Pointer Get(uint32_t innerEventId, std::unique_ptr<T, D> &&object, int64_t param = 0)
+    static inline Pointer Get(uint32_t innerEventId, std::unique_ptr<T, D>&& object, int64_t param = 0)
     {
         auto event = Get(innerEventId, param);
         event->SaveUniquePtr(object);
@@ -122,7 +122,7 @@ public:
      * @return Returns the pointer of InnerEvent instance.
      */
     template<typename T, typename D>
-    static inline Pointer Get(uint32_t innerEventId, std::unique_ptr<T, D> &object, int64_t param = 0)
+    static inline Pointer Get(uint32_t innerEventId, std::unique_ptr<T, D>& object, int64_t param = 0)
     {
         auto event = Get(innerEventId, param);
         event->SaveUniquePtr(object);
@@ -138,7 +138,7 @@ public:
      * @return Returns the pointer of InnerEvent instance.
      */
     template<typename T>
-    static inline Pointer Get(uint32_t innerEventId, int64_t param, const std::shared_ptr<T> &object)
+    static inline Pointer Get(uint32_t innerEventId, int64_t param, const std::shared_ptr<T>& object)
     {
         auto event = Get(innerEventId, param);
         event->SaveSharedPtr(object);
@@ -154,7 +154,7 @@ public:
      * @return Returns the pointer of InnerEvent instance.
      */
     template<typename T>
-    static inline Pointer Get(uint32_t innerEventId, int64_t param, const std::weak_ptr<T> &object)
+    static inline Pointer Get(uint32_t innerEventId, int64_t param, const std::weak_ptr<T>& object)
     {
         auto event = Get(innerEventId, param);
         event->SaveSharedPtr(object);
@@ -170,7 +170,7 @@ public:
      * @return Returns the pointer of InnerEvent instance.
      */
     template<typename T, typename D>
-    static inline Pointer Get(uint32_t innerEventId, int64_t param, std::unique_ptr<T, D> &&object)
+    static inline Pointer Get(uint32_t innerEventId, int64_t param, std::unique_ptr<T, D>&& object)
     {
         auto event = Get(innerEventId, param);
         event->SaveUniquePtr(object);
@@ -186,7 +186,7 @@ public:
      * @return Returns the pointer of InnerEvent instance.
      */
     template<typename T, typename D>
-    static inline Pointer Get(uint32_t innerEventId, int64_t param, std::unique_ptr<T, D> &object)
+    static inline Pointer Get(uint32_t innerEventId, int64_t param, std::unique_ptr<T, D>& object)
     {
         auto event = Get(innerEventId, param);
         event->SaveUniquePtr(object);
@@ -200,7 +200,7 @@ public:
      * @param name Name of task.
      * @return Returns the pointer of InnerEvent instance, if callback is invalid, returns nullptr object.
      */
-    static Pointer Get(const Callback &callback, const std::string &name = std::string());
+    static Pointer Get(const Callback& callback, const std::string& name = std::string());
 
     /**
      * Get InnerEvent instance from pool.
@@ -224,7 +224,7 @@ public:
      *
      * @param owner Owner for the event.
      */
-    inline void SetOwner(const std::shared_ptr<EventHandler> &owner)
+    inline void SetOwner(const std::shared_ptr<EventHandler>& owner)
     {
         owner_ = owner;
     }
@@ -234,7 +234,7 @@ public:
      *
      * @return Returns handle time of the event after it has been sent.
      */
-    inline const TimePoint &GetHandleTime() const
+    inline const TimePoint& GetHandleTime() const
     {
         return handleTime_;
     }
@@ -244,7 +244,7 @@ public:
      *
      * @param handleTime Handle time of the event.
      */
-    inline void SetHandleTime(const TimePoint &handleTime)
+    inline void SetHandleTime(const TimePoint& handleTime)
     {
         handleTime_ = handleTime;
     }
@@ -254,7 +254,7 @@ public:
      *
      * @return Returns send time of the event after it has been sent.
      */
-    inline const TimePoint &GetSendTime() const
+    inline const TimePoint& GetSendTime() const
     {
         return sendTime_;
     }
@@ -264,7 +264,7 @@ public:
      *
      * @param sendTime Send time of the event.
      */
-    inline void SetSendTime(const TimePoint &sendTime)
+    inline void SetSendTime(const TimePoint& sendTime)
     {
         sendTime_ = sendTime;
     }
@@ -299,12 +299,12 @@ public:
     template<typename T>
     std::shared_ptr<T> GetSharedObject() const
     {
-        const std::shared_ptr<T> &sharedObject = *reinterpret_cast<const std::shared_ptr<T> *>(smartPtr_);
+        const std::shared_ptr<T>& sharedObject = *reinterpret_cast<const std::shared_ptr<T>*>(smartPtr_);
         if (CalculateSmartPtrTypeId(sharedObject) == smartPtrTypeId_) {
             return sharedObject;
         }
 
-        const std::weak_ptr<T> &weakObject = *reinterpret_cast<const std::weak_ptr<T> *>(smartPtr_);
+        const std::weak_ptr<T>& weakObject = *reinterpret_cast<const std::weak_ptr<T>*>(smartPtr_);
         if (CalculateSmartPtrTypeId(weakObject) == smartPtrTypeId_) {
             return weakObject.lock();
         }
@@ -321,7 +321,7 @@ public:
     template<typename T>
     std::unique_ptr<T> GetUniqueObject() const
     {
-        std::unique_ptr<T> &object = *reinterpret_cast<std::unique_ptr<T> *>(smartPtr_);
+        std::unique_ptr<T>& object = *reinterpret_cast<std::unique_ptr<T>*>(smartPtr_);
         if (CalculateSmartPtrTypeId(object) == smartPtrTypeId_) {
             return std::move(object);
         }
@@ -338,7 +338,7 @@ public:
     template<typename T, typename D>
     std::unique_ptr<T, D> GetUniqueObject() const
     {
-        std::unique_ptr<T, D> &object = *reinterpret_cast<std::unique_ptr<T, D> *>(smartPtr_);
+        std::unique_ptr<T, D>& object = *reinterpret_cast<std::unique_ptr<T, D>*>(smartPtr_);
         if (CalculateSmartPtrTypeId(object) == smartPtrTypeId_) {
             return std::move(object);
         }
@@ -353,7 +353,7 @@ public:
      *
      * @return Returns the task name.
      */
-    inline const std::string &GetTaskName() const
+    inline const std::string& GetTaskName() const
     {
         return taskName_;
     }
@@ -364,7 +364,7 @@ public:
      *
      * @return Returns the callback of the task.
      */
-    inline const Callback &GetTaskCallback() const
+    inline const Callback& GetTaskCallback() const
     {
         return taskCallback_;
     }
@@ -374,7 +374,7 @@ public:
      *
      * @return Returns the callback of the task.
      */
-    inline const Callback &GetTask() const
+    inline const Callback& GetTask() const
     {
         return GetTaskCallback();
     }
@@ -398,7 +398,7 @@ public:
     std::string Dump();
 
 private:
-    using SmartPtrDestructor = void (*)(void *);
+    using SmartPtrDestructor = void (*)(void*);
 
     InnerEvent() = default;
     ~InnerEvent() = default;
@@ -408,15 +408,15 @@ private:
     static void WarnSmartPtrCastMismatch();
 
     template<typename T>
-    static void ReleaseSmartPtr(void *smartPtr)
+    static void ReleaseSmartPtr(void* smartPtr)
     {
         if (smartPtr != nullptr) {
-            delete reinterpret_cast<T *>(smartPtr);
+            delete reinterpret_cast<T*>(smartPtr);
         }
     }
 
     template<typename T>
-    inline void SaveSharedPtr(const T &object)
+    inline void SaveSharedPtr(const T& object)
     {
         smartPtr_ = new T(object);
         smartPtrDtor_ = ReleaseSmartPtr<T>;
@@ -424,7 +424,7 @@ private:
     }
 
     template<typename T>
-    inline void SaveUniquePtr(T &object)
+    inline void SaveUniquePtr(T& object)
     {
         smartPtr_ = new T(std::move(object));
         smartPtrDtor_ = ReleaseSmartPtr<T>;
@@ -452,11 +452,11 @@ private:
 #ifdef __GXX_RTTI
     // If RTTI(Run-Time Type Info) is enabled, use hash code of type info.
     template<typename T>
-    static inline size_t CalculateSmartPtrTypeId(const T &)
+    static inline size_t CalculateSmartPtrTypeId(const T&)
     {
         return typeid(T).hash_code();
     }
-#else   // #ifdef __GXX_RTTI
+#else  // #ifdef __GXX_RTTI
     // Otherwise, generate type id using smart pointer type and the size of the elements they contain.
     static const size_t SHARED_PTR_TYPE = 0x10000000;
     static const size_t WEAK_PTR_TYPE = 0x20000000;
@@ -464,32 +464,32 @@ private:
     static const size_t UNIQUE_PTR_ARRAY_TYPE = 0x40000000;
 
     template<typename T>
-    static inline size_t CalculateSmartPtrTypeId(const std::shared_ptr<T> &)
+    static inline size_t CalculateSmartPtrTypeId(const std::shared_ptr<T>&)
     {
         return (sizeof(T) | SHARED_PTR_TYPE);
     }
 
     template<typename T>
-    static inline size_t CalculateSmartPtrTypeId(const std::weak_ptr<T> &)
+    static inline size_t CalculateSmartPtrTypeId(const std::weak_ptr<T>&)
     {
         return (sizeof(T) | WEAK_PTR_TYPE);
     }
 
     template<typename T, typename D>
-    static inline size_t CalculateSmartPtrTypeId(const std::unique_ptr<T, D> &)
+    static inline size_t CalculateSmartPtrTypeId(const std::unique_ptr<T, D>&)
     {
         return (sizeof(T) | (sizeof(D) - 1) | UNIQUE_PTR_TYPE);
     }
 
     template<typename T, typename D>
-    static inline size_t CalculateSmartPtrTypeId(const std::unique_ptr<T[], D> &)
+    static inline size_t CalculateSmartPtrTypeId(const std::unique_ptr<T[], D>&)
     {
         return (sizeof(T) | (sizeof(D) - 1) | UNIQUE_PTR_ARRAY_TYPE);
     }
-#endif  // #ifdef __GXX_RTTI
+#endif // #ifdef __GXX_RTTI
 
     // Used by event handler to create waiter.
-    const std::shared_ptr<Waiter> &CreateWaiter();
+    const std::shared_ptr<Waiter>& CreateWaiter();
 
     // Used by event handler to tell whether event has waiter.
     bool HasWaiter() const;
@@ -504,15 +504,15 @@ private:
     TimePoint sendTime_;
 
     // Event id of the event, if it is not a task object
-    uint32_t innerEventId_{0};
+    uint32_t innerEventId_ { 0 };
 
     // Simple parameter for the event.
-    int64_t param_{0};
+    int64_t param_ { 0 };
 
     // Using to save smart pointer
-    size_t smartPtrTypeId_{0};
-    void *smartPtr_{nullptr};
-    SmartPtrDestructor smartPtrDtor_{nullptr};
+    size_t smartPtrTypeId_ { 0 };
+    void* smartPtr_ { nullptr };
+    SmartPtrDestructor smartPtrDtor_ { nullptr };
 
     // Task callback and its name.
     Callback taskCallback_;
@@ -524,7 +524,7 @@ private:
     // use to store hitrace Id
     std::shared_ptr<HiTraceId> hiTraceId_;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_INNER_EVENT_H
+#endif // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_INNER_EVENT_H

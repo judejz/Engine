@@ -26,79 +26,84 @@
 typedef struct HcfX509Crl HcfX509Crl;
 
 struct HcfX509Crl {
-    /** HcfX509Crl inherit HcfCrl. */
-    HcfCrl base;
+  /** HcfX509Crl inherit HcfCrl. */
+  HcfCrl base;
 
-    /** Get the der coding format. */
-    CfResult (*getEncoded)(HcfX509Crl *self, CfEncodingBlob *encodedOut);
+  /** Get the der coding format. */
+  CfResult (*getEncoded)(HcfX509Crl *self, CfEncodingBlob *encodedOut);
 
-    /** Use the public key to verify the signature of CRL. */
-    CfResult (*verify)(HcfX509Crl *self, void *key);
+  /** Use the public key to verify the signature of CRL. */
+  CfResult (*verify)(HcfX509Crl *self, void *key);
 
-    /** Get version number from CRL. */
-    long (*getVersion)(HcfX509Crl *self);
+  /** Get version number from CRL. */
+  long (*getVersion)(HcfX509Crl *self);
 
-    /** Get the issuer name from CRL. Issuer means the entity that signs and publishes the CRL. */
-    CfResult (*getIssuerName)(HcfX509Crl *self, CfBlob *out);
+  /** Get the issuer name from CRL. Issuer means the entity that signs and
+   * publishes the CRL. */
+  CfResult (*getIssuerName)(HcfX509Crl *self, CfBlob *out);
 
-    /** Get lastUpdate value from CRL. */
-    CfResult (*getLastUpdate)(HcfX509Crl *self, CfBlob *out);
+  /** Get lastUpdate value from CRL. */
+  CfResult (*getLastUpdate)(HcfX509Crl *self, CfBlob *out);
 
-    /** Get nextUpdate value from CRL. */
-    CfResult (*getNextUpdate)(HcfX509Crl *self, CfBlob *out);
+  /** Get nextUpdate value from CRL. */
+  CfResult (*getNextUpdate)(HcfX509Crl *self, CfBlob *out);
 
-    /** This method can be used to find CRL entries in indirect CRLs. */
-    CfResult (*getRevokedCert)(HcfX509Crl *self, const CfBlob *serialNumber, HcfX509CrlEntry **entryOut);
+  /** This method can be used to find CRL entries in indirect CRLs. */
+  CfResult (*getRevokedCert)(HcfX509Crl *self, const CfBlob *serialNumber,
+                             HcfX509CrlEntry **entryOut);
 
-    /** This method can be used to find CRL entries in indirect cert. */
-    CfResult (*getRevokedCertWithCert)(HcfX509Crl *self, HcfX509Certificate *cert,
-        HcfX509CrlEntry **entryOut);
+  /** This method can be used to find CRL entries in indirect cert. */
+  CfResult (*getRevokedCertWithCert)(HcfX509Crl *self, HcfX509Certificate *cert,
+                                     HcfX509CrlEntry **entryOut);
 
-    /** Get all entries in this CRL. */
-    CfResult (*getRevokedCerts)(HcfX509Crl *self, CfArray *entrysOut);
+  /** Get all entries in this CRL. */
+  CfResult (*getRevokedCerts)(HcfX509Crl *self, CfArray *entrysOut);
 
-    /** Get the CRL information encoded by Der from this CRL. */
-    CfResult (*getTbsInfo)(HcfX509Crl *self, CfBlob *tbsCertListOut);
+  /** Get the CRL information encoded by Der from this CRL. */
+  CfResult (*getTbsInfo)(HcfX509Crl *self, CfBlob *tbsCertListOut);
 
-    /** Get signature value from CRL. */
-    CfResult (*getSignature)(HcfX509Crl *self, CfBlob *signature);
+  /** Get signature value from CRL. */
+  CfResult (*getSignature)(HcfX509Crl *self, CfBlob *signature);
 
-    /** Get the signature algorithm name of the CRL signature algorithm. */
-    CfResult (*getSignatureAlgName)(HcfX509Crl *self, CfBlob *out);
+  /** Get the signature algorithm name of the CRL signature algorithm. */
+  CfResult (*getSignatureAlgName)(HcfX509Crl *self, CfBlob *out);
 
-    /** Get the signature algorithm oid string from CRL. */
-    CfResult (*getSignatureAlgOid)(HcfX509Crl *self, CfBlob *out);
+  /** Get the signature algorithm oid string from CRL. */
+  CfResult (*getSignatureAlgOid)(HcfX509Crl *self, CfBlob *out);
 
-    /** Get the der encoded signature algorithm parameters from the CRL signature algorithm. */
-    CfResult (*getSignatureAlgParams)(HcfX509Crl *self, CfBlob *sigAlgParamOut);
+  /** Get the der encoded signature algorithm parameters from the CRL signature
+   * algorithm. */
+  CfResult (*getSignatureAlgParams)(HcfX509Crl *self, CfBlob *sigAlgParamOut);
 
-    /** Get all the extensions in CRL. */
-    CfResult (*getExtensions)(HcfX509Crl *self, CfBlob *out);
+  /** Get all the extensions in CRL. */
+  CfResult (*getExtensions)(HcfX509Crl *self, CfBlob *out);
 
-    /** Match the crl with X509CrlMatchParameters. */
-    CfResult (*match)(HcfX509Crl *self, const HcfX509CrlMatchParams *matchParams, bool *out);
+  /** Match the crl with X509CrlMatchParameters. */
+  CfResult (*match)(HcfX509Crl *self, const HcfX509CrlMatchParams *matchParams,
+                    bool *out);
 
-    /** Get the string of crl. */
-    CfResult (*toString)(HcfX509Crl *self, CfBlob *out);
+  /** Get the string of crl. */
+  CfResult (*toString)(HcfX509Crl *self, CfBlob *out);
 
-    /** Get the hashCode of crl. */
-    CfResult (*hashCode)(HcfX509Crl *self, CfBlob *out);
+  /** Get the hashCode of crl. */
+  CfResult (*hashCode)(HcfX509Crl *self, CfBlob *out);
 
-    /** Get the Entension Object of crl. */
-    CfResult (*getExtensionsObject)(HcfX509Crl *self, CfBlob *out);
+  /** Get the Entension Object of crl. */
+  CfResult (*getExtensionsObject)(HcfX509Crl *self, CfBlob *out);
 };
 
 typedef struct HcfX509CrlArray HcfX509CrlArray;
 struct HcfX509CrlArray {
-    HcfX509Crl **data;
-    uint32_t count;
+  HcfX509Crl **data;
+  uint32_t count;
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-CfResult HcfX509CrlCreate(const CfEncodingBlob *inStream, HcfX509Crl **returnObj);
+CfResult HcfX509CrlCreate(const CfEncodingBlob *inStream,
+                          HcfX509Crl **returnObj);
 
 #ifdef __cplusplus
 }

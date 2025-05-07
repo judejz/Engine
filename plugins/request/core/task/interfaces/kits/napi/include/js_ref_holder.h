@@ -29,8 +29,8 @@ public:
     napi_ref Get() const;
 
 private:
-    napi_env env_ {nullptr};
-    napi_ref ref_ {nullptr};
+    napi_env env_ { nullptr };
+    napi_ref ref_ { nullptr };
 };
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_JS_REF_HOLDER_H

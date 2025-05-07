@@ -18,24 +18,24 @@
 
 #include "impl_interface/bitmap_impl.h"
 #include "impl_interface/blender_impl.h"
-#include "impl_interface/pixmap_impl.h"
 #include "impl_interface/camera_impl.h"
 #include "impl_interface/color_filter_impl.h"
 #include "impl_interface/color_space_impl.h"
 #include "impl_interface/core_canvas_impl.h"
 #include "impl_interface/data_impl.h"
+#include "impl_interface/pixmap_impl.h"
 #ifdef ACE_ENABLE_GPU
 #include "impl_interface/gpu_context_impl.h"
 #endif
+#include "impl_interface/OpListHandleImpl.h"
 #include "impl_interface/font_impl.h"
 #include "impl_interface/font_mgr_impl.h"
 #include "impl_interface/image_filter_impl.h"
 #include "impl_interface/image_impl.h"
-#include "impl_interface/vertices_impl.h"
-#include "impl_interface/OpListHandleImpl.h"
 #include "impl_interface/mask_filter_impl.h"
-#include "impl_interface/matrix_impl.h"
 #include "impl_interface/matrix44_impl.h"
+#include "impl_interface/matrix_impl.h"
+#include "impl_interface/memory_stream_impl.h"
 #include "impl_interface/path_effect_impl.h"
 #include "impl_interface/path_impl.h"
 #include "impl_interface/picture_impl.h"
@@ -47,7 +47,7 @@
 #include "impl_interface/shader_effect_impl.h"
 #include "impl_interface/surface_impl.h"
 #include "impl_interface/text_blob_builder_impl.h"
-#include "impl_interface/memory_stream_impl.h"
+#include "impl_interface/vertices_impl.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -89,8 +89,8 @@ public:
     static std::unique_ptr<CameraImpl> CreateCameraImpl();
     static std::unique_ptr<RegionImpl> CreateRegionImpl();
     static std::unique_ptr<FontImpl> CreateFontImpl();
-    static std::unique_ptr<FontImpl> CreateFontImpl(std::shared_ptr<Typeface> typeface,
-        scalar size, scalar scaleX, scalar skewX);
+    static std::unique_ptr<FontImpl> CreateFontImpl(
+        std::shared_ptr<Typeface> typeface, scalar size, scalar scaleX, scalar skewX);
     static std::unique_ptr<FontImpl> CreateFontImpl(const Font& font);
     static std::unique_ptr<TextBlobBuilderImpl> CreateTextBlobBuilderImpl();
     static std::shared_ptr<FontMgrImpl> CreateDefaultFontMgrImpl();

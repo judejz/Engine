@@ -12,9 +12,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include <vector>
-#include <unordered_map>
 #include <gtest/gtest.h>
+#include <unordered_map>
+#include <vector>
 #define private public
 #include "net_connect_utils.h"
 
@@ -32,17 +32,13 @@ public:
     void TearDown();
 };
 
-void NetConnectAdapterTest::SetUpTestCase(void)
-{}
+void NetConnectAdapterTest::SetUpTestCase(void) {}
 
-void NetConnectAdapterTest::TearDownTestCase(void)
-{}
+void NetConnectAdapterTest::TearDownTestCase(void) {}
 
-void NetConnectAdapterTest::SetUp(void)
-{}
+void NetConnectAdapterTest::SetUp(void) {}
 
-void NetConnectAdapterTest::TearDown(void)
-{}
+void NetConnectAdapterTest::TearDown(void) {}
 
 /**
  * @tc.name: NetConnectAdapterTest_001.
@@ -105,8 +101,8 @@ HWTEST_F(NetConnectAdapterTest, NetConnectAdapterTest_002, TestSize.Level1)
         NetConnectSubtype actualType = OHOS::NWeb::NetConnectUtils::ConvertToConnectsubtype(type);
         EXPECT_EQ(exceptType, actualType);
     }
-    EXPECT_EQ(NetConnectSubtype::SUBTYPE_UNKNOWN, OHOS::NWeb::NetConnectUtils::ConvertToConnectsubtype(
-        static_cast<RadioTech>(-1)));
+    EXPECT_EQ(NetConnectSubtype::SUBTYPE_UNKNOWN,
+        OHOS::NWeb::NetConnectUtils::ConvertToConnectsubtype(static_cast<RadioTech>(-1)));
 }
 
 /**
@@ -128,13 +124,14 @@ HWTEST_F(NetConnectAdapterTest, NetConnectAdapterTest_003, TestSize.Level1)
     for (auto iter : typeMap) {
         NetBearType netBearType = iter.first;
         NetConnectType exceptType = iter.second;
-        NetConnectType actualType = OHOS::NWeb::NetConnectUtils::ConvertToConnectType(
-            netBearType, RadioTech::RADIO_TECHNOLOGY_UNKNOWN);
+        NetConnectType actualType =
+            OHOS::NWeb::NetConnectUtils::ConvertToConnectType(netBearType, RadioTech::RADIO_TECHNOLOGY_UNKNOWN);
         EXPECT_EQ(exceptType, actualType);
     }
     const uint32_t BEARER_ELSE = 7;
-    EXPECT_EQ(NetConnectType::CONNECTION_UNKNOWN, OHOS::NWeb::NetConnectUtils::ConvertToConnectType(
-        static_cast<NetBearType>(BEARER_ELSE), RadioTech::RADIO_TECHNOLOGY_UNKNOWN));
+    EXPECT_EQ(NetConnectType::CONNECTION_UNKNOWN,
+        OHOS::NWeb::NetConnectUtils::ConvertToConnectType(
+            static_cast<NetBearType>(BEARER_ELSE), RadioTech::RADIO_TECHNOLOGY_UNKNOWN));
 }
 
 /**
@@ -162,4 +159,4 @@ HWTEST_F(NetConnectAdapterTest, NetConnectAdapterTest_004, TestSize.Level1)
         EXPECT_STREQ(actualStr.c_str(), exceptStr.c_str());
     }
 }
-}
+} // namespace OHOS::NWeb

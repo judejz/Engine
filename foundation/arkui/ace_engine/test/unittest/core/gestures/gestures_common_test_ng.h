@@ -25,8 +25,13 @@
 
 #undef SECURITY_COMPONENT_ENABLE
 
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+#include "test/mock/core/render/mock_media_player.h"
+#include "test/mock/core/render/mock_render_context.h"
+
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
+#include "core/components/scroll/scroll_bar_controller.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "core/components_ng/gestures/gesture_group.h"
@@ -47,12 +52,8 @@
 #include "core/components_ng/gestures/tap_gesture.h"
 #include "core/components_ng/layout/layout_property.h"
 #include "core/components_ng/pattern/gesture/gesture_model_ng.h"
-#include "test/mock/core/render/mock_media_player.h"
-#include "test/mock/core/render/mock_render_context.h"
 #include "core/event/axis_event.h"
 #include "core/event/key_event.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
-#include "core/components/scroll/scroll_bar_controller.h"
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -81,8 +82,7 @@ constexpr double PAN_DISTANCE = 1.0;
 constexpr int32_t TEST_EVENT_ID = 11;
 } // namespace
 
-class GesturesCommonTestNg : public testing::Test {
-};
+class GesturesCommonTestNg : public testing::Test {};
 } // namespace OHOS::Ace::NG
 
-#endif //TEST_UNITTEST_CORE_GESTURES_GESTURES_COMMON_TEST_NG_H
+#endif // TEST_UNITTEST_CORE_GESTURES_GESTURES_COMMON_TEST_NG_H

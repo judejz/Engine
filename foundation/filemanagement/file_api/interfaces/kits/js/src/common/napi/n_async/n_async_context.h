@@ -27,41 +27,43 @@ using NContextCBComplete = std::function<NVal(napi_env, UniError)>;
 
 class NAsyncContext {
 public:
-    UniError err_;
-    NVal res_;
-    NContextCBExec cbExec_;
-    NContextCBComplete cbComplete_;
-    napi_async_work awork_;
-    NRef thisPtr_;
+  UniError err_;
+  NVal res_;
+  NContextCBExec cbExec_;
+  NContextCBComplete cbComplete_;
+  napi_async_work awork_;
+  NRef thisPtr_;
 
-    explicit NAsyncContext(NVal thisPtr) : err_(0), res_(NVal()), cbExec_(nullptr),
-        cbComplete_(nullptr), awork_(nullptr), thisPtr_(thisPtr) {}
-    virtual ~NAsyncContext() = default;
+  explicit NAsyncContext(NVal thisPtr)
+      : err_(0), res_(NVal()), cbExec_(nullptr), cbComplete_(nullptr),
+        awork_(nullptr), thisPtr_(thisPtr) {}
+  virtual ~NAsyncContext() = default;
 };
 
 class NAsyncContextPromise : public NAsyncContext {
 public:
-    napi_deferred deferred_ = nullptr;
-    explicit NAsyncContextPromise(NVal thisPtr) : NAsyncContext(thisPtr) {}
-    ~NAsyncContextPromise() = default;
+  napi_deferred deferred_ = nullptr;
+  explicit NAsyncContextPromise(NVal thisPtr) : NAsyncContext(thisPtr) {}
+  ~NAsyncContextPromise() = default;
 };
 
 class NAsyncContextCallback : public NAsyncContext {
 public:
-    NRef cb_;
-    NAsyncContextCallback(NVal thisPtr, NVal cb) : NAsyncContext(thisPtr), cb_(cb) {}
-    ~NAsyncContextCallback() = default;
+  NRef cb_;
+  NAsyncContextCallback(NVal thisPtr, NVal cb)
+      : NAsyncContext(thisPtr), cb_(cb) {}
+  ~NAsyncContextCallback() = default;
 };
 
 class NAsyncContextLegacy : public NAsyncContext {
 public:
-    NRef cbSucc_;
-    NRef cbFail_;
-    NRef cbFinal_;
-    NAsyncContextLegacy(NVal thisPtr, NVal cbSucc, NVal cbFail, NVal cbFinal)
-        : NAsyncContext(thisPtr), cbSucc_(cbSucc), cbFail_(cbFail), cbFinal_(cbFinal)
-    {}
-    ~NAsyncContextLegacy() = default;
+  NRef cbSucc_;
+  NRef cbFail_;
+  NRef cbFinal_;
+  NAsyncContextLegacy(NVal thisPtr, NVal cbSucc, NVal cbFail, NVal cbFinal)
+      : NAsyncContext(thisPtr), cbSucc_(cbSucc), cbFail_(cbFail),
+        cbFinal_(cbFinal) {}
+  ~NAsyncContextLegacy() = default;
 };
 } // namespace DistributedFS
 } // namespace OHOS

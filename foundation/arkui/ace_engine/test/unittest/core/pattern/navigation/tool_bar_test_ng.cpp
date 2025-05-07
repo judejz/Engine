@@ -17,23 +17,24 @@
 
 #define protected public
 #define private public
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "core/common/agingadapation/aging_adapation_dialog_theme.h"
 #include "core/common/agingadapation/aging_adapation_dialog_util.h"
 #include "core/components_ng/base/view_stack_processor.h"
+#include "core/components_ng/pattern/image/image_layout_property.h"
+#include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_ng/pattern/navigation/bar_item_node.h"
 #include "core/components_ng/pattern/navigation/tool_bar_layout_algorithm.h"
 #include "core/components_ng/pattern/navigation/tool_bar_node.h"
 #include "core/components_ng/pattern/navigation/tool_bar_pattern.h"
-#include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "core/components_ng/pattern/image/image_layout_property.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
 namespace OHOS::Ace::NG {
 namespace {
-    constexpr Color FRONT_COLOR = Color(0xff0000ff);
+constexpr Color FRONT_COLOR = Color(0xff0000ff);
 } // namespace
 class ToolBarTestNg : public testing::Test {
 public:
@@ -142,8 +143,7 @@ HWTEST_F(ToolBarTestNg, ToolbarNodeTest002, TestSize.Level1)
  */
 HWTEST_F(ToolBarTestNg, ToolBarPatternTest002, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavToolbarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavToolbarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto navToolbarPattern = frameNode->GetPattern<NavToolbarPattern>();
     EXPECT_NE(navToolbarPattern, nullptr);
@@ -158,8 +158,7 @@ HWTEST_F(ToolBarTestNg, ToolBarPatternTest002, TestSize.Level1)
  */
 HWTEST_F(ToolBarTestNg, ToolBarPatternTest003, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavToolbarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavToolbarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto navToolbarPattern = frameNode->GetPattern<NavToolbarPattern>();
     EXPECT_NE(navToolbarPattern, nullptr);
@@ -176,8 +175,7 @@ HWTEST_F(ToolBarTestNg, ToolBarPatternTest003, TestSize.Level1)
  */
 HWTEST_F(ToolBarTestNg, ToolBarPatternTest004, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavToolbarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavToolbarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto navToolbarPattern = frameNode->GetPattern<NavToolbarPattern>();
     EXPECT_NE(navToolbarPattern, nullptr);
@@ -193,8 +191,7 @@ HWTEST_F(ToolBarTestNg, ToolBarPatternTest004, TestSize.Level1)
  */
 HWTEST_F(ToolBarTestNg, ToolBarPatternTest005, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavToolbarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavToolbarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto navToolbarPattern = frameNode->GetPattern<NavToolbarPattern>();
     EXPECT_NE(navToolbarPattern, nullptr);
@@ -210,8 +207,7 @@ HWTEST_F(ToolBarTestNg, ToolBarPatternTest005, TestSize.Level1)
  */
 HWTEST_F(ToolBarTestNg, ToolBarPatternTest006, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavToolbarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavToolbarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto navToolbarPattern = frameNode->GetPattern<NavToolbarPattern>();
     EXPECT_NE(navToolbarPattern, nullptr);
@@ -226,8 +222,7 @@ HWTEST_F(ToolBarTestNg, ToolBarPatternTest006, TestSize.Level1)
  */
 HWTEST_F(ToolBarTestNg, ToolBarPatternTest007, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavToolbarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavToolbarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto navToolbarPattern = frameNode->GetPattern<NavToolbarPattern>();
     EXPECT_NE(navToolbarPattern, nullptr);
@@ -242,7 +237,7 @@ HWTEST_F(ToolBarTestNg, ToolBarPatternTest007, TestSize.Level1)
     ASSERT_NE(textNode, nullptr);
 
     auto barItemNode = BarItemNode::GetOrCreateBarItemNode(
-            V2::BAR_ITEM_ETS_TAG, 1000, []() { return AceType::MakeRefPtr<Pattern>(); });
+        V2::BAR_ITEM_ETS_TAG, 1000, []() { return AceType::MakeRefPtr<Pattern>(); });
     barItemNode->SetIconNode(imageNode);
     barItemNode->SetTextNode(textNode);
 
@@ -259,8 +254,7 @@ HWTEST_F(ToolBarTestNg, ToolBarPatternTest007, TestSize.Level1)
  */
 HWTEST_F(ToolBarTestNg, ToolBarPatternTest008, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavToolbarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavToolbarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto navToolbarPattern = frameNode->GetPattern<NavToolbarPattern>();
     EXPECT_NE(navToolbarPattern, nullptr);

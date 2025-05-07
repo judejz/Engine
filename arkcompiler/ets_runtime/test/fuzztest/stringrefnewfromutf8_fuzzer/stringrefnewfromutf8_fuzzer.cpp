@@ -24,24 +24,22 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::base::utf_helper;
 
 namespace OHOS {
-    void StringRefNewFromUtf8FuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        StringRef::NewFromUtf8(vm, (char*)data, (int)size);
-        JSNApi::DestroyJSVM(vm);
-        return;
-    }
+void StringRefNewFromUtf8FuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  StringRef::NewFromUtf8(vm, (char *)data, (int)size);
+  JSNApi::DestroyJSVM(vm);
+  return;
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::StringRefNewFromUtf8FuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::StringRefNewFromUtf8FuzzTest(data, size);
+  return 0;
 }

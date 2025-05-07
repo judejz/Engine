@@ -16,118 +16,115 @@
 #define BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_HITRACE_METER_H
 
 #ifdef EH_HITRACE_METER_ENABLE
-#include <dlfcn.h>
 #include "inner_event.h"
+#include <dlfcn.h>
 
-#define LOCAL_API __attribute__((visibility ("hidden")))
+#define LOCAL_API __attribute__((visibility("hidden")))
 namespace OHOS {
 namespace AppExecFwk {
-constexpr uint64_t HITRACE_TAG_NOTIFICATION = (1ULL << 40); // Notification module tag.
+constexpr uint64_t HITRACE_TAG_NOTIFICATION =
+    (1ULL << 40); // Notification module tag.
 bool IsTagEnabled(uint64_t tag);
-void StartTrace(uint64_t label, const std::string& value, float limit = -1);
+void StartTrace(uint64_t label, const std::string &value, float limit = -1);
 void FinishTrace(uint64_t label);
-using IsTagEnabledType = decltype(IsTagEnabled)*;
-using StartTraceType = decltype(StartTrace)*;
-using FinishTraceType = decltype(FinishTrace)*;
+using IsTagEnabledType = decltype(IsTagEnabled) *;
+using StartTraceType = decltype(StartTrace) *;
+using FinishTraceType = decltype(FinishTrace) *;
 
 #if (defined(__aarch64__) || defined(__x86_64__))
-static const std::string TRACE_LIB_PATH = "/system/lib64/chipset-pub-sdk/libhitrace_meter.so";
+static const std::string TRACE_LIB_PATH =
+    "/system/lib64/chipset-pub-sdk/libhitrace_meter.so";
 #else
-static const std::string TRACE_LIB_PATH = "/system/lib/chipset-pub-sdk/libhitrace_meter.so";
+static const std::string TRACE_LIB_PATH =
+    "/system/lib/chipset-pub-sdk/libhitrace_meter.so";
 #endif
 
 class TraceAdapter {
 public:
-    TraceAdapter()
-    {
-        Load();
-    }
+  TraceAdapter() { Load(); }
 
-    ~TraceAdapter()
-    {
-    }
+  ~TraceAdapter() {}
 
-    static TraceAdapter* Instance()
-    {
-        static TraceAdapter instance;
-        return &instance;
-    }
+  static TraceAdapter *Instance() {
+    static TraceAdapter instance;
+    return &instance;
+  }
 
-    IsTagEnabledType IsTagEnabled = nullptr;
-    StartTraceType StartTrace = nullptr;
-    FinishTraceType FinishTrace = nullptr;
+  IsTagEnabledType IsTagEnabled = nullptr;
+  StartTraceType StartTrace = nullptr;
+  FinishTraceType FinishTrace = nullptr;
+
 private:
-    LOCAL_API void Load()
-    {
-        if (handle != nullptr) {
-            HILOGD("%{public}s is already dlopened.", TRACE_LIB_PATH.c_str());
-            return;
-        }
-
-        handle = dlopen(TRACE_LIB_PATH.c_str(), RTLD_NOW | RTLD_LOCAL);
-        if (handle == nullptr) {
-            HILOGE("dlopen %{public}s failed.", TRACE_LIB_PATH.c_str());
-            return;
-        }
-
-        IsTagEnabled = reinterpret_cast<IsTagEnabledType>(dlsym(handle, "IsTagEnabled"));
-        if (IsTagEnabled == nullptr) {
-            HILOGE("get symbol IsTagEnabled failed.");
-            return;
-        }
-
-        StartTrace = reinterpret_cast<StartTraceType>(dlsym(handle, "StartTrace"));
-        if (StartTrace == nullptr) {
-            HILOGE("get symbol StartTrace failed.");
-            return;
-        }
-
-        FinishTrace = reinterpret_cast<FinishTraceType>(dlsym(handle, "FinishTrace"));
-        if (FinishTrace == nullptr) {
-            HILOGE("get symbol FinishTrace failed.");
-            return;
-        }
+  LOCAL_API void Load() {
+    if (handle != nullptr) {
+      HILOGD("%{public}s is already dlopened.", TRACE_LIB_PATH.c_str());
+      return;
     }
 
-    DEFINE_EH_HILOG_LABEL("EventHiTraceAdapter");
-    void* handle = nullptr;
+    handle = dlopen(TRACE_LIB_PATH.c_str(), RTLD_NOW | RTLD_LOCAL);
+    if (handle == nullptr) {
+      HILOGE("dlopen %{public}s failed.", TRACE_LIB_PATH.c_str());
+      return;
+    }
+
+    IsTagEnabled =
+        reinterpret_cast<IsTagEnabledType>(dlsym(handle, "IsTagEnabled"));
+    if (IsTagEnabled == nullptr) {
+      HILOGE("get symbol IsTagEnabled failed.");
+      return;
+    }
+
+    StartTrace = reinterpret_cast<StartTraceType>(dlsym(handle, "StartTrace"));
+    if (StartTrace == nullptr) {
+      HILOGE("get symbol StartTrace failed.");
+      return;
+    }
+
+    FinishTrace =
+        reinterpret_cast<FinishTraceType>(dlsym(handle, "FinishTrace"));
+    if (FinishTrace == nullptr) {
+      HILOGE("get symbol FinishTrace failed.");
+      return;
+    }
+  }
+
+  DEFINE_EH_HILOG_LABEL("EventHiTraceAdapter");
+  void *handle = nullptr;
 };
 
-LOCAL_API static inline void StartTraceAdapter(const InnerEvent::Pointer &event)
-{
-    if (TraceAdapter::Instance()->IsTagEnabled && TraceAdapter::Instance()->StartTrace) {
-        if (TraceAdapter::Instance()->IsTagEnabled(HITRACE_TAG_NOTIFICATION)) {
-            TraceAdapter::Instance()->StartTrace(HITRACE_TAG_NOTIFICATION, event->TraceInfo(), -1);
-        }
+LOCAL_API static inline void
+StartTraceAdapter(const InnerEvent::Pointer &event) {
+  if (TraceAdapter::Instance()->IsTagEnabled &&
+      TraceAdapter::Instance()->StartTrace) {
+    if (TraceAdapter::Instance()->IsTagEnabled(HITRACE_TAG_NOTIFICATION)) {
+      TraceAdapter::Instance()->StartTrace(HITRACE_TAG_NOTIFICATION,
+                                           event->TraceInfo(), -1);
     }
+  }
 }
-LOCAL_API static inline void StartTraceObserver(ObserverTrace &observer)
-{
-    if (TraceAdapter::Instance()->IsTagEnabled && TraceAdapter::Instance()->StartTrace) {
-        if (TraceAdapter::Instance()->IsTagEnabled(HITRACE_TAG_NOTIFICATION)) {
-            TraceAdapter::Instance()->StartTrace(HITRACE_TAG_NOTIFICATION, observer.getTraceInfo(), -1);
-        }
+LOCAL_API static inline void StartTraceObserver(ObserverTrace &observer) {
+  if (TraceAdapter::Instance()->IsTagEnabled &&
+      TraceAdapter::Instance()->StartTrace) {
+    if (TraceAdapter::Instance()->IsTagEnabled(HITRACE_TAG_NOTIFICATION)) {
+      TraceAdapter::Instance()->StartTrace(HITRACE_TAG_NOTIFICATION,
+                                           observer.getTraceInfo(), -1);
     }
+  }
 }
-LOCAL_API static inline void FinishTraceAdapter()
-{
-    if (TraceAdapter::Instance()->FinishTrace) {
-        TraceAdapter::Instance()->FinishTrace(HITRACE_TAG_NOTIFICATION);
-    }
+LOCAL_API static inline void FinishTraceAdapter() {
+  if (TraceAdapter::Instance()->FinishTrace) {
+    TraceAdapter::Instance()->FinishTrace(HITRACE_TAG_NOTIFICATION);
+  }
 }
-}}
+} // namespace AppExecFwk
+} // namespace OHOS
 #else
 namespace OHOS {
 namespace AppExecFwk {
-static inline void StartTraceAdapter(const InnerEvent::Pointer &event)
-{
-}
-static inline void StartTraceObserver(ObserverTrace &observer)
-{
-}
-static inline void FinishTraceAdapter()
-{
-}
-}}
+static inline void StartTraceAdapter(const InnerEvent::Pointer &event) {}
+static inline void StartTraceObserver(ObserverTrace &observer) {}
+static inline void FinishTraceAdapter() {}
+} // namespace AppExecFwk
+} // namespace OHOS
 #endif
 #endif // BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_HITRACE_METER_H

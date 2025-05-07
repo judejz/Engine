@@ -203,9 +203,7 @@ HWTEST_F(SwiperLayoutTestNg, SwiperFlex001, TestSize.Level1)
  */
 HWTEST_F(SwiperLayoutTestNg, SwiperLayoutAlgorithmLayout003, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetIndicatorType(SwiperIndicatorType::DIGIT);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetIndicatorType(SwiperIndicatorType::DIGIT); });
     Dimension dimension = 20.0_vp;
     layoutProperty_->UpdateLeft(dimension);
     layoutProperty_->UpdateTop(dimension);
@@ -224,9 +222,7 @@ HWTEST_F(SwiperLayoutTestNg, SwiperLayoutAlgorithmLayout003, TestSize.Level1)
  */
 HWTEST_F(SwiperLayoutTestNg, SwiperLayoutAlgorithmLayout004, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetIndicatorType(SwiperIndicatorType::DIGIT);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetIndicatorType(SwiperIndicatorType::DIGIT); });
     Dimension dimension = 20.0_vp;
     layoutProperty_->UpdateRight(dimension);
     layoutProperty_->UpdateBottom(dimension);
@@ -1704,9 +1700,7 @@ HWTEST_F(SwiperLayoutTestNg, ItemWidth001, TestSize.Level1)
  */
 HWTEST_F(SwiperLayoutTestNg, ItemWidth002, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::VERTICAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::VERTICAL); });
     layoutProperty_->UpdateDirection(Axis::VERTICAL);
     auto indicatorPattern = indicatorNode_->GetPattern<SwiperIndicatorPattern>();
     auto algorithm = indicatorPattern->CreateLayoutAlgorithm();
@@ -1752,9 +1746,7 @@ HWTEST_F(SwiperLayoutTestNg, ItemHeight001, TestSize.Level1)
  */
 HWTEST_F(SwiperLayoutTestNg, ItemHeight002, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::VERTICAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::VERTICAL); });
     layoutProperty_->UpdateDirection(Axis::VERTICAL);
     auto indicatorPattern = indicatorNode_->GetPattern<SwiperIndicatorPattern>();
     auto algorithm = indicatorPattern->CreateLayoutAlgorithm();
@@ -1800,9 +1792,7 @@ HWTEST_F(SwiperLayoutTestNg, SelectedItemWidth001, TestSize.Level1)
  */
 HWTEST_F(SwiperLayoutTestNg, SelectedItemWidth002, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::VERTICAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::VERTICAL); });
     layoutProperty_->UpdateDirection(Axis::VERTICAL);
     auto indicatorPattern = indicatorNode_->GetPattern<SwiperIndicatorPattern>();
     auto algorithm = indicatorPattern->CreateLayoutAlgorithm();
@@ -1848,9 +1838,7 @@ HWTEST_F(SwiperLayoutTestNg, SelectedItemHeight001, TestSize.Level1)
  */
 HWTEST_F(SwiperLayoutTestNg, SelectedItemHeight002, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::VERTICAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::VERTICAL); });
     layoutProperty_->UpdateDirection(Axis::VERTICAL);
     auto indicatorPattern = indicatorNode_->GetPattern<SwiperIndicatorPattern>();
     auto algorithm = indicatorPattern->CreateLayoutAlgorithm();

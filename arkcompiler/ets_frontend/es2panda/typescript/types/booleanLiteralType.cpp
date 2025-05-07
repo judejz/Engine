@@ -17,40 +17,37 @@
 
 namespace panda::es2panda::checker {
 
-void BooleanLiteralType::ToString(std::stringstream &ss) const
-{
-    if (value_) {
-        ss << "true";
-        return;
-    }
+void BooleanLiteralType::ToString(std::stringstream &ss) const {
+  if (value_) {
+    ss << "true";
+    return;
+  }
 
-    ss << "false";
+  ss << "false";
 }
 
-void BooleanLiteralType::ToStringAsSrc(std::stringstream &ss) const
-{
-    ss << "boolean";
+void BooleanLiteralType::ToStringAsSrc(std::stringstream &ss) const {
+  ss << "boolean";
 }
 
-void BooleanLiteralType::Identical(TypeRelation *relation, Type *other)
-{
-    if (other->IsBooleanLiteralType()) {
-        relation->Result(other->AsBooleanLiteralType()->Value());
-    }
+void BooleanLiteralType::Identical(TypeRelation *relation, Type *other) {
+  if (other->IsBooleanLiteralType()) {
+    relation->Result(other->AsBooleanLiteralType()->Value());
+  }
 }
 
-void BooleanLiteralType::AssignmentTarget([[maybe_unused]] TypeRelation *relation, [[maybe_unused]] Type *source) {}
+void BooleanLiteralType::AssignmentTarget(
+    [[maybe_unused]] TypeRelation *relation, [[maybe_unused]] Type *source) {}
 
-TypeFacts BooleanLiteralType::GetTypeFacts() const
-{
-    return value_ ? TypeFacts::TRUE_FACTS : TypeFacts::FALSE_FACTS;
+TypeFacts BooleanLiteralType::GetTypeFacts() const {
+  return value_ ? TypeFacts::TRUE_FACTS : TypeFacts::FALSE_FACTS;
 }
 
-Type *BooleanLiteralType::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
-                                      [[maybe_unused]] TypeRelation *relation,
-                                      [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    return this;
+Type *BooleanLiteralType::Instantiate(
+    [[maybe_unused]] ArenaAllocator *allocator,
+    [[maybe_unused]] TypeRelation *relation,
+    [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  return this;
 }
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

@@ -17,6 +17,7 @@
 #define RENDER_SERVICE_CORE_RS_RCD_RENDER_LISTENER_H
 
 #include <ibuffer_consumer_listener.h>
+
 #include "rs_rcd_surface_render_node.h"
 
 namespace OHOS {

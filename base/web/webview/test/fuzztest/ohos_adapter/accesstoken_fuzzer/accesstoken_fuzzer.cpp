@@ -13,27 +13,28 @@
  * limitations under the License.
  */
 
-#include "accesstoken_fuzzer.h"  
-#include "access_token_adapter_impl.h"  
+#include "accesstoken_fuzzer.h"
 
-using namespace OHOS::NWeb;  
+#include "access_token_adapter_impl.h"
 
-namespace OHOS {  
-    bool AccessTokenAdapterFuzzTest(const uint8_t* data, size_t size)  
-    {  
-        std::string permissionName(reinterpret_cast<const char*>(data), size);  
+using namespace OHOS::NWeb;
 
-        auto& instance = AccessTokenAdapterImpl::GetInstance();  
-        bool result = instance.VerifyAccessToken(permissionName);  
+namespace OHOS {
+bool AccessTokenAdapterFuzzTest(const uint8_t* data, size_t size)
+{
+    std::string permissionName(reinterpret_cast<const char*>(data), size);
 
-        return result;  
-    }  
-}  
+    auto& instance = AccessTokenAdapterImpl::GetInstance();
+    bool result = instance.VerifyAccessToken(permissionName);
 
-/* Fuzzer entry point */  
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)  
-{  
-    /* Run your code on data */  
-    OHOS::AccessTokenAdapterFuzzTest(data, size);  
-    return 0;  
+    return result;
+}
+} // namespace OHOS
+
+/* Fuzzer entry point */
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+{
+    /* Run your code on data */
+    OHOS::AccessTokenAdapterFuzzTest(data, size);
+    return 0;
 }

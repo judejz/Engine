@@ -26,15 +26,17 @@ namespace OHOS {
 namespace CryptoFramework {
 class NapiSm2CryptoUtil {
 public:
-    explicit NapiSm2CryptoUtil();
-    ~NapiSm2CryptoUtil();
-    
-    static napi_value JsGenCipherTextBySpec(napi_env env, napi_callback_info info);
-    static napi_value JsGetCipherTextSpec(napi_env env, napi_callback_info info);
-    static napi_value Sm2CryptoUtilConstructor(napi_env env, napi_callback_info info);
-    static napi_value Sm2CryptoUtilConstructorClass(napi_env env);
-    static void DefineNapiSm2CryptoUtilJSClass(napi_env env, napi_value exports);
+  explicit NapiSm2CryptoUtil();
+  ~NapiSm2CryptoUtil();
+
+  static napi_value JsGenCipherTextBySpec(napi_env env,
+                                          napi_callback_info info);
+  static napi_value JsGetCipherTextSpec(napi_env env, napi_callback_info info);
+  static napi_value Sm2CryptoUtilConstructor(napi_env env,
+                                             napi_callback_info info);
+  static napi_value Sm2CryptoUtilConstructorClass(napi_env env);
+  static void DefineNapiSm2CryptoUtilJSClass(napi_env env, napi_value exports);
 };
-}  // namespace CryptoFramework
-}  // namespace OHOS
+} // namespace CryptoFramework
+} // namespace OHOS
 #endif

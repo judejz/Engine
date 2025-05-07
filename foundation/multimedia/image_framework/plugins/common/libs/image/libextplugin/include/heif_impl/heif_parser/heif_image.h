@@ -24,127 +24,130 @@ namespace OHOS {
 namespace ImagePlugin {
 class HeifImage {
 public:
-    explicit HeifImage(heif_item_id itemId);
+  explicit HeifImage(heif_item_id itemId);
 
-    ~HeifImage();
+  ~HeifImage();
 
-    heif_item_id GetItemId() const;
+  heif_item_id GetItemId() const;
 
-    bool IsPrimaryImage() const;
+  bool IsPrimaryImage() const;
 
-    void SetPrimaryImage(bool flag);
+  void SetPrimaryImage(bool flag);
 
-    uint32_t GetOriginalWidth() const;
+  uint32_t GetOriginalWidth() const;
 
-    uint32_t GetOriginalHeight() const;
+  uint32_t GetOriginalHeight() const;
 
-    void SetOriginalSize(uint32_t width, uint32_t height);
+  void SetOriginalSize(uint32_t width, uint32_t height);
 
-    int GetRotateDegrees() const;
+  int GetRotateDegrees() const;
 
-    void SetRotateDegrees(int degrees);
+  void SetRotateDegrees(int degrees);
 
-    HeifTransformMirrorDirection GetMirrorDirection() const;
+  HeifTransformMirrorDirection GetMirrorDirection() const;
 
-    void SetMirrorDirection(HeifTransformMirrorDirection direction);
+  void SetMirrorDirection(HeifTransformMirrorDirection direction);
 
-    bool IsResolutionReverse() const;
+  bool IsResolutionReverse() const;
 
-    uint32_t GetWidth() const;
+  uint32_t GetWidth() const;
 
-    uint32_t GetHeight() const;
+  uint32_t GetHeight() const;
 
-    int GetLumaBitNum() const;
+  int GetLumaBitNum() const;
 
-    void SetLumaBitNum(int bitNum);
+  void SetLumaBitNum(int bitNum);
 
-    int GetChromaBitNum() const;
+  int GetChromaBitNum() const;
 
-    void SetChromaBitNum(int bitNum);
+  void SetChromaBitNum(int bitNum);
 
-    HeifColorFormat GetDefaultColorFormat() const;
+  HeifColorFormat GetDefaultColorFormat() const;
 
-    void SetDefaultColorFormat(HeifColorFormat format);
+  void SetDefaultColorFormat(HeifColorFormat format);
 
-    HeifPixelFormat GetDefaultPixelFormat() const;
+  HeifPixelFormat GetDefaultPixelFormat() const;
 
-    void SetDefaultPixelFormat(HeifPixelFormat format);
+  void SetDefaultPixelFormat(HeifPixelFormat format);
 
-    void SetThumbnailImage(heif_item_id id);
+  void SetThumbnailImage(heif_item_id id);
 
-    void AddThumbnailImage(const std::shared_ptr<HeifImage> &img);
+  void AddThumbnailImage(const std::shared_ptr<HeifImage> &img);
 
-    bool IsThumbnailImage() const;
+  bool IsThumbnailImage() const;
 
-    const std::vector<std::shared_ptr<HeifImage>> &GetThumbnailImages() const;
+  const std::vector<std::shared_ptr<HeifImage>> &GetThumbnailImages() const;
 
-    bool IsAuxImage() const;
+  bool IsAuxImage() const;
 
-    const std::string &GetAuxImageType() const;
+  const std::string &GetAuxImageType() const;
 
-    std::vector<std::shared_ptr<HeifImage>> GetAuxImages() const;
+  std::vector<std::shared_ptr<HeifImage>> GetAuxImages() const;
 
-    std::shared_ptr<HeifImage> GetAlphaImage() const;
+  std::shared_ptr<HeifImage> GetAlphaImage() const;
 
-    void SetAuxImage(heif_item_id id, const std::string &aux_type);
+  void SetAuxImage(heif_item_id id, const std::string &aux_type);
 
-    void AddAuxImage(std::shared_ptr<HeifImage> img);
+  void AddAuxImage(std::shared_ptr<HeifImage> img);
 
-    const std::vector<std::shared_ptr<HeifMetadata>> &GetAllMetadata() const;
+  const std::vector<std::shared_ptr<HeifMetadata>> &GetAllMetadata() const;
 
-    void AddMetadata(std::shared_ptr<HeifMetadata> metadata);
+  void AddMetadata(std::shared_ptr<HeifMetadata> metadata);
 
-    const std::shared_ptr<const HeifNclxColorProfile> &GetNclxColorProfile() const;
+  const std::shared_ptr<const HeifNclxColorProfile> &
+  GetNclxColorProfile() const;
 
-    const std::shared_ptr<const HeifRawColorProfile> &GetRawColorProfile() const;
+  const std::shared_ptr<const HeifRawColorProfile> &GetRawColorProfile() const;
 
-    void SetColorProfile(const std::shared_ptr<const HeifColorProfile> &profile);
-    void SetGainmapMasterImage(heif_item_id id);
-    void AddGainmapImage(std::shared_ptr<HeifImage>& img);
-    std::shared_ptr<HeifImage> GetGainmapImage() const;
-    void SetTmapBoxId(heif_item_id id);
-    void SetStaticMetadata(std::vector<uint8_t>& display, std::vector<uint8_t>& lightInfo);
-    void SetUWAInfo(std::vector<uint8_t>& uwaInfo);
-    void SetISOMetadata(std::vector<uint8_t>& isoMetadata);
-    std::vector<uint8_t> GetDisplayInfo();
-    std::vector<uint8_t> GetLightInfo();
-    std::vector<uint8_t> GetUWAInfo();
-    std::vector<uint8_t> GetISOMetadata();
+  void SetColorProfile(const std::shared_ptr<const HeifColorProfile> &profile);
+  void SetGainmapMasterImage(heif_item_id id);
+  void AddGainmapImage(std::shared_ptr<HeifImage> &img);
+  std::shared_ptr<HeifImage> GetGainmapImage() const;
+  void SetTmapBoxId(heif_item_id id);
+  void SetStaticMetadata(std::vector<uint8_t> &display,
+                         std::vector<uint8_t> &lightInfo);
+  void SetUWAInfo(std::vector<uint8_t> &uwaInfo);
+  void SetISOMetadata(std::vector<uint8_t> &isoMetadata);
+  std::vector<uint8_t> GetDisplayInfo();
+  std::vector<uint8_t> GetLightInfo();
+  std::vector<uint8_t> GetUWAInfo();
+  std::vector<uint8_t> GetISOMetadata();
 
 private:
-    heif_item_id itemId_ = 0;
-    bool isPrimaryImage_ = false;
+  heif_item_id itemId_ = 0;
+  bool isPrimaryImage_ = false;
 
-    uint32_t originalWidth_ = 0;
-    uint32_t originalHeight_ = 0;
-    int rotateDegrees_ = 0;
-    HeifTransformMirrorDirection mirrorDirection_ = HeifTransformMirrorDirection::INVALID;
+  uint32_t originalWidth_ = 0;
+  uint32_t originalHeight_ = 0;
+  int rotateDegrees_ = 0;
+  HeifTransformMirrorDirection mirrorDirection_ =
+      HeifTransformMirrorDirection::INVALID;
 
-    HeifColorFormat defaultColorFormat_ = HeifColorFormat::UNDEDEFINED;
-    HeifPixelFormat defaultPixelFormat_ = HeifPixelFormat::UNDEFINED;
+  HeifColorFormat defaultColorFormat_ = HeifColorFormat::UNDEDEFINED;
+  HeifPixelFormat defaultPixelFormat_ = HeifPixelFormat::UNDEFINED;
 
-    int lumaBitNum_ = -1;
-    int chromaBitNum_ = -1;
+  int lumaBitNum_ = -1;
+  int chromaBitNum_ = -1;
 
-    heif_item_id thumbnailMasterItemId_ = 0;
-    std::vector<std::shared_ptr<HeifImage>> m_thumbnails;
+  heif_item_id thumbnailMasterItemId_ = 0;
+  std::vector<std::shared_ptr<HeifImage>> m_thumbnails;
 
-    heif_item_id auxMasterItemId_ = 0;
-    std::string auxType_;
-    std::vector<std::shared_ptr<HeifImage>> auxImages_;
+  heif_item_id auxMasterItemId_ = 0;
+  std::string auxType_;
+  std::vector<std::shared_ptr<HeifImage>> auxImages_;
 
-    std::vector<std::shared_ptr<HeifMetadata>> allMetadata_;
+  std::vector<std::shared_ptr<HeifMetadata>> allMetadata_;
 
-    std::shared_ptr<const HeifNclxColorProfile> nclxColorProfile_;
-    std::shared_ptr<const HeifRawColorProfile> rawColorProfile_;
+  std::shared_ptr<const HeifNclxColorProfile> nclxColorProfile_;
+  std::shared_ptr<const HeifRawColorProfile> rawColorProfile_;
 
-    heif_item_id gainmapMasterItemid_ = 0;
-    std::shared_ptr<HeifImage> gainmapImage_;
-    heif_item_id tmapId_;
-    std::vector<uint8_t> lightInfo_;
-    std::vector<uint8_t> displayInfo_;
-    std::vector<uint8_t> uwaInfo_;
-    std::vector<uint8_t> isoMetadata_;
+  heif_item_id gainmapMasterItemid_ = 0;
+  std::shared_ptr<HeifImage> gainmapImage_;
+  heif_item_id tmapId_;
+  std::vector<uint8_t> lightInfo_;
+  std::vector<uint8_t> displayInfo_;
+  std::vector<uint8_t> uwaInfo_;
+  std::vector<uint8_t> isoMetadata_;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

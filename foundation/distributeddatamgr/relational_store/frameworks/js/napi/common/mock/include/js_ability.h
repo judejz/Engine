@@ -29,42 +29,46 @@ namespace OHOS {
 namespace AppDataMgrJsKit {
 class Context {
 public:
-    explicit Context();
+  explicit Context();
 #if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
-    explicit Context(std::shared_ptr<AbilityRuntime::Platform::Context> stageContext);
+  explicit Context(
+      std::shared_ptr<AbilityRuntime::Platform::Context> stageContext);
 #endif
 
-    std::string GetDatabaseDir();
-    std::string GetBundleName();
-    std::string GetModuleName();
-    std::string GetUri();
-    std::string GetReadPermission();
-    std::string GetWritePermission();
-    int32_t GetArea() const;
-    bool IsSystemAppCalled();
-    bool IsHasProxyDataConfig() const;
-    int GetSystemDatabaseDir(const std::string &dataGroupId, std::string &databaseDir);
-    bool IsStageMode() const;
+  std::string GetDatabaseDir();
+  std::string GetBundleName();
+  std::string GetModuleName();
+  std::string GetUri();
+  std::string GetReadPermission();
+  std::string GetWritePermission();
+  int32_t GetArea() const;
+  bool IsSystemAppCalled();
+  bool IsHasProxyDataConfig() const;
+  int GetSystemDatabaseDir(const std::string &dataGroupId,
+                           std::string &databaseDir);
+  bool IsStageMode() const;
 
 private:
-    int32_t area_ = 0;
-    std::string databaseDir_;
-    std::string bundleName_;
-    std::string moduleName_;
-    std::string uri_;
-    std::string readPermission_;
-    std::string writePermission_;
-    bool hasProxyDataConfig_ = false;
-    bool isSystemAppCalled_ = false;
-    bool isStageMode_ = false;
+  int32_t area_ = 0;
+  std::string databaseDir_;
+  std::string bundleName_;
+  std::string moduleName_;
+  std::string uri_;
+  std::string readPermission_;
+  std::string writePermission_;
+  bool hasProxyDataConfig_ = false;
+  bool isSystemAppCalled_ = false;
+  bool isStageMode_ = false;
 };
 
 class JSAbility final {
 public:
-    static bool CheckContext(napi_env env, napi_callback_info info);
-    static std::shared_ptr<Context> GetContext(napi_env env, napi_value object);
-    static std::shared_ptr<Context> GetStageModeContext(napi_env env, napi_value value);
-    static std::shared_ptr<Context> GetCurrentAbility(napi_env env, napi_value value);
+  static bool CheckContext(napi_env env, napi_callback_info info);
+  static std::shared_ptr<Context> GetContext(napi_env env, napi_value object);
+  static std::shared_ptr<Context> GetStageModeContext(napi_env env,
+                                                      napi_value value);
+  static std::shared_ptr<Context> GetCurrentAbility(napi_env env,
+                                                    napi_value value);
 };
 } // namespace AppDataMgrJsKit
 } // namespace OHOS

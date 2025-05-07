@@ -137,7 +137,7 @@ void RenderPickerOption::OnTouchTestHit(const Offset&, const TouchRestrict&, Tou
 
     if (!pressDetect_) {
         pressDetect_ = AceType::MakeRefPtr<PressRecognizer>(context_);
-        pressDetect_->SetOnPress([weak = AceType::WeakClaim(this)] (const PressInfo&) {
+        pressDetect_->SetOnPress([weak = AceType::WeakClaim(this)](const PressInfo&) {
             auto refPtr = weak.Upgrade();
             if (!refPtr) {
                 return;
@@ -336,8 +336,7 @@ void RenderPickerOption::UpdatePhoneFocus(bool focus)
         double ySizeDiff = 2.0 * yOffsetDiff;
         size = size - Size(xSizeDiff, ySizeDiff);
         offset = offset + Size(xOffsetDiff, yOffsetDiff);
-        pipeline->ShowFocusAnimation(
-            RRect::MakeRRect(Rect(Offset(0, 0), size), pxRadius), focusColor_, offset);
+        pipeline->ShowFocusAnimation(RRect::MakeRRect(Rect(Offset(0, 0), size), pxRadius), focusColor_, offset);
     } else {
         hasAnimate_ = false;
     }
@@ -470,11 +469,11 @@ void RenderPickerOption::PerformLayout()
     }
     double textY = (realSize_.Height() - textSize.Height()) / 2.0; // place center
     if (alignTop_) {
-        textY = 0.0;                                               // place top
+        textY = 0.0; // place top
     } else if (alignBottom_) {
-        textY = realSize_.Height() - textSize.Height();            // place bottom
+        textY = realSize_.Height() - textSize.Height(); // place bottom
     }
-    textY += deltaSize_;                                           // think about delta of scroll action.
+    textY += deltaSize_; // think about delta of scroll action.
     textY -= pressInterval;
     renderText_->SetPosition(Offset(textX, textY));
     renderText_->Layout(textLayout);

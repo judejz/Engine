@@ -16,9 +16,8 @@
 #ifndef WINDOW_ANIMATION_RS_WINDOW_ANIMATION_PROXY_H
 #define WINDOW_ANIMATION_RS_WINDOW_ANIMATION_PROXY_H
 
-#include <string>
-
 #include <iremote_proxy.h>
+#include <string>
 
 #include "rs_iwindow_animation_controller.h"
 
@@ -55,6 +54,7 @@ public:
         const std::vector<sptr<RSWindowAnimationTarget>>& floatingWindowTargets) override;
 
     void OnWallpaperUpdate(const sptr<RSWindowAnimationTarget>& wallpaperTarget) override;
+
 private:
     bool WriteInterfaceToken(MessageParcel& data);
     bool WriteTargetAndCallback(MessageParcel& data, const sptr<RSWindowAnimationTarget>& windowTarget,

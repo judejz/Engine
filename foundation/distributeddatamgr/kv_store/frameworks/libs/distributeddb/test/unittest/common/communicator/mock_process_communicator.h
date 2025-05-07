@@ -14,24 +14,27 @@
  */
 #ifndef MOCK_PROCESS_COMMUNICATOR_H
 #define MOCK_PROCESS_COMMUNICATOR_H
-#include <gmock/gmock.h>
 #include "iprocess_communicator.h"
+#include <gmock/gmock.h>
 
 namespace DistributedDB {
 class MockProcessCommunicator : public IProcessCommunicator {
 public:
-    MOCK_METHOD1(Start, DBStatus(const std::string &));
-    MOCK_METHOD0(Stop, DBStatus());
-    MOCK_METHOD1(RegOnDeviceChange, DBStatus(const OnDeviceChange &));
-    MOCK_METHOD1(RegOnDataReceive, DBStatus(const OnDataReceive &));
-    MOCK_METHOD3(SendData, DBStatus(const DeviceInfos &, const uint8_t *, uint32_t));
-    MOCK_METHOD0(GetMtuSize, uint32_t());
-    MOCK_METHOD0(GetTimeout, uint32_t());
-    MOCK_METHOD0(GetLocalDeviceInfos, DeviceInfos());
-    MOCK_METHOD0(GetRemoteOnlineDeviceInfosList, std::vector<DeviceInfos>());
-    MOCK_METHOD1(IsSameProcessLabelStartedOnPeerDevice, bool(const DeviceInfos &));
-    MOCK_METHOD4(CheckAndGetDataHeadInfo, DBStatus(const uint8_t *, uint32_t, uint32_t &,
-        std::vector<std::string> &));
+  MOCK_METHOD1(Start, DBStatus(const std::string &));
+  MOCK_METHOD0(Stop, DBStatus());
+  MOCK_METHOD1(RegOnDeviceChange, DBStatus(const OnDeviceChange &));
+  MOCK_METHOD1(RegOnDataReceive, DBStatus(const OnDataReceive &));
+  MOCK_METHOD3(SendData,
+               DBStatus(const DeviceInfos &, const uint8_t *, uint32_t));
+  MOCK_METHOD0(GetMtuSize, uint32_t());
+  MOCK_METHOD0(GetTimeout, uint32_t());
+  MOCK_METHOD0(GetLocalDeviceInfos, DeviceInfos());
+  MOCK_METHOD0(GetRemoteOnlineDeviceInfosList, std::vector<DeviceInfos>());
+  MOCK_METHOD1(IsSameProcessLabelStartedOnPeerDevice,
+               bool(const DeviceInfos &));
+  MOCK_METHOD4(CheckAndGetDataHeadInfo,
+               DBStatus(const uint8_t *, uint32_t, uint32_t &,
+                        std::vector<std::string> &));
 };
-}
+} // namespace DistributedDB
 #endif // MOCK_PROCESS_COMMUNICATOR_H

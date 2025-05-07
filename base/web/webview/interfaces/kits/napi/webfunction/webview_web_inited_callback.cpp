@@ -20,13 +20,13 @@
 
 namespace OHOS::NWeb {
 namespace {
-void UvWebInitedCallbackThreadWoker(uv_work_t *work, int status)
+void UvWebInitedCallbackThreadWoker(uv_work_t* work, int status)
 {
     if (work == nullptr) {
         WVLOG_E("uv work is null");
         return;
     }
-    WebInitedCallbackParam *data = reinterpret_cast<WebInitedCallbackParam*>(work->data);
+    WebInitedCallbackParam* data = reinterpret_cast<WebInitedCallbackParam*>(work->data);
     if (data == nullptr) {
         delete work;
         work = nullptr;
@@ -56,8 +56,8 @@ void UvWebInitedCallbackThreadWoker(uv_work_t *work, int status)
 
 void WebRunInitedCallbackImpl::RunInitedCallback()
 {
-    uv_loop_s *loop = nullptr;
-    uv_work_t *work = nullptr;
+    uv_loop_s* loop = nullptr;
+    uv_work_t* work = nullptr;
     napi_get_uv_event_loop(param_->env_, &loop);
 
     if (loop == nullptr) {
@@ -83,4 +83,4 @@ void WebRunInitedCallbackImpl::RunInitedCallback()
         }
     }
 }
-}
+} // namespace OHOS::NWeb

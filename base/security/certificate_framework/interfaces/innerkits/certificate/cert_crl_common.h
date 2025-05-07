@@ -16,9 +16,9 @@
 #ifndef CERT_CRL_COMMON_H
 #define CERT_CRL_COMMON_H
 
+#include "cf_result.h"
 #include "x509_certificate.h"
 #include "x509_crl.h"
-#include "cf_result.h"
 
 #ifdef __cplusplus
 extern "C" {

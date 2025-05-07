@@ -18,13 +18,13 @@
 
 #include "unicode/reldatefmt.h"
 
-#include "ecmascript/intl/locale_helper.h"
 #include "ecmascript/base/number_helper.h"
 #include "ecmascript/common.h"
 #include "ecmascript/ecma_macros.h"
 #include "ecmascript/ecma_string.h"
 #include "ecmascript/ecma_vm.h"
 #include "ecmascript/global_env.h"
+#include "ecmascript/intl/locale_helper.h"
 #include "ecmascript/js_array.h"
 #include "ecmascript/js_date.h"
 #include "ecmascript/js_intl.h"
@@ -35,66 +35,83 @@
 #include "ecmascript/object_factory.h"
 
 namespace panda::ecmascript {
-enum class RelativeStyleOption : uint8_t { LONG = 0x01, SHORT, NARROW, EXCEPTION };
+enum class RelativeStyleOption : uint8_t {
+  LONG = 0x01,
+  SHORT,
+  NARROW,
+  EXCEPTION
+};
 enum class NumericOption : uint8_t { ALWAYS = 0x01, AUTO, EXCEPTION };
 
 class JSRelativeTimeFormat : public JSObject {
 public:
-    CAST_CHECK(JSRelativeTimeFormat, IsJSRelativeTimeFormat);
+  CAST_CHECK(JSRelativeTimeFormat, IsJSRelativeTimeFormat);
 
-    static constexpr size_t LOCALE_OFFSET = JSObject::SIZE;
-    ACCESSORS(Locale, LOCALE_OFFSET, NUMBERING_SYSTEM_OFFSET)
-    ACCESSORS(NumberingSystem, NUMBERING_SYSTEM_OFFSET, ICU_FIELD_OFFSET)
-    ACCESSORS(IcuField, ICU_FIELD_OFFSET, BIT_FIELD_OFFSET)  // icu field
-    ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t LOCALE_OFFSET = JSObject::SIZE;
+  ACCESSORS(Locale, LOCALE_OFFSET, NUMBERING_SYSTEM_OFFSET)
+  ACCESSORS(NumberingSystem, NUMBERING_SYSTEM_OFFSET, ICU_FIELD_OFFSET)
+  ACCESSORS(IcuField, ICU_FIELD_OFFSET, BIT_FIELD_OFFSET) // icu field
+  ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    // define BitField
-    static constexpr size_t STYLE_BITS = 3;
-    static constexpr size_t NUMERIC_BITS = 2;
-    FIRST_BIT_FIELD(BitField, Style, RelativeStyleOption, STYLE_BITS)
-    NEXT_BIT_FIELD(BitField, Numeric, NumericOption, NUMERIC_BITS, Style)
+  // define BitField
+  static constexpr size_t STYLE_BITS = 3;
+  static constexpr size_t NUMERIC_BITS = 2;
+  FIRST_BIT_FIELD(BitField, Style, RelativeStyleOption, STYLE_BITS)
+  NEXT_BIT_FIELD(BitField, Numeric, NumericOption, NUMERIC_BITS, Style)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LOCALE_OFFSET, BIT_FIELD_OFFSET)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LOCALE_OFFSET, BIT_FIELD_OFFSET)
+  DECL_DUMP()
 
-    // 14.1.1 InitializeRelativeTimeFormat ( relativeTimeFormat, locales, options )
-    static JSHandle<JSRelativeTimeFormat> InitializeRelativeTimeFormat(
-        JSThread *thread, const JSHandle<JSRelativeTimeFormat> &relativeTimeFormat,
-        const JSHandle<JSTaggedValue> &locales, const JSHandle<JSTaggedValue> &options);
+  // 14.1.1 InitializeRelativeTimeFormat ( relativeTimeFormat, locales, options
+  // )
+  static JSHandle<JSRelativeTimeFormat> InitializeRelativeTimeFormat(
+      JSThread *thread,
+      const JSHandle<JSRelativeTimeFormat> &relativeTimeFormat,
+      const JSHandle<JSTaggedValue> &locales,
+      const JSHandle<JSTaggedValue> &options);
 
-    // UnwrapRelativeTimeFormat
-    static JSHandle<JSTaggedValue> UnwrapRelativeTimeFormat(JSThread *thread, const JSHandle<JSTaggedValue> &rtf);
+  // UnwrapRelativeTimeFormat
+  static JSHandle<JSTaggedValue>
+  UnwrapRelativeTimeFormat(JSThread *thread,
+                           const JSHandle<JSTaggedValue> &rtf);
 
-    // Get icu formatter from icu field
-    icu::RelativeDateTimeFormatter *GetIcuRTFFormatter() const
-    {
-        ASSERT(GetIcuField().IsJSNativePointer());
-        auto result = JSNativePointer::Cast(GetIcuField().GetTaggedObject())->GetExternalPointer();
-        return reinterpret_cast<icu::RelativeDateTimeFormatter *>(result);
+  // Get icu formatter from icu field
+  icu::RelativeDateTimeFormatter *GetIcuRTFFormatter() const {
+    ASSERT(GetIcuField().IsJSNativePointer());
+    auto result = JSNativePointer::Cast(GetIcuField().GetTaggedObject())
+                      ->GetExternalPointer();
+    return reinterpret_cast<icu::RelativeDateTimeFormatter *>(result);
+  }
+
+  static void FreeIcuRTFFormatter([[maybe_unused]] void *env, void *pointer,
+                                  void *data) {
+    if (pointer == nullptr) {
+      return;
     }
-
-    static void FreeIcuRTFFormatter([[maybe_unused]] void *env, void *pointer, void *data)
-    {
-        if (pointer == nullptr) {
-            return;
-        }
-        auto icuFormatter = reinterpret_cast<icu::RelativeDateTimeFormatter *>(pointer);
-        icuFormatter->~RelativeDateTimeFormatter();
-        if (data != nullptr) {
-            reinterpret_cast<EcmaVM *>(data)->GetNativeAreaAllocator()->FreeBuffer(pointer);
-        }
+    auto icuFormatter =
+        reinterpret_cast<icu::RelativeDateTimeFormatter *>(pointer);
+    icuFormatter->~RelativeDateTimeFormatter();
+    if (data != nullptr) {
+      reinterpret_cast<EcmaVM *>(data)->GetNativeAreaAllocator()->FreeBuffer(
+          pointer);
     }
+  }
 
-    static void ResolvedOptions(JSThread *thread, const JSHandle<JSRelativeTimeFormat> &relativeTimeFormat,
-                                const JSHandle<JSObject> &options);
+  static void
+  ResolvedOptions(JSThread *thread,
+                  const JSHandle<JSRelativeTimeFormat> &relativeTimeFormat,
+                  const JSHandle<JSObject> &options);
 
-    static JSHandle<EcmaString> Format(JSThread *thread, double value, const JSHandle<EcmaString> &unit,
-                                       const JSHandle<JSRelativeTimeFormat> &relativeTimeFormat);
+  static JSHandle<EcmaString>
+  Format(JSThread *thread, double value, const JSHandle<EcmaString> &unit,
+         const JSHandle<JSRelativeTimeFormat> &relativeTimeFormat);
 
-    static JSHandle<JSArray> FormatToParts(JSThread *thread, double value, const JSHandle<EcmaString> &unit,
-                                           const JSHandle<JSRelativeTimeFormat> &relativeTimeFormat);
+  static JSHandle<JSArray>
+  FormatToParts(JSThread *thread, double value,
+                const JSHandle<EcmaString> &unit,
+                const JSHandle<JSRelativeTimeFormat> &relativeTimeFormat);
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JS_RELATIVE_TIME_FORMAT_H
+#endif // ECMASCRIPT_JS_RELATIVE_TIME_FORMAT_H

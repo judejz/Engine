@@ -111,7 +111,7 @@ bool AudioCapturerPrivate::IsCapturerChannelValid(uint8_t channel)
 bool AudioCapturerPrivate::IsEncodingTypeValid(uint8_t encodingType)
 {
     bool isValidEncodingType = (find(AUDIO_SUPPORTED_ENCODING_TYPES.begin(), AUDIO_SUPPORTED_ENCODING_TYPES.end(),
-        encodingType) != AUDIO_SUPPORTED_ENCODING_TYPES.end());
+                                    encodingType) != AUDIO_SUPPORTED_ENCODING_TYPES.end());
     AUDIO_DEBUG_LOG("AudioCapturerPrivate::IsEncodingTypeValid: %{public}s", isValidEncodingType ? "true" : "false");
     return isValidEncodingType;
 }
@@ -119,12 +119,12 @@ bool AudioCapturerPrivate::IsEncodingTypeValid(uint8_t encodingType)
 bool AudioCapturerPrivate::IsSamplingRateValid(uint32_t samplingRate)
 {
     bool isValidSamplingRate = (find(AUDIO_SUPPORTED_SAMPLING_RATES.begin(), AUDIO_SUPPORTED_SAMPLING_RATES.end(),
-        samplingRate) != AUDIO_SUPPORTED_SAMPLING_RATES.end());
+                                    samplingRate) != AUDIO_SUPPORTED_SAMPLING_RATES.end());
     AUDIO_DEBUG_LOG("AudioCapturerPrivate: IsSamplingRateValid: %{public}s", isValidSamplingRate ? "true" : "false");
     return isValidSamplingRate;
 }
 
-int32_t AudioCapturerPrivate::UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig &config)
+int32_t AudioCapturerPrivate::UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig& config)
 {
     return 0;
 }

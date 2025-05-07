@@ -34,18 +34,9 @@ enum class ErrorCode {
     BRIDGE_END
 };
 
-static constexpr const char* CodeMessage[static_cast<int>(ErrorCode::BRIDGE_END)] = {
-    "Correct!",
-    "Bridge name error!",
-    "Bridge creation failure!",
-    "Bridge unavailable!",
-    "Method name error!",
-    "Method is running...",
-    "Method not implemented!",
-    "Method parameter error!",
-    "Method already exists!",
-    "Data error!",
-    "Method is not exists!"
-};
+static constexpr const char* CodeMessage[static_cast<int>(ErrorCode::BRIDGE_END)] = { "Correct!", "Bridge name error!",
+    "Bridge creation failure!", "Bridge unavailable!", "Method name error!", "Method is running...",
+    "Method not implemented!", "Method parameter error!", "Method already exists!", "Data error!",
+    "Method is not exists!" };
 } // namespace OHOS::Plugin::Bridge
 #endif

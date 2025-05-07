@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "texgine_font_style.h"
 
@@ -24,8 +24,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexgineFontStyleTest : public testing::Test {
-};
+class TexgineFontStyleTest : public testing::Test {};
 
 /**
  * @tc.name:SetAndGet

@@ -24,20 +24,17 @@
 #define UIEFFECT_IS_READY(x, p) (UIEFFECT_IS_OK(x) && UIEFFECT_NOT_NULL(p))
 
 #define UIEFFECT_NAPI_CHECK_RET_D(x, res, msg) \
-do \
-{ \
-    if (!(x)) \
-    { \
-        msg; \
-        return (res); \
-    } \
-} while (0)
+    do {                                       \
+        if (!(x)) {                            \
+            msg;                               \
+            return (res);                      \
+        }                                      \
+    } while (0)
 
-#define UIEFFECT_JS_ARGS(env, info, status, argc, argv, thisVar) \
-do \
-{ \
-    status = napi_get_cb_info(env, info, &(argc), argv, &(thisVar), nullptr); \
-} while (0)
+#define UIEFFECT_JS_ARGS(env, info, status, argc, argv, thisVar)                  \
+    do {                                                                          \
+        status = napi_get_cb_info(env, info, &(argc), argv, &(thisVar), nullptr); \
+    } while (0)
 
 #define UIEFFECT_ARRAY_SIZE(array) (sizeof(array) / sizeof((array)[0]))
 

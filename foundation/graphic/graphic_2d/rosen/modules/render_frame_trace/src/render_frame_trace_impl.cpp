@@ -14,7 +14,9 @@
  */
 
 #include "render_frame_trace_impl.h"
+
 #include <unistd.h>
+
 #include "frame_trace.h"
 
 namespace FRAME_TRACE {

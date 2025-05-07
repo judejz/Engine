@@ -35,152 +35,163 @@ using namespace panda::ecmascript;
 namespace panda::test {
 class HandleLeakTest : public BaseTestWithScope<false> {
 public:
-    void SetUp() override
-    {
-        JSRuntimeOptions options;
-        options.SetEnableForceGC(false);
-        options.SetLogLevel("info");
-        instance = JSNApi::CreateEcmaVM(options);
-        ASSERT_TRUE(instance != nullptr) << "Cannot create EcmaVM";
-        thread = instance->GetJSThread();
-        thread->ManagedCodeBegin();
-        scope = new EcmaHandleScope(thread);
-    }
+  void SetUp() override {
+    JSRuntimeOptions options;
+    options.SetEnableForceGC(false);
+    options.SetLogLevel("info");
+    instance = JSNApi::CreateEcmaVM(options);
+    ASSERT_TRUE(instance != nullptr) << "Cannot create EcmaVM";
+    thread = instance->GetJSThread();
+    thread->ManagedCodeBegin();
+    scope = new EcmaHandleScope(thread);
+  }
 };
 
 static sigjmp_buf env;
 static bool segmentFaultFlag = false;
 class HandleLeakTestManager {
 public:
-    static void ProcessHandleLeakSegmentFault(int sig)
-    {
-        segmentFaultFlag = true;
-        siglongjmp(env, sig);
-    }
+  static void ProcessHandleLeakSegmentFault(int sig) {
+    segmentFaultFlag = true;
+    siglongjmp(env, sig);
+  }
 
-    static int RegisterSignal()
-    {
-        segmentFaultFlag = false;
-        struct sigaction act;
-        act.sa_handler = ProcessHandleLeakSegmentFault;
-        sigemptyset(&act.sa_mask);
-        sigaddset(&act.sa_mask, SIGQUIT);
-        act.sa_flags = SA_RESETHAND;
-        return sigaction(SIGSEGV, &act, nullptr);
-    }
+  static int RegisterSignal() {
+    segmentFaultFlag = false;
+    struct sigaction act;
+    act.sa_handler = ProcessHandleLeakSegmentFault;
+    sigemptyset(&act.sa_mask);
+    sigaddset(&act.sa_mask, SIGQUIT);
+    act.sa_flags = SA_RESETHAND;
+    return sigaction(SIGSEGV, &act, nullptr);
+  }
 };
 
-HWTEST_F_L0(HandleLeakTest, HandleLeakCheck)
-{
-    EcmaHandleScope scope(thread);
-    std::vector<Global<ArrayRef>> result;
-    for (int i = 0; i < 75000; i++) {
-        result.emplace_back(Global<ArrayRef>(instance, ArrayRef::New(instance, 100)));
-    }
+HWTEST_F_L0(HandleLeakTest, HandleLeakCheck) {
+  EcmaHandleScope scope(thread);
+  std::vector<Global<ArrayRef>> result;
+  for (int i = 0; i < 75000; i++) {
+    result.emplace_back(
+        Global<ArrayRef>(instance, ArrayRef::New(instance, 100)));
+  }
 }
 
-HWTEST_F_L0(HandleLeakTest, UnInitializeCheckOneProperty)
-{
-    EcmaHandleScope scope(thread);
-    JSHandle<TaggedObject> newProgram(thread, const_cast<Heap *>(instance->GetHeap())->AllocateYoungOrHugeObject(
-        JSHClass::Cast(thread->GlobalConstants()->GetProgramClass().GetTaggedObject())));
+HWTEST_F_L0(HandleLeakTest, UnInitializeCheckOneProperty) {
+  EcmaHandleScope scope(thread);
+  JSHandle<TaggedObject> newProgram(
+      thread,
+      const_cast<Heap *>(instance->GetHeap())
+          ->AllocateYoungOrHugeObject(JSHClass::Cast(
+              thread->GlobalConstants()->GetProgramClass().GetTaggedObject())));
 
-    if (HandleLeakTestManager::RegisterSignal() == -1) {
-        perror("sigaction error");
-        exit(1);
-    }
-    size_t failCount = 0;
-    auto ret = sigsetjmp(env, 1);
-    if (ret != SIGSEGV) {
-        VerifyObjectVisitor verifier(instance->GetHeap(), &failCount);
-        verifier(*newProgram);
-        ASSERT_TRUE(false);
-    } else {
-        // catch signal SIGSEGV caused by uninitialize
-        EXPECT_TRUE(segmentFaultFlag);
-        ASSERT_TRUE(failCount == 0);
-    }
-}
-
-HWTEST_F_L0(HandleLeakTest, InitializeCheckOneProperty)
-{
-    EcmaHandleScope scope(thread);
-    JSHandle<Program> newProgram(thread, const_cast<Heap *>(instance->GetHeap())->AllocateYoungOrHugeObject(
-        JSHClass::Cast(thread->GlobalConstants()->GetProgramClass().GetTaggedObject())));
-
-    newProgram->SetMainFunction(thread, JSTaggedValue::Undefined());
-
-    size_t failCount = 0;
+  if (HandleLeakTestManager::RegisterSignal() == -1) {
+    perror("sigaction error");
+    exit(1);
+  }
+  size_t failCount = 0;
+  auto ret = sigsetjmp(env, 1);
+  if (ret != SIGSEGV) {
     VerifyObjectVisitor verifier(instance->GetHeap(), &failCount);
     verifier(*newProgram);
-    ASSERT_TRUE(newProgram.GetTaggedValue().IsProgram());
+    ASSERT_TRUE(false);
+  } else {
+    // catch signal SIGSEGV caused by uninitialize
+    EXPECT_TRUE(segmentFaultFlag);
     ASSERT_TRUE(failCount == 0);
+  }
 }
 
-static void HeandleLeakTestCommon(const EcmaVM *instance, JSHandle<TaggedArray>& newArray)
-{
-    size_t failCount = 0;
-    auto ret = sigsetjmp(env, 1);
-    if (ret != SIGSEGV) {
-        VerifyObjectVisitor verifier(instance->GetHeap(), &failCount);
-        verifier(*newArray);
-        ASSERT_TRUE(false);
-    } else {
-        // catch signal SIGSEGV caused by uninitialize
-        EXPECT_TRUE(segmentFaultFlag);
-        ASSERT_TRUE(failCount == 0);
-    }
+HWTEST_F_L0(HandleLeakTest, InitializeCheckOneProperty) {
+  EcmaHandleScope scope(thread);
+  JSHandle<Program> newProgram(
+      thread,
+      const_cast<Heap *>(instance->GetHeap())
+          ->AllocateYoungOrHugeObject(JSHClass::Cast(
+              thread->GlobalConstants()->GetProgramClass().GetTaggedObject())));
+
+  newProgram->SetMainFunction(thread, JSTaggedValue::Undefined());
+
+  size_t failCount = 0;
+  VerifyObjectVisitor verifier(instance->GetHeap(), &failCount);
+  verifier(*newProgram);
+  ASSERT_TRUE(newProgram.GetTaggedValue().IsProgram());
+  ASSERT_TRUE(failCount == 0);
 }
 
-HWTEST_F_L0(HandleLeakTest, UnInitializeCheckMoreProperty)
-{
-    EcmaHandleScope scope(thread);
-    JSHandle<JSHClass> arrayClass(thread->GlobalConstants()->GetHandledArrayClass());
-    static constexpr int SIZE = 100;
-    JSHandle<TaggedArray> newArray(thread, const_cast<Heap *>(instance->GetHeap())->AllocateNonMovableOrHugeObject(
-        *arrayClass, TaggedArray::ComputeSize(JSTaggedValue::TaggedTypeSize(), SIZE)));
-    newArray->SetLength(SIZE);
-
-    if (HandleLeakTestManager::RegisterSignal() == -1) {
-        perror("sigaction error");
-        exit(1);
-    }
-    HeandleLeakTestCommon(instance, newArray);
-}
-
-HWTEST_F_L0(HandleLeakTest, PartInitializeCheckMoreProperty)
-{
-    EcmaHandleScope scope(thread);
-    JSHandle<JSHClass> arrayClass(thread->GlobalConstants()->GetHandledArrayClass());
-    static constexpr int SIZE = 100;
-    JSHandle<TaggedArray> newArray(thread, const_cast<Heap *>(instance->GetHeap())->AllocateNonMovableOrHugeObject(
-        *arrayClass, TaggedArray::ComputeSize(JSTaggedValue::TaggedTypeSize(), SIZE)));
-    newArray->SetLength(SIZE);
-    for (uint32_t i = 0; i < SIZE / 2; i++) {
-        size_t offset = JSTaggedValue::TaggedTypeSize() * i;
-        ecmascript::Barriers::SetPrimitive(newArray->GetData(), offset, JSTaggedValue::Undefined());
-    }
-
-    if (HandleLeakTestManager::RegisterSignal() == -1) {
-        perror("sigaction error");
-        exit(1);
-    }
-    HeandleLeakTestCommon(instance, newArray);
-}
-
-HWTEST_F_L0(HandleLeakTest, InitializeCheckMoreProperty)
-{
-    EcmaHandleScope scope(thread);
-    JSHandle<JSHClass> arrayClass(thread->GlobalConstants()->GetHandledArrayClass());
-    static constexpr int SIZE = 100;
-    JSHandle<TaggedArray> newArray(thread, const_cast<Heap *>(instance->GetHeap())->AllocateNonMovableOrHugeObject(
-        *arrayClass, TaggedArray::ComputeSize(JSTaggedValue::TaggedTypeSize(), SIZE)));
-
-    newArray->InitializeWithSpecialValue(JSTaggedValue::Hole(), SIZE);
-    size_t failCount = 0;
+static void HeandleLeakTestCommon(const EcmaVM *instance,
+                                  JSHandle<TaggedArray> &newArray) {
+  size_t failCount = 0;
+  auto ret = sigsetjmp(env, 1);
+  if (ret != SIGSEGV) {
     VerifyObjectVisitor verifier(instance->GetHeap(), &failCount);
     verifier(*newArray);
-    ASSERT_TRUE(newArray.GetTaggedValue().IsTaggedArray());
+    ASSERT_TRUE(false);
+  } else {
+    // catch signal SIGSEGV caused by uninitialize
+    EXPECT_TRUE(segmentFaultFlag);
     ASSERT_TRUE(failCount == 0);
+  }
 }
-}  // namespace panda::test
+
+HWTEST_F_L0(HandleLeakTest, UnInitializeCheckMoreProperty) {
+  EcmaHandleScope scope(thread);
+  JSHandle<JSHClass> arrayClass(
+      thread->GlobalConstants()->GetHandledArrayClass());
+  static constexpr int SIZE = 100;
+  JSHandle<TaggedArray> newArray(
+      thread, const_cast<Heap *>(instance->GetHeap())
+                  ->AllocateNonMovableOrHugeObject(
+                      *arrayClass, TaggedArray::ComputeSize(
+                                       JSTaggedValue::TaggedTypeSize(), SIZE)));
+  newArray->SetLength(SIZE);
+
+  if (HandleLeakTestManager::RegisterSignal() == -1) {
+    perror("sigaction error");
+    exit(1);
+  }
+  HeandleLeakTestCommon(instance, newArray);
+}
+
+HWTEST_F_L0(HandleLeakTest, PartInitializeCheckMoreProperty) {
+  EcmaHandleScope scope(thread);
+  JSHandle<JSHClass> arrayClass(
+      thread->GlobalConstants()->GetHandledArrayClass());
+  static constexpr int SIZE = 100;
+  JSHandle<TaggedArray> newArray(
+      thread, const_cast<Heap *>(instance->GetHeap())
+                  ->AllocateNonMovableOrHugeObject(
+                      *arrayClass, TaggedArray::ComputeSize(
+                                       JSTaggedValue::TaggedTypeSize(), SIZE)));
+  newArray->SetLength(SIZE);
+  for (uint32_t i = 0; i < SIZE / 2; i++) {
+    size_t offset = JSTaggedValue::TaggedTypeSize() * i;
+    ecmascript::Barriers::SetPrimitive(newArray->GetData(), offset,
+                                       JSTaggedValue::Undefined());
+  }
+
+  if (HandleLeakTestManager::RegisterSignal() == -1) {
+    perror("sigaction error");
+    exit(1);
+  }
+  HeandleLeakTestCommon(instance, newArray);
+}
+
+HWTEST_F_L0(HandleLeakTest, InitializeCheckMoreProperty) {
+  EcmaHandleScope scope(thread);
+  JSHandle<JSHClass> arrayClass(
+      thread->GlobalConstants()->GetHandledArrayClass());
+  static constexpr int SIZE = 100;
+  JSHandle<TaggedArray> newArray(
+      thread, const_cast<Heap *>(instance->GetHeap())
+                  ->AllocateNonMovableOrHugeObject(
+                      *arrayClass, TaggedArray::ComputeSize(
+                                       JSTaggedValue::TaggedTypeSize(), SIZE)));
+
+  newArray->InitializeWithSpecialValue(JSTaggedValue::Hole(), SIZE);
+  size_t failCount = 0;
+  VerifyObjectVisitor verifier(instance->GetHeap(), &failCount);
+  verifier(*newArray);
+  ASSERT_TRUE(newArray.GetTaggedValue().IsTaggedArray());
+  ASSERT_TRUE(failCount == 0);
+}
+} // namespace panda::test

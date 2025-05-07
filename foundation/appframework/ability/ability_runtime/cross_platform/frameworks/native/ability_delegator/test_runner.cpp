@@ -16,13 +16,13 @@
 #include "test_runner.h"
 
 #include "hilog.h"
-#include "runtime.h"
 #include "runner_runtime/js_test_runner.h"
+#include "runtime.h"
 
 namespace OHOS {
 namespace AppExecFwk {
-std::unique_ptr<TestRunner> TestRunner::Create(const std::unique_ptr<AbilityRuntime::Runtime> &runtime,
-    const std::shared_ptr<AbilityDelegatorArgs> &args, bool isFaJsModel, const std::shared_ptr<BundleInfo> bundleInfo)
+std::unique_ptr<TestRunner> TestRunner::Create(const std::unique_ptr<AbilityRuntime::Runtime>& runtime,
+    const std::shared_ptr<AbilityDelegatorArgs>& args, bool isFaJsModel, const std::shared_ptr<BundleInfo> bundleInfo)
 {
     HILOG_INFO("AbilityDelegator TestRunner::Create");
     if (!runtime) {
@@ -56,5 +56,5 @@ bool TestRunner::Initialize()
     HILOG_INFO("AbilityDelegator TestRunner::Initialize");
     return true;
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS

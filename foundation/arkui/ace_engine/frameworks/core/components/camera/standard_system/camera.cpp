@@ -28,7 +28,6 @@
 #include <unistd.h>
 
 #include "base/log/log.h"
-
 #include "core/image/image_file_cache.h"
 
 #ifdef ENABLE_ROSEN_BACKEND
@@ -72,7 +71,7 @@ const gid_t CHOWN_GROUP_ID = 1023;
 const mode_t MKDIR_RWX_USR_GRP_DIR = 0770;
 const mode_t MKDIR_RWX_USR_GRP_FILE = 0660;
 
-inline bool IsDirectory(const char *dirName)
+inline bool IsDirectory(const char* dirName)
 {
     struct stat statInfo {};
     if (stat(dirName, &statInfo) == 0) {
@@ -83,7 +82,7 @@ inline bool IsDirectory(const char *dirName)
     return false;
 }
 
-}
+} // namespace
 
 void CameraCallback::PrepareCameraInput(sptr<OHOS::CameraStandard::CaptureInput> InCamInput_)
 {
@@ -186,8 +185,8 @@ int CameraCallback::PrepareRecorder()
 void CameraCallback::CloseRecorder()
 {
     if (videoOutput_ != nullptr) {
-        ((sptr<OHOS::CameraStandard::VideoOutput> &)(videoOutput_))->Stop();
-        ((sptr<OHOS::CameraStandard::VideoOutput> &)(videoOutput_))->Release();
+        ((sptr<OHOS::CameraStandard::VideoOutput>&)(videoOutput_))->Stop();
+        ((sptr<OHOS::CameraStandard::VideoOutput>&)(videoOutput_))->Release();
         videoOutput_ = nullptr;
     }
     if (recorder_ != nullptr) {
@@ -225,8 +224,8 @@ sptr<Surface> CameraCallback::createSubWindowSurface()
 
     previewSurface_->SetUserData(SURFACE_STRIDE_ALIGNMENT, std::to_string(SURFACE_STRIDE_ALIGNMENT_VAL));
     previewSurface_->SetUserData(SURFACE_FORMAT, std::to_string(PIXEL_FMT_RGBA_8888));
-    previewSurface_->SetUserData(CameraStandard::CameraManager::surfaceFormat,
-                                 std::to_string(OHOS_CAMERA_FORMAT_RGBA_8888));
+    previewSurface_->SetUserData(
+        CameraStandard::CameraManager::surfaceFormat, std::to_string(OHOS_CAMERA_FORMAT_RGBA_8888));
     previewSurface_->SetUserData(SURFACE_WIDTH, std::to_string(PREVIEW_SURFACE_WIDTH));
     previewSurface_->SetUserData(SURFACE_HEIGHT, std::to_string(PREVIEW_SURFACE_HEIGHT));
     previewSurface_->SetUserData(REGION_WIDTH, std::to_string(windowSize_.Width()));
@@ -278,8 +277,8 @@ int32_t CameraCallback::PreparePhoto(sptr<OHOS::CameraStandard::CameraManager> c
         return -1;
     }
     captureConsumerSurface_->SetDefaultWidthAndHeight(PHOTO_SURFACE_WIDTH, PHOTO_SURFACE_HEIGHT);
-    captureConsumerSurface_->SetUserData(CameraStandard::CameraManager::surfaceFormat,
-                                         std::to_string(OHOS_CAMERA_FORMAT_JPEG));
+    captureConsumerSurface_->SetUserData(
+        CameraStandard::CameraManager::surfaceFormat, std::to_string(OHOS_CAMERA_FORMAT_JPEG));
     if (photoListener_ == nullptr) {
         photoListener_ = new CaptureListener(this);
     }
@@ -338,8 +337,8 @@ int32_t CameraCallback::PrepareVideo(sptr<OHOS::CameraStandard::CameraManager> c
         return -1;
     }
     sptr<Surface> recorderSurface = (recorder_->GetSurface(videoSourceId_));
-    recorderSurface->SetUserData(CameraStandard::CameraManager::surfaceFormat,
-                                 std::to_string(OHOS_CAMERA_FORMAT_RGBA_8888));
+    recorderSurface->SetUserData(
+        CameraStandard::CameraManager::surfaceFormat, std::to_string(OHOS_CAMERA_FORMAT_RGBA_8888));
     videoOutput_ = camManagerObj->CreateVideoOutput(recorderSurface);
     if (videoOutput_ == nullptr) {
         LOGE("Create Video Output Failed");
@@ -398,8 +397,7 @@ int32_t CameraCallback::PrepareCamera(bool bIsRecorder)
     }
     LOGI("Preview surface width: %{public}d, height: %{public}d", surface->GetDefaultWidth(),
         surface->GetDefaultHeight());
-    previewOutput_ = camManagerObj->CreateCustomPreviewOutput(surface, PREVIEW_SURFACE_WIDTH,
-                                                              PREVIEW_SURFACE_HEIGHT);
+    previewOutput_ = camManagerObj->CreateCustomPreviewOutput(surface, PREVIEW_SURFACE_WIDTH, PREVIEW_SURFACE_HEIGHT);
     if (previewOutput_ == nullptr) {
         LOGE("Failed to create PreviewOutput");
         return -1;
@@ -483,7 +481,7 @@ void CameraCallback::StartRecord()
     }
 
     LOGI("Video Output Start");
-    ((sptr<OHOS::CameraStandard::VideoOutput> &)(videoOutput_))->Start();
+    ((sptr<OHOS::CameraStandard::VideoOutput>&)(videoOutput_))->Start();
     LOGI("Recorder Start");
     ret = recorder_->Start();
     if (ret != ERR_OK) {
@@ -514,7 +512,7 @@ void CameraCallback::Capture(Size photoSize)
         return;
     }
 
-    intResult = ((sptr<OHOS::CameraStandard::PhotoOutput> &)(photoOutput_))->Capture();
+    intResult = ((sptr<OHOS::CameraStandard::PhotoOutput>&)(photoOutput_))->Capture();
     if (intResult != 0) {
         LOGE("Capture Photo Failed");
         return;
@@ -614,8 +612,7 @@ void CameraCallback::OnCameraSizeChange(double width, double height)
 
 void CameraCallback::OnCameraOffsetChange(double x, double y)
 {
-    bool isIllegalOffset = GreatNotEqual(x + windowSize_.Width(), 0.0)
-                    || GreatNotEqual(y + windowSize_.Height(), 0.0);
+    bool isIllegalOffset = GreatNotEqual(x + windowSize_.Width(), 0.0) || GreatNotEqual(y + windowSize_.Height(), 0.0);
     if (isIllegalOffset) {
         LOGE("CameraCallback::OnCameraOffsetChange: valid offset(%{public}lf, %{public}lf).", x, y);
         return;
@@ -640,7 +637,7 @@ void CaptureListener::OnBufferAvailable()
 
     cameraCallback_->captureConsumerSurface_->AcquireBuffer(buffer, flushFence, timestamp, damage);
     if (buffer != nullptr) {
-        char *addr = static_cast<char *>(buffer->GetVirAddr());
+        char* addr = static_cast<char*>(buffer->GetVirAddr());
         uint32_t size = buffer->GetSize();
         std::string path;
         cameraCallback_->SaveData(addr, size, path);
@@ -652,11 +649,11 @@ void CaptureListener::OnBufferAvailable()
     }
 }
 
-int32_t CameraCallback::SaveData(char *buffer, int32_t size, std::string& path)
+int32_t CameraCallback::SaveData(char* buffer, int32_t size, std::string& path)
 {
     struct timeval tv = {};
     gettimeofday(&tv, nullptr);
-    struct tm *ltm = localtime(&tv.tv_sec);
+    struct tm* ltm = localtime(&tv.tv_sec);
     if (ltm != nullptr) {
         std::ostringstream ss("Capture_");
         ss << "Capture" << ltm->tm_hour << "-" << ltm->tm_min << "-" << ltm->tm_sec << ".jpg";
@@ -734,7 +731,7 @@ void Camera::Create(const std::function<void()>& onCreate)
     LOGI("Camera:Create end");
 }
 
-void Camera::SetRenderNode(const WeakPtr<RenderNode> &renderNode)
+void Camera::SetRenderNode(const WeakPtr<RenderNode>& renderNode)
 {
     LOGI("Camera: camera set RenderNode");
     renderNode_ = renderNode;

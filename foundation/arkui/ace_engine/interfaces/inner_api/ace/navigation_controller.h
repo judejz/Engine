@@ -35,8 +35,7 @@ public:
      * @param navigationId The navigation id.
      * @return Returns the NavigationController.
      */
-    static NavigationController* GetNavigationController(
-        UIContent* uiContent, const std::string& navigationId);
+    static NavigationController* GetNavigationController(UIContent* uiContent, const std::string& navigationId);
 
     NavigationController() = default;
     virtual ~NavigationController() = default;
@@ -45,12 +44,18 @@ public:
      * @brief The stack top is NavDestination or not.
      * @return Returns the result of this interface.
      */
-    virtual bool IsNavDestinationInTopStack() { return false; };
+    virtual bool IsNavDestinationInTopStack()
+    {
+        return false;
+    };
     /**
      * @brief Get top navDestination handle in the stack top.
      * @return Returns handle of this interface
      */
-    virtual int32_t GetTopHandle() { return 0; };
+    virtual int32_t GetTopHandle()
+    {
+        return 0;
+    };
     /**
      * @brief Set PIPMode by handle.
      * @param handle The node handle.

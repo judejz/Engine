@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "base/log/dump_log.h"
 #include "core/components_ng/pattern/loading_progress/loading_progress_pattern.h"
 
+#include "base/log/dump_log.h"
 #include "core/components_ng/pattern/loading_progress/loading_progress_layout_algorithm.h"
 
 namespace OHOS::Ace::NG {
@@ -115,7 +115,7 @@ void LoadingProgressPattern::RegisterVisibleAreaChange()
     };
     auto host = GetHost();
     CHECK_NULL_VOID(host);
-    std::vector<double> ratioList = {0.0};
+    std::vector<double> ratioList = { 0.0 };
     pipeline->AddVisibleAreaChangeNode(host, ratioList, callback, false);
     pipeline->AddWindowStateChangedCallback(host->GetId());
     hasVisibleChangeRegistered_ = true;

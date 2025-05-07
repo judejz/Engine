@@ -20,9 +20,10 @@
 #include "iremote_broker.h"
 #include "iremote_object.h"
 #include "iremote_stub.h"
-#include "base/log/log.h"
-#include "want_params_wrapper.h"
 #include "want.h"
+#include "want_params_wrapper.h"
+
+#include "base/log/log.h"
 
 namespace OHOS::NavPushPathHelper {
 constexpr int32_t SILENT_INSTALL_SUCCESS = 0;
@@ -66,12 +67,12 @@ public:
         handleOnErrorFunc_ = nullptr;
     }
 
-    int32_t OnRemoteRequest(uint32_t code, OHOS::MessageParcel &data, OHOS::MessageParcel &reply,
-        OHOS::MessageOption &option) override
+    int32_t OnRemoteRequest(
+        uint32_t code, OHOS::MessageParcel& data, OHOS::MessageParcel& reply, OHOS::MessageOption& option) override
     {
         TAG_LOGD(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN,
-            "AtomicServiceStatusCallbackStub::OnReceived, code = %{public}u, flags= %{public}d.",
-            code, option.GetFlags());
+            "AtomicServiceStatusCallbackStub::OnReceived, code = %{public}u, flags= %{public}d.", code,
+            option.GetFlags());
         std::u16string descriptor = AtomicServiceStatusCallbackStub::GetDescriptor();
         std::u16string remoteDescriptor = data.ReadInterfaceToken();
         if (descriptor != remoteDescriptor) {
@@ -142,8 +143,8 @@ public:
      */
     int32_t OnError(int32_t code, const std::string& msg) override
     {
-        TAG_LOGI(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "OnError code: %{public}d, msg: %{public}s",
-            code, msg.c_str());
+        TAG_LOGI(
+            OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "OnError code: %{public}d, msg: %{public}s", code, msg.c_str());
         if (!errorEventHandler_) {
             TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "errorEventHandler_ is null");
             return OHOS::ERR_INVALID_VALUE;
@@ -166,5 +167,5 @@ private:
     std::function<void()> actionEventHandler_;
     std::function<void(int32_t, const std::string&)> errorEventHandler_;
 };
-}
+} // namespace OHOS::NavPushPathHelper
 #endif

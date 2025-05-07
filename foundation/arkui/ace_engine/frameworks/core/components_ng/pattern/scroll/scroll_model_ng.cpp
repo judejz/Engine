@@ -77,8 +77,7 @@ void ScrollModelNG::Create()
 
 RefPtr<FrameNode> ScrollModelNG::CreateFrameNode(int32_t nodeId)
 {
-    auto frameNode = FrameNode::CreateFrameNode(
-        V2::SCROLL_ETS_TAG, nodeId, AceType::MakeRefPtr<ScrollPattern>());
+    auto frameNode = FrameNode::CreateFrameNode(V2::SCROLL_ETS_TAG, nodeId, AceType::MakeRefPtr<ScrollPattern>());
     auto pattern = frameNode->GetPattern<ScrollPattern>();
     pattern->SetAlwaysEnabled(true);
     auto positionController = AceType::MakeRefPtr<NG::ScrollableController>();
@@ -154,7 +153,7 @@ RefPtr<ScrollProxy> ScrollModelNG::CreateScrollBarProxy()
     return AceType::MakeRefPtr<ScrollBarProxy>();
 }
 
-int32_t ScrollModelNG::GetAxis(FrameNode *frameNode)
+int32_t ScrollModelNG::GetAxis(FrameNode* frameNode)
 {
     CHECK_NULL_RETURN(frameNode, 0);
     int32_t value = 0;

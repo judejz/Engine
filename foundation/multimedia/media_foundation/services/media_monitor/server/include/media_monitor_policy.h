@@ -16,14 +16,14 @@
 #ifndef MEDIA_MONITOR_POLICY_H
 #define MEDIA_MONITOR_POLICY_H
 
-#include <thread>
-#include <chrono>
-#include <atomic>
-#include <map>
-#include <vector>
 #include "event_bean.h"
-#include "monitor_utils.h"
 #include "media_event_base_writer.h"
+#include "monitor_utils.h"
+#include <atomic>
+#include <chrono>
+#include <map>
+#include <thread>
+#include <vector>
 
 namespace OHOS {
 namespace Media {
@@ -31,57 +31,57 @@ namespace MediaMonitor {
 
 class MediaMonitorPolicy {
 public:
-    static MediaMonitorPolicy& GetMediaMonitorPolicy()
-    {
-        static MediaMonitorPolicy mediaMonitorPolicy;
-        return mediaMonitorPolicy;
-    }
+  static MediaMonitorPolicy &GetMediaMonitorPolicy() {
+    static MediaMonitorPolicy mediaMonitorPolicy;
+    return mediaMonitorPolicy;
+  }
 
-    MediaMonitorPolicy();
-    ~MediaMonitorPolicy();
+  MediaMonitorPolicy();
+  ~MediaMonitorPolicy();
 
-    void WriteEvent(EventId eventId, std::shared_ptr<EventBean> &bean);
+  void WriteEvent(EventId eventId, std::shared_ptr<EventBean> &bean);
 
-    void WriteBehaviorEvent(EventId eventId, std::shared_ptr<EventBean> &bean);
-    void WriteFaultEvent(EventId eventId, std::shared_ptr<EventBean> &bean);
-    void WriteAggregationEvent(EventId eventId, std::shared_ptr<EventBean> &bean);
+  void WriteBehaviorEvent(EventId eventId, std::shared_ptr<EventBean> &bean);
+  void WriteFaultEvent(EventId eventId, std::shared_ptr<EventBean> &bean);
+  void WriteAggregationEvent(EventId eventId, std::shared_ptr<EventBean> &bean);
 
-    void HandDeviceUsageToEventVector(std::shared_ptr<EventBean> &deviceUsage);
-    void HandStreamUsageToEventVector(std::shared_ptr<EventBean> &streamUsage);
-    void HandBtUsageToEventVector(std::shared_ptr<EventBean> &btUsage);
-    void AddToEventVector(std::shared_ptr<EventBean> &bean);
-    void HandleExhaustedToEventVector(const std::string &appName);
-    void HandleCreateErrorToEventVector(std::shared_ptr<EventBean> &bean);
-    void HandleSilentPlaybackToEventVector(std::shared_ptr<EventBean> &bean);
-    void HandleUnderrunToEventVector(std::shared_ptr<EventBean> &bean);
-    void HandleCaptureMutedToEventVector(std::shared_ptr<EventBean> &bean);
-    void HandleVolumeToEventVector(std::shared_ptr<EventBean> &bean);
-    void HandStreamPropertyToEventVector(std::shared_ptr<EventBean> &streamProperty);
+  void HandDeviceUsageToEventVector(std::shared_ptr<EventBean> &deviceUsage);
+  void HandStreamUsageToEventVector(std::shared_ptr<EventBean> &streamUsage);
+  void HandBtUsageToEventVector(std::shared_ptr<EventBean> &btUsage);
+  void AddToEventVector(std::shared_ptr<EventBean> &bean);
+  void HandleExhaustedToEventVector(const std::string &appName);
+  void HandleCreateErrorToEventVector(std::shared_ptr<EventBean> &bean);
+  void HandleSilentPlaybackToEventVector(std::shared_ptr<EventBean> &bean);
+  void HandleUnderrunToEventVector(std::shared_ptr<EventBean> &bean);
+  void HandleCaptureMutedToEventVector(std::shared_ptr<EventBean> &bean);
+  void HandleVolumeToEventVector(std::shared_ptr<EventBean> &bean);
+  void
+  HandStreamPropertyToEventVector(std::shared_ptr<EventBean> &streamProperty);
 
-    void WhetherToHiSysEvent();
-    void WriteInfo(int32_t fd, std::string &dumpString);
+  void WhetherToHiSysEvent();
+  void WriteInfo(int32_t fd, std::string &dumpString);
 
 private:
-    static constexpr int32_t DEFAULT_AGGREGATION_FREQUENCY = 1000;
-    static constexpr int32_t DEFAULT_AGGREGATION_TIME = 24 * 60;
+  static constexpr int32_t DEFAULT_AGGREGATION_FREQUENCY = 1000;
+  static constexpr int32_t DEFAULT_AGGREGATION_TIME = 24 * 60;
 
-    void ReadParameter();
-    void StartTimeThread();
-    void StopTimeThread();
-    void TimeFunc();
-    void HandleToHiSysEvent();
+  void ReadParameter();
+  void StartTimeThread();
+  void StopTimeThread();
+  void TimeFunc();
+  void HandleToHiSysEvent();
 
-    uint64_t curruntTime_ = 0;
-    std::unique_ptr<std::thread> timeThread_ = nullptr;
-    std::atomic_bool startThread_ = true;
+  uint64_t curruntTime_ = 0;
+  std::unique_ptr<std::thread> timeThread_ = nullptr;
+  std::atomic_bool startThread_ = true;
 
-    MediaEventBaseWriter& mediaEventBaseWriter_;
+  MediaEventBaseWriter &mediaEventBaseWriter_;
 
-    std::mutex eventVectorMutex_;
-    std::vector<std::shared_ptr<EventBean>> eventVector_;
+  std::mutex eventVectorMutex_;
+  std::vector<std::shared_ptr<EventBean>> eventVector_;
 
-    int32_t aggregationFrequency_ = DEFAULT_AGGREGATION_FREQUENCY;
-    int32_t aggregationTime_ = DEFAULT_AGGREGATION_TIME;
+  int32_t aggregationFrequency_ = DEFAULT_AGGREGATION_FREQUENCY;
+  int32_t aggregationTime_ = DEFAULT_AGGREGATION_TIME;
 };
 
 } // namespace MediaMonitor

@@ -46,7 +46,7 @@ public:
     virtual ~ListTest() = default;
 
     template <typename... Args>
-    TestNode *NewNode(Args &&... args)
+    TestNode *NewNode(Args &&...args)
     {
         // Vector allocation is unacceptable
         ASSERT(nodes_.size() < nodes_.capacity());
@@ -157,7 +157,7 @@ public:
     virtual ~DListTest() = default;
 
     template <typename... Args>
-    DTestNode *NewNode(Args &&... args)
+    DTestNode *NewNode(Args &&...args)
     {
         // Vector allocation is unacceptable
         ASSERT(nodes_.size() < nodes_.capacity());

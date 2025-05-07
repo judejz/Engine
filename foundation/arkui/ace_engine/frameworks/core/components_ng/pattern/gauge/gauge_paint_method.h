@@ -28,8 +28,7 @@ public:
     GaugePaintMethod() = default;
     ~GaugePaintMethod() override = default;
 
-    GaugePaintMethod(
-        const WeakPtr<OHOS::Ace::NG::Pattern>& pattern, const RefPtr<GaugeModifier>& gaugeModifier)
+    GaugePaintMethod(const WeakPtr<OHOS::Ace::NG::Pattern>& pattern, const RefPtr<GaugeModifier>& gaugeModifier)
         : pattern_(pattern), gaugeModifier_(gaugeModifier)
     {}
 
@@ -48,4 +47,3 @@ private:
 } // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GAUGE_GAUGE_PAINT_METHOD_H
-

@@ -25,44 +25,42 @@
 #include "net_http_response.h"
 
 namespace OHOS::NetStack::Http {
-enum CacheStatus {
-    FRESH,
-    STALE,
-    DENY
-};
+enum CacheStatus { FRESH, STALE, DENY };
 
 class HttpCacheStrategy {
 public:
-    HttpCacheStrategy() = delete;
+  HttpCacheStrategy() = delete;
 
-    explicit HttpCacheStrategy(HttpRequest &requestOptions);
+  explicit HttpCacheStrategy(HttpRequest &requestOptions);
 
-    CacheStatus RunStrategy(HttpResponse &response);
+  CacheStatus RunStrategy(HttpResponse &response);
 
-    bool IsCacheable(const HttpResponse &response);
+  bool IsCacheable(const HttpResponse &response);
 
-    bool CouldUseCache();
+  bool CouldUseCache();
 
 private:
-    CacheStatus RunStrategyInternal(HttpResponse &response);
+  CacheStatus RunStrategyInternal(HttpResponse &response);
 
-    bool IsCacheable(const HttpCacheResponse &cacheResponse);
+  bool IsCacheable(const HttpCacheResponse &cacheResponse);
 
-    int64_t CacheResponseAgeMillis();
+  int64_t CacheResponseAgeMillis();
 
-    std::tuple<int64_t, int64_t, int64_t, int64_t> GetFreshness();
+  std::tuple<int64_t, int64_t, int64_t, int64_t> GetFreshness();
 
-    int64_t ComputeFreshnessLifetimeMillis();
+  int64_t ComputeFreshnessLifetimeMillis();
 
-    int64_t ComputeFreshnessLifetimeSecondsInternal();
+  int64_t ComputeFreshnessLifetimeSecondsInternal();
 
-    void UpdateRequestHeader(const std::string &etag, const std::string &lastModified, const std::string &date);
+  void UpdateRequestHeader(const std::string &etag,
+                           const std::string &lastModified,
+                           const std::string &date);
 
-    HttpRequest &requestOptions_;
+  HttpRequest &requestOptions_;
 
-    HttpCacheResponse cacheResponse_;
+  HttpCacheResponse cacheResponse_;
 
-    HttpCacheRequest cacheRequest_;
+  HttpCacheRequest cacheRequest_;
 };
 } // namespace OHOS::NetStack::Http
 #endif /* NET_HTTP_CACHE_STRATEGY_H */

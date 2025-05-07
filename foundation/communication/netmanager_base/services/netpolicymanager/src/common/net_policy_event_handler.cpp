@@ -20,7 +20,7 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-NetPolicyEventHandler::NetPolicyEventHandler(const std::shared_ptr<NetPolicyCore> &core, ffrt::queue& ffrtQueue)
+NetPolicyEventHandler::NetPolicyEventHandler(const std::shared_ptr<NetPolicyCore> &core, ffrt::queue &ffrtQueue)
     : core_(core), ffrtQueue_(ffrtQueue)
 {
 }

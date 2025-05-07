@@ -22,8 +22,8 @@
 #include "drawing/engine_adapter/skia_adapter/skia_canvas.h"
 #include "drawing/engine_adapter/skia_adapter/skia_path.h"
 #include "image/image.h"
-#include "rosen_text/symbol_animation_config.h"
 #include "render_service_client/core/animation/rs_symbol_animation.h"
+#include "rosen_text/symbol_animation_config.h"
 
 // win API conflict handle
 #ifdef DIFFERENCE
@@ -55,10 +55,10 @@
 #include "rosen_text/ui/typography_create.h"
 #else
 #include "rosen_text/font_collection.h"
+#include "rosen_text/text_style.h"
 #include "rosen_text/typography.h"
 #include "rosen_text/typography_create.h"
 #include "rosen_text/typography_types.h"
-#include "rosen_text/text_style.h"
 #endif
 #include "utils/camera3d.h"
 #include "utils/point3.h"

@@ -22,8 +22,8 @@ namespace OHOS {
 namespace ConcurrentTask {
 class QosPolicy {
 public:
-    void Init();
-    int SetQosPolicy(struct QosPolicyDatas *policyDatas);
+  void Init();
+  int SetQosPolicy(struct QosPolicyDatas *policyDatas);
 };
 } // namespace ConcurrentTask
 } // namespace OHOS

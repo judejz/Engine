@@ -16,34 +16,30 @@
 #include "webview_controller.h"
 
 #include <memory>
-#include <unordered_map>
-#include <securec.h>
 #include <regex>
+#include <securec.h>
+#include <unordered_map>
 
 #include "application_context.h"
+#include "bundle_mgr_proxy.h"
 #include "business_error.h"
+#include "if_system_ability_manager.h"
+#include "iservice_registry.h"
 #include "napi_parse_utils.h"
-#include "ohos_resource_adapter_impl.h"
-
 #include "native_arkweb_utils.h"
 #include "native_interface_arkweb.h"
 #include "native_media_player_impl.h"
-
+#include "nweb_cache_options_impl.h"
 #include "nweb_log.h"
+#include "nweb_precompile_callback.h"
 #include "nweb_store_web_archive_callback.h"
+#include "ohos_resource_adapter_impl.h"
+#include "parameters.h"
+#include "system_ability_definition.h"
 #include "web_errors.h"
 #include "webview_hasimage_callback.h"
 #include "webview_javascript_execute_callback.h"
 #include "webview_javascript_result_callback.h"
-
-#include "nweb_precompile_callback.h"
-#include "nweb_cache_options_impl.h"
-
-#include "bundle_mgr_proxy.h"
-#include "if_system_ability_manager.h"
-#include "iservice_registry.h"
-#include "parameters.h"
-#include "system_ability_definition.h"
 
 namespace {
 constexpr int32_t PARAMZERO = 0;
@@ -84,7 +80,7 @@ bool GetAppBundleNameAndModuleName(std::string& bundleName, std::string& moduleN
     WVLOG_D("application bundleName: %{public}s, moduleName: %{public}s", bundleName.c_str(), moduleName.c_str());
     return true;
 }
-}
+} // namespace
 using namespace NWebError;
 std::unordered_map<int32_t, WebviewController*> g_webview_controller_map;
 std::string WebviewController::customeSchemeCmdLine_ = "";
@@ -387,16 +383,16 @@ ErrCode WebviewController::BackOrForward(int32_t step)
     return NWebError::NO_ERROR;
 }
 
-void WebviewController::StoreWebArchiveCallback(const std::string &baseName, bool autoName, napi_env env,
-    napi_ref jsCallback)
+void WebviewController::StoreWebArchiveCallback(
+    const std::string& baseName, bool autoName, napi_env env, napi_ref jsCallback)
 {
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
     if (!nweb_ptr) {
-        napi_value setResult[RESULT_COUNT] = {0};
+        napi_value setResult[RESULT_COUNT] = { 0 };
         setResult[PARAMZERO] = BusinessError::CreateError(env, NWebError::INIT_ERROR);
         napi_get_null(env, &setResult[PARAMONE]);
 
-        napi_value args[RESULT_COUNT] = {setResult[PARAMZERO], setResult[PARAMONE]};
+        napi_value args[RESULT_COUNT] = { setResult[PARAMZERO], setResult[PARAMONE] };
         napi_value callback = nullptr;
         napi_get_reference_value(env, jsCallback, &callback);
         napi_value callbackResult = nullptr;
@@ -420,7 +416,7 @@ void WebviewController::StoreWebArchiveCallback(const std::string &baseName, boo
             return;
         }
 
-        napi_value setResult[RESULT_COUNT] = {0};
+        napi_value setResult[RESULT_COUNT] = { 0 };
         if (result.empty()) {
             setResult[PARAMZERO] = BusinessError::CreateError(env, NWebError::INVALID_RESOURCE);
             napi_get_null(env, &setResult[PARAMONE]);
@@ -428,7 +424,7 @@ void WebviewController::StoreWebArchiveCallback(const std::string &baseName, boo
             napi_get_undefined(env, &setResult[PARAMZERO]);
             napi_create_string_utf8(env, result.c_str(), NAPI_AUTO_LENGTH, &setResult[PARAMONE]);
         }
-        napi_value args[RESULT_COUNT] = {setResult[PARAMZERO], setResult[PARAMONE]};
+        napi_value args[RESULT_COUNT] = { setResult[PARAMZERO], setResult[PARAMONE] };
         napi_value callback = nullptr;
         napi_get_reference_value(env, jCallback, &callback);
         napi_value callbackResult = nullptr;
@@ -441,8 +437,8 @@ void WebviewController::StoreWebArchiveCallback(const std::string &baseName, boo
     return;
 }
 
-void WebviewController::StoreWebArchivePromise(const std::string &baseName, bool autoName, napi_env env,
-    napi_deferred deferred)
+void WebviewController::StoreWebArchivePromise(
+    const std::string& baseName, bool autoName, napi_env env, napi_deferred deferred)
 {
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
     if (!nweb_ptr) {
@@ -467,10 +463,10 @@ void WebviewController::StoreWebArchivePromise(const std::string &baseName, bool
             return;
         }
 
-        napi_value setResult[RESULT_COUNT] = {0};
+        napi_value setResult[RESULT_COUNT] = { 0 };
         setResult[PARAMZERO] = NWebError::BusinessError::CreateError(env, NWebError::INVALID_RESOURCE);
         napi_create_string_utf8(env, result.c_str(), NAPI_AUTO_LENGTH, &setResult[PARAMONE]);
-        napi_value args[RESULT_COUNT] = {setResult[PARAMZERO], setResult[PARAMONE]};
+        napi_value args[RESULT_COUNT] = { setResult[PARAMZERO], setResult[PARAMONE] };
         if (!result.empty()) {
             napi_resolve_deferred(env, deferred, args[PARAMONE]);
         } else {
@@ -535,8 +531,7 @@ ErrCode WebMessagePort::PostPortMessage(std::shared_ptr<NWebMessage> data)
     return NWebError::NO_ERROR;
 }
 
-ErrCode WebMessagePort::SetPortMessageCallback(
-    std::shared_ptr<NWebMessageValueCallback> callback)
+ErrCode WebMessagePort::SetPortMessageCallback(std::shared_ptr<NWebMessageValueCallback> callback)
 {
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
     if (!nweb_ptr) {
@@ -587,8 +582,8 @@ std::string WebviewController::GenerateWebTag()
     return webTag;
 }
 
-bool WebviewController::GetRawFileUrl(const std::string &fileName,
-    const std::string& bundleName, const std::string& moduleName, std::string &result)
+bool WebviewController::GetRawFileUrl(
+    const std::string& fileName, const std::string& bundleName, const std::string& moduleName, std::string& result)
 {
     if (fileName.empty()) {
         WVLOG_E("File name is empty.");
@@ -602,14 +597,13 @@ bool WebviewController::GetRawFileUrl(const std::string &fileName,
         std::shared_ptr<AppExecFwk::ApplicationInfo> appInfo = context->GetApplicationInfo();
         std::string entryDir = appInfo->entryDir;
         bool isStage = entryDir.find("entry") == std::string::npos ? false : true;
-        result = isStage ? packagePath + "entry/resources/rawfile/" + fileName :
-            packagePath + contextBundleName + "assets/entry/resources/rawfile/" + fileName;
+        result = isStage ? packagePath + "entry/resources/rawfile/" + fileName
+                         : packagePath + contextBundleName + "assets/entry/resources/rawfile/" + fileName;
     } else {
         std::string appBundleName;
         std::string appModuleName;
         result = "resource://RAWFILE/";
-        if (!bundleName.empty() && !moduleName.empty() &&
-            GetAppBundleNameAndModuleName(appBundleName, appModuleName)) {
+        if (!bundleName.empty() && !moduleName.empty() && GetAppBundleNameAndModuleName(appBundleName, appModuleName)) {
             if (appBundleName != bundleName || appModuleName != moduleName) {
                 result += BUNDLE_NAME_PREFIX + bundleName + "/" + MODULE_NAME_PREFIX + moduleName + "/";
             }
@@ -736,8 +730,8 @@ ErrCode WebviewController::LoadUrl(std::string url, std::map<std::string, std::s
     return nweb_ptr->Load(url, httpHeaders);
 }
 
-ErrCode WebviewController::LoadData(std::string data, std::string mimeType, std::string encoding,
-    std::string baseUrl, std::string historyUrl)
+ErrCode WebviewController::LoadData(
+    std::string data, std::string mimeType, std::string encoding, std::string baseUrl, std::string historyUrl)
 {
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
     if (!nweb_ptr) {
@@ -803,7 +797,6 @@ int WebviewController::GetHitTest()
     }
     return static_cast<int>(WebHitTestType::UNKNOWN);
 }
-
 
 void WebviewController::ClearMatches()
 {
@@ -883,8 +876,8 @@ ErrCode WebviewController::Zoom(float factor)
     return result;
 }
 
-ErrCode WebviewController::DeleteJavaScriptRegister(const std::string& objName,
-    const std::vector<std::string>& methodList)
+ErrCode WebviewController::DeleteJavaScriptRegister(
+    const std::string& objName, const std::vector<std::string>& methodList)
 {
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
     if (nweb_ptr) {
@@ -939,9 +932,8 @@ void WebviewController::RegisterJavaScriptProxy(RegisterJavaScriptProxyParam& pa
     }
 
     std::vector<std::string> allMethodList;
-    std::merge(param.syncMethodList.begin(), param.syncMethodList.end(),
-               param.asyncMethodList.begin(), param.asyncMethodList.end(),
-               std::back_inserter(allMethodList));
+    std::merge(param.syncMethodList.begin(), param.syncMethodList.end(), param.asyncMethodList.begin(),
+        param.asyncMethodList.end(), std::back_inserter(allMethodList));
 
     RegisterJavaScriptProxyParam param_tmp;
     param_tmp.env = param.env;
@@ -952,8 +944,8 @@ void WebviewController::RegisterJavaScriptProxy(RegisterJavaScriptProxyParam& pa
     param_tmp.permission = param.permission;
     objId = javaScriptResultCb_->RegisterJavaScriptProxy(param_tmp);
 
-    nweb_ptr->RegisterArkJSfunction(param_tmp.objName, param_tmp.syncMethodList,
-                                    std::vector<std::string>(), objId, param_tmp.permission);
+    nweb_ptr->RegisterArkJSfunction(
+        param_tmp.objName, param_tmp.syncMethodList, std::vector<std::string>(), objId, param_tmp.permission);
 }
 
 void WebviewController::RunJavaScriptCallback(
@@ -961,11 +953,11 @@ void WebviewController::RunJavaScriptCallback(
 {
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
     if (!nweb_ptr) {
-        napi_value setResult[RESULT_COUNT] = {0};
+        napi_value setResult[RESULT_COUNT] = { 0 };
         setResult[PARAMZERO] = BusinessError::CreateError(env, NWebError::INIT_ERROR);
         napi_get_null(env, &setResult[PARAMONE]);
 
-        napi_value args[RESULT_COUNT] = {setResult[PARAMZERO], setResult[PARAMONE]};
+        napi_value args[RESULT_COUNT] = { setResult[PARAMZERO], setResult[PARAMONE] };
         napi_value callback = nullptr;
         napi_get_reference_value(env, jsCallback, &callback);
         napi_value callbackResult = nullptr;
@@ -982,8 +974,8 @@ void WebviewController::RunJavaScriptCallback(
     nweb_ptr->ExecuteJavaScript(script, callbackImpl, extention);
 }
 
-void WebviewController::RunJavaScriptPromise(const std::string &script, napi_env env,
-    napi_deferred deferred, bool extention)
+void WebviewController::RunJavaScriptPromise(
+    const std::string& script, napi_env env, napi_deferred deferred, bool extention)
 {
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
     if (!nweb_ptr) {
@@ -1006,11 +998,11 @@ void WebviewController::RunJavaScriptCallbackExt(
 {
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
     if (!nweb_ptr) {
-        napi_value setResult[RESULT_COUNT] = {0};
+        napi_value setResult[RESULT_COUNT] = { 0 };
         setResult[PARAMZERO] = BusinessError::CreateError(env, NWebError::INIT_ERROR);
         napi_get_null(env, &setResult[PARAMONE]);
 
-        napi_value args[RESULT_COUNT] = {setResult[PARAMZERO], setResult[PARAMONE]};
+        napi_value args[RESULT_COUNT] = { setResult[PARAMZERO], setResult[PARAMONE] };
         napi_value callback = nullptr;
         napi_get_reference_value(env, jsCallback, &callback);
         napi_value callbackResult = nullptr;
@@ -1092,11 +1084,11 @@ ErrCode WebviewController::HasImagesCallback(napi_env env, napi_ref jsCallback)
 {
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
     if (!nweb_ptr) {
-        napi_value setResult[RESULT_COUNT] = {0};
+        napi_value setResult[RESULT_COUNT] = { 0 };
         setResult[PARAMZERO] = BusinessError::CreateError(env, NWebError::INIT_ERROR);
         napi_get_null(env, &setResult[PARAMONE]);
 
-        napi_value args[RESULT_COUNT] = {setResult[PARAMZERO], setResult[PARAMONE]};
+        napi_value args[RESULT_COUNT] = { setResult[PARAMZERO], setResult[PARAMONE] };
         napi_value callback = nullptr;
         napi_get_reference_value(env, jsCallback, &callback);
         napi_value callbackResult = nullptr;
@@ -1170,7 +1162,7 @@ int32_t WebHistoryList::GetListSize()
 }
 
 bool WebviewController::GetFavicon(
-    const void **data, size_t &width, size_t &height, ImageColorType &colorType, ImageAlphaType &alphaType)
+    const void** data, size_t& width, size_t& height, ImageColorType& colorType, ImageAlphaType& alphaType)
 {
     bool isGetFavicon = false;
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
@@ -1190,7 +1182,7 @@ std::vector<uint8_t> WebviewController::SerializeWebState()
     return empty;
 }
 
-bool WebviewController::RestoreWebState(const std::vector<uint8_t> &state)
+bool WebviewController::RestoreWebState(const std::vector<uint8_t>& state)
 {
     bool isRestored = false;
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
@@ -1271,12 +1263,12 @@ bool WebviewController::GetScrollable()
     return setting->GetScrollable();
 }
 
-void WebviewController::InnerSetHapPath(const std::string &hapPath)
+void WebviewController::InnerSetHapPath(const std::string& hapPath)
 {
     hapPath_ = hapPath;
 }
 
-bool WebviewController::GetCertChainDerData(std::vector<std::string> &certChainDerData)
+bool WebviewController::GetCertChainDerData(std::vector<std::string>& certChainDerData)
 {
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
     if (!nweb_ptr) {
@@ -1424,7 +1416,7 @@ void WebviewController::SetPrintBackground(bool enable)
     }
 }
 
-bool  WebviewController::GetPrintBackground()
+bool WebviewController::GetPrintBackground()
 {
     bool printBackgroundEnabled = false;
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
@@ -1474,8 +1466,7 @@ int32_t WebviewController::ClearWebSchemeHandler()
     return OH_ArkWeb_ClearSchemeHandlers(webTag_.c_str());
 }
 
-bool WebviewController::SetWebServiveWorkerSchemeHandler(
-    const char* scheme, WebSchemeHandler* handler)
+bool WebviewController::SetWebServiveWorkerSchemeHandler(const char* scheme, WebSchemeHandler* handler)
 {
     ArkWeb_SchemeHandler* schemeHandler =
         const_cast<ArkWeb_SchemeHandler*>(WebSchemeHandler::GetArkWebSchemeHandler(handler));
@@ -1541,7 +1532,7 @@ void WebviewController::OnCreateNativeMediaPlayer(napi_env env, napi_ref callbac
     nweb_ptr->OnCreateNativeMediaPlayer(callbackImpl);
 }
 
-bool WebviewController::ParseScriptContent(napi_env env, napi_value value, std::string &script)
+bool WebviewController::ParseScriptContent(napi_env env, napi_value value, std::string& script)
 {
     napi_valuetype valueType;
     napi_typeof(env, value, &valueType);
@@ -1586,9 +1577,8 @@ std::shared_ptr<CacheOptions> WebviewController::ParseCacheOptions(napi_env env,
     return std::make_shared<NWebCacheOptionsImpl>(responseHeaders);
 }
 
-void WebviewController::PrecompileJavaScriptPromise(
-    napi_env env, napi_deferred deferred,
-    const std::string &url, const std::string &script, std::shared_ptr<CacheOptions> cacheOptions)
+void WebviewController::PrecompileJavaScriptPromise(napi_env env, napi_deferred deferred, const std::string& url,
+    const std::string& script, std::shared_ptr<CacheOptions> cacheOptions)
 {
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
     if (!nweb_ptr || !deferred) {
@@ -1607,9 +1597,9 @@ void WebviewController::PrecompileJavaScriptPromise(
             return;
         }
 
-        napi_value setResult[RESULT_COUNT] = {0};
+        napi_value setResult[RESULT_COUNT] = { 0 };
         napi_create_int64(env, result, &setResult[PARAMZERO]);
-        napi_value args[RESULT_COUNT] = {setResult[PARAMZERO]};
+        napi_value args[RESULT_COUNT] = { setResult[PARAMZERO] };
         if (result == static_cast<int64_t>(PrecompileError::OK)) {
             napi_resolve_deferred(env, deferred, args[PARAMZERO]);
         } else {
@@ -1622,9 +1612,8 @@ void WebviewController::PrecompileJavaScriptPromise(
     nweb_ptr->PrecompileJavaScript(url, script, cacheOptions, callbackImpl);
 }
 
-bool WebviewController::ParseResponseHeaders(napi_env env,
-                                             napi_value value,
-                                             std::map<std::string, std::string> &responseHeaders)
+bool WebviewController::ParseResponseHeaders(
+    napi_env env, napi_value value, std::map<std::string, std::string>& responseHeaders)
 {
     bool isArray = false;
     napi_is_array(env, value, &isArray);
@@ -1701,9 +1690,9 @@ std::vector<uint8_t> WebviewController::ParseUint8Array(napi_env env, napi_value
         return std::vector<uint8_t>();
     }
 
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
     size_t total = 0;
-    napi_get_arraybuffer_info(env, buffer, reinterpret_cast<void **>(&data), &total);
+    napi_get_arraybuffer_info(env, buffer, reinterpret_cast<void**>(&data), &total);
     length = std::min<size_t>(length, total - offset);
     std::vector<uint8_t> vec(length);
     int retCode = memcpy_s(vec.data(), vec.size(), &data[offset], length);
@@ -1716,9 +1705,8 @@ std::vector<uint8_t> WebviewController::ParseUint8Array(napi_env env, napi_value
 }
 
 void WebviewController::InjectOfflineResource(const std::vector<std::string>& urlList,
-                                              const std::vector<uint8_t>& resource,
-                                              const std::map<std::string, std::string>& response_headers,
-                                              const uint32_t type)
+    const std::vector<uint8_t>& resource, const std::map<std::string, std::string>& response_headers,
+    const uint32_t type)
 {
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
     if (!nweb_ptr) {
@@ -1731,7 +1719,7 @@ void WebviewController::InjectOfflineResource(const std::vector<std::string>& ur
         return;
     }
 
-    for (size_t i = 1 ; i < urlList.size() ; i++) {
+    for (size_t i = 1; i < urlList.size(); i++) {
         nweb_ptr->InjectOfflineResource(urlList[i], originUrl, resource, response_headers, type);
     }
 }
@@ -1777,8 +1765,7 @@ bool WebviewController::IsAdsBlockEnabledForCurPage()
     return enabled;
 }
 
-bool WebviewController::ParseJsLengthResourceToInt(
-    napi_env env, napi_value jsLength, PixelUnit &type, int32_t &result)
+bool WebviewController::ParseJsLengthResourceToInt(napi_env env, napi_value jsLength, PixelUnit& type, int32_t& result)
 {
     napi_value resIdObj = nullptr;
     int32_t resId;
@@ -1831,8 +1818,7 @@ bool WebviewController::ParseJsLengthResourceToInt(
     return false;
 }
 
-bool WebviewController::ParseJsLengthToInt(
-    napi_env env, napi_value jsLength, PixelUnit &type, int32_t &result)
+bool WebviewController::ParseJsLengthToInt(napi_env env, napi_value jsLength, PixelUnit& type, int32_t& result)
 {
     napi_valuetype jsType = napi_null;
     napi_typeof(env, jsLength, &jsType);
@@ -1863,7 +1849,7 @@ bool WebviewController::ParseJsLengthToInt(
 }
 
 ErrCode WebviewController::WebPageSnapshot(
-    const char *id, PixelUnit type, int32_t width, int32_t height, const WebSnapshotCallback callback)
+    const char* id, PixelUnit type, int32_t width, int32_t height, const WebSnapshotCallback callback)
 {
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
     if (!nweb_ptr) {
@@ -1923,13 +1909,12 @@ void WebviewController::SetBackForwardCacheOptions(int32_t size, int32_t timeToL
 bool WebviewController::GetHapModuleInfo()
 {
     sptr<ISystemAbilityManager> systemAbilityManager =
-    SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
+        SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
     if (systemAbilityManager == nullptr) {
         WVLOG_E("get SystemAbilityManager failed");
         return false;
     }
-    sptr<IRemoteObject> remoteObject =
-        systemAbilityManager->GetSystemAbility(BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
+    sptr<IRemoteObject> remoteObject = systemAbilityManager->GetSystemAbility(BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
     if (remoteObject == nullptr) {
         WVLOG_E("get Bundle Manager failed");
         return false;
@@ -1941,8 +1926,7 @@ bool WebviewController::GetHapModuleInfo()
     }
     AppExecFwk::BundleInfo bundleInfo;
     if (bundleMgr->GetBundleInfoForSelf(
-        static_cast<int32_t>(AppExecFwk::GetBundleInfoFlag::GET_BUNDLE_INFO_WITH_HAP_MODULE),
-        bundleInfo) != 0) {
+            static_cast<int32_t>(AppExecFwk::GetBundleInfoFlag::GET_BUNDLE_INFO_WITH_HAP_MODULE), bundleInfo) != 0) {
         WVLOG_E("get bundle info failed");
         return false;
     }
@@ -1950,8 +1934,7 @@ bool WebviewController::GetHapModuleInfo()
     return true;
 }
 
-void WebviewController::SetPathAllowingUniversalAccess(
-    const std::vector<std::string>& pathList, std::string& errorPath)
+void WebviewController::SetPathAllowingUniversalAccess(const std::vector<std::string>& pathList, std::string& errorPath)
 {
     auto nweb_ptr = NWebHelper::Instance().GetNWeb(nwebId_);
     if (!nweb_ptr) {

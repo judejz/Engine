@@ -22,17 +22,14 @@ namespace Global {
 namespace Resource {
 class AutoMutex {
 public:
-    explicit inline AutoMutex(Lock &lock) : lock_(lock)
-    { lock_.lock(); }
+  explicit inline AutoMutex(Lock &lock) : lock_(lock) { lock_.lock(); }
 
-    explicit inline AutoMutex(Lock *lock) : lock_(*lock)
-    { lock_.lock(); }
+  explicit inline AutoMutex(Lock *lock) : lock_(*lock) { lock_.lock(); }
 
-    inline ~AutoMutex()
-    { lock_.unlock(); }
+  inline ~AutoMutex() { lock_.unlock(); }
 
 private:
-    Lock &lock_;
+  Lock &lock_;
 };
 } // namespace Resource
 } // namespace Global

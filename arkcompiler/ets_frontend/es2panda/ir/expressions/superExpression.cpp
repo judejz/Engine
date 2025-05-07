@@ -15,37 +15,36 @@
 
 #include "superExpression.h"
 
-#include <util/helpers.h>
 #include <compiler/core/pandagen.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
+#include <util/helpers.h>
 
 namespace panda::es2panda::ir {
 
 void SuperExpression::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
 
-void SuperExpression::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "Super"}});
+void SuperExpression::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "Super"}});
 }
 
-void SuperExpression::Compile(compiler::PandaGen *pg) const
-{
-    pg->GetThis(this);
+void SuperExpression::Compile(compiler::PandaGen *pg) const {
+  pg->GetThis(this);
 
-    const ir::ScriptFunction *func = util::Helpers::GetContainingConstructor(this);
+  const ir::ScriptFunction *func =
+      util::Helpers::GetContainingConstructor(this);
 
-    if (func) {
-        pg->ThrowIfSuperNotCorrectCall(this, 0);
-    }
+  if (func) {
+    pg->ThrowIfSuperNotCorrectCall(this, 0);
+  }
 }
 
-checker::Type *SuperExpression::Check(checker::Checker *checker) const
-{
-    // TODO(aszilagyi)
-    return checker->GlobalAnyType();
+checker::Type *SuperExpression::Check(checker::Checker *checker) const {
+  // TODO(aszilagyi)
+  return checker->GlobalAnyType();
 }
 
-void SuperExpression::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+void SuperExpression::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                                 [[maybe_unused]] binder::Binder *binder) {}
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

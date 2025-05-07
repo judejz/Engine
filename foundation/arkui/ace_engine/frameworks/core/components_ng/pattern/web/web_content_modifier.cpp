@@ -14,13 +14,14 @@
  */
 
 #include "core/components_ng/pattern/web/web_content_modifier.h"
+
 #include "core/components_ng/render/drawing.h"
 
 #ifdef ENABLE_ROSEN_BACKEND
 #include "pipeline/rs_recording_canvas.h"
 #endif
 
-#if defined (OHOS_STANDARD_SYSTEM) && defined (ENABLE_ROSEN_BACKEND)
+#if defined(OHOS_STANDARD_SYSTEM) && defined(ENABLE_ROSEN_BACKEND)
 #include <ui/rs_surface_node.h>
 #endif
 #include "core/components_ng/render/adapter/rosen_render_surface.h"

@@ -21,22 +21,20 @@
 namespace OHOS {
 namespace Media {
 namespace Plugin {
-template <typename T>
-class AutoRegisterPlugin {
+template <typename T> class AutoRegisterPlugin {
 public:
-    explicit AutoRegisterPlugin(const GenericPluginDef& pluginDef)
-    {
-        PluginManager::Instance().RegisterGenericPlugin(pluginDef);
-    }
+  explicit AutoRegisterPlugin(const GenericPluginDef &pluginDef) {
+    PluginManager::Instance().RegisterGenericPlugin(pluginDef);
+  }
 
-    explicit AutoRegisterPlugin(const std::vector<GenericPluginDef>& vecPluginDef)
-    {
-        PluginManager::Instance().RegisterGenericPlugins(vecPluginDef);
-    }
+  explicit AutoRegisterPlugin(
+      const std::vector<GenericPluginDef> &vecPluginDef) {
+    PluginManager::Instance().RegisterGenericPlugins(vecPluginDef);
+  }
 
-    ~AutoRegisterPlugin() = default;
+  ~AutoRegisterPlugin() = default;
 };
-} // Plugin
-} // Media
-} // OHOS
-#endif //HISTREAMER_PLUGIN_FACTORY_H
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
+#endif // HISTREAMER_PLUGIN_FACTORY_H

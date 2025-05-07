@@ -116,8 +116,7 @@ void SwitchModifier::PaintSwitch(RSCanvas& canvas, const OffsetF& contentOffset,
 
     auto width = contentSize.Width();
     auto height = contentSize.Height();
-    auto trackRadius =
-        (animateTrackRadius_->Get() < 0) ? (height / NUM_TWO) : animateTrackRadius_->Get();
+    auto trackRadius = (animateTrackRadius_->Get() < 0) ? (height / NUM_TWO) : animateTrackRadius_->Get();
     auto radius = height / 2;
     auto actualGap = radiusGap_.ConvertToPx() * height /
                      (switchTheme->GetHeight() - switchTheme->GetHotZoneVerticalPadding() * 2).ConvertToPx();

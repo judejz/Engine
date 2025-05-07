@@ -30,17 +30,17 @@
 #include "core/common/ai/image_analyzer_mgr.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
+#include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_ng/pattern/xcomponent/xcomponent_controller_ng.h"
+#include "core/components_ng/pattern/xcomponent/xcomponent_ext_surface_callback_client.h"
 #include "core/components_ng/pattern/xcomponent/xcomponent_layout_algorithm.h"
 #include "core/components_ng/pattern/xcomponent/xcomponent_model_ng.h"
 #include "core/components_ng/pattern/xcomponent/xcomponent_pattern.h"
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/event/touch_event.h"
-#include "frameworks/core/gestures/press_recognizer.h"
 #include "frameworks/core/components_ng/pattern/node_container/node_container_pattern.h"
-#include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
-#include "core/components_ng/pattern/xcomponent/xcomponent_ext_surface_callback_client.h"
+#include "frameworks/core/gestures/press_recognizer.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -595,8 +595,7 @@ HWTEST_F(XComponentPropertyTestNg, XComponentPaintMethodTest015, TestSize.Level1
         .WillOnce(Return(true))
         .WillOnce(Return(true))
         .WillRepeatedly(Return(false));
-    EXPECT_CALL(*AceType::DynamicCast<MockRenderSurface>(pattern->renderSurface_),
-        AdjustNativeWindowSize(_, _))
+    EXPECT_CALL(*AceType::DynamicCast<MockRenderSurface>(pattern->renderSurface_), AdjustNativeWindowSize(_, _))
         .WillOnce(Return());
     // goto other branch
     XComponentModelNG::SetXComponentType(Referenced::RawPtr(frameNode), XCOMPONENT_COMPONENT_TYPE_VALUE);
@@ -609,7 +608,6 @@ HWTEST_F(XComponentPropertyTestNg, XComponentPaintMethodTest015, TestSize.Level1
     paintMethodNode = pattern->CreateNodePaintMethod();
     EXPECT_EQ(paintMethodNode, nullptr);
 }
-
 
 /**
  * @tc.name: XComponentGetSizeTest016
@@ -1623,8 +1621,7 @@ HWTEST_F(XComponentPropertyTestNg, XComponentModelNGLifeCycleCallbackTest042, Te
     XComponentModelNG xComponent;
     auto* stack = ViewStackProcessor::GetInstance();
     auto nodeId = stack->ClaimNodeId();
-    auto frameNode =
-        xComponent.CreateFrameNode(nodeId, XCOMPONENT_ID, XCOMPONENT_SURFACE_TYPE_VALUE, std::nullopt);
+    auto frameNode = xComponent.CreateFrameNode(nodeId, XCOMPONENT_ID, XCOMPONENT_SURFACE_TYPE_VALUE, std::nullopt);
     EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::XCOMPONENT_ETS_TAG);
 
     /**

@@ -27,7 +27,9 @@
 #include <sched.h>
 #include <securec.h>
 #include <unistd.h>
+
 #include "directory_ex.h"
+
 #include "platform/common/rs_log.h"
 #else
 #include "rs_adapt.h"

@@ -21,22 +21,22 @@
 #include <list>
 #include <memory>
 #include <netdb.h>
+#include <pthread.h>
 #include <regex>
 #include <securec.h>
 #include <sys/socket.h>
 #include <thread>
-#include <pthread.h>
 #include <unistd.h>
 
-#include "probe_thread.h"
 #include "dns_config_client.h"
 #include "event_report.h"
 #include "fwmark_client.h"
+#include "net_http_proxy_tracker.h"
+#include "net_manager_constants.h"
+#include "net_mgr_log_wrapper.h"
 #include "netmanager_base_common_utils.h"
 #include "netsys_controller.h"
-#include "net_http_proxy_tracker.h"
-#include "net_mgr_log_wrapper.h"
-#include "net_manager_constants.h"
+#include "probe_thread.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -52,10 +52,14 @@ static void NetProbeThread(const std::shared_ptr<ProbeThread> &probeThread)
 }
 
 ProbeThread::ProbeThread(uint32_t netId, NetBearType bearType, const NetLinkInfo &netLinkInfo,
-    std::shared_ptr<TinyCountDownLatch> latch, std::shared_ptr<TinyCountDownLatch> latchAll,
-    ProbeType probeType, std::string httpUrl, std::string httpsUrl)
-    : netId_(netId), probeType_(probeType), latch_(latch), latchAll_(latchAll), httpProbeUrl_(httpUrl),
-    httpsProbeUrl_(httpsUrl)
+                         std::shared_ptr<TinyCountDownLatch> latch, std::shared_ptr<TinyCountDownLatch> latchAll,
+                         ProbeType probeType, std::string httpUrl, std::string httpsUrl)
+    : netId_(netId),
+      probeType_(probeType),
+      latch_(latch),
+      latchAll_(latchAll),
+      httpProbeUrl_(httpUrl),
+      httpsProbeUrl_(httpsUrl)
 {
     httpProbe_ = std::make_unique<NetHttpProbe>(netId, bearType, netLinkInfo);
 }
@@ -72,7 +76,7 @@ void ProbeThread::Start()
     NETMGR_LOG_D("Start net[%{public}d] monitor in", netId_);
     isDetecting_ = true;
     std::shared_ptr<ProbeThread> probeThead = shared_from_this();
-    thread_ = std::thread([probeThead] { return NetProbeThread(probeThead);});
+    thread_ = std::thread([probeThead] { return NetProbeThread(probeThead); });
     std::string threadName = "netDetectThread";
     pthread_setname_np(thread_.native_handle(), threadName.c_str());
     thread_.detach();
@@ -169,5 +173,5 @@ ProbeType ProbeThread::GetProbeType()
     return probeType_;
 }
 
-}
-}
+} // namespace NetManagerStandard
+} // namespace OHOS

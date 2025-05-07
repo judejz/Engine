@@ -66,7 +66,7 @@ ArkUINativeModuleValue NavDestinationBridge::SetBackButtonIcon(ArkUIRuntimeCallI
 #endif
     std::string bundleName;
     std::string moduleName;
-    
+
     Framework::JSViewAbstract::GetJsMediaBundleInfo(info[1], bundleName, moduleName);
     NavDestinationModelNG::SetBackButtonIcon(frameNode, src, noPixMap, pixMap);
     return panda::JSValueRef::Undefined(vm);
@@ -115,7 +115,7 @@ ArkUINativeModuleValue NavDestinationBridge::ResetNavDestinationMode(ArkUIRuntim
     return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue NavDestinationBridge::SetIgnoreLayoutSafeArea(ArkUIRuntimeCallInfo *runtimeCallInfo)
+ArkUINativeModuleValue NavDestinationBridge::SetIgnoreLayoutSafeArea(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
     EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
@@ -128,14 +128,14 @@ ArkUINativeModuleValue NavDestinationBridge::SetIgnoreLayoutSafeArea(ArkUIRuntim
     if (secondArg->IsString(vm)) {
         typeCppStr = secondArg->ToString(vm)->ToString(vm);
     } else {
-        //type system
+        // type system
         typeCppStr = "0";
     }
 
     if (thirdArg->IsString(vm)) {
         edgesCppStr = thirdArg->ToString(vm)->ToString(vm);
     } else {
-        //edge top and bottom
+        // edge top and bottom
         edgesCppStr = "0|1";
     }
     const char* typeStr = typeCppStr.c_str();

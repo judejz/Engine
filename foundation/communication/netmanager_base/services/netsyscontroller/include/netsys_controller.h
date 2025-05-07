@@ -825,7 +825,7 @@ public:
      * @return Value the return value of the netsys interface call
      */
     int32_t RegisterDnsResultCallback(const sptr<OHOS::NetManagerStandard::NetsysDnsReportCallback> &callback,
-        uint32_t timeStep);
+                                      uint32_t timeStep);
 
     /**
      * Unregister Dns Result Callback Listener.
@@ -861,7 +861,7 @@ public:
      */
     int32_t GetCookieStats(uint64_t &stats, uint32_t type, uint64_t cookie);
 
-    int32_t GetNetworkSharingType(std::set<uint32_t>& sharingTypeIsOn);
+    int32_t GetNetworkSharingType(std::set<uint32_t> &sharingTypeIsOn);
 
     int32_t UpdateNetworkSharingType(uint32_t type, bool isOpen);
 
@@ -953,6 +953,7 @@ public:
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
     int32_t SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status);
+
 private:
     NetsysController() = default;
 

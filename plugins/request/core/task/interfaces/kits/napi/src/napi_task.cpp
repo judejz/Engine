@@ -24,9 +24,9 @@
 #include "async_call.h"
 #include "constant.h"
 #include "js_initialize.h"
+#include "js_task.h"
 #include "log.h"
 #include "napi_utils.h"
-#include "js_task.h"
 #include "task_manager.h"
 
 namespace OHOS::Plugin::Request {
@@ -53,7 +53,7 @@ napi_property_descriptor clzDesV9[] = {
 };
 
 struct ContextInfo : public TaskContext {
-    ITask *task = nullptr;
+    ITask* task = nullptr;
     napi_ref taskRef = nullptr;
     napi_ref jsConfig = nullptr;
     Config config {};
@@ -79,7 +79,7 @@ napi_value NapiTask::JsMain(napi_env env, napi_callback_info info, Version versi
         return nullptr;
     }
     context->version = version;
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) -> napi_status {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) -> napi_status {
         if (context->version == Version::API10) {
             napi_create_reference(env, argv[1], 1, &(context->jsConfig));
         }
@@ -90,7 +90,7 @@ napi_value NapiTask::JsMain(napi_env env, napi_callback_info info, Version versi
             REQUEST_HILOGE("Get jsTask failed");
             return napi_generic_failure;
         }
-        napi_unwrap(env, jsTask, reinterpret_cast<void **>(&context->task));
+        napi_unwrap(env, jsTask, reinterpret_cast<void**>(&context->task));
         if (context->task == nullptr) {
             REQUEST_HILOGE("Get c++ task failed");
             return napi_generic_failure;
@@ -98,10 +98,8 @@ napi_value NapiTask::JsMain(napi_env env, napi_callback_info info, Version versi
         napi_create_reference(env, jsTask, 1, &(context->taskRef));
         return napi_ok;
     };
-    auto exec = [context](AsyncCall::Context *ctx) {
-        context->retCode = AutoStart(context->task, context->version);
-    };
-    auto output = [context](napi_env env, napi_value *result) -> napi_status {
+    auto exec = [context](AsyncCall::Context* ctx) { context->retCode = AutoStart(context->task, context->version); };
+    auto output = [context](napi_env env, napi_value* result) -> napi_status {
         if (result == nullptr || context->retCode != E_OK) {
             return napi_generic_failure;
         }
@@ -117,7 +115,7 @@ napi_value NapiTask::JsMain(napi_env env, napi_callback_info info, Version versi
     return asyncCall.Call(env, std::move(exec));
 }
 
-int32_t NapiTask::AutoStart(ITask *task, Version version)
+int32_t NapiTask::AutoStart(ITask* task, Version version)
 {
     if (task == nullptr) {
         REQUEST_HILOGE("invalid task object");
@@ -169,7 +167,7 @@ napi_value NapiTask::GetCtorV10(napi_env env)
 }
 
 napi_value NapiTask::DefineClass(
-    napi_env env, const napi_property_descriptor *desc, size_t count, napi_callback cb, napi_ref *ctor)
+    napi_env env, const napi_property_descriptor* desc, size_t count, napi_callback cb, napi_ref* ctor)
 {
     napi_value cons = nullptr;
     napi_status status = napi_define_class(env, "Request", NAPI_AUTO_LENGTH, cb, nullptr, count, desc, &cons);
@@ -213,29 +211,27 @@ napi_value NapiTask::Remove(napi_env env, napi_callback_info info)
 
     auto context = std::make_shared<RemoveContext>();
     context->version = Version::API10;
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) -> napi_status {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) -> napi_status {
         if (!ParseTid(env, argc, argv, context->tid)) {
             NapiUtils::ThrowError(env, E_PARAMETER_CHECK, "Parse tid fail!");
             return napi_invalid_arg;
         }
         return napi_ok;
     };
-    auto output = [context](napi_env env, napi_value *result) -> napi_status {
+    auto output = [context](napi_env env, napi_value* result) -> napi_status {
         if (context->retCode != E_OK) {
             return napi_generic_failure;
         }
         context->res = true;
         return NapiUtils::Convert2JSValue(env, context->res, *result);
     };
-    auto exec = [context](AsyncCall::Context *ctx) {
-        context->retCode = TaskManager::Get().Remove(context->tid);
-    };
+    auto exec = [context](AsyncCall::Context* ctx) { context->retCode = TaskManager::Get().Remove(context->tid); };
     context->SetAction(input, output);
     AsyncCall asyncCall(env, info, context);
     return asyncCall.Call(env, std::move(exec));
 }
 
-bool NapiTask::ParseTid(napi_env env, size_t argc, napi_value *argv, int64_t &taskId)
+bool NapiTask::ParseTid(napi_env env, size_t argc, napi_value* argv, int64_t& taskId)
 {
     if (argc < 1) {
         REQUEST_HILOGE("Wrong number of arguments");
@@ -258,7 +254,7 @@ napi_value NapiTask::Show(napi_env env, napi_callback_info info)
 {
     REQUEST_HILOGI("JsShow in");
     auto context = std::make_shared<TouchContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) -> napi_status {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) -> napi_status {
         if (!ParseTid(env, argc, argv, context->tid)) {
             NapiUtils::ThrowError(env, E_PARAMETER_CHECK, "Parse tid fail!");
             return napi_invalid_arg;
@@ -272,7 +268,7 @@ napi_value NapiTask::Touch(napi_env env, napi_callback_info info)
 {
     REQUEST_HILOGI("JsTouch in");
     auto context = std::make_shared<TouchContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) -> napi_status {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) -> napi_status {
         bool ret = ParseTouch(env, argc, argv, context);
         if (!ret) {
             NapiUtils::ThrowError(env, E_PARAMETER_CHECK, "Parse tid or token fail!");
@@ -283,18 +279,18 @@ napi_value NapiTask::Touch(napi_env env, napi_callback_info info)
     return TouchInner(env, info, std::move(input), std::move(context));
 }
 
-napi_value NapiTask::TouchInner(napi_env env, napi_callback_info info, AsyncCall::Context::InputAction input,
-    std::shared_ptr<TouchContext> context)
+napi_value NapiTask::TouchInner(
+    napi_env env, napi_callback_info info, AsyncCall::Context::InputAction input, std::shared_ptr<TouchContext> context)
 {
     context->version = Version::API10;
-    auto output = [context](napi_env env, napi_value *result) -> napi_status {
+    auto output = [context](napi_env env, napi_value* result) -> napi_status {
         if (context->retCode != E_OK) {
             return napi_generic_failure;
         }
         *result = NapiUtils::Convert2JSValue(env, context->taskInfo);
         return napi_ok;
     };
-    auto exec = [context](AsyncCall::Context *ctx) {
+    auto exec = [context](AsyncCall::Context* ctx) {
         context->retCode = TaskManager::Get().GetTaskInfo(context->tid, context->token, context->taskInfo);
     };
     context->SetAction(input, output);
@@ -302,7 +298,7 @@ napi_value NapiTask::TouchInner(napi_env env, napi_callback_info info, AsyncCall
     return asyncCall.Call(env, std::move(exec));
 }
 
-bool NapiTask::ParseTouch(napi_env env, size_t argc, napi_value *argv, std::shared_ptr<TouchContext> context)
+bool NapiTask::ParseTouch(napi_env env, size_t argc, napi_value* argv, std::shared_ptr<TouchContext> context)
 {
     if (argc < 2) {
         REQUEST_HILOGE("Wrong number of arguments");
@@ -330,7 +326,7 @@ bool NapiTask::ParseTouch(napi_env env, size_t argc, napi_value *argv, std::shar
     return true;
 }
 
-bool NapiTask::ParseSearch(napi_env env, size_t argc, napi_value *argv, Filter &filter)
+bool NapiTask::ParseSearch(napi_env env, size_t argc, napi_value* argv, Filter& filter)
 {
     if (argc < 1) {
         return true;
@@ -432,7 +428,7 @@ napi_value NapiTask::Search(napi_env env, napi_callback_info info)
 
     auto context = std::make_shared<SearchContext>();
     context->version = Version::API10;
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) -> napi_status {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) -> napi_status {
         bool ret = ParseSearch(env, argc, argv, context->filter);
         if (!ret) {
             NapiUtils::ThrowError(env, E_PARAMETER_CHECK, "Parse filter fail!");
@@ -440,14 +436,14 @@ napi_value NapiTask::Search(napi_env env, napi_callback_info info)
         }
         return napi_ok;
     };
-    auto output = [context](napi_env env, napi_value *result) -> napi_status {
+    auto output = [context](napi_env env, napi_value* result) -> napi_status {
         if (context->retCode != E_OK) {
             return napi_generic_failure;
         }
         *result = NapiUtils::Convert2JSValue(env, context->tids);
         return napi_ok;
     };
-    auto exec = [context](AsyncCall::Context *ctx) {
+    auto exec = [context](AsyncCall::Context* ctx) {
         context->retCode = TaskManager::Get().Search(context->filter, context->tids);
     };
     context->SetAction(input, output);

@@ -25,14 +25,14 @@ namespace ModuleDocument {
 /***********************************************
  * Module export and register
  ***********************************************/
-napi_value DocumentExport(napi_env env, napi_value exports)
-{
-    static napi_property_descriptor desc[] = {
-        DECLARE_NAPI_FUNCTION("choose", Choose),
-        DECLARE_NAPI_FUNCTION("show", Show),
-    };
-    NAPI_CALL(env, napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc));
-    return exports;
+napi_value DocumentExport(napi_env env, napi_value exports) {
+  static napi_property_descriptor desc[] = {
+      DECLARE_NAPI_FUNCTION("choose", Choose),
+      DECLARE_NAPI_FUNCTION("show", Show),
+  };
+  NAPI_CALL(env, napi_define_properties(env, exports,
+                                        sizeof(desc) / sizeof(desc[0]), desc));
+  return exports;
 }
 
 NAPI_MODULE(document, DocumentExport)

@@ -23,79 +23,46 @@
 namespace OHOS::NetStack::Socket {
 class LocalSocketRemoteInfo {
 public:
-    LocalSocketRemoteInfo() {}
-    virtual ~LocalSocketRemoteInfo() {}
+  LocalSocketRemoteInfo() {}
+  virtual ~LocalSocketRemoteInfo() {}
 
-    void SetAddress(const std::string &address)
-    {
-        address_ = address;
-    }
-    void SetSize(uint32_t size)
-    {
-        size_ = size;
-    }
-    [[nodiscard]] const std::string &GetAddress() const
-    {
-        return address_;
-    }
-    [[nodiscard]] uint32_t GetSize() const
-    {
-        return size_;
-    }
+  void SetAddress(const std::string &address) { address_ = address; }
+  void SetSize(uint32_t size) { size_ = size; }
+  [[nodiscard]] const std::string &GetAddress() const { return address_; }
+  [[nodiscard]] uint32_t GetSize() const { return size_; }
 
 private:
-    std::string address_;
-    uint32_t size_ = 0;
+  std::string address_;
+  uint32_t size_ = 0;
 };
 
 class LocalSocketOptions {
 public:
-    LocalSocketOptions() {}
-    ~LocalSocketOptions() {}
-    void SetBuffer(const std::string &buffer);
-    void SetBuffer(void *data, size_t size);
-    void SetEncoding(const std::string &encoding)
-    {
-        encoding_ = encoding;
-    }
-    [[nodiscard]] const std::string &GetBufferRef() const;
+  LocalSocketOptions() {}
+  ~LocalSocketOptions() {}
+  void SetBuffer(const std::string &buffer);
+  void SetBuffer(void *data, size_t size);
+  void SetEncoding(const std::string &encoding) { encoding_ = encoding; }
+  [[nodiscard]] const std::string &GetBufferRef() const;
 
 private:
-    std::string buffer_;
-    std::string encoding_;
+  std::string buffer_;
+  std::string encoding_;
 };
 
 class LocalExtraOptions : public ExtraOptionsBase {
 public:
-    bool AlreadySetRecvBufSize() const
-    {
-        return recvBufSizeFlag_;
-    }
-    bool AlreadySetSendBufSize() const
-    {
-        return sendBufSizeFlag_;
-    }
-    bool AlreadySetTimeout() const
-    {
-        return timeoutFlag_;
-    }
-    void SetRecvBufSizeFlag(bool flag)
-    {
-        recvBufSizeFlag_ = flag;
-    }
-    void SetSendBufSizeFlag(bool flag)
-    {
-        sendBufSizeFlag_ = flag;
-    }
-    void SetTimeoutFlag(bool flag)
-    {
-        timeoutFlag_ = flag;
-    }
+  bool AlreadySetRecvBufSize() const { return recvBufSizeFlag_; }
+  bool AlreadySetSendBufSize() const { return sendBufSizeFlag_; }
+  bool AlreadySetTimeout() const { return timeoutFlag_; }
+  void SetRecvBufSizeFlag(bool flag) { recvBufSizeFlag_ = flag; }
+  void SetSendBufSizeFlag(bool flag) { sendBufSizeFlag_ = flag; }
+  void SetTimeoutFlag(bool flag) { timeoutFlag_ = flag; }
 
 private:
-    bool recvBufSizeFlag_ = false;
-    bool sendBufSizeFlag_ = false;
-    bool timeoutFlag_ = false;
+  bool recvBufSizeFlag_ = false;
+  bool sendBufSizeFlag_ = false;
+  bool timeoutFlag_ = false;
 };
 } // namespace OHOS::NetStack::Socket
 

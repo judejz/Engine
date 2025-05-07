@@ -16,9 +16,9 @@
 #ifndef NET_FIREWALL_PARCEL_H
 #define NET_FIREWALL_PARCEL_H
 
+#include <netinet/in.h>
 #include <string>
 #include <vector>
-#include <netinet/in.h>
 
 #include "parcel.h"
 
@@ -253,7 +253,7 @@ public:
     NetFirewallUtils() = default;
     ~NetFirewallUtils() = default;
     NetFirewallUtils(const NetFirewallUtils &) = delete;
-    NetFirewallUtils &operator = (const NetFirewallUtils &) = delete;
+    NetFirewallUtils &operator=(const NetFirewallUtils &) = delete;
     // String segmentation
     static std::vector<std::string> split(const std::string &text, char delim = ',');
     // Delete substring to obtain the remaining strings after deletion

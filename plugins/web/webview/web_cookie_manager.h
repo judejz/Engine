@@ -21,8 +21,8 @@
 #include <vector>
 
 #include "napi_parse_utils.h"
-#include "web_errors.h"
 #include "web_cookie_manager_callback.h"
+#include "web_errors.h"
 
 namespace OHOS::Plugin {
 
@@ -39,8 +39,7 @@ public:
     static void OnClearReceiveValue(int32_t asyncCallbackInfoId);
     static void InsertCallbackInfo(
         const std::shared_ptr<AsyncCookieManagerResultCallbackInfo>& asyncCallbackInfo, TaskType taskType);
-    static bool EraseCallbackInfo(
-        const AsyncCookieManagerResultCallbackInfo* asyncCallbackInfo, TaskType taskType);
+    static bool EraseCallbackInfo(const AsyncCookieManagerResultCallbackInfo* asyncCallbackInfo, TaskType taskType);
 
 private:
     static bool ExcuteAsyncCallbackInfo(const std::string& result, int32_t asyncCallbackInfoId);

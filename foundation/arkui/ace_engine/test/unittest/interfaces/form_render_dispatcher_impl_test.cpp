@@ -54,8 +54,8 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest001, TestSize
     auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest001");
     ASSERT_TRUE(eventRunner);
     auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
-    sptr<FormRendererDispatcherImpl> renderDispatcher = new FormRendererDispatcherImpl(uiContent,
-        formRenderer, eventHandler);
+    sptr<FormRendererDispatcherImpl> renderDispatcher =
+        new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     if (renderDispatcher != nullptr) {
         std::shared_ptr<OHOS::MMI::PointerEvent> pointerEvent = OHOS::MMI::PointerEvent::Create();
@@ -81,8 +81,8 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest002, TestSize
     auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest002");
     ASSERT_TRUE(eventRunner);
     auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
-    sptr<FormRendererDispatcherImpl> renderDispatcher = new FormRendererDispatcherImpl(uiContent,
-        formRenderer, eventHandler);
+    sptr<FormRendererDispatcherImpl> renderDispatcher =
+        new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     if (renderDispatcher != nullptr) {
         std::shared_ptr<OHOS::MMI::PointerEvent> pointerEvent = OHOS::MMI::PointerEvent::Create();
@@ -108,8 +108,8 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest003, TestSize
     auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest003");
     ASSERT_TRUE(eventRunner);
     auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
-    sptr<FormRendererDispatcherImpl> renderDispatcher = new FormRendererDispatcherImpl(uiContent,
-        formRenderer, eventHandler);
+    sptr<FormRendererDispatcherImpl> renderDispatcher =
+        new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     if (renderDispatcher != nullptr) {
         std::shared_ptr<OHOS::MMI::PointerEvent> pointerEvent = OHOS::MMI::PointerEvent::Create();
@@ -135,8 +135,8 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest004, TestSize
     auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest004");
     ASSERT_TRUE(eventRunner);
     auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
-    sptr<FormRendererDispatcherImpl> renderDispatcher = new FormRendererDispatcherImpl(uiContent,
-        formRenderer, eventHandler);
+    sptr<FormRendererDispatcherImpl> renderDispatcher =
+        new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     if (renderDispatcher != nullptr) {
         std::shared_ptr<OHOS::MMI::PointerEvent> pointerEvent = OHOS::MMI::PointerEvent::Create();
@@ -162,8 +162,8 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest005, TestSize
     auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest005");
     ASSERT_TRUE(eventRunner);
     auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
-    sptr<FormRendererDispatcherImpl> renderDispatcher = new FormRendererDispatcherImpl(uiContent,
-        formRenderer, eventHandler);
+    sptr<FormRendererDispatcherImpl> renderDispatcher =
+        new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     if (renderDispatcher != nullptr) {
         renderDispatcher->SetObscured(true);
@@ -186,8 +186,8 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest006, TestSize
     auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest006");
     ASSERT_TRUE(eventRunner);
     auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
-    sptr<FormRendererDispatcherImpl> renderDispatcher = new FormRendererDispatcherImpl(uiContent,
-        formRenderer, eventHandler);
+    sptr<FormRendererDispatcherImpl> renderDispatcher =
+        new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     uint32_t windowId = 1;
     int32_t treeId = 11;
@@ -213,8 +213,8 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest007, TestSize
     auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest007");
     ASSERT_TRUE(eventRunner);
     auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
-    sptr<FormRendererDispatcherImpl> renderDispatcher = new FormRendererDispatcherImpl(uiContent,
-        formRenderer, eventHandler);
+    sptr<FormRendererDispatcherImpl> renderDispatcher =
+        new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     if (renderDispatcher != nullptr) {
         renderDispatcher->OnAccessibilityChildTreeDeregister();
@@ -237,8 +237,8 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest008, TestSize
     auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest008");
     ASSERT_TRUE(eventRunner);
     auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
-    sptr<FormRendererDispatcherImpl> renderDispatcher = new FormRendererDispatcherImpl(uiContent,
-        formRenderer, eventHandler);
+    sptr<FormRendererDispatcherImpl> renderDispatcher =
+        new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     std::vector<std::string> params;
     std::vector<std::string> info;
@@ -263,8 +263,8 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest009, TestSize
     auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest009");
     ASSERT_TRUE(eventRunner);
     auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
-    sptr<FormRendererDispatcherImpl> renderDispatcher = new FormRendererDispatcherImpl(uiContent,
-        formRenderer, eventHandler);
+    sptr<FormRendererDispatcherImpl> renderDispatcher =
+        new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     std::vector<std::string> params;
     std::vector<std::string> info;
@@ -289,8 +289,8 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest010, TestSize
     auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest010");
     ASSERT_TRUE(eventRunner);
     auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
-    sptr<FormRendererDispatcherImpl> renderDispatcher = new FormRendererDispatcherImpl(uiContent,
-        formRenderer, eventHandler);
+    sptr<FormRendererDispatcherImpl> renderDispatcher =
+        new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     float pointX = 1.1;
     float pointY = 2.2;
@@ -318,8 +318,8 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest011, TestSize
     auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest011");
     ASSERT_TRUE(eventRunner);
     auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
-    sptr<FormRendererDispatcherImpl> renderDispatcher = new FormRendererDispatcherImpl(uiContent,
-        formRenderer, eventHandler);
+    sptr<FormRendererDispatcherImpl> renderDispatcher =
+        new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     float width = 11;
     float height = 22;
@@ -346,8 +346,8 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest012, TestSize
     ASSERT_TRUE(eventRunner);
     auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
     std::shared_ptr<FormRenderer> formRenderer = std::make_shared<FormRenderer>(nullptr, nullptr, eventHandler);
-    sptr<FormRendererDispatcherImpl> renderDispatcher = new FormRendererDispatcherImpl(uiContent,
-        formRenderer, eventHandler);
+    sptr<FormRendererDispatcherImpl> renderDispatcher =
+        new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     float width = 11;
     float height = 22;

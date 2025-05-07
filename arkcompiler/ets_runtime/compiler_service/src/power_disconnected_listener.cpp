@@ -18,14 +18,13 @@
 #include "ecmascript/log_wrapper.h"
 
 namespace OHOS::ArkCompiler {
-PowerDisconnectedListener::PowerDisconnectedListener(const EventFwk::CommonEventSubscribeInfo &subscribeInfo)
-    : EventFwk::CommonEventSubscriber(subscribeInfo)
-{
-}
+PowerDisconnectedListener::PowerDisconnectedListener(
+    const EventFwk::CommonEventSubscribeInfo &subscribeInfo)
+    : EventFwk::CommonEventSubscriber(subscribeInfo) {}
 
-void PowerDisconnectedListener::OnReceiveEvent(const EventFwk::CommonEventData &data)
-{
-    LOG_SA(INFO) << "PowerDisconnectedListener::OnReceiveEvent";
-    AotCompilerImpl::GetInstance().HandlePowerDisconnected();
+void PowerDisconnectedListener::OnReceiveEvent(
+    const EventFwk::CommonEventData &data) {
+  LOG_SA(INFO) << "PowerDisconnectedListener::OnReceiveEvent";
+  AotCompilerImpl::GetInstance().HandlePowerDisconnected();
 }
-}  // namespace OHOS::ArkCompiler
+} // namespace OHOS::ArkCompiler

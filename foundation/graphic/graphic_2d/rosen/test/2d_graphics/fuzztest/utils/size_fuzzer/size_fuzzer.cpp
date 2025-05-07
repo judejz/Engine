@@ -20,6 +20,7 @@
 #include <securec.h>
 
 #include "get_object.h"
+
 #include "utils/size.h"
 
 namespace OHOS {
@@ -45,8 +46,10 @@ void SizeFuzzTest000(const uint8_t* data, size_t size)
     sizef.SetHeight(h);
     sizef.Width();
     sizef.Height();
-    if (sizef1 == sizef2) {}
-    if (sizef1 != sizef2) {}
+    if (sizef1 == sizef2) {
+    }
+    if (sizef1 != sizef2) {
+    }
 }
 
 void SizeFuzzTest001(const uint8_t* data, size_t size)
@@ -68,8 +71,10 @@ void SizeFuzzTest001(const uint8_t* data, size_t size)
     s.SetHeight(h);
     s.Width();
     s.Height();
-    if (s1 == s2) {}
-    if (s1 != s2) {}
+    if (s1 == s2) {
+    }
+    if (s1 != s2) {
+    }
 }
 } // namespace Drawing
 } // namespace Rosen

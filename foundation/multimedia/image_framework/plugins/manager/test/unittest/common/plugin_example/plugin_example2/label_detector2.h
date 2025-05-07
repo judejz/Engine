@@ -21,16 +21,17 @@
 
 namespace OHOS {
 namespace PluginExample {
-class LabelDetector2 final : public AbsImageDetector, public OHOS::MultimediaPlugin::PluginClassBase {
+class LabelDetector2 final : public AbsImageDetector,
+                             public OHOS::MultimediaPlugin::PluginClassBase {
 public:
-    LabelDetector2();
-    ~LabelDetector2();
+  LabelDetector2();
+  ~LabelDetector2();
 
-    bool Prepare() override;
-    std::string Process() override;
+  bool Prepare() override;
+  std::string Process() override;
 
 private:
-    static const std::string RESULT_STR;
+  static const std::string RESULT_STR;
 };
 } // namespace PluginExample
 } // namespace OHOS

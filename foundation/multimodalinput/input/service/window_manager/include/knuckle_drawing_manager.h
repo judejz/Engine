@@ -28,34 +28,35 @@
 namespace OHOS {
 namespace MMI {
 struct PointerInfo {
-    int32_t x {0};
-    int32_t y {0};
+  int32_t x{0};
+  int32_t y{0};
 };
 
 class KnuckleDrawingManager {
 public:
-    void KnuckleDrawHandler(std::shared_ptr<PointerEvent> touchEvent);
-    void UpdateDisplayInfo(const DisplayInfo& displayInfo);
-    KnuckleDrawingManager();
-    ~KnuckleDrawingManager();
-private:
-    bool IsValidAction(int32_t action);
-    void CreateTouchWindow(int32_t displayId);
-    void StartTouchDraw(std::shared_ptr<PointerEvent> touchEvent);
-    void CreateCanvasNode();
-    int32_t DrawGraphic(std::shared_ptr<PointerEvent> touchEvent);
-    int32_t GetPointerPos(std::shared_ptr<PointerEvent> touchEvent);
-    bool IsSingleKnuckle(std::shared_ptr<PointerEvent> touchEvent);
+  void KnuckleDrawHandler(std::shared_ptr<PointerEvent> touchEvent);
+  void UpdateDisplayInfo(const DisplayInfo &displayInfo);
+  KnuckleDrawingManager();
+  ~KnuckleDrawingManager();
 
 private:
-    std::shared_ptr<Rosen::RSSurfaceNode> surfaceNode_ { nullptr };
-    std::shared_ptr<Rosen::RSCanvasDrawingNode> canvasNode_ { nullptr };
-    std::vector<PointerInfo> pointerInfos_;
-    Rosen::Drawing::Paint paint_;
-    Rosen::Drawing::Path path_;
-    DisplayInfo displayInfo_;
-    uint64_t screenId_ { 0 };
-    bool isActionUp_ { false };
+  bool IsValidAction(int32_t action);
+  void CreateTouchWindow(int32_t displayId);
+  void StartTouchDraw(std::shared_ptr<PointerEvent> touchEvent);
+  void CreateCanvasNode();
+  int32_t DrawGraphic(std::shared_ptr<PointerEvent> touchEvent);
+  int32_t GetPointerPos(std::shared_ptr<PointerEvent> touchEvent);
+  bool IsSingleKnuckle(std::shared_ptr<PointerEvent> touchEvent);
+
+private:
+  std::shared_ptr<Rosen::RSSurfaceNode> surfaceNode_{nullptr};
+  std::shared_ptr<Rosen::RSCanvasDrawingNode> canvasNode_{nullptr};
+  std::vector<PointerInfo> pointerInfos_;
+  Rosen::Drawing::Paint paint_;
+  Rosen::Drawing::Path path_;
+  DisplayInfo displayInfo_;
+  uint64_t screenId_{0};
+  bool isActionUp_{false};
 };
 } // namespace MMI
 } // namespace OHOS

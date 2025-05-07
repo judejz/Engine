@@ -26,47 +26,44 @@ os::memory::ConditionVariable TestUtil::suspendCv_;
 bool TestUtil::suspended_ = false;
 JSPtLocation TestUtil::lastEventLocation_(nullptr, EntityId(0), 0);
 
-std::ostream &operator<<(std::ostream &out, DebugEvent value)
-{
-    const char *s = nullptr;
+std::ostream &operator<<(std::ostream &out, DebugEvent value) {
+  const char *s = nullptr;
 
-#define ADD_CASE(entry) \
-    case (entry):       \
-        s = #entry;     \
-        break
+#define ADD_CASE(entry)                                                        \
+  case (entry):                                                                \
+    s = #entry;                                                                \
+    break
 
-    switch (value) {
-        ADD_CASE(DebugEvent::BREAKPOINT);
-        ADD_CASE(DebugEvent::LOAD_MODULE);
-        ADD_CASE(DebugEvent::PAUSED);
-        ADD_CASE(DebugEvent::EXCEPTION);
-        ADD_CASE(DebugEvent::STEP_COMPLETE);
-        ADD_CASE(DebugEvent::METHOD_ENTRY);
-        ADD_CASE(DebugEvent::SINGLE_STEP);
-        ADD_CASE(DebugEvent::VM_START);
-        ADD_CASE(DebugEvent::VM_INITIALIZATION);
-        ADD_CASE(DebugEvent::VM_DEATH);
-        ADD_CASE(DebugEvent::UNINITIALIZED);
-        default: {
-            ASSERT(false && "Unknown DebugEvent");  // NOLINT
-        }
-    }
+  switch (value) {
+    ADD_CASE(DebugEvent::BREAKPOINT);
+    ADD_CASE(DebugEvent::LOAD_MODULE);
+    ADD_CASE(DebugEvent::PAUSED);
+    ADD_CASE(DebugEvent::EXCEPTION);
+    ADD_CASE(DebugEvent::STEP_COMPLETE);
+    ADD_CASE(DebugEvent::METHOD_ENTRY);
+    ADD_CASE(DebugEvent::SINGLE_STEP);
+    ADD_CASE(DebugEvent::VM_START);
+    ADD_CASE(DebugEvent::VM_INITIALIZATION);
+    ADD_CASE(DebugEvent::VM_DEATH);
+    ADD_CASE(DebugEvent::UNINITIALIZED);
+  default: {
+    ASSERT(false && "Unknown DebugEvent"); // NOLINT
+  }
+  }
 
 #undef ADD_CASE
 
-    return out << s;
+  return out << s;
 }
 
-std::ostream &operator<<(std::ostream &out, std::nullptr_t)
-{
-    return out << "nullptr";
+std::ostream &operator<<(std::ostream &out, std::nullptr_t) {
+  return out << "nullptr";
 }
 
-TestEvents::TestEvents()
-{
-    scenario = []() {
-        ASSERT_EXITED();
-        return true;
-    };
+TestEvents::TestEvents() {
+  scenario = []() {
+    ASSERT_EXITED();
+    return true;
+  };
 }
-}  // namespace panda::ecmascript::tooling::test
+} // namespace panda::ecmascript::tooling::test

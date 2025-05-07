@@ -34,8 +34,8 @@ private:
     Abc2ProgramCompiler compiler_;
     pandasm::Program program_;
     std::string input_file_path_;
-}; // class Abc2ProgramDriver
+};  // class Abc2ProgramDriver
 
-} // namespace panda::abc2program
+}  // namespace panda::abc2program
 
-#endif // ABC2PROGRAM_ABC2PROGRAM_DRIVER_H
+#endif  // ABC2PROGRAM_ABC2PROGRAM_DRIVER_H

@@ -15,20 +15,20 @@
 
 #ifndef HCODEC_LOADER_H
 #define HCODEC_LOADER_H
-#include "video_codec_loader.h"
 #include "codecbase.h"
 #include "codeclistbase.h"
+#include "video_codec_loader.h"
 namespace OHOS {
 namespace MediaAVCodec {
 class HCodecLoader : public VideoCodecLoader {
 public:
-    static std::shared_ptr<CodecBase> CreateByName(const std::string &name);
-    static int32_t GetCapabilityList(std::vector<CapabilityData> &caps);
+  static std::shared_ptr<CodecBase> CreateByName(const std::string &name);
+  static int32_t GetCapabilityList(std::vector<CapabilityData> &caps);
 
 private:
-    HCodecLoader();
-    ~HCodecLoader() = default;
-    static HCodecLoader &GetInstance();
+  HCodecLoader();
+  ~HCodecLoader() = default;
+  static HCodecLoader &GetInstance();
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

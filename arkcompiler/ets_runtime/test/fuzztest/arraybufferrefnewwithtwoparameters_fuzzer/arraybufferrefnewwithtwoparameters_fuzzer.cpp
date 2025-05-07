@@ -24,55 +24,55 @@ using namespace panda::ecmascript;
 #define MAXBYTELEN sizeof(int32_t)
 
 namespace OHOS {
-void ArrayBufferRefNewWithTwoParametersFuzzTest(const uint8_t* data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    int32_t input;
-    if (size <= 0) {
-        return;
-    }
-    if (size > MAXBYTELEN) {
-        size = MAXBYTELEN;
-    }
-    if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-        std::cout << "memcpy_s failed!";
-        UNREACHABLE();
-    }
-    ArrayBufferRef::New(vm, input);
-    JSNApi::DestroyJSVM(vm);
+void ArrayBufferRefNewWithTwoParametersFuzzTest(const uint8_t *data,
+                                                size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  int32_t input;
+  if (size <= 0) {
+    return;
+  }
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  ArrayBufferRef::New(vm, input);
+  JSNApi::DestroyJSVM(vm);
 }
 
-void ArrayBufferRef_New_IsDetach_Detach_ByteLength_GetBuffer_FuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    int32_t input;
-    if (size <= 0) {
-        return;
-    }
-    if (size > MAXBYTELEN) {
-        size = MAXBYTELEN;
-    }
-    if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-        std::cout << "memcpy_s failed!";
-        UNREACHABLE();
-    }
-    Local<ArrayBufferRef> arrayBuffer = ArrayBufferRef::New(vm, input);
-    arrayBuffer->IsDetach(vm);
-    arrayBuffer->Detach(vm);
-    arrayBuffer->ByteLength(vm);
-    JSNApi::DestroyJSVM(vm);
+void ArrayBufferRef_New_IsDetach_Detach_ByteLength_GetBuffer_FuzzTest(
+    const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  int32_t input;
+  if (size <= 0) {
+    return;
+  }
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  Local<ArrayBufferRef> arrayBuffer = ArrayBufferRef::New(vm, input);
+  arrayBuffer->IsDetach(vm);
+  arrayBuffer->Detach(vm);
+  arrayBuffer->ByteLength(vm);
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::ArrayBufferRefNewWithTwoParametersFuzzTest(data, size);
-    OHOS::ArrayBufferRef_New_IsDetach_Detach_ByteLength_GetBuffer_FuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::ArrayBufferRefNewWithTwoParametersFuzzTest(data, size);
+  OHOS::ArrayBufferRef_New_IsDetach_Detach_ByteLength_GetBuffer_FuzzTest(data,
+                                                                         size);
+  return 0;
 }

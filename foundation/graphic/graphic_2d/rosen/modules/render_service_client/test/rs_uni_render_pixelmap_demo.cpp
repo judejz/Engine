@@ -17,17 +17,14 @@
 #include <surface.h>
 
 #include "foundation/window/window_manager/interfaces/innerkits/wm/window.h"
-
 #include "image_source.h"
-
-
 #include "pixel_map.h"
 
 #include "transaction/rs_transaction.h"
-#include "ui/rs_root_node.h"
 #include "ui/rs_display_node.h"
-#include "ui/rs_surface_node.h"
+#include "ui/rs_root_node.h"
 #include "ui/rs_surface_extractor.h"
+#include "ui/rs_surface_node.h"
 #include "ui/rs_ui_director.h"
 
 using namespace OHOS;
@@ -91,7 +88,7 @@ int main()
     sptr<WindowOption> option = new WindowOption();
     option->SetWindowType(WindowType::WINDOW_TYPE_FLOAT);
     option->SetWindowMode(WindowMode::WINDOW_MODE_FLOATING);
-    option->SetWindowRect({0, 0, 1260, 2720});
+    option->SetWindowRect({ 0, 0, 1260, 2720 });
     string demoName = "pixelmap_demo";
     RSSystemProperties::GetUniRenderEnabled();
     auto window = Window::Create(demoName, option);
@@ -147,7 +144,7 @@ int main()
     sleep(2);
 
     cout << "rs pixelmap demo stage 4: bgImage SetBgImageInnerRect" << endl;
-    canvasNode->SetBgImageInnerRect({ 100, 100, 25, 25});
+    canvasNode->SetBgImageInnerRect({ 100, 100, 25, 25 });
 
     rsUiDirector->SendMessages();
     sleep(3);

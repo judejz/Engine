@@ -75,20 +75,20 @@ bool NapiParseUtils::ParseString(napi_env env, napi_value argv, std::string& out
     if (bufferSize + 1 > UINT_MAX) {
         return false;
     }
-    char *stringValue = new (std::nothrow) char[bufferSize + 1];
+    char* stringValue = new (std::nothrow) char[bufferSize + 1];
     if (stringValue == nullptr) {
         return false;
     }
     size_t jsStringLength = 0;
     napi_get_value_string_utf8(env, argv, stringValue, bufferSize + 1, &jsStringLength);
     if (jsStringLength != bufferSize) {
-        delete [] stringValue;
+        delete[] stringValue;
         stringValue = nullptr;
         return false;
     }
     std::string message(stringValue);
     outValue = message;
-    delete [] stringValue;
+    delete[] stringValue;
     stringValue = nullptr;
     return true;
 }
@@ -257,4 +257,4 @@ bool NapiParseUtils::ParseChar(napi_env env, napi_value argv, char* buffer, size
     }
     return true;
 }
-} // namespace OHOS::NWeb
+} // namespace OHOS::Plugin

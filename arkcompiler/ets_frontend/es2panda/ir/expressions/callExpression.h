@@ -21,12 +21,12 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -34,69 +34,51 @@ class TSTypeParameterInstantiation;
 
 class CallExpression : public Expression {
 public:
-    explicit CallExpression(Expression *callee, ArenaVector<Expression *> &&arguments,
-                            TSTypeParameterInstantiation *typeParams, bool optional)
-        : Expression(AstNodeType::CALL_EXPRESSION),
-          callee_(callee),
-          arguments_(std::move(arguments)),
-          typeParams_(typeParams),
-          optional_(optional)
-    {
-    }
+  explicit CallExpression(Expression *callee,
+                          ArenaVector<Expression *> &&arguments,
+                          TSTypeParameterInstantiation *typeParams,
+                          bool optional)
+      : Expression(AstNodeType::CALL_EXPRESSION), callee_(callee),
+        arguments_(std::move(arguments)), typeParams_(typeParams),
+        optional_(optional) {}
 
-    const Expression *Callee() const
-    {
-        return callee_;
-    }
+  const Expression *Callee() const { return callee_; }
 
-    const TSTypeParameterInstantiation *TypeParams() const
-    {
-        return typeParams_;
-    }
+  const TSTypeParameterInstantiation *TypeParams() const { return typeParams_; }
 
-    const ArenaVector<Expression *> &Arguments() const
-    {
-        return arguments_;
-    }
+  const ArenaVector<Expression *> &Arguments() const { return arguments_; }
 
-    ArenaVector<Expression *> &Arguments()
-    {
-        return arguments_;
-    }
+  ArenaVector<Expression *> &Arguments() { return arguments_; }
 
-    void SetTypeParams(TSTypeParameterInstantiation *typeParams)
-    {
-        typeParams_ = typeParams;
-    }
+  void SetTypeParams(TSTypeParameterInstantiation *typeParams) {
+    typeParams_ = typeParams;
+  }
 
-    bool HasThisVReg() const
-    {
-        return thisVReg_ != std::nullopt;
-    }
+  bool HasThisVReg() const { return thisVReg_ != std::nullopt; }
 
-    compiler::VReg GetThisVReg() const
-    {
-        ASSERT(HasThisVReg());
-        return thisVReg_.value();
-    }
+  compiler::VReg GetThisVReg() const {
+    ASSERT(HasThisVReg());
+    return thisVReg_.value();
+  }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    compiler::VReg CreateSpreadArguments(compiler::PandaGen *pg) const;
-    void CompileSuperCall(compiler::PandaGen *pg, bool containsSpread) const;
+  compiler::VReg CreateSpreadArguments(compiler::PandaGen *pg) const;
+  void CompileSuperCall(compiler::PandaGen *pg, bool containsSpread) const;
 
-    Expression *callee_;
-    ArenaVector<Expression *> arguments_;
-    TSTypeParameterInstantiation *typeParams_;
-    bool optional_;
-    mutable std::optional<compiler::VReg> thisVReg_;
+  Expression *callee_;
+  ArenaVector<Expression *> arguments_;
+  TSTypeParameterInstantiation *typeParams_;
+  bool optional_;
+  mutable std::optional<compiler::VReg> thisVReg_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

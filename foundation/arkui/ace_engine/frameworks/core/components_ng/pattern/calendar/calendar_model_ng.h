@@ -31,7 +31,7 @@ struct CalendarData {
     RefPtr<CalendarControllerNg> controller = nullptr;
 };
 
-class ACE_EXPORT CalendarModelNG: public OHOS::Ace::CalendarModel {
+class ACE_EXPORT CalendarModelNG : public OHOS::Ace::CalendarModel {
 public:
     void Create(const CalendarModelData& calendarModelData) override;
     void SetOffDays(const std::string& offDays) override;
@@ -42,8 +42,8 @@ public:
     void SetSelectedChangeEvent(std::function<void(const std::string&)>&& selectedChangeEvent) override;
     void SetOnRequestDataEvent(std::function<void(const std::string&)>&& requestData) override;
     void SetDirection(const int32_t dir) override;
-    void SetCurrentDayStyle(const CurrentDayStyleData& currentDayStyleData,
-        const CurrentDayStyleData& CurrentDayStyleDataImpl) override;
+    void SetCurrentDayStyle(
+        const CurrentDayStyleData& currentDayStyleData, const CurrentDayStyleData& CurrentDayStyleDataImpl) override;
     void SetNonCurrentDayStyle(const NonCurrentDayStyleData& nonCurrentDayStyleData) override;
     void SetTodayStyle(const TodayStyleData& style) override;
     void SetWeekStyle(const WeekStyleData& style) override;

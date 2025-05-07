@@ -14,6 +14,7 @@
  */
 
 #include "napi_cancel.h"
+
 #include "ans_inner_errors.h"
 
 namespace OHOS {
@@ -22,12 +23,12 @@ constexpr int8_t CANCEL_MAX_PARA = 3;
 constexpr int8_t CANCEL_GROUP_MAX_PARA = 2;
 constexpr int8_t CANCEL_GROUP_MIN_PARA = 1;
 
-napi_value ParseParameters(const napi_env &env, const napi_callback_info &info, ParametersInfoCancel &paras)
+napi_value ParseParameters(const napi_env& env, const napi_callback_info& info, ParametersInfoCancel& paras)
 {
     LOGD("enter");
 
     size_t argc = CANCEL_MAX_PARA;
-    napi_value argv[CANCEL_MAX_PARA] = {nullptr};
+    napi_value argv[CANCEL_MAX_PARA] = { nullptr };
     napi_value thisVar = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, NULL));
     if (argc < 1) {
@@ -56,8 +57,8 @@ napi_value ParseParameters(const napi_env &env, const napi_callback_info &info, 
         if (valuetype == napi_undefined || valuetype == napi_null) {
             return Common::NapiGetNull(env);
         }
-        if (valuetype != napi_number && valuetype != napi_boolean &&
-            valuetype != napi_string && valuetype != napi_function) {
+        if (valuetype != napi_number && valuetype != napi_boolean && valuetype != napi_string &&
+            valuetype != napi_function) {
             LOGW("Wrong argument type. String or function expected.");
             std::string msg = "Incorrect parameter types.The type of param must be string or function.";
             Common::NapiThrow(env, ERROR_PARAM_INVALID, msg);
@@ -72,7 +73,7 @@ napi_value ParseParameters(const napi_env &env, const napi_callback_info &info, 
             NAPI_CALL(env, napi_get_value_bool(env, argv[PARAM1], &result));
             paras.label = std::to_string(result);
         } else if (valuetype == napi_string) {
-            char str[STR_MAX_SIZE] = {0};
+            char str[STR_MAX_SIZE] = { 0 };
             size_t strLen = 0;
             NAPI_CALL(env, napi_get_value_string_utf8(env, argv[PARAM1], str, STR_MAX_SIZE - 1, &strLen));
             paras.label = str;
@@ -112,14 +113,12 @@ napi_value NapiCancel(napi_env env, napi_callback_info info)
         return Common::NapiGetUndefined(env);
     }
 
-    AsyncCallbackInfoCancel *asynccallbackinfo = new (std::nothrow) AsyncCallbackInfoCancel {
-        .env = env,
+    AsyncCallbackInfoCancel* asynccallbackinfo = new (std::nothrow) AsyncCallbackInfoCancel { .env = env,
         .asyncWork = nullptr,
         .id = paras.id,
         .label = paras.label,
         // .option = paras.option,
-        .hasOption = paras.hasOption
-    };
+        .hasOption = paras.hasOption };
     if (!asynccallbackinfo) {
         return Common::JSParaError(env, paras.callback);
     }
@@ -129,21 +128,20 @@ napi_value NapiCancel(napi_env env, napi_callback_info info)
     napi_value resourceName = nullptr;
     napi_create_string_latin1(env, "cancel", NAPI_AUTO_LENGTH, &resourceName);
     // Asynchronous function call
-    napi_create_async_work(env,
-        nullptr,
-        resourceName,
-        [](napi_env env, void *data) {
+    napi_create_async_work(
+        env, nullptr, resourceName,
+        [](napi_env env, void* data) {
             LOGI("NapiCancel work excute.");
-            AsyncCallbackInfoCancel *asynccallbackinfo = static_cast<AsyncCallbackInfoCancel *>(data);
+            AsyncCallbackInfoCancel* asynccallbackinfo = static_cast<AsyncCallbackInfoCancel*>(data);
 
             if (asynccallbackinfo) {
                 asynccallbackinfo->info.errorCode =
                     NotificationHelper::CancelNotification(asynccallbackinfo->label, asynccallbackinfo->id);
             }
         },
-        [](napi_env env, napi_status status, void *data) {
+        [](napi_env env, napi_status status, void* data) {
             LOGI("NapiCancel work complete.");
-            AsyncCallbackInfoCancel *asynccallbackinfo = static_cast<AsyncCallbackInfoCancel *>(data);
+            AsyncCallbackInfoCancel* asynccallbackinfo = static_cast<AsyncCallbackInfoCancel*>(data);
             if (asynccallbackinfo) {
                 Common::CreateReturnValue(env, asynccallbackinfo->info, Common::NapiGetNull(env));
                 if (asynccallbackinfo->info.callback != nullptr) {
@@ -156,8 +154,7 @@ napi_value NapiCancel(napi_env env, napi_callback_info info)
             }
             LOGD("NapiCancel work complete end.");
         },
-        (void *)asynccallbackinfo,
-        &asynccallbackinfo->asyncWork);
+        (void*)asynccallbackinfo, &asynccallbackinfo->asyncWork);
 
     bool isCallback = asynccallbackinfo->info.isCallback;
     napi_queue_async_work_with_qos(env, asynccallbackinfo->asyncWork, napi_qos_user_initiated);
@@ -179,7 +176,7 @@ napi_value NapiCancelAll(napi_env env, napi_callback_info info)
         return Common::NapiGetUndefined(env);
     }
 
-    auto asynccallbackinfo = new (std::nothrow) AsyncCallbackInfoCancel {.env = env, .asyncWork = nullptr};
+    auto asynccallbackinfo = new (std::nothrow) AsyncCallbackInfoCancel { .env = env, .asyncWork = nullptr };
     if (!asynccallbackinfo) {
         return Common::JSParaError(env, callback);
     }
@@ -189,19 +186,18 @@ napi_value NapiCancelAll(napi_env env, napi_callback_info info)
     napi_value resourceName = nullptr;
     napi_create_string_latin1(env, "cancelAll", NAPI_AUTO_LENGTH, &resourceName);
     // Asynchronous function call
-    napi_create_async_work(env,
-        nullptr,
-        resourceName,
-        [](napi_env env, void *data) {
+    napi_create_async_work(
+        env, nullptr, resourceName,
+        [](napi_env env, void* data) {
             LOGI("NapiCancelAll work excute.");
-            AsyncCallbackInfoCancel *asynccallbackinfo = static_cast<AsyncCallbackInfoCancel *>(data);
+            AsyncCallbackInfoCancel* asynccallbackinfo = static_cast<AsyncCallbackInfoCancel*>(data);
             if (asynccallbackinfo) {
                 asynccallbackinfo->info.errorCode = NotificationHelper::CancelAllNotifications();
             }
         },
-        [](napi_env env, napi_status status, void *data) {
+        [](napi_env env, napi_status status, void* data) {
             LOGI("NapiCancelAll work complete.");
-            AsyncCallbackInfoCancel *asynccallbackinfo = static_cast<AsyncCallbackInfoCancel *>(data);
+            AsyncCallbackInfoCancel* asynccallbackinfo = static_cast<AsyncCallbackInfoCancel*>(data);
             if (asynccallbackinfo) {
                 Common::CreateReturnValue(env, asynccallbackinfo->info, Common::NapiGetNull(env));
                 if (asynccallbackinfo->info.callback != nullptr) {
@@ -214,8 +210,7 @@ napi_value NapiCancelAll(napi_env env, napi_callback_info info)
             }
             LOGD("NapiCancelAll work complete end.");
         },
-        (void *)asynccallbackinfo,
-        &asynccallbackinfo->asyncWork);
+        (void*)asynccallbackinfo, &asynccallbackinfo->asyncWork);
 
     bool isCallback = asynccallbackinfo->info.isCallback;
     napi_queue_async_work_with_qos(env, asynccallbackinfo->asyncWork, napi_qos_user_initiated);
@@ -227,5 +222,5 @@ napi_value NapiCancelAll(napi_env env, napi_callback_info info)
         return promise;
     }
 }
-}  // namespace NotificationNapi
-}  // namespace OHOS
+} // namespace NotificationNapi
+} // namespace OHOS

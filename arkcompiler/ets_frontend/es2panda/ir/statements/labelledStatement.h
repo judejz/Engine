@@ -21,12 +21,12 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -34,32 +34,27 @@ class Identifier;
 
 class LabelledStatement : public Statement {
 public:
-    explicit LabelledStatement(Identifier *ident, Statement *body)
-        : Statement(AstNodeType::LABELLED_STATEMENT), ident_(ident), body_(body)
-    {
-    }
+  explicit LabelledStatement(Identifier *ident, Statement *body)
+      : Statement(AstNodeType::LABELLED_STATEMENT), ident_(ident), body_(body) {
+  }
 
-    const Statement *Body() const
-    {
-        return body_;
-    }
+  const Statement *Body() const { return body_; }
 
-    const Identifier *Ident() const
-    {
-        return ident_;
-    }
+  const Identifier *Ident() const { return ident_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 protected:
-    Identifier *ident_;
-    Statement *body_;
+  Identifier *ident_;
+  Statement *body_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

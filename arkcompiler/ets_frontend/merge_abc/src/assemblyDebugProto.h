@@ -16,22 +16,24 @@
 #ifndef MERGE_ABC_ASSEMBLY_DEBUG_H
 #define MERGE_ABC_ASSEMBLY_DEBUG_H
 
-#include "assemblyDebug.pb.h"
 #include "assembly-program.h"
+#include "assemblyDebug.pb.h"
 
 namespace panda::proto {
 class DebuginfoIns {
 public:
-    static void Serialize(const panda::pandasm::debuginfo::Ins &debug, protoPanda::DebuginfoIns &protoDebug);
-    static void Deserialize(const protoPanda::DebuginfoIns &protoDebug, panda::pandasm::debuginfo::Ins &debug);
+  static void Serialize(const panda::pandasm::debuginfo::Ins &debug,
+                        protoPanda::DebuginfoIns &protoDebug);
+  static void Deserialize(const protoPanda::DebuginfoIns &protoDebug,
+                          panda::pandasm::debuginfo::Ins &debug);
 };
 
 class LocalVariable {
 public:
-    static void Serialize(const panda::pandasm::debuginfo::LocalVariable &debug,
-                          protoPanda::LocalVariable &protoDebug);
-    static void Deserialize(const protoPanda::LocalVariable &protoDebug,
-                            panda::pandasm::debuginfo::LocalVariable &debug);
+  static void Serialize(const panda::pandasm::debuginfo::LocalVariable &debug,
+                        protoPanda::LocalVariable &protoDebug);
+  static void Deserialize(const protoPanda::LocalVariable &protoDebug,
+                          panda::pandasm::debuginfo::LocalVariable &debug);
 };
-} // panda::proto
+} // namespace panda::proto
 #endif

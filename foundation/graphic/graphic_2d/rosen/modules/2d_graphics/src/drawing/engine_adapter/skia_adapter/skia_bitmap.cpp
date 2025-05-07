@@ -14,19 +14,18 @@
  */
 
 #include "skia_bitmap.h"
-#include "skia_pixmap.h"
 
-#include "include/core/SkImageInfo.h"
-
-#include "skia_image_info.h"
-
-#include "image/bitmap.h"
-#include "image/image.h"
 #include "SkImagePriv.h"
+#include "include/core/SkImageInfo.h"
 #include "skia_image.h"
+#include "skia_image_info.h"
+#include "skia_pixmap.h"
 #include "src/core/SkAutoMalloc.h"
 #include "src/core/SkReadBuffer.h"
 #include "src/core/SkWriteBuffer.h"
+
+#include "image/bitmap.h"
+#include "image/image.h"
 #include "utils/data.h"
 #include "utils/log.h"
 
@@ -37,9 +36,8 @@ SkiaBitmap::SkiaBitmap() : skiaBitmap_() {}
 
 static inline SkImageInfo MakeSkImageInfo(const int width, const int height, const BitmapFormat& format)
 {
-    auto imageInfo = SkImageInfo::Make(width, height,
-                                       SkiaImageInfo::ConvertToSkColorType(format.colorType),
-                                       SkiaImageInfo::ConvertToSkAlphaType(format.alphaType));
+    auto imageInfo = SkImageInfo::Make(width, height, SkiaImageInfo::ConvertToSkColorType(format.colorType),
+        SkiaImageInfo::ConvertToSkAlphaType(format.alphaType));
     return imageInfo;
 }
 
@@ -97,8 +95,8 @@ bool SkiaBitmap::ExtractSubset(Bitmap& dst, const Rect& subset) const
     return skiaBitmap_.extractSubset(const_cast<SkBitmap*>(&subBitmap), subRect);
 }
 
-bool SkiaBitmap::ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes,
-                            int32_t srcX, int32_t srcY) const
+bool SkiaBitmap::ReadPixels(
+    const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes, int32_t srcX, int32_t srcY) const
 {
     SkImageInfo skImageInfo = SkiaImageInfo::ConvertToSkImageInfo(dstInfo);
     return skiaBitmap_.readPixels(skImageInfo, dstPixels, dstRowBytes, srcX, srcY);
@@ -114,8 +112,8 @@ void SkiaBitmap::SetPixels(void* pixels)
     skiaBitmap_.setPixels(pixels);
 }
 
-bool SkiaBitmap::InstallPixels(const ImageInfo& info, void* pixels, size_t rowBytes,
-                               ReleaseProc releaseProc, void* context)
+bool SkiaBitmap::InstallPixels(
+    const ImageInfo& info, void* pixels, size_t rowBytes, ReleaseProc releaseProc, void* context)
 {
     SkImageInfo skImageInfo = SkiaImageInfo::ConvertToSkImageInfo(info);
     return skiaBitmap_.installPixels(skImageInfo, pixels, rowBytes, releaseProc, context);
@@ -234,7 +232,7 @@ std::shared_ptr<Data> SkiaBitmap::Serialize() const
     size_t rb = skiaBitmap_.rowBytes();
     int width = skiaBitmap_.width();
     int height = skiaBitmap_.height();
-    const void *addr = skiaBitmap_.pixmap().addr();
+    const void* addr = skiaBitmap_.pixmap().addr();
     size_t pixmapSize = skiaBitmap_.computeByteSize();
 
     writer.writeUInt(pixmapSize);
@@ -304,7 +302,7 @@ bool SkiaBitmap::Deserialize(std::shared_ptr<Data> data)
     }
 
     SkImageInfo imageInfo = SkImageInfo::Make(width, height, colorType, alphaType, colorSpace);
-    auto releaseProc = [] (void* addr, void* context) -> void {
+    auto releaseProc = [](void* addr, void* context) -> void {
         free(addr);
         addr = nullptr;
     };

@@ -22,8 +22,10 @@
 extern "C" {
 #endif
 
-CfResult OpensslX509DistinguishedNameSpiCreate(const CfBlob *inStream, const bool bString,
-                                               HcfX509DistinguishedNameSpi **spi);
+CfResult
+OpensslX509DistinguishedNameSpiCreate(const CfBlob *inStream,
+                                      const bool bString,
+                                      HcfX509DistinguishedNameSpi **spi);
 
 #ifdef __cplusplus
 }

@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DIVIDER_DIVIDER_PAINT_METHOD_H
 
 #include "core/components/divider/divider_theme.h"
-#include "core/components_ng/pattern/divider/divider_render_property.h"
 #include "core/components_ng/pattern/divider/divider_modifier.h"
+#include "core/components_ng/pattern/divider/divider_render_property.h"
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/pipeline/pipeline_base.h"
 

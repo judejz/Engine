@@ -25,21 +25,23 @@
 namespace OHOS {
 namespace MMI {
 class ANRManager final {
-    DECLARE_DELAYED_SINGLETON(ANRManager);
+  DECLARE_DELAYED_SINGLETON(ANRManager);
+
 public:
-    DISALLOW_COPY_AND_MOVE(ANRManager);
-    void Init(UDSServer& udsServer);
-    bool TriggerANR(int32_t type, int64_t time, SessionPtr sess);
-    int32_t SetANRNoticedPid(int32_t anrPid);
-    void OnSessionLost(SessionPtr session);
-    void AddTimer(int32_t type, int32_t id, int64_t currentTime, SessionPtr sess);
-    int32_t MarkProcessed(int32_t pid, int32_t eventType, int32_t eventId);
-    void RemoveTimers(SessionPtr sess);
-    void RemoveTimersByType(SessionPtr sess, int32_t type);
+  DISALLOW_COPY_AND_MOVE(ANRManager);
+  void Init(UDSServer &udsServer);
+  bool TriggerANR(int32_t type, int64_t time, SessionPtr sess);
+  int32_t SetANRNoticedPid(int32_t anrPid);
+  void OnSessionLost(SessionPtr session);
+  void AddTimer(int32_t type, int32_t id, int64_t currentTime, SessionPtr sess);
+  int32_t MarkProcessed(int32_t pid, int32_t eventType, int32_t eventId);
+  void RemoveTimers(SessionPtr sess);
+  void RemoveTimersByType(SessionPtr sess, int32_t type);
+
 private:
-    int32_t anrNoticedPid_ { -1 };
-    UDSServer *udsServer_ { nullptr };
-    int32_t anrTimerCount_ { 0 };
+  int32_t anrNoticedPid_{-1};
+  UDSServer *udsServer_{nullptr};
+  int32_t anrTimerCount_{0};
 };
 
 #define ANRMgr ::OHOS::DelayedSingleton<ANRManager>::GetInstance()

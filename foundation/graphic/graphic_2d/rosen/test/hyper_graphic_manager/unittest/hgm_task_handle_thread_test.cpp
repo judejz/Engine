@@ -15,9 +15,9 @@
 
 #include <gtest/gtest.h>
 #include <test_header.h>
+#include <thread>
 
 #include "hgm_task_handle_thread.h"
-#include <thread>
 
 using namespace testing;
 using namespace testing::ext;
@@ -36,7 +36,6 @@ void HgmTaskHandleThreadTest::SetUpTestCase() {}
 void HgmTaskHandleThreadTest::TearDownTestCase() {}
 void HgmTaskHandleThreadTest::SetUp() {}
 void HgmTaskHandleThreadTest::TearDown() {}
-
 
 /*
  * @tc.name: Instance
@@ -75,7 +74,7 @@ HWTEST_F(HgmTaskHandleThreadTest, PostTask002, TestSize.Level1)
 {
     HgmTaskHandleThread& instance = HgmTaskHandleThread::Instance();
     int count = 0;
-    instance.PostTask([&count](){ count++; }, 0);
+    instance.PostTask([&count]() { count++; }, 0);
     std::this_thread::sleep_for(std::chrono::milliseconds(100));
     EXPECT_EQ(count, 1);
 }
@@ -91,7 +90,7 @@ HWTEST_F(HgmTaskHandleThreadTest, PostTask003, TestSize.Level1)
     HgmTaskHandleThread& instance = HgmTaskHandleThread::Instance();
     int count = 0;
     auto start_time = std::chrono::high_resolution_clock::now();
-    instance.PostTask([&count](){ count++; }, 1000);
+    instance.PostTask([&count]() { count++; }, 1000);
     std::this_thread::sleep_for(std::chrono::milliseconds(500));
     EXPECT_EQ(count, 0);
     std::this_thread::sleep_for(std::chrono::milliseconds(1000));

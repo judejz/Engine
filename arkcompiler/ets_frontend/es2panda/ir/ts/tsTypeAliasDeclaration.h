@@ -20,16 +20,16 @@
 
 namespace panda::es2panda::binder {
 class Variable;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -38,48 +38,34 @@ class TSTypeParameterDeclaration;
 
 class TSTypeAliasDeclaration : public Statement {
 public:
-    explicit TSTypeAliasDeclaration(Identifier *id, TSTypeParameterDeclaration *typeParams, Expression *typeAnnotation,
-                                    bool declare)
-        : Statement(AstNodeType::TS_TYPE_ALIAS_DECLARATION),
-          id_(id),
-          typeParams_(typeParams),
-          typeAnnotation_(typeAnnotation),
-          declare_(declare)
-    {
-    }
+  explicit TSTypeAliasDeclaration(Identifier *id,
+                                  TSTypeParameterDeclaration *typeParams,
+                                  Expression *typeAnnotation, bool declare)
+      : Statement(AstNodeType::TS_TYPE_ALIAS_DECLARATION), id_(id),
+        typeParams_(typeParams), typeAnnotation_(typeAnnotation),
+        declare_(declare) {}
 
-    const Identifier *Id() const
-    {
-        return id_;
-    }
+  const Identifier *Id() const { return id_; }
 
-    const TSTypeParameterDeclaration *TypeParams() const
-    {
-        return typeParams_;
-    }
+  const TSTypeParameterDeclaration *TypeParams() const { return typeParams_; }
 
-    const Expression *TypeAnnotation() const
-    {
-        return typeAnnotation_;
-    }
+  const Expression *TypeAnnotation() const { return typeAnnotation_; }
 
-    bool Declare() const
-    {
-        return declare_;
-    }
+  bool Declare() const { return declare_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Identifier *id_;
-    TSTypeParameterDeclaration *typeParams_;
-    Expression *typeAnnotation_;
-    bool declare_;
+  Identifier *id_;
+  TSTypeParameterDeclaration *typeParams_;
+  Expression *typeAnnotation_;
+  bool declare_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

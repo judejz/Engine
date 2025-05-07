@@ -17,9 +17,9 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_SPAN_TEXT_SPAN_COMPONENT_H
 
 #include "core/components/common/properties/text_style.h"
+#include "core/components/declaration/span/span_declaration.h"
 #include "core/components/text_span/text_span_element.h"
 #include "core/pipeline/base/component_group.h"
-#include "core/components/declaration/span/span_declaration.h"
 
 namespace OHOS::Ace {
 

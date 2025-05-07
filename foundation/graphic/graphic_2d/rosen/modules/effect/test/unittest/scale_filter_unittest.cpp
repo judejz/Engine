@@ -14,6 +14,7 @@
  */
 
 #include "scale_filter_unittest.h"
+
 #include "scale_filter.h"
 
 using namespace testing;

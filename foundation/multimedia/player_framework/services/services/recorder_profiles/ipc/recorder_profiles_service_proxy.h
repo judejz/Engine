@@ -17,27 +17,31 @@
 #define RECORDERPROFILES_SERVICE_PROXY_H
 
 #include "i_standard_recorder_profiles_service.h"
-#include "nocopyable.h"
 #include "media_parcel.h"
+#include "nocopyable.h"
 #include "recorder_profiles_parcel.h"
 
 namespace OHOS {
 namespace Media {
-class RecorderProfilesServiceProxy : public IRemoteProxy<IStandardRecorderProfilesService>, public NoCopyable {
+class RecorderProfilesServiceProxy
+    : public IRemoteProxy<IStandardRecorderProfilesService>,
+      public NoCopyable {
 public:
-    explicit RecorderProfilesServiceProxy(const sptr<IRemoteObject> &impl);
-    virtual ~RecorderProfilesServiceProxy();
+  explicit RecorderProfilesServiceProxy(const sptr<IRemoteObject> &impl);
+  virtual ~RecorderProfilesServiceProxy();
 
-    bool IsAudioRecorderConfigSupported(const RecorderProfilesData &profile) override;
-    bool HasVideoRecorderProfile(int32_t sourceId, int32_t qualityLevel) override;
-    std::vector<RecorderProfilesData> GetAudioRecorderCapsInfo() override;
-    std::vector<RecorderProfilesData> GetVideoRecorderCapsInfo() override;
-    RecorderProfilesData GetVideoRecorderProfileInfo(int32_t sourceId, int32_t qualityLevel) override;
-    int32_t DestroyStub() override;
+  bool
+  IsAudioRecorderConfigSupported(const RecorderProfilesData &profile) override;
+  bool HasVideoRecorderProfile(int32_t sourceId, int32_t qualityLevel) override;
+  std::vector<RecorderProfilesData> GetAudioRecorderCapsInfo() override;
+  std::vector<RecorderProfilesData> GetVideoRecorderCapsInfo() override;
+  RecorderProfilesData
+  GetVideoRecorderProfileInfo(int32_t sourceId, int32_t qualityLevel) override;
+  int32_t DestroyStub() override;
 
 private:
-    static inline BrokerDelegator<RecorderProfilesServiceProxy> delegator_;
+  static inline BrokerDelegator<RecorderProfilesServiceProxy> delegator_;
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // RECORDERPROFILES_SERVICE_PROXY_H
+} // namespace Media
+} // namespace OHOS
+#endif // RECORDERPROFILES_SERVICE_PROXY_H

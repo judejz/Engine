@@ -26,45 +26,45 @@ namespace OHOS::Plugin::Request::NapiUtils {
 static constexpr const int MAX_STRING_LENGTH = 65536;
 static constexpr int64_t JS_NUMBER_MAX_VALUE = (1LL << 53) - 1;
 static constexpr size_t UTF8_MULTIBYTE_MIN_LEN = 2;
-static constexpr const char *REASON_OK_INFO = "Task successful";
-static constexpr const char *TASK_SURVIVAL_ONE_MONTH_INFO = "The task has not been completed for a month yet";
-static constexpr const char *WAITTING_NETWORK_ONE_DAY_INFO = "The task waiting for network recovery has not been "
+static constexpr const char* REASON_OK_INFO = "Task successful";
+static constexpr const char* TASK_SURVIVAL_ONE_MONTH_INFO = "The task has not been completed for a month yet";
+static constexpr const char* WAITTING_NETWORK_ONE_DAY_INFO = "The task waiting for network recovery has not been "
                                                              "completed for a day yet";
-static constexpr const char *STOPPED_NEW_FRONT_TASK_INFO = "Stopped by a new front task";
-static constexpr const char *RUNNING_TASK_MEET_LIMITS_INFO = "Too many task in running state";
-static constexpr const char *USER_OPERATION_INFO = "User operation";
-static constexpr const char *APP_BACKGROUND_OR_TERMINATE_INFO = "The app is background or terminate";
-static constexpr const char *NETWORK_OFFLINE_INFO = "NetWork is offline";
-static constexpr const char *UNSUPPORTED_NETWORK_TYPE_INFO = "NetWork type not meet the task config";
-static constexpr const char *BUILD_CLIENT_FAILED_INFO = "Build client error";
-static constexpr const char *BUILD_REQUEST_FAILED_INFO = "Build request error";
-static constexpr const char *GET_FILESIZE_FAILED_INFO = "Failed because cannot get the file size from the server and "
+static constexpr const char* STOPPED_NEW_FRONT_TASK_INFO = "Stopped by a new front task";
+static constexpr const char* RUNNING_TASK_MEET_LIMITS_INFO = "Too many task in running state";
+static constexpr const char* USER_OPERATION_INFO = "User operation";
+static constexpr const char* APP_BACKGROUND_OR_TERMINATE_INFO = "The app is background or terminate";
+static constexpr const char* NETWORK_OFFLINE_INFO = "NetWork is offline";
+static constexpr const char* UNSUPPORTED_NETWORK_TYPE_INFO = "NetWork type not meet the task config";
+static constexpr const char* BUILD_CLIENT_FAILED_INFO = "Build client error";
+static constexpr const char* BUILD_REQUEST_FAILED_INFO = "Build request error";
+static constexpr const char* GET_FILESIZE_FAILED_INFO = "Failed because cannot get the file size from the server and "
                                                         "the precise is setted true by user";
-static constexpr const char *CONTINUOUS_TASK_TIMEOUT_INFO = "Continuous processing task time out";
-static constexpr const char *CONNECT_ERROR_INFO = "Connect error";
-static constexpr const char *REQUEST_ERROR_INFO = "Request error";
-static constexpr const char *UPLOAD_FILE_ERROR_INFO = "There are some files upload failed";
-static constexpr const char *REDIRECT_ERROR_INFO = "Redirect error";
-static constexpr const char *PROTOCOL_ERROR_INFO = "Http protocol error";
-static constexpr const char *IO_ERROR_INFO = "Io Error";
-static constexpr const char *UNSUPPORT_RANGE_REQUEST_INFO = "Range request not supported";
-static constexpr const char *OTHERS_ERROR_INFO = "Some other error occured";
+static constexpr const char* CONTINUOUS_TASK_TIMEOUT_INFO = "Continuous processing task time out";
+static constexpr const char* CONNECT_ERROR_INFO = "Connect error";
+static constexpr const char* REQUEST_ERROR_INFO = "Request error";
+static constexpr const char* UPLOAD_FILE_ERROR_INFO = "There are some files upload failed";
+static constexpr const char* REDIRECT_ERROR_INFO = "Redirect error";
+static constexpr const char* PROTOCOL_ERROR_INFO = "Http protocol error";
+static constexpr const char* IO_ERROR_INFO = "Io Error";
+static constexpr const char* UNSUPPORT_RANGE_REQUEST_INFO = "Range request not supported";
+static constexpr const char* OTHERS_ERROR_INFO = "Some other error occured";
 static const std::map<ExceptionErrorCode, std::string> ErrorCodeToMsg {
-    {E_OK, E_OK_INFO },
-    {E_PERMISSION, E_PERMISSION_INFO },
-    {E_PARAMETER_CHECK, E_PARAMETER_CHECK_INFO },
-    {E_UNSUPPORTED, E_UNSUPPORTED_INFO },
-    {E_FILE_IO, E_FILE_IO_INFO },
-    {E_FILE_PATH, E_FILE_PATH_INFO },
-    {E_SERVICE_ERROR, E_SERVICE_ERROR_INFO },
-    {E_TASK_QUEUE, E_TASK_QUEUE_INFO },
-    {E_TASK_MODE, E_TASK_MODE_INFO },
-    {E_TASK_NOT_FOUND, E_TASK_NOT_FOUND_INFO },
-    {E_TASK_STATE, E_TASK_STATE_INFO },
-    {E_OTHER, E_OTHER_INFO },
+    { E_OK, E_OK_INFO },
+    { E_PERMISSION, E_PERMISSION_INFO },
+    { E_PARAMETER_CHECK, E_PARAMETER_CHECK_INFO },
+    { E_UNSUPPORTED, E_UNSUPPORTED_INFO },
+    { E_FILE_IO, E_FILE_IO_INFO },
+    { E_FILE_PATH, E_FILE_PATH_INFO },
+    { E_SERVICE_ERROR, E_SERVICE_ERROR_INFO },
+    { E_TASK_QUEUE, E_TASK_QUEUE_INFO },
+    { E_TASK_MODE, E_TASK_MODE_INFO },
+    { E_TASK_NOT_FOUND, E_TASK_NOT_FOUND_INFO },
+    { E_TASK_STATE, E_TASK_STATE_INFO },
+    { E_OTHER, E_OTHER_INFO },
 };
 
-napi_status Convert2JSValue(napi_env env, const DownloadInfo &in, napi_value &out)
+napi_status Convert2JSValue(napi_env env, const DownloadInfo& in, napi_value& out)
 {
     napi_create_object(env, &out);
     SetStringPropertyUtf8(env, out, "description", in.description);
@@ -81,12 +81,12 @@ napi_status Convert2JSValue(napi_env env, const DownloadInfo &in, napi_value &ou
     return napi_ok;
 }
 
-napi_status Convert2JSValue(napi_env env, std::string &in, napi_value &out)
+napi_status Convert2JSValue(napi_env env, std::string& in, napi_value& out)
 {
     return napi_create_string_utf8(env, in.c_str(), strlen(in.c_str()), &out);
 }
 
-napi_status Convert2JSValue(napi_env env, bool in, napi_value &out)
+napi_status Convert2JSValue(napi_env env, bool in, napi_value& out)
 {
     return napi_get_boolean(env, in, &out);
 }
@@ -139,43 +139,43 @@ napi_value Convert2JSValue(napi_env env, uint64_t code)
     return value;
 }
 
-napi_value Convert2JSValue(napi_env env, const std::vector<int64_t> &code)
+napi_value Convert2JSValue(napi_env env, const std::vector<int64_t>& code)
 {
     napi_value value = nullptr;
     napi_create_array_with_length(env, code.size(), &value);
     int index = 0;
-    for (const auto &cInt : code) {
+    for (const auto& cInt : code) {
         napi_value jsInt = Convert2JSValue(env, cInt);
         napi_set_element(env, value, index++, jsInt);
     }
     return value;
 }
 
-napi_value Convert2JSValue(napi_env env, const std::vector<std::string> &ids)
+napi_value Convert2JSValue(napi_env env, const std::vector<std::string>& ids)
 {
     napi_value value = nullptr;
     napi_create_array_with_length(env, ids.size(), &value);
     int index = 0;
-    for (const auto &id : ids) {
+    for (const auto& id : ids) {
         napi_set_element(env, value, index++, Convert2JSValue(env, id));
     }
     return value;
 }
 
-napi_value Convert2JSHeadersAndBody(napi_env env, const std::map<std::string, std::string> &header,
-    const std::vector<uint8_t> &bodyBytes, bool isSeparate)
+napi_value Convert2JSHeadersAndBody(napi_env env, const std::map<std::string, std::string>& header,
+    const std::vector<uint8_t>& bodyBytes, bool isSeparate)
 {
     napi_value headers = nullptr;
     napi_create_object(env, &headers);
-    for (const auto &cInt : header) {
+    for (const auto& cInt : header) {
         napi_set_named_property(env, headers, cInt.first.c_str(), Convert2JSValue(env, cInt.second));
     }
     napi_value body = nullptr;
     if (IsTextUTF8(bodyBytes)) {
-        napi_create_string_utf8(env, reinterpret_cast<const char *>(bodyBytes.data()), bodyBytes.size(), &body);
+        napi_create_string_utf8(env, reinterpret_cast<const char*>(bodyBytes.data()), bodyBytes.size(), &body);
     } else {
-        uint8_t *data = nullptr;
-        napi_create_arraybuffer(env, bodyBytes.size(), reinterpret_cast<void **>(&data), &body);
+        uint8_t* data = nullptr;
+        napi_create_arraybuffer(env, bodyBytes.size(), reinterpret_cast<void**>(&data), &body);
         if (memcpy_s(data, bodyBytes.size(), bodyBytes.data(), bodyBytes.size()) == 0) {
             REQUEST_HILOGW("Body data memcpy_s error");
         }
@@ -193,17 +193,17 @@ napi_value Convert2JSHeadersAndBody(napi_env env, const std::map<std::string, st
     }
 }
 
-napi_value Convert2JSValue(napi_env env, const std::map<std::string, std::string> &code)
+napi_value Convert2JSValue(napi_env env, const std::map<std::string, std::string>& code)
 {
     napi_value object = nullptr;
     napi_create_object(env, &object);
-    for (const auto &cInt : code) {
+    for (const auto& cInt : code) {
         napi_set_named_property(env, object, cInt.first.c_str(), Convert2JSValue(env, cInt.second));
     }
     return object;
 }
 
-napi_value Convert2JSValue(napi_env env, const std::string &str)
+napi_value Convert2JSValue(napi_env env, const std::string& str)
 {
     napi_value value = nullptr;
     if (napi_create_string_utf8(env, str.c_str(), strlen(str.c_str()), &value) != napi_ok) {
@@ -212,12 +212,12 @@ napi_value Convert2JSValue(napi_env env, const std::string &str)
     return value;
 }
 
-napi_value Convert2JSValue(napi_env env, const std::vector<TaskState> &taskStates)
+napi_value Convert2JSValue(napi_env env, const std::vector<TaskState>& taskStates)
 {
     napi_value value = nullptr;
     napi_create_array_with_length(env, taskStates.size(), &value);
     int index = 0;
-    for (const auto &taskState : taskStates) {
+    for (const auto& taskState : taskStates) {
         napi_value jsTaskState = nullptr;
         napi_create_object(env, &jsTaskState);
         napi_set_named_property(env, jsTaskState, "path", Convert2JSValue(env, taskState.path));
@@ -228,7 +228,7 @@ napi_value Convert2JSValue(napi_env env, const std::vector<TaskState> &taskState
     return value;
 }
 
-napi_value Convert2JSValue(napi_env env, const Progress &progress)
+napi_value Convert2JSValue(napi_env env, const Progress& progress)
 {
     napi_value value = nullptr;
     napi_create_object(env, &value);
@@ -236,12 +236,12 @@ napi_value Convert2JSValue(napi_env env, const Progress &progress)
     napi_set_named_property(env, value, "index", Convert2JSValue(env, progress.index));
     napi_set_named_property(env, value, "processed", Convert2JSValue(env, progress.processed));
     napi_set_named_property(env, value, "sizes", Convert2JSValue(env, progress.sizes));
-    napi_set_named_property(env, value, "extras",
-        Convert2JSHeadersAndBody(env, progress.extras, progress.bodyBytes, false));
+    napi_set_named_property(
+        env, value, "extras", Convert2JSHeadersAndBody(env, progress.extras, progress.bodyBytes, false));
     return value;
 }
 
-napi_value Convert2JSValue(napi_env env, const std::vector<FileSpec> &files, const std::vector<FormItem> &forms)
+napi_value Convert2JSValue(napi_env env, const std::vector<FileSpec>& files, const std::vector<FormItem>& forms)
 {
     napi_value data = nullptr;
     size_t filesLen = files.size();
@@ -335,7 +335,7 @@ std::string Convert2ReasonMsg(Reason code)
     return "unknown";
 }
 
-napi_value Convert2JSValue(napi_env env, TaskInfo &taskInfo)
+napi_value Convert2JSValue(napi_env env, TaskInfo& taskInfo)
 {
     napi_value value = nullptr;
     napi_create_object(env, &value);
@@ -378,7 +378,7 @@ napi_value Convert2JSValue(napi_env env, TaskInfo &taskInfo)
     return value;
 }
 
-std::string GetSaveas(const std::vector<FileSpec> &files, Action action)
+std::string GetSaveas(const std::vector<FileSpec>& files, Action action)
 {
     if (action == Action::UPLOAD) {
         return "";
@@ -389,7 +389,7 @@ std::string GetSaveas(const std::vector<FileSpec> &files, Action action)
     return files[0].uri;
 }
 
-bool Convert2Boolean(napi_env env, napi_value object, const std::string &propertyName)
+bool Convert2Boolean(napi_env env, napi_value object, const std::string& propertyName)
 {
     if (!HasNamedProperty(env, object, propertyName)) {
         return false;
@@ -410,7 +410,7 @@ uint32_t Convert2Uint32(napi_env env, napi_value value)
     return ret;
 }
 
-uint32_t Convert2Uint32(napi_env env, napi_value object, const std::string &propertyName)
+uint32_t Convert2Uint32(napi_env env, napi_value object, const std::string& propertyName)
 {
     if (!HasNamedProperty(env, object, propertyName)) {
         return 0;
@@ -429,7 +429,7 @@ int64_t Convert2Int64(napi_env env, napi_value value)
     return ret;
 }
 
-int64_t Convert2Int64(napi_env env, napi_value object, const std::string &propertyName)
+int64_t Convert2Int64(napi_env env, napi_value object, const std::string& propertyName)
 {
     if (!HasNamedProperty(env, object, propertyName)) {
         return 0;
@@ -453,7 +453,7 @@ std::string Convert2String(napi_env env, napi_value value)
     return result;
 }
 
-std::string Convert2String(napi_env env, napi_value object, const std::string &propertyName)
+std::string Convert2String(napi_env env, napi_value object, const std::string& propertyName)
 {
     if (!HasNamedProperty(env, object, propertyName)) {
         return "";
@@ -465,7 +465,7 @@ std::string Convert2String(napi_env env, napi_value object, const std::string &p
     return Convert2String(env, value);
 }
 
-void ThrowError(napi_env env, ExceptionErrorCode errorCode, const std::string &errMsg)
+void ThrowError(napi_env env, ExceptionErrorCode errorCode, const std::string& errMsg)
 {
     napi_value businessError = nullptr;
     napi_value codeValue = nullptr;
@@ -480,7 +480,7 @@ void ThrowError(napi_env env, ExceptionErrorCode errorCode, const std::string &e
     }
 }
 
-napi_value CreateBusinessError(napi_env env, ExceptionErrorCode errorCode, const std::string &msg)
+napi_value CreateBusinessError(napi_env env, ExceptionErrorCode errorCode, const std::string& msg)
 {
     napi_value result = nullptr;
     napi_value codeValue = nullptr;
@@ -505,14 +505,14 @@ napi_valuetype GetValueType(napi_env env, napi_value value)
     return valueType;
 }
 
-bool HasNamedProperty(napi_env env, napi_value object, const std::string &propertyName)
+bool HasNamedProperty(napi_env env, napi_value object, const std::string& propertyName)
 {
     bool hasProperty = false;
     NAPI_CALL_BASE(env, napi_has_named_property(env, object, propertyName.c_str(), &hasProperty), false);
     return hasProperty;
 }
 
-napi_value GetNamedProperty(napi_env env, napi_value object, const std::string &propertyName)
+napi_value GetNamedProperty(napi_env env, napi_value object, const std::string& propertyName)
 {
     napi_value value = nullptr;
     bool hasProperty = false;
@@ -544,7 +544,7 @@ std::vector<std::string> GetPropertyNames(napi_env env, napi_value object)
     return ret;
 }
 
-void SetUint32Property(napi_env env, napi_value object, const std::string &name, uint32_t value)
+void SetUint32Property(napi_env env, napi_value object, const std::string& name, uint32_t value)
 {
     napi_value jsValue = Convert2JSValue(env, value);
     if (GetValueType(env, jsValue) != napi_number) {
@@ -554,7 +554,7 @@ void SetUint32Property(napi_env env, napi_value object, const std::string &name,
     napi_set_named_property(env, object, name.c_str(), jsValue);
 }
 
-void SetInt64Property(napi_env env, napi_value object, const std::string &name, int64_t value)
+void SetInt64Property(napi_env env, napi_value object, const std::string& name, int64_t value)
 {
     napi_value jsValue = Convert2JSValue(env, value);
     if (GetValueType(env, jsValue) != napi_number) {
@@ -564,7 +564,7 @@ void SetInt64Property(napi_env env, napi_value object, const std::string &name, 
     napi_set_named_property(env, object, name.c_str(), jsValue);
 }
 
-void SetStringPropertyUtf8(napi_env env, napi_value object, const std::string &name, const std::string &value)
+void SetStringPropertyUtf8(napi_env env, napi_value object, const std::string& name, const std::string& value)
 {
     napi_value jsValue = Convert2JSValue(env, value);
     if (GetValueType(env, jsValue) != napi_string) {
@@ -586,7 +586,7 @@ std::vector<FileSpec> Convert2FileVector(napi_env env, napi_value jsFiles)
 {
     bool isArray = false;
     napi_is_array(env, jsFiles, &isArray);
-    NAPI_ASSERT_BASE(env, isArray, "not array", { });
+    NAPI_ASSERT_BASE(env, isArray, "not array", {});
     uint32_t length = 0;
     napi_get_array_length(env, jsFiles, &length);
     std::vector<FileSpec> files;
@@ -609,7 +609,7 @@ std::vector<FileSpec> Convert2FileVector(napi_env env, napi_value jsFiles)
     return files;
 }
 
-bool Convert2File(napi_env env, napi_value jsFile, FileSpec &file)
+bool Convert2File(napi_env env, napi_value jsFile, FileSpec& file)
 {
     napi_value filename = GetNamedProperty(env, jsFile, "filename");
     if (filename == nullptr) {
@@ -641,7 +641,7 @@ std::vector<FormItem> Convert2RequestDataVector(napi_env env, napi_value jsReque
 {
     bool isArray = false;
     napi_is_array(env, jsRequestDatas, &isArray);
-    NAPI_ASSERT_BASE(env, isArray, "not array", { });
+    NAPI_ASSERT_BASE(env, isArray, "not array", {});
     uint32_t length = 0;
     napi_get_array_length(env, jsRequestDatas, &length);
     std::vector<FormItem> requestDatas;
@@ -672,7 +672,7 @@ FormItem Convert2RequestData(napi_env env, napi_value jsRequestData)
     return requestData;
 }
 
-bool IsPathValid(const std::string &filePath)
+bool IsPathValid(const std::string& filePath)
 {
     auto path = filePath.substr(0, filePath.rfind('/'));
     char resolvedPath[PATH_MAX + 1] = { 0 };
@@ -684,7 +684,7 @@ bool IsPathValid(const std::string &filePath)
     return true;
 }
 
-bool IsTextUTF8(const std::vector<uint8_t> &bytes)
+bool IsTextUTF8(const std::vector<uint8_t>& bytes)
 {
     if (bytes.size() == 0) {
         return false;
@@ -703,7 +703,7 @@ bool IsTextUTF8(const std::vector<uint8_t> &bytes)
         return num;
     };
 
-    auto checkLength = [](const size_t count, const std::vector<uint8_t> &bytes, size_t &index) -> bool {
+    auto checkLength = [](const size_t count, const std::vector<uint8_t>& bytes, size_t& index) -> bool {
         for (size_t j = 0; j < count - 1; j++) {
             if ((bytes[index] & 0xc0) != 0x80) {
                 return false;
@@ -732,7 +732,7 @@ bool IsTextUTF8(const std::vector<uint8_t> &bytes)
     return true;
 }
 
-napi_status GetFunctionRef(napi_env env, napi_value value, napi_ref &ref)
+napi_status GetFunctionRef(napi_env env, napi_value value, napi_ref& ref)
 {
     napi_status result = napi_ok;
     if (GetValueType(env, value) != napi_function) {
@@ -759,4 +759,4 @@ bool Equals(napi_env env, napi_value value, napi_ref copy)
     return isEquals;
 }
 
-} // namespace OHOS::Plugin::Request::Download::NapiUtils
+} // namespace OHOS::Plugin::Request::NapiUtils

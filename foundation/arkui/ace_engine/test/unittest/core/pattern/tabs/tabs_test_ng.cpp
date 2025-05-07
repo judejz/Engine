@@ -14,8 +14,9 @@
  */
 
 #include "tabs_test_ng.h"
-#include "core/components/dialog/dialog_theme.h"
+
 #include "core/common/agingadapation/aging_adapation_dialog_theme.h"
+#include "core/components/dialog/dialog_theme.h"
 
 namespace OHOS::Ace::NG {
 namespace {}
@@ -75,7 +76,7 @@ void TabsTestNg::TearDown()
 
     dividerNode_ = nullptr;
     dividerRenderProperty_ = nullptr;
-    ClearOldNodes();  // Each testcase will create new list at begin
+    ClearOldNodes(); // Each testcase will create new list at begin
 }
 
 void TabsTestNg::GetTabs()
@@ -385,8 +386,7 @@ HWTEST_F(TabsTestNg, TabsLayoutAlgorithmMeasure001, TestSize.Level1)
      */
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
     float layoutSize = 10000.0f;
     layoutConstraintVaild.selfIdealSize.SetSize(SizeF(layoutSize, layoutSize));
@@ -533,10 +533,10 @@ HWTEST_F(TabsTestNg, SetOnIndexChangeEvent001, TestSize.Level1)
 }
 
 /**
-* @tc.name: InitScrollable001
-* @tc.desc: test InitScrollable001
-* @tc.type: FUNC
-*/
+ * @tc.name: InitScrollable001
+ * @tc.desc: test InitScrollable001
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsTestNg, InitScrollable001, TestSize.Level1)
 {
     TabsModelNG model = CreateTabs();
@@ -548,9 +548,9 @@ HWTEST_F(TabsTestNg, InitScrollable001, TestSize.Level1)
     auto eventHub = AceType::MakeRefPtr<EventHub>();
     auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
     /**
-    * @tc.steps: step2. Clear visibleItemPosition_ InitScrollable is called after data in
-    * @tc.expected: TabItem Offsets_ Value is empty
-    */
+     * @tc.steps: step2. Clear visibleItemPosition_ InitScrollable is called after data in
+     * @tc.expected: TabItem Offsets_ Value is empty
+     */
     tabBarPattern_->visibleItemPosition_.clear();
     tabBarPattern_->InitScrollable(gestureHub);
     tabBarPattern_->axis_ = Axis::VERTICAL;
@@ -558,10 +558,10 @@ HWTEST_F(TabsTestNg, InitScrollable001, TestSize.Level1)
 }
 
 /**
-* @tc.name: ProvideRestoreInfo001
-* @tc.desc: test AddTabBarItem
-* @tc.type: FUNC
-*/
+ * @tc.name: ProvideRestoreInfo001
+ * @tc.desc: test AddTabBarItem
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsTestNg, ProvideRestoreInfo001, TestSize.Level1)
 {
     TabsModelNG model = CreateTabs();
@@ -573,10 +573,10 @@ HWTEST_F(TabsTestNg, ProvideRestoreInfo001, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetEdgeEffect002
-* @tc.desc: test SetEdgeEffect
-* @tc.type: FUNC
-*/
+ * @tc.name: SetEdgeEffect002
+ * @tc.desc: test SetEdgeEffect
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsTestNg, SetEdgeEffect002, TestSize.Level1)
 {
     TabsModelNG model = CreateTabs();
@@ -587,39 +587,39 @@ HWTEST_F(TabsTestNg, SetEdgeEffect002, TestSize.Level1)
     tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
 
     /**
-    * @tc.steps: step1. Test function SetEdgeEffect.
-    * @tc.expected: SetEdgeEffect calling interface.
-    */
+     * @tc.steps: step1. Test function SetEdgeEffect.
+     * @tc.expected: SetEdgeEffect calling interface.
+     */
     auto eventHub = AceType::MakeRefPtr<EventHub>();
     auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
     tabBarPattern_->SetEdgeEffect(gestureHub);
     /**
-    * @tc.steps: step1. Set scrollEffect_ Value is empty.
-    * @tc.expected: SetEdgeEffect calling interface
-    */
+     * @tc.steps: step1. Set scrollEffect_ Value is empty.
+     * @tc.expected: SetEdgeEffect calling interface
+     */
     tabBarPattern_->scrollEffect_ = nullptr;
     tabBarPattern_->SetEdgeEffect(gestureHub);
 }
 
 /**
-* @tc.name: Create003
-* @tc.desc: test SetEdgeEffect
-* @tc.type: FUNC
-*/
+ * @tc.name: Create003
+ * @tc.desc: test SetEdgeEffect
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsTestNg, Create003, TestSize.Level1)
 {
     /**
-    * @tc.steps: step1. Construct TabContentModelNG object
-    */
+     * @tc.steps: step1. Construct TabContentModelNG object
+     */
     int32_t testIndex = 0;
     TabsModelNG model = CreateTabs(BarPosition::END, testIndex);
     CreateTabContents(TABCONTENT_NUMBER);
     CreateTabsDone(model);
 
     /**
-    * @tc.steps: step2. Test function Create.
-    * @tc.expected: TestIndex greater than or equal to 0
-    */
+     * @tc.steps: step2. Test function Create.
+     * @tc.expected: TestIndex greater than or equal to 0
+     */
     swiperPaintProperty_->UpdateEdgeEffect(EdgeEffect::SPRING);
     EXPECT_TRUE(testIndex >= 0);
 }
@@ -644,10 +644,10 @@ HWTEST_F(TabsTestNg, TabsPatternOnRestoreInfo002, TestSize.Level1)
 }
 
 /**
-* @tc.name: TabsPatternSetOnAnimationEnd002
-* @tc.desc: test Measure
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsPatternSetOnAnimationEnd002
+ * @tc.desc: test Measure
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsTestNg, TabsPatternSetOnAnimationEnd002, TestSize.Level1)
 {
     auto onAnimationStart = [](int32_t index, int32_t targetIndex, const AnimationCallbackInfo& info) {};

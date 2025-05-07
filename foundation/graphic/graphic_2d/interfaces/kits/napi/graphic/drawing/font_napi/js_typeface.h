@@ -33,7 +33,7 @@ public:
 
     static napi_value Init(napi_env env, napi_value exportObj);
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
     static napi_value CreateJsTypeface(napi_env env, const std::shared_ptr<Typeface> typeface);
 
     static napi_value GetFamilyName(napi_env env, napi_callback_info info);

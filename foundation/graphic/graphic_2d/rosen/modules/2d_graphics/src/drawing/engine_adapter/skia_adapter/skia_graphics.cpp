@@ -47,6 +47,6 @@ void SkiaGraphics::PurgeResourceCache()
 {
     return SkGraphics::PurgeResourceCache();
 }
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS

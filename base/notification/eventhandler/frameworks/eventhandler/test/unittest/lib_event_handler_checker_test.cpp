@@ -20,10 +20,10 @@
 
 #include <sys/prctl.h>
 
-#include <gtest/gtest.h>
 #include "event_handler.h"
 #include "event_runner.h"
 #include "hichecker.h"
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 using namespace OHOS;
@@ -34,84 +34,74 @@ bool isSetLogger = false;
 
 class LibEventHandlerCheckTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
 class LoggerTest : public Logger {
 public:
-    /**
-     * Processes the content of a specified string.
-     * @param message the content of a specified string.
-     */
-    void Log(const std::string &line)
-    {
-        isSetLogger = true;
-        GTEST_LOG_(INFO) << line;
-    };
-    virtual ~LoggerTest()
-    {}
+  /**
+   * Processes the content of a specified string.
+   * @param message the content of a specified string.
+   */
+  void Log(const std::string &line) {
+    isSetLogger = true;
+    GTEST_LOG_(INFO) << line;
+  };
+  virtual ~LoggerTest() {}
 };
 
-void LibEventHandlerCheckTest::SetUpTestCase(void)
-{}
+void LibEventHandlerCheckTest::SetUpTestCase(void) {}
 
-void LibEventHandlerCheckTest::TearDownTestCase(void)
-{}
+void LibEventHandlerCheckTest::TearDownTestCase(void) {}
 
-void LibEventHandlerCheckTest::SetUp(void)
-{}
+void LibEventHandlerCheckTest::SetUp(void) {}
 
-void LibEventHandlerCheckTest::TearDown(void)
-{}
+void LibEventHandlerCheckTest::TearDown(void) {}
 
 /*
  * @tc.name: EventTimeout001
  * @tc.desc: Do not invoke AddRule distribution execution times out.
  * @tc.type: FUNC
  */
-HWTEST_F(LibEventHandlerCheckTest, EventTimeout001, TestSize.Level1)
-{
-    /**
-     * @tc.setup: init handler and runner and deliveryTimeout and distributeTimeout.
-     */
-    auto runner = EventRunner::Create(true);
-    auto handler = std::make_shared<EventHandler>(runner);
-    auto fs = []() {
-        usleep(2000);
-    };
-    auto f = []() {
-        usleep(10000);
-    };
-    bool deliveryTimeout_ = false;
-    auto deliveryTimeoutThread = [&deliveryTimeout_]() {
-        deliveryTimeout_ = true;
-    };
-    bool distributeTimeout_ = false;
-    auto distributeTimeoutThread = [&distributeTimeout_]() {
-        distributeTimeout_ = true;
-    };
-    int64_t deliveryTimeout = 1;
-    int64_t distributeTimeout = 5;
+HWTEST_F(LibEventHandlerCheckTest, EventTimeout001, TestSize.Level1) {
+  /**
+   * @tc.setup: init handler and runner and deliveryTimeout and
+   * distributeTimeout.
+   */
+  auto runner = EventRunner::Create(true);
+  auto handler = std::make_shared<EventHandler>(runner);
+  auto fs = []() { usleep(2000); };
+  auto f = []() { usleep(10000); };
+  bool deliveryTimeout_ = false;
+  auto deliveryTimeoutThread = [&deliveryTimeout_]() {
+    deliveryTimeout_ = true;
+  };
+  bool distributeTimeout_ = false;
+  auto distributeTimeoutThread = [&distributeTimeout_]() {
+    distributeTimeout_ = true;
+  };
+  int64_t deliveryTimeout = 1;
+  int64_t distributeTimeout = 5;
 
-    /**
-     * @tc.steps: step1. post task and run the runner.
-     * @tc.expected: step1. timeout success, but no hiCheck log.
-     */
-   
-    runner->SetDeliveryTimeout(deliveryTimeout);
-    runner->SetDistributeTimeout(distributeTimeout);
-    handler->PostTask(fs);
-    handler->PostTask(f);
+  /**
+   * @tc.steps: step1. post task and run the runner.
+   * @tc.expected: step1. timeout success, but no hiCheck log.
+   */
 
-    handler->SetDeliveryTimeoutCallback(deliveryTimeoutThread);
-    handler->SetDistributeTimeoutCallback(distributeTimeoutThread);
+  runner->SetDeliveryTimeout(deliveryTimeout);
+  runner->SetDistributeTimeout(distributeTimeout);
+  handler->PostTask(fs);
+  handler->PostTask(f);
 
-    usleep(100 * 1000);
-    EXPECT_EQ(false, deliveryTimeout_);
-    EXPECT_EQ(false, distributeTimeout_);
+  handler->SetDeliveryTimeoutCallback(deliveryTimeoutThread);
+  handler->SetDistributeTimeoutCallback(distributeTimeoutThread);
+
+  usleep(100 * 1000);
+  EXPECT_EQ(false, deliveryTimeout_);
+  EXPECT_EQ(false, distributeTimeout_);
 }
 
 /*
@@ -119,107 +109,99 @@ HWTEST_F(LibEventHandlerCheckTest, EventTimeout001, TestSize.Level1)
  * @tc.desc: Invocation AddRule distribution time out.
  * @tc.type: FUNC
  */
-HWTEST_F(LibEventHandlerCheckTest, EventTimeout002, TestSize.Level1)
-{
-    /**
-     * @tc.setup: begin check.
-     */
-    HiChecker::AddRule(Rule::RULE_CHECK_SLOW_EVENT);
+HWTEST_F(LibEventHandlerCheckTest, EventTimeout002, TestSize.Level1) {
+  /**
+   * @tc.setup: begin check.
+   */
+  HiChecker::AddRule(Rule::RULE_CHECK_SLOW_EVENT);
 
-    /**
-     * @tc.setup: init handler and runner and deliveryTimeout and distributeTimeout.
-     */
-    auto runner = EventRunner::Create(true);
-    auto handler = std::make_shared<EventHandler>(runner);
-    auto fs = []() {
-        usleep(2000);
-    };
-    auto f = []() {
-        usleep(10000);
-    };
-    bool deliveryTimeout_ = false;
-    auto deliveryTimeoutThread = [&deliveryTimeout_]() {
-        deliveryTimeout_ = true;
-    };
-    bool distributeTimeout_ = false;
-    auto distributeTimeoutThread = [&distributeTimeout_]() {
-        distributeTimeout_ = true;
-    };
-    int64_t deliveryTimeout = 1;
-    int64_t distributeTimeout = 100;
+  /**
+   * @tc.setup: init handler and runner and deliveryTimeout and
+   * distributeTimeout.
+   */
+  auto runner = EventRunner::Create(true);
+  auto handler = std::make_shared<EventHandler>(runner);
+  auto fs = []() { usleep(2000); };
+  auto f = []() { usleep(10000); };
+  bool deliveryTimeout_ = false;
+  auto deliveryTimeoutThread = [&deliveryTimeout_]() {
+    deliveryTimeout_ = true;
+  };
+  bool distributeTimeout_ = false;
+  auto distributeTimeoutThread = [&distributeTimeout_]() {
+    distributeTimeout_ = true;
+  };
+  int64_t deliveryTimeout = 1;
+  int64_t distributeTimeout = 100;
 
-    /**
-     * @tc.steps: step1. post task and run the runner.
-     * @tc.expected: step1. timeout success, but no hiCheck log.
-     */
-   
-    runner->SetDeliveryTimeout(deliveryTimeout);
-    runner->SetDistributeTimeout(distributeTimeout);
-    handler->PostTask(fs);
-    handler->PostTask(f);
+  /**
+   * @tc.steps: step1. post task and run the runner.
+   * @tc.expected: step1. timeout success, but no hiCheck log.
+   */
 
-    handler->SetDeliveryTimeoutCallback(deliveryTimeoutThread);
-    handler->SetDistributeTimeoutCallback(distributeTimeoutThread);
+  runner->SetDeliveryTimeout(deliveryTimeout);
+  runner->SetDistributeTimeout(distributeTimeout);
+  handler->PostTask(fs);
+  handler->PostTask(f);
 
-    usleep(100 * 1000);
-    EXPECT_EQ(true, deliveryTimeout_);
-    EXPECT_EQ(false, distributeTimeout_);
+  handler->SetDeliveryTimeoutCallback(deliveryTimeoutThread);
+  handler->SetDistributeTimeoutCallback(distributeTimeoutThread);
+
+  usleep(100 * 1000);
+  EXPECT_EQ(true, deliveryTimeout_);
+  EXPECT_EQ(false, distributeTimeout_);
 }
 /*
  * @tc.name: EventTimeout003
  * @tc.desc: Invocation AddRule execution time out.
  * @tc.type: FUNC
  */
-HWTEST_F(LibEventHandlerCheckTest, EventTimeout003, TestSize.Level1)
-{
-    /**
-     * @tc.setup: begin check.
-     */
-    HiChecker::AddRule(Rule::RULE_CHECK_SLOW_EVENT);
+HWTEST_F(LibEventHandlerCheckTest, EventTimeout003, TestSize.Level1) {
+  /**
+   * @tc.setup: begin check.
+   */
+  HiChecker::AddRule(Rule::RULE_CHECK_SLOW_EVENT);
 
-    /**
-     * @tc.setup: init handler and runner and deliveryTimeout and distributeTimeout.
-     */
-    auto runner = EventRunner::Create(true);
-    auto handler = std::make_shared<EventHandler>(runner);
-    auto fs = []() {
-        usleep(2000);
-    };
-    auto f = []() {
-        usleep(10000);
-    };
-    bool deliveryTimeout_ = false;
-    auto deliveryTimeoutThread = [&deliveryTimeout_]() {
-        deliveryTimeout_ = true;
-    };
-    bool distributeTimeout_ = false;
-    auto distributeTimeoutThread = [&distributeTimeout_]() {
-        distributeTimeout_ = true;
-    };
-    int64_t deliveryTimeout = 4;
-    int64_t distributeTimeout = 6;
+  /**
+   * @tc.setup: init handler and runner and deliveryTimeout and
+   * distributeTimeout.
+   */
+  auto runner = EventRunner::Create(true);
+  auto handler = std::make_shared<EventHandler>(runner);
+  auto fs = []() { usleep(2000); };
+  auto f = []() { usleep(10000); };
+  bool deliveryTimeout_ = false;
+  auto deliveryTimeoutThread = [&deliveryTimeout_]() {
+    deliveryTimeout_ = true;
+  };
+  bool distributeTimeout_ = false;
+  auto distributeTimeoutThread = [&distributeTimeout_]() {
+    distributeTimeout_ = true;
+  };
+  int64_t deliveryTimeout = 4;
+  int64_t distributeTimeout = 6;
 
-    /**
-     * @tc.steps: step1. post task and run the runner.
-     * @tc.expected: step1. timeout success, but no hiCheck log.
-     */
-   
-    runner->SetDeliveryTimeout(deliveryTimeout);
-    runner->SetDistributeTimeout(distributeTimeout);
-    handler->PostTask(fs);
-    handler->PostTask(f, "eventHandlerCheckTest");
+  /**
+   * @tc.steps: step1. post task and run the runner.
+   * @tc.expected: step1. timeout success, but no hiCheck log.
+   */
 
-    handler->SetDeliveryTimeoutCallback(deliveryTimeoutThread);
-    handler->SetDistributeTimeoutCallback(distributeTimeoutThread);
+  runner->SetDeliveryTimeout(deliveryTimeout);
+  runner->SetDistributeTimeout(distributeTimeout);
+  handler->PostTask(fs);
+  handler->PostTask(f, "eventHandlerCheckTest");
 
-    usleep(100 * 1000);
-    EXPECT_EQ(false, deliveryTimeout_);
-    EXPECT_EQ(true, distributeTimeout_);
+  handler->SetDeliveryTimeoutCallback(deliveryTimeoutThread);
+  handler->SetDistributeTimeoutCallback(distributeTimeoutThread);
 
-    int64_t deliveryTimeoutValue = runner->GetDeliveryTimeout();
-    int64_t distributeTimeoutValue = runner->GetDistributeTimeout();
+  usleep(100 * 1000);
+  EXPECT_EQ(false, deliveryTimeout_);
+  EXPECT_EQ(true, distributeTimeout_);
 
-    EXPECT_EQ(4, deliveryTimeoutValue);
-    EXPECT_EQ(6, distributeTimeoutValue);
+  int64_t deliveryTimeoutValue = runner->GetDeliveryTimeout();
+  int64_t distributeTimeoutValue = runner->GetDistributeTimeout();
+
+  EXPECT_EQ(4, deliveryTimeoutValue);
+  EXPECT_EQ(6, distributeTimeoutValue);
 }
 #endif // HAS_HICHECKER_NATIVE_PART

@@ -23,58 +23,54 @@
 
 using namespace OHOS::Media::Plugin;
 
-VideoSink::VideoSink(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<VideoSinkPlugin> plugin)
-    : Base(pkgVer, apiVer, plugin), videoSink(std::move(plugin))
-{
+VideoSink::VideoSink(uint32_t pkgVer, uint32_t apiVer,
+                     std::shared_ptr<VideoSinkPlugin> plugin)
+    : Base(pkgVer, apiVer, plugin), videoSink(std::move(plugin)) {}
+
+Status VideoSink::Pause() {
+  MEDIA_LOG_I(PUBLIC_LOG_S " Enter.", __FUNCTION__);
+  OSAL::ScopedLock lock(stateChangeMutex_);
+  if (pluginState_ != State::RUNNING) {
+    MEDIA_LOG_I("plugin " PUBLIC_LOG_S " pause in status " PUBLIC_LOG_S
+                ", ignore pause",
+                plugin_->GetName().c_str(),
+                GetStateString(pluginState_.load()));
+    return Status::OK;
+  }
+  auto ret = videoSink->Pause();
+  LOG_WARN_IF_NOT_OK(plugin_, ret);
+  if (ret == Status::OK) {
+    pluginState_ = State::PAUSED;
+  }
+  MEDIA_LOG_I(PUBLIC_LOG_S " Exit.", __FUNCTION__);
+  return ret;
 }
 
-Status VideoSink::Pause()
-{
-    MEDIA_LOG_I(PUBLIC_LOG_S " Enter.", __FUNCTION__);
-    OSAL::ScopedLock lock(stateChangeMutex_);
-    if (pluginState_ != State::RUNNING) {
-        MEDIA_LOG_I("plugin " PUBLIC_LOG_S " pause in status " PUBLIC_LOG_S ", ignore pause",
-                    plugin_->GetName().c_str(), GetStateString(pluginState_.load()));
-        return Status::OK;
-    }
-    auto ret = videoSink->Pause();
-    LOG_WARN_IF_NOT_OK(plugin_, ret);
-    if (ret == Status::OK) {
-        pluginState_ = State::PAUSED;
-    }
-    MEDIA_LOG_I(PUBLIC_LOG_S " Exit.", __FUNCTION__);
-    return ret;
+Status VideoSink::Resume() {
+  MEDIA_LOG_I(PUBLIC_LOG_S " Enter.", __FUNCTION__);
+  OSAL::ScopedLock lock(stateChangeMutex_);
+  if (pluginState_ != State::PAUSED) {
+    MEDIA_LOG_I("plugin " PUBLIC_LOG_S " resume in status " PUBLIC_LOG_S
+                ", ignore pause",
+                plugin_->GetName().c_str(),
+                GetStateString(pluginState_.load()));
+    return Status::OK;
+  }
+  auto ret = videoSink->Resume();
+  LOG_WARN_IF_NOT_OK(plugin_, ret);
+  if (ret == Status::OK) {
+    pluginState_ = State::RUNNING;
+  }
+  MEDIA_LOG_I(PUBLIC_LOG_S " Exit.", __FUNCTION__);
+  return ret;
 }
 
-Status VideoSink::Resume()
-{
-    MEDIA_LOG_I(PUBLIC_LOG_S " Enter.", __FUNCTION__);
-    OSAL::ScopedLock lock(stateChangeMutex_);
-    if (pluginState_ != State::PAUSED) {
-        MEDIA_LOG_I("plugin " PUBLIC_LOG_S " resume in status " PUBLIC_LOG_S ", ignore pause",
-                    plugin_->GetName().c_str(), GetStateString(pluginState_.load()));
-        return Status::OK;
-    }
-    auto ret = videoSink->Resume();
-    LOG_WARN_IF_NOT_OK(plugin_, ret);
-    if (ret == Status::OK) {
-        pluginState_ = State::RUNNING;
-    }
-    MEDIA_LOG_I(PUBLIC_LOG_S " Exit.", __FUNCTION__);
-    return ret;
+Status VideoSink::Flush() { return videoSink->Flush(); }
+
+Status VideoSink::Write(const std::shared_ptr<Buffer> &input) {
+  return videoSink->Write(input);
 }
 
-Status VideoSink::Flush()
-{
-    return videoSink->Flush();
-}
-
-Status VideoSink::Write(const std::shared_ptr<Buffer>& input)
-{
-    return videoSink->Write(input);
-}
-
-Status VideoSink::GetLatency(uint64_t& hstTime)
-{
-    return videoSink->GetLatency(hstTime);
+Status VideoSink::GetLatency(uint64_t &hstTime) {
+  return videoSink->GetLatency(hstTime);
 }

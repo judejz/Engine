@@ -22,42 +22,42 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void ArrayBufferRefNewFuzzTest(const uint8_t* data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        return;
-    }
-    NativePointerCallback deleter = nullptr;
-    ArrayBufferRef::New(vm, (void *)data, (int32_t)size, deleter, (void *)data);
-    JSNApi::DestroyJSVM(vm);
+void ArrayBufferRefNewFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  NativePointerCallback deleter = nullptr;
+  ArrayBufferRef::New(vm, (void *)data, (int32_t)size, deleter, (void *)data);
+  JSNApi::DestroyJSVM(vm);
 }
 
-void ArrayBufferRef_New_IsDetach_Detach_ByteLength_GetBuffer_FuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        return;
-    }
-    NativePointerCallback deleter = nullptr;
-    Local<ArrayBufferRef> arrayBuffer = ArrayBufferRef::New(vm, (void *)data, (int32_t)size, deleter, (void *)data);
-    arrayBuffer->IsDetach(vm);
-    arrayBuffer->Detach(vm);
-    arrayBuffer->ByteLength(vm);
-    arrayBuffer->GetBuffer(vm);
-    JSNApi::DestroyJSVM(vm);
+void ArrayBufferRef_New_IsDetach_Detach_ByteLength_GetBuffer_FuzzTest(
+    const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  NativePointerCallback deleter = nullptr;
+  Local<ArrayBufferRef> arrayBuffer = ArrayBufferRef::New(
+      vm, (void *)data, (int32_t)size, deleter, (void *)data);
+  arrayBuffer->IsDetach(vm);
+  arrayBuffer->Detach(vm);
+  arrayBuffer->ByteLength(vm);
+  arrayBuffer->GetBuffer(vm);
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::ArrayBufferRefNewFuzzTest(data, size);
-    OHOS::ArrayBufferRef_New_IsDetach_Detach_ByteLength_GetBuffer_FuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::ArrayBufferRefNewFuzzTest(data, size);
+  OHOS::ArrayBufferRef_New_IsDetach_Detach_ByteLength_GetBuffer_FuzzTest(data,
+                                                                         size);
+  return 0;
 }

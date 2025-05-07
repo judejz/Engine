@@ -18,44 +18,44 @@
 #include "ecmascript/js_handle.h"
 #include "ecmascript/js_hclass.h"
 #include "ecmascript/js_object.h"
-#include "ecmascript/js_tagged_value.h"
 #include "ecmascript/js_primitive_ref.h"
-#include "ecmascript/napi/jsnapi_helper.h"
+#include "ecmascript/js_tagged_value.h"
 #include "ecmascript/napi/include/jsnapi.h"
+#include "ecmascript/napi/jsnapi_helper.h"
 #include "ecmascript/object_factory.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void PrimitiveRefGetValueFuzztest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    {
-        JsiFastNativeScope scope(vm);
-        if (size <= 0) {
-            return;
-        }
-        auto thread = vm->GetAssociatedJSThread();
-        ObjectFactory *factory = vm->GetFactory();
-        JSHandle<JSTaggedValue> nullHandle(thread, JSTaggedValue::Null());
-        JSHandle<JSHClass> jsClassHandle =
-            factory->NewEcmaHClass(JSObject::SIZE, JSType::JS_PRIMITIVE_REF, nullHandle);
-        TaggedObject *taggedObject = factory->NewObject(jsClassHandle);
-        JSHandle<JSTaggedValue> jsTaggedValue(thread, JSTaggedValue(taggedObject));
-        Local<PrimitiveRef> jsValueRef = JSNApiHelper::ToLocal<JSPrimitiveRef>(jsTaggedValue);
-        jsValueRef->GetValue(vm);
+void PrimitiveRefGetValueFuzztest([[maybe_unused]] const uint8_t *data,
+                                  size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (size <= 0) {
+      return;
     }
-    JSNApi::DestroyJSVM(vm);
+    auto thread = vm->GetAssociatedJSThread();
+    ObjectFactory *factory = vm->GetFactory();
+    JSHandle<JSTaggedValue> nullHandle(thread, JSTaggedValue::Null());
+    JSHandle<JSHClass> jsClassHandle = factory->NewEcmaHClass(
+        JSObject::SIZE, JSType::JS_PRIMITIVE_REF, nullHandle);
+    TaggedObject *taggedObject = factory->NewObject(jsClassHandle);
+    JSHandle<JSTaggedValue> jsTaggedValue(thread, JSTaggedValue(taggedObject));
+    Local<PrimitiveRef> jsValueRef =
+        JSNApiHelper::ToLocal<JSPrimitiveRef>(jsTaggedValue);
+    jsValueRef->GetValue(vm);
+  }
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::PrimitiveRefGetValueFuzztest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::PrimitiveRefGetValueFuzztest(data, size);
+  return 0;
 }

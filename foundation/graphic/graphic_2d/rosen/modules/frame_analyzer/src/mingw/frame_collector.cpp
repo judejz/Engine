@@ -17,7 +17,7 @@
 
 namespace OHOS {
 namespace Rosen {
-FrameCollector &FrameCollector::GetInstance()
+FrameCollector& FrameCollector::GetInstance()
 {
     if (instance == nullptr) {
         static std::mutex mutex;
@@ -29,25 +29,17 @@ FrameCollector &FrameCollector::GetInstance()
     return *instance;
 }
 
-void FrameCollector::MarkFrameEvent(const FrameEventType &type, int64_t timeNs)
-{
-}
+void FrameCollector::MarkFrameEvent(const FrameEventType& type, int64_t timeNs) {}
 
 bool FrameCollector::ProcessUIMarkLocked(int32_t index, int64_t timeNs)
 {
     return false;
 }
 
-void FrameCollector::ClearEvents()
-{
-}
+void FrameCollector::ClearEvents() {}
 
-FrameCollector::FrameCollector()
-{
-}
+FrameCollector::FrameCollector() {}
 
-void FrameCollector::SwitchFunction(const char *key, const char *value, void *context)
-{
-}
+void FrameCollector::SwitchFunction(const char* key, const char* value, void* context) {}
 } // namespace Rosen
 } // namespace OHOS

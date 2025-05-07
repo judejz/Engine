@@ -20,8 +20,8 @@
 #include "base/memory/ace_type.h"
 
 #ifndef USE_ROSEN_DRAWING
-#include "include/core/SkStream.h"
 #include "include/core/SkImage.h"
+#include "include/core/SkStream.h"
 #endif
 
 namespace OHOS::Ace {
@@ -111,19 +111,12 @@ typedef enum {
     PNG_ALPHA_TYPE_ALPHA = 1 << 2
 } PngAlphaType;
 
-typedef enum {
-    PNG_DISPOSE_OP_NONE = 0,
-    PNG_DISPOSE_OP_BACKGROUND = 1,
-    PNG_DISPOSE_OP_PREVIOUS = 2
-} PngDisposeOp;
+typedef enum { PNG_DISPOSE_OP_NONE = 0, PNG_DISPOSE_OP_BACKGROUND = 1, PNG_DISPOSE_OP_PREVIOUS = 2 } PngDisposeOp;
 
 /**
  * APNG image blend mode
  **/
-typedef enum {
-    PNG_BLEND_OP_SOURCE = 0,
-    PNG_BLEND_OP_OVER = 1
-} PngBlendOp;
+typedef enum { PNG_BLEND_OP_SOURCE = 0, PNG_BLEND_OP_OVER = 1 } PngBlendOp;
 
 /**
  * IHDR (Image Header) required, must appear first, 13 bytes
@@ -136,8 +129,8 @@ typedef enum {
  * interlace method   (1) 0 (no interlace) or 1 (Adam7 interlace)
  **/
 typedef struct {
-    uint32_t width = 0;             ///< pixel count, should not be zero
-    uint32_t height = 0;            ///< pixel count, should not be zero
+    uint32_t width = 0;            ///< pixel count, should not be zero
+    uint32_t height = 0;           ///< pixel count, should not be zero
     uint8_t bitDepth = 0;          ///< expected: 1, 2, 4, 8, 16
     uint8_t colorType = 0;         ///< see PngAlphaType
     uint8_t compressionMethod = 0; ///< 0 (deflate/inflate)
@@ -160,15 +153,15 @@ typedef struct {
  * blend op          (1) type of frame area rendering for this frame (0:source, 1:over)
  **/
 typedef struct {
-    uint32_t sequenceNumber = 0;  ///< sequence number of the animation chunk, starting from 0
-    uint32_t width = 0;            ///< width of the following frame
-    uint32_t height = 0;           ///< height of the following frame
-    uint32_t xOffset = 0;         ///< x position at which to render the following frame
-    uint32_t yOffset = 0;         ///< y position at which to render the following frame
-    uint16_t delayNum = 0;        ///< frame delay fraction numerator
-    uint16_t delayDen = 0;        ///< frame delay fraction denominator
-    uint8_t disposeOp = 0;        ///< see PngDisposeOp
-    uint8_t blendOp = 0;          ///< see PngBlendOp
+    uint32_t sequenceNumber = 0; ///< sequence number of the animation chunk, starting from 0
+    uint32_t width = 0;          ///< width of the following frame
+    uint32_t height = 0;         ///< height of the following frame
+    uint32_t xOffset = 0;        ///< x position at which to render the following frame
+    uint32_t yOffset = 0;        ///< y position at which to render the following frame
+    uint16_t delayNum = 0;       ///< frame delay fraction numerator
+    uint16_t delayDen = 0;       ///< frame delay fraction denominator
+    uint8_t disposeOp = 0;       ///< see PngDisposeOp
+    uint8_t blendOp = 0;         ///< see PngBlendOp
 } PngChunkfcTL;
 
 /**
@@ -200,19 +193,19 @@ typedef struct {
  * apng frames info
  **/
 typedef struct {
-    PngChunkIHDR header;   ///< png header
-    PngChunkInfo *chunks;      ///< chunks
-    uint32_t chunkNum;          ///< count of chunks
+    PngChunkIHDR header;  ///< png header
+    PngChunkInfo* chunks; ///< chunks
+    uint32_t chunkNum;    ///< count of chunks
 
-    PngFrameInfo *apngFrames; ///< frame info, NULL if not apng
-    uint32_t apngFrameNum;     ///< 0 if not apng
-    uint32_t apngLoopNum;      ///< 0 indicates infinite looping
+    PngFrameInfo* apngFrames; ///< frame info, NULL if not apng
+    uint32_t apngFrameNum;    ///< 0 if not apng
+    uint32_t apngLoopNum;     ///< 0 indicates infinite looping
 
-    uint32_t *apngSharedChunkIndexs; ///< shared chunk index
+    uint32_t* apngSharedChunkIndexs; ///< shared chunk index
     uint32_t apngSharedChunkNum;     ///< shared chunk count
     uint32_t apngSharedChunkSize;    ///< shared chunk bytes
     uint32_t apngSharedInsertIndex;  ///< shared chunk insert index
-    bool apngFirstFrameIsCover;     ///< the first frame is same as png (cover)
+    bool apngFirstFrameIsCover;      ///< the first frame is same as png (cover)
 } PngInfo;
 
 class PNGImageDecoder : public virtual AceType {
@@ -220,9 +213,9 @@ class PNGImageDecoder : public virtual AceType {
 
 public:
 #ifndef USE_ROSEN_DRAWING
-    PNGImageDecoder(const sk_sp<SkData> &data);
+    PNGImageDecoder(const sk_sp<SkData>& data);
 #else
-    PNGImageDecoder(const std::shared_ptr<RSData> &data);
+    PNGImageDecoder(const std::shared_ptr<RSData>& data);
 #endif
 
     ~PNGImageDecoder() override;
@@ -246,7 +239,7 @@ public:
      * Get apng header info and all frames information
      * @return
      */
-    PngInfo *GetApngInfo();
+    PngInfo* GetApngInfo();
 
     /**
      * Get frame image data
@@ -255,15 +248,16 @@ public:
      * @param size : return data size
      * @return
      */
-    uint8_t *GetFrameData(uint32_t index, uint32_t *size, bool oldWay = false);
+    uint8_t* GetFrameData(uint32_t index, uint32_t* size, bool oldWay = false);
     static bool IsApngSource(const std::string& src);
+
 private:
 #ifndef USE_ROSEN_DRAWING
     sk_sp<SkData> data_;
 #else
     std::shared_ptr<RSData> data_;
 #endif
-    PngInfo *pngInfo_ = nullptr;
+    PngInfo* pngInfo_ = nullptr;
     bool dataCheck_ = false;
     bool isApng_ = false;
 };

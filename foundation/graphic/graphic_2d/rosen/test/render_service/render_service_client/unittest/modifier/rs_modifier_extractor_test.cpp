@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "modifier/rs_modifier_extractor.h"
 #include "ui/rs_node.h"
 

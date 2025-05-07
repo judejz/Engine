@@ -17,44 +17,50 @@
 #define ECMASCRIPT_REQUIRE_CJS_MODULE_H
 
 #include "ecmascript/ecma_macros.h"
+#include "ecmascript/ecma_runtime_call_info.h"
 #include "ecmascript/js_object.h"
 #include "ecmascript/js_tagged_value.h"
-#include "ecmascript/ecma_runtime_call_info.h"
 
 namespace panda::ecmascript {
-enum class CjsModuleStatus : uint8_t { UNLOAD = 0x01, LOADED};
+enum class CjsModuleStatus : uint8_t { UNLOAD = 0x01, LOADED };
 class CjsModule final : public JSObject {
 public:
-    CAST_CHECK(CjsModule, IsCjsModule);
+  CAST_CHECK(CjsModule, IsCjsModule);
 
-    // Instantiate member
-    static constexpr size_t JS_CJS_MODULE_OFFSET = JSObject::SIZE;
-    ACCESSORS(Id, JS_CJS_MODULE_OFFSET, ID_OFFSET)
-    ACCESSORS(Path, ID_OFFSET, PATH_OFFSET)
-    ACCESSORS(Exports, PATH_OFFSET, EXPORTS_OFFSET)
-    ACCESSORS(Filename, EXPORTS_OFFSET, BIT_FIELD_OFFSET)
-    ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_SIZE) // define BitField
-    DEFINE_ALIGN_SIZE(LAST_SIZE);
+  // Instantiate member
+  static constexpr size_t JS_CJS_MODULE_OFFSET = JSObject::SIZE;
+  ACCESSORS(Id, JS_CJS_MODULE_OFFSET, ID_OFFSET)
+  ACCESSORS(Path, ID_OFFSET, PATH_OFFSET)
+  ACCESSORS(Exports, PATH_OFFSET, EXPORTS_OFFSET)
+  ACCESSORS(Filename, EXPORTS_OFFSET, BIT_FIELD_OFFSET)
+  ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_SIZE) // define BitField
+  DEFINE_ALIGN_SIZE(LAST_SIZE);
 
-    static constexpr size_t STATUS_BITS = 2;
-    FIRST_BIT_FIELD(BitField, Status, CjsModuleStatus, STATUS_BITS)
+  static constexpr size_t STATUS_BITS = 2;
+  FIRST_BIT_FIELD(BitField, Status, CjsModuleStatus, STATUS_BITS)
 
-    DECL_DUMP()
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, JS_CJS_MODULE_OFFSET, BIT_FIELD_OFFSET)
+  DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, JS_CJS_MODULE_OFFSET,
+                                  BIT_FIELD_OFFSET)
 
-    static void InitializeModule(JSThread *thread, JSHandle<CjsModule> &module,
-                                              JSHandle<JSTaggedValue> &filename, JSHandle<JSTaggedValue> &dirname);
+  static void InitializeModule(JSThread *thread, JSHandle<CjsModule> &module,
+                               JSHandle<JSTaggedValue> &filename,
+                               JSHandle<JSTaggedValue> &dirname);
 
-    static JSHandle<JSTaggedValue> SearchFromModuleCache(JSThread *thread, JSHandle<JSTaggedValue> &filename);
+  static JSHandle<JSTaggedValue>
+  SearchFromModuleCache(JSThread *thread, JSHandle<JSTaggedValue> &filename);
 
-    static void PutIntoCache(JSThread *thread, JSHandle<CjsModule> &module, JSHandle<JSTaggedValue> &filename);
+  static void PutIntoCache(JSThread *thread, JSHandle<CjsModule> &module,
+                           JSHandle<JSTaggedValue> &filename);
 
-    static JSHandle<JSTaggedValue> Load(JSThread *thread, JSHandle<EcmaString> &request);
+  static JSHandle<JSTaggedValue> Load(JSThread *thread,
+                                      JSHandle<EcmaString> &request);
 
-    static JSTaggedValue Require(JSThread *thread, JSHandle<EcmaString> &request, JSHandle<CjsModule> &parent,
-                                 bool isMain);
+  static JSTaggedValue Require(JSThread *thread, JSHandle<EcmaString> &request,
+                               JSHandle<CjsModule> &parent, bool isMain);
 
-    static void RequireExecution(JSThread *thread, const CString &mergedFilename, const CString &requestEntryPoint);
+  static void RequireExecution(JSThread *thread, const CString &mergedFilename,
+                               const CString &requestEntryPoint);
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_REQUIRE_JS_CJS_MODULE_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_REQUIRE_JS_CJS_MODULE_H

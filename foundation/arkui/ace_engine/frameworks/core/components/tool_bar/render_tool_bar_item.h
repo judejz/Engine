@@ -101,11 +101,10 @@ protected:
     RefPtr<RenderFocusAnimation> focusAnimation_;
 
 private:
-    void StartHoverAnimation(RefPtr<Animator> controller,
-        RefPtr<KeyframeAnimation<Color>>& colorAnimation);
+    void StartHoverAnimation(RefPtr<Animator> controller, RefPtr<KeyframeAnimation<Color>>& colorAnimation);
     void ResetController(RefPtr<Animator>& controller);
-    void CreateColorAnimation(RefPtr<KeyframeAnimation<Color>>& colorAnimation, const Color& beginValue,
-        const Color& endValue, bool hover);
+    void CreateColorAnimation(
+        RefPtr<KeyframeAnimation<Color>>& colorAnimation, const Color& beginValue, const Color& endValue, bool hover);
     void InitAccessibilityEventListener();
     RefPtr<RawRecognizer> touchRecognizer_;
     RefPtr<ClickRecognizer> clickRecognizer_;

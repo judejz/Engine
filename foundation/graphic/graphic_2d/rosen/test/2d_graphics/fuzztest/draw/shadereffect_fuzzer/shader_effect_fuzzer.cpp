@@ -14,9 +14,12 @@
  */
 
 #include "shader_effect_fuzzer.h"
+
 #include <cstddef>
 #include <cstdint>
+
 #include "get_object.h"
+
 #include "effect/shader_effect.h"
 #include "image/bitmap.h"
 #include "image/image.h"
@@ -27,13 +30,13 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 namespace {
-    constexpr uint32_t MAX_ARRAY_SIZE = 5000;
-    constexpr size_t FUNCTYPE_SIZE = 4;
-    constexpr size_t MATRIXTYPE_SIZE = 5;
-    constexpr size_t SHADEREFFECTTYPE_SIZE = 11;
-    constexpr size_t BLENDMODE_SIZE = 29;
-    constexpr size_t TILEMODE_SIZE = 4;
-    constexpr size_t FILTERMODE_SIZE = 2;
+constexpr uint32_t MAX_ARRAY_SIZE = 5000;
+constexpr size_t FUNCTYPE_SIZE = 4;
+constexpr size_t MATRIXTYPE_SIZE = 5;
+constexpr size_t SHADEREFFECTTYPE_SIZE = 11;
+constexpr size_t BLENDMODE_SIZE = 29;
+constexpr size_t TILEMODE_SIZE = 4;
+constexpr size_t FILTERMODE_SIZE = 2;
 } // namespace
 bool ShaderEffectFuzzTest001(const uint8_t* data, size_t size)
 {
@@ -67,7 +70,7 @@ bool ShaderEffectFuzzTest002(const uint8_t* data, size_t size)
     g_pos = 0;
 
     uint32_t color = GetObject<uint32_t>();
-    std::shared_ptr<ShaderEffect> CreateColorShader= ShaderEffect::CreateColorShader(color);
+    std::shared_ptr<ShaderEffect> CreateColorShader = ShaderEffect::CreateColorShader(color);
     float redF = GetObject<float>();
     float greenF = GetObject<float>();
     float blueF = GetObject<float>();
@@ -81,17 +84,17 @@ bool ShaderEffectFuzzTest002(const uint8_t* data, size_t size)
     };
     uint32_t funcType = GetObject<uint32_t>();
     uint32_t matrixType = GetObject<uint32_t>();
-    std::shared_ptr<ColorSpace> colorSpace = ColorSpace::CreateRGB(
-        static_cast<CMSTransferFuncType>(funcType % FUNCTYPE_SIZE),
-        static_cast<CMSMatrixType>(matrixType % MATRIXTYPE_SIZE));
+    std::shared_ptr<ColorSpace> colorSpace =
+        ColorSpace::CreateRGB(static_cast<CMSTransferFuncType>(funcType % FUNCTYPE_SIZE),
+            static_cast<CMSMatrixType>(matrixType % MATRIXTYPE_SIZE));
     ShaderEffect::CreateColorSpaceShader(color4f, colorSpace);
 
     uint32_t t = GetObject<uint32_t>();
-    ShaderEffect shaderEffect = ShaderEffect(static_cast<ShaderEffect::ShaderEffectType>(
-        t % SHADEREFFECTTYPE_SIZE), color);
+    ShaderEffect shaderEffect =
+        ShaderEffect(static_cast<ShaderEffect::ShaderEffectType>(t % SHADEREFFECTTYPE_SIZE), color);
     uint32_t tTwo = GetObject<uint32_t>();
-    ShaderEffect shaderEffectTwo = ShaderEffect(static_cast<ShaderEffect::ShaderEffectType>(
-        tTwo % SHADEREFFECTTYPE_SIZE), color);
+    ShaderEffect shaderEffectTwo =
+        ShaderEffect(static_cast<ShaderEffect::ShaderEffectType>(tTwo % SHADEREFFECTTYPE_SIZE), color);
     uint32_t blendMode = GetObject<uint32_t>();
     ShaderEffect::CreateBlendShader(shaderEffect, shaderEffectTwo, static_cast<BlendMode>(blendMode % BLENDMODE_SIZE));
     return true;
@@ -153,10 +156,10 @@ bool ShaderEffectFuzzTest003(const uint8_t* data, size_t size)
     scalar scalarTwo = GetObject<scalar>();
     scalarNumbers.push_back(scalarOne);
     scalarNumbers.push_back(scalarTwo);
-    ShaderEffect::CreateLinearGradient(startPt, endPt, colorQuad,
-        scalarNumbers, static_cast<TileMode>(tileMode % TILEMODE_SIZE), &matrix);
+    ShaderEffect::CreateLinearGradient(
+        startPt, endPt, colorQuad, scalarNumbers, static_cast<TileMode>(tileMode % TILEMODE_SIZE), &matrix);
     if (dataText != nullptr) {
-        delete [] dataText;
+        delete[] dataText;
         dataText = nullptr;
     }
     return true;
@@ -204,8 +207,8 @@ bool ShaderEffectFuzzTest004(const uint8_t* data, size_t size)
     uint32_t color = GetObject<uint32_t>();
     uint32_t t = GetObject<uint32_t>();
     float lightUpDeg = GetObject<float>();
-    ShaderEffect shaderEffect = ShaderEffect(static_cast<ShaderEffect::ShaderEffectType>(t % SHADEREFFECTTYPE_SIZE),
-        color);
+    ShaderEffect shaderEffect =
+        ShaderEffect(static_cast<ShaderEffect::ShaderEffectType>(t % SHADEREFFECTTYPE_SIZE), color);
     ShaderEffect::CreateLightUp(lightUpDeg, shaderEffect);
     ShaderEffect::CreateExtendShader(nullptr);
     shaderEffect.GetType();
@@ -225,16 +228,16 @@ bool ShaderEffectFuzzTest005(const uint8_t* data, size_t size)
     Color4f color4f { GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>() };
     uint32_t funcType = GetObject<uint32_t>();
     uint32_t matrixType = GetObject<uint32_t>();
-    ShaderEffect shaderEffect = ShaderEffect(static_cast<ShaderEffect::ShaderEffectType>(
-        t % SHADEREFFECTTYPE_SIZE), color);
-    std::shared_ptr<ColorSpace> colorSpace = ColorSpace::CreateRGB(
-        static_cast<CMSTransferFuncType>(funcType % FUNCTYPE_SIZE),
-        static_cast<CMSMatrixType>(matrixType % MATRIXTYPE_SIZE));
+    ShaderEffect shaderEffect =
+        ShaderEffect(static_cast<ShaderEffect::ShaderEffectType>(t % SHADEREFFECTTYPE_SIZE), color);
+    std::shared_ptr<ColorSpace> colorSpace =
+        ColorSpace::CreateRGB(static_cast<CMSTransferFuncType>(funcType % FUNCTYPE_SIZE),
+            static_cast<CMSMatrixType>(matrixType % MATRIXTYPE_SIZE));
     ShaderEffect(static_cast<ShaderEffect::ShaderEffectType>(t % SHADEREFFECTTYPE_SIZE), color4f, colorSpace);
     uint32_t blendMode = GetObject<uint32_t>();
     uint32_t tileMode = GetObject<uint32_t>();
-    ShaderEffect(static_cast<ShaderEffect::ShaderEffectType>(t % SHADEREFFECTTYPE_SIZE), shaderEffect,
-        shaderEffect, static_cast<BlendMode>(blendMode % BLENDMODE_SIZE));
+    ShaderEffect(static_cast<ShaderEffect::ShaderEffectType>(t % SHADEREFFECTTYPE_SIZE), shaderEffect, shaderEffect,
+        static_cast<BlendMode>(blendMode % BLENDMODE_SIZE));
     Bitmap bitmap;
     int width = GetObject<int>() % MAX_ARRAY_SIZE;
     int height = GetObject<int>() % MAX_ARRAY_SIZE;
@@ -273,7 +276,7 @@ bool ShaderEffectFuzzTest005(const uint8_t* data, size_t size)
         static_cast<TileMode>(tileMode % TILEMODE_SIZE), static_cast<TileMode>(tileMode % TILEMODE_SIZE),
         static_cast<FilterMode>(fm % FILTERMODE_SIZE), matrix, rect);
     if (dataText != nullptr) {
-        delete [] dataText;
+        delete[] dataText;
         dataText = nullptr;
     }
     return true;

@@ -14,24 +14,25 @@
  */
 #ifndef UDMF_PRESET_TYPE_DESCRIPTORS
 #define UDMF_PRESET_TYPE_DESCRIPTORS
-#include <string>
 #include "error_code.h"
 #include "utd_common.h"
 #include "visibility.h"
+#include <string>
 namespace OHOS {
 namespace UDMF {
 class API_EXPORT PresetTypeDescriptors {
 public:
-    static PresetTypeDescriptors &GetInstance();
-    std::vector<TypeDescriptorCfg> &GetPresetTypes();
-private:
-    PresetTypeDescriptors();
-    ~PresetTypeDescriptors();
-    PresetTypeDescriptors(const PresetTypeDescriptors &obj) = delete;
-    PresetTypeDescriptors &operator=(const PresetTypeDescriptors &obj) = delete;
+  static PresetTypeDescriptors &GetInstance();
+  std::vector<TypeDescriptorCfg> &GetPresetTypes();
 
-    void InitDescriptors();
-    std::vector<TypeDescriptorCfg> typeDescriptors_;
+private:
+  PresetTypeDescriptors();
+  ~PresetTypeDescriptors();
+  PresetTypeDescriptors(const PresetTypeDescriptors &obj) = delete;
+  PresetTypeDescriptors &operator=(const PresetTypeDescriptors &obj) = delete;
+
+  void InitDescriptors();
+  std::vector<TypeDescriptorCfg> typeDescriptors_;
 };
 } // namespace UDMF
 } // namespace OHOS

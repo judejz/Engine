@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "plugin/common/any.h"
+#include "gtest/gtest.h"
 #define private public
 #define protected public
 #define UNIT_TEST 1
@@ -30,79 +30,71 @@ using namespace Plugin;
 
 class TestBitReader : public ::testing::Test {
 public:
-    void SetUp() override
-    {
-    }
+  void SetUp() override {}
 
-    void TearDown() override
-    {
-    }
-    Ffmpeg::BitReader bitReader;
+  void TearDown() override {}
+  Ffmpeg::BitReader bitReader;
 };
 
-HWTEST_F(TestBitReader, test_read_bits, TestSize.Level1)
-{
-    const uint8_t data[] = {0xff, 0x11, 0x22, 0x33};
-    bitReader.Reset(data, sizeof(data));
-    uint32_t val = 0;
-    EXPECT_EQ(bitReader.ReadBits(4, val), true);
-    EXPECT_EQ(val, 0xf);
+HWTEST_F(TestBitReader, test_read_bits, TestSize.Level1) {
+  const uint8_t data[] = {0xff, 0x11, 0x22, 0x33};
+  bitReader.Reset(data, sizeof(data));
+  uint32_t val = 0;
+  EXPECT_EQ(bitReader.ReadBits(4, val), true);
+  EXPECT_EQ(val, 0xf);
 
-    EXPECT_EQ(bitReader.ReadBits(8, val), true);
-    EXPECT_EQ(val, 0xf1);
+  EXPECT_EQ(bitReader.ReadBits(8, val), true);
+  EXPECT_EQ(val, 0xf1);
 
-    EXPECT_EQ(bitReader.GetAvailableBits(), 20);
-    EXPECT_EQ(bitReader.ReadBits(20, val), true);
-    EXPECT_EQ(val, 0x12233);
+  EXPECT_EQ(bitReader.GetAvailableBits(), 20);
+  EXPECT_EQ(bitReader.ReadBits(20, val), true);
+  EXPECT_EQ(val, 0x12233);
 
-    EXPECT_EQ(bitReader.ReadBits(4, val), false);
+  EXPECT_EQ(bitReader.ReadBits(4, val), false);
 }
 
-HWTEST_F(TestBitReader, test_skip_bits, TestSize.Level1)
-{
-    const uint8_t data[] = {0xff, 0x11, 0x22, 0x33};
-    bitReader.Reset(data, sizeof(data));
-    uint32_t val = 0;
-    EXPECT_EQ(bitReader.ReadBits(4, val), true);
-    EXPECT_EQ(val, 0xf);
-    bitReader.SkipBits(4);
-    EXPECT_EQ(bitReader.ReadBits(8, val), true);
-    EXPECT_EQ(val, 0x11);
-    bitReader.SkipBits(8);
-    EXPECT_EQ(bitReader.ReadBits(8, val), true);
-    EXPECT_EQ(val, 0x33);
+HWTEST_F(TestBitReader, test_skip_bits, TestSize.Level1) {
+  const uint8_t data[] = {0xff, 0x11, 0x22, 0x33};
+  bitReader.Reset(data, sizeof(data));
+  uint32_t val = 0;
+  EXPECT_EQ(bitReader.ReadBits(4, val), true);
+  EXPECT_EQ(val, 0xf);
+  bitReader.SkipBits(4);
+  EXPECT_EQ(bitReader.ReadBits(8, val), true);
+  EXPECT_EQ(val, 0x11);
+  bitReader.SkipBits(8);
+  EXPECT_EQ(bitReader.ReadBits(8, val), true);
+  EXPECT_EQ(val, 0x33);
 }
 
-HWTEST_F(TestBitReader, test_show_bits, TestSize.Level1)
-{
-    const uint8_t data[] = {0xff, 0x11, 0x22, 0x33};
-    bitReader.Reset(data, sizeof(data));
-    uint32_t val = 0;
-    EXPECT_EQ(bitReader.ReadBits(4, val), true);
-    EXPECT_EQ(val, 0xf);
-    EXPECT_EQ(bitReader.PeekBits(4, val), true);
-    EXPECT_EQ(val, 0xf);
-    bitReader.SkipBits(4);
-    EXPECT_EQ(bitReader.PeekBits(8, val), true);
-    EXPECT_EQ(val, 0x11);
-    EXPECT_EQ(bitReader.ReadBits(8, val), true);
-    EXPECT_EQ(val, 0x11);
+HWTEST_F(TestBitReader, test_show_bits, TestSize.Level1) {
+  const uint8_t data[] = {0xff, 0x11, 0x22, 0x33};
+  bitReader.Reset(data, sizeof(data));
+  uint32_t val = 0;
+  EXPECT_EQ(bitReader.ReadBits(4, val), true);
+  EXPECT_EQ(val, 0xf);
+  EXPECT_EQ(bitReader.PeekBits(4, val), true);
+  EXPECT_EQ(val, 0xf);
+  bitReader.SkipBits(4);
+  EXPECT_EQ(bitReader.PeekBits(8, val), true);
+  EXPECT_EQ(val, 0x11);
+  EXPECT_EQ(bitReader.ReadBits(8, val), true);
+  EXPECT_EQ(val, 0x11);
 }
 
-HWTEST_F(TestBitReader, test_seek_bits, TestSize.Level1)
-{
-    const uint8_t data[] = {0xff, 0x11, 0x22, 0x33};
-    bitReader.Reset(data, sizeof(data));
-    uint32_t val = 0;
-    EXPECT_EQ(bitReader.ReadBits(4, val), true);
-    EXPECT_EQ(val, 0xf);
-    bitReader.SkipBits(20);
-    EXPECT_EQ(bitReader.ReadBits(8, val), true);
-    EXPECT_EQ(val, 0x33);
-    EXPECT_EQ(bitReader.GetAvailableBits(), 0);
-    EXPECT_EQ(bitReader.SeekTo(0), true);
-    EXPECT_EQ(bitReader.ReadBits(4, val), true);
-    EXPECT_EQ(val, 0xf);
+HWTEST_F(TestBitReader, test_seek_bits, TestSize.Level1) {
+  const uint8_t data[] = {0xff, 0x11, 0x22, 0x33};
+  bitReader.Reset(data, sizeof(data));
+  uint32_t val = 0;
+  EXPECT_EQ(bitReader.ReadBits(4, val), true);
+  EXPECT_EQ(val, 0xf);
+  bitReader.SkipBits(20);
+  EXPECT_EQ(bitReader.ReadBits(8, val), true);
+  EXPECT_EQ(val, 0x33);
+  EXPECT_EQ(bitReader.GetAvailableBits(), 0);
+  EXPECT_EQ(bitReader.SeekTo(0), true);
+  EXPECT_EQ(bitReader.ReadBits(4, val), true);
+  EXPECT_EQ(val, 0xf);
 }
 } // namespace Test
 } // namespace Media

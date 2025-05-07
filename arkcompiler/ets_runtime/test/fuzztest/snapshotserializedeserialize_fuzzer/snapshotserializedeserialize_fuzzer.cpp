@@ -23,40 +23,38 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void SnapshotSerializeDeserializeFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        {
-            JsiFastNativeScope scope(vm);
-            if (size <= 0) {
-                return;
-            }
-            auto factory = vm->GetFactory();
-            JSHandle<TaggedArray> array = factory->NewTaggedArray(*data);
-            if (*data > 0) {
-                JSHandle<EcmaString> str = factory->NewFromStdString("str1");
-                array->Set(vm->GetAssociatedJSThread(), 0, str.GetTaggedValue());
-            }
-            const CString fileName = "snapshot";
-            Snapshot snapshotSerialize(vm);
-            // serialize
-            snapshotSerialize.Serialize(*array, nullptr, fileName);
-            // deserialize
-            Snapshot snapshotDeserialize(vm);
-            snapshotDeserialize.Deserialize(SnapshotType::VM_ROOT, fileName);
-            // remove snapshot file if exist
-            std::remove(fileName.c_str());
-        }
-        JSNApi::DestroyJSVM(vm);
+void SnapshotSerializeDeserializeFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (size <= 0) {
+      return;
     }
+    auto factory = vm->GetFactory();
+    JSHandle<TaggedArray> array = factory->NewTaggedArray(*data);
+    if (*data > 0) {
+      JSHandle<EcmaString> str = factory->NewFromStdString("str1");
+      array->Set(vm->GetAssociatedJSThread(), 0, str.GetTaggedValue());
+    }
+    const CString fileName = "snapshot";
+    Snapshot snapshotSerialize(vm);
+    // serialize
+    snapshotSerialize.Serialize(*array, nullptr, fileName);
+    // deserialize
+    Snapshot snapshotDeserialize(vm);
+    snapshotDeserialize.Deserialize(SnapshotType::VM_ROOT, fileName);
+    // remove snapshot file if exist
+    std::remove(fileName.c_str());
+  }
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::SnapshotSerializeDeserializeFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::SnapshotSerializeDeserializeFuzzTest(data, size);
+  return 0;
 }

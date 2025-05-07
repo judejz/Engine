@@ -46,15 +46,14 @@ ColorFilter::ColorFilter(FilterType t, ColorFilter& f1, ColorFilter& f2) noexcep
     impl_->InitWithCompose(f1, f2);
 }
 
-ColorFilter::ColorFilter(FilterType t, const float f1[MATRIX_SIZE],
-    const float f2[MATRIX_SIZE]) noexcept : ColorFilter()
+ColorFilter::ColorFilter(FilterType t, const float f1[MATRIX_SIZE], const float f2[MATRIX_SIZE]) noexcept
+    : ColorFilter()
 {
     type_ = t;
     impl_->InitWithCompose(f1, f2);
 }
 
-ColorFilter::ColorFilter(FilterType t,
-    const ColorQuad colors[OVER_DRAW_COLOR_NUM]) noexcept : ColorFilter()
+ColorFilter::ColorFilter(FilterType t, const ColorQuad colors[OVER_DRAW_COLOR_NUM]) noexcept : ColorFilter()
 {
     type_ = t;
     impl_->InitWithOverDrawColor(colors);
@@ -142,8 +141,7 @@ std::shared_ptr<ColorFilter> ColorFilter::CreateLumaColorFilter()
     return std::make_shared<ColorFilter>(ColorFilter::FilterType::LUMA);
 }
 
-std::shared_ptr<ColorFilter> ColorFilter::CreateOverDrawColorFilter(
-    const ColorQuad colors[OVER_DRAW_COLOR_NUM])
+std::shared_ptr<ColorFilter> ColorFilter::CreateOverDrawColorFilter(const ColorQuad colors[OVER_DRAW_COLOR_NUM])
 {
     return std::make_shared<ColorFilter>(ColorFilter::FilterType::OVER_DRAW, colors);
 }

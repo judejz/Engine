@@ -169,8 +169,7 @@ private:
     void UpdateBackgroundImage(const RefPtr<BackgroundImage>& image);
     void UpdateBlurRRect(const RSRoundRect& rRect, const Offset& offset);
     void UpdateBorderImageProvider(const RefPtr<BorderImage>& bImage);
-    RSRoundRect GetBoxRRect(
-        const Offset& offset, const Border& border, double shrinkFactor, bool isRound);
+    RSRoundRect GetBoxRRect(const Offset& offset, const Border& border, double shrinkFactor, bool isRound);
 #endif
     float DimensionToPx(const Dimension& value, const Size& size, LengthMode type) const;
     void GetSizeAndPosition(GeometryBoxType geometryBoxType, Size& size, Offset& position);
@@ -185,20 +184,19 @@ private:
     bool CreatePath(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position, SkPath* skPath);
     bool CreateRect(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position, SkPath* skPath);
 #else
+    bool CreatePath(const RefPtr<BasicShape>& basicShape, GeometryBoxType geometryBoxType, RSPath* drawingPath);
+    bool CreateInset(
+        const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position, RSPath* drawingPath);
+    bool CreateCircle(
+        const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position, RSPath* drawingPath);
+    bool CreateEllipse(
+        const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position, RSPath* drawingPath);
+    bool CreatePolygon(
+        const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position, RSPath* drawingPath);
     bool CreatePath(
-        const RefPtr<BasicShape>& basicShape, GeometryBoxType geometryBoxType, RSPath* drawingPath);
-    bool CreateInset(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position,
-        RSPath* drawingPath);
-    bool CreateCircle(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position,
-        RSPath* drawingPath);
-    bool CreateEllipse(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position,
-        RSPath* drawingPath);
-    bool CreatePolygon(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position,
-        RSPath* drawingPath);
-    bool CreatePath(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position,
-        RSPath* drawingPath);
-    bool CreateRect(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position,
-        RSPath* drawingPath);
+        const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position, RSPath* drawingPath);
+    bool CreateRect(
+        const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position, RSPath* drawingPath);
 #endif
 
     void ImageDataPaintSuccess(const RefPtr<NG::CanvasImage>& image);
@@ -219,7 +217,7 @@ private:
 #ifndef USE_ROSEN_DRAWING
     sk_sp<SkImage> image_;
 #else
-	std::shared_ptr<RSImage> image_;
+    std::shared_ptr<RSImage> image_;
 #endif
     CancelableTask fetchImageObjTask_;
 

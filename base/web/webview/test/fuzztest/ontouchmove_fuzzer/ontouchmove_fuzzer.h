@@ -18,4 +18,3 @@
 
 #define FUZZ_PROJECT_NAME "ontouchmove_fuzzer"
 #endif /* TEST_FUZZTEST_ONTOUCHMOVE_FUZZER_H */
-

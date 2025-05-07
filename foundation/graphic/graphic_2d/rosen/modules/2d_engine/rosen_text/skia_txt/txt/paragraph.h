@@ -17,13 +17,12 @@
 #define ROSEN_MODULES_SPTEXT_PARAGRAPH_H
 
 #include "include/core/SkRect.h"
+#include "line_metrics.h"
 #include "modules/skparagraph/include/Metrics.h"
 #include "modules/skparagraph/include/Paragraph.h"
 #include "paragraph_style.h"
-#include "line_metrics.h"
-#include "text_line_base.h"
-
 #include "rosen_text/symbol_animation_config.h"
+#include "text_line_base.h"
 #include "utils.h"
 
 class SkCanvas;
@@ -33,17 +32,14 @@ namespace Rosen {
 namespace Drawing {
 class Canvas;
 struct FontMetrics;
-}
+} // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 namespace OHOS {
 namespace Rosen {
 namespace SPText {
-enum class RectWidthStyle {
-    TIGHT,
-    MAX
-};
+enum class RectWidthStyle { TIGHT, MAX };
 
 enum class RectHeightStyle {
     TIGHT,
@@ -163,8 +159,8 @@ public:
     // Returns a vector of bounding boxes that enclose all text
     // between start and end glyph indexes. The bounding boxes
     // can be used to display selections.
-    virtual std::vector<TextBox> GetRectsForRange(size_t start, size_t end,
-        RectHeightStyle rectHeightStyle, RectWidthStyle rectWidthStyle) = 0;
+    virtual std::vector<TextBox> GetRectsForRange(
+        size_t start, size_t end, RectHeightStyle rectHeightStyle, RectWidthStyle rectWidthStyle) = 0;
 
     // Return a vector of bounding boxes that bound all placeholders in Paragraph.
     // The bounds are tight and each box include only one placeholder.
@@ -190,8 +186,8 @@ public:
 
     virtual OHOS::Rosen::Drawing::FontMetrics MeasureText() = 0;
     virtual OHOS::Rosen::Drawing::FontMetrics GetFontMetricsResult(const OHOS::Rosen::SPText::TextStyle& textStyle) = 0;
-    virtual bool GetLineFontMetrics(const size_t lineNumber,
-        size_t& charNumber, std::vector<Drawing::FontMetrics>& fontMetrics) = 0;
+    virtual bool GetLineFontMetrics(
+        const size_t lineNumber, size_t& charNumber, std::vector<Drawing::FontMetrics>& fontMetrics) = 0;
     virtual std::vector<std::unique_ptr<SPText::TextLineBase>> GetTextLines() const = 0;
     virtual std::unique_ptr<Paragraph> CloneSelf() = 0;
     virtual TextStyle SkStyleToTextStyle(const skia::textlayout::TextStyle& skStyle) = 0;

@@ -15,19 +15,18 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_RENDER_RS_LINEAR_GRADIENT_BLUR_FILTER_H
 #define RENDER_SERVICE_CLIENT_CORE_RENDER_RS_LINEAR_GRADIENT_BLUR_FILTER_H
 
-#include "render/rs_skia_filter.h"
-#include "render/rs_gradient_blur_para.h"
-#include "pipeline/rs_paint_filter_canvas.h"
-
 #include "effect/runtime_effect.h"
 #include "effect/runtime_shader_builder.h"
+#include "pipeline/rs_paint_filter_canvas.h"
+#include "render/rs_gradient_blur_para.h"
+#include "render/rs_skia_filter.h"
 
 namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSLinearGradientBlurFilter : public RSDrawingFilterOriginal {
 public:
-    RSLinearGradientBlurFilter(const std::shared_ptr<RSLinearGradientBlurPara>& para, const float geoWidth,
-        const float geoHeight);
+    RSLinearGradientBlurFilter(
+        const std::shared_ptr<RSLinearGradientBlurPara>& para, const float geoWidth, const float geoHeight);
     RSLinearGradientBlurFilter(const RSLinearGradientBlurFilter&) = delete;
     RSLinearGradientBlurFilter operator=(const RSLinearGradientBlurFilter&) = delete;
     ~RSLinearGradientBlurFilter() override;
@@ -35,8 +34,8 @@ public:
     void PostProcess(Drawing::Canvas& canvas) override {};
     std::string GetDescription() override;
     std::string GetDetailedDescription() override;
-    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst) const override;
+    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image, const Drawing::Rect& src,
+        const Drawing::Rect& dst) const override;
     void PreProcess(std::shared_ptr<Drawing::Image> image) override {};
     std::shared_ptr<RSDrawingFilterOriginal> Compose(
         const std::shared_ptr<RSDrawingFilterOriginal>& other) const override
@@ -78,8 +77,8 @@ private:
     static uint8_t CalcDirectionBias(const Drawing::Matrix& mat);
     static bool GetGradientDirectionPoints(
         Drawing::Point (&pts)[2], const Drawing::Rect& clipBounds, GradientDirection direction);
-    static std::shared_ptr<Drawing::ShaderEffect> MakeAlphaGradientShader(const Drawing::Rect& clipBounds,
-        const std::shared_ptr<RSLinearGradientBlurPara>& para, uint8_t directionBias);
+    static std::shared_ptr<Drawing::ShaderEffect> MakeAlphaGradientShader(
+        const Drawing::Rect& clipBounds, const std::shared_ptr<RSLinearGradientBlurPara>& para, uint8_t directionBias);
     static void DrawMaskLinearGradientBlur(const std::shared_ptr<Drawing::Image>& image, Drawing::Canvas& canvas,
         std::shared_ptr<RSDrawingFilterOriginal>& blurFilter,
         std::shared_ptr<Drawing::ShaderEffect> alphaGradientShader, const Drawing::Rect& dst);

@@ -14,6 +14,7 @@
  */
 
 #include "text_input_base.h"
+
 #include "base/geometry/dimension.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/property/property.h"
@@ -132,7 +133,7 @@ HWTEST_F(TextFieldContentModifierTest, CreateNodePaintMethod002, TestSize.Level1
     EXPECT_EQ(textRectX, MIN_RECT_X);
     auto textRectY = pattern_->textFieldContentModifier_->GetTextRectY();
     EXPECT_EQ(textRectY, MIN_RECT_Y);
-    
+
     /**
      * @tc.steps: step4. change textRect
      */
@@ -239,7 +240,7 @@ HWTEST_F(TextFieldContentModifierTest, TextFieldContentModifierTest001, TestSize
      */
     OffsetF caretOffset(DEFAULT_RECT_X, DEFAULT_RECT_Y);
     pattern_->SetMovingCaretOffset(caretOffset);
-    
+
     /**
      * @tc.steps: step5. Create DrawingContext
      */

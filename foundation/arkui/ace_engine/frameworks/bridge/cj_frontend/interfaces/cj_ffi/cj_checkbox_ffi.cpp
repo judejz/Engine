@@ -19,6 +19,7 @@
 #include <string>
 
 #include "cj_lambda.h"
+
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/checkbox/checkbox_model_ng.h"

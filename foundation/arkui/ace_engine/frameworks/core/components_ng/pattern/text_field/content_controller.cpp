@@ -20,9 +20,9 @@
 
 #include "base/utils/string_utils.h"
 #include "base/utils/utils.h"
-#include "core/text/text_emoji_processor.h"
 #include "core/components_ng/pattern/text/typed_text.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
+#include "core/text/text_emoji_processor.h"
 
 namespace OHOS::Ace::NG {
 namespace {

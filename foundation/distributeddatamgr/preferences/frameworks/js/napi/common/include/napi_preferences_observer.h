@@ -16,20 +16,22 @@
 #ifndef DISTRIBUTEDDATAMGR_PREFERENCES_NAPI_PREFERENCES_OBSERVER_H
 #define DISTRIBUTEDDATAMGR_PREFERENCES_NAPI_PREFERENCES_OBSERVER_H
 
+#include "js_observer.h"
 #include "napi/native_api.h"
 #include "preferences_observer.h"
-#include "js_observer.h"
 
 namespace OHOS {
 namespace PreferencesJsKit {
-class JSPreferencesObserver :
-    public OHOS::NativePreferences::PreferencesObserver,
-    public JSObserver {
+class JSPreferencesObserver
+    : public OHOS::NativePreferences::PreferencesObserver,
+      public JSObserver {
 public:
-    JSPreferencesObserver(std::shared_ptr<UvQueue> uvQueue, napi_value callback, bool sendable = false);
-    virtual ~JSPreferencesObserver() = default;
-    void OnChange(const std::string &key) override;
-    void OnChange(const std::map<std::string, NativePreferences::PreferencesValue> &records) override;
+  JSPreferencesObserver(std::shared_ptr<UvQueue> uvQueue, napi_value callback,
+                        bool sendable = false);
+  virtual ~JSPreferencesObserver() = default;
+  void OnChange(const std::string &key) override;
+  void OnChange(const std::map<std::string, NativePreferences::PreferencesValue>
+                    &records) override;
 };
 } // namespace PreferencesJsKit
 } // namespace OHOS

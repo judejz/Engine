@@ -1455,8 +1455,7 @@ HWTEST_F(RichEditorPatternTestNg, GetPreviewTextUnderlineWidth001, TestSize.Leve
 
     RichEditorTheme richEditorTheme;
     EXPECT_EQ(
-        richEditorPattern->GetPreviewTextUnderlineWidth(), richEditorTheme.GetPreviewUnderlineWidth().ConvertToPx()
-    );
+        richEditorPattern->GetPreviewTextUnderlineWidth(), richEditorTheme.GetPreviewUnderlineWidth().ConvertToPx());
 
     PipelineBase::GetCurrentContext()->themeManager_ = oldThemeManager;
 }
@@ -1709,10 +1708,8 @@ HWTEST_F(RichEditorPatternTestNg, GetPreviewTextRects001, TestSize.Level1)
     auto paragraph = MockParagraph::GetOrCreateMockParagraph();
     std::vector<RectF> firstRects { RectF(testNumber0, testNumber0, testNumber5, testNumber5) };
     EXPECT_CALL(*paragraph, GetTightRectsForRange(_, _, _)).WillRepeatedly(SetArgReferee<2>(firstRects));
-    richEditorPattern->paragraphs_.AddParagraph(
-        { .paragraph = paragraph, .start = testNumber0, .end = testNumber2 });
-    richEditorPattern->paragraphs_.AddParagraph(
-        { .paragraph = paragraph, .start = testNumber2, .end = testNumber4 });
+    richEditorPattern->paragraphs_.AddParagraph({ .paragraph = paragraph, .start = testNumber0, .end = testNumber2 });
+    richEditorPattern->paragraphs_.AddParagraph({ .paragraph = paragraph, .start = testNumber2, .end = testNumber4 });
 
     EXPECT_NE(richEditorPattern->GetPreviewTextRects().size(), 0);
 }
@@ -1830,4 +1827,4 @@ HWTEST_F(RichEditorPatternTestNg, UpdateSelectorOnHandleMove001, TestSize.Level1
     richEditorPattern->textSelector_.Update(0, testNumber5);
     richEditorPattern->selectOverlay_->UpdateSelectorOnHandleMove(offsetF, true);
 }
-} // namespace
+} // namespace OHOS::Ace::NG

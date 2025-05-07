@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "osal/filesystem/file_system.h"
+#include "gtest/gtest.h"
 
 using namespace testing::ext;
 using namespace OHOS::Media;
@@ -22,16 +22,16 @@ using namespace OHOS::Media;
 namespace {
 const std::string DUMP_PARAM = "w";
 const std::string DUMP_FILE_NAME = "DumpBufferTest.es";
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
 class FileSystemUnitTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {};
-    static void TearDownTestCase(void) {};
-    void SetUp(void) {};
-    void TearDown(void) {};
+  static void SetUpTestCase(void){};
+  static void TearDownTestCase(void){};
+  void SetUp(void){};
+  void TearDown(void){};
 };
 
 /**
@@ -39,17 +39,16 @@ public:
  * @tc.desc: CreateFiles
  * @tc.type: FUNC
  */
-HWTEST_F(FileSystemUnitTest, CreateFiles, TestSize.Level1)
-{
-    std::shared_ptr<FileSystem> fileSystem = std::make_shared<FileSystem>();
-    EXPECT_TRUE(fileSystem->MakeMultipleDir("/data/test/makeMulti/dir"));
-    EXPECT_TRUE(fileSystem->MakeDir("/data/test/makedir"));
-    EXPECT_TRUE(fileSystem->IsDirectory("/data/test/makedir"));
-    EXPECT_TRUE(fileSystem->IsExists("/data/test/makedir"));
-    EXPECT_EQ(false, fileSystem->IsRegularFile("/data/test/makedir"));
-    fileSystem->ClearFileContent("/data/test/makeMulti/dir");
-    fileSystem->RemoveFilesInDir("/data/test/makedir");
-    EXPECT_TRUE(fileSystem->IsExists("/data/test/makedir"));
+HWTEST_F(FileSystemUnitTest, CreateFiles, TestSize.Level1) {
+  std::shared_ptr<FileSystem> fileSystem = std::make_shared<FileSystem>();
+  EXPECT_TRUE(fileSystem->MakeMultipleDir("/data/test/makeMulti/dir"));
+  EXPECT_TRUE(fileSystem->MakeDir("/data/test/makedir"));
+  EXPECT_TRUE(fileSystem->IsDirectory("/data/test/makedir"));
+  EXPECT_TRUE(fileSystem->IsExists("/data/test/makedir"));
+  EXPECT_EQ(false, fileSystem->IsRegularFile("/data/test/makedir"));
+  fileSystem->ClearFileContent("/data/test/makeMulti/dir");
+  fileSystem->RemoveFilesInDir("/data/test/makedir");
+  EXPECT_TRUE(fileSystem->IsExists("/data/test/makedir"));
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

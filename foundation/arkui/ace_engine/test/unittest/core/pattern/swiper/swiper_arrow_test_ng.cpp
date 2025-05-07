@@ -56,8 +56,9 @@ AssertionResult SwiperArrowTestNg::VerifyArrowVisible(bool leftArrowVisible, boo
         rightMockRenderContext->isVisible_ == rightArrowVisible) {
         return AssertionSuccess();
     }
-    return AssertionFailure() << "Actual: {" << leftMockRenderContext->isVisible_ << ", " <<
-        rightMockRenderContext->isVisible_<< "} Expected: {" << leftArrowVisible << ", " << rightArrowVisible << "}";
+    return AssertionFailure() << "Actual: {" << leftMockRenderContext->isVisible_ << ", "
+                              << rightMockRenderContext->isVisible_ << "} Expected: {" << leftArrowVisible << ", "
+                              << rightArrowVisible << "}";
 }
 
 /**
@@ -349,7 +350,7 @@ HWTEST_F(SwiperArrowTestNg, HoverEvent001, TestSize.Level1)
      */
     CreateWithItem([](SwiperModelNG model) {
         model.SetShowIndicator(false); // hide indicator
-        model.SetDisplayArrow(true); // show arrow
+        model.SetDisplayArrow(true);   // show arrow
         model.SetHoverShow(true);
         model.SetArrowStyle(ARROW_PARAMETERS);
     });
@@ -400,7 +401,7 @@ HWTEST_F(SwiperArrowTestNg, MouseEvent001, TestSize.Level1)
     CreateWithItem([](SwiperModelNG model) {
         model.SetLoop(false);
         model.SetDisplayArrow(true); // show arrow
-        model.SetHoverShow(true); // show arrow only when hover
+        model.SetHoverShow(true);    // show arrow only when hover
         auto arrowStyle = ARROW_PARAMETERS;
         arrowStyle.isSidebarMiddle = false;
         model.SetArrowStyle(arrowStyle);
@@ -460,7 +461,7 @@ HWTEST_F(SwiperArrowTestNg, MouseEvent002, TestSize.Level1)
         model.SetDirection(Axis::VERTICAL); // VERTICAL layout
         model.SetLoop(false);
         model.SetDisplayArrow(true); // show arrow
-        model.SetHoverShow(true); // show arrow only when hover
+        model.SetHoverShow(true);    // show arrow only when hover
         auto arrowStyle = ARROW_PARAMETERS;
         arrowStyle.isSidebarMiddle = false;
         model.SetArrowStyle(arrowStyle);
@@ -611,9 +612,7 @@ HWTEST_F(SwiperArrowTestNg, MouseEvent005, TestSize.Level1)
  */
 HWTEST_F(SwiperArrowTestNg, MouseEvent006, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetLoop(false);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetLoop(false); });
     Offset inRegionPoint = Offset(SWIPER_WIDTH / 2, SWIPER_HEIGHT - 10.f);
 
     /**
@@ -681,7 +680,7 @@ HWTEST_F(SwiperArrowTestNg, Arrow002, TestSize.Level1)
     swiperArrowParameters.backgroundColor = Color::FromString("#19182431");
     swiperArrowParameters.arrowSize = Dimension(24.f);
     swiperArrowParameters.arrowColor = Color::GREEN;
-    
+
     /**
      * @tc.steps: step2. HORIZONTAL and !isShowIndicatorArrow
      * @tc.expected: check arrow rect
@@ -719,7 +718,7 @@ HWTEST_F(SwiperArrowTestNg, Arrow003, TestSize.Level1)
     swiperArrowParameters.backgroundColor = Color::FromString("#19182431");
     swiperArrowParameters.arrowSize = Dimension(24.f);
     swiperArrowParameters.arrowColor = Color::GREEN;
-    
+
     /**
      * @tc.steps: step2. VERTICAL and isShowIndicatorArrow
      * @tc.expected: check arrow rect
@@ -751,7 +750,7 @@ HWTEST_F(SwiperArrowTestNg, Arrow004, TestSize.Level1)
     swiperArrowParameters.backgroundColor = Color::FromString("#19182431");
     swiperArrowParameters.arrowSize = Dimension(24.f);
     swiperArrowParameters.arrowColor = Color::GREEN;
-    
+
     /**
      * @tc.steps: step2. VERTICAL and !isShowIndicatorArrow
      * @tc.expected: check arrow rect

@@ -17,6 +17,7 @@
 #define RENDER_SERVICE_BASE_COMMON_RS_EVENT_MANAGER_H
 
 #include <chrono>
+
 #include "rs_event_detector.h"
 
 namespace OHOS {
@@ -36,9 +37,10 @@ public:
     RSEventManager& operator=(const RSEventManager&&) = delete;
     void UpdateParam(); // Update Param: timeout\Event Frequency...
     void AddEvent(const std::shared_ptr<RSBaseEventDetector>& detectorPtr,
-    int eventIntervalMs = 60000); // 60000ms: 1min
+        int eventIntervalMs = 60000); // 60000ms: 1min
     void RemoveEvent(std::string stringId);
     void DumpAllEventParam(std::string& dumpString);
+
 private:
     void UpdateDetectorParam(std::shared_ptr<RSBaseEventDetector> detectorPtr);
     void UpdateEventIntervalMs(std::shared_ptr<RSBaseEventDetector> detectorPtr);
@@ -52,6 +54,6 @@ private:
     int updateCount_ = 0;
     int updateThreshold_ = 200; // every 200 times, update param
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif // RENDER_SERVICE_BASE_COMMON_RS_EVENT_MANAGER_H

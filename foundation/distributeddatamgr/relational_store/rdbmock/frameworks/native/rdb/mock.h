@@ -16,44 +16,29 @@
 #ifndef DISTRIBUTEDDATAMGR_RELATIONAL_STORE_MOCK_H
 #define DISTRIBUTEDDATAMGR_RELATIONAL_STORE_MOCK_H
 
-# include <iostream>
+#include <iostream>
 
 namespace OHOS {
-template <typename T>
-class sptr {
+template <typename T> class sptr {
 private:
-    T* ptr;
+  T *ptr;
+
 public:
-    sptr(T* p) : ptr(p) {}
-    ~sptr()
-    {
-        delete ptr;
-    }
+  sptr(T *p) : ptr(p) {}
+  ~sptr() { delete ptr; }
 
-    T& operator*()
-    {
-        return *ptr;
-    }
+  T &operator*() { return *ptr; }
 
-    T* operator->()
-    {
-        return ptr;
-    }
+  T *operator->() { return ptr; }
 
-    bool operator==(std::nullptr_t) const
-    {
-        return ptr == nullptr;
-    }
+  bool operator==(std::nullptr_t) const { return ptr == nullptr; }
 
-    bool operator!=(std::nullptr_t) const
-    {
-        return ptr != nullptr;
-    }
+  bool operator!=(std::nullptr_t) const { return ptr != nullptr; }
 };
 
 namespace NativeRdb {
 __attribute__((visibility("default"))) int gettid();
 }
-}
+} // namespace OHOS
 
-#endif //DISTRIBUTEDDATAMGR_RELATIONAL_STORE_MOCK_H
+#endif // DISTRIBUTEDDATAMGR_RELATIONAL_STORE_MOCK_H

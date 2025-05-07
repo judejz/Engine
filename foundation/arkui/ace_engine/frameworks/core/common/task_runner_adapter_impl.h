@@ -26,15 +26,16 @@ class TaskRunnerAdapterImpl final : public TaskRunnerAdapter {
     DECLARE_ACE_TYPE(TaskRunnerAdapterImpl, TaskRunnerAdapter);
 
 public:
-    TaskRunnerAdapterImpl():TaskRunnerAdapter() {};
+    TaskRunnerAdapterImpl() : TaskRunnerAdapter() {};
     ~TaskRunnerAdapterImpl() = default;
-    void PostTask(std::function<void()> task, const std::string& name, PriorityType priorityType = PriorityType::LOW) override;
+    void PostTask(
+        std::function<void()> task, const std::string& name, PriorityType priorityType = PriorityType::LOW) override;
     void PostTaskForTime(std::function<void()> task, uint32_t targetTime, const std::string& caller) override;
-    void PostDelayedTask(
-        std::function<void()> task, uint32_t delay, const std::string& name, PriorityType priorityType = PriorityType::LOW) override;
+    void PostDelayedTask(std::function<void()> task, uint32_t delay, const std::string& name,
+        PriorityType priorityType = PriorityType::LOW) override;
     bool RunsTasksOnCurrentThread() override;
     void Initialize(bool useCurrentEventRunner = false, const std::string& name = "") override;
-    void RemoveTask(const std::string &name) override;
+    void RemoveTask(const std::string& name) override;
 
 private:
     static AppExecFwk::EventQueue::Priority ConvertPriority(PriorityType priorityType);

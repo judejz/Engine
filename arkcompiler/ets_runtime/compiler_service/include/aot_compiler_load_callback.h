@@ -22,11 +22,13 @@
 namespace OHOS::ArkCompiler {
 class AotCompilerLoadCallback : public SystemAbilityLoadCallbackStub {
 public:
-    AotCompilerLoadCallback() = default;
-    virtual ~AotCompilerLoadCallback() = default;
+  AotCompilerLoadCallback() = default;
+  virtual ~AotCompilerLoadCallback() = default;
 
-    void OnLoadSystemAbilitySuccess(int32_t systemAbilityId, const sptr<IRemoteObject> &remoteObject) override;
-    void OnLoadSystemAbilityFail(int32_t systemAbilityId) override;
+  void
+  OnLoadSystemAbilitySuccess(int32_t systemAbilityId,
+                             const sptr<IRemoteObject> &remoteObject) override;
+  void OnLoadSystemAbilityFail(int32_t systemAbilityId) override;
 };
 } // namespace OHOS::ArkCompiler
 #endif // OHOS_ARKCOMPILER_AOTCOMPILER_CALLBACK_H

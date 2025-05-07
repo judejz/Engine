@@ -37,10 +37,8 @@ static const LinearMapNode<void (*)(const std::string&, SvgFeCommonAttribute&)> 
                 attr.colorInterpolationType = COLOR_INTERPOLATION_TYPE_TABLE[inIndex].value;
             }
         } },
-    { DOM_SVG_HEIGHT,
-        [](const std::string& val, SvgFeCommonAttribute& attr) {
-            attr.height = SvgAttributesParser::ParseDimension(val);
-        } },
+    { DOM_SVG_HEIGHT, [](const std::string& val,
+                          SvgFeCommonAttribute& attr) { attr.height = SvgAttributesParser::ParseDimension(val); } },
     { DOM_SVG_FE_IN,
         [](const std::string& val, SvgFeCommonAttribute& attr) {
             static const LinearMapNode<SvgFeInType> IN_TABLE[] = {
@@ -58,22 +56,13 @@ static const LinearMapNode<void (*)(const std::string&, SvgFeCommonAttribute&)> 
                 attr.in.id = val;
             }
         } },
-    { DOM_SVG_FE_RESULT,
-        [](const std::string& val, SvgFeCommonAttribute& attr) {
-            attr.result = val;
-        } },
-    { DOM_SVG_WIDTH,
-        [](const std::string& val, SvgFeCommonAttribute& attr) {
-            attr.width = SvgAttributesParser::ParseDimension(val);
-        } },
+    { DOM_SVG_FE_RESULT, [](const std::string& val, SvgFeCommonAttribute& attr) { attr.result = val; } },
+    { DOM_SVG_WIDTH, [](const std::string& val,
+                         SvgFeCommonAttribute& attr) { attr.width = SvgAttributesParser::ParseDimension(val); } },
     { DOM_SVG_X,
-        [](const std::string& val, SvgFeCommonAttribute& attr) {
-            attr.x = SvgAttributesParser::ParseDimension(val);
-        } },
+        [](const std::string& val, SvgFeCommonAttribute& attr) { attr.x = SvgAttributesParser::ParseDimension(val); } },
     { DOM_SVG_Y,
-        [](const std::string& val, SvgFeCommonAttribute& attr) {
-            attr.y = SvgAttributesParser::ParseDimension(val);
-        } },
+        [](const std::string& val, SvgFeCommonAttribute& attr) { attr.y = SvgAttributesParser::ParseDimension(val); } },
 };
 }
 
@@ -102,8 +91,7 @@ SvgFe::SvgFe() : SvgNode()
 }
 
 void SvgFe::GetImageFilter(std::shared_ptr<RSImageFilter>& imageFilter, SvgColorInterpolationType& currentColor,
-    std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash,
-    const Rect& effectFilterArea)
+    std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash, const Rect& effectFilterArea)
 {
     SvgColorInterpolationType srcColor = currentColor;
     OnInitStyle();

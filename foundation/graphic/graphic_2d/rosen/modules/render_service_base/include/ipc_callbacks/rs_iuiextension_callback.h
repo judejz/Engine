@@ -29,7 +29,7 @@ public:
     virtual ~RSIUIExtensionCallback() noexcept = default;
     virtual void OnUIExtension(std::shared_ptr<RSUIExtensionData> data, uint64_t userId) = 0;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

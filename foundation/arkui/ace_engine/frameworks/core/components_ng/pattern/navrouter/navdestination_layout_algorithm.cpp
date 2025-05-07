@@ -15,10 +15,10 @@
 
 #include "core/components_ng/pattern/navrouter/navdestination_layout_algorithm.h"
 
+#include "core/components_ng/pattern/navigation/navigation_declaration.h"
 #include "core/components_ng/pattern/navigation/navigation_layout_algorithm.h"
 #include "core/components_ng/pattern/navigation/title_bar_node.h"
 #include "core/components_ng/pattern/navigation/title_bar_pattern.h"
-#include "core/components_ng/pattern/navigation/navigation_declaration.h"
 #include "core/components_ng/pattern/navrouter/navdestination_layout_property.h"
 #include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
 
@@ -50,7 +50,7 @@ bool CheckTopEdgeOverlap(const RefPtr<NavDestinationLayoutProperty>& navDestinat
     auto frame = NavDesGeometryNode->GetFrameRect() + parentGlobalOffset;
 
     if ((opts.edges & SAFE_AREA_EDGE_TOP) && (opts.type & SAFE_AREA_TYPE_SYSTEM)) {
-        SafeAreaExpandOpts opts = {.type = SAFE_AREA_TYPE_SYSTEM, .edges = SAFE_AREA_EDGE_TOP};
+        SafeAreaExpandOpts opts = { .type = SAFE_AREA_TYPE_SYSTEM, .edges = SAFE_AREA_EDGE_TOP };
         auto safeAreaPos = safeAreaManager->GetCombinedSafeArea(opts);
 
         auto titleBarNode = AceType::DynamicCast<TitleBarNode>(hostNode->GetTitleBarNode());
@@ -93,7 +93,7 @@ bool CheckBottomEdgeOverlap(const RefPtr<NavDestinationLayoutProperty>& navDesti
     auto frame = NavBarGeometryNode->GetFrameRect() + parentGlobalOffset;
 
     if ((opts.edges & SAFE_AREA_EDGE_BOTTOM) && (opts.type & SAFE_AREA_TYPE_SYSTEM)) {
-        SafeAreaExpandOpts opts = {.type = SAFE_AREA_TYPE_SYSTEM, .edges = SAFE_AREA_EDGE_BOTTOM};
+        SafeAreaExpandOpts opts = { .type = SAFE_AREA_TYPE_SYSTEM, .edges = SAFE_AREA_EDGE_BOTTOM };
         auto safeAreaPos = safeAreaManager->GetCombinedSafeArea(opts);
         if (safeAreaPos.bottom_.IsOverlapped(frame.Bottom())) {
             return true;
@@ -102,13 +102,12 @@ bool CheckBottomEdgeOverlap(const RefPtr<NavDestinationLayoutProperty>& navDesti
     return false;
 }
 
-NavSafeArea CheckIgnoreLayoutSafeArea(LayoutWrapper* layoutWrapper,
-    const RefPtr<NavDestinationGroupNode>& hostNode,
+NavSafeArea CheckIgnoreLayoutSafeArea(LayoutWrapper* layoutWrapper, const RefPtr<NavDestinationGroupNode>& hostNode,
     const RefPtr<NavDestinationLayoutProperty>& navDestinationLayoutProperty)
 {
     NavSafeArea safeArea;
-    auto opts = navDestinationLayoutProperty->GetIgnoreLayoutSafeAreaValue({.type = SAFE_AREA_TYPE_NONE,
-        .edges = SAFE_AREA_TYPE_NONE});
+    auto opts = navDestinationLayoutProperty->GetIgnoreLayoutSafeAreaValue(
+        { .type = SAFE_AREA_TYPE_NONE, .edges = SAFE_AREA_TYPE_NONE });
 
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_RETURN(pipeline, safeArea);
@@ -119,9 +118,9 @@ NavSafeArea CheckIgnoreLayoutSafeArea(LayoutWrapper* layoutWrapper,
     bool edgeBottomOverLayCondition = CheckBottomEdgeOverlap(navDestinationLayoutProperty, hostNode, opts);
 
     if (edgeTopOverLayCondition) {
-        auto contentNode =  AceType::DynamicCast<FrameNode>(hostNode->GetContentNode());
+        auto contentNode = AceType::DynamicCast<FrameNode>(hostNode->GetContentNode());
         CHECK_NULL_RETURN(contentNode, safeArea);
-        SafeAreaExpandOpts opts = {.type = SAFE_AREA_TYPE_SYSTEM, .edges = SAFE_AREA_EDGE_NONE};
+        SafeAreaExpandOpts opts = { .type = SAFE_AREA_TYPE_SYSTEM, .edges = SAFE_AREA_EDGE_NONE };
         contentNode->GetLayoutProperty()->UpdateSafeAreaExpandOpts(opts);
         safeArea.top = static_cast<float>(inset.top_.Length());
     }
@@ -187,7 +186,7 @@ float MeasureContentChild(LayoutWrapper* layoutWrapper, const RefPtr<NavDestinat
     } else {
         constraint.selfIdealSize = OptionalSizeF(size.Width(), contentHeight);
     }
-    auto currentHeight = constraint.selfIdealSize.Height().value() ;
+    auto currentHeight = constraint.selfIdealSize.Height().value();
     auto safeArea = CheckIgnoreLayoutSafeArea(layoutWrapper, hostNode, navDestinationLayoutProperty);
     constraint.selfIdealSize.SetHeight(currentHeight + safeArea.top + safeArea.bottom);
     contentWrapper->Measure(constraint);
@@ -239,8 +238,8 @@ void LayoutContent(LayoutWrapper* layoutWrapper, const RefPtr<NavDestinationGrou
 
     auto safeArea = CheckIgnoreLayoutSafeArea(layoutWrapper, hostNode, navDestinationLayoutProperty);
     auto offsetY = contentOffset.GetY();
-    auto opts = navDestinationLayoutProperty->GetIgnoreLayoutSafeAreaValue({.type = SAFE_AREA_TYPE_NONE,
-        .edges = SAFE_AREA_TYPE_NONE});
+    auto opts = navDestinationLayoutProperty->GetIgnoreLayoutSafeAreaValue(
+        { .type = SAFE_AREA_TYPE_NONE, .edges = SAFE_AREA_TYPE_NONE });
     if ((opts.edges & SAFE_AREA_EDGE_TOP) && NearEqual(offsetY, 0.0f)) {
         offsetY -= safeArea.top;
         contentOffset.SetY(offsetY);
@@ -250,8 +249,7 @@ void LayoutContent(LayoutWrapper* layoutWrapper, const RefPtr<NavDestinationGrou
     contentWrapper->Layout();
 }
 
-void MeasureSheet(const RefPtr<NavDestinationGroupNode>& hostNode,
-    const LayoutConstraintF& constraint)
+void MeasureSheet(const RefPtr<NavDestinationGroupNode>& hostNode, const LayoutConstraintF& constraint)
 {
     auto children = hostNode->GetAllChildrenWithBuild();
     const auto& sheetWrapper = children.back();
@@ -318,7 +316,7 @@ void NavDestinationLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     float titleBarHeight = MeasureTitleBar(layoutWrapper, hostNode, navDestinationLayoutProperty, size);
     auto resetTitleBarHeight = TransferTitleBarHeight(hostNode, titleBarHeight);
     float contentChildHeight =
-            MeasureContentChild(layoutWrapper, hostNode, navDestinationLayoutProperty, size, resetTitleBarHeight);
+        MeasureContentChild(layoutWrapper, hostNode, navDestinationLayoutProperty, size, resetTitleBarHeight);
 
     size.SetHeight(resetTitleBarHeight + contentChildHeight);
     if (NearZero(resetTitleBarHeight + contentChildHeight)) {
@@ -342,8 +340,8 @@ void NavDestinationLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
         AceType::DynamicCast<NavDestinationLayoutProperty>(layoutWrapper->GetLayoutProperty());
     CHECK_NULL_VOID(navDestinationLayoutProperty);
 
-    auto expandOpts = navDestinationLayoutProperty->GetIgnoreLayoutSafeAreaValue({.type = SAFE_AREA_TYPE_NONE,
-        .edges = SAFE_AREA_TYPE_NONE});
+    auto expandOpts = navDestinationLayoutProperty->GetIgnoreLayoutSafeAreaValue(
+        { .type = SAFE_AREA_TYPE_NONE, .edges = SAFE_AREA_TYPE_NONE });
     bool edgeTopOverLayCondition = CheckTopEdgeOverlap(navDestinationLayoutProperty, hostNode, expandOpts);
     bool edgeBottomOverLayCondition = CheckBottomEdgeOverlap(navDestinationLayoutProperty, hostNode, expandOpts);
     if (edgeTopOverLayCondition || edgeBottomOverLayCondition) {
@@ -358,8 +356,7 @@ void NavDestinationLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     if (opts) {
         auto geometryNode = hostNode->GetGeometryNode();
         CHECK_NULL_VOID(geometryNode);
-        TAG_LOGD(AceLogTag::ACE_NAVIGATION,
-            "Navdestination id is %d{public}, frameRect is %{public}s",
+        TAG_LOGD(AceLogTag::ACE_NAVIGATION, "Navdestination id is %d{public}, frameRect is %{public}s",
             hostNode->GetId(), geometryNode->GetFrameRect().ToString().c_str());
     }
     LayoutSheet(hostNode);

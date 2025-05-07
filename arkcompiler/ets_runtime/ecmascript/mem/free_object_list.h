@@ -25,116 +25,97 @@
 
 namespace panda::ecmascript {
 class JitFort;
-template <typename T>
-class FreeObjectList {
+template <typename T> class FreeObjectList {
 public:
-    FreeObjectList();
-    FreeObjectList(JitFort *fort);
-    ~FreeObjectList();
+  FreeObjectList();
+  FreeObjectList(JitFort *fort);
+  ~FreeObjectList();
 
-    T *Allocate(size_t size);
+  T *Allocate(size_t size);
 
-    T *LookupSuitableFreeObject(size_t size);
+  T *LookupSuitableFreeObject(size_t size);
 
-    void Free(uintptr_t start, size_t size, bool isAdd = true);
+  void Free(uintptr_t start, size_t size, bool isAdd = true);
 
-    void Rebuild();
+  void Rebuild();
 
-    bool MatchFreeObjectInSet(FreeObjectSet<T> *set, size_t size);
+  bool MatchFreeObjectInSet(FreeObjectSet<T> *set, size_t size);
 
-    bool AddSet(FreeObjectSet<T> *set);
+  bool AddSet(FreeObjectSet<T> *set);
 
-    void RemoveSet(FreeObjectSet<T> *set);
-    void Merge(FreeObjectList *list);
+  void RemoveSet(FreeObjectSet<T> *set);
+  void Merge(FreeObjectList *list);
 
-    template<class Callback>
-    void EnumerateSets(const Callback &cb) const;
+  template <class Callback> void EnumerateSets(const Callback &cb) const;
 
-    template<class Callback>
-    void EnumerateSets(SetType type, const Callback &cb) const;
+  template <class Callback>
+  void EnumerateSets(SetType type, const Callback &cb) const;
 
-    template<class Callback>
-    void EnumerateTopAndLastSets(const Callback &cb) const;
+  template <class Callback>
+  void EnumerateTopAndLastSets(const Callback &cb) const;
 
-    NO_COPY_SEMANTIC(FreeObjectList);
-    NO_MOVE_SEMANTIC(FreeObjectList);
+  NO_COPY_SEMANTIC(FreeObjectList);
+  NO_MOVE_SEMANTIC(FreeObjectList);
 
-    size_t GetFreeObjectSize() const
-    {
-        return available_;
-    }
-    size_t GetWastedSize() const
-    {
-        return wasted_;
-    }
-    void DecreaseWastedSize(size_t size)
-    {
-        wasted_ -= size;
-    }
-    void IncreaseWastedSize(size_t size)
-    {
-        wasted_ += size;
-    }
+  size_t GetFreeObjectSize() const { return available_; }
+  size_t GetWastedSize() const { return wasted_; }
+  void DecreaseWastedSize(size_t size) { wasted_ -= size; }
+  void IncreaseWastedSize(size_t size) { wasted_ += size; }
 
-    static int NumberOfSets()
-    {
-        return NUMBER_OF_SETS;
-    }
+  static int NumberOfSets() { return NUMBER_OF_SETS; }
 
 private:
-    static constexpr int NUMBER_OF_SETS = 39;
-    static constexpr size_t MIN_SIZE = 16;
-    static constexpr size_t SMALL_SET_MAX_SIZE = 256;
-    static constexpr size_t LARGE_SET_MAX_SIZE = 65536;
-    static constexpr size_t HUGE_SET_MAX_SIZE = 255_KB;
-    static constexpr int SMALL_SET_MAX_INDEX = 29;
-    static constexpr int NUMBER_OF_LAST_LARGE = NUMBER_OF_SETS - 2;
-    static constexpr int NUMBER_OF_LAST_HUGE = NUMBER_OF_SETS - 1;
-    static constexpr size_t INTERVAL_OFFSET = 3;
-    static constexpr size_t LOG2_OFFSET = 21;
-    static constexpr size_t MAX_BIT_OF_SIZET = sizeof(size_t) << INTERVAL_OFFSET;
-    const int smallSetOffsetIndex = 2;
+  static constexpr int NUMBER_OF_SETS = 39;
+  static constexpr size_t MIN_SIZE = 16;
+  static constexpr size_t SMALL_SET_MAX_SIZE = 256;
+  static constexpr size_t LARGE_SET_MAX_SIZE = 65536;
+  static constexpr size_t HUGE_SET_MAX_SIZE = 255_KB;
+  static constexpr int SMALL_SET_MAX_INDEX = 29;
+  static constexpr int NUMBER_OF_LAST_LARGE = NUMBER_OF_SETS - 2;
+  static constexpr int NUMBER_OF_LAST_HUGE = NUMBER_OF_SETS - 1;
+  static constexpr size_t INTERVAL_OFFSET = 3;
+  static constexpr size_t LOG2_OFFSET = 21;
+  static constexpr size_t MAX_BIT_OF_SIZET = sizeof(size_t) << INTERVAL_OFFSET;
+  const int smallSetOffsetIndex = 2;
 
-    inline SetType SelectSetType(size_t size) const
-    {
-        if (size < SMALL_SET_MAX_SIZE) {
-            if (UNLIKELY(size < MIN_SIZE)) {
-                return FreeObjectSet<T>::INVALID_SET_TYPE;
-            }
-            return (size >> INTERVAL_OFFSET) - smallSetOffsetIndex;
-        }
-        if (size < LARGE_SET_MAX_SIZE) {
+  inline SetType SelectSetType(size_t size) const {
+    if (size < SMALL_SET_MAX_SIZE) {
+      if (UNLIKELY(size < MIN_SIZE)) {
+        return FreeObjectSet<T>::INVALID_SET_TYPE;
+      }
+      return (size >> INTERVAL_OFFSET) - smallSetOffsetIndex;
+    }
+    if (size < LARGE_SET_MAX_SIZE) {
 #ifdef PANDA_TARGET_64
-            return MAX_BIT_OF_SIZET - __builtin_clzll(size) + LOG2_OFFSET;
+      return MAX_BIT_OF_SIZET - __builtin_clzll(size) + LOG2_OFFSET;
 #else
-            return MAX_BIT_OF_SIZET - __builtin_clzl(size) + LOG2_OFFSET;
+      return MAX_BIT_OF_SIZET - __builtin_clzl(size) + LOG2_OFFSET;
 #endif
-        }
-        if (size >= HUGE_SET_MAX_SIZE) {
-            return NUMBER_OF_LAST_HUGE;
-        }
-
-        return NUMBER_OF_LAST_LARGE;
     }
-    inline void SetNoneEmptyBit(SetType type)
-    {
-        noneEmptySetBitMap_ |= 1ULL << static_cast<uint32_t>(type);
-    }
-    inline void ClearNoneEmptyBit(SetType type)
-    {
-        noneEmptySetBitMap_ &= ~(1ULL << static_cast<uint32_t>(type));
-    }
-    inline size_t CalcNextNoneEmptyIndex(SetType start)
-    {
-        return __builtin_ffsll(noneEmptySetBitMap_ >> static_cast<uint32_t>(start)) + start - 1;
+    if (size >= HUGE_SET_MAX_SIZE) {
+      return NUMBER_OF_LAST_HUGE;
     }
 
-    size_t available_ = 0;
-    size_t wasted_ = 0;
-    uint64_t noneEmptySetBitMap_ = 0;
-    Span<FreeObjectSet<T> *> sets_ {};
-    Span<FreeObjectSet<T> *> lastSets_ {};
-    JitFort *jitFort_ {nullptr};
+    return NUMBER_OF_LAST_LARGE;
+  }
+  inline void SetNoneEmptyBit(SetType type) {
+    noneEmptySetBitMap_ |= 1ULL << static_cast<uint32_t>(type);
+  }
+  inline void ClearNoneEmptyBit(SetType type) {
+    noneEmptySetBitMap_ &= ~(1ULL << static_cast<uint32_t>(type));
+  }
+  inline size_t CalcNextNoneEmptyIndex(SetType start) {
+    return __builtin_ffsll(noneEmptySetBitMap_ >>
+                           static_cast<uint32_t>(start)) +
+           start - 1;
+  }
+
+  size_t available_ = 0;
+  size_t wasted_ = 0;
+  uint64_t noneEmptySetBitMap_ = 0;
+  Span<FreeObjectSet<T> *> sets_{};
+  Span<FreeObjectSet<T> *> lastSets_{};
+  JitFort *jitFort_{nullptr};
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_MEM_FREE_OBJECT_LIST_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_MEM_FREE_OBJECT_LIST_H

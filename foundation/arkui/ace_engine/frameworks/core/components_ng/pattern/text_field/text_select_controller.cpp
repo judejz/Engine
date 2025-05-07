@@ -103,8 +103,8 @@ void TextSelectController::FitCaretMetricsToTouchPoint(CaretMetricsF& caretMetri
     auto index = ConvertTouchOffsetToPosition(touchOffset);
     // adust Y to align in one line center.
     AdjustCursorPosition(index, touchOffset);
-    CalcCaretMetricsByPositionNearTouchOffset(index, caretMetrics,
-        OffsetF(static_cast<float>(touchOffset.GetX()), static_cast<float>(touchOffset.GetY())));
+    CalcCaretMetricsByPositionNearTouchOffset(
+        index, caretMetrics, OffsetF(static_cast<float>(touchOffset.GetX()), static_cast<float>(touchOffset.GetY())));
 
     // ajust X to support display caret at anywhere
     caretMetrics.offset.SetX(touchOffset.GetX());
@@ -250,7 +250,7 @@ void TextSelectController::UpdateSelectPragraphByOffset(const Offset& localOffse
 
 std::pair<int32_t, int32_t> TextSelectController::GetSelectRangeByOffset(const Offset& localOffset)
 {
-    std::pair<int32_t, int32_t> err (-1, -1);
+    std::pair<int32_t, int32_t> err(-1, -1);
     CHECK_NULL_RETURN(paragraph_ && !contentController_->IsEmpty(), err);
     int32_t start = 0;
     int32_t end = 0;
@@ -309,10 +309,10 @@ std::pair<int32_t, int32_t> TextSelectController::GetSelectParagraphByOffset(con
         TAG_LOGD(AceLogTag::ACE_TEXT,
             "current word position = %{public}d, select position {start:%{public}d, end:%{public}d}", pos, start, end);
     }
-    return {start, end};
+    return { start, end };
 }
 
-void TextSelectController::GetSubParagraphByOffset(int32_t pos, int32_t &start, int32_t &end)
+void TextSelectController::GetSubParagraphByOffset(int32_t pos, int32_t& start, int32_t& end)
 {
     auto data = contentController_->GetWideText();
     bool leftContinue = true;
@@ -336,7 +336,7 @@ void TextSelectController::GetSubParagraphByOffset(int32_t pos, int32_t &start, 
                 rightContinue = false;
             }
         }
-        offset ++;
+        offset++;
     }
 }
 
@@ -461,7 +461,7 @@ void TextSelectController::AdjustHandleAtEdge(RectF& handleRect) const
     if (handleRect.GetX() < contentRect_.GetX()) {
         handleRect.SetOffset(OffsetF(contentRect_.GetX(), handleRect.GetY()));
     }
- 
+
     auto textRectRightBoundary = contentRect_.GetX() + contentRect_.Width();
     if (GreatNotEqual(handleRect.GetX() + handleRect.Width(), textRectRightBoundary) &&
         GreatNotEqual(contentRect_.Width(), 0.0) && !textFiled->GetTextValue().empty()) {
@@ -646,7 +646,7 @@ void TextSelectController::UpdateSecondHandleInfoByMouseOffset(const Offset& loc
     auto index = ConvertTouchOffsetToPosition(localOffset);
     if (localOffset.GetX() > contentRect_.GetX() + contentRect_.Width() && paragraph_) {
         float boundaryAdjustment = paragraph_->GetCharacterWidth(caretInfo_.index);
-        index = ConvertTouchOffsetToPosition({localOffset.GetX() + boundaryAdjustment, localOffset.GetY()});
+        index = ConvertTouchOffsetToPosition({ localOffset.GetX() + boundaryAdjustment, localOffset.GetY() });
     }
     MoveSecondHandleToContentRect(index);
     caretInfo_.index = index;
@@ -685,8 +685,8 @@ void TextSelectController::FireSelectEvent()
     auto eventHub = textFiled->GetEventHub<TextFieldEventHub>();
     CHECK_NULL_VOID(eventHub);
 
-    if (needReport && textFiled->IsModifyDone() && (textFiled->HasFocus()
-        || (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)))) {
+    if (needReport && textFiled->IsModifyDone() &&
+        (textFiled->HasFocus() || (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)))) {
         UpdateFirstIndex(firstHandleInfo_.index);
         UpdateSecondIndex(secondHandleInfo_.index);
         onAccessibilityCallback_();

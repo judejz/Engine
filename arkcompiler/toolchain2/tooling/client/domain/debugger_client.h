@@ -25,49 +25,50 @@ using PtJson = panda::ecmascript::tooling::PtJson;
 using Result = panda::ecmascript::tooling::Result;
 namespace OHOS::ArkCompiler::Toolchain {
 struct BreakPointInfo {
-    int lineNumber;
-    int columnNumber;
-    std::string url;
+  int lineNumber;
+  int columnNumber;
+  std::string url;
 };
 class DebuggerClient final {
 public:
-    DebuggerClient(int32_t sessionId) : sessionId_(sessionId) {}
-    ~DebuggerClient() = default;
+  DebuggerClient(int32_t sessionId) : sessionId_(sessionId) {}
+  ~DebuggerClient() = default;
 
-    bool DispatcherCmd(const std::string &cmd);
-    int BreakCommand();
-    int BacktrackCommand();
-    int DeleteCommand();
-    int DisableCommand();
-    int DisplayCommand();
-    int EnableCommand();
-    int FinishCommand();
-    int FrameCommand();
-    int IgnoreCommand();
-    int InfobreakpointsCommand();
-    int InfosourceCommand();
-    int JumpCommand();
-    int NextCommand();
-    int ListCommand();
-    int PtypeCommand();
-    int RunCommand();
-    int SetvarCommand();
-    int StepCommand();
-    int UndisplayCommand();
-    int WatchCommand();
-    int ResumeCommand();
-    int StepIntoCommand();
-    int StepOutCommand();
-    int StepOverCommand();
+  bool DispatcherCmd(const std::string &cmd);
+  int BreakCommand();
+  int BacktrackCommand();
+  int DeleteCommand();
+  int DisableCommand();
+  int DisplayCommand();
+  int EnableCommand();
+  int FinishCommand();
+  int FrameCommand();
+  int IgnoreCommand();
+  int InfobreakpointsCommand();
+  int InfosourceCommand();
+  int JumpCommand();
+  int NextCommand();
+  int ListCommand();
+  int PtypeCommand();
+  int RunCommand();
+  int SetvarCommand();
+  int StepCommand();
+  int UndisplayCommand();
+  int WatchCommand();
+  int ResumeCommand();
+  int StepIntoCommand();
+  int StepOutCommand();
+  int StepOverCommand();
 
-    void AddBreakPointInfo(const std::string& url, const int& lineNumber, const int& columnNumber = 0);
-    void RecvReply(std::unique_ptr<PtJson> json);
-    void PausedReply(const std::unique_ptr<PtJson> json);
-    void handleResponse(std::unique_ptr<PtJson> json);
+  void AddBreakPointInfo(const std::string &url, const int &lineNumber,
+                         const int &columnNumber = 0);
+  void RecvReply(std::unique_ptr<PtJson> json);
+  void PausedReply(const std::unique_ptr<PtJson> json);
+  void handleResponse(std::unique_ptr<PtJson> json);
 
 private:
-    std::vector<BreakPointInfo> breakPointInfoList_ {};
-    int32_t sessionId_;
+  std::vector<BreakPointInfo> breakPointInfoList_{};
+  int32_t sessionId_;
 };
-} // OHOS::ArkCompiler::Toolchain
+} // namespace OHOS::ArkCompiler::Toolchain
 #endif

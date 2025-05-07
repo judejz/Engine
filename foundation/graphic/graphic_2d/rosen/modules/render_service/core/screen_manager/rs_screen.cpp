@@ -18,10 +18,11 @@
 #include <algorithm>
 #include <cinttypes>
 
-#include "platform/common/rs_log.h"
+#include "hisysevent.h"
 #include "rs_trace.h"
 #include "string_utils.h"
-#include "hisysevent.h"
+
+#include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -29,88 +30,76 @@ using namespace HiviewDFX;
 
 namespace impl {
 std::map<GraphicColorGamut, GraphicCM_ColorSpaceType> RSScreen::RS_TO_COMMON_COLOR_SPACE_TYPE_MAP {
-    {GRAPHIC_COLOR_GAMUT_STANDARD_BT601, GRAPHIC_CM_BT601_EBU_FULL},
-    {GRAPHIC_COLOR_GAMUT_STANDARD_BT709, GRAPHIC_CM_BT709_FULL},
-    {GRAPHIC_COLOR_GAMUT_SRGB, GRAPHIC_CM_SRGB_FULL},
-    {GRAPHIC_COLOR_GAMUT_ADOBE_RGB, GRAPHIC_CM_ADOBERGB_FULL},
-    {GRAPHIC_COLOR_GAMUT_DISPLAY_P3, GRAPHIC_CM_P3_FULL},
-    {GRAPHIC_COLOR_GAMUT_BT2020, GRAPHIC_CM_DISPLAY_BT2020_SRGB},
-    {GRAPHIC_COLOR_GAMUT_BT2100_PQ, GRAPHIC_CM_BT2020_PQ_FULL},
-    {GRAPHIC_COLOR_GAMUT_BT2100_HLG, GRAPHIC_CM_BT2020_HLG_FULL},
-    {GRAPHIC_COLOR_GAMUT_DISPLAY_BT2020, GRAPHIC_CM_DISPLAY_BT2020_SRGB},
+    { GRAPHIC_COLOR_GAMUT_STANDARD_BT601, GRAPHIC_CM_BT601_EBU_FULL },
+    { GRAPHIC_COLOR_GAMUT_STANDARD_BT709, GRAPHIC_CM_BT709_FULL },
+    { GRAPHIC_COLOR_GAMUT_SRGB, GRAPHIC_CM_SRGB_FULL },
+    { GRAPHIC_COLOR_GAMUT_ADOBE_RGB, GRAPHIC_CM_ADOBERGB_FULL },
+    { GRAPHIC_COLOR_GAMUT_DISPLAY_P3, GRAPHIC_CM_P3_FULL },
+    { GRAPHIC_COLOR_GAMUT_BT2020, GRAPHIC_CM_DISPLAY_BT2020_SRGB },
+    { GRAPHIC_COLOR_GAMUT_BT2100_PQ, GRAPHIC_CM_BT2020_PQ_FULL },
+    { GRAPHIC_COLOR_GAMUT_BT2100_HLG, GRAPHIC_CM_BT2020_HLG_FULL },
+    { GRAPHIC_COLOR_GAMUT_DISPLAY_BT2020, GRAPHIC_CM_DISPLAY_BT2020_SRGB },
 };
 std::map<GraphicCM_ColorSpaceType, GraphicColorGamut> RSScreen::COMMON_COLOR_SPACE_TYPE_TO_RS_MAP {
-    {GRAPHIC_CM_BT601_EBU_FULL, GRAPHIC_COLOR_GAMUT_STANDARD_BT601},
-    {GRAPHIC_CM_BT709_FULL, GRAPHIC_COLOR_GAMUT_STANDARD_BT709},
-    {GRAPHIC_CM_SRGB_FULL, GRAPHIC_COLOR_GAMUT_SRGB},
-    {GRAPHIC_CM_ADOBERGB_FULL, GRAPHIC_COLOR_GAMUT_ADOBE_RGB},
-    {GRAPHIC_CM_P3_FULL, GRAPHIC_COLOR_GAMUT_DISPLAY_P3},
-    {GRAPHIC_CM_DISPLAY_BT2020_SRGB, GRAPHIC_COLOR_GAMUT_BT2020},
-    {GRAPHIC_CM_BT2020_PQ_FULL, GRAPHIC_COLOR_GAMUT_BT2100_PQ},
-    {GRAPHIC_CM_BT2020_HLG_FULL, GRAPHIC_COLOR_GAMUT_BT2100_HLG},
-    {GRAPHIC_CM_DISPLAY_BT2020_SRGB, GRAPHIC_COLOR_GAMUT_DISPLAY_BT2020},
+    { GRAPHIC_CM_BT601_EBU_FULL, GRAPHIC_COLOR_GAMUT_STANDARD_BT601 },
+    { GRAPHIC_CM_BT709_FULL, GRAPHIC_COLOR_GAMUT_STANDARD_BT709 },
+    { GRAPHIC_CM_SRGB_FULL, GRAPHIC_COLOR_GAMUT_SRGB },
+    { GRAPHIC_CM_ADOBERGB_FULL, GRAPHIC_COLOR_GAMUT_ADOBE_RGB },
+    { GRAPHIC_CM_P3_FULL, GRAPHIC_COLOR_GAMUT_DISPLAY_P3 },
+    { GRAPHIC_CM_DISPLAY_BT2020_SRGB, GRAPHIC_COLOR_GAMUT_BT2020 },
+    { GRAPHIC_CM_BT2020_PQ_FULL, GRAPHIC_COLOR_GAMUT_BT2100_PQ },
+    { GRAPHIC_CM_BT2020_HLG_FULL, GRAPHIC_COLOR_GAMUT_BT2100_HLG },
+    { GRAPHIC_CM_DISPLAY_BT2020_SRGB, GRAPHIC_COLOR_GAMUT_DISPLAY_BT2020 },
 };
 std::map<GraphicHDRFormat, ScreenHDRFormat> RSScreen::HDI_HDR_FORMAT_TO_RS_MAP {
-    {GRAPHIC_NOT_SUPPORT_HDR, NOT_SUPPORT_HDR},
-    {GRAPHIC_DOLBY_VISION, NOT_SUPPORT_HDR},
-    {GRAPHIC_HDR10, VIDEO_HDR10},
-    {GRAPHIC_HLG, VIDEO_HLG},
-    {GRAPHIC_HDR10_PLUS, NOT_SUPPORT_HDR},
-    {GRAPHIC_HDR_VIVID, VIDEO_HDR_VIVID},
+    { GRAPHIC_NOT_SUPPORT_HDR, NOT_SUPPORT_HDR },
+    { GRAPHIC_DOLBY_VISION, NOT_SUPPORT_HDR },
+    { GRAPHIC_HDR10, VIDEO_HDR10 },
+    { GRAPHIC_HLG, VIDEO_HLG },
+    { GRAPHIC_HDR10_PLUS, NOT_SUPPORT_HDR },
+    { GRAPHIC_HDR_VIVID, VIDEO_HDR_VIVID },
 };
 std::map<ScreenHDRFormat, GraphicHDRFormat> RSScreen::RS_TO_HDI_HDR_FORMAT_MAP {
-    {NOT_SUPPORT_HDR, GRAPHIC_NOT_SUPPORT_HDR},
-    {VIDEO_HLG, GRAPHIC_HLG},
-    {VIDEO_HDR10, GRAPHIC_HDR10},
-    {VIDEO_HDR_VIVID, GRAPHIC_HDR_VIVID},
-    {IMAGE_HDR_VIVID_DUAL, GRAPHIC_HDR_VIVID},
-    {IMAGE_HDR_VIVID_SINGLE, GRAPHIC_HDR_VIVID},
-    {IMAGE_HDR_ISO_DUAL, GRAPHIC_NOT_SUPPORT_HDR},
-    {IMAGE_HDR_ISO_SINGLE, GRAPHIC_NOT_SUPPORT_HDR},
+    { NOT_SUPPORT_HDR, GRAPHIC_NOT_SUPPORT_HDR },
+    { VIDEO_HLG, GRAPHIC_HLG },
+    { VIDEO_HDR10, GRAPHIC_HDR10 },
+    { VIDEO_HDR_VIVID, GRAPHIC_HDR_VIVID },
+    { IMAGE_HDR_VIVID_DUAL, GRAPHIC_HDR_VIVID },
+    { IMAGE_HDR_VIVID_SINGLE, GRAPHIC_HDR_VIVID },
+    { IMAGE_HDR_ISO_DUAL, GRAPHIC_NOT_SUPPORT_HDR },
+    { IMAGE_HDR_ISO_SINGLE, GRAPHIC_NOT_SUPPORT_HDR },
 };
 
 constexpr int MAX_LUM = 1000;
 
-RSScreen::RSScreen(ScreenId id,
-    bool isVirtual,
-    std::shared_ptr<HdiOutput> output,
-    sptr<Surface> surface)
-    : id_(id),
-      isVirtual_(isVirtual),
-      hdiOutput_(std::move(output)),
-      producerSurface_(std::move(surface))
+RSScreen::RSScreen(ScreenId id, bool isVirtual, std::shared_ptr<HdiOutput> output, sptr<Surface> surface)
+    : id_(id), isVirtual_(isVirtual), hdiOutput_(std::move(output)), producerSurface_(std::move(surface))
 {
     if (!IsVirtual()) {
         hdrCapability_.formatCount = 0;
         name_ = "Screen_" + std::to_string(id_);
         PhysicalScreenInit();
-        RS_LOGD_IF(DEBUG_SCREEN, "RSSCreen init physical: {id: %{public}" PRIu64 ", w * h: [%{public}u * %{public}u],"
-            "screenType: %{public}u}", id_, width_, height_, screenType_);
+        RS_LOGD_IF(DEBUG_SCREEN,
+            "RSSCreen init physical: {id: %{public}" PRIu64 ", w * h: [%{public}u * %{public}u],"
+            "screenType: %{public}u}",
+            id_, width_, height_, screenType_);
     }
     capability_.props.clear();
 }
 
-RSScreen::RSScreen(const VirtualScreenConfigs &configs)
-    : id_(configs.id),
-      mirrorId_(configs.mirrorId),
-      name_(configs.name),
-      width_(configs.width),
-      height_(configs.height),
-      isVirtual_(true),
-      producerSurface_(configs.surface),
-      pixelFormat_(configs.pixelFormat),
-      screenType_(RSScreenType::VIRTUAL_TYPE_SCREEN),
-      whiteList_(configs.whiteList)
+RSScreen::RSScreen(const VirtualScreenConfigs& configs)
+    : id_(configs.id), mirrorId_(configs.mirrorId), name_(configs.name), width_(configs.width), height_(configs.height),
+      isVirtual_(true), producerSurface_(configs.surface), pixelFormat_(configs.pixelFormat),
+      screenType_(RSScreenType::VIRTUAL_TYPE_SCREEN), whiteList_(configs.whiteList)
 {
     VirtualScreenInit();
-    RS_LOGD_IF(DEBUG_SCREEN, "RSSCreen init virtual: {id: %{public}" PRIu64 ", mirrorId: %{public}" PRIu64 ", "
+    RS_LOGD_IF(DEBUG_SCREEN,
+        "RSSCreen init virtual: {id: %{public}" PRIu64 ", mirrorId: %{public}" PRIu64 ", "
         "w * h: [%{public}u * %{public}u], name: %{public}s, screenType: %{public}u}",
         id_, mirrorId_, width_, height_, name_.c_str(), screenType_);
 }
 
-RSScreen::~RSScreen() noexcept
-{
-}
+RSScreen::~RSScreen() noexcept {}
 
 void RSScreen::VirtualScreenInit() noexcept
 {
@@ -125,28 +114,26 @@ void RSScreen::PhysicalScreenInit() noexcept
 {
     hdiScreen_ = HdiScreen::CreateHdiScreen(ScreenPhysicalId(id_));
     if (hdiScreen_ == nullptr) {
-        RS_LOGE("RSScreen %{public}s: RSScreen(id %{public}" PRIu64 ") failed to CreateHdiScreens.",
-            __func__, id_);
+        RS_LOGE("RSScreen %{public}s: RSScreen(id %{public}" PRIu64 ") failed to CreateHdiScreens.", __func__, id_);
         return;
     }
 
     hdiScreen_->Init();
     if (hdiScreen_->GetScreenSupportedModes(supportedModes_) < 0) {
-        RS_LOGE("RSScreen %{public}s: RSScreen(id %{public}" PRIu64 ") failed to GetScreenSupportedModes.",
-            __func__, id_);
+        RS_LOGE(
+            "RSScreen %{public}s: RSScreen(id %{public}" PRIu64 ") failed to GetScreenSupportedModes.", __func__, id_);
     }
 
     if (hdiScreen_->GetHDRCapabilityInfos(hdrCapability_) < 0) {
-        RS_LOGE("RSScreen %{public}s: RSScreen(id %{public}" PRIu64 ") failed to GetHDRCapabilityInfos.",
-            __func__, id_);
+        RS_LOGE(
+            "RSScreen %{public}s: RSScreen(id %{public}" PRIu64 ") failed to GetHDRCapabilityInfos.", __func__, id_);
     }
     std::transform(hdrCapability_.formats.begin(), hdrCapability_.formats.end(),
-                   back_inserter(supportedPhysicalHDRFormats_),
-                   [](GraphicHDRFormat item) -> ScreenHDRFormat {return HDI_HDR_FORMAT_TO_RS_MAP[item];});
+        back_inserter(supportedPhysicalHDRFormats_),
+        [](GraphicHDRFormat item) -> ScreenHDRFormat { return HDI_HDR_FORMAT_TO_RS_MAP[item]; });
     auto status = GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_ON;
     if (hdiScreen_->SetScreenPowerStatus(status) < 0) {
-        RS_LOGE("RSScreen %{public}s: RSScreen(id %{public}" PRIu64 ") failed to SetScreenPowerStatus.",
-            __func__, id_);
+        RS_LOGE("RSScreen %{public}s: RSScreen(id %{public}" PRIu64 ") failed to SetScreenPowerStatus.", __func__, id_);
     }
     auto activeMode = GetActiveMode();
     if (activeMode) {
@@ -185,27 +172,26 @@ void RSScreen::PhysicalScreenInit() noexcept
 void RSScreen::ScreenCapabilityInit() noexcept
 {
     if (!hdiScreen_) {
-        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr",  __func__);
+        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr", __func__);
         return;
     }
     if (IsVirtual()) {
-        RS_LOGW("RSScreen %{public}s: this is virtual screen, use the default display capability.",  __func__);
+        RS_LOGW("RSScreen %{public}s: this is virtual screen, use the default display capability.", __func__);
         return;
     }
     int32_t ret = hdiScreen_->GetScreenCapability(capability_);
     if (ret != GRAPHIC_DISPLAY_SUCCESS) {
         RS_LOGW("RSScreen %{public}s: get display capability failed, ret is %{public}d, use the default"
-            " display capability.", __func__, ret);
-        capability_ = {
-            .name = "test1",
+                " display capability.",
+            __func__, ret);
+        capability_ = { .name = "test1",
             .type = GRAPHIC_DISP_INTF_HDMI,
             .phyWidth = 1921,
             .phyHeight = 1081,
             .supportLayers = 0,
             .virtualDispCount = 0,
             .supportWriteBack = true,
-            .propertyCount = 0
-        };
+            .propertyCount = 0 };
     }
 }
 
@@ -275,7 +261,7 @@ void RSScreen::SetActiveMode(uint32_t modeId)
         return;
     }
     if (!hdiScreen_) {
-        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr",  __func__);
+        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr", __func__);
         return;
     }
 
@@ -294,11 +280,10 @@ void RSScreen::SetActiveMode(uint32_t modeId)
         phyWidth_ = activeMode->width;
         phyHeight_ = activeMode->height;
         static GraphicDisplayModeInfo modeInfo;
-        if ((modeInfo.freshRate != activeMode->freshRate)
-            || modeInfo.width != activeMode->width || modeInfo.height != activeMode->height) {
-            HiSysEventWrite(HiSysEvent::Domain::GRAPHIC, "EPS_LCD_FREQ",
-                HiSysEvent::EventType::STATISTIC, "SOURCERATE", modeInfo.freshRate,
-                "TARGETRATE", activeMode->freshRate, "WIDTH", phyWidth_, "HEIGHT", phyHeight_);
+        if ((modeInfo.freshRate != activeMode->freshRate) || modeInfo.width != activeMode->width ||
+            modeInfo.height != activeMode->height) {
+            HiSysEventWrite(HiSysEvent::Domain::GRAPHIC, "EPS_LCD_FREQ", HiSysEvent::EventType::STATISTIC, "SOURCERATE",
+                modeInfo.freshRate, "TARGETRATE", activeMode->freshRate, "WIDTH", phyWidth_, "HEIGHT", phyHeight_);
             modeInfo = activeMode.value();
         }
     }
@@ -307,11 +292,10 @@ void RSScreen::SetActiveMode(uint32_t modeId)
 void RSScreen::SetRogResolution(uint32_t width, uint32_t height)
 {
     if (!hdiScreen_) {
-        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr",  __func__);
+        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr", __func__);
         return;
     }
-    if ((width == 0 || height == 0) ||
-        (width == width_ && height == height_) ||
+    if ((width == 0 || height == 0) || (width == width_ && height == height_) ||
         (width > phyWidth_ || height > phyHeight_)) {
         RS_LOGD("RSScreen:%{public}s: width: %{public}d, height: %{public}d.", __func__, width, height);
         return;
@@ -322,10 +306,9 @@ void RSScreen::SetRogResolution(uint32_t width, uint32_t height)
     width_ = width;
     height_ = height;
     RS_LOGI("RSScreen %{public}s: RSScreen(id %{public}" PRIu64 "), width: %{public}d,"
-        " height: %{public}d, phywidth: %{public}d, phyHeight: %{public}d.",
-	    __func__, id_, width_, height_, phyWidth_, phyHeight_);
+            " height: %{public}d, phywidth: %{public}d, phyHeight: %{public}d.",
+        __func__, id_, width_, height_, phyWidth_, phyHeight_);
 }
-
 
 void RSScreen::SetResolution(uint32_t width, uint32_t height)
 {
@@ -352,7 +335,7 @@ int32_t RSScreen::GetActiveModePosByModeId(int32_t modeId) const
 void RSScreen::SetPowerStatus(uint32_t powerStatus)
 {
     if (!hdiScreen_) {
-        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr",  __func__);
+        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr", __func__);
         return;
     }
     if (IsVirtual()) {
@@ -385,19 +368,17 @@ std::optional<GraphicDisplayModeInfo> RSScreen::GetActiveMode() const
     uint32_t modeId = 0;
 
     if (hdiScreen_ == nullptr) {
-        RS_LOGE("RSScreen %{public}s: RSScreen(id %{public}" PRIu64 ") hdiScreen is null.",
-            __func__, id_);
+        RS_LOGE("RSScreen %{public}s: RSScreen(id %{public}" PRIu64 ") hdiScreen is null.", __func__, id_);
         return {};
     }
 
     if (hdiScreen_->GetScreenMode(modeId) < 0) {
-        RS_LOGE("RSScreen %{public}s: RSScreen(id %{public}" PRIu64 ") GetScreenMode failed.",
-            __func__, id_);
+        RS_LOGE("RSScreen %{public}s: RSScreen(id %{public}" PRIu64 ") GetScreenMode failed.", __func__, id_);
         return {};
     }
 
     auto iter = std::find_if(supportedModes_.cbegin(), supportedModes_.cend(),
-        [modeId](const auto &mode) { return static_cast<uint32_t>(mode.id) == modeId; });
+        [modeId](const auto& mode) { return static_cast<uint32_t>(mode.id) == modeId; });
     if (iter == supportedModes_.cend()) {
         return {};
     }
@@ -423,7 +404,7 @@ uint32_t RSScreen::GetPowerStatus() const
     }
 
     if (!hdiScreen_) {
-        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr",  __func__);
+        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr", __func__);
         return INVALID_POWER_STATUS;
     }
     GraphicDispPowerStatus status;
@@ -466,14 +447,13 @@ void RSScreen::ModeInfoDump(std::string& dumpString)
 {
     decltype(supportedModes_.size()) modeIndex = 0;
     for (; modeIndex < supportedModes_.size(); ++modeIndex) {
-        AppendFormat(dumpString, "  supportedMode[%d]: %dx%d, refreshrate=%d\n",
-                     modeIndex, supportedModes_[modeIndex].width,
-                     supportedModes_[modeIndex].height, supportedModes_[modeIndex].freshRate);
+        AppendFormat(dumpString, "  supportedMode[%d]: %dx%d, refreshrate=%d\n", modeIndex,
+            supportedModes_[modeIndex].width, supportedModes_[modeIndex].height, supportedModes_[modeIndex].freshRate);
     }
     std::optional<GraphicDisplayModeInfo> activeMode = GetActiveMode();
     if (activeMode) {
-        AppendFormat(dumpString, "  activeMode: %dx%d, refreshrate=%d\n",
-            activeMode->width, activeMode->height, activeMode->freshRate);
+        AppendFormat(dumpString, "  activeMode: %dx%d, refreshrate=%d\n", activeMode->width, activeMode->height,
+            activeMode->freshRate);
     }
 }
 
@@ -505,10 +485,11 @@ void RSScreen::CapabilityTypeDump(GraphicInterfaceType capabilityType, std::stri
 
 void RSScreen::CapabilityDump(std::string& dumpString)
 {
-    AppendFormat(dumpString, "  capability: name=%s, phywidth=%d, phyheight=%d,"
-                 "supportlayers=%d, virtualDispCount=%d, propCount=%d, ",
-                 capability_.name.c_str(), capability_.phyWidth, capability_.phyHeight,
-                 capability_.supportLayers, capability_.virtualDispCount, capability_.propertyCount);
+    AppendFormat(dumpString,
+        "  capability: name=%s, phywidth=%d, phyheight=%d,"
+        "supportlayers=%d, virtualDispCount=%d, propCount=%d, ",
+        capability_.name.c_str(), capability_.phyWidth, capability_.phyHeight, capability_.supportLayers,
+        capability_.virtualDispCount, capability_.propertyCount);
     CapabilityTypeDump(capability_.type, dumpString);
     dumpString += "supportWriteBack=";
     dumpString += (capability_.supportWriteBack) ? "true" : "false";
@@ -520,9 +501,9 @@ void RSScreen::PropDump(std::string& dumpString)
 {
     decltype(capability_.propertyCount) propIndex = 0;
     for (; propIndex < capability_.propertyCount; ++propIndex) {
-        AppendFormat(dumpString, "prop[%u]: name=%s, propid=%d, value=%d\n",
-                     propIndex, capability_.props[propIndex].name.c_str(), capability_.props[propIndex].propId,
-                     capability_.props[propIndex].value);
+        AppendFormat(dumpString, "prop[%u]: name=%s, propid=%d, value=%d\n", propIndex,
+            capability_.props[propIndex].name.c_str(), capability_.props[propIndex].propId,
+            capability_.props[propIndex].value);
     }
 }
 
@@ -569,7 +550,6 @@ void RSScreen::PowerStatusDump(std::string& dumpString)
     }
 }
 
-
 void RSScreen::DisplayDump(int32_t screenIndex, std::string& dumpString)
 {
     dumpString += "-- ScreenInfo\n";
@@ -581,8 +561,8 @@ void RSScreen::DisplayDump(int32_t screenIndex, std::string& dumpString)
         dumpString += "mirrorId=";
         dumpString += (mirrorId_ == INVALID_SCREEN_ID) ? "INVALID_SCREEN_ID" : std::to_string(mirrorId_);
         dumpString += ", ";
-        AppendFormat(dumpString, ", render size: %dx%d, isvirtual=true, skipFrameInterval_:%d\n",
-            width_, height_, skipFrameInterval_);
+        AppendFormat(dumpString, ", render size: %dx%d, isvirtual=true, skipFrameInterval_:%d\n", width_, height_,
+            skipFrameInterval_);
     } else {
         dumpString += "screen[" + std::to_string(screenIndex) + "]: ";
         dumpString += "id=";
@@ -594,8 +574,8 @@ void RSScreen::DisplayDump(int32_t screenIndex, std::string& dumpString)
         dumpString += ", ";
         ScreenTypeDump(dumpString);
         AppendFormat(dumpString,
-            ", render size: %dx%d, physical screen resolution: %dx%d, isvirtual=false, skipFrameInterval_:%d\n",
-            width_, height_, phyWidth_, phyHeight_, skipFrameInterval_);
+            ", render size: %dx%d, physical screen resolution: %dx%d, isvirtual=false, skipFrameInterval_:%d\n", width_,
+            height_, phyWidth_, phyHeight_, skipFrameInterval_);
         dumpString += "\n";
         ModeInfoDump(dumpString);
         CapabilityDump(dumpString);
@@ -674,7 +654,7 @@ void RSScreen::ResizeVirtualScreen(uint32_t width, uint32_t height)
 void RSScreen::SetScreenBacklight(uint32_t level)
 {
     if (!hdiScreen_) {
-        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr",  __func__);
+        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr", __func__);
         return;
     }
     if (IsVirtual()) {
@@ -700,7 +680,7 @@ int32_t RSScreen::GetScreenBacklight() const
         return screenBacklightLevel_;
     }
     if (!hdiScreen_) {
-        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr",  __func__);
+        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr", __func__);
         return INVALID_BACKLIGHT_VALUE;
     }
     if (hdiScreen_->GetScreenBacklight(level) < 0) {
@@ -709,7 +689,7 @@ int32_t RSScreen::GetScreenBacklight() const
     return static_cast<int32_t>(level);
 }
 
-int32_t RSScreen::GetScreenSupportedColorGamuts(std::vector<ScreenColorGamut> &mode) const
+int32_t RSScreen::GetScreenSupportedColorGamuts(std::vector<ScreenColorGamut>& mode) const
 {
     mode.clear();
     if (IsVirtual()) {
@@ -723,7 +703,7 @@ int32_t RSScreen::GetScreenSupportedColorGamuts(std::vector<ScreenColorGamut> &m
     return StatusCode::SUCCESS;
 }
 
-int32_t RSScreen::GetScreenSupportedMetaDataKeys(std::vector<ScreenHDRMetadataKey> &keys) const
+int32_t RSScreen::GetScreenSupportedMetaDataKeys(std::vector<ScreenHDRMetadataKey>& keys) const
 {
     if (IsVirtual()) {
         RS_LOGW("RSScreen %{public}s: virtual screen not support GetScreenSupportedMetaDataKeys.", __func__);
@@ -748,7 +728,7 @@ int32_t RSScreen::GetScreenSupportedMetaDataKeys(std::vector<ScreenHDRMetadataKe
     return StatusCode::SUCCESS;
 }
 
-int32_t RSScreen::GetScreenColorGamut(ScreenColorGamut &mode) const
+int32_t RSScreen::GetScreenColorGamut(ScreenColorGamut& mode) const
 {
     if (IsVirtual()) {
         mode = supportedVirtualColorGamuts_[currentVirtualColorGamutIdx_];
@@ -776,7 +756,7 @@ int32_t RSScreen::SetScreenColorGamut(int32_t modeIdx)
         return StatusCode::SUCCESS;
     }
     if (!hdiScreen_) {
-        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr",  __func__);
+        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr", __func__);
         return StatusCode::HDI_ERROR;
     }
     std::vector<GraphicColorGamut> hdiMode;
@@ -801,7 +781,7 @@ int32_t RSScreen::SetScreenGamutMap(ScreenGamutMap mode)
         return StatusCode::SUCCESS;
     }
     if (!hdiScreen_) {
-        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr",  __func__);
+        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr", __func__);
         return StatusCode::HDI_ERROR;
     }
     int32_t result = hdiScreen_->SetScreenGamutMap(static_cast<GraphicGamutMap>(mode));
@@ -813,8 +793,8 @@ int32_t RSScreen::SetScreenGamutMap(ScreenGamutMap mode)
 
 void RSScreen::SetScreenCorrection(ScreenRotation screenRotation)
 {
-    RS_LOGD("RSScreen %{public}s: RSScreen(id %{public}" PRIu64 ") ,ScreenRotation: %{public}d.",
-            __func__, id_, static_cast<uint32_t>(screenRotation));
+    RS_LOGD("RSScreen %{public}s: RSScreen(id %{public}" PRIu64 ") ,ScreenRotation: %{public}d.", __func__, id_,
+        static_cast<uint32_t>(screenRotation));
     screenRotation_ = screenRotation;
 }
 
@@ -823,14 +803,14 @@ ScreenRotation RSScreen::GetScreenCorrection() const
     return screenRotation_;
 }
 
-int32_t RSScreen::GetScreenGamutMap(ScreenGamutMap &mode) const
+int32_t RSScreen::GetScreenGamutMap(ScreenGamutMap& mode) const
 {
     if (IsVirtual()) {
         mode = currentVirtualGamutMap_;
         return StatusCode::SUCCESS;
     }
     if (!hdiScreen_) {
-        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr",  __func__);
+        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr", __func__);
         return StatusCode::HDI_ERROR;
     }
     GraphicGamutMap hdiMode;
@@ -969,16 +949,14 @@ int32_t RSScreen::GetScreenSupportedColorSpaces(std::vector<GraphicCM_ColorSpace
     colorSpaces.clear();
     if (IsVirtual()) {
         std::transform(supportedVirtualColorGamuts_.begin(), supportedVirtualColorGamuts_.end(),
-                       back_inserter(colorSpaces),
-                       [](ScreenColorGamut item) -> GraphicCM_ColorSpaceType {
-                            return RS_TO_COMMON_COLOR_SPACE_TYPE_MAP[static_cast<GraphicColorGamut>(item)];
-                        });
+            back_inserter(colorSpaces), [](ScreenColorGamut item) -> GraphicCM_ColorSpaceType {
+                return RS_TO_COMMON_COLOR_SPACE_TYPE_MAP[static_cast<GraphicColorGamut>(item)];
+            });
     } else {
         std::transform(supportedPhysicalColorGamuts_.begin(), supportedPhysicalColorGamuts_.end(),
-                       back_inserter(colorSpaces),
-                       [](ScreenColorGamut item) -> GraphicCM_ColorSpaceType {
-                            return RS_TO_COMMON_COLOR_SPACE_TYPE_MAP[static_cast<GraphicColorGamut>(item)];
-                        });
+            back_inserter(colorSpaces), [](ScreenColorGamut item) -> GraphicCM_ColorSpaceType {
+                return RS_TO_COMMON_COLOR_SPACE_TYPE_MAP[static_cast<GraphicColorGamut>(item)];
+            });
     }
     if (colorSpaces.size() == 0) {
         return StatusCode::HDI_ERROR;
@@ -1012,7 +990,7 @@ int32_t RSScreen::SetScreenColorSpace(GraphicCM_ColorSpaceType colorSpace)
         return StatusCode::SUCCESS;
     }
     if (!hdiScreen_) {
-        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr",  __func__);
+        RS_LOGE("RSScreen %{public}s failed, hdiScreen_ is nullptr", __func__);
         return StatusCode::HDI_ERROR;
     }
     std::vector<GraphicColorGamut> hdiMode;

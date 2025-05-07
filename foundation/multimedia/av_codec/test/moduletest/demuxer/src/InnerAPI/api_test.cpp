@@ -15,19 +15,19 @@
 
 #include "gtest/gtest.h"
 
+#include "avcodec_common.h"
+#include "avcodec_errors.h"
 #include "avdemuxer.h"
 #include "avsource.h"
-#include "meta/format.h"
-#include "avcodec_errors.h"
-#include "avcodec_common.h"
 #include "buffer/avsharedmemory.h"
 #include "buffer/avsharedmemorybase.h"
+#include "meta/format.h"
 #include "securec.h"
 
-#include <iostream>
 #include <cstdio>
-#include <string>
 #include <fcntl.h>
+#include <iostream>
+#include <string>
 
 using namespace std;
 using namespace OHOS;
@@ -47,46 +47,44 @@ const char *g_file2 = "/data/test/media/avcc_10sec.mp4";
 namespace {
 class DemuxerInnerApiNdkTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 
 public:
-    int fd1;
-    int64_t size;
+  int fd1;
+  int64_t size;
 };
 
 void DemuxerInnerApiNdkTest::SetUpTestCase() {}
 void DemuxerInnerApiNdkTest::TearDownTestCase() {}
 
-void DemuxerInnerApiNdkTest::SetUp()
-{
-    fd1 = open(g_file1, O_RDONLY);
-    struct stat fileStatus {};
-    if (stat(g_file1, &fileStatus) == 0) {
-        size = static_cast<int64_t>(fileStatus.st_size);
-    }
+void DemuxerInnerApiNdkTest::SetUp() {
+  fd1 = open(g_file1, O_RDONLY);
+  struct stat fileStatus {};
+  if (stat(g_file1, &fileStatus) == 0) {
+    size = static_cast<int64_t>(fileStatus.st_size);
+  }
 
-    std::cout << fd1 << "----------" << g_file1 << "=====" << size << std::endl;
+  std::cout << fd1 << "----------" << g_file1 << "=====" << size << std::endl;
 }
 
-void DemuxerInnerApiNdkTest::TearDown()
-{
-    close(fd1);
-    fd1 = 0;
+void DemuxerInnerApiNdkTest::TearDown() {
+  close(fd1);
+  fd1 = 0;
 
-    if (source != nullptr) {
-        source = nullptr;
-    }
+  if (source != nullptr) {
+    source = nullptr;
+  }
 
-    if (demuxer != nullptr) {
-        demuxer = nullptr;
-    }
+  if (demuxer != nullptr) {
+    demuxer = nullptr;
+  }
 }
 } // namespace
 
@@ -96,10 +94,9 @@ namespace {
  * @tc.name      : CreateWithURI para error
  * @tc.desc      : param test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0100, TestSize.Level2)
-{
-    source = AVSourceFactory::CreateWithURI("");
-    ASSERT_EQ(nullptr, source);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0100, TestSize.Level2) {
+  source = AVSourceFactory::CreateWithURI("");
+  ASSERT_EQ(nullptr, source);
 }
 
 /**
@@ -107,11 +104,10 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0100, TestSize.Level2)
  * @tc.name      : CreateWithFD para error
  * @tc.desc      : param test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0200, TestSize.Level2)
-{
-    // fd must bigger than 2
-    source = AVSourceFactory::CreateWithFD(2, 0, 0);
-    ASSERT_EQ(nullptr, source);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0200, TestSize.Level2) {
+  // fd must bigger than 2
+  source = AVSourceFactory::CreateWithFD(2, 0, 0);
+  ASSERT_EQ(nullptr, source);
 }
 
 /**
@@ -119,11 +115,10 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0200, TestSize.Level2)
  * @tc.name      : CreateWithFD para error
  * @tc.desc      : param test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0300, TestSize.Level2)
-{
-    // fd must bigger than 2
-    source = AVSourceFactory::CreateWithFD(3, 0, -1);
-    ASSERT_EQ(nullptr, source);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0300, TestSize.Level2) {
+  // fd must bigger than 2
+  source = AVSourceFactory::CreateWithFD(3, 0, -1);
+  ASSERT_EQ(nullptr, source);
 }
 
 /**
@@ -131,11 +126,10 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0300, TestSize.Level2)
  * @tc.name      : CreateWithFD para error
  * @tc.desc      : param test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0400, TestSize.Level2)
-{
-    // fd must bigger than
-    source = AVSourceFactory::CreateWithFD(3, -1, 1);
-    ASSERT_EQ(nullptr, source);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0400, TestSize.Level2) {
+  // fd must bigger than
+  source = AVSourceFactory::CreateWithFD(3, -1, 1);
+  ASSERT_EQ(nullptr, source);
 }
 
 /**
@@ -143,14 +137,13 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0400, TestSize.Level2)
  * @tc.name      : GetTrackFormat para error
  * @tc.desc      : param test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0500, TestSize.Level2)
-{
-    source = AVSourceFactory::CreateWithFD(fd1, 0, size);
-    ASSERT_NE(nullptr, source);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0500, TestSize.Level2) {
+  source = AVSourceFactory::CreateWithFD(fd1, 0, size);
+  ASSERT_NE(nullptr, source);
 
-    Format format;
-    int32_t ret = source->GetTrackFormat(format, -1);
-    ASSERT_EQ(AVCS_ERR_INVALID_VAL, ret);
+  Format format;
+  int32_t ret = source->GetTrackFormat(format, -1);
+  ASSERT_EQ(AVCS_ERR_INVALID_VAL, ret);
 }
 
 /**
@@ -158,10 +151,9 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0500, TestSize.Level2)
  * @tc.name      : CreateWithFD para error
  * @tc.desc      : param test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0600, TestSize.Level2)
-{
-    source = AVSourceFactory::CreateWithFD(fd1, 0, 0);
-    ASSERT_EQ(nullptr, source);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0600, TestSize.Level2) {
+  source = AVSourceFactory::CreateWithFD(fd1, 0, 0);
+  ASSERT_EQ(nullptr, source);
 }
 
 /**
@@ -169,10 +161,9 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0600, TestSize.Level2)
  * @tc.name      : CreateWithSource para error
  * @tc.desc      : param test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0700, TestSize.Level2)
-{
-    demuxer = AVDemuxerFactory::CreateWithSource(nullptr);
-    ASSERT_EQ(nullptr, demuxer);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0700, TestSize.Level2) {
+  demuxer = AVDemuxerFactory::CreateWithSource(nullptr);
+  ASSERT_EQ(nullptr, demuxer);
 }
 
 /**
@@ -180,13 +171,12 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0700, TestSize.Level2)
  * @tc.name      : SelectTrackByID para error
  * @tc.desc      : param test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0800, TestSize.Level2)
-{
-    source = AVSourceFactory::CreateWithFD(fd1, 0, size);
-    ASSERT_NE(nullptr, source);
-    demuxer = AVDemuxerFactory::CreateWithSource(source);
-    ASSERT_NE(nullptr, demuxer);
-    ASSERT_EQ(AVCS_ERR_INVALID_VAL, demuxer->SelectTrackByID(-1));
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0800, TestSize.Level2) {
+  source = AVSourceFactory::CreateWithFD(fd1, 0, size);
+  ASSERT_NE(nullptr, source);
+  demuxer = AVDemuxerFactory::CreateWithSource(source);
+  ASSERT_NE(nullptr, demuxer);
+  ASSERT_EQ(AVCS_ERR_INVALID_VAL, demuxer->SelectTrackByID(-1));
 }
 
 /**
@@ -194,13 +184,12 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0800, TestSize.Level2)
  * @tc.name      : UnselectTrackByID para error
  * @tc.desc      : param test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0900, TestSize.Level2)
-{
-    source = AVSourceFactory::CreateWithFD(fd1, 0, size);
-    ASSERT_NE(nullptr, source);
-    demuxer = AVDemuxerFactory::CreateWithSource(source);
-    ASSERT_NE(nullptr, demuxer);
-    ASSERT_EQ(AVCS_ERR_OK, demuxer->UnselectTrackByID(-1));
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0900, TestSize.Level2) {
+  source = AVSourceFactory::CreateWithFD(fd1, 0, size);
+  ASSERT_NE(nullptr, source);
+  demuxer = AVDemuxerFactory::CreateWithSource(source);
+  ASSERT_NE(nullptr, demuxer);
+  ASSERT_EQ(AVCS_ERR_OK, demuxer->UnselectTrackByID(-1));
 }
 
 /**
@@ -208,23 +197,24 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_0900, TestSize.Level2)
  * @tc.name      : ReadSample para error
  * @tc.desc      : param test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1000, TestSize.Level2)
-{
-    int32_t size = g_width * g_height;
-    uint32_t trackIndex = -1;
-    uint8_t data[size];
-    std::shared_ptr<AVSharedMemoryBase> avMemBuffer = std::make_shared<AVSharedMemoryBase>
-    (size, AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
-    avMemBuffer->Init();
-    (void)memcpy_s(avMemBuffer->GetBase(), avMemBuffer->GetSize(), data, size);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1000, TestSize.Level2) {
+  int32_t size = g_width * g_height;
+  uint32_t trackIndex = -1;
+  uint8_t data[size];
+  std::shared_ptr<AVSharedMemoryBase> avMemBuffer =
+      std::make_shared<AVSharedMemoryBase>(
+          size, AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
+  avMemBuffer->Init();
+  (void)memcpy_s(avMemBuffer->GetBase(), avMemBuffer->GetSize(), data, size);
 
-    AVCodecBufferInfo info;
-    uint32_t flag;
-    source = AVSourceFactory::CreateWithFD(fd1, 0, size);
-    ASSERT_NE(nullptr, source);
-    demuxer = AVDemuxerFactory::CreateWithSource(source);
-    ASSERT_NE(nullptr, demuxer);
-    ASSERT_EQ(AVCS_ERR_INVALID_OPERATION, demuxer->ReadSample(trackIndex, avMemBuffer, info, flag));
+  AVCodecBufferInfo info;
+  uint32_t flag;
+  source = AVSourceFactory::CreateWithFD(fd1, 0, size);
+  ASSERT_NE(nullptr, source);
+  demuxer = AVDemuxerFactory::CreateWithSource(source);
+  ASSERT_NE(nullptr, demuxer);
+  ASSERT_EQ(AVCS_ERR_INVALID_OPERATION,
+            demuxer->ReadSample(trackIndex, avMemBuffer, info, flag));
 }
 
 /**
@@ -232,23 +222,24 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1000, TestSize.Level2)
  * @tc.name      : ReadSample para error
  * @tc.desc      : param test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1100, TestSize.Level2)
-{
-    uint8_t data[100];
-    std::shared_ptr<AVSharedMemoryBase> avMemBuffer = std::make_shared<AVSharedMemoryBase>(2,
-		AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
-    avMemBuffer->Init();
-    (void)memcpy_s(avMemBuffer->GetBase(), avMemBuffer->GetSize(), data, 2);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1100, TestSize.Level2) {
+  uint8_t data[100];
+  std::shared_ptr<AVSharedMemoryBase> avMemBuffer =
+      std::make_shared<AVSharedMemoryBase>(2, AVSharedMemory::FLAGS_READ_WRITE,
+                                           "userBuffer");
+  avMemBuffer->Init();
+  (void)memcpy_s(avMemBuffer->GetBase(), avMemBuffer->GetSize(), data, 2);
 
-    uint32_t trackIndex = 0;
-    AVCodecBufferInfo info;
-    uint32_t flag;
-    source = AVSourceFactory::CreateWithFD(fd1, 0, size);
-    ASSERT_NE(nullptr, source);
-    demuxer = AVDemuxerFactory::CreateWithSource(source);
-    ASSERT_NE(nullptr, demuxer);
-    ASSERT_EQ(AVCS_ERR_OK, demuxer->SelectTrackByID(0));
-    ASSERT_EQ(AVCS_ERR_NO_MEMORY, demuxer->ReadSample(trackIndex, avMemBuffer, info, flag));
+  uint32_t trackIndex = 0;
+  AVCodecBufferInfo info;
+  uint32_t flag;
+  source = AVSourceFactory::CreateWithFD(fd1, 0, size);
+  ASSERT_NE(nullptr, source);
+  demuxer = AVDemuxerFactory::CreateWithSource(source);
+  ASSERT_NE(nullptr, demuxer);
+  ASSERT_EQ(AVCS_ERR_OK, demuxer->SelectTrackByID(0));
+  ASSERT_EQ(AVCS_ERR_NO_MEMORY,
+            demuxer->ReadSample(trackIndex, avMemBuffer, info, flag));
 }
 
 /**
@@ -256,22 +247,23 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1100, TestSize.Level2)
  * @tc.name      : ReadSample para error
  * @tc.desc      : param test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1200, TestSize.Level2)
-{
-    uint8_t data[100];
-    std::shared_ptr<AVSharedMemoryBase> avMemBuffer = std::make_shared<AVSharedMemoryBase>(2,
-		AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
-    avMemBuffer->Init();
-    (void)memcpy_s(avMemBuffer->GetBase(), avMemBuffer->GetSize(), data, 2);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1200, TestSize.Level2) {
+  uint8_t data[100];
+  std::shared_ptr<AVSharedMemoryBase> avMemBuffer =
+      std::make_shared<AVSharedMemoryBase>(2, AVSharedMemory::FLAGS_READ_WRITE,
+                                           "userBuffer");
+  avMemBuffer->Init();
+  (void)memcpy_s(avMemBuffer->GetBase(), avMemBuffer->GetSize(), data, 2);
 
-    uint32_t trackIndex = 0;
-    AVCodecBufferInfo info;
-    uint32_t flag;
-    source = AVSourceFactory::CreateWithFD(fd1, 0, size);
-    ASSERT_NE(nullptr, source);
-    demuxer = AVDemuxerFactory::CreateWithSource(source);
-    ASSERT_NE(nullptr, demuxer);
-    ASSERT_EQ(AVCS_ERR_INVALID_OPERATION, demuxer->ReadSample(trackIndex, avMemBuffer, info, flag));
+  uint32_t trackIndex = 0;
+  AVCodecBufferInfo info;
+  uint32_t flag;
+  source = AVSourceFactory::CreateWithFD(fd1, 0, size);
+  ASSERT_NE(nullptr, source);
+  demuxer = AVDemuxerFactory::CreateWithSource(source);
+  ASSERT_NE(nullptr, demuxer);
+  ASSERT_EQ(AVCS_ERR_INVALID_OPERATION,
+            demuxer->ReadSample(trackIndex, avMemBuffer, info, flag));
 }
 
 /**
@@ -279,16 +271,16 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1200, TestSize.Level2)
  * @tc.name      : ReadSample para error
  * @tc.desc      : param test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1300, TestSize.Level2)
-{
-    uint32_t trackIndex = 0;
-    AVCodecBufferInfo info;
-    uint32_t flag;
-    source = AVSourceFactory::CreateWithFD(fd1, 0, size);
-    ASSERT_NE(nullptr, source);
-    demuxer = AVDemuxerFactory::CreateWithSource(source);
-    ASSERT_NE(nullptr, demuxer);
-    ASSERT_EQ(AVCS_ERR_INVALID_VAL, demuxer->ReadSample(trackIndex, nullptr, info, flag));
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1300, TestSize.Level2) {
+  uint32_t trackIndex = 0;
+  AVCodecBufferInfo info;
+  uint32_t flag;
+  source = AVSourceFactory::CreateWithFD(fd1, 0, size);
+  ASSERT_NE(nullptr, source);
+  demuxer = AVDemuxerFactory::CreateWithSource(source);
+  ASSERT_NE(nullptr, demuxer);
+  ASSERT_EQ(AVCS_ERR_INVALID_VAL,
+            demuxer->ReadSample(trackIndex, nullptr, info, flag));
 }
 
 /**
@@ -296,16 +288,16 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1300, TestSize.Level2)
  * @tc.name      : Memory_Create para error
  * @tc.desc      : param test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1400, TestSize.Level2)
-{
-    int32_t size = g_width * g_height;
-    uint8_t data[size];
-    std::shared_ptr<AVSharedMemoryBase> avMemBuffer = std::make_shared<AVSharedMemoryBase>
-    (size, AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
-    avMemBuffer->Init();
-    (void)memcpy_s(avMemBuffer->GetBase(), avMemBuffer->GetSize(), data, size);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1400, TestSize.Level2) {
+  int32_t size = g_width * g_height;
+  uint8_t data[size];
+  std::shared_ptr<AVSharedMemoryBase> avMemBuffer =
+      std::make_shared<AVSharedMemoryBase>(
+          size, AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
+  avMemBuffer->Init();
+  (void)memcpy_s(avMemBuffer->GetBase(), avMemBuffer->GetSize(), data, size);
 
-    ASSERT_NE(nullptr, avMemBuffer);
+  ASSERT_NE(nullptr, avMemBuffer);
 }
 
 /**
@@ -313,21 +305,22 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1400, TestSize.Level2)
  * @tc.name      : CreateWithFD Repeat Call
  * @tc.desc      : api test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0100, TestSize.Level2)
-{
-    std::shared_ptr<AVSource> source1 = AVSourceFactory::CreateWithFD(fd1, 0, size);
-    ASSERT_NE(nullptr, source1);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0100, TestSize.Level2) {
+  std::shared_ptr<AVSource> source1 =
+      AVSourceFactory::CreateWithFD(fd1, 0, size);
+  ASSERT_NE(nullptr, source1);
 
-    int fd2 = open(g_file2, O_RDONLY);
-    int64_t size2 = 0;
+  int fd2 = open(g_file2, O_RDONLY);
+  int64_t size2 = 0;
 
-    struct stat fileStatus {};
-    if (stat(g_file2, &fileStatus) == 0) {
-        size2 = static_cast<int64_t>(fileStatus.st_size);
-    }
-    std::shared_ptr<AVSource> source2 = AVSourceFactory::CreateWithFD(fd2, 0, size2);
-    ASSERT_NE(nullptr, source2);
-    close(fd2);
+  struct stat fileStatus {};
+  if (stat(g_file2, &fileStatus) == 0) {
+    size2 = static_cast<int64_t>(fileStatus.st_size);
+  }
+  std::shared_ptr<AVSource> source2 =
+      AVSourceFactory::CreateWithFD(fd2, 0, size2);
+  ASSERT_NE(nullptr, source2);
+  close(fd2);
 }
 
 /**
@@ -335,16 +328,15 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0100, TestSize.Level2)
  * @tc.name      : GetSourceFormat Repeat Call
  * @tc.desc      : api test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0200, TestSize.Level2)
-{
-    Format format;
-    source = AVSourceFactory::CreateWithFD(fd1, 0, size);
-    ASSERT_NE(nullptr, source);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0200, TestSize.Level2) {
+  Format format;
+  source = AVSourceFactory::CreateWithFD(fd1, 0, size);
+  ASSERT_NE(nullptr, source);
 
-    int32_t ret = source->GetSourceFormat(format);
-    ASSERT_EQ(AVCS_ERR_OK, ret);
-    ret = source->GetSourceFormat(format);
-    ASSERT_EQ(AVCS_ERR_OK, ret);
+  int32_t ret = source->GetSourceFormat(format);
+  ASSERT_EQ(AVCS_ERR_OK, ret);
+  ret = source->GetSourceFormat(format);
+  ASSERT_EQ(AVCS_ERR_OK, ret);
 }
 
 /**
@@ -352,16 +344,15 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0200, TestSize.Level2)
  * @tc.name      : GetTrackFormat Repeat Call
  * @tc.desc      : api test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0300, TestSize.Level2)
-{
-    Format format;
-    source = AVSourceFactory::CreateWithFD(fd1, 0, size);
-    ASSERT_NE(nullptr, source);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0300, TestSize.Level2) {
+  Format format;
+  source = AVSourceFactory::CreateWithFD(fd1, 0, size);
+  ASSERT_NE(nullptr, source);
 
-    int32_t ret = source->GetTrackFormat(format, 0);
-    ASSERT_EQ(AVCS_ERR_OK, ret);
-    ret = source->GetTrackFormat(format, 0);
-    ASSERT_EQ(AVCS_ERR_OK, ret);
+  int32_t ret = source->GetTrackFormat(format, 0);
+  ASSERT_EQ(AVCS_ERR_OK, ret);
+  ret = source->GetTrackFormat(format, 0);
+  ASSERT_EQ(AVCS_ERR_OK, ret);
 }
 
 /**
@@ -369,17 +360,16 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0300, TestSize.Level2)
  * @tc.name      : SelectTrackByID Repeat Call
  * @tc.desc      : api test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0400, TestSize.Level2)
-{
-    source = AVSourceFactory::CreateWithFD(fd1, 0, size);
-    ASSERT_NE(nullptr, source);
-    demuxer = AVDemuxerFactory::CreateWithSource(source);
-    ASSERT_NE(nullptr, demuxer);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0400, TestSize.Level2) {
+  source = AVSourceFactory::CreateWithFD(fd1, 0, size);
+  ASSERT_NE(nullptr, source);
+  demuxer = AVDemuxerFactory::CreateWithSource(source);
+  ASSERT_NE(nullptr, demuxer);
 
-    int32_t ret = demuxer->SelectTrackByID(0);
-    ASSERT_EQ(AVCS_ERR_OK, ret);
-    ret = demuxer->SelectTrackByID(0);
-    ASSERT_EQ(AVCS_ERR_OK, ret);
+  int32_t ret = demuxer->SelectTrackByID(0);
+  ASSERT_EQ(AVCS_ERR_OK, ret);
+  ret = demuxer->SelectTrackByID(0);
+  ASSERT_EQ(AVCS_ERR_OK, ret);
 }
 
 /**
@@ -387,19 +377,18 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0400, TestSize.Level2)
  * @tc.name      : UnselectTrackByID Repeat Call
  * @tc.desc      : api test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0500, TestSize.Level2)
-{
-    source = AVSourceFactory::CreateWithFD(fd1, 0, size);
-    ASSERT_NE(nullptr, source);
-    demuxer = AVDemuxerFactory::CreateWithSource(source);
-    ASSERT_NE(nullptr, demuxer);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0500, TestSize.Level2) {
+  source = AVSourceFactory::CreateWithFD(fd1, 0, size);
+  ASSERT_NE(nullptr, source);
+  demuxer = AVDemuxerFactory::CreateWithSource(source);
+  ASSERT_NE(nullptr, demuxer);
 
-    int32_t ret = demuxer->SelectTrackByID(0);
-    ASSERT_EQ(AVCS_ERR_OK, ret);
-    ret = demuxer->UnselectTrackByID(0);
-    ASSERT_EQ(AVCS_ERR_OK, ret);
-    ret = demuxer->UnselectTrackByID(0);
-    ASSERT_EQ(AVCS_ERR_OK, ret);
+  int32_t ret = demuxer->SelectTrackByID(0);
+  ASSERT_EQ(AVCS_ERR_OK, ret);
+  ret = demuxer->UnselectTrackByID(0);
+  ASSERT_EQ(AVCS_ERR_OK, ret);
+  ret = demuxer->UnselectTrackByID(0);
+  ASSERT_EQ(AVCS_ERR_OK, ret);
 }
 
 /**
@@ -407,28 +396,28 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0500, TestSize.Level2)
  * @tc.name      : ReadSample Repeat Call
  * @tc.desc      : api test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0600, TestSize.Level2)
-{
-    int32_t size = g_width * g_height;
-    uint8_t data[size];
-    std::shared_ptr<AVSharedMemoryBase> avMemBuffer = std::make_shared<AVSharedMemoryBase>
-    (size, AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
-    avMemBuffer->Init();
-    (void)memcpy_s(avMemBuffer->GetBase(), avMemBuffer->GetSize(), data, size);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0600, TestSize.Level2) {
+  int32_t size = g_width * g_height;
+  uint8_t data[size];
+  std::shared_ptr<AVSharedMemoryBase> avMemBuffer =
+      std::make_shared<AVSharedMemoryBase>(
+          size, AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
+  avMemBuffer->Init();
+  (void)memcpy_s(avMemBuffer->GetBase(), avMemBuffer->GetSize(), data, size);
 
-    AVCodecBufferInfo info;
-    uint32_t flag;
-    source = AVSourceFactory::CreateWithFD(fd1, 0, size);
-    ASSERT_NE(nullptr, source);
-    demuxer = AVDemuxerFactory::CreateWithSource(source);
-    ASSERT_NE(nullptr, demuxer);
+  AVCodecBufferInfo info;
+  uint32_t flag;
+  source = AVSourceFactory::CreateWithFD(fd1, 0, size);
+  ASSERT_NE(nullptr, source);
+  demuxer = AVDemuxerFactory::CreateWithSource(source);
+  ASSERT_NE(nullptr, demuxer);
 
-    int32_t ret = demuxer->SelectTrackByID(0);
-    ASSERT_EQ(AVCS_ERR_OK, ret);
-    ret = demuxer->ReadSample(0, avMemBuffer, info, flag);
-    ASSERT_EQ(AVCS_ERR_OK, ret);
-    ret = demuxer->ReadSample(0, avMemBuffer, info, flag);
-    ASSERT_EQ(AVCS_ERR_OK, ret);
+  int32_t ret = demuxer->SelectTrackByID(0);
+  ASSERT_EQ(AVCS_ERR_OK, ret);
+  ret = demuxer->ReadSample(0, avMemBuffer, info, flag);
+  ASSERT_EQ(AVCS_ERR_OK, ret);
+  ret = demuxer->ReadSample(0, avMemBuffer, info, flag);
+  ASSERT_EQ(AVCS_ERR_OK, ret);
 }
 
 /**
@@ -436,19 +425,18 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0600, TestSize.Level2)
  * @tc.name      : SeekToTime Repeat Call
  * @tc.desc      : api test
  */
-HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0700, TestSize.Level2)
-{
-    uint32_t ms = 1000;
-    source = AVSourceFactory::CreateWithFD(fd1, 0, size);
-    ASSERT_NE(nullptr, source);
-    demuxer = AVDemuxerFactory::CreateWithSource(source);
-    ASSERT_NE(nullptr, demuxer);
+HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0700, TestSize.Level2) {
+  uint32_t ms = 1000;
+  source = AVSourceFactory::CreateWithFD(fd1, 0, size);
+  ASSERT_NE(nullptr, source);
+  demuxer = AVDemuxerFactory::CreateWithSource(source);
+  ASSERT_NE(nullptr, demuxer);
 
-    int32_t ret = demuxer->SelectTrackByID(0);
-    ASSERT_EQ(AVCS_ERR_OK, ret);
-    ret = demuxer->SeekToTime(ms, SeekMode::SEEK_NEXT_SYNC);
-    ASSERT_EQ(AVCS_ERR_OK, ret);
-    ret = demuxer->SeekToTime(ms, SeekMode::SEEK_NEXT_SYNC);
-    ASSERT_EQ(AVCS_ERR_OK, ret);
+  int32_t ret = demuxer->SelectTrackByID(0);
+  ASSERT_EQ(AVCS_ERR_OK, ret);
+  ret = demuxer->SeekToTime(ms, SeekMode::SEEK_NEXT_SYNC);
+  ASSERT_EQ(AVCS_ERR_OK, ret);
+  ret = demuxer->SeekToTime(ms, SeekMode::SEEK_NEXT_SYNC);
+  ASSERT_EQ(AVCS_ERR_OK, ret);
 }
 } // namespace

@@ -17,29 +17,29 @@
 #define KV_STORE_NB_CONFLICT_DATA_IMPL_H
 
 #include "db_types.h"
-#include "kvdb_conflict_entry.h"
 #include "kv_store_nb_conflict_data.h"
+#include "kvdb_conflict_entry.h"
 
 namespace DistributedDB {
 class KvStoreNbConflictDataImpl final : public KvStoreNbConflictData {
 public:
-    KvStoreNbConflictDataImpl();
-    ~KvStoreNbConflictDataImpl();
+  KvStoreNbConflictDataImpl();
+  ~KvStoreNbConflictDataImpl();
 
-    KvStoreNbConflictType GetType() const override;
+  KvStoreNbConflictType GetType() const override;
 
-    void GetKey(Key &key) const override;
+  void GetKey(Key &key) const override;
 
-    DBStatus GetValue(ValueType type, Value &value) const override;
+  DBStatus GetValue(ValueType type, Value &value) const override;
 
-    bool IsDeleted(ValueType type) const override;
+  bool IsDeleted(ValueType type) const override;
 
-    bool IsNative(ValueType type) const override;
+  bool IsNative(ValueType type) const override;
 
-    void SetConflictData(const KvDBConflictEntry &conflictData);
+  void SetConflictData(const KvDBConflictEntry &conflictData);
 
 private:
-    KvDBConflictEntry data_;
+  KvDBConflictEntry data_;
 };
 } // namespace DistributedDB
 

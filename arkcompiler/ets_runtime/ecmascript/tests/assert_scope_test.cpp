@@ -19,53 +19,52 @@
 using namespace panda::ecmascript;
 
 namespace panda::test {
-class AssertScopeTest : public BaseTestWithOutScope {
-};
+class AssertScopeTest : public BaseTestWithOutScope {};
 
-HWTEST_F_L0(AssertScopeTest, AssertScopeChecker)
-{
+HWTEST_F_L0(AssertScopeTest, AssertScopeChecker) {
 #if !defined(NDEBUG)
-    {
-        EXPECT_TRUE(AllowHeapAlloc::IsAllowed());
-        EXPECT_TRUE(AllowGarbageCollection::IsAllowed());
-        [[maybe_unused]] DisallowGarbageCollection noGc;  // set dis-allow gc
-        {
-            [[maybe_unused]] AllowGarbageCollection allowGc;  // set allow gc
-            EXPECT_TRUE(AllowGarbageCollection::IsAllowed());
-
-            [[maybe_unused]] DisAllowHeapAlloc noHeapAlloc;  // set dis-allow alloc
-            {
-                [[maybe_unused]] AllowHeapAlloc heapAlloc;  // set allow alloc
-                EXPECT_TRUE(AllowHeapAlloc::IsAllowed());
-            }
-            EXPECT_FALSE(AllowHeapAlloc::IsAllowed());
-        }
-        // allow alloc
-        EXPECT_TRUE(AllowHeapAlloc::IsAllowed());
-        // dis-allow gc
-        EXPECT_FALSE(AllowGarbageCollection::IsAllowed());
-    }
-    // allow gc
-    EXPECT_TRUE(AllowGarbageCollection::IsAllowed());
-#endif
+  {
     EXPECT_TRUE(AllowHeapAlloc::IsAllowed());
     EXPECT_TRUE(AllowGarbageCollection::IsAllowed());
+    [[maybe_unused]] DisallowGarbageCollection noGc; // set dis-allow gc
+    {
+      [[maybe_unused]] AllowGarbageCollection allowGc; // set allow gc
+      EXPECT_TRUE(AllowGarbageCollection::IsAllowed());
+
+      [[maybe_unused]] DisAllowHeapAlloc noHeapAlloc; // set dis-allow alloc
+      {
+        [[maybe_unused]] AllowHeapAlloc heapAlloc; // set allow alloc
+        EXPECT_TRUE(AllowHeapAlloc::IsAllowed());
+      }
+      EXPECT_FALSE(AllowHeapAlloc::IsAllowed());
+    }
+    // allow alloc
+    EXPECT_TRUE(AllowHeapAlloc::IsAllowed());
+    // dis-allow gc
+    EXPECT_FALSE(AllowGarbageCollection::IsAllowed());
+  }
+  // allow gc
+  EXPECT_TRUE(AllowGarbageCollection::IsAllowed());
+#endif
+  EXPECT_TRUE(AllowHeapAlloc::IsAllowed());
+  EXPECT_TRUE(AllowGarbageCollection::IsAllowed());
 }
 
-HWTEST_F_L0(AssertScopeTest, AssertScopeChecker_LocalToShareWeakRef)
-{
+HWTEST_F_L0(AssertScopeTest, AssertScopeChecker_LocalToShareWeakRef) {
 #ifndef NDEBUG
-    EXPECT_FALSE(AllowLocalToShareWeakRefHandle::IsAllowed());
+  EXPECT_FALSE(AllowLocalToShareWeakRefHandle::IsAllowed());
+  {
+    [[maybe_unused]] AllowLocalToShareWeakRefHandle
+        weakRef; // set allow local-to-share weak ref
+    EXPECT_TRUE(AllowLocalToShareWeakRefHandle::IsAllowed());
     {
-        [[maybe_unused]] AllowLocalToShareWeakRefHandle weakRef;  // set allow local-to-share weak ref
-        EXPECT_TRUE(AllowLocalToShareWeakRefHandle::IsAllowed());
-        {
-            [[maybe_unused]] DisAllowLocalToShareWeakRefHandle noWeakRef;  // set dis-allow local-to-share weak ref
-            EXPECT_FALSE(AllowLocalToShareWeakRefHandle::IsAllowed());
-        }
-        EXPECT_TRUE(AllowLocalToShareWeakRefHandle::IsAllowed());
+      [[maybe_unused]] DisAllowLocalToShareWeakRefHandle
+          noWeakRef; // set dis-allow local-to-share weak ref
+      EXPECT_FALSE(AllowLocalToShareWeakRefHandle::IsAllowed());
     }
-    EXPECT_FALSE(AllowLocalToShareWeakRefHandle::IsAllowed());
+    EXPECT_TRUE(AllowLocalToShareWeakRefHandle::IsAllowed());
+  }
+  EXPECT_FALSE(AllowLocalToShareWeakRefHandle::IsAllowed());
 #endif
 }
-}  // namespace panda::test
+} // namespace panda::test

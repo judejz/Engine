@@ -21,7 +21,6 @@
 #include "ecmascript/js_api/js_api_deque.h"
 #include "ecmascript/js_handle.h"
 #include "ecmascript/js_iterator.h"
-#include "ecmascript/js_handle.h"
 #include "ecmascript/js_tagged_value-inl.h"
 #include "ecmascript/js_thread.h"
 #include "ecmascript/tagged_array.h"
@@ -31,41 +30,44 @@ using BuiltinsBase = base::BuiltinsBase;
 using ContainerError = containers::ContainerError;
 using ErrorFlag = containers::ErrorFlag;
 // DequeIteratorPrototype%.next ( )
-JSTaggedValue JSAPIDequeIterator::Next(EcmaRuntimeCallInfo *argv)
-{
-    ASSERT(argv);
-    JSThread *thread = argv->GetThread();
-    [[maybe_unused]] EcmaHandleScope handleScope(thread);
-    JSHandle<JSTaggedValue> input(BuiltinsBase::GetThis(argv));
+JSTaggedValue JSAPIDequeIterator::Next(EcmaRuntimeCallInfo *argv) {
+  ASSERT(argv);
+  JSThread *thread = argv->GetThread();
+  [[maybe_unused]] EcmaHandleScope handleScope(thread);
+  JSHandle<JSTaggedValue> input(BuiltinsBase::GetThis(argv));
 
-    if (!input->IsJSAPIDequeIterator()) {
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::BIND_ERROR,
-                                                            "The Symbol.iterator method cannot be bound");
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
-    }
-    JSHandle<JSAPIDequeIterator> iter(input);
-    JSHandle<JSTaggedValue> iteratorDeque(thread, iter->GetIteratedDeque());
-    const GlobalEnvConstants *globalConst = thread->GlobalConstants();
-    if (iteratorDeque->IsUndefined()) {
-        return globalConst->GetUndefinedIterResult();
-    }
-    JSHandle<JSAPIDeque> deque = JSHandle<JSAPIDeque>::Cast(iteratorDeque);
-    uint32_t index = iter->GetNextIndex();
+  if (!input->IsJSAPIDequeIterator()) {
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::BIND_ERROR,
+        "The Symbol.iterator method cannot be bound");
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
+  }
+  JSHandle<JSAPIDequeIterator> iter(input);
+  JSHandle<JSTaggedValue> iteratorDeque(thread, iter->GetIteratedDeque());
+  const GlobalEnvConstants *globalConst = thread->GlobalConstants();
+  if (iteratorDeque->IsUndefined()) {
+    return globalConst->GetUndefinedIterResult();
+  }
+  JSHandle<JSAPIDeque> deque = JSHandle<JSAPIDeque>::Cast(iteratorDeque);
+  uint32_t index = iter->GetNextIndex();
 
-    JSHandle<TaggedArray> elements(thread, deque->GetElements());
-    uint32_t capacity = elements->GetLength();
-    uint32_t first = deque->GetFirst();
-    uint32_t last = deque->GetLast();
-    if (index == last) {
-        JSHandle<JSTaggedValue> undefinedHandle = globalConst->GetHandledUndefined();
-        iter->SetIteratedDeque(thread, undefinedHandle);
-        return globalConst->GetUndefinedIterResult();
-    }
-    ASSERT(capacity != 0);
-    iter->SetNextIndex((index + 1) % capacity);
-    uint32_t elementIndex = (index + capacity - first) % capacity;
-    JSHandle<JSTaggedValue> value(thread, JSHandle<JSAPIDeque>::Cast(iteratorDeque)->Get(elementIndex));
+  JSHandle<TaggedArray> elements(thread, deque->GetElements());
+  uint32_t capacity = elements->GetLength();
+  uint32_t first = deque->GetFirst();
+  uint32_t last = deque->GetLast();
+  if (index == last) {
+    JSHandle<JSTaggedValue> undefinedHandle =
+        globalConst->GetHandledUndefined();
+    iter->SetIteratedDeque(thread, undefinedHandle);
+    return globalConst->GetUndefinedIterResult();
+  }
+  ASSERT(capacity != 0);
+  iter->SetNextIndex((index + 1) % capacity);
+  uint32_t elementIndex = (index + capacity - first) % capacity;
+  JSHandle<JSTaggedValue> value(
+      thread, JSHandle<JSAPIDeque>::Cast(iteratorDeque)->Get(elementIndex));
 
-    return JSIterator::CreateIterResultObject(thread, value, false).GetTaggedValue();
+  return JSIterator::CreateIterResultObject(thread, value, false)
+      .GetTaggedValue();
 }
 } // namespace panda::ecmascript

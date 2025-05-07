@@ -15,38 +15,41 @@
 #ifndef PRO_AUDIO_STREAM_MANAGER_H
 #define PRO_AUDIO_STREAM_MANAGER_H
 
+#include "audio_playback_engine.h"
+#include "i_stream_manager.h"
 #include <map>
 #include <mutex>
-#include "i_stream_manager.h"
-#include "audio_playback_engine.h"
 
 namespace OHOS {
 namespace AudioStandard {
 class ProAudioStreamManager : public IStreamManager {
 public:
-    explicit ProAudioStreamManager(ManagerType type);
-    ~ProAudioStreamManager();
-    int32_t CreateRender(AudioProcessConfig processConfig, std::shared_ptr<IRendererStream> &stream) override;
-    int32_t StartRender(uint32_t streamIndex) override;
-    int32_t StopRender(uint32_t streamIndex) override;
-    int32_t ReleaseRender(uint32_t streamIndex) override;
-    int32_t PauseRender(uint32_t streamIndex) override;
-    int32_t GetStreamCount() const noexcept override;
-    int32_t TriggerStartIfNecessary() override;
+  explicit ProAudioStreamManager(ManagerType type);
+  ~ProAudioStreamManager();
+  int32_t CreateRender(AudioProcessConfig processConfig,
+                       std::shared_ptr<IRendererStream> &stream) override;
+  int32_t StartRender(uint32_t streamIndex) override;
+  int32_t StopRender(uint32_t streamIndex) override;
+  int32_t ReleaseRender(uint32_t streamIndex) override;
+  int32_t PauseRender(uint32_t streamIndex) override;
+  int32_t GetStreamCount() const noexcept override;
+  int32_t TriggerStartIfNecessary() override;
 
-    int32_t CreateCapturer(AudioProcessConfig processConfig, std::shared_ptr<ICapturerStream> &stream) override;
-    int32_t ReleaseCapturer(uint32_t streamIndex) override;
-
-private:
-    std::shared_ptr<IRendererStream> CreateRendererStream(AudioProcessConfig processConfig);
-    int32_t CreatePlayBackEngine(const std::shared_ptr<IRendererStream> &stream);
+  int32_t CreateCapturer(AudioProcessConfig processConfig,
+                         std::shared_ptr<ICapturerStream> &stream) override;
+  int32_t ReleaseCapturer(uint32_t streamIndex) override;
 
 private:
-    std::mutex streamMapMutex_;
-    std::mutex paElementsMutex_;
-    ManagerType managerType_;
-    std::unique_ptr<AudioPlaybackEngine> playbackEngine_;
-    std::map<int32_t, std::shared_ptr<IRendererStream>> rendererStreamMap_;
+  std::shared_ptr<IRendererStream>
+  CreateRendererStream(AudioProcessConfig processConfig);
+  int32_t CreatePlayBackEngine(const std::shared_ptr<IRendererStream> &stream);
+
+private:
+  std::mutex streamMapMutex_;
+  std::mutex paElementsMutex_;
+  ManagerType managerType_;
+  std::unique_ptr<AudioPlaybackEngine> playbackEngine_;
+  std::map<int32_t, std::shared_ptr<IRendererStream>> rendererStreamMap_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

@@ -18,8 +18,9 @@
 
 #include <map>
 #include <vector>
-#include "net_conn_callback_observer.h"
+
 #include "net_all_capabilities.h"
+#include "net_conn_callback_observer.h"
 #import "net_status_listen.h"
 
 namespace OHOS::Plugin {
@@ -28,20 +29,21 @@ public:
     NetConnClientAdapter() = default;
     ~NetConnClientAdapter() = default;
 
-    int32_t RegisterNetConnCallback(const sptr<NetManagerStandard::INetConnCallback> &callback);
-    int32_t RegisterNetConnCallback(const sptr<NetManagerStandard::NetSpecifier> &netSpecifier,
-        const sptr<NetManagerStandard::INetConnCallback> &callback, const uint32_t &timeoutMS);
-    int32_t UnregisterNetConnCallback(const sptr<NetManagerStandard::INetConnCallback> &callback);
-    int32_t HasDefaultNet(bool &flag);
+    int32_t RegisterNetConnCallback(const sptr<NetManagerStandard::INetConnCallback>& callback);
+    int32_t RegisterNetConnCallback(const sptr<NetManagerStandard::NetSpecifier>& netSpecifier,
+        const sptr<NetManagerStandard::INetConnCallback>& callback, const uint32_t& timeoutMS);
+    int32_t UnregisterNetConnCallback(const sptr<NetManagerStandard::INetConnCallback>& callback);
+    int32_t HasDefaultNet(bool& flag);
     NetworkStatus GetNetworkStatus();
 
-    static void NotifyNetworkStatusChanged(NetStatusListen *listen);
+    static void NotifyNetworkStatusChanged(NetStatusListen* listen);
+
 private:
-    static bool CheckMatch(const sptr<NetManagerStandard::INetConnCallback> &callback,
-        const NetManagerStandard::NetBearType &type);
-    static NetManagerStandard::NetBearType GetBearType(const NetworkStatus &status);
-    static void NotifyNetworkStatusChangedWitchCallback(NetStatusListen *listen,
-        const sptr<NetManagerStandard::INetConnCallback> &callback);
+    static bool CheckMatch(
+        const sptr<NetManagerStandard::INetConnCallback>& callback, const NetManagerStandard::NetBearType& type);
+    static NetManagerStandard::NetBearType GetBearType(const NetworkStatus& status);
+    static void NotifyNetworkStatusChangedWitchCallback(
+        NetStatusListen* listen, const sptr<NetManagerStandard::INetConnCallback>& callback);
 
     static std::map<sptr<NetManagerStandard::INetConnCallback>, sptr<NetManagerStandard::NetSpecifier>> filter_;
     static std::vector<sptr<NetManagerStandard::INetConnCallback>> observer_;

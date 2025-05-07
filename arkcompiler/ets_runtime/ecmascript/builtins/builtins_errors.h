@@ -22,82 +22,81 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsError : public base::BuiltinsBase {
 public:
-    // 19.5.1.1
-    static JSTaggedValue ErrorConstructor(EcmaRuntimeCallInfo *argv);
-    // 19.5.2.4
-    static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
+  // 19.5.1.1
+  static JSTaggedValue ErrorConstructor(EcmaRuntimeCallInfo *argv);
+  // 19.5.2.4
+  static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
 };
 
 // 19.5.5.2
 class BuiltinsRangeError : public base::BuiltinsBase {
 public:
-    static JSTaggedValue RangeErrorConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue RangeErrorConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
 };
 
 // 19.5.5.3
 class BuiltinsReferenceError : public base::BuiltinsBase {
 public:
-    static JSTaggedValue ReferenceErrorConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ReferenceErrorConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
 };
 
 // 19.5.5.5
 class BuiltinsTypeError : public base::BuiltinsBase {
 public:
-    static JSTaggedValue TypeErrorConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue TypeErrorConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue ThrowTypeError(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ThrowTypeError(EcmaRuntimeCallInfo *argv);
 };
 
 // 19.5.5.6
 class BuiltinsURIError : public base::BuiltinsBase {
 public:
-    static JSTaggedValue URIErrorConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue URIErrorConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
 };
 
 // 19.5.5.4
 class BuiltinsSyntaxError : public base::BuiltinsBase {
 public:
-    static JSTaggedValue SyntaxErrorConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue SyntaxErrorConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
 };
 
 // 19.5.5.1
 class BuiltinsEvalError : public base::BuiltinsBase {
 public:
-    static JSTaggedValue EvalErrorConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue EvalErrorConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
 };
-
 
 class BuiltinsAggregateError : public base::BuiltinsBase {
 public:
-    static JSTaggedValue AggregateErrorConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue AggregateErrorConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
 };
 
 class BuiltinsOOMError : public base::BuiltinsBase {
 public:
-    static JSTaggedValue OOMErrorConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue OOMErrorConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
 };
 
 class BuiltinsTerminationError : public base::BuiltinsBase {
 public:
-    static JSTaggedValue TerminationErrorConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue TerminationErrorConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_ERRORS_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_ERRORS_H

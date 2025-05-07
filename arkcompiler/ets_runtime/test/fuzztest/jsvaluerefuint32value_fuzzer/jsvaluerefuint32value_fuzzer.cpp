@@ -24,33 +24,31 @@ using namespace panda::ecmascript;
 #define MAXBYTELEN sizeof(uint32_t)
 
 namespace OHOS {
-void JSValueRefUint32ValueFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    unsigned int number = 456;
-    if (data == nullptr || size <= 0) {
-        std::cout << "illegal input!";
-        return;
-    }
-    if (size > MAXBYTELEN) {
-        size = MAXBYTELEN;
-    }
-    if (memcpy_s(&number, MAXBYTELEN, data, size) != 0) {
-        std::cout << "memcpy_s failed!";
-        UNREACHABLE();
-    }
-    Local<JSValueRef> targetUInt = IntegerRef::NewFromUnsigned(vm, number);
-    targetUInt->Uint32Value(vm);
-    JSNApi::DestroyJSVM(vm);
+void JSValueRefUint32ValueFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  unsigned int number = 456;
+  if (data == nullptr || size <= 0) {
+    std::cout << "illegal input!";
+    return;
+  }
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  if (memcpy_s(&number, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  Local<JSValueRef> targetUInt = IntegerRef::NewFromUnsigned(vm, number);
+  targetUInt->Uint32Value(vm);
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSValueRefUint32ValueFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSValueRefUint32ValueFuzzTest(data, size);
+  return 0;
 }

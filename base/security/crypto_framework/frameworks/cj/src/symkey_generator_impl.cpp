@@ -16,48 +16,41 @@
 #include "log.h"
 
 namespace OHOS {
-    namespace CryptoFramework {
-        SymKeyGeneratorImpl::SymKeyGeneratorImpl(HcfSymKeyGenerator *generator)
-        {
-            generator_ = generator;
-        }
-
-        SymKeyGeneratorImpl::~SymKeyGeneratorImpl()
-        {
-            HcfObjDestroy(this->generator_);
-        }
-
-        const char *SymKeyGeneratorImpl::GetAlgName(int32_t* errCode)
-        {
-            if (generator_ == nullptr) {
-                *errCode = HCF_ERR_MALLOC;
-                LOGE("fail to get symKeyGenerator obj!");
-                return nullptr;
-            }
-            const char *algo = generator_->getAlgoName(generator_);
-            *errCode = HCF_SUCCESS;
-            return algo;
-        }
-
-
-        HcfResult SymKeyGeneratorImpl::GenerateSymKey(HcfSymKey **symKey)
-        {
-            if (generator_ == nullptr) {
-                LOGE("fail to get symKeyGenerator obj!");
-                return HCF_ERR_MALLOC;
-            }
-            HcfResult res = generator_->generateSymKey(generator_, symKey);
-            return res;
-        }
-
-        HcfResult SymKeyGeneratorImpl::ConvertKey(const HcfBlob key, HcfSymKey **symKey)
-        {
-            if (generator_ == nullptr) {
-                LOGE("fail to get symKeyGenerator obj!");
-                return HCF_ERR_MALLOC;
-            }
-            HcfResult res = generator_->convertSymKey(generator_, &key, symKey);
-            return res;
-        }
-    }
+namespace CryptoFramework {
+SymKeyGeneratorImpl::SymKeyGeneratorImpl(HcfSymKeyGenerator *generator) {
+  generator_ = generator;
 }
+
+SymKeyGeneratorImpl::~SymKeyGeneratorImpl() { HcfObjDestroy(this->generator_); }
+
+const char *SymKeyGeneratorImpl::GetAlgName(int32_t *errCode) {
+  if (generator_ == nullptr) {
+    *errCode = HCF_ERR_MALLOC;
+    LOGE("fail to get symKeyGenerator obj!");
+    return nullptr;
+  }
+  const char *algo = generator_->getAlgoName(generator_);
+  *errCode = HCF_SUCCESS;
+  return algo;
+}
+
+HcfResult SymKeyGeneratorImpl::GenerateSymKey(HcfSymKey **symKey) {
+  if (generator_ == nullptr) {
+    LOGE("fail to get symKeyGenerator obj!");
+    return HCF_ERR_MALLOC;
+  }
+  HcfResult res = generator_->generateSymKey(generator_, symKey);
+  return res;
+}
+
+HcfResult SymKeyGeneratorImpl::ConvertKey(const HcfBlob key,
+                                          HcfSymKey **symKey) {
+  if (generator_ == nullptr) {
+    LOGE("fail to get symKeyGenerator obj!");
+    return HCF_ERR_MALLOC;
+  }
+  HcfResult res = generator_->convertSymKey(generator_, &key, symKey);
+  return res;
+}
+} // namespace CryptoFramework
+} // namespace OHOS

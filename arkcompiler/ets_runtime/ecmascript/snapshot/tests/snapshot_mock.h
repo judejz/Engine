@@ -23,29 +23,25 @@ namespace panda::ecmascript {
 
 class SnapshotMock : public Snapshot {
 public:
-    explicit SnapshotMock(EcmaVM *vm) : Snapshot(vm)
-    {
-        lastVersion_ = Snapshot::GetLastVersion();
-    }
+  explicit SnapshotMock(EcmaVM *vm) : Snapshot(vm) {
+    lastVersion_ = Snapshot::GetLastVersion();
+  }
 
-    std::string GetLastVersionStr()
-    {
-        return SnapShotHeader::ConvToStr(lastVersion_);
-    }
+  std::string GetLastVersionStr() {
+    return SnapShotHeader::ConvToStr(lastVersion_);
+  }
 
-    void SetLastVersion(base::FileHeaderBase::VersionType &lastVersion)
-    {
-        lastVersion_ = lastVersion;
-    }
+  void SetLastVersion(base::FileHeaderBase::VersionType &lastVersion) {
+    lastVersion_ = lastVersion;
+  }
 
-    const base::FileHeaderBase::VersionType &GetLastVersion() const override
-    {
-        return lastVersion_;
-    }
+  const base::FileHeaderBase::VersionType &GetLastVersion() const override {
+    return lastVersion_;
+  }
 
 private:
-    base::FileHeaderBase::VersionType lastVersion_ {};
+  base::FileHeaderBase::VersionType lastVersion_{};
 };
 
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_SNAPSHOT_SNAPSHOT_MOCK_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_SNAPSHOT_SNAPSHOT_MOCK_H

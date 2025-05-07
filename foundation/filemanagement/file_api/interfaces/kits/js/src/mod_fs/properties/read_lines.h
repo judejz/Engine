@@ -16,8 +16,8 @@
 #ifndef INTERFACES_KITS_JS_SRC_MOD_FS_PROPERTIES_READ_LINES_H
 #define INTERFACES_KITS_JS_SRC_MOD_FS_PROPERTIES_READ_LINES_H
 
-#include <string>
 #include "filemgmt_libn.h"
+#include <string>
 
 namespace OHOS {
 namespace FileManagement {
@@ -25,8 +25,8 @@ namespace ModuleFileIO {
 
 class ReadLines final {
 public:
-    static napi_value Async(napi_env env, napi_callback_info info);
-    static napi_value Sync(napi_env env, napi_callback_info info);
+  static napi_value Async(napi_env env, napi_callback_info info);
+  static napi_value Sync(napi_env env, napi_callback_info info);
 };
 
 const std::string PROCEDURE_READLINES_NAME = "FileIOReadLines";

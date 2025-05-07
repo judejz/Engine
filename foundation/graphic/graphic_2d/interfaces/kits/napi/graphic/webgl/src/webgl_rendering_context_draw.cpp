@@ -12,10 +12,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include "context/webgl_rendering_context_base_impl.h"
-
-#include "context/webgl_rendering_context_base.h"
 #include "context/webgl2_rendering_context_base.h"
+#include "context/webgl_rendering_context_base.h"
+#include "context/webgl_rendering_context_base_impl.h"
 #include "napi/n_class.h"
 #include "util/log.h"
 #include "util/util.h"
@@ -68,8 +67,8 @@ napi_value WebGLRenderingContextBaseImpl::TexImage2D(
     WebGLImageSource imageSource(env, version_, unpackFlipY_, unpackPremultiplyAlpha_);
     bool changeUnpackAlignment = false;
     if (!NVal(env, pixels).IsNull()) {
-        error =imageSource.GenImageSource(
-            { imgArg.format, imgArg.type, imgArg.width, imgArg.height }, pixels, srcOffset);
+        error =
+            imageSource.GenImageSource({ imgArg.format, imgArg.type, imgArg.width, imgArg.height }, pixels, srcOffset);
         if (error) {
             SET_ERROR_WITH_LOG(error, "texSubImage2D invalid pixels");
             return NVal::CreateNull(env).val_;
@@ -181,7 +180,7 @@ napi_value WebGLRenderingContextBaseImpl::TexSubImage2D(napi_env env, const TexS
         return NVal::CreateNull(env).val_;
     }
     glTexSubImage2D(imgArg.target, imgArg.level, imgArg.xOffset, imgArg.yOffset, imgArg.width, imgArg.height,
-        imgArg.format, imgArg.type, reinterpret_cast<void *>(pbOffset));
+        imgArg.format, imgArg.type, reinterpret_cast<void*>(pbOffset));
     LOGD("WebGL texSubImage2D target %{public}u result %{public}u", imgArg.target, GetError_());
     return NVal::CreateNull(env).val_;
 }
@@ -211,8 +210,8 @@ napi_value WebGLRenderingContextBaseImpl::TexSubImage2D(
     WebGLImageSource imageSource(env, version_, unpackFlipY_, unpackPremultiplyAlpha_);
     bool changeUnpackAlignment = false;
     if (!NVal(env, pixels).IsNull()) {
-        error = imageSource.GenImageSource(
-            { imgArg.format, imgArg.type, imgArg.width, imgArg.height }, pixels, srcOffset);
+        error =
+            imageSource.GenImageSource({ imgArg.format, imgArg.type, imgArg.width, imgArg.height }, pixels, srcOffset);
         if (error) {
             SET_ERROR_WITH_LOG(error, "texSubImage2D invalid pixels");
             return NVal::CreateNull(env).val_;
@@ -311,8 +310,7 @@ napi_value WebGLRenderingContextBaseImpl::ReadPixels(napi_env env, const PixelsA
 
     WebGLBuffer* buffer = GetBoundBuffer(env, WebGL2RenderingContextBase::PIXEL_PACK_BUFFER);
     if (buffer == nullptr || buffer->GetBufferSize() == 0) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_OPERATION,
-            "buffer is nullptr or GetBufferSize failed");
+        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_OPERATION, "buffer is nullptr or GetBufferSize failed");
         return NVal::CreateNull(env).val_;
     }
     uint64_t size = static_cast<uint64_t>(buffer->GetBufferSize());
@@ -413,10 +411,10 @@ napi_value WebGLRenderingContextBaseImpl::BufferData(
     // change
     GLuint srcOffset = static_cast<GLuint>(ext.offset * bufferData.GetBufferDataSize());
     GLsizeiptr length = (ext.length == 0) ? static_cast<GLsizeiptr>(bufferData.GetBufferLength())
-                        : static_cast<GLsizeiptr>(ext.length * bufferData.GetBufferDataSize());
+                                          : static_cast<GLsizeiptr>(ext.length * bufferData.GetBufferDataSize());
     BufferData_(env, target, length, usage, bufferData.GetBuffer() + srcOffset);
-    LOGD("WebGL bufferData buffer usage %{public}u size %{public}zu target %{public}u, result %{public}u ",
-        usage, bufferData.GetBufferLength(), target, GetError_());
+    LOGD("WebGL bufferData buffer usage %{public}u size %{public}zu target %{public}u, result %{public}u ", usage,
+        bufferData.GetBufferLength(), target, GetError_());
     return NVal::CreateNull(env).val_;
 }
 
@@ -438,8 +436,8 @@ napi_value WebGLRenderingContextBaseImpl::BufferSubData(
     // check sub buffer
     if ((static_cast<size_t>(offset) + bufferData.GetBufferLength()) > webGLBuffer->GetBufferSize()) {
         SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE,
-            "WebGL bufferSubData invalid buffer size %{public}zu offset %{public}zu ",
-            bufferData.GetBufferLength(), webGLBuffer->GetBufferSize());
+            "WebGL bufferSubData invalid buffer size %{public}zu offset %{public}zu ", bufferData.GetBufferLength(),
+            webGLBuffer->GetBufferSize());
         return NVal::CreateNull(env).val_;
     }
 
@@ -447,8 +445,8 @@ napi_value WebGLRenderingContextBaseImpl::BufferSubData(
     glBufferSubData(target, offset, static_cast<GLsizeiptr>(bufferData.GetBufferLength()),
         static_cast<uint8_t*>(bufferData.GetBuffer()));
     LOGD("WebGL bufferSubData offset %{public}u target %{public}u size %{public}zu result %{public}u ",
-         static_cast<unsigned int>(offset), static_cast<unsigned int>(target),
-         bufferData.GetBufferLength(), static_cast<unsigned int>(GetError_()));
+        static_cast<unsigned int>(offset), static_cast<unsigned int>(target), bufferData.GetBufferLength(),
+        static_cast<unsigned int>(GetError_()));
     return NVal::CreateNull(env).val_;
 }
 
@@ -487,8 +485,8 @@ napi_value WebGLRenderingContextBaseImpl::PixelStorei(napi_env env, GLenum pname
             break;
         }
         default:
-            SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_ENUM,
-                "WebGL pixelStorei invalid pname  %{public}u", pname);
+            SET_ERROR_WITH_LOG(
+                WebGLRenderingContextBase::INVALID_ENUM, "WebGL pixelStorei invalid pname  %{public}u", pname);
             return NVal::CreateNull(env).val_;
     }
     glPixelStorei(pname, param);
@@ -521,7 +519,7 @@ GLenum WebGLRenderingContextBaseImpl::CheckCompressedTexImage2D(
         LOGE("Invalid internalFormat %{public}u ", imgArg.internalFormat);
         return result;
     }
-    
+
     result = CheckCompressedTexData(imgArg, imageSize);
     if (result != WebGLRenderingContextBase::NO_ERROR) {
         LOGE("Invalid tex data %{public}u ", result);
@@ -609,8 +607,7 @@ bool WebGLRenderingContextBaseImpl::CheckCompressedTexSubImage2D(
     }
     WebGLTexture* texture = GetBoundTexture(env, imgArg.target, true);
     if (texture == nullptr || texture->CheckImmutable()) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_OPERATION,
-            "texture is nullptr or CheckImmutable failed");
+        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_OPERATION, "texture is nullptr or CheckImmutable failed");
         return false;
     }
     if (!CheckTexImageInternalFormat(env, imgArg.func, imgArg.format)) {
@@ -648,8 +645,8 @@ napi_value WebGLRenderingContextBaseImpl::CompressedTexSubImage2D(
         }
         bufferData.DumpBuffer(bufferData.GetBufferDataType());
         data = reinterpret_cast<void*>(bufferData.GetBuffer() + srcOffset * bufferData.GetBufferDataSize());
-        length = srcLengthOverride == 0 ?
-            static_cast<GLsizei>(bufferData.GetBufferLength()) : static_cast<GLsizei>(srcLengthOverride);
+        length = srcLengthOverride == 0 ? static_cast<GLsizei>(bufferData.GetBufferLength())
+                                        : static_cast<GLsizei>(srcLengthOverride);
     }
     bool succ = CheckCompressedTexSubImage2D(env, imgArg, length);
     if (!succ) {
@@ -689,12 +686,11 @@ napi_value WebGLRenderingContextBaseImpl::CopyTexImage2D(napi_env env, const Cop
     }
     WebGLTexture* texture = GetBoundTexture(env, imgArg.target, true);
     if (!texture || texture->CheckImmutable()) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_OPERATION,
-            "texture is nullptr or CheckImmutable failed");
+        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_OPERATION, "texture is nullptr or CheckImmutable failed");
         return NVal::CreateNull(env).val_;
     }
-    result = CheckTextureFormatAndType(env,
-        imgArg.internalFormat, imgArg.internalFormat, GL_UNSIGNED_BYTE, imgArg.level);
+    result =
+        CheckTextureFormatAndType(env, imgArg.internalFormat, imgArg.internalFormat, GL_UNSIGNED_BYTE, imgArg.level);
     if (result != WebGLRenderingContextBase::NO_ERROR) {
         SET_ERROR_WITH_LOG(result, "CheckTextureFormatAndType failed");
         return NVal::CreateNull(env).val_;
@@ -705,8 +701,8 @@ napi_value WebGLRenderingContextBaseImpl::CopyTexImage2D(napi_env env, const Cop
         return NVal::CreateNull(env).val_;
     }
     if (!IsHighWebGL() && imgArg.level && WebGLTexture::CheckNPOT(imgArg.width, imgArg.height)) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE,
-            "imgArg.level %{public}d %{public}d", imgArg.level, IsHighWebGL());
+        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE, "imgArg.level %{public}d %{public}d", imgArg.level,
+            IsHighWebGL());
         return NVal::CreateNull(env).val_;
     }
     GLuint frameBufferId = 0;
@@ -719,8 +715,7 @@ napi_value WebGLRenderingContextBaseImpl::CopyTexImage2D(napi_env env, const Cop
     glCopyTexImage2D(imgArg.target, imgArg.level, imgArg.internalFormat, imgArg.x, imgArg.y, imgArg.width,
         imgArg.height, imgArg.border);
 
-    texture->SetTextureLevel({ imgArg.target, imgArg.level, imgArg.internalFormat,
-        imgArg.width, imgArg.height, 1, 1 });
+    texture->SetTextureLevel({ imgArg.target, imgArg.level, imgArg.internalFormat, imgArg.width, imgArg.height, 1, 1 });
     return NVal::CreateNull(env).val_;
 }
 
@@ -837,8 +832,8 @@ GLenum WebGLRenderingContextBaseImpl::CheckTexFuncDimensions(const TexImageArg& 
             if (imgArg.func != IMAGE_TEX_SUB_IMAGE_2D && imgArg.width != imgArg.height) {
                 return WebGLRenderingContextBase::INVALID_VALUE;
             }
-            if (static_cast<uint32_t>(imgArg.width) > (static_cast<uint32_t>(maxCubeMapTextureSize_) >>
-                static_cast<uint32_t>(imgArg.level))) {
+            if (static_cast<uint32_t>(imgArg.width) >
+                (static_cast<uint32_t>(maxCubeMapTextureSize_) >> static_cast<uint32_t>(imgArg.level))) {
                 return WebGLRenderingContextBase::INVALID_VALUE;
             }
             break;
@@ -871,9 +866,9 @@ GLenum WebGLRenderingContextBaseImpl::CheckCompressedTexDimensions(const TexImag
         case GL_COMPRESSED_RGBA_S3TC_DXT3_EXT:
         case GL_COMPRESSED_RGBA_S3TC_DXT5_EXT: {
             widthValid = (imgArg.level && imgArg.width == 1) || (imgArg.level && imgArg.width == 2) ||
-                !(imgArg.width % 4); // 1 2 4 ALIGNMENT
+                         !(imgArg.width % 4); // 1 2 4 ALIGNMENT
             heightValid = (imgArg.level && imgArg.height == 1) || (imgArg.level && imgArg.height == 2) ||
-                !(imgArg.height % 4); // 1 2 4 ALIGNMENT
+                          !(imgArg.height % 4); // 1 2 4 ALIGNMENT
             break;
         }
         case GL_COMPRESSED_RGB_PVRTC_4BPPV1_IMG:
@@ -922,7 +917,7 @@ GLenum WebGLRenderingContextBaseImpl::CheckCompressedTexData(const TexImageArg& 
         }
         case GL_ETC1_RGB8_OES: { // 3 kBlockWidth -1, 4 kBlockWidth, 8 kBlockSize
             bytesRequired = floor(static_cast<double>((imgArg.width + 3) / 4)) *
-                floor(static_cast<double>((imgArg.height + 3) / 4)) * 8;
+                            floor(static_cast<double>((imgArg.height + 3) / 4)) * 8;
             break;
         }
         case GL_COMPRESSED_RGB_PVRTC_4BPPV1_IMG:
@@ -1170,8 +1165,7 @@ bool WebGLRenderingContextBaseImpl::GetReadBufferFormatAndType(
 GLenum WebGLRenderingContextBaseImpl::CheckTextureFormatAndType(
     napi_env env, GLenum internalFormat, GLenum format, GLenum type, GLint level)
 {
-    LOGD("internalFormat %{public}u format %{public}u type %{public}u %{public}d",
-        internalFormat, format, type, level);
+    LOGD("internalFormat %{public}u format %{public}u type %{public}u %{public}d", internalFormat, format, type, level);
     if (!CheckInList(internalFormat, WebGLTexture::GetSupportedInternalFormats())) {
         LOGE("Invalid internalFormat %{public}u ", internalFormat);
         return GL_INVALID_ENUM;

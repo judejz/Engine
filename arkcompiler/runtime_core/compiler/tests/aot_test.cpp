@@ -75,6 +75,7 @@ public:
 
     std::string paoc_path_;
     std::string aotdump_path_;
+
 protected:
     Arch target_arch = Arch::AARCH64;
 };
@@ -323,11 +324,9 @@ TEST_F(AotTest, PaocSpecifyMethods)
 
     {
         // paoc will try compiling all the methods from the panda-file that matches `--compiler-regex`
-        auto res =
-            os::exec::Exec(paoc_path_.c_str(), "--paoc-panda-files", panda_fname.GetFileName(),
-                           "--compiler-regex", "B::f1",
-                           "--paoc-mode=jit", "--events-output=csv",
-                           "--events-file", paoc_output_name.GetFileName());
+        auto res = os::exec::Exec(paoc_path_.c_str(), "--paoc-panda-files", panda_fname.GetFileName(),
+                                  "--compiler-regex", "B::f1", "--paoc-mode=jit", "--events-output=csv",
+                                  "--events-file", paoc_output_name.GetFileName());
         ASSERT_TRUE(res) << "paoc failed with error: " << res.Error().ToString();
         ASSERT_EQ(res.Value(), 0);
 

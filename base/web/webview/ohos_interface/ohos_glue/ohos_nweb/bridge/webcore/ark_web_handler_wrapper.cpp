@@ -946,7 +946,7 @@ void ArkWebHandlerWrapper::KeyboardReDispatch(std::shared_ptr<OHOS::NWeb::NWebKe
 
 void ArkWebHandlerWrapper::OnInterceptKeyboardAttach(
     const std::shared_ptr<OHOS::NWeb::NWebCustomKeyboardHandler> keyboardHandler,
-    const std::map<std::string, std::string> &attributes, bool &useSystemKeyboard, int32_t &enterKeyType)
+    const std::map<std::string, std::string>& attributes, bool& useSystemKeyboard, int32_t& enterKeyType)
 {
     if (CHECK_SHARED_PTR_IS_NULL(keyboardHandler)) {
         return;
@@ -966,16 +966,15 @@ void ArkWebHandlerWrapper::OnCustomKeyboardClose()
     ark_web_handler_->OnCustomKeyboardClose();
 }
 
-void ArkWebHandlerWrapper::OnAdsBlocked(
-    const std::string& url,
-    const std::vector<std::string>& adsBlocked) {
-  ArkWebString stUrl = ArkWebStringClassToStruct(url);
-  ArkWebStringVector stAdsBlocked = ArkWebStringVectorClassToStruct(adsBlocked);
+void ArkWebHandlerWrapper::OnAdsBlocked(const std::string& url, const std::vector<std::string>& adsBlocked)
+{
+    ArkWebString stUrl = ArkWebStringClassToStruct(url);
+    ArkWebStringVector stAdsBlocked = ArkWebStringVectorClassToStruct(adsBlocked);
 
-  ark_web_handler_->OnAdsBlocked(stUrl, stAdsBlocked);
+    ark_web_handler_->OnAdsBlocked(stUrl, stAdsBlocked);
 
-  ArkWebStringVectorStructRelease(stAdsBlocked);
-  ArkWebStringStructRelease(stUrl);
+    ArkWebStringVectorStructRelease(stAdsBlocked);
+    ArkWebStringStructRelease(stUrl);
 }
 
 void ArkWebHandlerWrapper::OnCursorUpdate(double x, double y, double width, double height)
@@ -995,7 +994,7 @@ void ArkWebHandlerWrapper::HideHandleAndQuickMenuIfNecessary(bool hide)
     ark_web_handler_->HideHandleAndQuickMenuIfNecessary(hide);
 }
 
-void ArkWebHandlerWrapper::OnNativeEmbedVisibilityChange(const std::string& embed_id, bool visibility) 
+void ArkWebHandlerWrapper::OnNativeEmbedVisibilityChange(const std::string& embed_id, bool visibility)
 {
     ArkWebString stEmbedId = ArkWebStringClassToStruct(embed_id);
     ark_web_handler_->OnNativeEmbedVisibilityChange(stEmbedId, visibility);

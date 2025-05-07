@@ -31,52 +31,51 @@ extern "C" {
 #endif
 
 struct sw_sync_create_fence_data {
-    unsigned int value;
-    char name[32];
-    unsigned int fence;
+  unsigned int value;
+  char name[32];
+  unsigned int fence;
 };
 
-#define SYNC_IOC_CREATE_SW_SYNC_FENCE _IOWR('W', 0, struct sw_sync_create_fence_data)
-#define SYNC_IOC_INCREASE_TIMELINE    _IOW('W', 1, unsigned int)
+#define SYNC_IOC_CREATE_SW_SYNC_FENCE                                          \
+  _IOWR('W', 0, struct sw_sync_create_fence_data)
+#define SYNC_IOC_INCREASE_TIMELINE _IOW('W', 1, unsigned int)
 
-static inline bool IsSupportSoftwareSync(void)
-{
-    struct stat syncStatus = {};
-    if (!stat("/sys/kernel/debug/sync/sw_sync", &syncStatus)) {
-        return true;
-    }
-    return false;
+static inline bool IsSupportSoftwareSync(void) {
+  struct stat syncStatus = {};
+  if (!stat("/sys/kernel/debug/sync/sw_sync", &syncStatus)) {
+    return true;
+  }
+  return false;
 }
 
-static inline int CreateSyncTimeline(void)
-{
-    int timeline = open("/sys/kernel/debug/sync/sw_sync", O_RDWR);
-    if (timeline < 0) {
-        return -1;
-    }
-    if (fcntl(timeline, F_GETFD, 0) < 0) {
-        close(timeline);
-        return -1;
-    }
-    return timeline;
+static inline int CreateSyncTimeline(void) {
+  int timeline = open("/sys/kernel/debug/sync/sw_sync", O_RDWR);
+  if (timeline < 0) {
+    return -1;
+  }
+  if (fcntl(timeline, F_GETFD, 0) < 0) {
+    close(timeline);
+    return -1;
+  }
+  return timeline;
 }
 
-static inline int IncreaseSyncPointOnTimeline(int timelineFd, unsigned int count)
-{
-    unsigned int count_ = count;
+static inline int IncreaseSyncPointOnTimeline(int timelineFd,
+                                              unsigned int count) {
+  unsigned int count_ = count;
 
-    int ret = ioctl(timelineFd, SYNC_IOC_INCREASE_TIMELINE, &count_);
-    return ret;
+  int ret = ioctl(timelineFd, SYNC_IOC_INCREASE_TIMELINE, &count_);
+  return ret;
 }
 
-static inline int CreateSyncFence(int timelineFd, const char* name, unsigned int totalSteps)
-{
-    struct sw_sync_create_fence_data data = { .value = totalSteps };
-    if (strcpy_s(data.name, sizeof(data.name), name)) {
-        return -1;
-    }
-    int ret = ioctl(timelineFd, SYNC_IOC_CREATE_SW_SYNC_FENCE, &data);
-    return ret != 0 ? ret : data.fence;
+static inline int CreateSyncFence(int timelineFd, const char *name,
+                                  unsigned int totalSteps) {
+  struct sw_sync_create_fence_data data = {.value = totalSteps};
+  if (strcpy_s(data.name, sizeof(data.name), name)) {
+    return -1;
+  }
+  int ret = ioctl(timelineFd, SYNC_IOC_CREATE_SW_SYNC_FENCE, &data);
+  return ret != 0 ? ret : data.fence;
 }
 
 #ifdef __cplusplus

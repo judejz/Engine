@@ -16,12 +16,12 @@
 #ifndef ES2PANDA_COMPILER_FUNCTION_FUNCTION_BUILDER_H
 #define ES2PANDA_COMPILER_FUNCTION_FUNCTION_BUILDER_H
 
-#include <macros.h>
 #include <ir/irnode.h>
+#include <macros.h>
 
 namespace panda::es2panda::ir {
 class ScriptFunction;
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 namespace panda::es2panda::compiler {
 
@@ -30,63 +30,64 @@ class CatchTable;
 enum class IteratorType;
 
 enum class ResumeMode {
-    RETURN,
-    THROW,
-    NEXT,
+  RETURN,
+  THROW,
+  NEXT,
 };
 
 class FunctionBuilder {
 public:
-    enum class BuilderType {
-        NORMAL,
-        GENERATOR,
-        ASYNC,
-        ASYNC_GENERATOR,
-    };
+  enum class BuilderType {
+    NORMAL,
+    GENERATOR,
+    ASYNC,
+    ASYNC_GENERATOR,
+  };
 
-    explicit FunctionBuilder(PandaGen *pg, CatchTable *catchTable);
-    virtual ~FunctionBuilder() = default;
-    NO_COPY_SEMANTIC(FunctionBuilder);
-    NO_MOVE_SEMANTIC(FunctionBuilder);
+  explicit FunctionBuilder(PandaGen *pg, CatchTable *catchTable);
+  virtual ~FunctionBuilder() = default;
+  NO_COPY_SEMANTIC(FunctionBuilder);
+  NO_MOVE_SEMANTIC(FunctionBuilder);
 
-    virtual void Prepare([[maybe_unused]] const ir::ScriptFunction *node) {};
-    virtual void CleanUp([[maybe_unused]] const ir::ScriptFunction *node) const {};
+  virtual void Prepare([[maybe_unused]] const ir::ScriptFunction *node){};
+  virtual void
+  CleanUp([[maybe_unused]] const ir::ScriptFunction *node) const {};
 
-    virtual void DirectReturn(const ir::AstNode *node) const;
-    virtual void ImplicitReturn(const ir::AstNode *node) const;
-    virtual void ExplicitReturn(const ir::AstNode *node) const;
+  virtual void DirectReturn(const ir::AstNode *node) const;
+  virtual void ImplicitReturn(const ir::AstNode *node) const;
+  virtual void ExplicitReturn(const ir::AstNode *node) const;
 
-    virtual void Await(const ir::AstNode *node);
-    virtual void YieldStar(const ir::AstNode *node);
+  virtual void Await(const ir::AstNode *node);
+  virtual void YieldStar(const ir::AstNode *node);
 
-    virtual void Yield([[maybe_unused]] const ir::AstNode *node)
-    {
-        UNREACHABLE();
-    };
+  virtual void Yield([[maybe_unused]] const ir::AstNode *node) {
+    UNREACHABLE();
+  };
 
 protected:
-    virtual BuilderType BuilderKind() const
-    {
-        return BuilderType::NORMAL;
-    }
+  virtual BuilderType BuilderKind() const { return BuilderType::NORMAL; }
 
-    virtual IteratorType GeneratorKind() const;
+  virtual IteratorType GeneratorKind() const;
 
-    void SuspendResumeExecution(const ir::AstNode *node, VReg completionType, VReg completionValue) const;
-    void AsyncYield(const ir::AstNode *node, VReg value, VReg completionType, VReg completionValue) const;
+  void SuspendResumeExecution(const ir::AstNode *node, VReg completionType,
+                              VReg completionValue) const;
+  void AsyncYield(const ir::AstNode *node, VReg value, VReg completionType,
+                  VReg completionValue) const;
 
-    VReg FunctionReg(const ir::ScriptFunction *node) const;
-    void HandleCompletion(const ir::AstNode *node, VReg completionType, VReg completionValue);
+  VReg FunctionReg(const ir::ScriptFunction *node) const;
+  void HandleCompletion(const ir::AstNode *node, VReg completionType,
+                        VReg completionValue);
 
-    PandaGen *pg_;
-    CatchTable *catchTable_;
-    VReg funcObj_ {};
-    bool handleReturn_ {};
+  PandaGen *pg_;
+  CatchTable *catchTable_;
+  VReg funcObj_{};
+  bool handleReturn_{};
 
 private:
-    void resumeGenerator(const ir::AstNode *node, VReg completionType, VReg completionValue) const;
+  void resumeGenerator(const ir::AstNode *node, VReg completionType,
+                       VReg completionValue) const;
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

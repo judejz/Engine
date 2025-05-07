@@ -17,16 +17,16 @@
 #define ECMASCRIPT_TEST_RUNTIME_STUBS_H
 namespace panda::ecmascript {
 #ifndef NDEBUG
-    #define TEST_RUNTIME_STUB_GC_LIST(V)         \
-        V(DefineAotFunc)                         \
-        V(GetPrintFunc)                          \
-        V(GetBindFunc)                           \
-        V(DefineProxyFunc)                       \
-        V(DefineProxyFunc2)                      \
-        V(DefineProxyHandler)                    \
-        V(DumpTaggedType)
+#define TEST_RUNTIME_STUB_GC_LIST(V)                                           \
+  V(DefineAotFunc)                                                             \
+  V(GetPrintFunc)                                                              \
+  V(GetBindFunc)                                                               \
+  V(DefineProxyFunc)                                                           \
+  V(DefineProxyFunc2)                                                          \
+  V(DefineProxyHandler)                                                        \
+  V(DumpTaggedType)
 #else
-    #define TEST_RUNTIME_STUB_GC_LIST(V)
+#define TEST_RUNTIME_STUB_GC_LIST(V)
 #endif
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 #endif

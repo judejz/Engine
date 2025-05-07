@@ -14,11 +14,12 @@
  */
 
 #include "ans_convert_enum.h"
+
 #include "log.h"
 
 namespace OHOS {
 namespace NotificationNapi {
-bool AnsEnumUtil::ContentTypeJSToC(const ContentType &inType, NotificationContent::Type &outType)
+bool AnsEnumUtil::ContentTypeJSToC(const ContentType& inType, NotificationContent::Type& outType)
 {
     switch (inType) {
         case ContentType::NOTIFICATION_CONTENT_BASIC_TEXT:
@@ -48,5 +49,5 @@ bool AnsEnumUtil::ContentTypeJSToC(const ContentType &inType, NotificationConten
     }
     return true;
 }
-}
-}
+} // namespace NotificationNapi
+} // namespace OHOS

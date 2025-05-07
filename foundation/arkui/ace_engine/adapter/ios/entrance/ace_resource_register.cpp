@@ -29,9 +29,7 @@ const int SPLIT_COUNT = 2;
 
 namespace OHOS::Ace::Platform {
 
-AceResourceRegister::AceResourceRegister(void* object) : client_(object)
-{
-}
+AceResourceRegister::AceResourceRegister(void* object) : client_(object) {}
 
 AceResourceRegister::~AceResourceRegister()
 {

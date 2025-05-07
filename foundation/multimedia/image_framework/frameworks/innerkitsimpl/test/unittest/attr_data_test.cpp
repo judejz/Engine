@@ -14,24 +14,25 @@
  */
 
 #define private public
-#include <gtest/gtest.h>
-#include <fstream>
 #include "attr_data.h"
 #include "image_type.h"
 #include "plugin_errors.h"
+#include <fstream>
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 using namespace OHOS::Media;
 using namespace OHOS::MultimediaPlugin;
 namespace OHOS {
 namespace Multimedia {
-static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test.jpg";
+static const std::string IMAGE_INPUT_JPEG_PATH =
+    "/data/local/tmp/image/test.jpg";
 static constexpr uint8_t LOWER_BOUND_INDEX = 0;
 static constexpr uint8_t UPPER_BOUND_INDEX = 1;
 class AttrDataTest : public testing::Test {
 public:
-    AttrDataTest() {}
-    ~AttrDataTest() {}
+  AttrDataTest() {}
+  ~AttrDataTest() {}
 };
 
 /**
@@ -39,16 +40,15 @@ public:
  * @tc.desc: test SetData and ClearData data type is bool
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest001 start";
-    bool value = false;
-    MultimediaPlugin::AttrData aData(value);
-    bool value1 = false;
-    aData.SetData(value1);
-    ASSERT_EQ(aData.GetValue(value), SUCCESS);
-    aData.ClearData();
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest001 end";
+HWTEST_F(AttrDataTest, AttrDataTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest001 start";
+  bool value = false;
+  MultimediaPlugin::AttrData aData(value);
+  bool value1 = false;
+  aData.SetData(value1);
+  ASSERT_EQ(aData.GetValue(value), SUCCESS);
+  aData.ClearData();
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest001 end";
 }
 
 /**
@@ -56,16 +56,15 @@ HWTEST_F(AttrDataTest, AttrDataTest001, TestSize.Level3)
  * @tc.desc: test SetData and ClearData data type is bool
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest002 start";
-    bool value = true;
-    MultimediaPlugin::AttrData aData(value);
-    bool value1 = true;
-    aData.SetData(value1);
-    ASSERT_EQ(aData.GetValue(value), SUCCESS);
-    aData.ClearData();
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest002 end";
+HWTEST_F(AttrDataTest, AttrDataTest002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest002 start";
+  bool value = true;
+  MultimediaPlugin::AttrData aData(value);
+  bool value1 = true;
+  aData.SetData(value1);
+  ASSERT_EQ(aData.GetValue(value), SUCCESS);
+  aData.ClearData();
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest002 end";
 }
 
 /**
@@ -73,17 +72,16 @@ HWTEST_F(AttrDataTest, AttrDataTest002, TestSize.Level3)
  * @tc.desc: test SetData and ClearData data type is uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest003 start";
-    uint32_t value = 0;
-    MultimediaPlugin::AttrData aData(value);
-    uint32_t value1 = 2;
-    aData.SetData(value1);
-    ASSERT_EQ(aData.GetValue(value), SUCCESS);
-    aData.ClearData();
-    ASSERT_EQ(value, value1);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest003 end";
+HWTEST_F(AttrDataTest, AttrDataTest003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest003 start";
+  uint32_t value = 0;
+  MultimediaPlugin::AttrData aData(value);
+  uint32_t value1 = 2;
+  aData.SetData(value1);
+  ASSERT_EQ(aData.GetValue(value), SUCCESS);
+  aData.ClearData();
+  ASSERT_EQ(value, value1);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest003 end";
 }
 
 /**
@@ -91,16 +89,15 @@ HWTEST_F(AttrDataTest, AttrDataTest003, TestSize.Level3)
  * @tc.desc: test SetData and ClearData data type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest004, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest004 start";
-    std::string value = "0";
-    MultimediaPlugin::AttrData aData(value);
-    std::string value1 = "1";
-    uint32_t ret = aData.SetData(value1);
-    ASSERT_EQ(ret, SUCCESS);
-    aData.ClearData();
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest004 end";
+HWTEST_F(AttrDataTest, AttrDataTest004, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest004 start";
+  std::string value = "0";
+  MultimediaPlugin::AttrData aData(value);
+  std::string value1 = "1";
+  uint32_t ret = aData.SetData(value1);
+  ASSERT_EQ(ret, SUCCESS);
+  aData.ClearData();
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest004 end";
 }
 
 /**
@@ -108,16 +105,15 @@ HWTEST_F(AttrDataTest, AttrDataTest004, TestSize.Level3)
  * @tc.desc: test SetData and ClearData data type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest005, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest005 start";
-    std::string &&value = "11";
-    MultimediaPlugin::AttrData aData(value);
-    std::string &&value1 = "1";
-    uint32_t ret = aData.SetData(value1);
-    ASSERT_EQ(ret, SUCCESS);
-    aData.ClearData();
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest005 end";
+HWTEST_F(AttrDataTest, AttrDataTest005, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest005 start";
+  std::string &&value = "11";
+  MultimediaPlugin::AttrData aData(value);
+  std::string &&value1 = "1";
+  uint32_t ret = aData.SetData(value1);
+  ASSERT_EQ(ret, SUCCESS);
+  aData.ClearData();
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest005 end";
 }
 
 /**
@@ -125,18 +121,17 @@ HWTEST_F(AttrDataTest, AttrDataTest005, TestSize.Level3)
  * @tc.desc: test SetData and ClearData data type is uint32_t and uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest006, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest006 start";
-    uint32_t value1 = 0;
-    uint32_t value2 = 1000;
-    MultimediaPlugin::AttrData aData(value1, value2);
-    uint32_t value3 = 0;
-    uint32_t value4 = 1000;
-    uint32_t ret = aData.SetData(value3, value4);
-    ASSERT_EQ(ret, SUCCESS);
-    aData.ClearData();
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest006 end";
+HWTEST_F(AttrDataTest, AttrDataTest006, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest006 start";
+  uint32_t value1 = 0;
+  uint32_t value2 = 1000;
+  MultimediaPlugin::AttrData aData(value1, value2);
+  uint32_t value3 = 0;
+  uint32_t value4 = 1000;
+  uint32_t ret = aData.SetData(value3, value4);
+  ASSERT_EQ(ret, SUCCESS);
+  aData.ClearData();
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest006 end";
 }
 
 /**
@@ -144,18 +139,17 @@ HWTEST_F(AttrDataTest, AttrDataTest006, TestSize.Level3)
  * @tc.desc: test SetData data and ClearData type is uint32_t and uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest007, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest007 start";
-    uint32_t value1 = 100;
-    uint32_t value2 = 1;
-    MultimediaPlugin::AttrData aData(value1, value2);
-    uint32_t value3 = 0;
-    uint32_t value4 = 1000;
-    uint32_t ret = aData.SetData(value3, value4);
-    ASSERT_EQ(ret, SUCCESS);
-    aData.ClearData();
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest007 end";
+HWTEST_F(AttrDataTest, AttrDataTest007, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest007 start";
+  uint32_t value1 = 100;
+  uint32_t value2 = 1;
+  MultimediaPlugin::AttrData aData(value1, value2);
+  uint32_t value3 = 0;
+  uint32_t value4 = 1000;
+  uint32_t ret = aData.SetData(value3, value4);
+  ASSERT_EQ(ret, SUCCESS);
+  aData.ClearData();
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest007 end";
 }
 
 /**
@@ -163,18 +157,17 @@ HWTEST_F(AttrDataTest, AttrDataTest007, TestSize.Level3)
  * @tc.desc: test SetData and ClearData data type is uint32_t and uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest008, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest008 start";
-    uint32_t value1 = 0;
-    uint32_t value2 = 1000;
-    MultimediaPlugin::AttrData aData(value1, value2);
-    uint32_t value3 = 1000;
-    uint32_t value4 = 0;
-    uint32_t ret = aData.SetData(value3, value4);
-    ASSERT_NE(ret, SUCCESS);
-    aData.ClearData();
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest008 end";
+HWTEST_F(AttrDataTest, AttrDataTest008, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest008 start";
+  uint32_t value1 = 0;
+  uint32_t value2 = 1000;
+  MultimediaPlugin::AttrData aData(value1, value2);
+  uint32_t value3 = 1000;
+  uint32_t value4 = 0;
+  uint32_t ret = aData.SetData(value3, value4);
+  ASSERT_NE(ret, SUCCESS);
+  aData.ClearData();
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest008 end";
 }
 
 /**
@@ -182,15 +175,14 @@ HWTEST_F(AttrDataTest, AttrDataTest008, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string &&
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest009, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest009 start";
-    std::string &&value = "111";
-    MultimediaPlugin::AttrData aData(value);
-    std::string &&value1 = "1111";
-    uint32_t ret = aData.SetData(value1);
-    ASSERT_EQ(ret, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest009 end";
+HWTEST_F(AttrDataTest, AttrDataTest009, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest009 start";
+  std::string &&value = "111";
+  MultimediaPlugin::AttrData aData(value);
+  std::string &&value1 = "1111";
+  uint32_t ret = aData.SetData(value1);
+  ASSERT_EQ(ret, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest009 end";
 }
 
 /**
@@ -198,14 +190,13 @@ HWTEST_F(AttrDataTest, AttrDataTest009, TestSize.Level3)
  * @tc.desc: test InsertSet type is uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0010, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0010 start";
-    MultimediaPlugin::AttrData aData;
-    uint32_t value = 0;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0010 end";
+HWTEST_F(AttrDataTest, AttrDataTest0010, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0010 start";
+  MultimediaPlugin::AttrData aData;
+  uint32_t value = 0;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0010 end";
 }
 
 /**
@@ -213,14 +204,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0010, TestSize.Level3)
  * @tc.desc: test InsertSet type is uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0011, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0011 start";
-    MultimediaPlugin::AttrData aData;
-    uint32_t value = 1;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0011 end";
+HWTEST_F(AttrDataTest, AttrDataTest0011, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0011 start";
+  MultimediaPlugin::AttrData aData;
+  uint32_t value = 1;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0011 end";
 }
 
 /**
@@ -228,14 +218,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0011, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0012, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0012 start";
-    std::string value = "111";
-    MultimediaPlugin::AttrData aData(value);
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, ERR_UNSUPPORTED);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0012 end";
+HWTEST_F(AttrDataTest, AttrDataTest0012, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0012 start";
+  std::string value = "111";
+  MultimediaPlugin::AttrData aData(value);
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, ERR_UNSUPPORTED);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0012 end";
 }
 
 /**
@@ -243,14 +232,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0012, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0013, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0013 start";
-    std::string value = "111";
-    MultimediaPlugin::AttrData aData;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0013 end";
+HWTEST_F(AttrDataTest, AttrDataTest0013, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0013 start";
+  std::string value = "111";
+  MultimediaPlugin::AttrData aData;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0013 end";
 }
 
 /**
@@ -258,14 +246,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0013, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0014, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0014 start";
-    std::string value = "";
-    MultimediaPlugin::AttrData aData;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0014 end";
+HWTEST_F(AttrDataTest, AttrDataTest0014, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0014 start";
+  std::string value = "";
+  MultimediaPlugin::AttrData aData;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0014 end";
 }
 
 /**
@@ -273,14 +260,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0014, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0015, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0015 start";
-    std::string &&value = "11";
-    MultimediaPlugin::AttrData aData(value);
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, ERR_UNSUPPORTED);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0015 end";
+HWTEST_F(AttrDataTest, AttrDataTest0015, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0015 start";
+  std::string &&value = "11";
+  MultimediaPlugin::AttrData aData(value);
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, ERR_UNSUPPORTED);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0015 end";
 }
 
 /**
@@ -288,14 +274,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0015, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0016, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0016 start";
-    std::string &&value = "11";
-    MultimediaPlugin::AttrData aData;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0016 end";
+HWTEST_F(AttrDataTest, AttrDataTest0016, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0016 start";
+  std::string &&value = "11";
+  MultimediaPlugin::AttrData aData;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0016 end";
 }
 
 /**
@@ -303,14 +288,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0016, TestSize.Level3)
  * @tc.desc: test InRange type is bool
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0017, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0017 start";
-    MultimediaPlugin::AttrData aData(true);
-    bool value = true;
-    bool ret = aData.InRange(value);
-    ASSERT_EQ(ret, true);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0017 end";
+HWTEST_F(AttrDataTest, AttrDataTest0017, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0017 start";
+  MultimediaPlugin::AttrData aData(true);
+  bool value = true;
+  bool ret = aData.InRange(value);
+  ASSERT_EQ(ret, true);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0017 end";
 }
 
 /**
@@ -318,14 +302,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0017, TestSize.Level3)
  * @tc.desc: test InRange type is bool
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0018, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0018 start";
-    MultimediaPlugin::AttrData aData;
-    bool value = false;
-    bool ret = aData.InRange(value);
-    ASSERT_EQ(ret, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0018 end";
+HWTEST_F(AttrDataTest, AttrDataTest0018, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0018 start";
+  MultimediaPlugin::AttrData aData;
+  bool value = false;
+  bool ret = aData.InRange(value);
+  ASSERT_EQ(ret, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0018 end";
 }
 
 /**
@@ -333,15 +316,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0018, TestSize.Level3)
  * @tc.desc: test InRange type is uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0019, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0019 start";
-    uint32_t value = 11;
-    MultimediaPlugin::AttrData aData(value);
-    uint32_t value1 = 1;
-    bool ret = aData.InRange(value1);
-    ASSERT_EQ(ret, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0019 end";
+HWTEST_F(AttrDataTest, AttrDataTest0019, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0019 start";
+  uint32_t value = 11;
+  MultimediaPlugin::AttrData aData(value);
+  uint32_t value1 = 1;
+  bool ret = aData.InRange(value1);
+  ASSERT_EQ(ret, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0019 end";
 }
 
 /**
@@ -349,14 +331,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0019, TestSize.Level3)
  * @tc.desc: test InRange type is uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0020, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0020 start";
-    MultimediaPlugin::AttrData aData;
-    uint32_t value = 1;
-    bool ret = aData.InRange(value);
-    ASSERT_EQ(ret, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0020 end";
+HWTEST_F(AttrDataTest, AttrDataTest0020, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0020 start";
+  MultimediaPlugin::AttrData aData;
+  uint32_t value = 1;
+  bool ret = aData.InRange(value);
+  ASSERT_EQ(ret, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0020 end";
 }
 
 /**
@@ -364,15 +345,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0020, TestSize.Level3)
  * @tc.desc: test InRange type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0021, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0021 start";
-    std::string value = "1";
-    MultimediaPlugin::AttrData aData(value);
-    std::string value1 = "11";
-    bool ret = aData.InRange(value1);
-    ASSERT_EQ(ret, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0021 end";
+HWTEST_F(AttrDataTest, AttrDataTest0021, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0021 start";
+  std::string value = "1";
+  MultimediaPlugin::AttrData aData(value);
+  std::string value1 = "11";
+  bool ret = aData.InRange(value1);
+  ASSERT_EQ(ret, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0021 end";
 }
 
 /**
@@ -380,14 +360,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0021, TestSize.Level3)
  * @tc.desc: test InRange type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0022, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0022 start";
-    MultimediaPlugin::AttrData aData;
-    std::string value1 = "11";
-    bool ret = aData.InRange(value1);
-    ASSERT_EQ(ret, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0022 end";
+HWTEST_F(AttrDataTest, AttrDataTest0022, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0022 start";
+  MultimediaPlugin::AttrData aData;
+  std::string value1 = "11";
+  bool ret = aData.InRange(value1);
+  ASSERT_EQ(ret, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0022 end";
 }
 
 /**
@@ -395,15 +374,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0022, TestSize.Level3)
  * @tc.desc: test InRange type is MultimediaPlugin::AttrData
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0023, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0023 start";
-    MultimediaPlugin::AttrData aData;
-    MultimediaPlugin::AttrData data;
-    MultimediaPlugin::AttrData aData1(data);
-    bool ret = aData.InRange(aData1);
-    ASSERT_EQ(ret, true);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0023 end";
+HWTEST_F(AttrDataTest, AttrDataTest0023, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0023 start";
+  MultimediaPlugin::AttrData aData;
+  MultimediaPlugin::AttrData data;
+  MultimediaPlugin::AttrData aData1(data);
+  bool ret = aData.InRange(aData1);
+  ASSERT_EQ(ret, true);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0023 end";
 }
 
 /**
@@ -411,14 +389,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0023, TestSize.Level3)
  * @tc.desc: test InRange type is MultimediaPlugin::AttrData
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0024, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0024 start";
-    MultimediaPlugin::AttrData aData;
-    MultimediaPlugin::AttrData aData1;
-    bool ret = aData.InRange(aData1);
-    ASSERT_EQ(ret, true);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0024 end";
+HWTEST_F(AttrDataTest, AttrDataTest0024, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0024 start";
+  MultimediaPlugin::AttrData aData;
+  MultimediaPlugin::AttrData aData1;
+  bool ret = aData.InRange(aData1);
+  ASSERT_EQ(ret, true);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0024 end";
 }
 
 /**
@@ -426,13 +403,12 @@ HWTEST_F(AttrDataTest, AttrDataTest0024, TestSize.Level3)
  * @tc.desc: test GetType
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0025, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0025 start";
-    MultimediaPlugin::AttrData aData;
-    AttrDataType type = aData.GetType();
-    ASSERT_EQ(type, AttrDataType::ATTR_DATA_NULL);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0025 end";
+HWTEST_F(AttrDataTest, AttrDataTest0025, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0025 start";
+  MultimediaPlugin::AttrData aData;
+  AttrDataType type = aData.GetType();
+  ASSERT_EQ(type, AttrDataType::ATTR_DATA_NULL);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0025 end";
 }
 
 /**
@@ -440,15 +416,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0025, TestSize.Level3)
  * @tc.desc: test GetMinValue and data type is uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0026, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0026 start";
-    uint32_t value = 1;
-    MultimediaPlugin::AttrData aData(value);
-    uint32_t v;
-    uint32_t ret = aData.GetMinValue(v);
-    ASSERT_EQ(ret, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0026 end";
+HWTEST_F(AttrDataTest, AttrDataTest0026, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0026 start";
+  uint32_t value = 1;
+  MultimediaPlugin::AttrData aData(value);
+  uint32_t v;
+  uint32_t ret = aData.GetMinValue(v);
+  ASSERT_EQ(ret, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0026 end";
 }
 
 /**
@@ -456,14 +431,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0026, TestSize.Level3)
  * @tc.desc: test GetMinValue and data type is uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0027, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0027 start";
-    MultimediaPlugin::AttrData aData;
-    uint32_t v;
-    uint32_t ret = aData.GetMinValue(v);
-    ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0027 end";
+HWTEST_F(AttrDataTest, AttrDataTest0027, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0027 start";
+  MultimediaPlugin::AttrData aData;
+  uint32_t v;
+  uint32_t ret = aData.GetMinValue(v);
+  ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0027 end";
 }
 
 /**
@@ -471,15 +445,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0027, TestSize.Level3)
  * @tc.desc: test GetMaxValue and data type is uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0028, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0028 start";
-    uint32_t value = 1;
-    MultimediaPlugin::AttrData aData(value);
-    uint32_t v;
-    uint32_t ret = aData.GetMaxValue(v);
-    ASSERT_EQ(ret, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0028 end";
+HWTEST_F(AttrDataTest, AttrDataTest0028, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0028 start";
+  uint32_t value = 1;
+  MultimediaPlugin::AttrData aData(value);
+  uint32_t v;
+  uint32_t ret = aData.GetMaxValue(v);
+  ASSERT_EQ(ret, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0028 end";
 }
 
 /**
@@ -487,14 +460,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0028, TestSize.Level3)
  * @tc.desc: test GetMaxValue and data type is uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0029, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0029 start";
-    MultimediaPlugin::AttrData aData;
-    uint32_t v;
-    uint32_t ret = aData.GetMaxValue(v);
-    ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0029 end";
+HWTEST_F(AttrDataTest, AttrDataTest0029, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0029 start";
+  MultimediaPlugin::AttrData aData;
+  uint32_t v;
+  uint32_t ret = aData.GetMaxValue(v);
+  ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0029 end";
 }
 
 /**
@@ -502,20 +474,19 @@ HWTEST_F(AttrDataTest, AttrDataTest0029, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0030, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0030 start";
-    uint32_t value1 = 0;
-    uint32_t value2 = 1000;
-    MultimediaPlugin::AttrData aData(value1, value2);
-    uint32_t value3 = 0;
-    uint32_t value4 = 1000;
-    uint32_t ret = aData.SetData(value3, value4);
-    ASSERT_EQ(ret, SUCCESS);
-    uint32_t value0 = 1;
-    bool res = aData.InRange(value0);
-    ASSERT_EQ(res, true);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0030 end";
+HWTEST_F(AttrDataTest, AttrDataTest0030, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0030 start";
+  uint32_t value1 = 0;
+  uint32_t value2 = 1000;
+  MultimediaPlugin::AttrData aData(value1, value2);
+  uint32_t value3 = 0;
+  uint32_t value4 = 1000;
+  uint32_t ret = aData.SetData(value3, value4);
+  ASSERT_EQ(ret, SUCCESS);
+  uint32_t value0 = 1;
+  bool res = aData.InRange(value0);
+  ASSERT_EQ(res, true);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0030 end";
 }
 
 /**
@@ -523,17 +494,16 @@ HWTEST_F(AttrDataTest, AttrDataTest0030, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0031, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0031 start";
-    MultimediaPlugin::AttrData aData;
-    std::string value = "1";
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    std::string value1 = "11";
-    bool res = aData.InRange(value1);
-    ASSERT_EQ(res, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0031 end";
+HWTEST_F(AttrDataTest, AttrDataTest0031, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0031 start";
+  MultimediaPlugin::AttrData aData;
+  std::string value = "1";
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  std::string value1 = "11";
+  bool res = aData.InRange(value1);
+  ASSERT_EQ(res, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0031 end";
 }
 
 /**
@@ -541,15 +511,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0031, TestSize.Level3)
  * @tc.desc: test GetValue and data type is bool
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0033, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0033 start";
-    bool value = true;
-    MultimediaPlugin::AttrData aData(value);
-    bool v;
-    uint32_t ret = aData.GetValue(v);
-    ASSERT_EQ(ret, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0033 end";
+HWTEST_F(AttrDataTest, AttrDataTest0033, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0033 start";
+  bool value = true;
+  MultimediaPlugin::AttrData aData(value);
+  bool v;
+  uint32_t ret = aData.GetValue(v);
+  ASSERT_EQ(ret, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0033 end";
 }
 
 /**
@@ -557,14 +526,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0033, TestSize.Level3)
  * @tc.desc: test GetValue and data type is bool
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0034, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0034 start";
-    MultimediaPlugin::AttrData aData;
-    bool v;
-    uint32_t ret = aData.GetValue(v);
-    ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0034 end";
+HWTEST_F(AttrDataTest, AttrDataTest0034, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0034 start";
+  MultimediaPlugin::AttrData aData;
+  bool v;
+  uint32_t ret = aData.GetValue(v);
+  ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0034 end";
 }
 
 /**
@@ -572,15 +540,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0034, TestSize.Level3)
  * @tc.desc: test GetValue and data type is uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0035, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0035 start";
-    uint32_t value = 1;
-    MultimediaPlugin::AttrData aData(value);
-    uint32_t v;
-    uint32_t ret = aData.GetValue(v);
-    ASSERT_EQ(ret, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0035 end";
+HWTEST_F(AttrDataTest, AttrDataTest0035, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0035 start";
+  uint32_t value = 1;
+  MultimediaPlugin::AttrData aData(value);
+  uint32_t v;
+  uint32_t ret = aData.GetValue(v);
+  ASSERT_EQ(ret, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0035 end";
 }
 
 /**
@@ -588,14 +555,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0035, TestSize.Level3)
  * @tc.desc: test GetValue and data type is uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0036, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0036 start";
-    MultimediaPlugin::AttrData aData;
-    uint32_t v;
-    uint32_t ret = aData.GetValue(v);
-    ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0036 end";
+HWTEST_F(AttrDataTest, AttrDataTest0036, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0036 start";
+  MultimediaPlugin::AttrData aData;
+  uint32_t v;
+  uint32_t ret = aData.GetValue(v);
+  ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0036 end";
 }
 
 /**
@@ -603,15 +569,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0036, TestSize.Level3)
  * @tc.desc: test GetValue and data type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0037, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0037 start";
-    std::string value = "1";
-    MultimediaPlugin::AttrData aData(value);
-    std::string v;
-    uint32_t ret = aData.GetValue(v);
-    ASSERT_EQ(ret, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0037 end";
+HWTEST_F(AttrDataTest, AttrDataTest0037, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0037 start";
+  std::string value = "1";
+  MultimediaPlugin::AttrData aData(value);
+  std::string v;
+  uint32_t ret = aData.GetValue(v);
+  ASSERT_EQ(ret, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0037 end";
 }
 
 /**
@@ -619,14 +584,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0037, TestSize.Level3)
  * @tc.desc: test GetValue and data type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0038, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0038 start";
-    MultimediaPlugin::AttrData aData;
-    std::string v;
-    uint32_t ret = aData.GetValue(v);
-    ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0038 end";
+HWTEST_F(AttrDataTest, AttrDataTest0038, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0038 start";
+  MultimediaPlugin::AttrData aData;
+  std::string v;
+  uint32_t ret = aData.GetValue(v);
+  ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0038 end";
 }
 
 /**
@@ -634,18 +598,17 @@ HWTEST_F(AttrDataTest, AttrDataTest0038, TestSize.Level3)
  * @tc.desc: test GetValue and data type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0039, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0039 start";
-    MultimediaPlugin::AttrData aData;
-    bool value = true;
-    bool value1 = false;
-    aData.SetData(value1);
-    MultimediaPlugin::AttrData aData1(aData);
-    ASSERT_EQ(aData1.GetValue(value), SUCCESS);
-    ASSERT_EQ(value, value1);
-    aData1.ClearData();
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0039 end";
+HWTEST_F(AttrDataTest, AttrDataTest0039, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0039 start";
+  MultimediaPlugin::AttrData aData;
+  bool value = true;
+  bool value1 = false;
+  aData.SetData(value1);
+  MultimediaPlugin::AttrData aData1(aData);
+  ASSERT_EQ(aData1.GetValue(value), SUCCESS);
+  ASSERT_EQ(value, value1);
+  aData1.ClearData();
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0039 end";
 }
 
 /**
@@ -653,17 +616,16 @@ HWTEST_F(AttrDataTest, AttrDataTest0039, TestSize.Level3)
  * @tc.desc: test GetValue and data type is uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0040, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0040 start";
-    uint32_t value = 0;
-    uint32_t value1 = 1;
-    MultimediaPlugin::AttrData aData(value);
-    MultimediaPlugin::AttrData aData1(aData);
-    ASSERT_EQ(aData1.GetValue(value1), SUCCESS);
-    ASSERT_EQ(value, value1);
-    aData1.ClearData();
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0040 end";
+HWTEST_F(AttrDataTest, AttrDataTest0040, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0040 start";
+  uint32_t value = 0;
+  uint32_t value1 = 1;
+  MultimediaPlugin::AttrData aData(value);
+  MultimediaPlugin::AttrData aData1(aData);
+  ASSERT_EQ(aData1.GetValue(value1), SUCCESS);
+  ASSERT_EQ(value, value1);
+  aData1.ClearData();
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0040 end";
 }
 
 /**
@@ -671,16 +633,15 @@ HWTEST_F(AttrDataTest, AttrDataTest0040, TestSize.Level3)
  * @tc.desc: test InsertSet type is uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0041, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0041 start";
-    MultimediaPlugin::AttrData aData;
-    uint32_t value = 0;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    MultimediaPlugin::AttrData aData1(aData);
-    aData1.ClearData();
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0041 end";
+HWTEST_F(AttrDataTest, AttrDataTest0041, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0041 start";
+  MultimediaPlugin::AttrData aData;
+  uint32_t value = 0;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  MultimediaPlugin::AttrData aData1(aData);
+  aData1.ClearData();
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0041 end";
 }
 
 /**
@@ -688,16 +649,15 @@ HWTEST_F(AttrDataTest, AttrDataTest0041, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0042, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0042 start";
-    std::string value = "111";
-    MultimediaPlugin::AttrData aData;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    MultimediaPlugin::AttrData aData1(aData);
-    aData1.ClearData();
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0042 end";
+HWTEST_F(AttrDataTest, AttrDataTest0042, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0042 start";
+  std::string value = "111";
+  MultimediaPlugin::AttrData aData;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  MultimediaPlugin::AttrData aData1(aData);
+  aData1.ClearData();
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0042 end";
 }
 
 /**
@@ -705,19 +665,18 @@ HWTEST_F(AttrDataTest, AttrDataTest0042, TestSize.Level3)
  * @tc.desc: test SetData and ClearData data type is uint32_t and uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0043, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0043 start";
-    uint32_t value1 = 0;
-    uint32_t value2 = 1000;
-    MultimediaPlugin::AttrData aData(value1, value2);
-    uint32_t value3 = 0;
-    uint32_t value4 = 1000;
-    uint32_t ret = aData.SetData(value3, value4);
-    ASSERT_EQ(ret, SUCCESS);
-    MultimediaPlugin::AttrData aData1(aData);
-    aData1.ClearData();
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0043 end";
+HWTEST_F(AttrDataTest, AttrDataTest0043, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0043 start";
+  uint32_t value1 = 0;
+  uint32_t value2 = 1000;
+  MultimediaPlugin::AttrData aData(value1, value2);
+  uint32_t value3 = 0;
+  uint32_t value4 = 1000;
+  uint32_t ret = aData.SetData(value3, value4);
+  ASSERT_EQ(ret, SUCCESS);
+  MultimediaPlugin::AttrData aData1(aData);
+  aData1.ClearData();
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0043 end";
 }
 
 /**
@@ -725,16 +684,15 @@ HWTEST_F(AttrDataTest, AttrDataTest0043, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0044, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0044 start";
-    MultimediaPlugin::AttrData aData;
-    uint32_t value = 0;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    const std::string value1 = "111";
-    aData.SetData(value1);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0044 end";
+HWTEST_F(AttrDataTest, AttrDataTest0044, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0044 start";
+  MultimediaPlugin::AttrData aData;
+  uint32_t value = 0;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  const std::string value1 = "111";
+  aData.SetData(value1);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0044 end";
 }
 
 /**
@@ -742,15 +700,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0044, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0045, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0045 start";
-    std::string value1 = "111";
-    MultimediaPlugin::AttrData aData(value1);
-    uint32_t value = 0;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, ERR_UNSUPPORTED);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0045 end";
+HWTEST_F(AttrDataTest, AttrDataTest0045, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0045 start";
+  std::string value1 = "111";
+  MultimediaPlugin::AttrData aData(value1);
+  uint32_t value = 0;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, ERR_UNSUPPORTED);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0045 end";
 }
 
 /**
@@ -758,17 +715,16 @@ HWTEST_F(AttrDataTest, AttrDataTest0045, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0046, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0046 start";
-    MultimediaPlugin::AttrData aData;
-    uint32_t value = 0;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    uint32_t value1 = 1;
-    bool res = aData.InRange(value1);
-    ASSERT_EQ(res, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0046 end";
+HWTEST_F(AttrDataTest, AttrDataTest0046, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0046 start";
+  MultimediaPlugin::AttrData aData;
+  uint32_t value = 0;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  uint32_t value1 = 1;
+  bool res = aData.InRange(value1);
+  ASSERT_EQ(res, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0046 end";
 }
 
 /**
@@ -776,16 +732,15 @@ HWTEST_F(AttrDataTest, AttrDataTest0046, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0047, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0047 start";
-    std::string value = "111";
-    MultimediaPlugin::AttrData aData;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    uint32_t res = aData.InsertSet(value);
-    ASSERT_EQ(res, ERR_INTERNAL);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0047 end";
+HWTEST_F(AttrDataTest, AttrDataTest0047, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0047 start";
+  std::string value = "111";
+  MultimediaPlugin::AttrData aData;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  uint32_t res = aData.InsertSet(value);
+  ASSERT_EQ(res, ERR_INTERNAL);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0047 end";
 }
 
 /**
@@ -793,16 +748,15 @@ HWTEST_F(AttrDataTest, AttrDataTest0047, TestSize.Level3)
  * @tc.desc: test InsertSet type is uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0048, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0048 start";
-    uint32_t value = 1;
-    MultimediaPlugin::AttrData aData;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    uint32_t res = aData.InsertSet(value);
-    ASSERT_EQ(res, ERR_GENERAL);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0048 end";
+HWTEST_F(AttrDataTest, AttrDataTest0048, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0048 start";
+  uint32_t value = 1;
+  MultimediaPlugin::AttrData aData;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  uint32_t res = aData.InsertSet(value);
+  ASSERT_EQ(res, ERR_GENERAL);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0048 end";
 }
 
 /**
@@ -810,17 +764,16 @@ HWTEST_F(AttrDataTest, AttrDataTest0048, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0049, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0049 start";
-    std::string value = "111";
-    std::string value1 = "1111";
-    MultimediaPlugin::AttrData aData;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    uint32_t res = aData.InsertSet(value1);
-    ASSERT_EQ(res, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0049 end";
+HWTEST_F(AttrDataTest, AttrDataTest0049, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0049 start";
+  std::string value = "111";
+  std::string value1 = "1111";
+  MultimediaPlugin::AttrData aData;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  uint32_t res = aData.InsertSet(value1);
+  ASSERT_EQ(res, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0049 end";
 }
 
 /**
@@ -828,17 +781,16 @@ HWTEST_F(AttrDataTest, AttrDataTest0049, TestSize.Level3)
  * @tc.desc: test InsertSet type is uint32_t
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0050, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0050 start";
-    uint32_t value = 1;
-    uint32_t value1 = 11;
-    MultimediaPlugin::AttrData aData;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    uint32_t res = aData.InsertSet(value1);
-    ASSERT_EQ(res, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0050 end";
+HWTEST_F(AttrDataTest, AttrDataTest0050, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0050 start";
+  uint32_t value = 1;
+  uint32_t value1 = 11;
+  MultimediaPlugin::AttrData aData;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  uint32_t res = aData.InsertSet(value1);
+  ASSERT_EQ(res, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0050 end";
 }
 
 /**
@@ -846,14 +798,13 @@ HWTEST_F(AttrDataTest, AttrDataTest0050, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string &&
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0051, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0051 start";
-    std::string &&value = "111";
-    MultimediaPlugin::AttrData aData;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0051 end";
+HWTEST_F(AttrDataTest, AttrDataTest0051, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0051 start";
+  std::string &&value = "111";
+  MultimediaPlugin::AttrData aData;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0051 end";
 }
 
 /**
@@ -861,16 +812,15 @@ HWTEST_F(AttrDataTest, AttrDataTest0051, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string &&
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0052, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0052 start";
-    std::string &&value = "111";
-    MultimediaPlugin::AttrData aData;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    uint32_t res = aData.InsertSet(value);
-    ASSERT_EQ(res, ERR_INTERNAL);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0052 end";
+HWTEST_F(AttrDataTest, AttrDataTest0052, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0052 start";
+  std::string &&value = "111";
+  MultimediaPlugin::AttrData aData;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  uint32_t res = aData.InsertSet(value);
+  ASSERT_EQ(res, ERR_INTERNAL);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0052 end";
 }
 
 /**
@@ -878,17 +828,16 @@ HWTEST_F(AttrDataTest, AttrDataTest0052, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string &&
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0053, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0053 start";
-    std::string &&value = "111";
-    std::string &&value1 = "1111";
-    MultimediaPlugin::AttrData aData;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    uint32_t res = aData.InsertSet(value1);
-    ASSERT_EQ(res, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0053 end";
+HWTEST_F(AttrDataTest, AttrDataTest0053, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0053 start";
+  std::string &&value = "111";
+  std::string &&value1 = "1111";
+  MultimediaPlugin::AttrData aData;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  uint32_t res = aData.InsertSet(value1);
+  ASSERT_EQ(res, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0053 end";
 }
 
 /**
@@ -896,15 +845,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0053, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0054, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0054 start";
-    uint32_t value = 0;
-    MultimediaPlugin::AttrData aData(value);
-    std::string &&value1 = "111";
-    uint32_t ret = aData.InsertSet(value1);
-    ASSERT_EQ(ret, ERR_UNSUPPORTED);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0054 end";
+HWTEST_F(AttrDataTest, AttrDataTest0054, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0054 start";
+  uint32_t value = 0;
+  MultimediaPlugin::AttrData aData(value);
+  std::string &&value1 = "111";
+  uint32_t ret = aData.InsertSet(value1);
+  ASSERT_EQ(ret, ERR_UNSUPPORTED);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0054 end";
 }
 
 /**
@@ -912,17 +860,16 @@ HWTEST_F(AttrDataTest, AttrDataTest0054, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0055, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0055 start";
-    MultimediaPlugin::AttrData aData;
-    std::string value = "1";
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    MultimediaPlugin::AttrData aData1;
-    bool res = aData1.InRange(aData);
-    ASSERT_EQ(res, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0055 end";
+HWTEST_F(AttrDataTest, AttrDataTest0055, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0055 start";
+  MultimediaPlugin::AttrData aData;
+  std::string value = "1";
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  MultimediaPlugin::AttrData aData1;
+  bool res = aData1.InRange(aData);
+  ASSERT_EQ(res, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0055 end";
 }
 
 /**
@@ -930,17 +877,16 @@ HWTEST_F(AttrDataTest, AttrDataTest0055, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0056, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0055 start";
-    MultimediaPlugin::AttrData aData;
-    uint32_t value = 1;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    MultimediaPlugin::AttrData aData1;
-    bool res = aData1.InRange(aData);
-    ASSERT_EQ(res, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0056 end";
+HWTEST_F(AttrDataTest, AttrDataTest0056, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0055 start";
+  MultimediaPlugin::AttrData aData;
+  uint32_t value = 1;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  MultimediaPlugin::AttrData aData1;
+  bool res = aData1.InRange(aData);
+  ASSERT_EQ(res, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0056 end";
 }
 
 /**
@@ -948,15 +894,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0056, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0057, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0057 start";
-    std::string value = "1";
-    MultimediaPlugin::AttrData aData(value);
-    MultimediaPlugin::AttrData aData1;
-    bool res = aData1.InRange(aData);
-    ASSERT_EQ(res, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0057 end";
+HWTEST_F(AttrDataTest, AttrDataTest0057, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0057 start";
+  std::string value = "1";
+  MultimediaPlugin::AttrData aData(value);
+  MultimediaPlugin::AttrData aData1;
+  bool res = aData1.InRange(aData);
+  ASSERT_EQ(res, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0057 end";
 }
 
 /**
@@ -964,15 +909,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0057, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0058, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0058 start";
-    uint32_t value = 1;
-    MultimediaPlugin::AttrData aData(value);
-    MultimediaPlugin::AttrData aData1;
-    bool res = aData1.InRange(aData);
-    ASSERT_EQ(res, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0058 end";
+HWTEST_F(AttrDataTest, AttrDataTest0058, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0058 start";
+  uint32_t value = 1;
+  MultimediaPlugin::AttrData aData(value);
+  MultimediaPlugin::AttrData aData1;
+  bool res = aData1.InRange(aData);
+  ASSERT_EQ(res, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0058 end";
 }
 
 /**
@@ -980,15 +924,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0058, TestSize.Level3)
  * @tc.desc: test InsertSet type is std::string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0059, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0059 start";
-    bool value = true;
-    MultimediaPlugin::AttrData aData(value);
-    MultimediaPlugin::AttrData aData1;
-    bool res = aData1.InRange(aData);
-    ASSERT_EQ(res, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0059 end";
+HWTEST_F(AttrDataTest, AttrDataTest0059, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0059 start";
+  bool value = true;
+  MultimediaPlugin::AttrData aData(value);
+  MultimediaPlugin::AttrData aData1;
+  bool res = aData1.InRange(aData);
+  ASSERT_EQ(res, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0059 end";
 }
 
 /**
@@ -996,20 +939,19 @@ HWTEST_F(AttrDataTest, AttrDataTest0059, TestSize.Level3)
  * @tc.desc: test InsertSet type is range
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0060, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0060 start";
-    uint32_t value1 = 0;
-    uint32_t value2 = 1000;
-    MultimediaPlugin::AttrData aData(value1, value2);
-    uint32_t value3 = 0;
-    uint32_t value4 = 1000;
-    uint32_t ret = aData.SetData(value3, value4);
-    ASSERT_EQ(ret, SUCCESS);
-    MultimediaPlugin::AttrData aData1;
-    bool res = aData1.InRange(aData);
-    ASSERT_EQ(res, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0060 end";
+HWTEST_F(AttrDataTest, AttrDataTest0060, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0060 start";
+  uint32_t value1 = 0;
+  uint32_t value2 = 1000;
+  MultimediaPlugin::AttrData aData(value1, value2);
+  uint32_t value3 = 0;
+  uint32_t value4 = 1000;
+  uint32_t ret = aData.SetData(value3, value4);
+  ASSERT_EQ(ret, SUCCESS);
+  MultimediaPlugin::AttrData aData1;
+  bool res = aData1.InRange(aData);
+  ASSERT_EQ(res, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0060 end";
 }
 
 /**
@@ -1017,20 +959,19 @@ HWTEST_F(AttrDataTest, AttrDataTest0060, TestSize.Level3)
  * @tc.desc: test GetMinValue and data type is uint32_t range
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0061, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0061 start";
-    uint32_t value1 = 0;
-    uint32_t value2 = 1000;
-    MultimediaPlugin::AttrData aData(value1, value2);
-    uint32_t value3 = 0;
-    uint32_t value4 = 1000;
-    uint32_t ret = aData.SetData(value3, value4);
-    ASSERT_EQ(ret, SUCCESS);
-    uint32_t v;
-    uint32_t res = aData.GetMinValue(v);
-    ASSERT_EQ(res, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0061 end";
+HWTEST_F(AttrDataTest, AttrDataTest0061, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0061 start";
+  uint32_t value1 = 0;
+  uint32_t value2 = 1000;
+  MultimediaPlugin::AttrData aData(value1, value2);
+  uint32_t value3 = 0;
+  uint32_t value4 = 1000;
+  uint32_t ret = aData.SetData(value3, value4);
+  ASSERT_EQ(ret, SUCCESS);
+  uint32_t v;
+  uint32_t res = aData.GetMinValue(v);
+  ASSERT_EQ(res, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0061 end";
 }
 
 /**
@@ -1038,17 +979,16 @@ HWTEST_F(AttrDataTest, AttrDataTest0061, TestSize.Level3)
  * @tc.desc: test GetMinValue and data type is uint32_t set
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0062, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0062 start";
-    MultimediaPlugin::AttrData aData;
-    uint32_t value = 1;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    uint32_t v;
-    uint32_t res = aData.GetMinValue(v);
-    ASSERT_EQ(res, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0062 end";
+HWTEST_F(AttrDataTest, AttrDataTest0062, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0062 start";
+  MultimediaPlugin::AttrData aData;
+  uint32_t value = 1;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  uint32_t v;
+  uint32_t res = aData.GetMinValue(v);
+  ASSERT_EQ(res, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0062 end";
 }
 
 /**
@@ -1056,20 +996,19 @@ HWTEST_F(AttrDataTest, AttrDataTest0062, TestSize.Level3)
  * @tc.desc: test GetMaxValue and data type is uint32_t range
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0063, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0063 start";
-    uint32_t value1 = 0;
-    uint32_t value2 = 1000;
-    MultimediaPlugin::AttrData aData(value1, value2);
-    uint32_t value3 = 0;
-    uint32_t value4 = 1000;
-    uint32_t ret = aData.SetData(value3, value4);
-    ASSERT_EQ(ret, SUCCESS);
-    uint32_t v;
-    uint32_t res = aData.GetMaxValue(v);
-    ASSERT_EQ(res, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0063 end";
+HWTEST_F(AttrDataTest, AttrDataTest0063, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0063 start";
+  uint32_t value1 = 0;
+  uint32_t value2 = 1000;
+  MultimediaPlugin::AttrData aData(value1, value2);
+  uint32_t value3 = 0;
+  uint32_t value4 = 1000;
+  uint32_t ret = aData.SetData(value3, value4);
+  ASSERT_EQ(ret, SUCCESS);
+  uint32_t v;
+  uint32_t res = aData.GetMaxValue(v);
+  ASSERT_EQ(res, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0063 end";
 }
 
 /**
@@ -1077,17 +1016,16 @@ HWTEST_F(AttrDataTest, AttrDataTest0063, TestSize.Level3)
  * @tc.desc: test GetMaxValue and data type is uint32_t set
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0064, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0064 start";
-    MultimediaPlugin::AttrData aData;
-    uint32_t value = 1;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    uint32_t v;
-    uint32_t res = aData.GetMaxValue(v);
-    ASSERT_EQ(res, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0064 end";
+HWTEST_F(AttrDataTest, AttrDataTest0064, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0064 start";
+  MultimediaPlugin::AttrData aData;
+  uint32_t value = 1;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  uint32_t v;
+  uint32_t res = aData.GetMaxValue(v);
+  ASSERT_EQ(res, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0064 end";
 }
 
 /**
@@ -1095,17 +1033,16 @@ HWTEST_F(AttrDataTest, AttrDataTest0064, TestSize.Level3)
  * @tc.desc: test GetMinValue and data type is uint32_t set
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0065, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0065 start";
-    MultimediaPlugin::AttrData aData;
-    uint32_t value = 1;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    const string *value1 = nullptr;
-    uint32_t res = aData.GetMinValue(value1);
-    ASSERT_EQ(res, ERR_INVALID_PARAMETER);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0065 end";
+HWTEST_F(AttrDataTest, AttrDataTest0065, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0065 start";
+  MultimediaPlugin::AttrData aData;
+  uint32_t value = 1;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  const string *value1 = nullptr;
+  uint32_t res = aData.GetMinValue(value1);
+  ASSERT_EQ(res, ERR_INVALID_PARAMETER);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0065 end";
 }
 
 /**
@@ -1113,17 +1050,16 @@ HWTEST_F(AttrDataTest, AttrDataTest0065, TestSize.Level3)
  * @tc.desc: test GetMinValue and data type is string set
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0066, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0066 start";
-    MultimediaPlugin::AttrData aData;
-    std::string value = "111";
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    const string *value1 = nullptr;
-    uint32_t res = aData.GetMinValue(value1);
-    ASSERT_EQ(res, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0066 end";
+HWTEST_F(AttrDataTest, AttrDataTest0066, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0066 start";
+  MultimediaPlugin::AttrData aData;
+  std::string value = "111";
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  const string *value1 = nullptr;
+  uint32_t res = aData.GetMinValue(value1);
+  ASSERT_EQ(res, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0066 end";
 }
 
 /**
@@ -1131,15 +1067,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0066, TestSize.Level3)
  * @tc.desc: test GetMinValue and data type is string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0067, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0067 start";
-    std::string value = "111";
-    MultimediaPlugin::AttrData aData(value);
-    const string *value1 = nullptr;
-    uint32_t res = aData.GetMinValue(value1);
-    ASSERT_EQ(res, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0067 end";
+HWTEST_F(AttrDataTest, AttrDataTest0067, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0067 start";
+  std::string value = "111";
+  MultimediaPlugin::AttrData aData(value);
+  const string *value1 = nullptr;
+  uint32_t res = aData.GetMinValue(value1);
+  ASSERT_EQ(res, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0067 end";
 }
 
 /**
@@ -1147,17 +1082,16 @@ HWTEST_F(AttrDataTest, AttrDataTest0067, TestSize.Level3)
  * @tc.desc: test GetMaxValue and data type is uint32_t set
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0068, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0068 start";
-    MultimediaPlugin::AttrData aData;
-    uint32_t value = 1;
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    const string *value1 = nullptr;
-    uint32_t res = aData.GetMaxValue(value1);
-    ASSERT_EQ(res, ERR_INVALID_PARAMETER);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0068 end";
+HWTEST_F(AttrDataTest, AttrDataTest0068, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0068 start";
+  MultimediaPlugin::AttrData aData;
+  uint32_t value = 1;
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  const string *value1 = nullptr;
+  uint32_t res = aData.GetMaxValue(value1);
+  ASSERT_EQ(res, ERR_INVALID_PARAMETER);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0068 end";
 }
 
 /**
@@ -1165,17 +1099,16 @@ HWTEST_F(AttrDataTest, AttrDataTest0068, TestSize.Level3)
  * @tc.desc: test GetMaxValue and data type is string set
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0069, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0069 start";
-    MultimediaPlugin::AttrData aData;
-    std::string value = "111";
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    const string *value1 = nullptr;
-    uint32_t res = aData.GetMaxValue(value1);
-    ASSERT_EQ(res, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0069 end";
+HWTEST_F(AttrDataTest, AttrDataTest0069, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0069 start";
+  MultimediaPlugin::AttrData aData;
+  std::string value = "111";
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  const string *value1 = nullptr;
+  uint32_t res = aData.GetMaxValue(value1);
+  ASSERT_EQ(res, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0069 end";
 }
 
 /**
@@ -1183,15 +1116,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0069, TestSize.Level3)
  * @tc.desc: test GetMaxValue and data type is string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0070, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0070 start";
-    std::string value = "111";
-    MultimediaPlugin::AttrData aData(value);
-    const string *value1 = nullptr;
-    uint32_t res = aData.GetMaxValue(value1);
-    ASSERT_EQ(res, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0070 end";
+HWTEST_F(AttrDataTest, AttrDataTest0070, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0070 start";
+  std::string value = "111";
+  MultimediaPlugin::AttrData aData(value);
+  const string *value1 = nullptr;
+  uint32_t res = aData.GetMaxValue(value1);
+  ASSERT_EQ(res, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0070 end";
 }
 
 /**
@@ -1199,17 +1131,16 @@ HWTEST_F(AttrDataTest, AttrDataTest0070, TestSize.Level3)
  * @tc.desc: test GetMaxValue and data type is string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0071, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0071 start";
-    MultimediaPlugin::AttrData aData;
-    std::string value = "111";
-    uint32_t ret = aData.InsertSet(value);
-    ASSERT_EQ(ret, SUCCESS);
-    const string *value1 = nullptr;
-    uint32_t res = aData.GetValue(value1);
-    ASSERT_EQ(res, ERR_INVALID_PARAMETER);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0071 end";
+HWTEST_F(AttrDataTest, AttrDataTest0071, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0071 start";
+  MultimediaPlugin::AttrData aData;
+  std::string value = "111";
+  uint32_t ret = aData.InsertSet(value);
+  ASSERT_EQ(ret, SUCCESS);
+  const string *value1 = nullptr;
+  uint32_t res = aData.GetValue(value1);
+  ASSERT_EQ(res, ERR_INVALID_PARAMETER);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0071 end";
 }
 
 /**
@@ -1217,15 +1148,14 @@ HWTEST_F(AttrDataTest, AttrDataTest0071, TestSize.Level3)
  * @tc.desc: test GetMaxValue and data type is string
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0072, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0072 start";
-    std::string value = "111";
-    MultimediaPlugin::AttrData aData(value);
-    const string *value1 = nullptr;
-    uint32_t res = aData.GetValue(value1);
-    ASSERT_EQ(res, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0072 end";
+HWTEST_F(AttrDataTest, AttrDataTest0072, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0072 start";
+  std::string value = "111";
+  MultimediaPlugin::AttrData aData(value);
+  const string *value1 = nullptr;
+  uint32_t res = aData.GetValue(value1);
+  ASSERT_EQ(res, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0072 end";
 }
 
 /**
@@ -1233,25 +1163,24 @@ HWTEST_F(AttrDataTest, AttrDataTest0072, TestSize.Level3)
  * @tc.desc: test AttrData::AttrData
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest0073, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0073 start";
-    uint32_t value = 1;
-    MultimediaPlugin::AttrData aData(value);
-    aData.SetData(value);
-    value = 2;
-    aData.SetData(value);
-    value = 3;
-    aData.SetData(value);
-    value = 4;
-    aData.SetData(value);
-    value = 5;
-    aData.SetData(value);
-    value = 6;
-    aData.SetData(value);
-    value = 7;
-    aData.SetData(value);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0073 end";
+HWTEST_F(AttrDataTest, AttrDataTest0073, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0073 start";
+  uint32_t value = 1;
+  MultimediaPlugin::AttrData aData(value);
+  aData.SetData(value);
+  value = 2;
+  aData.SetData(value);
+  value = 3;
+  aData.SetData(value);
+  value = 4;
+  aData.SetData(value);
+  value = 5;
+  aData.SetData(value);
+  value = 6;
+  aData.SetData(value);
+  value = 7;
+  aData.SetData(value);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest0073 end";
 }
 
 /**
@@ -1259,20 +1188,19 @@ HWTEST_F(AttrDataTest, AttrDataTest0073, TestSize.Level3)
  * @tc.desc: test InRange
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, InRangeTest0074, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: InRangeTest0074 start";
-    uint32_t value = 2;
-    MultimediaPlugin::AttrData aData(value);
-    bool res = aData.InRange(value);
-    ASSERT_EQ(res, true);
-    value = 6;
-    res = aData.InRange(value);
-    ASSERT_EQ(res, false);
-    value = 8;
-    res = aData.InRange(value);
-    ASSERT_EQ(res, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: InRange1Test0074 end";
+HWTEST_F(AttrDataTest, InRangeTest0074, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: InRangeTest0074 start";
+  uint32_t value = 2;
+  MultimediaPlugin::AttrData aData(value);
+  bool res = aData.InRange(value);
+  ASSERT_EQ(res, true);
+  value = 6;
+  res = aData.InRange(value);
+  ASSERT_EQ(res, false);
+  value = 8;
+  res = aData.InRange(value);
+  ASSERT_EQ(res, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: InRange1Test0074 end";
 }
 
 /**
@@ -1280,22 +1208,21 @@ HWTEST_F(AttrDataTest, InRangeTest0074, TestSize.Level3)
  * @tc.desc: test SetData
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, SetDataTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: SetDataTest001 start";
-    string &&value = "AttrData";
-    AttrData attrData(std::move(value));
-    ASSERT_EQ(attrData.type_, AttrDataType::ATTR_DATA_STRING);
-    ASSERT_EQ(*(attrData.value_.stringValue), "AttrData");
-    ASSERT_EQ(value, "");
+HWTEST_F(AttrDataTest, SetDataTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: SetDataTest001 start";
+  string &&value = "AttrData";
+  AttrData attrData(std::move(value));
+  ASSERT_EQ(attrData.type_, AttrDataType::ATTR_DATA_STRING);
+  ASSERT_EQ(*(attrData.value_.stringValue), "AttrData");
+  ASSERT_EQ(value, "");
 
-    attrData.type_ = AttrDataType::ATTR_DATA_STRING;
-    string &&value1 = "SetData";
-    uint32_t ret = attrData.SetData(std::move(value1));
-    ASSERT_EQ(*(attrData.value_.stringValue), "SetData");
-    ASSERT_EQ(value1, "");
-    ASSERT_EQ(ret, SUCCESS);
-    GTEST_LOG_(INFO) << "AttrDataTest: SetDataTest001 end";
+  attrData.type_ = AttrDataType::ATTR_DATA_STRING;
+  string &&value1 = "SetData";
+  uint32_t ret = attrData.SetData(std::move(value1));
+  ASSERT_EQ(*(attrData.value_.stringValue), "SetData");
+  ASSERT_EQ(value1, "");
+  ASSERT_EQ(ret, SUCCESS);
+  GTEST_LOG_(INFO) << "AttrDataTest: SetDataTest001 end";
 }
 
 /**
@@ -1303,29 +1230,28 @@ HWTEST_F(AttrDataTest, SetDataTest001, TestSize.Level3)
  * @tc.desc: test InsertSet
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, InsertSetTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: InsertSetTest001 start";
-    string &&value = "AttrData";
-    AttrData attrData(std::move(value));
-    attrData.type_ = AttrDataType::ATTR_DATA_NULL;
-    string &&value1 = "SetData";
-    uint32_t ret = attrData.InsertSet(std::move(value1));
-    ASSERT_EQ(attrData.type_, AttrDataType::ATTR_DATA_STRING_SET);
-    ASSERT_EQ(ret, SUCCESS);
+HWTEST_F(AttrDataTest, InsertSetTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: InsertSetTest001 start";
+  string &&value = "AttrData";
+  AttrData attrData(std::move(value));
+  attrData.type_ = AttrDataType::ATTR_DATA_NULL;
+  string &&value1 = "SetData";
+  uint32_t ret = attrData.InsertSet(std::move(value1));
+  ASSERT_EQ(attrData.type_, AttrDataType::ATTR_DATA_STRING_SET);
+  ASSERT_EQ(ret, SUCCESS);
 
-    attrData.type_ = AttrDataType::ATTR_DATA_BOOL;
-    ret = attrData.InsertSet(std::move(value1));
-    ASSERT_EQ(ret, ERR_UNSUPPORTED);
+  attrData.type_ = AttrDataType::ATTR_DATA_BOOL;
+  ret = attrData.InsertSet(std::move(value1));
+  ASSERT_EQ(ret, ERR_UNSUPPORTED);
 
-    attrData.type_ = AttrDataType::ATTR_DATA_STRING_SET;
-    ret = attrData.InsertSet(std::move(value1));
-    ASSERT_EQ(ret, SUCCESS);
+  attrData.type_ = AttrDataType::ATTR_DATA_STRING_SET;
+  ret = attrData.InsertSet(std::move(value1));
+  ASSERT_EQ(ret, SUCCESS);
 
-    attrData.value_.stringSet->insert(std::move(value1));
-    ret = attrData.InsertSet(std::move(value1));
-    ASSERT_EQ(ret, ERR_INTERNAL);
-    GTEST_LOG_(INFO) << "AttrDataTest: InsertSetTest001 end";
+  attrData.value_.stringSet->insert(std::move(value1));
+  ret = attrData.InsertSet(std::move(value1));
+  ASSERT_EQ(ret, ERR_INTERNAL);
+  GTEST_LOG_(INFO) << "AttrDataTest: InsertSetTest001 end";
 }
 
 /**
@@ -1333,15 +1259,14 @@ HWTEST_F(AttrDataTest, InsertSetTest001, TestSize.Level3)
  * @tc.desc: test InRange
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, InRangeTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: InRangeTest001 start";
-    AttrData attr;
-    AttrData attrData(attr);
-    attr.type_ = AttrDataType::ATTR_DATA_TYPE_INVALID;
-    bool ret = attrData.InRange(attr);
-    ASSERT_EQ(ret, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: InRangeTest001 end";
+HWTEST_F(AttrDataTest, InRangeTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: InRangeTest001 start";
+  AttrData attr;
+  AttrData attrData(attr);
+  attr.type_ = AttrDataType::ATTR_DATA_TYPE_INVALID;
+  bool ret = attrData.InRange(attr);
+  ASSERT_EQ(ret, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: InRangeTest001 end";
 }
 
 /**
@@ -1349,24 +1274,23 @@ HWTEST_F(AttrDataTest, InRangeTest001, TestSize.Level3)
  * @tc.desc: test GetMinValue and GetMaxValue
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest075, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest075 start";
-    uint32_t value = 0;
-    AttrData attrData(value);
-    uint32_t value1 = 0;
-    attrData.type_ = AttrDataType::ATTR_DATA_UINT32_SET;
-    attrData.value_.uint32Set = new (std::nothrow) std::set<uint32_t>();
-    ASSERT_NE(attrData.value_.uint32Set, nullptr);
+HWTEST_F(AttrDataTest, AttrDataTest075, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest075 start";
+  uint32_t value = 0;
+  AttrData attrData(value);
+  uint32_t value1 = 0;
+  attrData.type_ = AttrDataType::ATTR_DATA_UINT32_SET;
+  attrData.value_.uint32Set = new (std::nothrow) std::set<uint32_t>();
+  ASSERT_NE(attrData.value_.uint32Set, nullptr);
 
-    attrData.value_.uint32Set->begin() = attrData.value_.uint32Set->end();
-    uint32_t ret = attrData.GetMinValue(value1);
-    ASSERT_EQ(ret, ERR_GENERAL);
+  attrData.value_.uint32Set->begin() = attrData.value_.uint32Set->end();
+  uint32_t ret = attrData.GetMinValue(value1);
+  ASSERT_EQ(ret, ERR_GENERAL);
 
-    attrData.value_.uint32Set->rbegin() = attrData.value_.uint32Set->rend();
-    ret = attrData.GetMaxValue(value1);
-    ASSERT_EQ(ret, ERR_GENERAL);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest075 end";
+  attrData.value_.uint32Set->rbegin() = attrData.value_.uint32Set->rend();
+  ret = attrData.GetMaxValue(value1);
+  ASSERT_EQ(ret, ERR_GENERAL);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest075 end";
 }
 
 /**
@@ -1374,24 +1298,23 @@ HWTEST_F(AttrDataTest, AttrDataTest075, TestSize.Level3)
  * @tc.desc: test GetMinValue and GetMaxValue
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, AttrDataTest076, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest076 start";
-    string value = "AttrData";
-    AttrData attrData(value);
-    const string *value1 = nullptr;
-    attrData.type_ = AttrDataType::ATTR_DATA_STRING_SET;
-    attrData.value_.uint32Set = new (std::nothrow) std::set<uint32_t>();
-    ASSERT_NE(attrData.value_.uint32Set, nullptr);
+HWTEST_F(AttrDataTest, AttrDataTest076, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest076 start";
+  string value = "AttrData";
+  AttrData attrData(value);
+  const string *value1 = nullptr;
+  attrData.type_ = AttrDataType::ATTR_DATA_STRING_SET;
+  attrData.value_.uint32Set = new (std::nothrow) std::set<uint32_t>();
+  ASSERT_NE(attrData.value_.uint32Set, nullptr);
 
-    attrData.value_.uint32Set->begin() = attrData.value_.uint32Set->end();
-    uint32_t ret = attrData.GetMinValue(value1);
-    ASSERT_EQ(ret, ERR_GENERAL);
+  attrData.value_.uint32Set->begin() = attrData.value_.uint32Set->end();
+  uint32_t ret = attrData.GetMinValue(value1);
+  ASSERT_EQ(ret, ERR_GENERAL);
 
-    attrData.value_.uint32Set->rbegin() = attrData.value_.uint32Set->rend();
-    ret = attrData.GetMaxValue(value1);
-    ASSERT_EQ(ret, ERR_GENERAL);
-    GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest076 end";
+  attrData.value_.uint32Set->rbegin() = attrData.value_.uint32Set->rend();
+  ret = attrData.GetMaxValue(value1);
+  ASSERT_EQ(ret, ERR_GENERAL);
+  GTEST_LOG_(INFO) << "AttrDataTest: AttrDataTest076 end";
 }
 
 /**
@@ -1399,21 +1322,20 @@ HWTEST_F(AttrDataTest, AttrDataTest076, TestSize.Level3)
  * @tc.desc: test InRange
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, InRangeTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: InRangeTest002 start";
-    AttrData attrData;
-    std::set<uint32_t> uint32Set;
-    ASSERT_EQ(uint32Set.empty(), true);
-    bool ret = attrData.InRange(uint32Set);
-    ASSERT_EQ(ret, false);
+HWTEST_F(AttrDataTest, InRangeTest002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: InRangeTest002 start";
+  AttrData attrData;
+  std::set<uint32_t> uint32Set;
+  ASSERT_EQ(uint32Set.empty(), true);
+  bool ret = attrData.InRange(uint32Set);
+  ASSERT_EQ(ret, false);
 
-    attrData.type_ = AttrDataType::ATTR_DATA_UINT32;
-    uint32Set.insert(attrData.value_.uint32Value);
-    ASSERT_EQ(uint32Set.empty(), false);
-    ret = attrData.InRange(uint32Set);
-    ASSERT_EQ(ret, true);
-    GTEST_LOG_(INFO) << "AttrDataTest: InRangeTest002 end";
+  attrData.type_ = AttrDataType::ATTR_DATA_UINT32;
+  uint32Set.insert(attrData.value_.uint32Value);
+  ASSERT_EQ(uint32Set.empty(), false);
+  ret = attrData.InRange(uint32Set);
+  ASSERT_EQ(ret, true);
+  GTEST_LOG_(INFO) << "AttrDataTest: InRangeTest002 end";
 }
 
 /**
@@ -1421,28 +1343,27 @@ HWTEST_F(AttrDataTest, InRangeTest002, TestSize.Level3)
  * @tc.desc: test InRange
  * @tc.type: FUNC
  */
-HWTEST_F(AttrDataTest, InRangeTest003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "AttrDataTest: InRangeTest003 start";
-    AttrData attrData(1, 0);
-    bool ret = attrData.InRange(attrData.value_.uint32Rang);
-    ASSERT_EQ(attrData.value_.uint32Rang[LOWER_BOUND_INDEX], 1);
-    ASSERT_EQ(attrData.value_.uint32Rang[UPPER_BOUND_INDEX], 0);
-    ASSERT_EQ(ret, false);
+HWTEST_F(AttrDataTest, InRangeTest003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "AttrDataTest: InRangeTest003 start";
+  AttrData attrData(1, 0);
+  bool ret = attrData.InRange(attrData.value_.uint32Rang);
+  ASSERT_EQ(attrData.value_.uint32Rang[LOWER_BOUND_INDEX], 1);
+  ASSERT_EQ(attrData.value_.uint32Rang[UPPER_BOUND_INDEX], 0);
+  ASSERT_EQ(ret, false);
 
-    AttrData attr(0, 1);
-    attr.type_ = AttrDataType::ATTR_DATA_UINT32;
-    ret = attrData.InRange(attr.value_.uint32Rang);
-    ASSERT_EQ(ret, false);
+  AttrData attr(0, 1);
+  attr.type_ = AttrDataType::ATTR_DATA_UINT32;
+  ret = attrData.InRange(attr.value_.uint32Rang);
+  ASSERT_EQ(ret, false);
 
-    attr.type_ = AttrDataType::ATTR_DATA_UINT32_RANGE;
-    ret = attr.InRange(attr.value_.uint32Rang);
-    ASSERT_EQ(ret, true);
+  attr.type_ = AttrDataType::ATTR_DATA_UINT32_RANGE;
+  ret = attr.InRange(attr.value_.uint32Rang);
+  ASSERT_EQ(ret, true);
 
-    attr.type_ = AttrDataType::ATTR_DATA_TYPE_INVALID;
-    ret = attr.InRange(attr.value_.uint32Rang);
-    ASSERT_EQ(ret, false);
-    GTEST_LOG_(INFO) << "AttrDataTest: InRangeTest003 end";
+  attr.type_ = AttrDataType::ATTR_DATA_TYPE_INVALID;
+  ret = attr.InRange(attr.value_.uint32Rang);
+  ASSERT_EQ(ret, false);
+  GTEST_LOG_(INFO) << "AttrDataTest: InRangeTest003 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

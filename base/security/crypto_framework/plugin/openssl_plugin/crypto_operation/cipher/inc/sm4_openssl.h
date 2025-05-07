@@ -21,11 +21,11 @@
 extern "C" {
 #endif
 
-HcfResult HcfCipherSm4GeneratorSpiCreate(CipherAttr *attr, HcfCipherGeneratorSpi **generator);
+HcfResult HcfCipherSm4GeneratorSpiCreate(CipherAttr *attr,
+                                         HcfCipherGeneratorSpi **generator);
 
 #ifdef __cplusplus
 }
 #endif
 
 #endif
-

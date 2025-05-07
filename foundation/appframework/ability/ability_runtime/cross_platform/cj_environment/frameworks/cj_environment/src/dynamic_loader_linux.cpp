@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "dynamic_loader.h"
-
 #include <dlfcn.h>
+
+#include "dynamic_loader.h"
 
 extern "C" {
 void* DynamicLoadLibrary(const char* dlPath, unsigned int mode)

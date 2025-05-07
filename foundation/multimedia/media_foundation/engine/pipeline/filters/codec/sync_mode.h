@@ -23,29 +23,31 @@ namespace Media {
 namespace Pipeline {
 class SyncMode : public CodecMode {
 public:
-    explicit SyncMode(std::string name);
-    ~SyncMode() override;
+  explicit SyncMode(std::string name);
+  ~SyncMode() override;
 
-    ErrorCode Configure() override;
+  ErrorCode Configure() override;
 
-    ErrorCode PushData(const std::string &inPort, const AVBufferPtr& buffer, int64_t offset) override;
+  ErrorCode PushData(const std::string &inPort, const AVBufferPtr &buffer,
+                     int64_t offset) override;
 
-    ErrorCode Stop() override;
+  ErrorCode Stop() override;
 
-    void FlushStart() override;
+  void FlushStart() override;
 
-    void FlushEnd() override;
+  void FlushEnd() override;
 
-    void OnOutputBufferDone(const std::shared_ptr<Plugin::Buffer>& buffer) override;
+  void
+  OnOutputBufferDone(const std::shared_ptr<Plugin::Buffer> &buffer) override;
 
-    ErrorCode Prepare() override;
+  ErrorCode Prepare() override;
 
-    ErrorCode Release() override;
+  ErrorCode Release() override;
 
 protected:
-    ErrorCode HandleFrame(const std::shared_ptr<AVBuffer>& buffer);
+  ErrorCode HandleFrame(const std::shared_ptr<AVBuffer> &buffer);
 
-    ErrorCode FinishFrame();
+  ErrorCode FinishFrame();
 };
 } // namespace Pipeline
 } // namespace Media

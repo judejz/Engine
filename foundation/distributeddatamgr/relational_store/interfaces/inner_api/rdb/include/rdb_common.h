@@ -20,38 +20,38 @@
 namespace OHOS {
 namespace NativeRdb {
 enum class ConflictResolution {
-    /** Implements no action when conflict occurs.*/
-    ON_CONFLICT_NONE = 0,
-    /** Implements rollback operation when conflict occurs.*/
-    ON_CONFLICT_ROLLBACK,
-    /** Implements abort operation when conflict occurs.*/
-    ON_CONFLICT_ABORT,
-    /** Implements fail operation when conflict occurs.*/
-    ON_CONFLICT_FAIL,
-    /** Implements ignore operation when conflict occurs.*/
-    ON_CONFLICT_IGNORE,
-    /** Implements replace operation operator when conflict occurs.*/
-    ON_CONFLICT_REPLACE,
+  /** Implements no action when conflict occurs.*/
+  ON_CONFLICT_NONE = 0,
+  /** Implements rollback operation when conflict occurs.*/
+  ON_CONFLICT_ROLLBACK,
+  /** Implements abort operation when conflict occurs.*/
+  ON_CONFLICT_ABORT,
+  /** Implements fail operation when conflict occurs.*/
+  ON_CONFLICT_FAIL,
+  /** Implements ignore operation when conflict occurs.*/
+  ON_CONFLICT_IGNORE,
+  /** Implements replace operation operator when conflict occurs.*/
+  ON_CONFLICT_REPLACE,
 };
 
 enum RebuiltType : uint32_t {
-    NONE,
-    REBUILT,
-    REPAIRED,
+  NONE,
+  REBUILT,
+  REPAIRED,
 };
 
 enum SlaveStatus : uint32_t {
-    UNDEFINED,
-    DB_NOT_EXITS,
-    BACKING_UP,
-    BACKUP_INTERRUPT,
-    BACKUP_FINISHED,
+  UNDEFINED,
+  DB_NOT_EXITS,
+  BACKING_UP,
+  BACKUP_INTERRUPT,
+  BACKUP_FINISHED,
 };
 
 enum ExchangeStrategy : uint32_t {
-    NOT_HANDLE,
-    BACKUP,
-    RESTORE,
+  NOT_HANDLE,
+  BACKUP,
+  RESTORE,
 };
 } // namespace NativeRdb
 } // namespace OHOS

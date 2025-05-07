@@ -30,74 +30,78 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-Local<GeneratorFunctionRef> CreateGeneratorObj(EcmaVM *vm)
-{
-    auto thread = vm->GetAssociatedJSThread();
-    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSTaggedValue> genFunc = env->GetGeneratorFunctionFunction();
-    JSHandle<JSGeneratorObject> genObjHandleVal = factory->NewJSGeneratorObject(genFunc);
-    JSHandle<JSHClass> hclass = JSHandle<JSHClass>::Cast(env->GetGeneratorFunctionClass());
-    JSHandle<JSFunction> generatorFunc = JSHandle<JSFunction>::Cast(factory->NewJSObject(hclass));
-    JSFunction::InitializeJSFunction(thread, generatorFunc, FunctionKind::GENERATOR_FUNCTION);
-    JSHandle<GeneratorContext> generatorContext = factory->NewGeneratorContext();
-    generatorContext->SetMethod(thread, generatorFunc.GetTaggedValue());
-    JSHandle<JSTaggedValue> generatorContextVal = JSHandle<JSTaggedValue>::Cast(generatorContext);
-    genObjHandleVal->SetGeneratorContext(thread, generatorContextVal.GetTaggedValue());
-    JSHandle<JSTaggedValue> genObjTagHandleVal = JSHandle<JSTaggedValue>::Cast(genObjHandleVal);
-    return JSNApiHelper::ToLocal<GeneratorObjectRef>(genObjTagHandleVal);
+Local<GeneratorFunctionRef> CreateGeneratorObj(EcmaVM *vm) {
+  auto thread = vm->GetAssociatedJSThread();
+  JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSTaggedValue> genFunc = env->GetGeneratorFunctionFunction();
+  JSHandle<JSGeneratorObject> genObjHandleVal =
+      factory->NewJSGeneratorObject(genFunc);
+  JSHandle<JSHClass> hclass =
+      JSHandle<JSHClass>::Cast(env->GetGeneratorFunctionClass());
+  JSHandle<JSFunction> generatorFunc =
+      JSHandle<JSFunction>::Cast(factory->NewJSObject(hclass));
+  JSFunction::InitializeJSFunction(thread, generatorFunc,
+                                   FunctionKind::GENERATOR_FUNCTION);
+  JSHandle<GeneratorContext> generatorContext = factory->NewGeneratorContext();
+  generatorContext->SetMethod(thread, generatorFunc.GetTaggedValue());
+  JSHandle<JSTaggedValue> generatorContextVal =
+      JSHandle<JSTaggedValue>::Cast(generatorContext);
+  genObjHandleVal->SetGeneratorContext(thread,
+                                       generatorContextVal.GetTaggedValue());
+  JSHandle<JSTaggedValue> genObjTagHandleVal =
+      JSHandle<JSTaggedValue>::Cast(genObjHandleVal);
+  return JSNApiHelper::ToLocal<GeneratorObjectRef>(genObjTagHandleVal);
 }
 
-void IsGeneratorFuzztest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    Local<GeneratorObjectRef> genObjectRef = CreateGeneratorObj(vm);
-    Local<GeneratorFunctionRef> object = genObjectRef->GetGeneratorFunction(vm);
-    object->IsGenerator(vm);
-    JSNApi::DestroyJSVM(vm);
+void IsGeneratorFuzztest([[maybe_unused]] const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<GeneratorObjectRef> genObjectRef = CreateGeneratorObj(vm);
+  Local<GeneratorFunctionRef> object = genObjectRef->GetGeneratorFunction(vm);
+  object->IsGenerator(vm);
+  JSNApi::DestroyJSVM(vm);
 }
 
-void GetGeneratorStateFuzztest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    Local<GeneratorObjectRef> genObjectRef = CreateGeneratorObj(vm);
-    genObjectRef->GetGeneratorState(vm);
-    JSNApi::DestroyJSVM(vm);
+void GetGeneratorStateFuzztest([[maybe_unused]] const uint8_t *data,
+                               size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<GeneratorObjectRef> genObjectRef = CreateGeneratorObj(vm);
+  genObjectRef->GetGeneratorState(vm);
+  JSNApi::DestroyJSVM(vm);
 }
 
-void GetGeneratorFunctionFuzztest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    Local<GeneratorObjectRef> genObjectRef = CreateGeneratorObj(vm);
-    genObjectRef->GetGeneratorFunction(vm);
-    JSNApi::DestroyJSVM(vm);
+void GetGeneratorFunctionFuzztest([[maybe_unused]] const uint8_t *data,
+                                  size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<GeneratorObjectRef> genObjectRef = CreateGeneratorObj(vm);
+  genObjectRef->GetGeneratorFunction(vm);
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::IsGeneratorFuzztest(data, size);
-    OHOS::GetGeneratorStateFuzztest(data, size);
-    OHOS::GetGeneratorFunctionFuzztest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::IsGeneratorFuzztest(data, size);
+  OHOS::GetGeneratorStateFuzztest(data, size);
+  OHOS::GetGeneratorFunctionFuzztest(data, size);
+  return 0;
 }

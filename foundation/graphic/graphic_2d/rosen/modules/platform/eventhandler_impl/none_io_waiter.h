@@ -31,7 +31,7 @@ public:
     ~NoneIoWaiter() final;
     DISALLOW_COPY_AND_MOVE(NoneIoWaiter);
 
-    bool WaitFor(std::unique_lock<std::mutex> &lock, int64_t nanoseconds) final;
+    bool WaitFor(std::unique_lock<std::mutex>& lock, int64_t nanoseconds) final;
 
     void NotifyOne() final;
     void NotifyAll() final;
@@ -41,14 +41,14 @@ public:
     bool AddFileDescriptor(int32_t fileDescriptor, uint32_t events) final;
     void RemoveFileDescriptor(int32_t fileDescriptor) final;
 
-    void SetFileDescriptorEventCallback(const FileDescriptorEventCallback &callback) final;
+    void SetFileDescriptorEventCallback(const FileDescriptorEventCallback& callback) final;
 
 private:
     std::condition_variable condition_;
-    uint32_t waitingCount_ {0};
-    bool pred_ {false};
+    uint32_t waitingCount_ { 0 };
+    bool pred_ { false };
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_NONE_IO_WAITER_H
+#endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_NONE_IO_WAITER_H

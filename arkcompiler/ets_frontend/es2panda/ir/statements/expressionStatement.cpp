@@ -20,29 +20,25 @@
 
 namespace panda::es2panda::ir {
 
-void ExpressionStatement::Iterate(const NodeTraverser &cb) const
-{
-    cb(expression_);
+void ExpressionStatement::Iterate(const NodeTraverser &cb) const {
+  cb(expression_);
 }
 
-void ExpressionStatement::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ExpressionStatement"}, {"expression", expression_}});
+void ExpressionStatement::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "ExpressionStatement"}, {"expression", expression_}});
 }
 
-void ExpressionStatement::Compile(compiler::PandaGen *pg) const
-{
-    expression_->Compile(pg);
+void ExpressionStatement::Compile(compiler::PandaGen *pg) const {
+  expression_->Compile(pg);
 }
 
-checker::Type *ExpressionStatement::Check(checker::Checker *checker) const
-{
-    return expression_->Check(checker);
+checker::Type *ExpressionStatement::Check(checker::Checker *checker) const {
+  return expression_->Check(checker);
 }
 
-void ExpressionStatement::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    expression_ = std::get<ir::AstNode *>(cb(expression_))->AsExpression();
+void ExpressionStatement::UpdateSelf(const NodeUpdater &cb,
+                                     [[maybe_unused]] binder::Binder *binder) {
+  expression_ = std::get<ir::AstNode *>(cb(expression_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

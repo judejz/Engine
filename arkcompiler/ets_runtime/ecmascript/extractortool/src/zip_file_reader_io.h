@@ -24,12 +24,12 @@ namespace panda {
 namespace ecmascript {
 class ZipFileReaderIo : public ZipFileReader {
 public:
-    ZipFileReaderIo(const std::string &filePath) : ZipFileReader(filePath) {}
-    ~ZipFileReaderIo() override = default;
+  ZipFileReaderIo(const std::string &filePath) : ZipFileReader(filePath) {}
+  ~ZipFileReaderIo() override = default;
 
-    std::string ReadBuffer(size_t startPos, size_t bufferSize) override;
-    bool ReadBuffer(uint8_t *dst, size_t startPos, size_t bufferSize) override;
+  std::string ReadBuffer(size_t startPos, size_t bufferSize) override;
+  bool ReadBuffer(uint8_t *dst, size_t startPos, size_t bufferSize) override;
 };
-}
-}
+} // namespace ecmascript
+} // namespace panda
 #endif

@@ -15,9 +15,10 @@
 #ifndef UIEFFECT_FILTER_PIXEL_STRETCH_PARA_H
 #define UIEFFECT_FILTER_PIXEL_STRETCH_PARA_H
 
+#include "filter_para.h"
+
 #include "common/rs_vector4.h"
 #include "effect/shader_effect.h"
-#include "filter_para.h"
 
 namespace OHOS {
 namespace Rosen {

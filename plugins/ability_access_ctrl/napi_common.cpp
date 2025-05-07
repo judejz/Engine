@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
+#include "plugins/ability_access_ctrl/napi_common.h"
+
 #include "log.h"
 #include "plugin_utils.h"
-
-#include "plugins/ability_access_ctrl/napi_common.h"
 
 namespace OHOS::Plugin {
 AtManagerAsyncWorkData::AtManagerAsyncWorkData(napi_env envValue)
@@ -126,4 +126,4 @@ bool ParseStringArray(const napi_env& env, const napi_value& value, std::vector<
     }
     return true;
 }
-}
+} // namespace OHOS::Plugin

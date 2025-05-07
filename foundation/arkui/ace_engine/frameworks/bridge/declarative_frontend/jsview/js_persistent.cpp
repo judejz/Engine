@@ -59,7 +59,7 @@ void JSPersistent::Set(const JSCallbackInfo& args)
 {
 #if defined(PREVIEW)
     LOGW("[Engine Log] Unable to use the PersistentStorage in the Previewer. Perform this operation on the "
-        "emulator or a real device instead.");
+         "emulator or a real device instead.");
     return;
 #endif
     if (args.Length() < DATA_REQUIRED_ARGS || !args[0]->IsString()) {
@@ -80,7 +80,7 @@ void JSPersistent::Get(const JSCallbackInfo& args)
 {
 #if defined(PREVIEW)
     LOGW("[Engine Log] Unable to use the PersistentStorage in the Previewer. Perform this operation on the "
-        "emulator or a real device instead.");
+         "emulator or a real device instead.");
     return;
 #endif
     if (args.Length() < 1 || !args[0]->IsString()) {
@@ -106,7 +106,7 @@ void JSPersistent::Has(const JSCallbackInfo& args)
 {
 #if defined(PREVIEW)
     LOGW("[Engine Log] Unable to use the PersistentStorage in the Previewer. Perform this operation on the "
-        "emulator or a real device instead.");
+         "emulator or a real device instead.");
     return;
 #endif
     if (args.Length() < 1 || !args[0]->IsString()) {
@@ -119,14 +119,14 @@ void JSPersistent::Has(const JSCallbackInfo& args)
         return;
     }
     std::string value = StorageProxy::GetInstance()->GetStorage()->GetString(key);
-    args.SetReturnValue(value.empty()? JSVal::False() : JSVal::True());
+    args.SetReturnValue(value.empty() ? JSVal::False() : JSVal::True());
 }
 
 void JSPersistent::Delete(const JSCallbackInfo& args)
 {
 #if defined(PREVIEW)
     LOGW("[Engine Log] Unable to use the PersistentStorage in the Previewer. Perform this operation on the "
-        "emulator or a real device instead.");
+         "emulator or a real device instead.");
     return;
 #endif
     if (args.Length() < 1 || !args[0]->IsString()) {
@@ -144,7 +144,7 @@ void JSPersistent::Clear(const JSCallbackInfo& args)
 {
 #if defined(PREVIEW)
     LOGW("[Engine Log] Unable to use the PersistentStorage in the Previewer. Perform this operation on the "
-        "emulator or a real device instead.");
+         "emulator or a real device instead.");
     return;
 #endif
     if (!StorageProxy::GetInstance()->GetStorage()) {

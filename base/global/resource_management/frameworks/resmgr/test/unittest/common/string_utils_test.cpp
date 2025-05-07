@@ -14,46 +14,42 @@
  */
 
 #include "string_utils_test.h"
-#include <climits>
-#include <gtest/gtest.h>
-#include <thread>
 #include "auto_mutex.h"
 #include "test_common.h"
 #include "utils/string_utils.h"
+#include <climits>
+#include <gtest/gtest.h>
+#include <thread>
 
 using namespace OHOS::Global::Resource;
 using namespace testing::ext;
 namespace {
 class StringUtilsTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp();
+  void SetUp();
 
-    void TearDown();
+  void TearDown();
 };
 
-void StringUtilsTest::SetUpTestCase(void)
-{
-    // step 1: input testsuit setup step
-    g_logLevel = LOG_DEBUG;
+void StringUtilsTest::SetUpTestCase(void) {
+  // step 1: input testsuit setup step
+  g_logLevel = LOG_DEBUG;
 }
 
-void StringUtilsTest::TearDownTestCase(void)
-{
-    // step 2: input testsuit teardown step
+void StringUtilsTest::TearDownTestCase(void) {
+  // step 2: input testsuit teardown step
 }
 
-void StringUtilsTest::SetUp()
-{
-    // step 3: input testcase setup step
+void StringUtilsTest::SetUp() {
+  // step 3: input testcase setup step
 }
 
-void StringUtilsTest::TearDown()
-{
-    // step 4: input testcase teardown step
+void StringUtilsTest::TearDown() {
+  // step 4: input testcase teardown step
 }
 
 /*
@@ -61,32 +57,29 @@ void StringUtilsTest::TearDown()
  * @tc.desc: Test FormatString, none file case.
  * @tc.type: FUNC
  */
-HWTEST_F(StringUtilsTest, StringUtilsFuncTest001, TestSize.Level1)
-{
-    std::string result = FormatString("%d", 10001);
-    EXPECT_EQ("10001", result);
+HWTEST_F(StringUtilsTest, StringUtilsFuncTest001, TestSize.Level1) {
+  std::string result = FormatString("%d", 10001);
+  EXPECT_EQ("10001", result);
 
-    result = FormatString("I'm %s, I'm %d", "cici", 5);
-    EXPECT_EQ("I'm cici, I'm 5", result);
+  result = FormatString("I'm %s, I'm %d", "cici", 5);
+  EXPECT_EQ("I'm cici, I'm 5", result);
 }
 
-void FuncMultiThread(int* num, Lock* lock)
-{
-    AutoMutex mtx(*lock);
-    auto tmp = (*num);
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
-    (*num) = tmp + 1;
+void FuncMultiThread(int *num, Lock *lock) {
+  AutoMutex mtx(*lock);
+  auto tmp = (*num);
+  std::this_thread::sleep_for(std::chrono::milliseconds(1));
+  (*num) = tmp + 1;
 }
 
-void TestThread(int* num, int threadNum, Lock* lock)
-{
-    std::vector<std::thread> threads;
-    for (int i = 0; i < threadNum; ++i) {
-        threads.push_back(std::thread(FuncMultiThread, num, lock));
-    }
-    for (auto &thread : threads) {
-        thread.join();
-    }
+void TestThread(int *num, int threadNum, Lock *lock) {
+  std::vector<std::thread> threads;
+  for (int i = 0; i < threadNum; ++i) {
+    threads.push_back(std::thread(FuncMultiThread, num, lock));
+  }
+  for (auto &thread : threads) {
+    thread.join();
+  }
 }
 
 /*
@@ -94,14 +87,13 @@ void TestThread(int* num, int threadNum, Lock* lock)
  * @tc.desc: Test lock, none file case.
  * @tc.type: FUNC
  */
-HWTEST_F(StringUtilsTest, LockFuncTest001, TestSize.Level1)
-{
-    int num = 0;
-    int threadNum = 3;
-    int result = num + threadNum;
-    Lock lock;
-    TestThread(&num, threadNum, &lock);
-    EXPECT_EQ(result, num);
+HWTEST_F(StringUtilsTest, LockFuncTest001, TestSize.Level1) {
+  int num = 0;
+  int threadNum = 3;
+  int result = num + threadNum;
+  Lock lock;
+  TestThread(&num, threadNum, &lock);
+  EXPECT_EQ(result, num);
 }
 
 /*
@@ -109,16 +101,15 @@ HWTEST_F(StringUtilsTest, LockFuncTest001, TestSize.Level1)
  * @tc.desc: Test ReplacePlaceholderWithParams function
  * @tc.type: FUNC
  */
-HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest001, TestSize.Level1)
-{
-    ResConfigImpl rc;
-    rc.SetLocaleInfo(nullptr, nullptr, "CN");
-    std::string inputValue;
-    std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> jsParams = {
-        { ResourceManager::NapiValueType::NAPI_NUMBER, "1" }
-    };
-    bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
-    EXPECT_TRUE(ret);
+HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest001,
+         TestSize.Level1) {
+  ResConfigImpl rc;
+  rc.SetLocaleInfo(nullptr, nullptr, "CN");
+  std::string inputValue;
+  std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>
+      jsParams = {{ResourceManager::NapiValueType::NAPI_NUMBER, "1"}};
+  bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
+  EXPECT_TRUE(ret);
 }
 
 /*
@@ -126,16 +117,15 @@ HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest001, TestSize.Level1)
  * @tc.desc: Test ReplacePlaceholderWithParams function
  * @tc.type: FUNC
  */
-HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest002, TestSize.Level1)
-{
-    ResConfigImpl rc;
-    rc.SetLocaleInfo("", nullptr, "CN");
-    std::string inputValue = "length is %d";
-    std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> jsParams = {
-        { ResourceManager::NapiValueType::NAPI_NUMBER, "1" }
-    };
-    bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
-    EXPECT_TRUE(ret);
+HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest002,
+         TestSize.Level1) {
+  ResConfigImpl rc;
+  rc.SetLocaleInfo("", nullptr, "CN");
+  std::string inputValue = "length is %d";
+  std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>
+      jsParams = {{ResourceManager::NapiValueType::NAPI_NUMBER, "1"}};
+  bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
+  EXPECT_TRUE(ret);
 }
 
 /*
@@ -143,23 +133,22 @@ HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest002, TestSize.Level1)
  * @tc.desc: Test ReplacePlaceholderWithParams function
  * @tc.type: FUNC
  */
-HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest003, TestSize.Level1)
-{
-    ResConfigImpl rc;
-    rc.SetLocaleInfo("zh", nullptr, "");
-    std::string inputValue = "length is %d";
-    std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> jsParams = {
-        { ResourceManager::NapiValueType::NAPI_NUMBER, "1" }
-    };
-    bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
-    EXPECT_TRUE(ret);
-    EXPECT_EQ(inputValue, "length is 1");
+HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest003,
+         TestSize.Level1) {
+  ResConfigImpl rc;
+  rc.SetLocaleInfo("zh", nullptr, "");
+  std::string inputValue = "length is %d";
+  std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>
+      jsParams = {{ResourceManager::NapiValueType::NAPI_NUMBER, "1"}};
+  bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
+  EXPECT_TRUE(ret);
+  EXPECT_EQ(inputValue, "length is 1");
 
-    inputValue = "length is %d";
-    rc.SetLocaleInfo("zh", nullptr, "CN");
-    ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
-    EXPECT_TRUE(ret);
-    EXPECT_EQ(inputValue, "length is 1");
+  inputValue = "length is %d";
+  rc.SetLocaleInfo("zh", nullptr, "CN");
+  ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
+  EXPECT_TRUE(ret);
+  EXPECT_EQ(inputValue, "length is 1");
 }
 
 /*
@@ -167,17 +156,16 @@ HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest003, TestSize.Level1)
  * @tc.desc: Test ReplacePlaceholderWithParams function
  * @tc.type: FUNC
  */
-HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest004, TestSize.Level1)
-{
-    ResConfigImpl rc;
-    rc.SetLocaleInfo("zh", nullptr, "CN");
-    std::string inputValue = "percent is %f";
-    std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> jsParams = {
-        { ResourceManager::NapiValueType::NAPI_NUMBER, "0.5" }
-    };
-    bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
-    EXPECT_TRUE(ret);
-    EXPECT_EQ(inputValue, "percent is 0.5");
+HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest004,
+         TestSize.Level1) {
+  ResConfigImpl rc;
+  rc.SetLocaleInfo("zh", nullptr, "CN");
+  std::string inputValue = "percent is %f";
+  std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>
+      jsParams = {{ResourceManager::NapiValueType::NAPI_NUMBER, "0.5"}};
+  bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
+  EXPECT_TRUE(ret);
+  EXPECT_EQ(inputValue, "percent is 0.5");
 }
 
 /*
@@ -185,19 +173,18 @@ HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest004, TestSize.Level1)
  * @tc.desc: Test ReplacePlaceholderWithParams function
  * @tc.type: FUNC
  */
-HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest005, TestSize.Level1)
-{
-    ResConfigImpl rc;
-    rc.SetLocaleInfo("zh", nullptr, "CN");
-    std::string inputValue = "percent is %1$.2f, count is %2$d, name is %3$s";
-    std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> jsParams = {
-        { ResourceManager::NapiValueType::NAPI_NUMBER, "59.557" },
-        { ResourceManager::NapiValueType::NAPI_NUMBER, "100" },
-        { ResourceManager::NapiValueType::NAPI_STRING, "hello" }
-    };
-    bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
-    EXPECT_TRUE(ret);
-    EXPECT_EQ(inputValue, "percent is 59.56, count is 100, name is hello");
+HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest005,
+         TestSize.Level1) {
+  ResConfigImpl rc;
+  rc.SetLocaleInfo("zh", nullptr, "CN");
+  std::string inputValue = "percent is %1$.2f, count is %2$d, name is %3$s";
+  std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>
+      jsParams = {{ResourceManager::NapiValueType::NAPI_NUMBER, "59.557"},
+                  {ResourceManager::NapiValueType::NAPI_NUMBER, "100"},
+                  {ResourceManager::NapiValueType::NAPI_STRING, "hello"}};
+  bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
+  EXPECT_TRUE(ret);
+  EXPECT_EQ(inputValue, "percent is 59.56, count is 100, name is hello");
 }
 
 /*
@@ -205,19 +192,18 @@ HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest005, TestSize.Level1)
  * @tc.desc: Test ReplacePlaceholderWithParams function
  * @tc.type: FUNC
  */
-HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest006, TestSize.Level1)
-{
-    ResConfigImpl rc;
-    rc.SetLocaleInfo("zh", nullptr, "CN");
-    std::string inputValue = "percent is %.2f, count is %d, name is %s";
-    std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> jsParams = {
-        { ResourceManager::NapiValueType::NAPI_NUMBER, "59.557" },
-        { ResourceManager::NapiValueType::NAPI_NUMBER, "100" },
-        { ResourceManager::NapiValueType::NAPI_STRING, "hello" }
-    };
-    bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
-    EXPECT_TRUE(ret);
-    EXPECT_EQ(inputValue, "percent is 59.56, count is 100, name is hello");
+HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest006,
+         TestSize.Level1) {
+  ResConfigImpl rc;
+  rc.SetLocaleInfo("zh", nullptr, "CN");
+  std::string inputValue = "percent is %.2f, count is %d, name is %s";
+  std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>
+      jsParams = {{ResourceManager::NapiValueType::NAPI_NUMBER, "59.557"},
+                  {ResourceManager::NapiValueType::NAPI_NUMBER, "100"},
+                  {ResourceManager::NapiValueType::NAPI_STRING, "hello"}};
+  bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
+  EXPECT_TRUE(ret);
+  EXPECT_EQ(inputValue, "percent is 59.56, count is 100, name is hello");
 }
 
 /*
@@ -225,18 +211,17 @@ HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest006, TestSize.Level1)
  * @tc.desc: Test ReplacePlaceholderWithParams function
  * @tc.type: FUNC
  */
-HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest007, TestSize.Level1)
-{
-    ResConfigImpl rc;
-    rc.SetLocaleInfo("zh", nullptr, "CN");
-    std::string inputValue = "percent is %%f, count is %d, name is %s";
-    std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> jsParams = {
-        { ResourceManager::NapiValueType::NAPI_NUMBER, "59.557" },
-        { ResourceManager::NapiValueType::NAPI_NUMBER, "100" },
-        { ResourceManager::NapiValueType::NAPI_STRING, "hello" }
-    };
-    bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
-    EXPECT_FALSE(ret);
+HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest007,
+         TestSize.Level1) {
+  ResConfigImpl rc;
+  rc.SetLocaleInfo("zh", nullptr, "CN");
+  std::string inputValue = "percent is %%f, count is %d, name is %s";
+  std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>
+      jsParams = {{ResourceManager::NapiValueType::NAPI_NUMBER, "59.557"},
+                  {ResourceManager::NapiValueType::NAPI_NUMBER, "100"},
+                  {ResourceManager::NapiValueType::NAPI_STRING, "hello"}};
+  bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
+  EXPECT_FALSE(ret);
 }
 
 /*
@@ -244,19 +229,18 @@ HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest007, TestSize.Level1)
  * @tc.desc: Test ReplacePlaceholderWithParams function
  * @tc.type: FUNC
  */
-HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest008, TestSize.Level1)
-{
-    ResConfigImpl rc;
-    rc.SetLocaleInfo("zh", nullptr, "CN");
-    std::string inputValue = "percent is %%f, count is %2$d, name is %3$s";
-    std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> jsParams = {
-        { ResourceManager::NapiValueType::NAPI_NUMBER, "59.557" },
-        { ResourceManager::NapiValueType::NAPI_NUMBER, "100" },
-        { ResourceManager::NapiValueType::NAPI_STRING, "hello" }
-    };
-    bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
-    EXPECT_TRUE(ret);
-    EXPECT_EQ(inputValue, "percent is %f, count is 100, name is hello");
+HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest008,
+         TestSize.Level1) {
+  ResConfigImpl rc;
+  rc.SetLocaleInfo("zh", nullptr, "CN");
+  std::string inputValue = "percent is %%f, count is %2$d, name is %3$s";
+  std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>
+      jsParams = {{ResourceManager::NapiValueType::NAPI_NUMBER, "59.557"},
+                  {ResourceManager::NapiValueType::NAPI_NUMBER, "100"},
+                  {ResourceManager::NapiValueType::NAPI_STRING, "hello"}};
+  bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
+  EXPECT_TRUE(ret);
+  EXPECT_EQ(inputValue, "percent is %f, count is 100, name is hello");
 }
 
 /*
@@ -264,18 +248,17 @@ HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest008, TestSize.Level1)
  * @tc.desc: Test ReplacePlaceholderWithParams function
  * @tc.type: FUNC
  */
-HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest009, TestSize.Level1)
-{
-    ResConfigImpl rc;
-    rc.SetLocaleInfo("zh", nullptr, "CN");
-    std::string inputValue = "percent is %%f, count is %1$d, name is %2$s";
-    std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> jsParams = {
-        { ResourceManager::NapiValueType::NAPI_NUMBER, "100" },
-        { ResourceManager::NapiValueType::NAPI_STRING, "hello" }
-    };
-    bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
-    EXPECT_TRUE(ret);
-    EXPECT_EQ(inputValue, "percent is %f, count is 100, name is hello");
+HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest009,
+         TestSize.Level1) {
+  ResConfigImpl rc;
+  rc.SetLocaleInfo("zh", nullptr, "CN");
+  std::string inputValue = "percent is %%f, count is %1$d, name is %2$s";
+  std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>
+      jsParams = {{ResourceManager::NapiValueType::NAPI_NUMBER, "100"},
+                  {ResourceManager::NapiValueType::NAPI_STRING, "hello"}};
+  bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
+  EXPECT_TRUE(ret);
+  EXPECT_EQ(inputValue, "percent is %f, count is 100, name is hello");
 }
 
 /*
@@ -283,21 +266,22 @@ HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest009, TestSize.Level1)
  * @tc.desc: Test ReplacePlaceholderWithParams function
  * @tc.type: FUNC
  */
-HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest010, TestSize.Level1)
-{
-    ResConfigImpl rc;
-    rc.SetLocaleInfo("zh", nullptr, "CN");
-    std::string inputValue = "percent is %.0f";
-    std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> jsParams = {
-        { ResourceManager::NapiValueType::NAPI_NUMBER, "59.557" },
-    };
-    bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
-    EXPECT_TRUE(ret);
-    EXPECT_EQ(inputValue, "percent is 60");
+HWTEST_F(StringUtilsTest, ReplacePlaceholderWithParamsTest010,
+         TestSize.Level1) {
+  ResConfigImpl rc;
+  rc.SetLocaleInfo("zh", nullptr, "CN");
+  std::string inputValue = "percent is %.0f";
+  std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>
+      jsParams = {
+          {ResourceManager::NapiValueType::NAPI_NUMBER, "59.557"},
+      };
+  bool ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
+  EXPECT_TRUE(ret);
+  EXPECT_EQ(inputValue, "percent is 60");
 
-    inputValue = "percent is %.6f";
-    ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
-    EXPECT_TRUE(ret);
-    EXPECT_EQ(inputValue, "percent is 59.557000");
+  inputValue = "percent is %.6f";
+  ret = ReplacePlaceholderWithParams(inputValue, rc, jsParams);
+  EXPECT_TRUE(ret);
+  EXPECT_EQ(inputValue, "percent is 59.557000");
 }
-}
+} // namespace

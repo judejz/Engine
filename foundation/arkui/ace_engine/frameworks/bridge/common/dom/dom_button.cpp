@@ -159,8 +159,8 @@ void DOMButton::PrepareBoxSize()
     // Use theme height if user not define. Circle button will calculate height when rendering.
     if ((buttonType_ != BUTTON_TYPE_CIRCLE) && (LessNotEqual(buttonChild_->GetHeight().Value(), 0.0))) {
         if ((buttonType_ == BUTTON_TYPE_DOWNLOAD) && (SystemProperties::GetDeviceType() == DeviceType::PHONE)) {
-            boxComponent_->SetHeight(buttonTheme_->GetDownloadHeight().Value(),
-                buttonTheme_->GetDownloadHeight().Unit());
+            boxComponent_->SetHeight(
+                buttonTheme_->GetDownloadHeight().Value(), buttonTheme_->GetDownloadHeight().Unit());
             return;
         }
         boxComponent_->SetHeight(buttonTheme_->GetHeight().Value(), buttonTheme_->GetHeight().Unit());
@@ -250,8 +250,8 @@ void DOMButton::PrepareTextButton()
     textStyle_.SetTextAlign(TextAlign::CENTER);
     if (isTv_) {
         textStyle_.SetAdaptTextSize(textStyle_.GetFontSize(), TEXT_FONT_MIN_SIZE);
-        paddingChild_->SetPadding(Edge(TEXT_PADDING_HORIZONTAL, TEXT_PADDING_VERTICAL,
-            TEXT_PADDING_HORIZONTAL, TEXT_PADDING_VERTICAL));
+        paddingChild_->SetPadding(
+            Edge(TEXT_PADDING_HORIZONTAL, TEXT_PADDING_VERTICAL, TEXT_PADDING_HORIZONTAL, TEXT_PADDING_VERTICAL));
         if (!buttonDeclaration_->GetFontSizeState()) {
             ResetBoxHeight(TEXT_FOCUS_HEIGHT, DimensionUnit::VP);
             buttonDeclaration_->SetRectRadius(Dimension(TEXT_FOCUS_HEIGHT / 2.0, DimensionUnit::VP));
@@ -325,8 +325,8 @@ void DOMButton::PrepareArcButton()
 {
     buttonChild_->SetType(ButtonType::ARC);
     textStyle_.SetAdaptTextSize(ARC_FONT_SIZE, ARC_FONT_MIN_SIZE);
-    paddingChild_->SetPadding(Edge(ARC_PADDING_HORIZONTAL, ARC_PADDING_TOP,
-        ARC_PADDING_HORIZONTAL, ARC_PADDING_BOTTOM));
+    paddingChild_->SetPadding(
+        Edge(ARC_PADDING_HORIZONTAL, ARC_PADDING_TOP, ARC_PADDING_HORIZONTAL, ARC_PADDING_BOTTOM));
 }
 
 void DOMButton::PrepareButtonState()
@@ -416,8 +416,8 @@ void DOMButton::PrepareWaiting()
     focusColorChanged_ = true;
     if (buttonType_ == BUTTON_TYPE_CIRCLE) {
         diameter_ = LessNotEqual(buttonChild_->GetWidth().Value(), 0.0)
-                    ? buttonDeclaration_->GetRectRadius()
-                    : std::min(buttonChild_->GetHeight(), buttonChild_->GetWidth()) / 2.0;
+                        ? buttonDeclaration_->GetRectRadius()
+                        : std::min(buttonChild_->GetHeight(), buttonChild_->GetWidth()) / 2.0;
     }
     auto progressComponent = AceType::MakeRefPtr<LoadingProgressComponent>();
     progressComponent->SetDiameter(diameter_);
@@ -520,8 +520,8 @@ void DOMButton::PrepareChildrenLayout()
         children.emplace_back(flexItemText);
         children.emplace_back(flexItemIcon);
     }
-    auto flexComponent = AceType::MakeRefPtr<FlexComponent>(FlexDirection::ROW, FlexAlign::CENTER,
-        FlexAlign::CENTER, children);
+    auto flexComponent =
+        AceType::MakeRefPtr<FlexComponent>(FlexDirection::ROW, FlexAlign::CENTER, FlexAlign::CENTER, children);
     if ((placement_ == PLACEMENT_TOP) || (placement_ == PLACEMENT_BOTTOM)) {
         flexComponent->SetDirection(FlexDirection::COLUMN);
     }

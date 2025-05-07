@@ -16,8 +16,8 @@
 #ifndef STATFS_N_EXPORTER_H
 #define STATFS_N_EXPORTER_H
 
-#include "filemgmt_libn.h"
 #include "filemgmt_libhilog.h"
+#include "filemgmt_libn.h"
 
 namespace OHOS {
 namespace FileManagement {

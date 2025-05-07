@@ -19,33 +19,31 @@
 
 namespace panda::es2panda::ir {
 
-void TSNamedTupleMember::Iterate(const NodeTraverser &cb) const
-{
-    cb(label_);
-    cb(elementType_);
+void TSNamedTupleMember::Iterate(const NodeTraverser &cb) const {
+  cb(label_);
+  cb(elementType_);
 }
 
-void TSNamedTupleMember::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSNamedTupleMember"},
-                 {"elementType", elementType_},
-                 {"label", label_},
-                 {"optional", AstDumper::Optional(optional_)},
-                 {"rest", AstDumper::Optional(rest_)}});
+void TSNamedTupleMember::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSNamedTupleMember"},
+               {"elementType", elementType_},
+               {"label", label_},
+               {"optional", AstDumper::Optional(optional_)},
+               {"rest", AstDumper::Optional(rest_)}});
 }
 
-void TSNamedTupleMember::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void TSNamedTupleMember::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSNamedTupleMember::Check(checker::Checker *checker) const
-{
-    elementType_->Check(checker);
-    return nullptr;
+checker::Type *TSNamedTupleMember::Check(checker::Checker *checker) const {
+  elementType_->Check(checker);
+  return nullptr;
 }
 
-void TSNamedTupleMember::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    label_ = std::get<ir::AstNode *>(cb(label_))->AsExpression();
-    elementType_ = std::get<ir::AstNode *>(cb(elementType_))->AsExpression();
+void TSNamedTupleMember::UpdateSelf(const NodeUpdater &cb,
+                                    [[maybe_unused]] binder::Binder *binder) {
+  label_ = std::get<ir::AstNode *>(cb(label_))->AsExpression();
+  elementType_ = std::get<ir::AstNode *>(cb(elementType_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

@@ -102,7 +102,7 @@ private:
     RefPtr<ComposedComponent> rootComposedStack_;
     std::unordered_map<NodeId, RefPtr<DOMNode>> domNodes_;
     WeakPtr<PipelineContext> pipelineContext_;
-    std::unordered_set<NodeId>  proxyRelatedNode_;
+    std::unordered_set<NodeId> proxyRelatedNode_;
 
     // Below id and target vector are for special cases: popup and label node in Js.
     // Both of them must be assigned a 'target' attribute, which is corresponding to a DOMNode

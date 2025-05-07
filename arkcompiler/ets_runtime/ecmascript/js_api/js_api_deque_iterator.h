@@ -30,22 +30,22 @@ class TaggedObject;
 struct EcmaRuntimeCallInfo;
 class JSAPIDequeIterator : public JSObject {
 public:
-    static JSAPIDequeIterator *Cast(TaggedObject *obj)
-    {
-        ASSERT(JSTaggedValue(obj).IsJSAPIDequeIterator());
-        return static_cast<JSAPIDequeIterator *>(obj);
-    }
-    static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
+  static JSAPIDequeIterator *Cast(TaggedObject *obj) {
+    ASSERT(JSTaggedValue(obj).IsJSAPIDequeIterator());
+    return static_cast<JSAPIDequeIterator *>(obj);
+  }
+  static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
 
-    static constexpr size_t ITERATED_DEQUE_OFFSET = JSObject::SIZE;
-    ACCESSORS(IteratedDeque, ITERATED_DEQUE_OFFSET, NEXT_INDEX_OFFSET)
-    ACCESSORS_PRIMITIVE_FIELD(NextIndex, uint32_t, NEXT_INDEX_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t ITERATED_DEQUE_OFFSET = JSObject::SIZE;
+  ACCESSORS(IteratedDeque, ITERATED_DEQUE_OFFSET, NEXT_INDEX_OFFSET)
+  ACCESSORS_PRIMITIVE_FIELD(NextIndex, uint32_t, NEXT_INDEX_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_DEQUE_OFFSET, NEXT_INDEX_OFFSET)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_DEQUE_OFFSET,
+                                  NEXT_INDEX_OFFSET)
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JS_API_JS_API_DEQUE_ITERATOR_H
+#endif // ECMASCRIPT_JS_API_JS_API_DEQUE_ITERATOR_H

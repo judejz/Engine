@@ -26,35 +26,39 @@ namespace panda::ecmascript {
  * */
 class JSAPITreeSet : public JSObject {
 public:
-    static JSAPITreeSet *Cast(TaggedObject *object)
-    {
-        return static_cast<JSAPITreeSet *>(object);
-    }
+  static JSAPITreeSet *Cast(TaggedObject *object) {
+    return static_cast<JSAPITreeSet *>(object);
+  }
 
-    static void Add(JSThread *thread, const JSHandle<JSAPITreeSet> &set, const JSHandle<JSTaggedValue> &value);
+  static void Add(JSThread *thread, const JSHandle<JSAPITreeSet> &set,
+                  const JSHandle<JSTaggedValue> &value);
 
-    static void Clear(const JSThread *thread, const JSHandle<JSAPITreeSet> &set);
+  static void Clear(const JSThread *thread, const JSHandle<JSAPITreeSet> &set);
 
-    static bool Delete(JSThread *thread, const JSHandle<JSAPITreeSet> &set, const JSHandle<JSTaggedValue> &key);
+  static bool Delete(JSThread *thread, const JSHandle<JSAPITreeSet> &set,
+                     const JSHandle<JSTaggedValue> &key);
 
-    static bool Has(JSThread *thread, const JSHandle<JSAPITreeSet> &set, const JSHandle<JSTaggedValue> &key);
+  static bool Has(JSThread *thread, const JSHandle<JSAPITreeSet> &set,
+                  const JSHandle<JSTaggedValue> &key);
 
-    static JSTaggedValue PopFirst(JSThread *thread, const JSHandle<JSAPITreeSet> &set);
-    static JSTaggedValue PopLast(JSThread *thread, const JSHandle<JSAPITreeSet> &set);
+  static JSTaggedValue PopFirst(JSThread *thread,
+                                const JSHandle<JSAPITreeSet> &set);
+  static JSTaggedValue PopLast(JSThread *thread,
+                               const JSHandle<JSAPITreeSet> &set);
 
-    int GetSize() const;
+  int GetSize() const;
 
-    JSTaggedValue GetKey(int entry) const;
+  JSTaggedValue GetKey(int entry) const;
 
-    JSTaggedValue GetValue(int entry) const;
+  JSTaggedValue GetValue(int entry) const;
 
-    static constexpr size_t TREE_SET_OFFSET = JSObject::SIZE;
-    ACCESSORS(TreeSet, TREE_SET_OFFSET, SIZE)
+  static constexpr size_t TREE_SET_OFFSET = JSObject::SIZE;
+  ACCESSORS(TreeSet, TREE_SET_OFFSET, SIZE)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, TREE_SET_OFFSET, SIZE)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, TREE_SET_OFFSET, SIZE)
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JS_API_JS_API_TREE_SET_H_
+#endif // ECMASCRIPT_JS_API_JS_API_TREE_SET_H_

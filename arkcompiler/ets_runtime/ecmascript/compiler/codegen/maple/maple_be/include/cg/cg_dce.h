@@ -15,48 +15,45 @@
 
 #ifndef MAPLEBE_INCLUDE_CG_DCE_H
 #define MAPLEBE_INCLUDE_CG_DCE_H
-#include "cgfunc.h"
 #include "cg_ssa.h"
+#include "cgfunc.h"
 
 namespace maplebe {
 /* dead code elimination*/
 class CGDce {
 public:
-    CGDce(MemPool &mp, CGFunc &f, CGSSAInfo &sInfo) : memPool(&mp), cgFunc(&f), ssaInfo(&sInfo) {}
-    virtual ~CGDce() = default;
+  CGDce(MemPool &mp, CGFunc &f, CGSSAInfo &sInfo)
+      : memPool(&mp), cgFunc(&f), ssaInfo(&sInfo) {}
+  virtual ~CGDce() = default;
 
-    void DoDce();
-    /* provide public use in ssa opt */
-    virtual bool RemoveUnuseDef(VRegVersion &defVersion) = 0;
-    CGSSAInfo *GetSSAInfo()
-    {
-        return ssaInfo;
-    }
+  void DoDce();
+  /* provide public use in ssa opt */
+  virtual bool RemoveUnuseDef(VRegVersion &defVersion) = 0;
+  CGSSAInfo *GetSSAInfo() { return ssaInfo; }
 
 protected:
-    MemPool *memPool;
-    CGFunc *cgFunc;
-    CGSSAInfo *ssaInfo;
+  MemPool *memPool;
+  CGFunc *cgFunc;
+  CGSSAInfo *ssaInfo;
 };
 
-class DeleteRegUseVisitor : public OperandVisitorBase,
-                            public OperandVisitors<RegOperand, ListOperand, MemOperand>,
-                            public OperandVisitor<PhiOperand> {
+class DeleteRegUseVisitor
+    : public OperandVisitorBase,
+      public OperandVisitors<RegOperand, ListOperand, MemOperand>,
+      public OperandVisitor<PhiOperand> {
 public:
-    DeleteRegUseVisitor(CGSSAInfo &cgSSAInfo, uint32 dInsnID) : deleteInsnId(dInsnID), ssaInfo(&cgSSAInfo) {}
-    virtual ~DeleteRegUseVisitor() = default;
+  DeleteRegUseVisitor(CGSSAInfo &cgSSAInfo, uint32 dInsnID)
+      : deleteInsnId(dInsnID), ssaInfo(&cgSSAInfo) {}
+  virtual ~DeleteRegUseVisitor() = default;
 
 protected:
-    CGSSAInfo *GetSSAInfo()
-    {
-        return ssaInfo;
-    }
-    uint32 deleteInsnId;
+  CGSSAInfo *GetSSAInfo() { return ssaInfo; }
+  uint32 deleteInsnId;
 
 private:
-    CGSSAInfo *ssaInfo;
+  CGSSAInfo *ssaInfo;
 };
 
 MAPLE_FUNC_PHASE_DECLARE(CgDce, maplebe::CGFunc)
-}  // namespace maplebe
+} // namespace maplebe
 #endif /* MAPLEBE_INCLUDE_CG_DCE_H */

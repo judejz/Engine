@@ -67,8 +67,8 @@ private:
     bool ApplyKeyframes(RefPtr<Animator>& controller, TweenOption& option, BaseId::IdType& prepareId);
     void ApplyOptions(RefPtr<Animator>& controller, TweenOption& option);
     bool IsNeedAnimation(RefPtr<Animator>& controller, TweenOption& option);
-    void AddPrepareListener(RefPtr<Animator>& controller, const WeakPtr<RenderTransform>& weakTransform,
-        BaseId::IdType& prepareId);
+    void AddPrepareListener(
+        RefPtr<Animator>& controller, const WeakPtr<RenderTransform>& weakTransform, BaseId::IdType& prepareId);
     void CreateTranslateAnimation(const RefPtr<RenderTransform>& renderTransformNode, TweenOption& option);
     void CreateScaleAnimation(const RefPtr<RenderTransform>& renderTransformNode, TweenOption& option);
     void CreateRotateAnimation(const RefPtr<RenderTransform>& renderTransformNode, TweenOption& option);

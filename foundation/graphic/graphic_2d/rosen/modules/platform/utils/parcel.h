@@ -13,22 +13,23 @@
  * limitations under the License.
  */
 
- /**
-  * @file parcel.h
-  *
-  * @brief Provide classes for data container implemented in c_utils.
-  *
-  * Including class Parcel, Parcelable and related memory Allocator.
-  */
+/**
+ * @file parcel.h
+ *
+ * @brief Provide classes for data container implemented in c_utils.
+ *
+ * Including class Parcel, Parcelable and related memory Allocator.
+ */
 
 #ifndef OHOS_UTILS_PARCEL_H
 #define OHOS_UTILS_PARCEL_H
 
 #include <string>
 #include <vector>
+
+#include "flat_obj.h"
 #include "nocopyable.h"
 #include "refbase.h"
-#include "flat_obj.h"
 
 namespace OHOS {
 
@@ -62,7 +63,7 @@ public:
      * you can get data from the given parcel into this parcelable object.
      * See `static TestParcelable *Unmarshalling(Parcel &parcel)` as an example.
      */
-    virtual bool Marshalling(Parcel &parcel) const = 0;
+    virtual bool Marshalling(Parcel& parcel) const = 0;
 
     /**
      * @brief Enum flag to describe behaviors of the Parcelable object.
@@ -108,7 +109,7 @@ public:
     }
 
 public:
-    bool asRemote_; // if the object is remote
+    bool asRemote_;            // if the object is remote
     mutable uint8_t behavior_; // value of flag of behaviors
 };
 
@@ -119,11 +120,11 @@ class Allocator {
 public:
     virtual ~Allocator() = default;
 
-    virtual void *Realloc(void *data, size_t newSize) = 0;
+    virtual void* Realloc(void* data, size_t newSize) = 0;
 
-    virtual void *Alloc(size_t size) = 0;
+    virtual void* Alloc(size_t size) = 0;
 
-    virtual void Dealloc(void *data) = 0;
+    virtual void Dealloc(void* data) = 0;
 };
 
 /**
@@ -139,14 +140,15 @@ public:
      * @param size Size of desired memory region.
      * @return Void-type pointer to the memory region.
      */
-    void *Alloc(size_t size) override;
+    void* Alloc(size_t size) override;
 
     /**
      * @brief Use `free()` to deallocate memory for a parcel.
      *
      * @param data Void-type pointer to the memory region.
      */
-    void Dealloc(void *data) override;
+    void Dealloc(void* data) override;
+
 private:
     /**
      * @brief Use `realloc()` to reallocate memory for a parcel.
@@ -155,7 +157,7 @@ private:
      * @param newSize New desired size of memory region.
      * @return Void-type pointer to the new memory region.
      */
-    void *Realloc(void *data, size_t newSize) override;
+    void* Realloc(void* data, size_t newSize) override;
 };
 
 /**
@@ -175,7 +177,7 @@ public:
      *
      * @param allocator Specified Allocator.
      */
-    explicit Parcel(Allocator *allocator);
+    explicit Parcel(Allocator* allocator);
 
     virtual ~Parcel();
 
@@ -289,7 +291,7 @@ public:
      * @param size Size of the buffer to be written.
      * @return Return True on success, or false if any error occur.
      */
-    bool WriteBuffer(const void *data, size_t size);
+    bool WriteBuffer(const void* data, size_t size);
 
     /**
      * @brief Write a data region(buffer) to this parcel
@@ -303,7 +305,7 @@ public:
      * will be deemed as a terminator, and then will be replaced by
      * '0b00000000'.
      */
-    bool WriteBufferAddTerminator(const void *data, size_t size, size_t typeSize);
+    bool WriteBufferAddTerminator(const void* data, size_t size, size_t typeSize);
 
     /**
      * @brief Write a data region(buffer) to this parcel without padding.
@@ -312,7 +314,7 @@ public:
      * @param size Size of the buffer to be written.
      * @return Return True on success, or false if any error occur.
      */
-    bool WriteUnpadBuffer(const void *data, size_t size);
+    bool WriteUnpadBuffer(const void* data, size_t size);
 
     /**
      * @brief Write a C-style string to this parcel.
@@ -322,7 +324,7 @@ public:
      * @param value A C-style string, i.e. char-type pointer.
      * @return Return True on success, or false if any error occur.
      */
-    bool WriteCString(const char *value);
+    bool WriteCString(const char* value);
 
     /**
      * @brief Write a C++ string(`std::u16string`) to this parcel.
@@ -333,7 +335,7 @@ public:
      * @param value An `std::string` object passed by reference.
      * @return Return True on success, or false if any error occur.
      */
-    bool WriteString(const std::string &value);
+    bool WriteString(const std::string& value);
 
     /**
      * @brief Write a C++ UTF-16 encoded string(`std::string`) to this parcel.
@@ -344,7 +346,7 @@ public:
      * @param value An `std::u16string` object passed by reference.
      * @return Return True on success, or false if any error occur.
      */
-    bool WriteString16(const std::u16string &value);
+    bool WriteString16(const std::u16string& value);
 
     /**
      * @brief Write a UTF-16 encoded string
@@ -358,7 +360,7 @@ public:
      * @param len Exact length of the input string.
      * @return Return True on success, or false if any error occur.
      */
-    bool WriteString16WithLength(const char16_t *value, size_t len);
+    bool WriteString16WithLength(const char16_t* value, size_t len);
 
     /**
      * @brief Write a UTF-8 encoded string
@@ -371,7 +373,7 @@ public:
      * @param len Exact length of the input string.
      * @return Return True on success, or false if any error occur.
      */
-    bool WriteString8WithLength(const char *value, size_t len);
+    bool WriteString8WithLength(const char* value, size_t len);
 
     /**
      * @brief Write a Parcelable object to this parcel.
@@ -384,7 +386,7 @@ public:
      * @return Return True on success, or false if any error occur.
      * @note '0' of `Int32_t` will write if input pointer is `nullptr`.
      */
-    bool WriteParcelable(const Parcelable *object);
+    bool WriteParcelable(const Parcelable* object);
 
     /**
      * @brief Write a Parcelable object to this parcel,
@@ -393,7 +395,7 @@ public:
      * @param object Smart pointer to the input parcelable object.
      * @return Return True on success, or false if any error occur.
      */
-    bool WriteStrongParcelable(const sptr<Parcelable> &object);
+    bool WriteStrongParcelable(const sptr<Parcelable>& object);
 
     /**
      * @brief Write a remote object to this parcel.
@@ -404,7 +406,7 @@ public:
      * alive as long as this parcel is alive.
      *
      */
-    bool WriteRemoteObject(const Parcelable *object);
+    bool WriteRemoteObject(const Parcelable* object);
 
     /**
      * @brief Write an object to this parcel.
@@ -417,7 +419,7 @@ public:
      * @return Return True on success, or false if any error occur.
      */
     template<typename T>
-    bool WriteObject(const sptr<T> &object);
+    bool WriteObject(const sptr<T>& object);
 
     /**
      * @brief Parse input data by this parcel.
@@ -454,27 +456,27 @@ public:
 
     uintptr_t ReadPointer();
 
-    bool ReadBool(bool &value);
+    bool ReadBool(bool& value);
 
-    bool ReadInt8(int8_t &value);
+    bool ReadInt8(int8_t& value);
 
-    bool ReadInt16(int16_t &value);
+    bool ReadInt16(int16_t& value);
 
-    bool ReadInt32(int32_t &value);
+    bool ReadInt32(int32_t& value);
 
-    bool ReadInt64(int64_t &value);
+    bool ReadInt64(int64_t& value);
 
-    bool ReadUint8(uint8_t &value);
+    bool ReadUint8(uint8_t& value);
 
-    bool ReadUint16(uint16_t &value);
+    bool ReadUint16(uint16_t& value);
 
-    bool ReadUint32(uint32_t &value);
+    bool ReadUint32(uint32_t& value);
 
-    bool ReadUint64(uint64_t &value);
+    bool ReadUint64(uint64_t& value);
 
-    bool ReadFloat(float &value);
+    bool ReadFloat(float& value);
 
-    bool ReadDouble(double &value);
+    bool ReadDouble(double& value);
 
     /**
      * @brief Read a block of data(buffer data) from this parcel.
@@ -482,7 +484,7 @@ public:
      * @param length Size of the buffer(Bytes).
      * @return A `uint8_t` pointer to the buffer.
      */
-    const uint8_t *ReadBuffer(size_t length);
+    const uint8_t* ReadBuffer(size_t length);
 
     /**
      * @brief Read a block of data(buffer data) without padding(alignment) from
@@ -495,7 +497,7 @@ public:
      * @return A `uint8_t` pointer to the buffer.
      *
      */
-    const uint8_t *ReadUnpadBuffer(size_t length);
+    const uint8_t* ReadUnpadBuffer(size_t length);
 
     /**
      * @brief Skip the next several bytes specifed by `bytes` in read process.
@@ -509,7 +511,7 @@ public:
      *
      * @return A C-style string, which is represented by a `char`-type pointer.
      */
-    const char *ReadCString();
+    const char* ReadCString();
 
     /**
      * @brief Read a C++ string(`std::string`) object from this parcel.
@@ -525,7 +527,7 @@ public:
      * @param value Target receiver `std::string` object.
      * @return Return True on success, or false if any error occur.
      */
-    bool ReadString(std::string &value);
+    bool ReadString(std::string& value);
 
     /**
      * @brief Read a C++ UTF-16 encoded string(`std::string`) object from this
@@ -542,7 +544,7 @@ public:
      * @param value Target receiver `std::string` object.
      * @return Return True on success, or false if any error occur.
      */
-    bool ReadString16(std::u16string &value);
+    bool ReadString16(std::u16string& value);
 
     /**
      * @brief Read a C++ UTF-16 string(`std::u16string`) object and its length
@@ -552,7 +554,7 @@ public:
      * length.
      * @return An output `std::u16string` object.
      */
-    const std::u16string ReadString16WithLength(int32_t &len);
+    const std::u16string ReadString16WithLength(int32_t& len);
 
     /**
      * @brief Read a C++ string(`std::string`) object and its length from this
@@ -562,7 +564,7 @@ public:
      * length.
      * @return An output `std::u8string` object.
      */
-    const std::string ReadString8WithLength(int32_t &len);
+    const std::string ReadString8WithLength(int32_t& len);
 
     /**
      * @brief Set the read cursor to specified position.
@@ -605,8 +607,8 @@ public:
      * @return Object of specific class.
      * @note `nullptr` will return if a '0' is read.
      */
-    template <typename T>
-    T *ReadParcelable();
+    template<typename T>
+    T* ReadParcelable();
 
     /**
      * @brief Read a Parcelable object from this parcel, and manage it by a
@@ -616,7 +618,7 @@ public:
      * @return Object managed by a smart pointer.
      * @note `nullptr` will return if a '0' is read.
      */
-    template <typename T>
+    template<typename T>
     sptr<T> ReadStrongParcelable();
 
     /**
@@ -647,7 +649,7 @@ public:
      * @param allocator Specified Allocator object.
      * @return Return True on success, or false if any error occur.
      */
-    bool SetAllocator(Allocator *allocator);
+    bool SetAllocator(Allocator* allocator);
 
     /**
      * @brief Record an array of offsets of the object.
@@ -672,21 +674,21 @@ public:
      * @param Write Specific `Parcel::Write(T2 value)` method.
      * @return Return True on success, or false if any error occur.
      */
-    template <typename T1, typename T2>
-    bool WriteVector(const std::vector<T1> &val, bool (Parcel::*Write)(T2));
-    bool WriteBoolVector(const std::vector<bool> &val);
-    bool WriteInt8Vector(const std::vector<int8_t> &val);
-    bool WriteInt16Vector(const std::vector<int16_t> &val);
-    bool WriteInt32Vector(const std::vector<int32_t> &val);
-    bool WriteInt64Vector(const std::vector<int64_t> &val);
-    bool WriteUInt8Vector(const std::vector<uint8_t> &val);
-    bool WriteUInt16Vector(const std::vector<uint16_t> &val);
-    bool WriteUInt32Vector(const std::vector<uint32_t> &val);
-    bool WriteUInt64Vector(const std::vector<uint64_t> &val);
-    bool WriteFloatVector(const std::vector<float> &val);
-    bool WriteDoubleVector(const std::vector<double> &val);
-    bool WriteStringVector(const std::vector<std::string> &val);
-    bool WriteString16Vector(const std::vector<std::u16string> &val);
+    template<typename T1, typename T2>
+    bool WriteVector(const std::vector<T1>& val, bool (Parcel::*Write)(T2));
+    bool WriteBoolVector(const std::vector<bool>& val);
+    bool WriteInt8Vector(const std::vector<int8_t>& val);
+    bool WriteInt16Vector(const std::vector<int16_t>& val);
+    bool WriteInt32Vector(const std::vector<int32_t>& val);
+    bool WriteInt64Vector(const std::vector<int64_t>& val);
+    bool WriteUInt8Vector(const std::vector<uint8_t>& val);
+    bool WriteUInt16Vector(const std::vector<uint16_t>& val);
+    bool WriteUInt32Vector(const std::vector<uint32_t>& val);
+    bool WriteUInt64Vector(const std::vector<uint64_t>& val);
+    bool WriteFloatVector(const std::vector<float>& val);
+    bool WriteDoubleVector(const std::vector<double>& val);
+    bool WriteStringVector(const std::vector<std::string>& val);
+    bool WriteString16Vector(const std::vector<std::u16string>& val);
 
     /**
      * @brief Read an `std::vector` object from this parcel.
@@ -697,21 +699,21 @@ public:
      * @param Write Specific `Parcel::Read(T2 value)` method.
      * @return Return True on success, or false if any error occur.
      */
-    template <typename T>
-    bool ReadVector(std::vector<T> *val, bool (Parcel::*Read)(T &));
-    bool ReadBoolVector(std::vector<bool> *val);
-    bool ReadInt8Vector(std::vector<int8_t> *val);
-    bool ReadInt16Vector(std::vector<int16_t> *val);
-    bool ReadInt32Vector(std::vector<int32_t> *val);
-    bool ReadInt64Vector(std::vector<int64_t> *val);
-    bool ReadUInt8Vector(std::vector<uint8_t> *val);
-    bool ReadUInt16Vector(std::vector<uint16_t> *val);
-    bool ReadUInt32Vector(std::vector<uint32_t> *val);
-    bool ReadUInt64Vector(std::vector<uint64_t> *val);
-    bool ReadFloatVector(std::vector<float> *val);
-    bool ReadDoubleVector(std::vector<double> *val);
-    bool ReadStringVector(std::vector<std::string> *val);
-    bool ReadString16Vector(std::vector<std::u16string> *val);
+    template<typename T>
+    bool ReadVector(std::vector<T>* val, bool (Parcel::*Read)(T&));
+    bool ReadBoolVector(std::vector<bool>* val);
+    bool ReadInt8Vector(std::vector<int8_t>* val);
+    bool ReadInt16Vector(std::vector<int16_t>* val);
+    bool ReadInt32Vector(std::vector<int32_t>* val);
+    bool ReadInt64Vector(std::vector<int64_t>* val);
+    bool ReadUInt8Vector(std::vector<uint8_t>* val);
+    bool ReadUInt16Vector(std::vector<uint16_t>* val);
+    bool ReadUInt32Vector(std::vector<uint32_t>* val);
+    bool ReadUInt64Vector(std::vector<uint64_t>* val);
+    bool ReadFloatVector(std::vector<float>* val);
+    bool ReadDoubleVector(std::vector<double>* val);
+    bool ReadStringVector(std::vector<std::string>* val);
+    bool ReadString16Vector(std::vector<std::u16string>* val);
 
     // write raw primitive type(i.e. 1byte for bool, 4byte for `int16_t`, etc.)
     bool WriteBoolUnaligned(bool value);
@@ -721,10 +723,10 @@ public:
     bool WriteUint16Unaligned(uint16_t value);
     // read raw primitive type(i.e. 1byte for bool, 4byte for `int16_t`, etc.)
     bool ReadBoolUnaligned();
-    bool ReadInt8Unaligned(int8_t &value);
-    bool ReadInt16Unaligned(int16_t &value);
-    bool ReadUint8Unaligned(uint8_t &value);
-    bool ReadUint16Unaligned(uint16_t &value);
+    bool ReadInt8Unaligned(int8_t& value);
+    bool ReadInt16Unaligned(int16_t& value);
+    bool ReadUint8Unaligned(uint8_t& value);
+    bool ReadUint16Unaligned(uint16_t& value);
 
 protected:
     /**
@@ -748,17 +750,17 @@ protected:
 
 private:
     DISALLOW_COPY_AND_MOVE(Parcel);
-    template <typename T>
+    template<typename T>
     bool Write(T value);
 
-    template <typename T>
-    bool Read(T &value);
+    template<typename T>
+    bool Read(T& value);
 
-    template <typename T>
+    template<typename T>
     T Read();
 
-    template <typename T>
-    bool ReadPadded(T &value);
+    template<typename T>
+    bool ReadPadded(T& value);
 
     inline size_t GetPadSize(size_t size)
     {
@@ -768,7 +770,7 @@ private:
 
     size_t CalcNewCapacity(size_t minCapacity);
 
-    bool WriteDataBytes(const void *data, size_t size);
+    bool WriteDataBytes(const void* data, size_t size);
 
     void WritePadBytes(size_t padded);
 
@@ -777,22 +779,22 @@ private:
     bool WriteParcelableOffset(size_t offset);
 
 private:
-    uint8_t *data_;
+    uint8_t* data_;
     size_t readCursor_;
     size_t writeCursor_;
     size_t dataSize_;
     size_t dataCapacity_;
     size_t maxDataCapacity_;
-    binder_size_t *objectOffsets_;
+    binder_size_t* objectOffsets_;
     size_t objectCursor_;
     size_t objectsCapacity_;
-    Allocator *allocator_;
+    Allocator* allocator_;
     std::vector<sptr<Parcelable>> objectHolder_;
     bool writable_ = true;
 };
 
-template <typename T>
-bool Parcel::WriteObject(const sptr<T> &object)
+template<typename T>
+bool Parcel::WriteObject(const sptr<T>& object)
 {
     if (object == nullptr) {
         return T::Marshalling(*this, object);
@@ -800,7 +802,7 @@ bool Parcel::WriteObject(const sptr<T> &object)
     return WriteRemoteObject(object.GetRefPtr());
 }
 
-template <typename T>
+template<typename T>
 sptr<T> Parcel::ReadObject()
 {
     if (!this->CheckOffsets()) {
@@ -811,8 +813,8 @@ sptr<T> Parcel::ReadObject()
 }
 
 // Read data from the given parcel into this parcelable object.
-template <typename T>
-T *Parcel::ReadParcelable()
+template<typename T>
+T* Parcel::ReadParcelable()
 {
     int32_t size = this->ReadInt32();
     if (size == 0) {
@@ -822,7 +824,7 @@ T *Parcel::ReadParcelable()
 }
 
 // Read data from the given parcel into this parcelable object, return sptr.
-template <typename T>
+template<typename T>
 sptr<T> Parcel::ReadStrongParcelable()
 {
     int32_t size = this->ReadInt32();

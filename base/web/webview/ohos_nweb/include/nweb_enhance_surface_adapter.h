@@ -27,12 +27,9 @@
 namespace OHOS::NWeb {
 class NWebEnhanceSurfaceAdapter {
 public:
-    static NWebEnhanceSurfaceAdapter &Instance();
-    std::shared_ptr<NWebCreateInfoImpl> GetCreateInfo(void *enhanceSurfaceInfo,
-                                 std::shared_ptr<NWebEngineInitArgs> initArgs,
-                                 uint32_t width,
-                                 uint32_t height,
-                                 bool incognitoMode = false);
+    static NWebEnhanceSurfaceAdapter& Instance();
+    std::shared_ptr<NWebCreateInfoImpl> GetCreateInfo(void* enhanceSurfaceInfo,
+        std::shared_ptr<NWebEngineInitArgs> initArgs, uint32_t width, uint32_t height, bool incognitoMode = false);
 };
 } // namespace OHOS::NWeb
 

@@ -14,6 +14,7 @@
  */
 
 #include "task_notify_proxy.h"
+
 #include "constant.h"
 #include "log.h"
 
@@ -68,10 +69,10 @@ size_t TaskNotifyProxy::Size()
     return listenerList_.size();
 }
 
-void TaskNotifyProxy::OnCallback(const std::string &params)
+void TaskNotifyProxy::OnCallback(const std::string& params)
 {
     std::lock_guard<std::recursive_mutex> autoLock(mutex_);
-    for (auto &listener : listenerList_) {
+    for (auto& listener : listenerList_) {
         if (listener != nullptr) {
             listener->OnCallback(params);
         }

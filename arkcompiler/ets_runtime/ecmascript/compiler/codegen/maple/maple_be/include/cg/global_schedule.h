@@ -22,34 +22,33 @@ namespace maplebe {
 
 class GlobalSchedule : public BaseSchedule {
 public:
-    GlobalSchedule(MemPool &mp, CGFunc &f, ControlDepAnalysis &cdAna, DataDepAnalysis &dda)
-        : BaseSchedule(mp, f, cdAna), interDDA(dda)
-    {
-    }
-    ~GlobalSchedule() override = default;
+  GlobalSchedule(MemPool &mp, CGFunc &f, ControlDepAnalysis &cdAna,
+                 DataDepAnalysis &dda)
+      : BaseSchedule(mp, f, cdAna), interDDA(dda) {}
+  ~GlobalSchedule() override = default;
 
-    std::string PhaseName() const
-    {
-        return "globalschedule";
-    }
-    void Run() override;
-    bool CheckCondition(CDGRegion &region);
-    // Region-based global scheduling entry, using the list scheduling algorithm for scheduling insns in bb
-    void DoGlobalSchedule(CDGRegion &region);
+  std::string PhaseName() const { return "globalschedule"; }
+  void Run() override;
+  bool CheckCondition(CDGRegion &region);
+  // Region-based global scheduling entry, using the list scheduling algorithm
+  // for scheduling insns in bb
+  void DoGlobalSchedule(CDGRegion &region);
 
-    // Verifying the Correctness of Global Scheduling
-    virtual void VerifyingSchedule(CDGRegion &region) = 0;
+  // Verifying the Correctness of Global Scheduling
+  virtual void VerifyingSchedule(CDGRegion &region) = 0;
 
 protected:
-    void InitInCDGNode(CDGRegion &region, CDGNode &cdgNode, MemPool &cdgNodeMp);
-    void PrepareCommonSchedInfo(CDGRegion &region, CDGNode &cdgNode, MemPool &cdgNodeMp);
-    virtual void FinishScheduling(CDGNode &cdgNode) = 0;
-    void ClearCDGNodeInfo(CDGRegion &region, CDGNode &cdgNode, MemPool *cdgNodeMp);
+  void InitInCDGNode(CDGRegion &region, CDGNode &cdgNode, MemPool &cdgNodeMp);
+  void PrepareCommonSchedInfo(CDGRegion &region, CDGNode &cdgNode,
+                              MemPool &cdgNodeMp);
+  virtual void FinishScheduling(CDGNode &cdgNode) = 0;
+  void ClearCDGNodeInfo(CDGRegion &region, CDGNode &cdgNode,
+                        MemPool *cdgNodeMp);
 
-    DataDepAnalysis &interDDA;
+  DataDepAnalysis &interDDA;
 };
 
 MAPLE_FUNC_PHASE_DECLARE(CgGlobalSchedule, maplebe::CGFunc)
-}  // namespace maplebe
+} // namespace maplebe
 
-#endif  // MAPLEBE_INCLUDE_CG_GLOBAL_SCHEDULE_H
+#endif // MAPLEBE_INCLUDE_CG_GLOBAL_SCHEDULE_H

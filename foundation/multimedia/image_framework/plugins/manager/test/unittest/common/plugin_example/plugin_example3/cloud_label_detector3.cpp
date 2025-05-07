@@ -28,26 +28,22 @@ namespace PluginExample {
 using std::string;
 const string CloudLabelDetector3::RESULT_STR = "CloudLabelDetector3";
 
-CloudLabelDetector3::CloudLabelDetector3()
-{
-    IMAGE_LOGD("call CloudLabelDetector3().");
+CloudLabelDetector3::CloudLabelDetector3() {
+  IMAGE_LOGD("call CloudLabelDetector3().");
 }
 
-CloudLabelDetector3::~CloudLabelDetector3()
-{
-    IMAGE_LOGD("call ~CloudLabelDetector3().");
+CloudLabelDetector3::~CloudLabelDetector3() {
+  IMAGE_LOGD("call ~CloudLabelDetector3().");
 }
 
-bool CloudLabelDetector3::Prepare()
-{
-    IMAGE_LOGD("call Prepare().");
-    return true;
+bool CloudLabelDetector3::Prepare() {
+  IMAGE_LOGD("call Prepare().");
+  return true;
 }
 
-string CloudLabelDetector3::Process()
-{
-    IMAGE_LOGD("call Process().");
-    return RESULT_STR;
+string CloudLabelDetector3::Process() {
+  IMAGE_LOGD("call Process().");
+  return RESULT_STR;
 }
 } // namespace PluginExample
 } // namespace OHOS

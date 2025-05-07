@@ -44,7 +44,7 @@ std::optional<SizeF> TextInputLayoutAlgorithm::MeasureContent(
         BuildLayoutConstraintWithoutResponseArea(textFieldContentConstraint_, layoutWrapper);
     if (IsNeedAdaptFontSize(textStyle, textFieldLayoutProperty, textFieldContentConstraint_)) {
         if (!AddAdaptFontSizeAndAnimations(
-            textStyle, textFieldLayoutProperty, contentConstraintWithoutResponseArea, layoutWrapper)) {
+                textStyle, textFieldLayoutProperty, contentConstraintWithoutResponseArea, layoutWrapper)) {
             return std::nullopt;
         }
     } else {
@@ -150,8 +150,8 @@ void TextInputLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
         hasAlign = layoutWrapper->GetLayoutProperty()->GetPositionProperty()->GetAlignment().has_value();
     }
 
-    OffsetF offsetBase = OffsetF(pattern->GetPaddingLeft() + pattern->GetBorderLeft(),
-        pattern->GetPaddingTop() + pattern->GetBorderTop());
+    OffsetF offsetBase = OffsetF(
+        pattern->GetPaddingLeft() + pattern->GetBorderLeft(), pattern->GetPaddingTop() + pattern->GetBorderTop());
 
     auto responseArea = pattern->GetResponseArea();
     auto cleanNodeResponseArea = pattern->GetCleanNodeResponseArea();
@@ -165,28 +165,24 @@ void TextInputLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
         cleanNodeResponseArea->Layout(layoutWrapper, childIndex, unitNodeWidth);
     }
 
-    UpdateContentPositionParams params = {
-        .isRTL = isRTL,
+    UpdateContentPositionParams params = { .isRTL = isRTL,
         .offsetBase = offsetBase,
         .size = size,
         .contentSize = contentSize,
         .align = align,
         .responseArea = responseArea,
-        .cleanResponseArea = cleanNodeResponseArea
-    };
+        .cleanResponseArea = cleanNodeResponseArea };
     UpdateContentPosition(params, content);
 
     auto paintProperty = pattern->GetPaintProperty<TextFieldPaintProperty>();
     CHECK_NULL_VOID(paintProperty);
-    UpdateTextRectParams updateTextRectParams = {
-        .layoutProperty = layoutProperty,
+    UpdateTextRectParams updateTextRectParams = { .layoutProperty = layoutProperty,
         .pattern = pattern,
         .contentSize = contentSize,
         .isRTL = isRTL,
         .responseArea = responseArea,
         .cleanResponseArea = cleanNodeResponseArea,
-        .contentOffset = content->GetRect().GetOffset()
-    };
+        .contentOffset = content->GetRect().GetOffset() };
     UpdateTextRect(updateTextRectParams);
 
     bool isInlineStyle = pattern->IsNormalInlineState();
@@ -195,8 +191,8 @@ void TextInputLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     }
 }
 
-void TextInputLayoutAlgorithm::UpdateContentPosition(const UpdateContentPositionParams &params,
-    const std::unique_ptr<GeometryProperty> &content)
+void TextInputLayoutAlgorithm::UpdateContentPosition(
+    const UpdateContentPositionParams& params, const std::unique_ptr<GeometryProperty>& content)
 {
     OffsetF contentOffset =
         params.offsetBase + Alignment::GetAlignPosition(params.size, params.contentSize, params.align);

@@ -15,13 +15,8 @@
 
 #include "callExpression.h"
 
-#include <util/helpers.h>
 #include <compiler/core/pandagen.h>
 #include <compiler/core/regScope.h>
-#include <typescript/checker.h>
-#include <typescript/types/objectType.h>
-#include <typescript/types/signature.h>
-#include <typescript/types/type.h>
 #include <ir/astDump.h>
 #include <ir/base/classDefinition.h>
 #include <ir/base/scriptFunction.h>
@@ -32,201 +27,211 @@
 #include <ir/ts/tsNonNullExpression.h>
 #include <ir/ts/tsTypeAssertion.h>
 #include <ir/ts/tsTypeParameterInstantiation.h>
+#include <typescript/checker.h>
+#include <typescript/types/objectType.h>
+#include <typescript/types/signature.h>
+#include <typescript/types/type.h>
+#include <util/helpers.h>
 
 namespace panda::es2panda::ir {
 
-void CallExpression::Iterate(const NodeTraverser &cb) const
-{
-    cb(callee_);
+void CallExpression::Iterate(const NodeTraverser &cb) const {
+  cb(callee_);
 
-    if (typeParams_) {
-        cb(typeParams_);
-    }
+  if (typeParams_) {
+    cb(typeParams_);
+  }
 
-    for (auto *it : arguments_) {
-        cb(it);
-    }
+  for (auto *it : arguments_) {
+    cb(it);
+  }
 }
 
-void CallExpression::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "CallExpression"},
-                 {"callee", callee_},
-                 {"arguments", arguments_},
-                 {"optional", optional_},
-                 {"typeParameters", AstDumper::Optional(typeParams_)}});
+void CallExpression::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "CallExpression"},
+               {"callee", callee_},
+               {"arguments", arguments_},
+               {"optional", optional_},
+               {"typeParameters", AstDumper::Optional(typeParams_)}});
 }
 
-compiler::VReg CallExpression::CreateSpreadArguments(compiler::PandaGen *pg) const
-{
-    compiler::VReg argsObj = pg->AllocReg();
-    pg->CreateArray(this, arguments_, argsObj);
+compiler::VReg
+CallExpression::CreateSpreadArguments(compiler::PandaGen *pg) const {
+  compiler::VReg argsObj = pg->AllocReg();
+  pg->CreateArray(this, arguments_, argsObj);
 
-    return argsObj;
+  return argsObj;
 }
 
-void CallExpression::CompileSuperCall(compiler::PandaGen *pg, bool containsSpread) const
-{
-    if (containsSpread) {
-        compiler::RegScope paramScope(pg);
-        compiler::VReg argsObj {};
-        // arguments_ is only ...args
-        const ir::ScriptFunction *constructorFunc = util::Helpers::GetContainingConstructor(this);
-        CHECK_NOT_NULL(constructorFunc);
-        if (constructorFunc->HasFlag(ir::ScriptFunctionFlags::GENERATED_CONSTRUCTOR)) {
-            argsObj = pg->AllocReg();
-            arguments_[0]->AsSpreadElement()->Argument()->Compile(pg);
-            pg->StoreAccumulator(this, argsObj);
-        } else {
-            argsObj = CreateSpreadArguments(pg);
-        }
-
-        pg->GetFunctionObject(this);
-        pg->SuperCallSpread(this, argsObj);
+void CallExpression::CompileSuperCall(compiler::PandaGen *pg,
+                                      bool containsSpread) const {
+  if (containsSpread) {
+    compiler::RegScope paramScope(pg);
+    compiler::VReg argsObj{};
+    // arguments_ is only ...args
+    const ir::ScriptFunction *constructorFunc =
+        util::Helpers::GetContainingConstructor(this);
+    CHECK_NOT_NULL(constructorFunc);
+    if (constructorFunc->HasFlag(
+            ir::ScriptFunctionFlags::GENERATED_CONSTRUCTOR)) {
+      argsObj = pg->AllocReg();
+      arguments_[0]->AsSpreadElement()->Argument()->Compile(pg);
+      pg->StoreAccumulator(this, argsObj);
     } else {
-        compiler::RegScope paramScope(pg);
-        compiler::VReg argStart {};
-
-        if (arguments_.empty()) {
-            argStart = pg->AllocReg();
-            pg->LoadConst(this, compiler::Constant::JS_UNDEFINED);
-            pg->StoreAccumulator(this, argStart);
-        } else {
-            argStart = pg->NextReg();
-        }
-
-        for (const auto *it : arguments_) {
-            compiler::VReg arg = pg->AllocReg();
-            it->Compile(pg);
-            pg->StoreAccumulator(it, arg);
-        }
-
-        pg->SuperCall(this, argStart, arguments_.size());
+      argsObj = CreateSpreadArguments(pg);
     }
 
-    compiler::VReg newThis = pg->AllocReg();
-    pg->StoreAccumulator(this, newThis);
+    pg->GetFunctionObject(this);
+    pg->SuperCallSpread(this, argsObj);
+  } else {
+    compiler::RegScope paramScope(pg);
+    compiler::VReg argStart{};
 
-    pg->GetThis(this);
-    pg->ThrowIfSuperNotCorrectCall(this, 1);
-
-    pg->LoadAccumulator(this, newThis);
-    pg->SetThis(this);
-
-    const auto *classDef = util::Helpers::GetClassDefiniton(util::Helpers::GetContainingConstructor(this));
-    if (classDef->NeedInstanceInitializer()) {
-        auto thisReg = pg->AllocReg();
-        pg->MoveVreg(this, thisReg, newThis);
-
-        auto [level, slot] = pg->Scope()->Find(classDef->InstanceInitializer()->Key());
-        pg->LoadLexicalVar(this, level, slot);
-
-        pg->CallInit(this, thisReg);
-    }
-}
-
-void CallExpression::Compile(compiler::PandaGen *pg) const
-{
-    const ir::Expression *realCallee = callee_;
-    while (realCallee->IsTSNonNullExpression() || realCallee->IsTSAsExpression() || realCallee->IsTSTypeAssertion()) {
-        if (realCallee->IsTSNonNullExpression()) {
-            realCallee = realCallee->AsTSNonNullExpression()->Expr();
-        } else if (realCallee->IsTSAsExpression()) {
-            realCallee = realCallee->AsTSAsExpression()->Expr();
-        } else if (realCallee->IsTSTypeAssertion()) {
-            realCallee = realCallee->AsTSTypeAssertion()->GetExpression();
-        }
-    }
-
-    if (realCallee->IsCallExpression() || realCallee->IsNewExpression()) {
-        if (pg->TryCompileFunctionCallOrNewExpression(realCallee)) {
-            return;
-        }
-    }
-
-    compiler::RegScope rs(pg);
-    bool containsSpread = util::Helpers::ContainSpreadElement(arguments_);
-
-    if (callee_->IsSuperExpression()) {
-        CompileSuperCall(pg, containsSpread);
-        return;
-    }
-
-    compiler::VReg callee = pg->AllocReg();
-    bool hasThis = false;
-    compiler::VReg thisReg {};
-
-    if (realCallee->IsMemberExpression()) {
-        hasThis = true;
-        thisReg = pg->AllocReg();
-
-        compiler::RegScope mrs(pg);
-        realCallee->AsMemberExpression()->Compile(pg, thisReg);
-    } else if (realCallee->IsChainExpression()) {
-        hasThis = realCallee->AsChainExpression()->GetExpression()->IsMemberExpression();
-        if (hasThis) {
-            // Guaranteed by implementation in callThis, thisVReg is always the next register of callee.
-            thisVReg_ = callee + 1;
-        }
-        realCallee->AsChainExpression()->Compile(pg);
+    if (arguments_.empty()) {
+      argStart = pg->AllocReg();
+      pg->LoadConst(this, compiler::Constant::JS_UNDEFINED);
+      pg->StoreAccumulator(this, argStart);
     } else {
-        realCallee->Compile(pg);
-    }
-
-    pg->StoreAccumulator(this, callee);
-    pg->GetOptionalChain()->CheckNullish(optional_, callee);
-
-    if (containsSpread) {
-        if (!hasThis) {
-            thisReg = pg->AllocReg();
-            pg->LoadConst(this, compiler::Constant::JS_UNDEFINED);
-            pg->StoreAccumulator(this, thisReg);
-        }
-
-        compiler::VReg argsObj = CreateSpreadArguments(pg);
-        pg->CallSpread(this, callee, thisReg, argsObj);
-        return;
+      argStart = pg->NextReg();
     }
 
     for (const auto *it : arguments_) {
-        it->Compile(pg);
-        compiler::VReg arg = pg->AllocReg();
-        pg->StoreAccumulator(it, arg);
+      compiler::VReg arg = pg->AllocReg();
+      it->Compile(pg);
+      pg->StoreAccumulator(it, arg);
     }
 
+    pg->SuperCall(this, argStart, arguments_.size());
+  }
+
+  compiler::VReg newThis = pg->AllocReg();
+  pg->StoreAccumulator(this, newThis);
+
+  pg->GetThis(this);
+  pg->ThrowIfSuperNotCorrectCall(this, 1);
+
+  pg->LoadAccumulator(this, newThis);
+  pg->SetThis(this);
+
+  const auto *classDef = util::Helpers::GetClassDefiniton(
+      util::Helpers::GetContainingConstructor(this));
+  if (classDef->NeedInstanceInitializer()) {
+    auto thisReg = pg->AllocReg();
+    pg->MoveVreg(this, thisReg, newThis);
+
+    auto [level, slot] =
+        pg->Scope()->Find(classDef->InstanceInitializer()->Key());
+    pg->LoadLexicalVar(this, level, slot);
+
+    pg->CallInit(this, thisReg);
+  }
+}
+
+void CallExpression::Compile(compiler::PandaGen *pg) const {
+  const ir::Expression *realCallee = callee_;
+  while (realCallee->IsTSNonNullExpression() ||
+         realCallee->IsTSAsExpression() || realCallee->IsTSTypeAssertion()) {
+    if (realCallee->IsTSNonNullExpression()) {
+      realCallee = realCallee->AsTSNonNullExpression()->Expr();
+    } else if (realCallee->IsTSAsExpression()) {
+      realCallee = realCallee->AsTSAsExpression()->Expr();
+    } else if (realCallee->IsTSTypeAssertion()) {
+      realCallee = realCallee->AsTSTypeAssertion()->GetExpression();
+    }
+  }
+
+  if (realCallee->IsCallExpression() || realCallee->IsNewExpression()) {
+    if (pg->TryCompileFunctionCallOrNewExpression(realCallee)) {
+      return;
+    }
+  }
+
+  compiler::RegScope rs(pg);
+  bool containsSpread = util::Helpers::ContainSpreadElement(arguments_);
+
+  if (callee_->IsSuperExpression()) {
+    CompileSuperCall(pg, containsSpread);
+    return;
+  }
+
+  compiler::VReg callee = pg->AllocReg();
+  bool hasThis = false;
+  compiler::VReg thisReg{};
+
+  if (realCallee->IsMemberExpression()) {
+    hasThis = true;
+    thisReg = pg->AllocReg();
+
+    compiler::RegScope mrs(pg);
+    realCallee->AsMemberExpression()->Compile(pg, thisReg);
+  } else if (realCallee->IsChainExpression()) {
+    hasThis =
+        realCallee->AsChainExpression()->GetExpression()->IsMemberExpression();
     if (hasThis) {
-        pg->CallThis(this, callee, static_cast<int64_t>(arguments_.size() + 1));
-        return;
+      // Guaranteed by implementation in callThis, thisVReg is always the next
+      // register of callee.
+      thisVReg_ = callee + 1;
+    }
+    realCallee->AsChainExpression()->Compile(pg);
+  } else {
+    realCallee->Compile(pg);
+  }
+
+  pg->StoreAccumulator(this, callee);
+  pg->GetOptionalChain()->CheckNullish(optional_, callee);
+
+  if (containsSpread) {
+    if (!hasThis) {
+      thisReg = pg->AllocReg();
+      pg->LoadConst(this, compiler::Constant::JS_UNDEFINED);
+      pg->StoreAccumulator(this, thisReg);
     }
 
-    pg->Call(this, callee, arguments_.size());
+    compiler::VReg argsObj = CreateSpreadArguments(pg);
+    pg->CallSpread(this, callee, thisReg, argsObj);
+    return;
+  }
+
+  for (const auto *it : arguments_) {
+    it->Compile(pg);
+    compiler::VReg arg = pg->AllocReg();
+    pg->StoreAccumulator(it, arg);
+  }
+
+  if (hasThis) {
+    pg->CallThis(this, callee, static_cast<int64_t>(arguments_.size() + 1));
+    return;
+  }
+
+  pg->Call(this, callee, arguments_.size());
 }
 
-checker::Type *CallExpression::Check(checker::Checker *checker) const
-{
-    checker::Type *calleeType = callee_->Check(checker);
+checker::Type *CallExpression::Check(checker::Checker *checker) const {
+  checker::Type *calleeType = callee_->Check(checker);
 
-    // TODO(aszilagyi): handle optional chain
-    if (calleeType->IsObjectType()) {
-        checker::ObjectType *calleeObj = calleeType->AsObjectType();
-        return checker->resolveCallOrNewExpression(calleeObj->CallSignatures(), arguments_, Start());
-    }
+  // TODO(aszilagyi): handle optional chain
+  if (calleeType->IsObjectType()) {
+    checker::ObjectType *calleeObj = calleeType->AsObjectType();
+    return checker->resolveCallOrNewExpression(calleeObj->CallSignatures(),
+                                               arguments_, Start());
+  }
 
-    checker->ThrowTypeError("This expression is not callable.", Start());
-    return nullptr;
+  checker->ThrowTypeError("This expression is not callable.", Start());
+  return nullptr;
 }
 
-void CallExpression::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    callee_ = std::get<ir::AstNode *>(cb(callee_))->AsExpression();
+void CallExpression::UpdateSelf(const NodeUpdater &cb,
+                                [[maybe_unused]] binder::Binder *binder) {
+  callee_ = std::get<ir::AstNode *>(cb(callee_))->AsExpression();
 
-    if (typeParams_) {
-        typeParams_ = std::get<ir::AstNode *>(cb(typeParams_))->AsTSTypeParameterInstantiation();
-    }
+  if (typeParams_) {
+    typeParams_ = std::get<ir::AstNode *>(cb(typeParams_))
+                      ->AsTSTypeParameterInstantiation();
+  }
 
-    for (auto iter = arguments_.begin(); iter != arguments_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
-    }
+  for (auto iter = arguments_.begin(); iter != arguments_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

@@ -16,10 +16,10 @@
 #ifndef HCF_UTILS_H
 #define HCF_UTILS_H
 
-#include <stdbool.h>
-#include <stdint.h>
 #include "blob.h"
 #include "object_base.h"
+#include <stdbool.h>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {

@@ -15,10 +15,10 @@
 
 #include "gtest/gtest.h"
 
-#include "platform/common/rs_log.h"
 #include "pipeline/rs_context.h"
 #include "pipeline/rs_surface_handler.h"
 #include "pipeline/rs_surface_render_node.h"
+#include "platform/common/rs_log.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -34,6 +34,7 @@ public:
     void SetUp() override;
     void TearDown() override;
     void OnBufferAvailable() override {}
+
 private:
     std::unique_ptr<RSSurfaceHandler> rSSurfaceHandlerPtr_;
     sptr<IConsumerSurface> consumerSurfacePtr_;
@@ -113,7 +114,7 @@ HWTEST_F(RSSurfaceHandlerTest, SetBufferSizeChanged001, TestSize.Level1)
     sptr<SurfaceBuffer> buffer;
     int32_t releaseFence = 0;
     int64_t timestamp = 0;
-    Rect damage = {0};
+    Rect damage = { 0 };
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     // case 1: rSSurfaceHandlerPtr_->preBuffer_->buffer is nullptr
     auto ret = surfacePtr_->RequestBuffer(buffer, releaseFence, requestConfig);
@@ -144,7 +145,7 @@ HWTEST_F(RSSurfaceHandlerTest, SetBufferTransformTypeChanged001, TestSize.Level1
     sptr<SurfaceBuffer> buffer;
     int32_t releaseFence = 0;
     int64_t timestamp = 0;
-    Rect damage = {0};
+    Rect damage = { 0 };
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     auto ret = surfacePtr_->RequestBuffer(buffer, releaseFence, requestConfig);
     EXPECT_EQ(ret, GSERROR_OK);

@@ -16,61 +16,68 @@
 #ifndef TYPE_FINDER_H
 #define TYPE_FINDER_H
 
+#include "buffer/avbuffer.h"
+#include "osal/task/task.h"
+#include "plugin/plugin_buffer.h"
+#include "plugin/plugin_info.h"
 #include <atomic>
 #include <functional>
 #include <memory>
 #include <string>
-#include "osal/task/task.h"
-#include "buffer/avbuffer.h"
-#include "plugin/plugin_buffer.h"
-#include "plugin/plugin_info.h"
 
 namespace OHOS {
 namespace Media {
 using namespace Plugins;
-class TypeFinder : public std::enable_shared_from_this<TypeFinder>, public Plugins::DataSource {
+class TypeFinder : public std::enable_shared_from_this<TypeFinder>,
+                   public Plugins::DataSource {
 public:
-    TypeFinder();
+  TypeFinder();
 
-    ~TypeFinder() override;
+  ~TypeFinder() override;
 
-    void Init(std::string uri, uint64_t mediaDataSize, std::function<Status(int32_t, uint64_t, size_t)> checkRange,
-        std::function<Status(int32_t, uint64_t, size_t, std::shared_ptr<Buffer>&)> peekRange, int32_t streamId);
+  void Init(std::string uri, uint64_t mediaDataSize,
+            std::function<Status(int32_t, uint64_t, size_t)> checkRange,
+            std::function<Status(int32_t, uint64_t, size_t,
+                                 std::shared_ptr<Buffer> &)>
+                peekRange,
+            int32_t streamId);
 
-    std::string FindMediaType();
+  std::string FindMediaType();
 
-    Status ReadAt(int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen) override;
+  Status ReadAt(int64_t offset, std::shared_ptr<Buffer> &buffer,
+                size_t expectedLen) override;
 
-    Status GetSize(uint64_t& size) override;
+  Status GetSize(uint64_t &size) override;
 
-    Plugins::Seekable GetSeekable() override;
+  Plugins::Seekable GetSeekable() override;
 
-    int32_t GetStreamID() override;
+  int32_t GetStreamID() override;
 
-    bool IsDash() override { return false; }
+  bool IsDash() override { return false; }
 
 private:
-    std::string SniffMediaType();
+  std::string SniffMediaType();
 
-    std::string GuessMediaType() const;
+  std::string GuessMediaType() const;
 
-    bool IsOffsetValid(int64_t offset) const;
+  bool IsOffsetValid(int64_t offset) const;
 
-    bool IsSniffNeeded(std::string uri);
+  bool IsSniffNeeded(std::string uri);
 
-    void SortPlugins(const std::string& uriSuffix);
+  void SortPlugins(const std::string &uriSuffix);
 
-    bool sniffNeeded_;
-    std::string uri_;
-    uint64_t mediaDataSize_;
-    std::string pluginName_;
-    std::vector<std::shared_ptr<Plugins::PluginInfo>> plugins_;
-    std::atomic<bool> pluginRegistryChanged_;
-    std::shared_ptr<Task> task_;
-    std::function<Status(int32_t, uint64_t, size_t)> checkRange_;
-    std::function<Status(int32_t, uint64_t, size_t, std::shared_ptr<Buffer>&)> peekRange_;
-    std::function<void(std::string)> typeFound_;
-    int32_t streamID_ = -1;
+  bool sniffNeeded_;
+  std::string uri_;
+  uint64_t mediaDataSize_;
+  std::string pluginName_;
+  std::vector<std::shared_ptr<Plugins::PluginInfo>> plugins_;
+  std::atomic<bool> pluginRegistryChanged_;
+  std::shared_ptr<Task> task_;
+  std::function<Status(int32_t, uint64_t, size_t)> checkRange_;
+  std::function<Status(int32_t, uint64_t, size_t, std::shared_ptr<Buffer> &)>
+      peekRange_;
+  std::function<void(std::string)> typeFound_;
+  int32_t streamID_ = -1;
 };
 } // namespace Media
 } // namespace OHOS

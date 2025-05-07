@@ -19,4 +19,4 @@
 #include "hilog/log_c.h"
 #include "hilog/log_cpp.h"
 
-#endif  // HIVIEWDFX_HILOG_H
+#endif // HIVIEWDFX_HILOG_H

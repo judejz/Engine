@@ -15,39 +15,37 @@
 
 #include "labelledStatement.h"
 
-#include <compiler/core/pandagen.h>
 #include <compiler/core/labelTarget.h>
+#include <compiler/core/pandagen.h>
 #include <ir/astDump.h>
 #include <ir/expressions/identifier.h>
 
 namespace panda::es2panda::ir {
 
-void LabelledStatement::Iterate(const NodeTraverser &cb) const
-{
-    cb(ident_);
-    cb(body_);
+void LabelledStatement::Iterate(const NodeTraverser &cb) const {
+  cb(ident_);
+  cb(body_);
 }
 
-void LabelledStatement::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "LabelledStatement"}, {"label", ident_}, {"body", body_}});
+void LabelledStatement::Dump(ir::AstDumper *dumper) const {
+  dumper->Add(
+      {{"type", "LabelledStatement"}, {"label", ident_}, {"body", body_}});
 }
 
-void LabelledStatement::Compile(compiler::PandaGen *pg) const
-{
-    compiler::LabelContext labelCtx(pg, this);
-    body_->Compile(pg);
+void LabelledStatement::Compile(compiler::PandaGen *pg) const {
+  compiler::LabelContext labelCtx(pg, this);
+  body_->Compile(pg);
 }
 
-checker::Type *LabelledStatement::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+LabelledStatement::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void LabelledStatement::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    ident_ = std::get<ir::AstNode *>(cb(ident_))->AsIdentifier();
-    body_ = std::get<ir::AstNode *>(cb(body_))->AsStatement();
+void LabelledStatement::UpdateSelf(const NodeUpdater &cb,
+                                   [[maybe_unused]] binder::Binder *binder) {
+  ident_ = std::get<ir::AstNode *>(cb(ident_))->AsIdentifier();
+  body_ = std::get<ir::AstNode *>(cb(body_))->AsStatement();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

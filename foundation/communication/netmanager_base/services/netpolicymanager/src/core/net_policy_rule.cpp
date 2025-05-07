@@ -15,8 +15,8 @@
 
 #include "net_policy_rule.h"
 
-#include "net_mgr_log_wrapper.h"
 #include "iptables_type.h"
+#include "net_mgr_log_wrapper.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "core/interfaces/native/node/util_modifier.h"
+
 #include "base/utils/system_properties.h"
 #include "core/common/container.h"
 
@@ -65,5 +66,5 @@ const CJUIUtilsModifier* GetCJUIUtilsModifier()
     };
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

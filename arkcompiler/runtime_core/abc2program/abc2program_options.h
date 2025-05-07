@@ -39,4 +39,4 @@ private:
 
 }  // namespace panda::abc2program
 
-#endif // ABC2PROGRAM_ABC2PROGRAM_OPTIONS_H
+#endif  // ABC2PROGRAM_ABC2PROGRAM_OPTIONS_H

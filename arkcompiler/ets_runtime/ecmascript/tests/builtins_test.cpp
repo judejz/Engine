@@ -27,75 +27,69 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::base;
 
 namespace panda::test {
-class BuiltinsTest : public BaseTestWithScope<false> {
+class BuiltinsTest : public BaseTestWithScope<false> {};
 
-};
+HWTEST_F_L0(BuiltinsTest, ObjectInit) {
+  auto ecmaVM = thread->GetEcmaVM();
+  JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
 
-HWTEST_F_L0(BuiltinsTest, ObjectInit)
-{
-    auto ecmaVM = thread->GetEcmaVM();
-    JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
-
-    JSHandle<JSFunction> objectFunction(env->GetObjectFunction());
-    ASSERT_NE(*objectFunction, nullptr);
+  JSHandle<JSFunction> objectFunction(env->GetObjectFunction());
+  ASSERT_NE(*objectFunction, nullptr);
 }
 
-HWTEST_F_L0(BuiltinsTest, FunctionInit)
-{
-    auto ecmaVM = thread->GetEcmaVM();
-    JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
+HWTEST_F_L0(BuiltinsTest, FunctionInit) {
+  auto ecmaVM = thread->GetEcmaVM();
+  JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
 
-    JSHandle<JSFunction> functionFunction(env->GetFunctionFunction());
-    ASSERT_NE(*functionFunction, nullptr);
+  JSHandle<JSFunction> functionFunction(env->GetFunctionFunction());
+  ASSERT_NE(*functionFunction, nullptr);
 
-    JSHandle<JSFunction> instanceFunction(env->GetHasInstanceFunction());
-    ASSERT_NE(*functionFunction, nullptr);
-    EXPECT_TRUE(!env->GetTaggedHasInstanceFunction().IsUndefined());
+  JSHandle<JSFunction> instanceFunction(env->GetHasInstanceFunction());
+  ASSERT_NE(*functionFunction, nullptr);
+  EXPECT_TRUE(!env->GetTaggedHasInstanceFunction().IsUndefined());
 }
 
-HWTEST_F_L0(BuiltinsTest, NumberInit)
-{
-    auto ecmaVM = thread->GetEcmaVM();
-    JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
+HWTEST_F_L0(BuiltinsTest, NumberInit) {
+  auto ecmaVM = thread->GetEcmaVM();
+  JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
 
-    JSHandle<JSFunction> numberFunction(env->GetNumberFunction());
-    ASSERT_NE(*numberFunction, nullptr);
+  JSHandle<JSFunction> numberFunction(env->GetNumberFunction());
+  ASSERT_NE(*numberFunction, nullptr);
 }
 
-HWTEST_F_L0(BuiltinsTest, SetInit)
-{
-    auto ecmaVM = thread->GetEcmaVM();
-    JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
+HWTEST_F_L0(BuiltinsTest, SetInit) {
+  auto ecmaVM = thread->GetEcmaVM();
+  JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
 
-    JSHandle<JSFunction> setFunction(env->GetBuiltinsSetFunction());
-    ASSERT_NE(*setFunction, nullptr);
+  JSHandle<JSFunction> setFunction(env->GetBuiltinsSetFunction());
+  ASSERT_NE(*setFunction, nullptr);
 }
 
-HWTEST_F_L0(BuiltinsTest, MapInit)
-{
-    auto ecmaVM = thread->GetEcmaVM();
-    JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
+HWTEST_F_L0(BuiltinsTest, MapInit) {
+  auto ecmaVM = thread->GetEcmaVM();
+  JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
 
-    JSHandle<JSFunction> mapFunction(env->GetBuiltinsMapFunction());
-    ASSERT_NE(*mapFunction, nullptr);
+  JSHandle<JSFunction> mapFunction(env->GetBuiltinsMapFunction());
+  ASSERT_NE(*mapFunction, nullptr);
 }
 
-HWTEST_F_L0(BuiltinsTest, StrictModeForbiddenAccess)
-{
-    auto ecmaVM = thread->GetEcmaVM();
-    JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
+HWTEST_F_L0(BuiltinsTest, StrictModeForbiddenAccess) {
+  auto ecmaVM = thread->GetEcmaVM();
+  JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
 
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
 
-    JSHandle<JSFunction> function = factory->NewJSFunction(env, static_cast<void *>(nullptr));
+  JSHandle<JSFunction> function =
+      factory->NewJSFunction(env, static_cast<void *>(nullptr));
 
-    JSHandle<JSTaggedValue> callerKey(factory->NewFromASCII("caller"));
-    JSHandle<JSTaggedValue> argumentsKey(factory->NewFromASCII("arguments"));
+  JSHandle<JSTaggedValue> callerKey(factory->NewFromASCII("caller"));
+  JSHandle<JSTaggedValue> argumentsKey(factory->NewFromASCII("arguments"));
 
-    JSObject::GetProperty(thread, JSHandle<JSTaggedValue>(function), callerKey);
-    ASSERT_EQ(thread->HasPendingException(), true);
+  JSObject::GetProperty(thread, JSHandle<JSTaggedValue>(function), callerKey);
+  ASSERT_EQ(thread->HasPendingException(), true);
 
-    JSObject::GetProperty(thread, JSHandle<JSTaggedValue>(function), argumentsKey);
-    ASSERT_EQ(thread->HasPendingException(), true);
+  JSObject::GetProperty(thread, JSHandle<JSTaggedValue>(function),
+                        argumentsKey);
+  ASSERT_EQ(thread->HasPendingException(), true);
 }
-}  // namespace panda::test
+} // namespace panda::test

@@ -23,68 +23,62 @@ class Heap;
 
 class TlabAllocatorBase {
 public:
-    TlabAllocatorBase() = default;
-    ~TlabAllocatorBase() = default;
-    NO_COPY_SEMANTIC(TlabAllocatorBase);
-    NO_MOVE_SEMANTIC(TlabAllocatorBase);
+  TlabAllocatorBase() = default;
+  ~TlabAllocatorBase() = default;
+  NO_COPY_SEMANTIC(TlabAllocatorBase);
+  NO_MOVE_SEMANTIC(TlabAllocatorBase);
 };
 
 class TlabAllocator : public TlabAllocatorBase {
 public:
-    TlabAllocator() = delete;
-    inline explicit TlabAllocator(Heap *heap);
-    ~TlabAllocator()
-    {
-        delete localSpace_;
-    }
+  TlabAllocator() = delete;
+  inline explicit TlabAllocator(Heap *heap);
+  ~TlabAllocator() { delete localSpace_; }
 
-    NO_COPY_SEMANTIC(TlabAllocator);
-    NO_MOVE_SEMANTIC(TlabAllocator);
+  NO_COPY_SEMANTIC(TlabAllocator);
+  NO_MOVE_SEMANTIC(TlabAllocator);
 
-    inline void Finalize();
+  inline void Finalize();
 
-    inline uintptr_t Allocate(size_t size, MemSpaceType space);
+  inline uintptr_t Allocate(size_t size, MemSpaceType space);
 
 private:
-    inline uintptr_t AllocateInYoungSpace(size_t size);
-    inline uintptr_t AllocateInOldSpace(size_t size);
-    inline uintptr_t AllocateInCompressSpace(size_t size);
+  inline uintptr_t AllocateInYoungSpace(size_t size);
+  inline uintptr_t AllocateInOldSpace(size_t size);
+  inline uintptr_t AllocateInCompressSpace(size_t size);
 
-    inline bool ExpandYoung();
-    inline bool ExpandCompressFromOld(size_t size);
+  inline bool ExpandYoung();
+  inline bool ExpandCompressFromOld(size_t size);
 
-    Heap *heap_;
+  Heap *heap_;
 
-    bool enableExpandYoung_;
-    bool enableStealOldRegion_;
-    BumpPointerAllocator youngAllocator_;
+  bool enableExpandYoung_;
+  bool enableStealOldRegion_;
+  BumpPointerAllocator youngAllocator_;
 
-    LocalSpace *localSpace_;
+  LocalSpace *localSpace_;
 };
 
 class SharedTlabAllocator : public TlabAllocatorBase {
 public:
-    SharedTlabAllocator() = delete;
-    inline explicit SharedTlabAllocator(SharedHeap *sHeap);
-    ~SharedTlabAllocator()
-    {
-        delete sLocalSpace_;
-    }
+  SharedTlabAllocator() = delete;
+  inline explicit SharedTlabAllocator(SharedHeap *sHeap);
+  ~SharedTlabAllocator() { delete sLocalSpace_; }
 
-    NO_COPY_SEMANTIC(SharedTlabAllocator);
-    NO_MOVE_SEMANTIC(SharedTlabAllocator);
+  NO_COPY_SEMANTIC(SharedTlabAllocator);
+  NO_MOVE_SEMANTIC(SharedTlabAllocator);
 
-    inline void Finalize();
+  inline void Finalize();
 
-    inline uintptr_t Allocate(size_t size, MemSpaceType space);
+  inline uintptr_t Allocate(size_t size, MemSpaceType space);
 
 private:
-    inline uintptr_t AllocateInCompressSpace(size_t size);
-    inline bool ExpandCompressFromOld(size_t size);
+  inline uintptr_t AllocateInCompressSpace(size_t size);
+  inline bool ExpandCompressFromOld(size_t size);
 
-    SharedHeap *sHeap_;
-    SharedLocalSpace *sLocalSpace_;
+  SharedHeap *sHeap_;
+  SharedLocalSpace *sLocalSpace_;
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_MEM_TLAB_ALLOCATOR_H
+#endif // ECMASCRIPT_MEM_TLAB_ALLOCATOR_H

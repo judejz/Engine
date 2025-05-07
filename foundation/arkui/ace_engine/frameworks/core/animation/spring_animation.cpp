@@ -63,8 +63,7 @@ void SpringAnimation::UpdatePosition(float normalized)
 {
     currentPosition_ = endPosition_ - solution_->Position(normalized * estimateDuration_);
     currentVelocity_ = solution_->Velocity(normalized * estimateDuration_);
-    if (NearEqual(currentPosition_, endPosition_, valueThreshold_) &&
-        NearZero(currentVelocity_, velocityThreshold_)) {
+    if (NearEqual(currentPosition_, endPosition_, valueThreshold_) && NearZero(currentVelocity_, velocityThreshold_)) {
         currentPosition_ = endPosition_;
         currentVelocity_ = 0.0f;
     }

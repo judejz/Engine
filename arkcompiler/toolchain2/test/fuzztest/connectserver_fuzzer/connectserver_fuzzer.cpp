@@ -22,26 +22,21 @@ using namespace panda::ecmascript;
 using namespace OHOS::ArkCompiler::Toolchain;
 
 namespace OHOS {
-    void TestFun([[maybe_unused]]std::string &&message)
-    {
-        return;
-    }
-    void ConnectServerFuzzTest([[maybe_unused]]const uint8_t* data, size_t size)
-    {
-        if (size <= 0) {
-            return;
-        }
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        std::function<void(std::string&&)> fun = TestFun;
-        ConnectServer connectServer("com.example.myapplication", fun);
-    }
+void TestFun([[maybe_unused]] std::string &&message) { return; }
+void ConnectServerFuzzTest([[maybe_unused]] const uint8_t *data, size_t size) {
+  if (size <= 0) {
+    return;
+  }
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  std::function<void(std::string &&)> fun = TestFun;
+  ConnectServer connectServer("com.example.myapplication", fun);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::ConnectServerFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::ConnectServerFuzzTest(data, size);
+  return 0;
 }

@@ -723,8 +723,8 @@ HWTEST_F(PostEventManagerTestNg, HandlePostEventTest001, TestSize.Level1)
     /**
      * @tc.steps: step2. mock user touch event.
      */
-    auto buttonNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 1,
-        []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto buttonNode =
+        FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 1, []() { return AceType::MakeRefPtr<Pattern>(); });
     TouchEvent touchEvent;
 
     const std::vector<Ace::TouchType> touchTypeArray = { Ace::TouchType::DOWN, Ace::TouchType::UP };
@@ -755,8 +755,8 @@ HWTEST_F(PostEventManagerTestNg, PostDownEventTest001, TestSize.Level1)
      *                   action event through the PostDownEvent function.
      */
     int32_t nodeId = 1;
-    auto buttonNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, nodeId,
-        []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto buttonNode =
+        FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
     TouchEvent touchEvent;
     touchEvent.type = Ace::TouchType::DOWN;
     touchEvent.id = nodeId;

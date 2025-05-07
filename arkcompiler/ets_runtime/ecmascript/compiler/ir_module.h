@@ -22,64 +22,49 @@
 
 namespace panda::ecmascript::kungfu {
 enum ModuleKind : uint8_t {
-    MODULE_LITECG,
-    MODULE_LLVM,
+  MODULE_LITECG,
+  MODULE_LLVM,
 };
 
 class IRModule {
 public:
-    IRModule(NativeAreaAllocator *allocator, bool logDbg, const std::string &triple)
-    {
-        tripleStr_ = triple;
-        CompilationConfig cfg(tripleStr_);
-        is64Bit_ = cfg.Is64Bit();
-        triple_ = cfg.GetTriple();
-        debugInfo_ = new DebugInfo(allocator, logDbg);
+  IRModule(NativeAreaAllocator *allocator, bool logDbg,
+           const std::string &triple) {
+    tripleStr_ = triple;
+    CompilationConfig cfg(tripleStr_);
+    is64Bit_ = cfg.Is64Bit();
+    triple_ = cfg.GetTriple();
+    debugInfo_ = new DebugInfo(allocator, logDbg);
+  }
+
+  virtual ~IRModule() {
+    if (debugInfo_ == nullptr) {
+      return;
     }
+    delete debugInfo_;
+    debugInfo_ = nullptr;
+  }
 
-    virtual ~IRModule()
-    {
-        if (debugInfo_ == nullptr) {
-            return;
-        }
-        delete debugInfo_;
-        debugInfo_ = nullptr;
-    }
+  DebugInfo *GetDebugInfo() const { return debugInfo_; }
 
-    DebugInfo *GetDebugInfo() const
-    {
-        return debugInfo_;
-    }
+  Triple GetTriple() const { return triple_; }
 
-    Triple GetTriple() const
-    {
-        return triple_;
-    }
+  const std::string &GetTripleStr() const { return tripleStr_; }
 
-    const std::string &GetTripleStr() const
-    {
-        return tripleStr_;
-    }
+  bool Is64Bit() const { return is64Bit_; }
 
-    bool Is64Bit() const
-    {
-        return is64Bit_;
-    }
+  bool Is32Bit() const { return !is64Bit_; }
 
-    bool Is32Bit() const
-    {
-        return !is64Bit_;
-    }
+  virtual ModuleKind GetModuleKind() const = 0;
 
-    virtual ModuleKind GetModuleKind() const = 0;
-
-    static std::string GetFuncName(const MethodLiteral *methodLiteral, const JSPandaFile *jsPandaFile);
+  static std::string GetFuncName(const MethodLiteral *methodLiteral,
+                                 const JSPandaFile *jsPandaFile);
 
 private:
-    DebugInfo *debugInfo_ {nullptr};
-    std::string tripleStr_;
-    Triple triple_;
-    bool is64Bit_ {false};
+  DebugInfo *debugInfo_{nullptr};
+  std::string tripleStr_;
+  Triple triple_;
+  bool is64Bit_{false};
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_IR_MODULE_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_IR_MODULE_H

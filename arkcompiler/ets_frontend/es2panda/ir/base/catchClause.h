@@ -20,16 +20,16 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::binder {
 class CatchScope;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::ir {
 
@@ -38,48 +38,33 @@ class Expression;
 
 class CatchClause : public Statement {
 public:
-    explicit CatchClause(binder::CatchScope *scope, Expression *param, BlockStatement *body)
-        : Statement(AstNodeType::CATCH_CLAUSE), scope_(scope), param_(param), body_(body)
-    {
-    }
+  explicit CatchClause(binder::CatchScope *scope, Expression *param,
+                       BlockStatement *body)
+      : Statement(AstNodeType::CATCH_CLAUSE), scope_(scope), param_(param),
+        body_(body) {}
 
-    Expression *Param()
-    {
-        return param_;
-    }
+  Expression *Param() { return param_; }
 
-    const Expression *Param() const
-    {
-        return param_;
-    }
+  const Expression *Param() const { return param_; }
 
-    BlockStatement *Body()
-    {
-        return body_;
-    }
+  BlockStatement *Body() { return body_; }
 
-    const BlockStatement *Body() const
-    {
-        return body_;
-    }
+  const BlockStatement *Body() const { return body_; }
 
-    binder::CatchScope *Scope() const
-    {
-        return scope_;
-    }
+  binder::CatchScope *Scope() const { return scope_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
 
 protected:
-    binder::CatchScope *scope_;
-    Expression *param_;
-    BlockStatement *body_;
+  binder::CatchScope *scope_;
+  Expression *param_;
+  BlockStatement *body_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

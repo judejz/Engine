@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-
 #include <fstream>
 
-#include "property/rs_property_trace.h"
+#include "gtest/gtest.h"
+
 #include "platform/common/rs_log.h"
+#include "property/rs_property_trace.h"
 
 using namespace testing;
 using namespace testing::ext;

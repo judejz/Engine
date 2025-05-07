@@ -12,28 +12,28 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef ROSEN_RENDER_SERVICE_BASE_IPOINTER_LUMINANCE_CHANGE_CALLBACK_PROXY_H
 #define ROSEN_RENDER_SERVICE_BASE_IPOINTER_LUMINANCE_CHANGE_CALLBACK_PROXY_H
- 
+
 #include <iremote_proxy.h>
- 
+
 #include "ipc_callbacks/pointer_render/pointer_luminance_change_callback.h"
 #include "ipc_callbacks/pointer_render/pointer_luminance_change_callback_ipc_interface_code.h"
- 
+
 namespace OHOS {
 namespace Rosen {
 class RSPointerLuminanceChangeCallbackProxy : public IRemoteProxy<RSIPointerLuminanceChangeCallback> {
 public:
     explicit RSPointerLuminanceChangeCallbackProxy(const sptr<IRemoteObject>& impl);
     virtual ~RSPointerLuminanceChangeCallbackProxy() noexcept = default;
- 
+
     void OnPointerLuminanceChanged(int32_t brightness) override;
- 
+
 private:
     static inline BrokerDelegator<RSPointerLuminanceChangeCallbackProxy> delegator_;
 };
 } // namespace Rosen
 } // namespace OHOS
- 
+
 #endif // ROSEN_RENDER_SERVICE_BASE_IPOINTER_LUMINANCE_CHANGE_CALLBACK_PROXY_H

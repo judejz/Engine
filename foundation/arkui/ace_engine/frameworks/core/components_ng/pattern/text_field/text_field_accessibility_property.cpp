@@ -142,7 +142,7 @@ bool TextFieldAccessibilityProperty::IsHint() const
     auto textFieldLayoutProperty = frameNode->GetLayoutProperty<TextFieldLayoutProperty>();
     CHECK_NULL_RETURN(textFieldLayoutProperty, false);
     return !(!textFieldLayoutProperty->GetValueValue("").empty() ||
-        textFieldLayoutProperty->GetPlaceholderValue("").empty());
+             textFieldLayoutProperty->GetPlaceholderValue("").empty());
 }
 
 std::string TextFieldAccessibilityProperty::GetHintText() const

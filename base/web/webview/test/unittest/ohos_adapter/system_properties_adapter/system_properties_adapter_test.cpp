@@ -32,22 +32,18 @@ public:
     void TearDown();
 };
 
-void SystemPropertiesAdapterTest::SetUpTestCase(void)
-{}
+void SystemPropertiesAdapterTest::SetUpTestCase(void) {}
 
-void SystemPropertiesAdapterTest::TearDownTestCase(void)
-{}
+void SystemPropertiesAdapterTest::TearDownTestCase(void) {}
 
-void SystemPropertiesAdapterTest::SetUp(void)
-{}
+void SystemPropertiesAdapterTest::SetUp(void) {}
 
-void SystemPropertiesAdapterTest::TearDown(void)
-{}
+void SystemPropertiesAdapterTest::TearDown(void) {}
 
 class SystemPropertiesObserverTest : public SystemPropertiesObserver {
- public:
-   SystemPropertiesObserverTest() = default;
-   ~SystemPropertiesObserverTest() override = default;
+public:
+    SystemPropertiesObserverTest() = default;
+    ~SystemPropertiesObserverTest() override = default;
 
     void PropertiesUpdate(const char* value) override
     {
@@ -60,11 +56,12 @@ class SystemPropertiesObserverTest : public SystemPropertiesObserver {
         }
     }
 
-   bool UpdateValue()
-   {
-     return updateValue;
-   }
- private:
+    bool UpdateValue()
+    {
+        return updateValue;
+    }
+
+private:
     bool updateValue = false;
 };
 
@@ -147,4 +144,4 @@ HWTEST_F(SystemPropertiesAdapterTest, SystemPropertiesAdapterTest_GetOOPGPUEnabl
     value = SystemPropertiesAdapterImpl::GetInstance().GetOOPGPUEnable();
     EXPECT_TRUE(value);
 }
-} // namespace OHOS
+} // namespace OHOS::NWeb

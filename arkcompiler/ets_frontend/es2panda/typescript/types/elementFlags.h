@@ -21,19 +21,19 @@
 namespace panda::es2panda::checker {
 
 enum class ElementFlags : uint8_t {
-    NO_OPTS = 0,
-    REQUIRED = 1 << 0,  // T
-    OPTIONAL = 1 << 1,  // T?
-    REST = 1 << 2,      // ...T[]
-    VARIADIC = 1 << 3,  // ...T
-    FIXED = REQUIRED | OPTIONAL,
-    VARIABLE = REST | VARIADIC,
-    NON_REQUIRED = OPTIONAL | REST | VARIADIC,
-    NON_REST = REQUIRED | OPTIONAL | VARIADIC,
+  NO_OPTS = 0,
+  REQUIRED = 1 << 0, // T
+  OPTIONAL = 1 << 1, // T?
+  REST = 1 << 2,     // ...T[]
+  VARIADIC = 1 << 3, // ...T
+  FIXED = REQUIRED | OPTIONAL,
+  VARIABLE = REST | VARIADIC,
+  NON_REQUIRED = OPTIONAL | REST | VARIADIC,
+  NON_REST = REQUIRED | OPTIONAL | VARIADIC,
 };
 
 DEFINE_BITOPS(ElementFlags)
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_ELEMENT_FLAGS_H */

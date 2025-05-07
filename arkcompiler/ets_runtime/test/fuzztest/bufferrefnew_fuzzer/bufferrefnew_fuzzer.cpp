@@ -21,84 +21,81 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void BufferRefNewFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    BufferRef::New(vm, (int32_t)size);
-    JSNApi::DestroyJSVM(vm);
+void BufferRefNewFuzzTest([[maybe_unused]] const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  BufferRef::New(vm, (int32_t)size);
+  JSNApi::DestroyJSVM(vm);
 }
 
-void BufferRefMultiParamNewFuzzTest(const uint8_t *data, size_t size)
-{
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    NativePointerCallback deleter = nullptr;
-    BufferRef::New(vm, (void *)data, (int32_t)size, deleter, (void *)data);
-    JSNApi::DestroyJSVM(vm);
+void BufferRefMultiParamNewFuzzTest(const uint8_t *data, size_t size) {
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  NativePointerCallback deleter = nullptr;
+  BufferRef::New(vm, (void *)data, (int32_t)size, deleter, (void *)data);
+  JSNApi::DestroyJSVM(vm);
 }
 
-void BufferRefByteLengthFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    Local<BufferRef> buffer = BufferRef::New(vm, (int32_t)size);
-    buffer->ByteLength(vm);
-    JSNApi::DestroyJSVM(vm);
+void BufferRefByteLengthFuzzTest([[maybe_unused]] const uint8_t *data,
+                                 size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<BufferRef> buffer = BufferRef::New(vm, (int32_t)size);
+  buffer->ByteLength(vm);
+  JSNApi::DestroyJSVM(vm);
 }
 
-void BufferRefGetBufferFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    Local<BufferRef> buffer = BufferRef::New(vm, (int32_t)size);
-    buffer->GetBuffer(vm);
-    JSNApi::DestroyJSVM(vm);
+void BufferRefGetBufferFuzzTest([[maybe_unused]] const uint8_t *data,
+                                size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<BufferRef> buffer = BufferRef::New(vm, (int32_t)size);
+  buffer->GetBuffer(vm);
+  JSNApi::DestroyJSVM(vm);
 }
 
-void BufferToStringCallbackFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    Local<BufferRef> buffer = BufferRef::New(vm, (int32_t)size);
-    buffer->ToString(vm);
-    JSNApi::DestroyJSVM(vm);
+void BufferToStringCallbackFuzzTest([[maybe_unused]] const uint8_t *data,
+                                    size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<BufferRef> buffer = BufferRef::New(vm, (int32_t)size);
+  buffer->ToString(vm);
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::BufferRefNewFuzzTest(data, size);
-    OHOS::BufferRefMultiParamNewFuzzTest(data, size);
-    OHOS::BufferRefByteLengthFuzzTest(data, size);
-    OHOS::BufferRefGetBufferFuzzTest(data, size);
-    OHOS::BufferToStringCallbackFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::BufferRefNewFuzzTest(data, size);
+  OHOS::BufferRefMultiParamNewFuzzTest(data, size);
+  OHOS::BufferRefByteLengthFuzzTest(data, size);
+  OHOS::BufferRefGetBufferFuzzTest(data, size);
+  OHOS::BufferToStringCallbackFuzzTest(data, size);
+  return 0;
 }

@@ -98,7 +98,6 @@ float CalcToolbarItemMaxWidthIfNeedToExpand(const float& toolbarWidth, size_t to
     return (toolbarWidth - (toolbarItemNum - 1) * toolbarItemInterval) / toolbarItemNum;
 }
 
-
 float UpdateToolBarItemsContainer(LayoutWrapper* layoutWrapper, size_t toolbarItemNum, const float& toolbarWidth)
 {
     auto containerWrapper = layoutWrapper->GetOrCreateChildByIndex(0);

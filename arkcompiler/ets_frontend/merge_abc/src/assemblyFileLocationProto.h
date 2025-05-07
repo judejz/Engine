@@ -16,15 +16,17 @@
 #ifndef MERGE_ABC_ASSEMBLY_FILE_LOCATION_H
 #define MERGE_ABC_ASSEMBLY_FILE_LOCATION_H
 
-#include "assemblyFileLocation.pb.h"
 #include "assembly-program.h"
+#include "assemblyFileLocation.pb.h"
 
 namespace panda::proto {
 class FileLocation {
 public:
-    static void Serialize(const panda::pandasm::FileLocation &location, protoPanda::FileLocation &protoLocation);
-    static void Deserialize(const protoPanda::FileLocation &protoLocation,
-                            std::optional<panda::pandasm::FileLocation> &location);
+  static void Serialize(const panda::pandasm::FileLocation &location,
+                        protoPanda::FileLocation &protoLocation);
+  static void
+  Deserialize(const protoPanda::FileLocation &protoLocation,
+              std::optional<panda::pandasm::FileLocation> &location);
 };
-} // panda::proto
+} // namespace panda::proto
 #endif

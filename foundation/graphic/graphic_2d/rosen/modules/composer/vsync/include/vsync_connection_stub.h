@@ -17,8 +17,8 @@
 #define VSYNC_VSYNC_CONNECTION_STUB_H
 
 #include <iremote_stub.h>
-#include <message_parcel.h>
 #include <message_option.h>
+#include <message_parcel.h>
 
 #include "ivsync_connection.h"
 
@@ -26,8 +26,8 @@ namespace OHOS {
 namespace Rosen {
 class VSyncConnectionStub : public IRemoteStub<IVSyncConnection> {
 public:
-    virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
-                                    MessageParcel &reply, MessageOption &option) override;
+    virtual int32_t OnRemoteRequest(
+        uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
 private:
     bool CheckCallingPermission();

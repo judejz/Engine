@@ -17,8 +17,8 @@
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_GRID_H
 
 #include "bridge/declarative_frontend/jsview/js_scrollable_base.h"
-#include "frameworks/core/components/grid_layout/grid_layout_component.h"
 #include "core/components_ng/pattern/grid/grid_model_ng.h"
+#include "frameworks/core/components/grid_layout/grid_layout_component.h"
 
 namespace OHOS::Ace::Framework {
 

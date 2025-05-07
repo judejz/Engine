@@ -12,10 +12,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#include "core/components_ng/pattern/rich_editor_drag/rich_editor_drag_paint_method.h"
+
 #include "core/components/text_overlay/text_overlay_theme.h"
 #include "core/components_ng/pattern/rich_editor_drag/rich_editor_drag_info.h"
 #include "core/components_ng/pattern/rich_editor_drag/rich_editor_drag_overlay_modifier.h"
-#include "core/components_ng/pattern/rich_editor_drag/rich_editor_drag_paint_method.h"
 #include "core/components_ng/pattern/text_drag/text_drag_pattern.h"
 
 namespace OHOS::Ace::NG {

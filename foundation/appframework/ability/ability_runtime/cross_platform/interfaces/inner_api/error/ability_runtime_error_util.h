@@ -17,6 +17,7 @@
 #define OHOS_ABILITY_RUNTIME_ABILITY_RUNTIME_ERROR_UTIL_H
 
 #include <string>
+
 #include "js_runtime_utils.h"
 
 namespace OHOS {
@@ -88,7 +89,7 @@ public:
      * @param errMessage error msg.
      * @return true if success.
      */
-    static bool Throw(napi_env env, int32_t errCode, const std::string &errMessage = "");
+    static bool Throw(napi_env env, int32_t errCode, const std::string& errMessage = "");
 
     /**
      * @brief Throw an runtime exception for js with internal error code.

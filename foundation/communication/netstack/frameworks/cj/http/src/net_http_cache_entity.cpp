@@ -19,341 +19,268 @@
 
 namespace OHOS::NetStack::Http {
 
-void HttpCacheRequest::ParseCacheControl(const std::string &cacheControl)
-{
-    auto vec = CommonUtils::Split(cacheControl, SPLIT);
-    for (const auto &str : vec) {
-        if (str == NO_CACHE) {
-            noCache_ = true;
-        } else if (str == NO_STORE) {
-            noStore_ = true;
-        } else if (str == NO_TRANSFORM) {
-            noTransform_ = true;
-        } else if (str == ONLY_IF_CACHED) {
-            onlyIfCached_ = true;
-        }
-        auto pos = str.find(EQUAL);
-        if (pos != std::string::npos) {
-            std::string key = str.substr(0, pos);
-            std::string value = str.substr(pos + 1);
-            if (key == MAX_AGE) {
-                maxAge_ = value;
-            } else if (key == MAX_STALE) {
-                maxStale_ = value;
-            } else if (key == MIN_FRESH) {
-                minFresh_ = value;
-            }
-        }
+void HttpCacheRequest::ParseCacheControl(const std::string &cacheControl) {
+  auto vec = CommonUtils::Split(cacheControl, SPLIT);
+  for (const auto &str : vec) {
+    if (str == NO_CACHE) {
+      noCache_ = true;
+    } else if (str == NO_STORE) {
+      noStore_ = true;
+    } else if (str == NO_TRANSFORM) {
+      noTransform_ = true;
+    } else if (str == ONLY_IF_CACHED) {
+      onlyIfCached_ = true;
     }
-}
-
-void HttpCacheRequest::ParseRequestHeader(const std::map<std::string, std::string> &requestHeader)
-{
-    if (requestHeader.empty()) {
-        return;
+    auto pos = str.find(EQUAL);
+    if (pos != std::string::npos) {
+      std::string key = str.substr(0, pos);
+      std::string value = str.substr(pos + 1);
+      if (key == MAX_AGE) {
+        maxAge_ = value;
+      } else if (key == MAX_STALE) {
+        maxStale_ = value;
+      } else if (key == MIN_FRESH) {
+        minFresh_ = value;
+      }
     }
+  }
+}
 
-    for (const auto &iterRequest : requestHeader) {
-        std::string key = CommonUtils::ToLower(iterRequest.first);
-        std::string value = iterRequest.second;
+void HttpCacheRequest::ParseRequestHeader(
+    const std::map<std::string, std::string> &requestHeader) {
+  if (requestHeader.empty()) {
+    return;
+  }
 
-        if (key == CACHE_CONTROL) {
-            ParseCacheControl(value);
-        } else if (key == IF_MODIFIED_SINCE) {
-            ifModifiedSince_ = value;
-        } else if (key == IF_NONE_MATCH) {
-            ifNoneMatch_ = value;
-        }
+  for (const auto &iterRequest : requestHeader) {
+    std::string key = CommonUtils::ToLower(iterRequest.first);
+    std::string value = iterRequest.second;
+
+    if (key == CACHE_CONTROL) {
+      ParseCacheControl(value);
+    } else if (key == IF_MODIFIED_SINCE) {
+      ifModifiedSince_ = value;
+    } else if (key == IF_NONE_MATCH) {
+      ifNoneMatch_ = value;
     }
+  }
 }
 
-void HttpCacheRequest::SetRequestTime(const std::string &requestTime)
-{
-    requestTime_ = requestTime;
+void HttpCacheRequest::SetRequestTime(const std::string &requestTime) {
+  requestTime_ = requestTime;
 }
 
-time_t HttpCacheRequest::GetIfModifiedSince() const
-{
-    if (ifModifiedSince_.empty()) {
-        return INVALID_TIME;
-    }
-    return StrTimeToTimestamp(ifModifiedSince_);
+time_t HttpCacheRequest::GetIfModifiedSince() const {
+  if (ifModifiedSince_.empty()) {
+    return INVALID_TIME;
+  }
+  return StrTimeToTimestamp(ifModifiedSince_);
 }
 
-time_t HttpCacheRequest::GetRequestTime() const
-{
-    if (requestTime_.empty()) {
-        return INVALID_TIME;
-    }
-    return StrTimeToTimestamp(requestTime_);
+time_t HttpCacheRequest::GetRequestTime() const {
+  if (requestTime_.empty()) {
+    return INVALID_TIME;
+  }
+  return StrTimeToTimestamp(requestTime_);
 }
 
-time_t HttpCacheRequest::GetMaxAgeSeconds() const
-{
-    if (maxAge_.empty()) {
-        return INVALID_TIME;
-    }
+time_t HttpCacheRequest::GetMaxAgeSeconds() const {
+  if (maxAge_.empty()) {
+    return INVALID_TIME;
+  }
 
-    return std::strtol(maxAge_.c_str(), nullptr, DECIMAL);
+  return std::strtol(maxAge_.c_str(), nullptr, DECIMAL);
 }
 
-time_t HttpCacheRequest::GetMaxStaleSeconds() const
-{
-    if (maxStale_.empty()) {
-        return INVALID_TIME;
-    }
+time_t HttpCacheRequest::GetMaxStaleSeconds() const {
+  if (maxStale_.empty()) {
+    return INVALID_TIME;
+  }
 
-    return std::strtol(maxStale_.c_str(), nullptr, DECIMAL);
+  return std::strtol(maxStale_.c_str(), nullptr, DECIMAL);
 }
 
-time_t HttpCacheRequest::GetMinFreshSeconds() const
-{
-    if (minFresh_.empty()) {
-        return INVALID_TIME;
-    }
-    return std::strtol(minFresh_.c_str(), nullptr, DECIMAL);
+time_t HttpCacheRequest::GetMinFreshSeconds() const {
+  if (minFresh_.empty()) {
+    return INVALID_TIME;
+  }
+  return std::strtol(minFresh_.c_str(), nullptr, DECIMAL);
 }
 
-bool HttpCacheRequest::IsNoCache() const
-{
-    return noCache_;
-}
+bool HttpCacheRequest::IsNoCache() const { return noCache_; }
 
-bool HttpCacheRequest::IsNoStore() const
-{
-    return noStore_;
-}
+bool HttpCacheRequest::IsNoStore() const { return noStore_; }
 
-bool HttpCacheRequest::IsNoTransform() const
-{
-    return noTransform_;
-}
+bool HttpCacheRequest::IsNoTransform() const { return noTransform_; }
 
-bool HttpCacheRequest::IsOnlyIfCached() const
-{
-    return onlyIfCached_;
-}
+bool HttpCacheRequest::IsOnlyIfCached() const { return onlyIfCached_; }
 
-std::string HttpCacheRequest::GetIfNoneMatch() const
-{
-    return ifNoneMatch_;
-}
+std::string HttpCacheRequest::GetIfNoneMatch() const { return ifNoneMatch_; }
 
-HttpCacheRequest::HttpCacheRequest() : noCache_(false), noStore_(false), noTransform_(false), onlyIfCached_(false) {}
+HttpCacheRequest::HttpCacheRequest()
+    : noCache_(false), noStore_(false), noTransform_(false),
+      onlyIfCached_(false) {}
 
 HttpCacheRequest::~HttpCacheRequest() = default;
 
-void HttpCacheResponse::ParseCacheControl(const std::string &cacheControl)
-{
-    auto vec = CommonUtils::Split(cacheControl, SPLIT);
+void HttpCacheResponse::ParseCacheControl(const std::string &cacheControl) {
+  auto vec = CommonUtils::Split(cacheControl, SPLIT);
 
-    for (const auto &str : vec) {
-        if (str == NO_CACHE) {
-            noCache_ = true;
-        } else if (str == NO_STORE) {
-            noStore_ = true;
-        } else if (str == NO_TRANSFORM) {
-            noTransform_ = true;
-        } else if (str == MUST_REVALIDATE) {
-            mustRevalidate_ = true;
-        } else if (str == PUBLIC) {
-            publicCache_ = true;
-        } else if (str == PRIVATE) {
-            privateCache_ = true;
-        } else if (str == PROXY_REVALIDATE) {
-            proxyRevalidate_ = true;
-        }
-        auto pos = str.find('=');
-        if (pos != std::string::npos) {
-            std::string key = str.substr(0, pos);
-            std::string value = str.substr(pos + 1);
-            if (key == MAX_AGE) {
-                maxAge_ = value;
-            } else if (key == S_MAXAGE) {
-                sMaxAge_ = value;
-            }
-        }
+  for (const auto &str : vec) {
+    if (str == NO_CACHE) {
+      noCache_ = true;
+    } else if (str == NO_STORE) {
+      noStore_ = true;
+    } else if (str == NO_TRANSFORM) {
+      noTransform_ = true;
+    } else if (str == MUST_REVALIDATE) {
+      mustRevalidate_ = true;
+    } else if (str == PUBLIC) {
+      publicCache_ = true;
+    } else if (str == PRIVATE) {
+      privateCache_ = true;
+    } else if (str == PROXY_REVALIDATE) {
+      proxyRevalidate_ = true;
     }
-}
-
-void HttpCacheResponse::ParseCacheResponseHeader(const std::map<std::string, std::string> &cacheResponseHeader)
-{
-    if (cacheResponseHeader.empty()) {
-        return;
+    auto pos = str.find('=');
+    if (pos != std::string::npos) {
+      std::string key = str.substr(0, pos);
+      std::string value = str.substr(pos + 1);
+      if (key == MAX_AGE) {
+        maxAge_ = value;
+      } else if (key == S_MAXAGE) {
+        sMaxAge_ = value;
+      }
     }
-    for (const auto &iterCacheResponse : cacheResponseHeader) {
-        std::string key = CommonUtils::ToLower(iterCacheResponse.first);
-        std::string value = iterCacheResponse.second;
+  }
+}
 
-        if (key == CACHE_CONTROL) {
-            ParseCacheControl(value);
-        } else if (key == EXPIRES) {
-            expires_ = value;
-        } else if (key == LAST_MODIFIED) {
-            lastModified_ = value;
-        } else if (key == ETAG) {
-            etag_ = value;
-        } else if (key == AGE) {
-            age_ = value;
-        } else if (key == DATE) {
-            date_ = value;
-        }
+void HttpCacheResponse::ParseCacheResponseHeader(
+    const std::map<std::string, std::string> &cacheResponseHeader) {
+  if (cacheResponseHeader.empty()) {
+    return;
+  }
+  for (const auto &iterCacheResponse : cacheResponseHeader) {
+    std::string key = CommonUtils::ToLower(iterCacheResponse.first);
+    std::string value = iterCacheResponse.second;
+
+    if (key == CACHE_CONTROL) {
+      ParseCacheControl(value);
+    } else if (key == EXPIRES) {
+      expires_ = value;
+    } else if (key == LAST_MODIFIED) {
+      lastModified_ = value;
+    } else if (key == ETAG) {
+      etag_ = value;
+    } else if (key == AGE) {
+      age_ = value;
+    } else if (key == DATE) {
+      date_ = value;
     }
+  }
 }
 
-time_t HttpCacheResponse::GetDate() const
-{
-    if (date_.empty()) {
-        return INVALID_TIME;
-    }
+time_t HttpCacheResponse::GetDate() const {
+  if (date_.empty()) {
+    return INVALID_TIME;
+  }
 
-    return StrTimeToTimestamp(date_);
+  return StrTimeToTimestamp(date_);
 }
 
-time_t HttpCacheResponse::GetExpires() const
-{
-    if (expires_.empty()) {
-        return INVALID_TIME;
-    }
+time_t HttpCacheResponse::GetExpires() const {
+  if (expires_.empty()) {
+    return INVALID_TIME;
+  }
 
-    return StrTimeToTimestamp(expires_);
+  return StrTimeToTimestamp(expires_);
 }
 
-time_t HttpCacheResponse::GetLastModified() const
-{
-    if (lastModified_.empty()) {
-        return INVALID_TIME;
-    }
+time_t HttpCacheResponse::GetLastModified() const {
+  if (lastModified_.empty()) {
+    return INVALID_TIME;
+  }
 
-    return StrTimeToTimestamp(lastModified_);
+  return StrTimeToTimestamp(lastModified_);
 }
 
-std::string HttpCacheResponse::GetLastModifiedStr() const
-{
-    return lastModified_;
+std::string HttpCacheResponse::GetLastModifiedStr() const {
+  return lastModified_;
 }
 
-std::string HttpCacheResponse::GetDateStr() const
-{
-    return date_;
+std::string HttpCacheResponse::GetDateStr() const { return date_; }
+
+std::string HttpCacheResponse::GetEtag() const { return etag_; }
+
+std::string HttpCacheResponse::GetAge() const { return age_; }
+
+time_t HttpCacheResponse::GetAgeSeconds() const {
+  if (age_.empty()) {
+    return INVALID_TIME;
+  }
+  return std::strtol(age_.c_str(), nullptr, DECIMAL);
 }
 
-std::string HttpCacheResponse::GetEtag() const
-{
-    return etag_;
+time_t HttpCacheResponse::GetMaxAgeSeconds() const {
+  if (maxAge_.empty()) {
+    return INVALID_TIME;
+  }
+  return std::strtol(maxAge_.c_str(), nullptr, DECIMAL);
 }
 
-std::string HttpCacheResponse::GetAge() const
-{
-    return age_;
+time_t HttpCacheResponse::GetSMaxAgeSeconds() const {
+  if (sMaxAge_.empty()) {
+    return INVALID_TIME;
+  }
+  return std::strtol(sMaxAge_.c_str(), nullptr, DECIMAL);
 }
 
-time_t HttpCacheResponse::GetAgeSeconds() const
-{
-    if (age_.empty()) {
-        return INVALID_TIME;
-    }
-    return std::strtol(age_.c_str(), nullptr, DECIMAL);
+time_t HttpCacheResponse::GetResponseTime() const {
+  if (responseTime_.empty()) {
+    return INVALID_TIME;
+  }
+  return StrTimeToTimestamp(responseTime_);
 }
 
-time_t HttpCacheResponse::GetMaxAgeSeconds() const
-{
-    if (maxAge_.empty()) {
-        return INVALID_TIME;
-    }
-    return std::strtol(maxAge_.c_str(), nullptr, DECIMAL);
+bool HttpCacheResponse::IsMustRevalidate() const { return mustRevalidate_; }
+
+bool HttpCacheResponse::IsNoCache() const { return noCache_; }
+
+bool HttpCacheResponse::IsNoStore() const { return noStore_; }
+
+bool HttpCacheResponse::IsPublicCache() const { return publicCache_; }
+
+bool HttpCacheResponse::IsPrivateCache() const { return privateCache_; }
+
+bool HttpCacheResponse::IsProxyRevalidate() const { return proxyRevalidate_; }
+
+bool HttpCacheResponse::IsNoTransform() const { return noTransform_; }
+
+ResponseCode HttpCacheResponse::GetRespCode() const { return respCode_; }
+
+void HttpCacheResponse::SetResponseTime(const std::string &responseTime) {
+  responseTime_ = responseTime;
 }
 
-time_t HttpCacheResponse::GetSMaxAgeSeconds() const
-{
-    if (sMaxAge_.empty()) {
-        return INVALID_TIME;
-    }
-    return std::strtol(sMaxAge_.c_str(), nullptr, DECIMAL);
+void HttpCacheResponse::SetRespCode(ResponseCode respCode) {
+  respCode_ = respCode;
 }
 
-time_t HttpCacheResponse::GetResponseTime() const
-{
-    if (responseTime_.empty()) {
-        return INVALID_TIME;
-    }
-    return StrTimeToTimestamp(responseTime_);
+void HttpCacheResponse::SetRequestTime(const std::string &requestTime) {
+  requestTime_ = requestTime;
 }
 
-bool HttpCacheResponse::IsMustRevalidate() const
-{
-    return mustRevalidate_;
-}
-
-bool HttpCacheResponse::IsNoCache() const
-{
-    return noCache_;
-}
-
-bool HttpCacheResponse::IsNoStore() const
-{
-    return noStore_;
-}
-
-bool HttpCacheResponse::IsPublicCache() const
-{
-    return publicCache_;
-}
-
-bool HttpCacheResponse::IsPrivateCache() const
-{
-    return privateCache_;
-}
-
-bool HttpCacheResponse::IsProxyRevalidate() const
-{
-    return proxyRevalidate_;
-}
-
-bool HttpCacheResponse::IsNoTransform() const
-{
-    return noTransform_;
-}
-
-ResponseCode HttpCacheResponse::GetRespCode() const
-{
-    return respCode_;
-}
-
-void HttpCacheResponse::SetResponseTime(const std::string &responseTime)
-{
-    responseTime_ = responseTime;
-}
-
-void HttpCacheResponse::SetRespCode(ResponseCode respCode)
-{
-    respCode_ = respCode;
-}
-
-void HttpCacheResponse::SetRequestTime(const std::string &requestTime)
-{
-    requestTime_ = requestTime;
-}
-
-time_t HttpCacheResponse::GetRequestTime() const
-{
-    if (requestTime_.empty()) {
-        return INVALID_TIME;
-    }
-    return StrTimeToTimestamp(requestTime_);
+time_t HttpCacheResponse::GetRequestTime() const {
+  if (requestTime_.empty()) {
+    return INVALID_TIME;
+  }
+  return StrTimeToTimestamp(requestTime_);
 }
 
 HttpCacheResponse::HttpCacheResponse()
-    : mustRevalidate_(false),
-      noCache_(false),
-      noStore_(false),
-      publicCache_(false),
-      privateCache_(false),
-      proxyRevalidate_(false),
-      noTransform_(false),
-      respCode_(static_cast<ResponseCode>(0))
-{
-}
+    : mustRevalidate_(false), noCache_(false), noStore_(false),
+      publicCache_(false), privateCache_(false), proxyRevalidate_(false),
+      noTransform_(false), respCode_(static_cast<ResponseCode>(0)) {}
 
 HttpCacheResponse::~HttpCacheResponse() = default;
 } // namespace OHOS::NetStack::Http

@@ -19,12 +19,12 @@
 #ifdef __cplusplus
 
 #include <iostream>
-#include <string>
 #include <sstream>
+#include <string>
 #include <vector>
 
-#include "encoded_param.h"
 #include "def.h"
+#include "encoded_param.h"
 #include "hisysevent_c.h"
 #include "raw_data.h"
 #include "stringfilter.h"
@@ -48,10 +48,14 @@ static constexpr char DOMAIN_MASKS_DEF[] = DOMAIN_MASKS;
 template<const std::string_view& str, const std::string_view& masks, std::string::size_type pos = 0>
 struct IsMaskedImpl {
     inline static constexpr auto newpos = masks.find('|', pos);
-    inline static constexpr bool value =
-        IsMaskedImpl<str, masks, (newpos != std::string_view::npos) ? pos + 1 : newpos>::value ||
-        (pos != newpos && pos != masks.size() &&
-            masks.substr(pos, (newpos != std::string_view::npos) ? newpos - pos : str.size() - pos).compare(str) == 0);
+    inline static constexpr bool value = IsMaskedImpl < str, masks,
+                                 (newpos != std::string_view::npos)
+                                     ? pos + 1
+                                     : newpos > ::value ||
+                                           (pos != newpos && pos != masks.size() &&
+                                               masks.substr(pos, (newpos != std::string_view::npos) ? newpos - pos
+                                                                                                    : str.size() - pos)
+                                                       .compare(str) == 0);
 };
 
 template<const std::string_view& str, const std::string_view& masks>
@@ -61,8 +65,8 @@ struct IsMaskedImpl<str, masks, std::string_view::npos> {
 
 template<const char* domain, const char* domainMasks>
 struct IsMaskedCvt {
-    inline static constexpr std::string_view domainView {domain};
-    inline static constexpr std::string_view domainMasksView {domainMasks};
+    inline static constexpr std::string_view domainView { domain };
+    inline static constexpr std::string_view domainMasksView { domainMasks };
     inline static constexpr bool value = IsMaskedImpl<domainView, domainMasksView>::value;
 };
 
@@ -200,39 +204,15 @@ public:
     };
 
     enum EventType {
-        FAULT     = 1,    // system fault event
-        STATISTIC = 2,    // system statistic event
-        SECURITY  = 3,    // system security event
-        BEHAVIOR  = 4     // system behavior event
+        FAULT = 1,     // system fault event
+        STATISTIC = 2, // system statistic event
+        SECURITY = 3,  // system security event
+        BEHAVIOR = 4   // system behavior event
     };
 
 public:
     template<typename... Types>
-    static int Write(const char* func, int64_t line, const std::string &domain,
-        const std::string &eventName, EventType type, Types... keyValues)
-    {
-        ControlParam param {
-#ifdef HISYSEVENT_PERIOD
-            .period = HISYSEVENT_PERIOD,
-#else
-            .period = HISYSEVENT_DEFAULT_PERIOD,
-#endif
-#ifdef HISYSEVENT_THRESHOLD
-            .threshold = HISYSEVENT_THRESHOLD,
-#else
-            .threshold = HISYSEVENT_DEFAULT_THRESHOLD,
-#endif
-        };
-        uint64_t timeStamp = controller.CheckLimitWritingEvent(param, domain.c_str(), eventName.c_str(),
-            func, line);
-        if (timeStamp == INVALID_TIME_STAMP) {
-            return ERR_WRITE_IN_HIGH_FREQ;
-        }
-        return InnerWrite(domain, eventName, type, timeStamp, keyValues...);
-    }
-
-    template<const char* domain, typename... Types, std::enable_if_t<!isMasked<domain>>* = nullptr>
-    static int Write(const char* func, int64_t line, const std::string& eventName,
+    static int Write(const char* func, int64_t line, const std::string& domain, const std::string& eventName,
         EventType type, Types... keyValues)
     {
         ControlParam param {
@@ -247,8 +227,29 @@ public:
             .threshold = HISYSEVENT_DEFAULT_THRESHOLD,
 #endif
         };
-        uint64_t timeStamp = controller.CheckLimitWritingEvent(param, domain, eventName.c_str(),
-            func, line);
+        uint64_t timeStamp = controller.CheckLimitWritingEvent(param, domain.c_str(), eventName.c_str(), func, line);
+        if (timeStamp == INVALID_TIME_STAMP) {
+            return ERR_WRITE_IN_HIGH_FREQ;
+        }
+        return InnerWrite(domain, eventName, type, timeStamp, keyValues...);
+    }
+
+    template<const char* domain, typename... Types, std::enable_if_t<!isMasked<domain>>* = nullptr>
+    static int Write(const char* func, int64_t line, const std::string& eventName, EventType type, Types... keyValues)
+    {
+        ControlParam param {
+#ifdef HISYSEVENT_PERIOD
+            .period = HISYSEVENT_PERIOD,
+#else
+            .period = HISYSEVENT_DEFAULT_PERIOD,
+#endif
+#ifdef HISYSEVENT_THRESHOLD
+            .threshold = HISYSEVENT_THRESHOLD,
+#else
+            .threshold = HISYSEVENT_DEFAULT_THRESHOLD,
+#endif
+        };
+        uint64_t timeStamp = controller.CheckLimitWritingEvent(param, domain, eventName.c_str(), func, line);
         if (timeStamp == INVALID_TIME_STAMP) {
             return ERR_WRITE_IN_HIGH_FREQ;
         }
@@ -281,8 +282,8 @@ private:
         size_t paramCnt_ = 0;
         size_t paramCntWroteOffset_ = 0;
         struct Encoded::HiSysEventHeader header_ = {
-            .domain = {0},
-            .name = {0},
+            .domain = { 0 },
+            .name = { 0 },
             .timestamp = 0,
             .timeZone = 0,
             .uid = 0,
@@ -303,8 +304,8 @@ private:
 
 private:
     template<typename... Types>
-    static int InnerWrite(const std::string& domain, const std::string& eventName,
-        int type, uint64_t timeStamp, Types... keyValues)
+    static int InnerWrite(
+        const std::string& domain, const std::string& eventName, int type, uint64_t timeStamp, Types... keyValues)
     {
         if (!StringFilter::GetInstance().IsValidName(domain, MAX_DOMAIN_LENGTH)) {
             return ExplainThenReturnRetCode(ERR_DOMAIN_NAME_INVALID);
@@ -327,7 +328,7 @@ private:
         return eventBase.GetRetCode();
     }
 
-    static bool CheckParamValidity(EventBase& eventBase, const std::string &key)
+    static bool CheckParamValidity(EventBase& eventBase, const std::string& key)
     {
         if (IsWarnAndUpdate(CheckKey(key), eventBase)) {
             return false;
@@ -356,8 +357,7 @@ private:
         }
         if (value.empty()) {
             std::vector<bool> boolArrayValue;
-            eventBase.AppendParam(std::make_shared<Encoded::SignedVarintEncodedArrayParam<bool>>(key,
-                boolArrayValue));
+            eventBase.AppendParam(std::make_shared<Encoded::SignedVarintEncodedArrayParam<bool>>(key, boolArrayValue));
             return false;
         }
         IsWarnAndUpdate(CheckArraySize(value.size()), eventBase);
@@ -377,19 +377,18 @@ private:
     static void InnerWrite(EventBase& eventBase, const std::string& key, const char value, Types... keyValues)
     {
         if (CheckParamValidity(eventBase, key)) {
-            eventBase.AppendParam(std::make_shared<Encoded::SignedVarintEncodedParam<int8_t>>(key,
-                static_cast<int8_t>(value)));
+            eventBase.AppendParam(
+                std::make_shared<Encoded::SignedVarintEncodedParam<int8_t>>(key, static_cast<int8_t>(value)));
         }
         InnerWrite(eventBase, keyValues...);
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const unsigned char value,
-        Types... keyValues)
+    static void InnerWrite(EventBase& eventBase, const std::string& key, const unsigned char value, Types... keyValues)
     {
         if (CheckParamValidity(eventBase, key)) {
-            eventBase.AppendParam(std::make_shared<Encoded::UnsignedVarintEncodedParam<uint8_t>>(key,
-                static_cast<uint8_t>(value)));
+            eventBase.AppendParam(
+                std::make_shared<Encoded::UnsignedVarintEncodedParam<uint8_t>>(key, static_cast<uint8_t>(value)));
         }
         InnerWrite(eventBase, keyValues...);
     }
@@ -398,19 +397,18 @@ private:
     static void InnerWrite(EventBase& eventBase, const std::string& key, const short value, Types... keyValues)
     {
         if (CheckParamValidity(eventBase, key)) {
-            eventBase.AppendParam(std::make_shared<Encoded::SignedVarintEncodedParam<int16_t>>(key,
-                static_cast<int16_t>(value)));
+            eventBase.AppendParam(
+                std::make_shared<Encoded::SignedVarintEncodedParam<int16_t>>(key, static_cast<int16_t>(value)));
         }
         InnerWrite(eventBase, keyValues...);
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const unsigned short value,
-        Types... keyValues)
+    static void InnerWrite(EventBase& eventBase, const std::string& key, const unsigned short value, Types... keyValues)
     {
         if (CheckParamValidity(eventBase, key)) {
-            eventBase.AppendParam(std::make_shared<Encoded::UnsignedVarintEncodedParam<uint16_t>>(key,
-                static_cast<uint16_t>(value)));
+            eventBase.AppendParam(
+                std::make_shared<Encoded::UnsignedVarintEncodedParam<uint16_t>>(key, static_cast<uint16_t>(value)));
         }
         InnerWrite(eventBase, keyValues...);
     }
@@ -425,8 +423,7 @@ private:
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const unsigned int value,
-        Types... keyValues)
+    static void InnerWrite(EventBase& eventBase, const std::string& key, const unsigned int value, Types... keyValues)
     {
         if (CheckParamValidity(eventBase, key)) {
             eventBase.AppendParam(std::make_shared<Encoded::UnsignedVarintEncodedParam<uint32_t>>(key, value));
@@ -438,19 +435,18 @@ private:
     static void InnerWrite(EventBase& eventBase, const std::string& key, const long value, Types... keyValues)
     {
         if (CheckParamValidity(eventBase, key)) {
-            eventBase.AppendParam(std::make_shared<Encoded::SignedVarintEncodedParam<int64_t>>(key,
-                static_cast<int64_t>(value)));
+            eventBase.AppendParam(
+                std::make_shared<Encoded::SignedVarintEncodedParam<int64_t>>(key, static_cast<int64_t>(value)));
         }
         InnerWrite(eventBase, keyValues...);
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const unsigned long value,
-        Types... keyValues)
+    static void InnerWrite(EventBase& eventBase, const std::string& key, const unsigned long value, Types... keyValues)
     {
         if (CheckParamValidity(eventBase, key)) {
-            eventBase.AppendParam(std::make_shared<Encoded::UnsignedVarintEncodedParam<uint64_t>>(key,
-                static_cast<uint64_t>(value)));
+            eventBase.AppendParam(
+                std::make_shared<Encoded::UnsignedVarintEncodedParam<uint64_t>>(key, static_cast<uint64_t>(value)));
         }
         InnerWrite(eventBase, keyValues...);
     }
@@ -459,19 +455,19 @@ private:
     static void InnerWrite(EventBase& eventBase, const std::string& key, const long long value, Types... keyValues)
     {
         if (CheckParamValidity(eventBase, key)) {
-            eventBase.AppendParam(std::make_shared<Encoded::SignedVarintEncodedParam<int64_t>>(key,
-                static_cast<int64_t>(value)));
+            eventBase.AppendParam(
+                std::make_shared<Encoded::SignedVarintEncodedParam<int64_t>>(key, static_cast<int64_t>(value)));
         }
         InnerWrite(eventBase, keyValues...);
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const unsigned long long value,
-        Types... keyValues)
+    static void InnerWrite(
+        EventBase& eventBase, const std::string& key, const unsigned long long value, Types... keyValues)
     {
         if (CheckParamValidity(eventBase, key)) {
-            eventBase.AppendParam(std::make_shared<Encoded::UnsignedVarintEncodedParam<uint64_t>>(key,
-                static_cast<uint64_t>(value)));
+            eventBase.AppendParam(
+                std::make_shared<Encoded::UnsignedVarintEncodedParam<uint64_t>>(key, static_cast<uint64_t>(value)));
         }
         InnerWrite(eventBase, keyValues...);
     }
@@ -495,8 +491,7 @@ private:
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::string& value,
-        Types... keyValues)
+    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::string& value, Types... keyValues)
     {
         if (CheckParamValidity(eventBase, key)) {
             IsWarnAndUpdate(CheckValue(value), eventBase);
@@ -518,8 +513,8 @@ private:
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::vector<bool>& value,
-        Types... keyValues)
+    static void InnerWrite(
+        EventBase& eventBase, const std::string& key, const std::vector<bool>& value, Types... keyValues)
     {
         if (CheckArrayParamsValidity(eventBase, key, value)) {
             eventBase.AppendParam(std::make_shared<Encoded::SignedVarintEncodedArrayParam<bool>>(key, value));
@@ -528,8 +523,8 @@ private:
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::vector<char>& value,
-        Types... keyValues)
+    static void InnerWrite(
+        EventBase& eventBase, const std::string& key, const std::vector<char>& value, Types... keyValues)
     {
         if (CheckArrayParamsValidity(eventBase, key, value)) {
             std::vector<int8_t> translated;
@@ -542,23 +537,22 @@ private:
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::vector<unsigned char>& value,
-        Types... keyValues)
+    static void InnerWrite(
+        EventBase& eventBase, const std::string& key, const std::vector<unsigned char>& value, Types... keyValues)
     {
         if (CheckArrayParamsValidity(eventBase, key, value)) {
             std::vector<uint8_t> translated;
             for (auto item : value) {
                 translated.emplace_back(static_cast<uint8_t>(item));
             }
-            eventBase.AppendParam(std::make_shared<Encoded::UnsignedVarintEncodedArrayParam<uint8_t>>(key,
-                translated));
+            eventBase.AppendParam(std::make_shared<Encoded::UnsignedVarintEncodedArrayParam<uint8_t>>(key, translated));
         }
         InnerWrite(eventBase, keyValues...);
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::vector<short>& value,
-        Types... keyValues)
+    static void InnerWrite(
+        EventBase& eventBase, const std::string& key, const std::vector<short>& value, Types... keyValues)
     {
         if (CheckArrayParamsValidity(eventBase, key, value)) {
             std::vector<int16_t> translated;
@@ -571,23 +565,23 @@ private:
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::vector<unsigned short>& value,
-        Types... keyValues)
+    static void InnerWrite(
+        EventBase& eventBase, const std::string& key, const std::vector<unsigned short>& value, Types... keyValues)
     {
         if (CheckArrayParamsValidity(eventBase, key, value)) {
             std::vector<uint16_t> translated;
             for (auto item : value) {
                 translated.emplace_back(static_cast<uint16_t>(item));
             }
-            eventBase.AppendParam(std::make_shared<Encoded::UnsignedVarintEncodedArrayParam<uint16_t>>(key,
-                translated));
+            eventBase.AppendParam(
+                std::make_shared<Encoded::UnsignedVarintEncodedArrayParam<uint16_t>>(key, translated));
         }
         InnerWrite(eventBase, keyValues...);
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::vector<int>& value,
-        Types... keyValues)
+    static void InnerWrite(
+        EventBase& eventBase, const std::string& key, const std::vector<int>& value, Types... keyValues)
     {
         if (CheckArrayParamsValidity(eventBase, key, value)) {
             eventBase.AppendParam(std::make_shared<Encoded::SignedVarintEncodedArrayParam<int32_t>>(key, value));
@@ -596,8 +590,8 @@ private:
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::vector<unsigned int>& value,
-        Types... keyValues)
+    static void InnerWrite(
+        EventBase& eventBase, const std::string& key, const std::vector<unsigned int>& value, Types... keyValues)
     {
         if (CheckArrayParamsValidity(eventBase, key, value)) {
             eventBase.AppendParam(std::make_shared<Encoded::UnsignedVarintEncodedArrayParam<uint32_t>>(key, value));
@@ -606,8 +600,8 @@ private:
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::vector<long>& value,
-        Types... keyValues)
+    static void InnerWrite(
+        EventBase& eventBase, const std::string& key, const std::vector<long>& value, Types... keyValues)
     {
         if (CheckArrayParamsValidity(eventBase, key, value)) {
             std::vector<int64_t> translated;
@@ -620,23 +614,23 @@ private:
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::vector<unsigned long>& value,
-        Types... keyValues)
+    static void InnerWrite(
+        EventBase& eventBase, const std::string& key, const std::vector<unsigned long>& value, Types... keyValues)
     {
         if (CheckArrayParamsValidity(eventBase, key, value)) {
             std::vector<uint64_t> translated;
             for (auto item : value) {
                 translated.emplace_back(static_cast<uint64_t>(item));
             }
-            eventBase.AppendParam(std::make_shared<Encoded::UnsignedVarintEncodedArrayParam<uint64_t>>(key,
-                translated));
+            eventBase.AppendParam(
+                std::make_shared<Encoded::UnsignedVarintEncodedArrayParam<uint64_t>>(key, translated));
         }
         InnerWrite(eventBase, keyValues...);
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::vector<long long>& value,
-        Types... keyValues)
+    static void InnerWrite(
+        EventBase& eventBase, const std::string& key, const std::vector<long long>& value, Types... keyValues)
     {
         if (CheckArrayParamsValidity(eventBase, key, value)) {
             std::vector<int64_t> translated;
@@ -649,23 +643,23 @@ private:
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::vector<unsigned long long>& value,
-        Types... keyValues)
+    static void InnerWrite(
+        EventBase& eventBase, const std::string& key, const std::vector<unsigned long long>& value, Types... keyValues)
     {
         if (CheckArrayParamsValidity(eventBase, key, value)) {
             std::vector<uint64_t> translated;
             for (auto item : value) {
                 translated.emplace_back(static_cast<uint64_t>(item));
             }
-            eventBase.AppendParam(std::make_shared<Encoded::UnsignedVarintEncodedArrayParam<uint64_t>>(key,
-                translated));
+            eventBase.AppendParam(
+                std::make_shared<Encoded::UnsignedVarintEncodedArrayParam<uint64_t>>(key, translated));
         }
         InnerWrite(eventBase, keyValues...);
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::vector<float>& value,
-        Types... keyValues)
+    static void InnerWrite(
+        EventBase& eventBase, const std::string& key, const std::vector<float>& value, Types... keyValues)
     {
         if (CheckArrayParamsValidity(eventBase, key, value)) {
             eventBase.AppendParam(std::make_shared<Encoded::FloatingNumberEncodedArrayParam<float>>(key, value));
@@ -674,8 +668,8 @@ private:
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::vector<double>& value,
-        Types... keyValues)
+    static void InnerWrite(
+        EventBase& eventBase, const std::string& key, const std::vector<double>& value, Types... keyValues)
     {
         if (CheckArrayParamsValidity(eventBase, key, value)) {
             eventBase.AppendParam(std::make_shared<Encoded::FloatingNumberEncodedArrayParam<double>>(key, value));
@@ -684,8 +678,8 @@ private:
     }
 
     template<typename... Types>
-    static void InnerWrite(EventBase& eventBase, const std::string& key, const std::vector<std::string>& value,
-        Types... keyValues)
+    static void InnerWrite(
+        EventBase& eventBase, const std::string& key, const std::vector<std::string>& value, Types... keyValues)
     {
         if (CheckArrayParamsValidity(eventBase, key, value)) {
             std::vector<std::string> rawStrs;
@@ -751,15 +745,15 @@ private:
  *     greater than 0 also means success but with some data ignored,
  *     less than 0 means failure.
  */
-#define HiSysEventWrite(domain, eventName, type, ...) \
-({ \
-    int hiSysEventWriteRet2023___ = OHOS::HiviewDFX::ERR_DOMAIN_MASKED; \
-    if constexpr (!OHOS::HiviewDFX::isMasked<domain>) { \
-        hiSysEventWriteRet2023___ = OHOS::HiviewDFX::HiSysEvent::Write<domain>(__FUNCTION__, __LINE__, \
-            eventName, type, ##__VA_ARGS__); \
-    } \
-    hiSysEventWriteRet2023___; \
-})
+#define HiSysEventWrite(domain, eventName, type, ...)                                                               \
+    ({                                                                                                              \
+        int hiSysEventWriteRet2023___ = OHOS::HiviewDFX::ERR_DOMAIN_MASKED;                                         \
+        if constexpr (!OHOS::HiviewDFX::isMasked<domain>) {                                                         \
+            hiSysEventWriteRet2023___ =                                                                             \
+                OHOS::HiviewDFX::HiSysEvent::Write<domain>(__FUNCTION__, __LINE__, eventName, type, ##__VA_ARGS__); \
+        }                                                                                                           \
+        hiSysEventWriteRet2023___;                                                                                  \
+    })
 } // namespace HiviewDFX
 } // namespace OHOS
 

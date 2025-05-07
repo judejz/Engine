@@ -22,38 +22,40 @@
 #include <sys/epoll.h>
 #include <sys/eventfd.h>
 
-#define LOCAL_API __attribute__((visibility ("hidden")))
+#define LOCAL_API __attribute__((visibility("hidden")))
 namespace OHOS {
 namespace AppExecFwk {
 class FfrtDescriptorListener : public FileDescriptorListener {
 public:
-    FfrtDescriptorListener() {}
-    FfrtDescriptorListener(uint32_t events, void *data, std::function<void(void *, uint32_t)> cbVal)
-        : events_(events), data_(data), cb_(cbVal) {}
+  FfrtDescriptorListener() {}
+  FfrtDescriptorListener(uint32_t events, void *data,
+                         std::function<void(void *, uint32_t)> cbVal)
+      : events_(events), data_(data), cb_(cbVal) {}
 
-    ~FfrtDescriptorListener() {}
+  ~FfrtDescriptorListener() {}
 
-    LOCAL_API void OnReadable(int32_t fileDescriptor) override;
+  LOCAL_API void OnReadable(int32_t fileDescriptor) override;
 
-    LOCAL_API void OnWritable(int32_t fileDescriptor) override;
+  LOCAL_API void OnWritable(int32_t fileDescriptor) override;
 
-    LOCAL_API void OnShutdown(int32_t fileDescriptor) override;
+  LOCAL_API void OnShutdown(int32_t fileDescriptor) override;
 
-    LOCAL_API void OnException(int32_t fileDescriptor) override;
+  LOCAL_API void OnException(int32_t fileDescriptor) override;
 
-    static uint32_t ConvertEvents(uint32_t events);
+  static uint32_t ConvertEvents(uint32_t events);
+
 private:
-    void InvokePollCb(uint32_t events)
-    {
-        if (cb_ != nullptr) {
-            cb_(data_, events);
-        }
+  void InvokePollCb(uint32_t events) {
+    if (cb_ != nullptr) {
+      cb_(data_, events);
     }
+  }
+
 private:
-    uint32_t events_ = 0;
-    void* data_ = nullptr;
-    std::function<void(void*, uint32_t)> cb_ = nullptr;
+  uint32_t events_ = 0;
+  void *data_ = nullptr;
+  std::function<void(void *, uint32_t)> cb_ = nullptr;
 };
-}
-}
-#endif  // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_EVENT_QUEUE_FFRT_H
+} // namespace AppExecFwk
+} // namespace OHOS
+#endif // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_EVENT_QUEUE_FFRT_H

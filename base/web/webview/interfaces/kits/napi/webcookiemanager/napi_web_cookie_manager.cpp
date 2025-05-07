@@ -21,12 +21,12 @@
 
 #include "business_error.h"
 #include "napi/native_common.h"
+#include "napi_parse_utils.h"
 #include "nweb_cookie_manager.h"
 #include "nweb_helper.h"
 #include "nweb_log.h"
-#include "napi_parse_utils.h"
-#include "web_errors.h"
 #include "securec.h"
+#include "web_errors.h"
 
 namespace OHOS {
 namespace NWeb {
@@ -41,10 +41,9 @@ napi_value NapiWebCookieManager::Init(napi_env env, napi_value exports)
         DECLARE_NAPI_STATIC_FUNCTION("configCookie", NapiWebCookieManager::JsConfigCookieAsync),
         DECLARE_NAPI_STATIC_FUNCTION("isCookieAllowed", NapiWebCookieManager::JsIsCookieAllowed),
         DECLARE_NAPI_STATIC_FUNCTION("putAcceptCookieEnabled", NapiWebCookieManager::JsPutAcceptCookieEnabled),
-        DECLARE_NAPI_STATIC_FUNCTION("isThirdPartyCookieAllowed",
-                                     NapiWebCookieManager::JsIsThirdPartyCookieAllowed),
-        DECLARE_NAPI_STATIC_FUNCTION("putAcceptThirdPartyCookieEnabled",
-                                     NapiWebCookieManager::JsPutAcceptThirdPartyCookieEnabled),
+        DECLARE_NAPI_STATIC_FUNCTION("isThirdPartyCookieAllowed", NapiWebCookieManager::JsIsThirdPartyCookieAllowed),
+        DECLARE_NAPI_STATIC_FUNCTION(
+            "putAcceptThirdPartyCookieEnabled", NapiWebCookieManager::JsPutAcceptThirdPartyCookieEnabled),
         DECLARE_NAPI_STATIC_FUNCTION("existCookie", NapiWebCookieManager::JsExistCookie),
         DECLARE_NAPI_STATIC_FUNCTION("deleteEntireCookie", NapiWebCookieManager::JsDeleteEntireCookie),
         DECLARE_NAPI_STATIC_FUNCTION("clearAllCookiesSync", NapiWebCookieManager::JsDeleteEntireCookie),
@@ -56,8 +55,8 @@ napi_value NapiWebCookieManager::Init(napi_env env, napi_value exports)
     };
     napi_value constructor = nullptr;
 
-    napi_define_class(env, WEB_COOKIE_MANAGER_CLASS_NAME.c_str(), WEB_COOKIE_MANAGER_CLASS_NAME.length(),
-        JsConstructor, nullptr, sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+    napi_define_class(env, WEB_COOKIE_MANAGER_CLASS_NAME.c_str(), WEB_COOKIE_MANAGER_CLASS_NAME.length(), JsConstructor,
+        nullptr, sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     NAPI_ASSERT(env, constructor != nullptr, "NapiWebCookieManager define js class failed");
     napi_status status = napi_set_named_property(env, exports, "WebCookieManager", constructor);
     NAPI_ASSERT(env, status == napi_ok, "NapiWebCookieManager set property failed");
@@ -155,7 +154,7 @@ napi_value NapiWebCookieManager::JsFetchCookieAsync(napi_env env, napi_callback_
     size_t argc = INTEGER_TWO;
     size_t argcPromise = INTEGER_ONE;
     size_t argcCallback = INTEGER_TWO;
-    napi_value argv[INTEGER_TWO] = {0};
+    napi_value argv[INTEGER_TWO] = { 0 };
     napi_value retValue = nullptr;
 
     napi_get_cb_info(env, info, &argc, argv, &retValue, nullptr);
@@ -332,7 +331,7 @@ napi_value NapiWebCookieManager::JsConfigCookieAsync(napi_env env, napi_callback
     size_t argc = INTEGER_THREE;
     size_t argcPromise = INTEGER_TWO;
     size_t argcCallback = INTEGER_THREE;
-    napi_value argv[INTEGER_THREE] = {0};
+    napi_value argv[INTEGER_THREE] = { 0 };
     napi_value retValue = nullptr;
 
     napi_get_cb_info(env, info, &argc, argv, &retValue, nullptr);
@@ -534,7 +533,7 @@ napi_value NapiWebCookieManager::JsClearAllCookiesAsync(napi_env env, napi_callb
     size_t argc = INTEGER_ONE;
     size_t argcPromise = INTEGER_ZERO;
     size_t argcCallback = INTEGER_ONE;
-    napi_value argv[INTEGER_ONE] = {0};
+    napi_value argv[INTEGER_ONE] = { 0 };
     napi_value thisVar = nullptr;
 
     napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
@@ -631,7 +630,7 @@ napi_value NapiWebCookieManager::JsClearSessionCookieAsync(napi_env env, napi_ca
     size_t argc = INTEGER_ONE;
     size_t argcPromise = INTEGER_ZERO;
     size_t argcCallback = INTEGER_ONE;
-    napi_value argv[INTEGER_ONE] = {0};
+    napi_value argv[INTEGER_ONE] = { 0 };
     napi_value thisVar = nullptr;
 
     napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
@@ -722,7 +721,7 @@ napi_value NapiWebCookieManager::JsSaveCookieAsync(napi_env env, napi_callback_i
     size_t argc = INTEGER_ONE;
     size_t argcPromise = INTEGER_ZERO;
     size_t argcCallback = INTEGER_ONE;
-    napi_value argv[INTEGER_ONE] = {0};
+    napi_value argv[INTEGER_ONE] = { 0 };
 
     napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
     if (argc != argcPromise && argc != argcCallback) {
@@ -760,13 +759,13 @@ napi_value NapiWebCookieManager::JsSaveCookieAsync(napi_env env, napi_callback_i
     return promise;
 }
 
-void NWebSaveCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t *work, int status)
+void NWebSaveCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t* work, int status)
 {
     if (work == nullptr) {
         WVLOG_E("uv work is null");
         return;
     }
-    NapiWebCookieManager::WebCookieManagerParam *data =
+    NapiWebCookieManager::WebCookieManagerParam* data =
         reinterpret_cast<NapiWebCookieManager::WebCookieManagerParam*>(work->data);
     if (data == nullptr) {
         WVLOG_E("WebCookieManagerParam is null");
@@ -781,14 +780,13 @@ void NWebSaveCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t *work, int st
     }
 
     if (data->callback_) {
-        napi_value result[INTEGER_ONE] = {0};
+        napi_value result[INTEGER_ONE] = { 0 };
         napi_get_null(data->env_, &result[INTEGER_ZERO]);
 
         napi_value onSaveCookieFunc = nullptr;
         napi_get_reference_value(data->env_, data->callback_, &onSaveCookieFunc);
         napi_value callbackResult = nullptr;
-        napi_call_function(data->env_, nullptr, onSaveCookieFunc,
-            INTEGER_ONE, &result[INTEGER_ZERO], &callbackResult);
+        napi_call_function(data->env_, nullptr, onSaveCookieFunc, INTEGER_ONE, &result[INTEGER_ZERO], &callbackResult);
         napi_delete_reference(data->env_, data->callback_);
     } else if (data->deferred_) {
         napi_value jsResult = nullptr;
@@ -806,8 +804,8 @@ void NWebSaveCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t *work, int st
 void NWebSaveCookieCallbackImpl::OnReceiveValue(bool result)
 {
     WVLOG_D("save cookie received result, result = %{public}d", result);
-    uv_loop_s *loop = nullptr;
-    uv_work_t *work = nullptr;
+    uv_loop_s* loop = nullptr;
+    uv_work_t* work = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     if (loop == nullptr) {
         WVLOG_E("get uv event loop failed");
@@ -818,7 +816,7 @@ void NWebSaveCookieCallbackImpl::OnReceiveValue(bool result)
         WVLOG_E("new uv work failed");
         return;
     }
-    NapiWebCookieManager::WebCookieManagerParam *param =
+    NapiWebCookieManager::WebCookieManagerParam* param =
         new (std::nothrow) NapiWebCookieManager::WebCookieManagerParam();
     if (param == nullptr) {
         WVLOG_E("new WebCookieManagerParam failed");
@@ -844,13 +842,13 @@ void NWebSaveCookieCallbackImpl::OnReceiveValue(bool result)
     }
 }
 
-void NWebFetchCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t *work, int status)
+void NWebFetchCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t* work, int status)
 {
     if (work == nullptr) {
         WVLOG_E("NWebFetchCookieCallbackImpl uv work is null");
         return;
     }
-    NapiWebCookieManager::WebFetchCookieManagerParam *data =
+    NapiWebCookieManager::WebFetchCookieManagerParam* data =
         reinterpret_cast<NapiWebCookieManager::WebFetchCookieManagerParam*>(work->data);
     if (data == nullptr) {
         WVLOG_E("NWebFetchCookieCallbackImpl WebFetchCookieManagerParam is null");
@@ -877,14 +875,14 @@ void NWebFetchCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t *work, int s
         napi_value onGetCookieFunc = nullptr;
         napi_get_reference_value(data->env_, data->callback_, &onGetCookieFunc);
 
-        napi_value args[INTEGER_TWO] = {result[INTEGER_ZERO], result[INTEGER_ONE]};
+        napi_value args[INTEGER_TWO] = { result[INTEGER_ZERO], result[INTEGER_ONE] };
         napi_value callbackResult = nullptr;
         napi_call_function(data->env_, nullptr, onGetCookieFunc, INTEGER_TWO, &args[INTEGER_ZERO], &callbackResult);
         napi_delete_reference(data->env_, data->callback_);
     } else if (data->deferred_) {
         result[INTEGER_ZERO] = NWebError::BusinessError::CreateError(data->env_, NWebError::INVALID_URL);
         napi_create_string_utf8(data->env_, data->result_.c_str(), NAPI_AUTO_LENGTH, &result[INTEGER_ONE]);
-        napi_value args[INTEGER_TWO] = {result[INTEGER_ZERO], result[INTEGER_ONE]};
+        napi_value args[INTEGER_TWO] = { result[INTEGER_ZERO], result[INTEGER_ONE] };
         if (data->result_.c_str() == std::to_string(NWebError::INVALID_URL)) {
             napi_reject_deferred(data->env_, data->deferred_, args[INTEGER_ZERO]);
         } else {
@@ -899,11 +897,11 @@ void NWebFetchCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t *work, int s
     work = nullptr;
 }
 
-void NWebFetchCookieCallbackImpl::OnReceiveValue(const std::string &result)
+void NWebFetchCookieCallbackImpl::OnReceiveValue(const std::string& result)
 {
     WVLOG_D("NWebFetchCookieCallbackImpl received result");
-    uv_loop_s *loop = nullptr;
-    uv_work_t *work = nullptr;
+    uv_loop_s* loop = nullptr;
+    uv_work_t* work = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     if (loop == nullptr) {
         WVLOG_E("get uv event loop failed");
@@ -914,7 +912,7 @@ void NWebFetchCookieCallbackImpl::OnReceiveValue(const std::string &result)
         WVLOG_E("new uv work failed");
         return;
     }
-    NapiWebCookieManager::WebFetchCookieManagerParam *param =
+    NapiWebCookieManager::WebFetchCookieManagerParam* param =
         new (std::nothrow) NapiWebCookieManager::WebFetchCookieManagerParam();
     if (param == nullptr) {
         WVLOG_E("new WebFetchCookieManagerParam failed");
@@ -941,13 +939,13 @@ void NWebFetchCookieCallbackImpl::OnReceiveValue(const std::string &result)
     }
 }
 
-void NWebCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t *work, int status)
+void NWebCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t* work, int status)
 {
     if (work == nullptr) {
         WVLOG_E("NWebCookieCallbackImpl uv work is null");
         return;
     }
-    NapiWebCookieManager::WebCookieManagerParam *data =
+    NapiWebCookieManager::WebCookieManagerParam* data =
         reinterpret_cast<NapiWebCookieManager::WebCookieManagerParam*>(work->data);
     if (data == nullptr) {
         WVLOG_E("NWebCookieCallbackImpl WebCookieManagerParam is null");
@@ -962,14 +960,13 @@ void NWebCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t *work, int status
     }
 
     if (data->callback_) {
-        napi_value result[INTEGER_ONE] = {0};
+        napi_value result[INTEGER_ONE] = { 0 };
         napi_get_null(data->env_, &result[INTEGER_ZERO]);
 
         napi_value onCookieFunc = nullptr;
         napi_get_reference_value(data->env_, data->callback_, &onCookieFunc);
         napi_value callbackResult = nullptr;
-        napi_call_function(data->env_, nullptr, onCookieFunc,
-            INTEGER_ONE, &result[INTEGER_ZERO], &callbackResult);
+        napi_call_function(data->env_, nullptr, onCookieFunc, INTEGER_ONE, &result[INTEGER_ZERO], &callbackResult);
         napi_delete_reference(data->env_, data->callback_);
     } else if (data->deferred_) {
         napi_value jsResult = nullptr;
@@ -987,8 +984,8 @@ void NWebCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t *work, int status
 void NWebCookieCallbackImpl::OnReceiveValue(bool result)
 {
     WVLOG_D("NWebCookieCallbackImpl received result, result = %{public}d", result);
-    uv_loop_s *loop = nullptr;
-    uv_work_t *work = nullptr;
+    uv_loop_s* loop = nullptr;
+    uv_work_t* work = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     if (loop == nullptr) {
         WVLOG_E("NWebCookieCallbackImpl get uv event loop failed");
@@ -999,7 +996,7 @@ void NWebCookieCallbackImpl::OnReceiveValue(bool result)
         WVLOG_E("NWebCookieCallbackImpl new uv work failed");
         return;
     }
-    NapiWebCookieManager::WebCookieManagerParam *param =
+    NapiWebCookieManager::WebCookieManagerParam* param =
         new (std::nothrow) NapiWebCookieManager::WebCookieManagerParam();
     if (param == nullptr) {
         WVLOG_E("NWebCookieCallbackImpl new WebCookieManagerParam failed");
@@ -1025,13 +1022,13 @@ void NWebCookieCallbackImpl::OnReceiveValue(bool result)
     }
 }
 
-void NWebConfigCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t *work, int status)
+void NWebConfigCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t* work, int status)
 {
     if (work == nullptr) {
         WVLOG_E("NWebConfigCookieCallbackImpl uv work is null");
         return;
     }
-    NapiWebCookieManager::WebConfigCookieManagerParam *data =
+    NapiWebCookieManager::WebConfigCookieManagerParam* data =
         reinterpret_cast<NapiWebCookieManager::WebConfigCookieManagerParam*>(work->data);
     if (data == nullptr) {
         WVLOG_E("NWebConfigCookieCallbackImpl WebConfigCookieManagerParam is null");
@@ -1046,7 +1043,7 @@ void NWebConfigCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t *work, int 
     }
 
     if (data->callback_) {
-        napi_value result[INTEGER_ONE] = {0};
+        napi_value result[INTEGER_ONE] = { 0 };
         if (data->result_ != 1) {
             result[INTEGER_ZERO] = NWebError::BusinessError::CreateError(data->env_, data->result_);
         } else {
@@ -1057,11 +1054,10 @@ void NWebConfigCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t *work, int 
         napi_get_reference_value(data->env_, data->callback_, &onGetCookieFunc);
 
         napi_value callbackResult = nullptr;
-        napi_call_function(data->env_, nullptr, onGetCookieFunc,
-            INTEGER_ONE, &result[INTEGER_ZERO], &callbackResult);
+        napi_call_function(data->env_, nullptr, onGetCookieFunc, INTEGER_ONE, &result[INTEGER_ZERO], &callbackResult);
         napi_delete_reference(data->env_, data->callback_);
     } else if (data->deferred_) {
-        napi_value result[INTEGER_ONE] = {0};
+        napi_value result[INTEGER_ONE] = { 0 };
         if (data->result_ != 1) {
             result[INTEGER_ZERO] = NWebError::BusinessError::CreateError(data->env_, data->result_);
             napi_reject_deferred(data->env_, data->deferred_, result[INTEGER_ZERO]);
@@ -1081,8 +1077,8 @@ void NWebConfigCookieCallbackImpl::UvJsCallbackThreadWoker(uv_work_t *work, int 
 void NWebConfigCookieCallbackImpl::OnReceiveValue(long result)
 {
     WVLOG_D("NWebFetchCookieCallbackImpl received result");
-    uv_loop_s *loop = nullptr;
-    uv_work_t *work = nullptr;
+    uv_loop_s* loop = nullptr;
+    uv_work_t* work = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     if (loop == nullptr) {
         WVLOG_E("get uv event loop failed");
@@ -1093,7 +1089,7 @@ void NWebConfigCookieCallbackImpl::OnReceiveValue(long result)
         WVLOG_E("new uv work failed");
         return;
     }
-    NapiWebCookieManager::WebConfigCookieManagerParam *param =
+    NapiWebCookieManager::WebConfigCookieManagerParam* param =
         new (std::nothrow) NapiWebCookieManager::WebConfigCookieManagerParam();
     if (param == nullptr) {
         WVLOG_E("new WebConfigCookieManagerParam failed");

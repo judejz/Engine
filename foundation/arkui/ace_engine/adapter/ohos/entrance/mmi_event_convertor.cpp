@@ -20,12 +20,12 @@
 #include "input_manager.h"
 #include "pointer_event.h"
 
+#include "adapter/ohos/entrance/ace_container.h"
 #include "adapter/ohos/entrance/ace_extra_input_data.h"
 #include "base/utils/utils.h"
 #include "core/event/ace_events.h"
 #include "core/event/key_event.h"
 #include "core/pipeline/pipeline_base.h"
-#include "adapter/ohos/entrance/ace_container.h"
 
 namespace OHOS::Ace::Platform {
 namespace {
@@ -330,8 +330,8 @@ void GetMouseEventButton(int32_t button, MouseEvent& events)
     }
 }
 
-void ConvertMouseEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-    MouseEvent& events, bool isScenceBoardWindow)
+void ConvertMouseEvent(
+    const std::shared_ptr<MMI::PointerEvent>& pointerEvent, MouseEvent& events, bool isScenceBoardWindow)
 {
     int32_t pointerID = pointerEvent->GetPointerId();
     MMI::PointerEvent::PointerItem item;
@@ -470,7 +470,7 @@ void ConvertKeyEvent(const std::shared_ptr<MMI::KeyEvent>& keyEvent, KeyEvent& e
     }
 }
 
-void GetPointerEventAction(int32_t action,  PointerEvent& event)
+void GetPointerEventAction(int32_t action, PointerEvent& event)
 {
     switch (action) {
         case OHOS::MMI::PointerEvent::POINTER_ACTION_CANCEL:

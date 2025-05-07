@@ -15,20 +15,20 @@
 
 #include "variant_span.h"
 
-#include "texgine_exception.h"
 #include "texgine/utils/exlog.h"
+#include "texgine_exception.h"
 #include "text_converter.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-VariantSpan::VariantSpan(const std::shared_ptr<TextSpan> &ts) noexcept(true): ts_(ts) {}
+VariantSpan::VariantSpan(const std::shared_ptr<TextSpan>& ts) noexcept(true) : ts_(ts) {}
 
-VariantSpan::VariantSpan(const std::shared_ptr<AnySpan> &as) noexcept(true): as_(as) {}
+VariantSpan::VariantSpan(const std::shared_ptr<AnySpan>& as) noexcept(true) : as_(as) {}
 
-VariantSpan::VariantSpan(std::shared_ptr<TextSpan> &&ts) noexcept(true): ts_(std::move(ts)) {}
+VariantSpan::VariantSpan(std::shared_ptr<TextSpan>&& ts) noexcept(true) : ts_(std::move(ts)) {}
 
-VariantSpan::VariantSpan(std::shared_ptr<AnySpan> &&as) noexcept(true): as_(std::move(as)) {}
+VariantSpan::VariantSpan(std::shared_ptr<AnySpan>&& as) noexcept(true) : as_(std::move(as)) {}
 
 VariantSpan::VariantSpan(std::nullptr_t) noexcept(true) {}
 
@@ -38,25 +38,25 @@ VariantSpan::operator bool() const noexcept(false)
     return *this != nullptr;
 }
 
-bool VariantSpan::operator ==(std::nullptr_t) const noexcept(false)
+bool VariantSpan::operator==(std::nullptr_t) const noexcept(false)
 {
     CheckPointer(true);
     return (ts_ == nullptr) && (as_ == nullptr);
 }
 
-bool VariantSpan::operator ==(const VariantSpan &rhs) const noexcept(false)
+bool VariantSpan::operator==(const VariantSpan& rhs) const noexcept(false)
 {
     CheckPointer(true);
     return (ts_ == rhs.ts_) && (as_ == rhs.as_);
 }
 
-bool VariantSpan::operator !=(std::nullptr_t) const noexcept(false)
+bool VariantSpan::operator!=(std::nullptr_t) const noexcept(false)
 {
     CheckPointer(true);
     return !(*this == nullptr);
 }
 
-bool VariantSpan::operator !=(const VariantSpan &rhs) const noexcept(false)
+bool VariantSpan::operator!=(const VariantSpan& rhs) const noexcept(false)
 {
     CheckPointer(true);
     return !(*this == rhs);
@@ -109,7 +109,7 @@ std::vector<double> VariantSpan::GetGlyphWidths() const noexcept(false)
     CheckPointer();
     std::vector<double> widths;
     if (ts_) {
-        for (const auto &cg : ts_->cgs_) {
+        for (const auto& cg : ts_->cgs_) {
             if (cg.IsEmoji()) {
                 widths.push_back(cg.GetWidth());
                 continue;
@@ -133,7 +133,7 @@ double VariantSpan::GetVisibleWidth() const noexcept(false)
     if (ts_) {
         double width = 0;
         double continuousInvisibleWidth = 0;
-        for (const auto &cg : ts_->cgs_) {
+        for (const auto& cg : ts_->cgs_) {
             width += (cg.visibleWidth + cg.invisibleWidth);
             if (cg.visibleWidth > 0) {
                 continuousInvisibleWidth = 0;
@@ -155,7 +155,7 @@ size_t VariantSpan::GetNumberOfChar() const noexcept(false)
     CheckPointer();
     size_t count = 0;
     if (ts_) {
-        for (const auto &cg : ts_->cgs_) {
+        for (const auto& cg : ts_->cgs_) {
             if (cg.IsEmoji()) {
                 count++;
                 continue;
@@ -172,7 +172,7 @@ size_t VariantSpan::GetNumberOfChar() const noexcept(false)
     return count;
 }
 
-void VariantSpan::Dump(const DumpType &dtype) const noexcept(false)
+void VariantSpan::Dump(const DumpType& dtype) const noexcept(false)
 {
     CheckPointer(true);
     if (as_) {
@@ -193,14 +193,15 @@ void VariantSpan::Dump(const DumpType &dtype) const noexcept(false)
 
     switch (dtype) {
         case DumpType::NORMAL:
-            LOGEX_FUNC_LINE_DEBUG() << "(" << offsetX_ << ", " << offsetY_ << ") " <<
-                (ts_->rtl_ ? "<-" : "->") << " " << ts_->cgs_.GetRange() <<
-                ": '\033[40m" << TextConverter::ToStr(ts_->cgs_.ToUTF16()) << "\033[0m'";
+            LOGEX_FUNC_LINE_DEBUG() << "(" << offsetX_ << ", " << offsetY_ << ") " << (ts_->rtl_ ? "<-" : "->") << " "
+                                    << ts_->cgs_.GetRange() << ": '\033[40m"
+                                    << TextConverter::ToStr(ts_->cgs_.ToUTF16()) << "\033[0m'";
             break;
         case DumpType::DONT_RETURN:
-            LOGEX_FUNC_LINE_DEBUG(Logger::SetToNoReturn) << "(" << offsetX_ << ", " << offsetY_ << ") "<<
-                (ts_->rtl_ ? "<-" : "->") << " " << ts_->cgs_.GetRange() <<
-                ": '\033[40m" << TextConverter::ToStr(ts_->cgs_.ToUTF16()) << "\033[0m'" << " ";
+            LOGEX_FUNC_LINE_DEBUG(Logger::SetToNoReturn)
+                << "(" << offsetX_ << ", " << offsetY_ << ") " << (ts_->rtl_ ? "<-" : "->") << " "
+                << ts_->cgs_.GetRange() << ": '\033[40m" << TextConverter::ToStr(ts_->cgs_.ToUTF16()) << "\033[0m'"
+                << " ";
             break;
     }
 }
@@ -217,17 +218,17 @@ std::shared_ptr<AnySpan> VariantSpan::TryToAnySpan() const noexcept(false)
     return as_;
 }
 
-void VariantSpan::SetTextStyle(const TextStyle &xs) noexcept(true)
+void VariantSpan::SetTextStyle(const TextStyle& xs) noexcept(true)
 {
     xs_ = std::move(xs);
 }
 
-TextStyle &VariantSpan::GetTextStyle() noexcept(true)
+TextStyle& VariantSpan::GetTextStyle() noexcept(true)
 {
     return xs_;
 }
 
-const TextStyle &VariantSpan::GetTextStyle() const noexcept(true)
+const TextStyle& VariantSpan::GetTextStyle() const noexcept(true)
 {
     return xs_;
 }
@@ -252,7 +253,7 @@ void VariantSpan::AdjustOffsetY(double offset) noexcept(true)
     offsetY_ += offset;
 }
 
-void VariantSpan::Paint(TexgineCanvas &canvas, double offsetX, double offsetY) noexcept(false)
+void VariantSpan::Paint(TexgineCanvas& canvas, double offsetX, double offsetY) noexcept(false)
 {
     CheckPointer();
     if (as_) {
@@ -266,7 +267,7 @@ void VariantSpan::Paint(TexgineCanvas &canvas, double offsetX, double offsetY) n
     }
 }
 
-void VariantSpan::PaintShadow(TexgineCanvas &canvas, double offsetX, double offsetY) noexcept(false)
+void VariantSpan::PaintShadow(TexgineCanvas& canvas, double offsetX, double offsetY) noexcept(false)
 {
     CheckPointer();
     if (ts_) {

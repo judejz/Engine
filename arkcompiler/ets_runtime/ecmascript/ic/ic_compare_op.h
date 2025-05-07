@@ -22,57 +22,63 @@
 
 namespace panda::ecmascript {
 enum class CompareOpType {
-    NUMBER_NUMBER,
-    NUMBER_STRING,
-    NUMBER_BOOLEAN,
-    NUMBER_OBJ,
-    STRING_STRING,
-    STRING_NUMBER,
-    STRING_BOOLEAN,
-    STRING_OBJ,
-    BOOLEAN_BOOLEAN,
-    BOOLEAN_NUMBER,
-    BOOLEAN_STRING,
-    BOOLEAN_OBJ,
-    OBJ_OBJ,
-    OBJ_NUMBER,
-    OBJ_STRING,
-    OBJ_BOOLEAN,
-    SYMBOL_SYMBOL,
-    NULL_NULL,
-    NULL_UNDEFINED,
-    UNDEFINED_UNDEFINED,
-    UNDEFINED_NULL,
-    UNDEFINED_BLLEAN,
-    OTHER,
+  NUMBER_NUMBER,
+  NUMBER_STRING,
+  NUMBER_BOOLEAN,
+  NUMBER_OBJ,
+  STRING_STRING,
+  STRING_NUMBER,
+  STRING_BOOLEAN,
+  STRING_OBJ,
+  BOOLEAN_BOOLEAN,
+  BOOLEAN_NUMBER,
+  BOOLEAN_STRING,
+  BOOLEAN_OBJ,
+  OBJ_OBJ,
+  OBJ_NUMBER,
+  OBJ_STRING,
+  OBJ_BOOLEAN,
+  SYMBOL_SYMBOL,
+  NULL_NULL,
+  NULL_UNDEFINED,
+  UNDEFINED_UNDEFINED,
+  UNDEFINED_NULL,
+  UNDEFINED_BLLEAN,
+  OTHER,
 };
 
 class CompareOp {
 public:
+  CompareOp() = default;
+  ~CompareOp() = default;
 
-    CompareOp() = default;
-    ~CompareOp() = default;
+  static JSTaggedValue EqualWithIC(JSThread *thread, JSTaggedValue left,
+                                   JSTaggedValue right,
+                                   CompareOpType operationType);
 
-    static JSTaggedValue EqualWithIC(JSThread* thread, JSTaggedValue left,
-        JSTaggedValue right, CompareOpType operationType);
+  static JSTaggedValue NotEqualWithIC(JSThread *thread, JSTaggedValue left,
+                                      JSTaggedValue right,
+                                      CompareOpType operationType);
 
-    static JSTaggedValue NotEqualWithIC(JSThread *thread, JSTaggedValue left,
-        JSTaggedValue right, CompareOpType operationType);
+  static ComparisonResult Compare(JSThread *thread, JSTaggedValue left,
+                                  JSTaggedValue right,
+                                  CompareOpType operationType);
 
-    static ComparisonResult Compare(JSThread *thread, JSTaggedValue left,
-        JSTaggedValue right, CompareOpType operationType);
+  static JSTaggedValue LessWithIC(JSThread *thread, JSTaggedValue left,
+                                  JSTaggedValue right,
+                                  CompareOpType operationType);
 
-    static JSTaggedValue LessWithIC(JSThread *thread, JSTaggedValue left,
-        JSTaggedValue right, CompareOpType operationType);
+  static JSTaggedValue LessEqWithIC(JSThread *thread, JSTaggedValue left,
+                                    JSTaggedValue right,
+                                    CompareOpType operationType);
 
-    static JSTaggedValue LessEqWithIC(JSThread *thread, JSTaggedValue left,
-        JSTaggedValue right, CompareOpType operationType);
+  static JSTaggedValue GreaterWithIC(JSThread *thread, JSTaggedValue left,
+                                     JSTaggedValue right,
+                                     CompareOpType operationType);
 
-    static JSTaggedValue GreaterWithIC(JSThread *thread, JSTaggedValue left,
-        JSTaggedValue right, CompareOpType operationType);
-
-    static JSTaggedValue GreaterEqWithIC(JSThread *thread, JSTaggedValue left,
-        JSTaggedValue right, CompareOpType operationType);
+  static JSTaggedValue GreaterEqWithIC(JSThread *thread, JSTaggedValue left,
+                                       JSTaggedValue right,
+                                       CompareOpType operationType);
 };
-}   // namespace panda::ecmascript
-#endif  // ECMASCRIPT_IC_IC_COMPARE_OP_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_IC_IC_COMPARE_OP_H

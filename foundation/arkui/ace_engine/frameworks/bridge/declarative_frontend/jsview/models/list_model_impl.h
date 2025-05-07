@@ -79,5 +79,5 @@ public:
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::Framework
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LIST_LIST_MODEL_H

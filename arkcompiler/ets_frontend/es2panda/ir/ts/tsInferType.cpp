@@ -20,31 +20,27 @@
 
 namespace panda::es2panda::ir {
 
-void TSInferType::Iterate(const NodeTraverser &cb) const
-{
-    cb(typeParam_);
-}
+void TSInferType::Iterate(const NodeTraverser &cb) const { cb(typeParam_); }
 
-void TSInferType::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSInferType"}, {"typeParameter", typeParam_}});
+void TSInferType::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSInferType"}, {"typeParameter", typeParam_}});
 }
 
 void TSInferType::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSInferType::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSInferType::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-checker::Type *TSInferType::GetType([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSInferType::GetType([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSInferType::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    typeParam_ = std::get<ir::AstNode *>(cb(typeParam_))->AsTSTypeParameter();
+void TSInferType::UpdateSelf(const NodeUpdater &cb,
+                             [[maybe_unused]] binder::Binder *binder) {
+  typeParam_ = std::get<ir::AstNode *>(cb(typeParam_))->AsTSTypeParameter();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

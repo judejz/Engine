@@ -21,10 +21,11 @@
 
 namespace OHOS {
 namespace Media {
-class MediaListenerStub : public IRemoteStub<IStandardMediaListener>, public NoCopyable {
+class MediaListenerStub : public IRemoteStub<IStandardMediaListener>,
+                          public NoCopyable {
 public:
-    MediaListenerStub();
-    virtual ~MediaListenerStub();
+  MediaListenerStub();
+  virtual ~MediaListenerStub();
 };
 } // namespace Media
 } // namespace OHOS

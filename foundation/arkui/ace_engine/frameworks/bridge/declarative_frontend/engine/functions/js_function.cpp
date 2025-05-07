@@ -74,8 +74,8 @@ void JsFunctionBase::Execute(const std::vector<std::string>& keys, const std::st
     ExecuteJS(1, &paramObj);
 }
 
-void JsFunctionBase::ExecuteInternal(const std::unique_ptr<JsonValue>& value, const std::string& key,
-    const JSRef<JSObject>& eventInfo)
+void JsFunctionBase::ExecuteInternal(
+    const std::unique_ptr<JsonValue>& value, const std::string& key, const JSRef<JSObject>& eventInfo)
 {
     if (value->IsString()) {
         eventInfo->SetProperty<std::string>(key.c_str(), value->GetString().c_str());

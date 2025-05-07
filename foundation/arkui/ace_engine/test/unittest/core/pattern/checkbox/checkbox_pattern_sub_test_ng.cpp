@@ -254,7 +254,7 @@ HWTEST_F(CheckBoxPatternSubTestNG, CheckBoxPatternTest051, TestSize.Level1)
     auto child = frameNode->GetFirstChild();
     auto countAfter = host->TotalChildCount();
     EXPECT_NE(child, nullptr);
-    EXPECT_EQ(countBefore, (countAfter-1));
+    EXPECT_EQ(countBefore, (countAfter - 1));
 }
 
 /**
@@ -597,8 +597,8 @@ HWTEST_F(CheckBoxPatternSubTestNG, CheckBoxPatternTest061, TestSize.Level1)
     auto checkBoxTheme = AceType::MakeRefPtr<CheckboxTheme>();
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(checkBoxTheme));
     EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    checkBoxTheme->focusPaintPadding_ = 10.0_px; //10.0_px is value of focusPaintPadding_
-    pattern->size_ = SizeF(200, 200); //200 is width of checkbox, 200 is height of checkbox
+    checkBoxTheme->focusPaintPadding_ = 10.0_px; // 10.0_px is value of focusPaintPadding_
+    pattern->size_ = SizeF(200, 200);            // 200 is width of checkbox, 200 is height of checkbox
     pattern->paintMethod_->UpdateContentModifier(paintWrapper);
     auto eventHub = frameNode->GetFocusHub();
     ASSERT_NE(eventHub, nullptr);
@@ -650,8 +650,8 @@ HWTEST_F(CheckBoxPatternSubTestNG, CheckBoxPatternTest062, TestSize.Level1)
     auto checkBoxTheme = AceType::MakeRefPtr<CheckboxTheme>();
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(checkBoxTheme));
     EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    checkBoxTheme->focusPaintPadding_ = 10.0_px; //10.0_px is value of focusPaintPadding_
-    pattern->size_ = SizeF(200, 200); //200 is width of checkbox, 200 is height of checkbox
+    checkBoxTheme->focusPaintPadding_ = 10.0_px; // 10.0_px is value of focusPaintPadding_
+    pattern->size_ = SizeF(200, 200);            // 200 is width of checkbox, 200 is height of checkbox
     pattern->paintMethod_->UpdateContentModifier(paintWrapper);
     auto eventHub = frameNode->GetFocusHub();
     ASSERT_NE(eventHub, nullptr);
@@ -703,8 +703,8 @@ HWTEST_F(CheckBoxPatternSubTestNG, CheckBoxPatternTest063, TestSize.Level1)
     auto checkBoxTheme = AceType::MakeRefPtr<CheckboxTheme>();
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(checkBoxTheme));
     EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    checkBoxTheme->focusPaintPadding_ = 100.0_px; //10.0_px is value of focusPaintPadding_
-    pattern->size_ = SizeF(200, 200); //200 is width of checkbox, 200 is height of checkbox
+    checkBoxTheme->focusPaintPadding_ = 100.0_px; // 10.0_px is value of focusPaintPadding_
+    pattern->size_ = SizeF(200, 200);             // 200 is width of checkbox, 200 is height of checkbox
     pattern->paintMethod_->UpdateContentModifier(paintWrapper);
     auto eventHub = frameNode->GetFocusHub();
     ASSERT_NE(eventHub, nullptr);

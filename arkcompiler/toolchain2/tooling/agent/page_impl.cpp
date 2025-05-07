@@ -19,33 +19,33 @@
 #include "protocol_channel.h"
 
 namespace panda::ecmascript::tooling {
-void PageImpl::DispatcherImpl::Dispatch(const DispatchRequest &request)
-{
-    Method method = GetMethodEnum(request.GetMethod());
-    LOG_DEBUGGER(INFO) << "dispatch [" << request.GetMethod() << "] to PageImpl";
-    switch (method) {
-        case Method::GET_NAVIGATION_HISTORY:
-            GetNavigationHistory(request);
-            break;
-        default:
-            SendResponse(request, DispatchResponse::Fail("Unknown method: " + request.GetMethod()));
-            break;
-    }
+void PageImpl::DispatcherImpl::Dispatch(const DispatchRequest &request) {
+  Method method = GetMethodEnum(request.GetMethod());
+  LOG_DEBUGGER(INFO) << "dispatch [" << request.GetMethod() << "] to PageImpl";
+  switch (method) {
+  case Method::GET_NAVIGATION_HISTORY:
+    GetNavigationHistory(request);
+    break;
+  default:
+    SendResponse(request, DispatchResponse::Fail("Unknown method: " +
+                                                 request.GetMethod()));
+    break;
+  }
 }
 
-PageImpl::DispatcherImpl::Method PageImpl::DispatcherImpl::GetMethodEnum(const std::string& method)
-{
-    if (method == "getNavigationHistory") {
-        return Method::GET_NAVIGATION_HISTORY;
-    } else {
-        return Method::UNKNOWN;
-    }
+PageImpl::DispatcherImpl::Method
+PageImpl::DispatcherImpl::GetMethodEnum(const std::string &method) {
+  if (method == "getNavigationHistory") {
+    return Method::GET_NAVIGATION_HISTORY;
+  } else {
+    return Method::UNKNOWN;
+  }
 }
 
-void PageImpl::DispatcherImpl::GetNavigationHistory(const DispatchRequest &request)
-{
-    DispatchResponse response = DispatchResponse::Ok();
-    GetNavigationHistoryReturns result;
-    SendResponse(request, response, result);
+void PageImpl::DispatcherImpl::GetNavigationHistory(
+    const DispatchRequest &request) {
+  DispatchResponse response = DispatchResponse::Ok();
+  GetNavigationHistoryReturns result;
+  SendResponse(request, response, result);
 }
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling

@@ -120,10 +120,10 @@ std::string PandasmDumperUtils::GetMappedLabel(const std::string &label, const L
 
 pandasm::Ins PandasmDumperUtils::DeepCopyIns(const pandasm::Ins &input)
 {
-    pandasm::Ins res{};
+    pandasm::Ins res {};
     res.opcode = input.opcode;
-    res.regs=input.regs;
-    res.ids=input.ids;
+    res.regs = input.regs;
+    res.ids = input.ids;
     for (size_t i = 0; i < input.imms.size(); ++i) {
         pandasm::Ins::IType new_imm = input.imms[i];
         res.imms.emplace_back(new_imm);
@@ -139,10 +139,9 @@ pandasm::Ins PandasmDumperUtils::DeepCopyIns(const pandasm::Ins &input)
     return res;
 }
 
-pandasm::Function::CatchBlock PandasmDumperUtils::DeepCopyCatchBlock(
-    const pandasm::Function::CatchBlock &catch_block)
+pandasm::Function::CatchBlock PandasmDumperUtils::DeepCopyCatchBlock(const pandasm::Function::CatchBlock &catch_block)
 {
-    pandasm::Function::CatchBlock res{};
+    pandasm::Function::CatchBlock res {};
     res.whole_line = catch_block.whole_line;
     res.exception_record = catch_block.exception_record;
     res.try_begin_label = catch_block.try_begin_label;

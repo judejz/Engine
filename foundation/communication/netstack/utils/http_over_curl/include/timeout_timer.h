@@ -32,67 +32,56 @@ static constexpr long MILLISECONDS_IN_SECOND = 1000;
 static constexpr long NANOSECONDS_IN_MILLISECOND = 1000 * 1000;
 
 struct TimeoutTimer {
-    TimeoutTimer()
-    {
-        underlying_ = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK | TFD_CLOEXEC);
+  TimeoutTimer() {
+    underlying_ = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK | TFD_CLOEXEC);
+  }
+
+  ~TimeoutTimer() { close(underlying_); }
+
+  TimeoutTimer(const TimeoutTimer &) = delete;
+  TimeoutTimer(TimeoutTimer &&other) = default;
+
+  void RegisterForPolling(Epoller &poller) const {
+    poller.RegisterMe(underlying_);
+  }
+
+  [[nodiscard]] bool IsItYours(FileDescriptor descriptor) const {
+    return descriptor == underlying_;
+  }
+
+  void Stop() { SetTimeoutMs(0); }
+
+  void SetTimeoutNs(long timeoutNs) {
+    itimerspec its{};
+    memset_s(&its, sizeof(itimerspec), 0, sizeof(itimerspec));
+
+    if (timeoutNs > 0) {
+      its.it_value.tv_nsec = timeoutNs;
     }
 
-    ~TimeoutTimer()
-    {
-        close(underlying_);
+    timerfd_settime(underlying_, 0, &its, nullptr);
+  }
+
+  void SetTimeoutMs(long timeoutMs) {
+    itimerspec its{};
+    memset_s(&its, sizeof(itimerspec), 0, sizeof(itimerspec));
+
+    if (timeoutMs > 0) {
+      its.it_value.tv_sec = timeoutMs / MILLISECONDS_IN_SECOND;
+      its.it_value.tv_nsec =
+          (timeoutMs % MILLISECONDS_IN_SECOND) * NANOSECONDS_IN_MILLISECOND;
     }
 
-    TimeoutTimer(const TimeoutTimer &) = delete;
-    TimeoutTimer(TimeoutTimer &&other) = default;
+    timerfd_settime(underlying_, 0, &its, nullptr);
+  }
 
-    void RegisterForPolling(Epoller &poller) const
-    {
-        poller.RegisterMe(underlying_);
-    }
-
-    [[nodiscard]] bool IsItYours(FileDescriptor descriptor) const
-    {
-        return descriptor == underlying_;
-    }
-
-    void Stop()
-    {
-        SetTimeoutMs(0);
-    }
-
-    void SetTimeoutNs(long timeoutNs)
-    {
-        itimerspec its{};
-        memset_s(&its, sizeof(itimerspec), 0, sizeof(itimerspec));
-
-        if (timeoutNs > 0) {
-            its.it_value.tv_nsec = timeoutNs;
-        }
-
-        timerfd_settime(underlying_, 0, &its, nullptr);
-    }
-
-    void SetTimeoutMs(long timeoutMs)
-    {
-        itimerspec its{};
-        memset_s(&its, sizeof(itimerspec), 0, sizeof(itimerspec));
-
-        if (timeoutMs > 0) {
-            its.it_value.tv_sec = timeoutMs / MILLISECONDS_IN_SECOND;
-            its.it_value.tv_nsec = (timeoutMs % MILLISECONDS_IN_SECOND) * NANOSECONDS_IN_MILLISECOND;
-        }
-
-        timerfd_settime(underlying_, 0, &its, nullptr);
-    }
-
-    void ResetEvent()
-    {
-        uint64_t count = 0;
-        read(underlying_, &count, sizeof(uint64_t));
-    }
+  void ResetEvent() {
+    uint64_t count = 0;
+    read(underlying_, &count, sizeof(uint64_t));
+  }
 
 private:
-    FileDescriptor underlying_;
+  FileDescriptor underlying_;
 };
 
 } // namespace OHOS::NetStack::HttpOverCurl

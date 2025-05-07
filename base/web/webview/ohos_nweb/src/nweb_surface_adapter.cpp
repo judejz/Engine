@@ -31,8 +31,9 @@ constexpr int BITS_PER_PIXEL = 4;
 namespace OHOS::NWeb {
 class NWebOutputFrameCallbackImpl : public NWebOutputFrameCallback {
 public:
-    NWebOutputFrameCallbackImpl(wptr<Surface> surface, NWebSurfaceAdapter *adapter) : surface_(surface),
-                                                                                      adapter_(adapter) {}
+    NWebOutputFrameCallbackImpl(wptr<Surface> surface, NWebSurfaceAdapter* adapter)
+        : surface_(surface), adapter_(adapter)
+    {}
     ~NWebOutputFrameCallbackImpl() = default;
 
     bool Handle(const char* buffer, uint32_t width, uint32_t height) override
@@ -42,10 +43,10 @@ public:
 
 private:
     wptr<Surface> surface_ = nullptr;
-    NWebSurfaceAdapter *adapter_ = nullptr;
+    NWebSurfaceAdapter* adapter_ = nullptr;
 };
 
-NWebSurfaceAdapter &NWebSurfaceAdapter::Instance()
+NWebSurfaceAdapter& NWebSurfaceAdapter::Instance()
 {
     static NWebSurfaceAdapter surfaceAdapter;
     return surfaceAdapter;
@@ -56,7 +57,7 @@ std::shared_ptr<NWebCreateInfoImpl> NWebSurfaceAdapter::GetCreateInfo(sptr<Surfa
 {
     std::shared_ptr<NWebCreateInfoImpl> createInfo = std::make_shared<NWebCreateInfoImpl>();
     createInfo->SetEngineInitArgs(initArgs);
-    createInfo->SetProducerSurface(reinterpret_cast<void *>(&surface));
+    createInfo->SetProducerSurface(reinterpret_cast<void*>(&surface));
 
     if (surface == nullptr) {
         return createInfo;
@@ -71,8 +72,8 @@ std::shared_ptr<NWebCreateInfoImpl> NWebSurfaceAdapter::GetCreateInfo(sptr<Surfa
     return createInfo;
 }
 
-bool NWebSurfaceAdapter::OutputFrameCallback(const char *buffer, uint32_t width, uint32_t height,
-                                             wptr<Surface> surfaceWeak)
+bool NWebSurfaceAdapter::OutputFrameCallback(
+    const char* buffer, uint32_t width, uint32_t height, wptr<Surface> surfaceWeak)
 {
     sptr<Surface> surface = surfaceWeak.promote();
     if (surface == nullptr) {
@@ -102,7 +103,7 @@ sptr<SurfaceBuffer> NWebSurfaceAdapter::RequestBuffer(sptr<Surface> surface, uin
     BufferRequestConfig config = {
         .width = width,
         .height = height,
-        .strideAlignment = sizeof(void *),
+        .strideAlignment = sizeof(void*),
         .format = PIXEL_FMT_RGBA_8888,
         .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
         .timeout = 0,
@@ -126,14 +127,13 @@ sptr<SurfaceBuffer> NWebSurfaceAdapter::RequestBuffer(sptr<Surface> surface, uin
     return surfaceBuffer;
 }
 
-bool NWebSurfaceAdapter::CopyFrame(
-    sptr<SurfaceBuffer> surfaceBuffer, const char *src, uint32_t width, uint32_t height)
+bool NWebSurfaceAdapter::CopyFrame(sptr<SurfaceBuffer> surfaceBuffer, const char* src, uint32_t width, uint32_t height)
 {
     if (surfaceBuffer == nullptr) {
         return false;
     }
 
-    char *dst = reinterpret_cast<char *>(surfaceBuffer->GetVirAddr());
+    char* dst = reinterpret_cast<char*>(surfaceBuffer->GetVirAddr());
     if (dst == nullptr) {
         WVLOG_E("fail to get buffer addr");
         return false;

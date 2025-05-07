@@ -23,36 +23,33 @@
 namespace panda::ecmascript {
 class VmThreadControl {
 public:
-    static constexpr char VM_NEED_SUSPENSION = 1;
+  static constexpr char VM_NEED_SUSPENSION = 1;
 
-    VmThreadControl(JSThread *thread)
-    {
-        thread_ = thread;
-    }
+  VmThreadControl(JSThread *thread) { thread_ = thread; }
 
-    void SetVMNeedSuspension(bool flag);
+  void SetVMNeedSuspension(bool flag);
 
-    void SetTerminationRequest(bool flag);
+  void SetTerminationRequest(bool flag);
 
-    bool VMNeedSuspension() const;
+  bool VMNeedSuspension() const;
 
-    void SuspendVM();
+  void SuspendVM();
 
-    void ResumeVM();
+  void ResumeVM();
 
-    bool NotifyVMThreadSuspension();
+  bool NotifyVMThreadSuspension();
 
-    void RequestTerminateExecution();
+  void RequestTerminateExecution();
 
-    void SetVMSuspended(bool flag);
+  void SetVMSuspended(bool flag);
 
-    bool IsSuspended() const;
+  bool IsSuspended() const;
 
 private:
-    JSThread *thread_;
-    Mutex vmThreadSuspensionMutex_;
-    ConditionVariable vmThreadNeedSuspensionCV_;
-    ConditionVariable vmThreadHasSuspendedCV_;
+  JSThread *thread_;
+  Mutex vmThreadSuspensionMutex_;
+  ConditionVariable vmThreadNeedSuspensionCV_;
+  ConditionVariable vmThreadHasSuspendedCV_;
 };
 } // namespace panda::ecmascript
-#endif  // ECMASCRIPT_VM_THREAD_CONTROL_H
+#endif // ECMASCRIPT_VM_THREAD_CONTROL_H

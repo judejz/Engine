@@ -26,81 +26,102 @@
 namespace panda::ecmascript::kungfu {
 class BaseParser {
 public:
-    BaseParser(PGOTypeManager *ptManager, PGOBCInfo::Type type) : ptManager_(ptManager), type_(type) {}
-    virtual ~BaseParser() = default;
+  BaseParser(PGOTypeManager *ptManager, PGOBCInfo::Type type)
+      : ptManager_(ptManager), type_(type) {}
+  virtual ~BaseParser() = default;
 
-    void Parse(const BytecodeInfoCollector &collector, const PGOTypeRecorder &typeRecorder,
-        const PGOHClassGenerator &generator, uint32_t methodOffset);
+  void Parse(const BytecodeInfoCollector &collector,
+             const PGOTypeRecorder &typeRecorder,
+             const PGOHClassGenerator &generator, uint32_t methodOffset);
 
 protected:
-    virtual bool RecordTypeInfo(const PGODefineOpType &defType, const PGOTypeLocation &loc) = 0;
-    virtual void GenerateHClass(
-        [[maybe_unused]] const PGOHClassGenerator &generator, [[maybe_unused]] const PGOTypeLocation &loc) {};
+  virtual bool RecordTypeInfo(const PGODefineOpType &defType,
+                              const PGOTypeLocation &loc) = 0;
+  virtual void
+  GenerateHClass([[maybe_unused]] const PGOHClassGenerator &generator,
+                 [[maybe_unused]] const PGOTypeLocation &loc){};
 
-    PGOTypeManager *ptManager_ { nullptr };
-    PGOBCInfo::Type type_;
+  PGOTypeManager *ptManager_{nullptr};
+  PGOBCInfo::Type type_;
 };
 
 class ClassParser final : public BaseParser {
 public:
-    ClassParser(PGOTypeManager *ptManager) : BaseParser(ptManager, PGOBCInfo::Type::CLASS) {}
+  ClassParser(PGOTypeManager *ptManager)
+      : BaseParser(ptManager, PGOBCInfo::Type::CLASS) {}
 
 private:
-    virtual bool RecordTypeInfo(const PGODefineOpType &defType, const PGOTypeLocation &loc) override;
-    virtual void GenerateHClass(const PGOHClassGenerator &generator, const PGOTypeLocation &loc) override;
+  virtual bool RecordTypeInfo(const PGODefineOpType &defType,
+                              const PGOTypeLocation &loc) override;
+  virtual void GenerateHClass(const PGOHClassGenerator &generator,
+                              const PGOTypeLocation &loc) override;
 };
 
 class ArrayParser : public BaseParser {
 public:
-    ArrayParser(PGOTypeManager *ptManager, PGOBCInfo::Type type) : BaseParser(ptManager, type) {}
+  ArrayParser(PGOTypeManager *ptManager, PGOBCInfo::Type type)
+      : BaseParser(ptManager, type) {}
 
 private:
-    virtual bool RecordTypeInfo(const PGODefineOpType &defType, const PGOTypeLocation &loc) override;
+  virtual bool RecordTypeInfo(const PGODefineOpType &defType,
+                              const PGOTypeLocation &loc) override;
 };
 
 class EmptyArrayParser final : public ArrayParser {
 public:
-    EmptyArrayParser(PGOTypeManager *ptManager) : ArrayParser(ptManager, PGOBCInfo::Type::EMPTY_ARRAY) {}
+  EmptyArrayParser(PGOTypeManager *ptManager)
+      : ArrayParser(ptManager, PGOBCInfo::Type::EMPTY_ARRAY) {}
 };
 
 class ArrayLiteralParser final : public ArrayParser {
 public:
-    ArrayLiteralParser(PGOTypeManager *ptManager) : ArrayParser(ptManager, PGOBCInfo::Type::ARRAY_LITERAL) {}
+  ArrayLiteralParser(PGOTypeManager *ptManager)
+      : ArrayParser(ptManager, PGOBCInfo::Type::ARRAY_LITERAL) {}
 };
 
 class ObjectLiteralParser final : public BaseParser {
 public:
-    ObjectLiteralParser(PGOTypeManager *ptManager) : BaseParser(ptManager, PGOBCInfo::Type::OBJ_LITERAL) {}
+  ObjectLiteralParser(PGOTypeManager *ptManager)
+      : BaseParser(ptManager, PGOBCInfo::Type::OBJ_LITERAL) {}
 
 private:
-    virtual bool RecordTypeInfo(const PGODefineOpType &defType, const PGOTypeLocation &loc) override;
-    virtual void GenerateHClass(const PGOHClassGenerator &generator, const PGOTypeLocation &loc) override;
+  virtual bool RecordTypeInfo(const PGODefineOpType &defType,
+                              const PGOTypeLocation &loc) override;
+  virtual void GenerateHClass(const PGOHClassGenerator &generator,
+                              const PGOTypeLocation &loc) override;
 };
 
 class FunctionParser final : public BaseParser {
 public:
-    FunctionParser(PGOTypeManager *ptManager) : BaseParser(ptManager, PGOBCInfo::Type::FUNCTION) {}
+  FunctionParser(PGOTypeManager *ptManager)
+      : BaseParser(ptManager, PGOBCInfo::Type::FUNCTION) {}
 
 private:
-    virtual bool RecordTypeInfo(const PGODefineOpType &defType, const PGOTypeLocation &loc) override;
-    virtual void GenerateHClass(const PGOHClassGenerator &generator, const PGOTypeLocation &loc) override;
+  virtual bool RecordTypeInfo(const PGODefineOpType &defType,
+                              const PGOTypeLocation &loc) override;
+  virtual void GenerateHClass(const PGOHClassGenerator &generator,
+                              const PGOTypeLocation &loc) override;
 };
 
 class PGOTypeParser {
 public:
-    explicit PUBLIC_API PGOTypeParser(const PGOProfilerDecoder &decoder, PGOTypeManager *ptManager);
-    ~PGOTypeParser() = default;
+  explicit PUBLIC_API PGOTypeParser(const PGOProfilerDecoder &decoder,
+                                    PGOTypeManager *ptManager);
+  ~PGOTypeParser() = default;
 
-    void PUBLIC_API CreatePGOType(BytecodeInfoCollector &collector);
+  void PUBLIC_API CreatePGOType(BytecodeInfoCollector &collector);
 
 private:
-    void GenerateHClassForClassType(ProfileType rootType, ProfileType protoPt, const PGOHClassGenerator &generator,
-                                    bool isCache);
-    void GenerateHClassForPrototype(ProfileType rootType, const PGOHClassGenerator &generator, bool isCache);
+  void GenerateHClassForClassType(ProfileType rootType, ProfileType protoPt,
+                                  const PGOHClassGenerator &generator,
+                                  bool isCache);
+  void GenerateHClassForPrototype(ProfileType rootType,
+                                  const PGOHClassGenerator &generator,
+                                  bool isCache);
 
-    const PGOProfilerDecoder &decoder_;
-    PGOTypeManager *ptManager_;
-    CVector<std::unique_ptr<BaseParser>> parsers_;
+  const PGOProfilerDecoder &decoder_;
+  PGOTypeManager *ptManager_;
+  CVector<std::unique_ptr<BaseParser>> parsers_;
 };
 } // namespace panda::ecmascript::kungfu
 #endif // ECMASCRIPT_COMPILER_PGO_TYPE_PGO_TYPE_PARSER_H

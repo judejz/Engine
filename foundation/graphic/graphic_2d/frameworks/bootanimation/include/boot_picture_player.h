@@ -16,9 +16,10 @@
 #ifndef FRAMEWORKS_BOOTANIMATION_INCLUDE_BOOT_PICTURE_PLAYER_H
 #define FRAMEWORKS_BOOTANIMATION_INCLUDE_BOOT_PICTURE_PLAYER_H
 
+#include <ui/rs_surface_extractor.h>
+
 #include "boot_player.h"
 #include "util.h"
-#include <ui/rs_surface_extractor.h>
 #include "vsync_receiver.h"
 
 namespace OHOS {

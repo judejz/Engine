@@ -16,8 +16,8 @@
 #ifndef CANVAS_CONTEXT_H
 #define CANVAS_CONTEXT_H
 
-#include "surface.h"
 #include "interface_render_backend.h"
+#include "surface.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -33,10 +33,11 @@ public:
     void MakeCurrent();
     void* CreateSurface(void* window);
     void SwapBuffers();
+
 private:
     explicit CanvasContext(std::unique_ptr<IRenderBackend> renderBackend);
     std::unique_ptr<IRenderBackend> renderBackend_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

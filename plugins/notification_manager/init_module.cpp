@@ -24,8 +24,8 @@
 #include "napi_enable_notification.h"
 #include "napi_publish.h"
 #ifdef ANDROID_PLATFORM
-#include "plugin_utils.h"
 #include "android/java/jni/notification_jni.h"
+#include "plugin_utils.h"
 #endif
 
 namespace OHOS {

@@ -17,32 +17,29 @@
 
 namespace OHOS {
 namespace Media {
-FilterFactory& FilterFactory::Instance()
-{
-    static FilterFactory instance;
-    return instance;
+FilterFactory &FilterFactory::Instance() {
+  static FilterFactory instance;
+  return instance;
 }
 
-void FilterFactory::Init()
-{
+void FilterFactory::Init() {}
+
+void FilterFactory::RegisterGenerator(const std::string &name,
+                                      const InstanceGenerator &generator) {
+  auto result = generators.emplace(name, generator);
+  if (!result.second) {
+    result.first->second = generator;
+  }
 }
 
-void FilterFactory::RegisterGenerator(const std::string& name, const InstanceGenerator& generator)
-{
-    auto result = generators.emplace(name, generator);
-    if (!result.second) {
-        result.first->second = generator;
-    }
-}
-
-std::shared_ptr<Pipeline::Filter> FilterFactory::CreateFilter(const std::string& filterName,
-    const std::string& aliasName)
-{
-    auto it = generators.find(filterName);
-    if (it != generators.end()) {
-        return it->second(aliasName);
-    }
-    return nullptr;
+std::shared_ptr<Pipeline::Filter>
+FilterFactory::CreateFilter(const std::string &filterName,
+                            const std::string &aliasName) {
+  auto it = generators.find(filterName);
+  if (it != generators.end()) {
+    return it->second(aliasName);
+  }
+  return nullptr;
 }
 } // namespace Media
 } // namespace OHOS

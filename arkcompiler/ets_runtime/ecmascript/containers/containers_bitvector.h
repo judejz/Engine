@@ -22,23 +22,25 @@
 namespace panda::ecmascript::containers {
 class ContainersBitVector : public base::BuiltinsBase {
 public:
-    static JSTaggedValue BitVectorConstructor(EcmaRuntimeCallInfo* argv);
-    static JSTaggedValue Push(EcmaRuntimeCallInfo* argv);
-    static JSTaggedValue Pop(EcmaRuntimeCallInfo* argv);
-    static JSTaggedValue Has(EcmaRuntimeCallInfo* argv);
-    static JSTaggedValue SetBitsByRange(EcmaRuntimeCallInfo* argv);
-    static JSTaggedValue GetBitsByRange(EcmaRuntimeCallInfo* argv);
-    static JSTaggedValue Resize(EcmaRuntimeCallInfo* argv);
-    static JSTaggedValue GetBitCountByRange(EcmaRuntimeCallInfo* argv);
-    static JSTaggedValue GetIndexOf(EcmaRuntimeCallInfo* argv);
-    static JSTaggedValue GetLastIndexOf(EcmaRuntimeCallInfo* argv);
-    static JSTaggedValue FlipBitByIndex(EcmaRuntimeCallInfo* argv);
-    static JSTaggedValue FlipBitsByRange(EcmaRuntimeCallInfo* argv);
-    static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo* argv);
-    static JSTaggedValue GetSize(EcmaRuntimeCallInfo* argv);
-    static JSTaggedValue SetAllBits(EcmaRuntimeCallInfo* argv);
+  static JSTaggedValue BitVectorConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Push(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Pop(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Has(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue SetBitsByRange(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetBitsByRange(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Resize(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetBitCountByRange(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetIndexOf(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetLastIndexOf(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue FlipBitByIndex(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue FlipBitsByRange(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetSize(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue SetAllBits(EcmaRuntimeCallInfo *argv);
+
 private:
-    static void FreeBitsetVectorPointer([[maybe_unused]] void *env, void *pointer, void *data);
+  static void FreeBitsetVectorPointer([[maybe_unused]] void *env, void *pointer,
+                                      void *data);
 };
 } // namespace panda::ecmascript::containers
 #endif // ECMASCRIPT_CONTAINERS_CONTAINERS_BIT_VECTOR_H

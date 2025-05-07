@@ -15,35 +15,38 @@
 #ifndef NAPI_CAPTURER_PERIOD_POSITION_CALLBACK_H
 #define NAPI_CAPTURER_PERIOD_POSITION_CALLBACK_H
 
-#include <uv.h>
+#include "audio_capturer.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 #include "napi_async_work.h"
-#include "audio_capturer.h"
+#include <uv.h>
 
 namespace OHOS {
 namespace AudioStandard {
-class NapiCapturerPeriodPositionCallback : public CapturerPeriodPositionCallback {
+class NapiCapturerPeriodPositionCallback
+    : public CapturerPeriodPositionCallback {
 public:
-    explicit NapiCapturerPeriodPositionCallback(napi_env env);
-    virtual ~NapiCapturerPeriodPositionCallback();
-    void SaveCallbackReference(const std::string &callbackName, napi_value args);
-    void OnPeriodReached(const int64_t &frameNumber) override;
+  explicit NapiCapturerPeriodPositionCallback(napi_env env);
+  virtual ~NapiCapturerPeriodPositionCallback();
+  void SaveCallbackReference(const std::string &callbackName, napi_value args);
+  void OnPeriodReached(const int64_t &frameNumber) override;
 
 private:
-    struct CapturerPeriodPositionJsCallback {
-        std::shared_ptr<AutoRef> callback = nullptr;
-        std::string callbackName = "unknown";
-        int64_t position = 0;
-    };
+  struct CapturerPeriodPositionJsCallback {
+    std::shared_ptr<AutoRef> callback = nullptr;
+    std::string callbackName = "unknown";
+    int64_t position = 0;
+  };
 
-    static void WorkCapturerPeriodPositionCallbackDone(uv_work_t *work, int status);
-    void OnJsCapturerPeriodPositionCallback(std::unique_ptr<CapturerPeriodPositionJsCallback> &jsCb);
+  static void WorkCapturerPeriodPositionCallbackDone(uv_work_t *work,
+                                                     int status);
+  void OnJsCapturerPeriodPositionCallback(
+      std::unique_ptr<CapturerPeriodPositionJsCallback> &jsCb);
 
-    std::mutex mutex_;
-    napi_env env_ = nullptr;
-    std::shared_ptr<AutoRef> capturerPeriodPositionCallback_ = nullptr;
+  std::mutex mutex_;
+  napi_env env_ = nullptr;
+  std::shared_ptr<AutoRef> capturerPeriodPositionCallback_ = nullptr;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif /* NAPI_CAPTURER_PERIOD_POSITION_CALLBACK_H */

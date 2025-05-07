@@ -15,386 +15,411 @@
 
 #include "sync_able_kvdb_connection.h"
 
-#include "log_print.h"
-#include "db_errno.h"
 #include "db_constant.h"
+#include "db_errno.h"
 #include "kvdb_pragma.h"
+#include "log_print.h"
 #include "performance_analysis.h"
 #include "runtime_context.h"
 #include "sync_able_kvdb.h"
 
 namespace DistributedDB {
 SyncAbleKvDBConnection::SyncAbleKvDBConnection(SyncAbleKvDB *kvDB)
-    : GenericKvDBConnection(kvDB),
-      remotePushFinishedListener_(nullptr)
-{
-    OnKill([this]() {
-        auto *db = GetDB<SyncAbleKvDB>();
-        if (db == nullptr) {
-            return;
-        }
-        // Drop the lock before we call RemoveSyncOperation().
-        UnlockObj();
-        db->StopSync(GetConnectionId());
-        LockObj();
-    });
+    : GenericKvDBConnection(kvDB), remotePushFinishedListener_(nullptr) {
+  OnKill([this]() {
+    auto *db = GetDB<SyncAbleKvDB>();
+    if (db == nullptr) {
+      return;
+    }
+    // Drop the lock before we call RemoveSyncOperation().
+    UnlockObj();
+    db->StopSync(GetConnectionId());
+    LockObj();
+  });
 }
 
-SyncAbleKvDBConnection::~SyncAbleKvDBConnection()
-{
-    if (remotePushFinishedListener_ != nullptr) {
-        remotePushFinishedListener_->Drop(true);
-    }
-    remotePushFinishedListener_ = nullptr;
+SyncAbleKvDBConnection::~SyncAbleKvDBConnection() {
+  if (remotePushFinishedListener_ != nullptr) {
+    remotePushFinishedListener_->Drop(true);
+  }
+  remotePushFinishedListener_ = nullptr;
 }
 
-void SyncAbleKvDBConnection::InitPragmaFunc()
-{
-    if (!pragmaFunc_.empty()) {
-        return;
-    }
-    pragmaFunc_ = {
-        {PRAGMA_SYNC_DEVICES, [this](void *parameter, int &errCode) {
-            errCode = PragmaSyncAction(static_cast<PragmaSync *>(parameter)); }},
-        {PRAGMA_AUTO_SYNC, [this](void *parameter, int &errCode) {
-            errCode = EnableAutoSync(*(static_cast<bool *>(parameter))); }},
-        {PRAGMA_PERFORMANCE_ANALYSIS_GET_REPORT, [](void *parameter, int &errCode) {
-            *(static_cast<std::string *>(parameter)) = PerformanceAnalysis::GetInstance()->GetStatistics(); }},
-        {PRAGMA_PERFORMANCE_ANALYSIS_OPEN, [](void *parameter, int &errCode) {
-            PerformanceAnalysis::GetInstance()->OpenPerformanceAnalysis(); }},
-        {PRAGMA_PERFORMANCE_ANALYSIS_CLOSE, [](void *parameter, int &errCode) {
-            PerformanceAnalysis::GetInstance()->ClosePerformanceAnalysis(); }},
-        {PRAGMA_PERFORMANCE_ANALYSIS_SET_REPORTFILENAME,  [](void *parameter, int &errCode) {
-            PerformanceAnalysis::GetInstance()->SetFileName(*(static_cast<std::string *>(parameter))); }},
-        {PRAGMA_GET_QUEUED_SYNC_SIZE, [this](void *parameter, int &errCode) {
-            errCode = GetQueuedSyncSize(static_cast<int *>(parameter)); }},
-        {PRAGMA_SET_QUEUED_SYNC_LIMIT, [this](void *parameter, int &errCode) {
-            errCode = SetQueuedSyncLimit(static_cast<int *>(parameter)); }},
-        {PRAGMA_GET_QUEUED_SYNC_LIMIT, [this](void *parameter, int &errCode) {
-            errCode = GetQueuedSyncLimit(static_cast<int *>(parameter)); }},
-        {PRAGMA_SET_WIPE_POLICY, [this](void *parameter, int &errCode) {
-            errCode = SetStaleDataWipePolicy(static_cast<WipePolicy *>(parameter)); }},
-        {PRAGMA_REMOTE_PUSH_FINISHED_NOTIFY, [this](void *parameter, int &errCode) {
-            errCode = SetRemotePushFinishedNotify(static_cast<PragmaRemotePushNotify *>(parameter)); }},
-        {PRAGMA_SET_SYNC_RETRY, [this](void *parameter, int &errCode) {
-            errCode = SetSyncRetry(*(static_cast<bool *>(parameter))); }},
-        {PRAGMA_ADD_EQUAL_IDENTIFIER, [this](void *parameter, int &errCode) {
-            errCode = SetEqualIdentifier(static_cast<PragmaSetEqualIdentifier *>(parameter)); }},
-        {PRAGMA_INTERCEPT_SYNC_DATA, [this](void *parameter, int &errCode) {
-            errCode = SetPushDataInterceptor(*static_cast<PushDataInterceptor *>(parameter)); }},
-        {PRAGMA_SUBSCRIBE_QUERY, [this](void *parameter, int &errCode) {
-            errCode = PragmaSyncAction(static_cast<PragmaSync *>(parameter)); }},
-    };
+void SyncAbleKvDBConnection::InitPragmaFunc() {
+  if (!pragmaFunc_.empty()) {
+    return;
+  }
+  pragmaFunc_ = {
+      {PRAGMA_SYNC_DEVICES,
+       [this](void *parameter, int &errCode) {
+         errCode = PragmaSyncAction(static_cast<PragmaSync *>(parameter));
+       }},
+      {PRAGMA_AUTO_SYNC,
+       [this](void *parameter, int &errCode) {
+         errCode = EnableAutoSync(*(static_cast<bool *>(parameter)));
+       }},
+      {PRAGMA_PERFORMANCE_ANALYSIS_GET_REPORT,
+       [](void *parameter, int &errCode) {
+         *(static_cast<std::string *>(parameter)) =
+             PerformanceAnalysis::GetInstance()->GetStatistics();
+       }},
+      {PRAGMA_PERFORMANCE_ANALYSIS_OPEN,
+       [](void *parameter, int &errCode) {
+         PerformanceAnalysis::GetInstance()->OpenPerformanceAnalysis();
+       }},
+      {PRAGMA_PERFORMANCE_ANALYSIS_CLOSE,
+       [](void *parameter, int &errCode) {
+         PerformanceAnalysis::GetInstance()->ClosePerformanceAnalysis();
+       }},
+      {PRAGMA_PERFORMANCE_ANALYSIS_SET_REPORTFILENAME,
+       [](void *parameter, int &errCode) {
+         PerformanceAnalysis::GetInstance()->SetFileName(
+             *(static_cast<std::string *>(parameter)));
+       }},
+      {PRAGMA_GET_QUEUED_SYNC_SIZE,
+       [this](void *parameter, int &errCode) {
+         errCode = GetQueuedSyncSize(static_cast<int *>(parameter));
+       }},
+      {PRAGMA_SET_QUEUED_SYNC_LIMIT,
+       [this](void *parameter, int &errCode) {
+         errCode = SetQueuedSyncLimit(static_cast<int *>(parameter));
+       }},
+      {PRAGMA_GET_QUEUED_SYNC_LIMIT,
+       [this](void *parameter, int &errCode) {
+         errCode = GetQueuedSyncLimit(static_cast<int *>(parameter));
+       }},
+      {PRAGMA_SET_WIPE_POLICY,
+       [this](void *parameter, int &errCode) {
+         errCode = SetStaleDataWipePolicy(static_cast<WipePolicy *>(parameter));
+       }},
+      {PRAGMA_REMOTE_PUSH_FINISHED_NOTIFY,
+       [this](void *parameter, int &errCode) {
+         errCode = SetRemotePushFinishedNotify(
+             static_cast<PragmaRemotePushNotify *>(parameter));
+       }},
+      {PRAGMA_SET_SYNC_RETRY,
+       [this](void *parameter, int &errCode) {
+         errCode = SetSyncRetry(*(static_cast<bool *>(parameter)));
+       }},
+      {PRAGMA_ADD_EQUAL_IDENTIFIER,
+       [this](void *parameter, int &errCode) {
+         errCode = SetEqualIdentifier(
+             static_cast<PragmaSetEqualIdentifier *>(parameter));
+       }},
+      {PRAGMA_INTERCEPT_SYNC_DATA,
+       [this](void *parameter, int &errCode) {
+         errCode = SetPushDataInterceptor(
+             *static_cast<PushDataInterceptor *>(parameter));
+       }},
+      {PRAGMA_SUBSCRIBE_QUERY,
+       [this](void *parameter, int &errCode) {
+         errCode = PragmaSyncAction(static_cast<PragmaSync *>(parameter));
+       }},
+  };
 }
 
-int SyncAbleKvDBConnection::Pragma(int cmd, void *parameter)
-{
-    int errCode = PragmaParamCheck(cmd, parameter);
-    if (errCode != E_OK) {
-        return -E_INVALID_ARGS;
-    }
+int SyncAbleKvDBConnection::Pragma(int cmd, void *parameter) {
+  int errCode = PragmaParamCheck(cmd, parameter);
+  if (errCode != E_OK) {
+    return -E_INVALID_ARGS;
+  }
 
-    InitPragmaFunc();
-    auto iter = pragmaFunc_.find(cmd);
-    if (iter != pragmaFunc_.end()) {
-        iter->second(parameter, errCode);
-        return errCode;
-    }
-
-    // Call Pragma() of super class.
-    return GenericKvDBConnection::Pragma(cmd, parameter);
-}
-
-int SyncAbleKvDBConnection::PragmaParamCheck(int cmd, const void *parameter)
-{
-    switch (cmd) {
-        case PRAGMA_AUTO_SYNC:
-        case PRAGMA_PERFORMANCE_ANALYSIS_GET_REPORT:
-        case PRAGMA_PERFORMANCE_ANALYSIS_SET_REPORTFILENAME:
-            if (parameter == nullptr) {
-                return -E_INVALID_ARGS;
-            }
-            return E_OK;
-        default:
-            return E_OK;
-    }
-}
-
-int SyncAbleKvDBConnection::PragmaSyncAction(const PragmaSync *syncParameter)
-{
-    if (syncParameter == nullptr) {
-        return -E_INVALID_ARGS;
-    }
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
-    }
-
-    if (isExclusive_.load()) {
-        return -E_BUSY;
-    }
-    {
-        AutoLock lockGuard(this);
-        if (IsKilled()) {
-            // If this happens, users are using a closed connection.
-            LOGE("Pragma sync on a closed connection.");
-            return -E_STALE;
-        }
-        IncObjRef(this);
-    }
-
-    ISyncer::SyncParma syncParam;
-    syncParam.devices = syncParameter->devices_;
-    syncParam.mode = syncParameter->mode_;
-    syncParam.wait = syncParameter->wait_;
-    syncParam.isQuerySync = syncParameter->isQuerySync_;
-    syncParam.syncQuery = syncParameter->query_;
-    syncParam.onFinalize =  [this]() { DecObjRef(this); };
-    syncParam.onComplete = std::bind(&SyncAbleKvDBConnection::OnSyncComplete, this, std::placeholders::_1,
-        syncParameter->onComplete_, syncParameter->wait_);
-    int errCode = kvDB->Sync(syncParam, GetConnectionId());
-    if (errCode != E_OK) {
-        DecObjRef(this);
-    }
+  InitPragmaFunc();
+  auto iter = pragmaFunc_.find(cmd);
+  if (iter != pragmaFunc_.end()) {
+    iter->second(parameter, errCode);
     return errCode;
+  }
+
+  // Call Pragma() of super class.
+  return GenericKvDBConnection::Pragma(cmd, parameter);
 }
 
-int SyncAbleKvDBConnection::EnableAutoSync(bool enable)
-{
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
+int SyncAbleKvDBConnection::PragmaParamCheck(int cmd, const void *parameter) {
+  switch (cmd) {
+  case PRAGMA_AUTO_SYNC:
+  case PRAGMA_PERFORMANCE_ANALYSIS_GET_REPORT:
+  case PRAGMA_PERFORMANCE_ANALYSIS_SET_REPORTFILENAME:
+    if (parameter == nullptr) {
+      return -E_INVALID_ARGS;
     }
-    kvDB->EnableAutoSync(enable);
     return E_OK;
+  default:
+    return E_OK;
+  }
 }
 
-void SyncAbleKvDBConnection::OnSyncComplete(const std::map<std::string, int> &statuses,
-    const std::function<void(const std::map<std::string, int> &devicesMap)> &onComplete, bool wait)
-{
+int SyncAbleKvDBConnection::PragmaSyncAction(const PragmaSync *syncParameter) {
+  if (syncParameter == nullptr) {
+    return -E_INVALID_ARGS;
+  }
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+
+  if (isExclusive_.load()) {
+    return -E_BUSY;
+  }
+  {
     AutoLock lockGuard(this);
-    if (!IsKilled() && onComplete) {
-        // Drop the lock before invoking the callback.
-        // Do pragma-sync again in the prev sync callback is supported.
-        UnlockObj();
-        // The connection may be closed after UnlockObj().
-        // RACE: 'KillObj()' against 'onComplete()'.
-        if (!IsKilled()) {
-            onComplete(statuses);
-        }
-        LockObj();
+    if (IsKilled()) {
+      // If this happens, users are using a closed connection.
+      LOGE("Pragma sync on a closed connection.");
+      return -E_STALE;
     }
+    IncObjRef(this);
+  }
+
+  ISyncer::SyncParma syncParam;
+  syncParam.devices = syncParameter->devices_;
+  syncParam.mode = syncParameter->mode_;
+  syncParam.wait = syncParameter->wait_;
+  syncParam.isQuerySync = syncParameter->isQuerySync_;
+  syncParam.syncQuery = syncParameter->query_;
+  syncParam.onFinalize = [this]() { DecObjRef(this); };
+  syncParam.onComplete = std::bind(
+      &SyncAbleKvDBConnection::OnSyncComplete, this, std::placeholders::_1,
+      syncParameter->onComplete_, syncParameter->wait_);
+  int errCode = kvDB->Sync(syncParam, GetConnectionId());
+  if (errCode != E_OK) {
+    DecObjRef(this);
+  }
+  return errCode;
 }
 
-int SyncAbleKvDBConnection::GetQueuedSyncSize(int *queuedSyncSize) const
-{
-    if (queuedSyncSize == nullptr) {
-        return -E_INVALID_ARGS;
-    }
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
-    }
-    return kvDB->GetQueuedSyncSize(queuedSyncSize);
+int SyncAbleKvDBConnection::EnableAutoSync(bool enable) {
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+  kvDB->EnableAutoSync(enable);
+  return E_OK;
 }
 
-int SyncAbleKvDBConnection::SetQueuedSyncLimit(const int *queuedSyncLimit)
-{
-    if (queuedSyncLimit == nullptr) {
-        return -E_INVALID_ARGS;
+void SyncAbleKvDBConnection::OnSyncComplete(
+    const std::map<std::string, int> &statuses,
+    const std::function<void(const std::map<std::string, int> &devicesMap)>
+        &onComplete,
+    bool wait) {
+  AutoLock lockGuard(this);
+  if (!IsKilled() && onComplete) {
+    // Drop the lock before invoking the callback.
+    // Do pragma-sync again in the prev sync callback is supported.
+    UnlockObj();
+    // The connection may be closed after UnlockObj().
+    // RACE: 'KillObj()' against 'onComplete()'.
+    if (!IsKilled()) {
+      onComplete(statuses);
     }
-    if ((*queuedSyncLimit > DBConstant::QUEUED_SYNC_LIMIT_MAX) ||
-        (*queuedSyncLimit < DBConstant::QUEUED_SYNC_LIMIT_MIN)) {
-        return -E_INVALID_ARGS;
-    }
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
-    }
-    return kvDB->SetQueuedSyncLimit(queuedSyncLimit);
+    LockObj();
+  }
 }
 
-int SyncAbleKvDBConnection::GetQueuedSyncLimit(int *queuedSyncLimit) const
-{
-    if (queuedSyncLimit == nullptr) {
-        return -E_INVALID_ARGS;
-    }
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
-    }
-    return kvDB->GetQueuedSyncLimit(queuedSyncLimit);
+int SyncAbleKvDBConnection::GetQueuedSyncSize(int *queuedSyncSize) const {
+  if (queuedSyncSize == nullptr) {
+    return -E_INVALID_ARGS;
+  }
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+  return kvDB->GetQueuedSyncSize(queuedSyncSize);
 }
 
-int SyncAbleKvDBConnection::DisableManualSync(void)
-{
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
-    }
-    return kvDB->DisableManualSync();
+int SyncAbleKvDBConnection::SetQueuedSyncLimit(const int *queuedSyncLimit) {
+  if (queuedSyncLimit == nullptr) {
+    return -E_INVALID_ARGS;
+  }
+  if ((*queuedSyncLimit > DBConstant::QUEUED_SYNC_LIMIT_MAX) ||
+      (*queuedSyncLimit < DBConstant::QUEUED_SYNC_LIMIT_MIN)) {
+    return -E_INVALID_ARGS;
+  }
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+  return kvDB->SetQueuedSyncLimit(queuedSyncLimit);
 }
 
-int SyncAbleKvDBConnection::EnableManualSync(void)
-{
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
-    }
-    return kvDB->EnableManualSync();
+int SyncAbleKvDBConnection::GetQueuedSyncLimit(int *queuedSyncLimit) const {
+  if (queuedSyncLimit == nullptr) {
+    return -E_INVALID_ARGS;
+  }
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+  return kvDB->GetQueuedSyncLimit(queuedSyncLimit);
 }
 
-int SyncAbleKvDBConnection::SetStaleDataWipePolicy(const WipePolicy *policy)
-{
-    if (policy == nullptr) {
-        return -E_INVALID_ARGS;
-    }
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
-    }
-    return kvDB->SetStaleDataWipePolicy(*policy);
+int SyncAbleKvDBConnection::DisableManualSync(void) {
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+  return kvDB->DisableManualSync();
 }
 
-int SyncAbleKvDBConnection::SetRemotePushFinishedNotify(PragmaRemotePushNotify *notifyParma)
-{
-    if (notifyParma == nullptr) {
-        return -E_INVALID_ARGS;
-    }
-
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
-    }
-
-    int errCode = E_OK;
-    NotificationChain::Listener *tmpListener = nullptr;
-    if (notifyParma->notifier_ != nullptr) {
-        tmpListener = kvDB->AddRemotePushFinishedNotify(notifyParma->notifier_, errCode);
-        if (tmpListener == nullptr) {
-            return errCode;
-        }
-    }
-
-    std::lock_guard<std::mutex> lock(remotePushFinishedListenerLock_);
-    // Drop old listener and set the new listener
-    if (remotePushFinishedListener_ != nullptr) {
-        errCode = remotePushFinishedListener_->Drop();
-        if (errCode != E_OK) {
-            LOGE("[SyncAbleConnection] Drop Remote push finished listener failed %d", errCode);
-            if (tmpListener != nullptr) {
-                tmpListener->Drop();
-            }
-            return errCode;
-        }
-    }
-    remotePushFinishedListener_ = tmpListener;
-    return errCode;
+int SyncAbleKvDBConnection::EnableManualSync(void) {
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+  return kvDB->EnableManualSync();
 }
 
-int SyncAbleKvDBConnection::SetSyncRetry(bool isRetry)
-{
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
-    }
-    return kvDB->SetSyncRetry(isRetry);
+int SyncAbleKvDBConnection::SetStaleDataWipePolicy(const WipePolicy *policy) {
+  if (policy == nullptr) {
+    return -E_INVALID_ARGS;
+  }
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+  return kvDB->SetStaleDataWipePolicy(*policy);
 }
 
-int SyncAbleKvDBConnection::SetEqualIdentifier(const PragmaSetEqualIdentifier *param)
-{
-    if (param == nullptr) {
-        return -E_INVALID_ARGS;
-    }
+int SyncAbleKvDBConnection::SetRemotePushFinishedNotify(
+    PragmaRemotePushNotify *notifyParma) {
+  if (notifyParma == nullptr) {
+    return -E_INVALID_ARGS;
+  }
 
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+
+  int errCode = E_OK;
+  NotificationChain::Listener *tmpListener = nullptr;
+  if (notifyParma->notifier_ != nullptr) {
+    tmpListener =
+        kvDB->AddRemotePushFinishedNotify(notifyParma->notifier_, errCode);
+    if (tmpListener == nullptr) {
+      return errCode;
     }
-    return kvDB->SetEqualIdentifier(param->identifier_, param->targets_);
+  }
+
+  std::lock_guard<std::mutex> lock(remotePushFinishedListenerLock_);
+  // Drop old listener and set the new listener
+  if (remotePushFinishedListener_ != nullptr) {
+    errCode = remotePushFinishedListener_->Drop();
+    if (errCode != E_OK) {
+      LOGE("[SyncAbleConnection] Drop Remote push finished listener failed %d",
+           errCode);
+      if (tmpListener != nullptr) {
+        tmpListener->Drop();
+      }
+      return errCode;
+    }
+  }
+  remotePushFinishedListener_ = tmpListener;
+  return errCode;
 }
 
-int SyncAbleKvDBConnection::SetPushDataInterceptor(const PushDataInterceptor &interceptor)
-{
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
-    }
-    kvDB->SetSendDataInterceptor(interceptor);
-    return E_OK;
+int SyncAbleKvDBConnection::SetSyncRetry(bool isRetry) {
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+  return kvDB->SetSyncRetry(isRetry);
 }
 
-int SyncAbleKvDBConnection::GetSyncDataSize(const std::string &device, size_t &size) const
-{
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
-    }
-    return kvDB->GetSyncDataSize(device, size);
+int SyncAbleKvDBConnection::SetEqualIdentifier(
+    const PragmaSetEqualIdentifier *param) {
+  if (param == nullptr) {
+    return -E_INVALID_ARGS;
+  }
+
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+  return kvDB->SetEqualIdentifier(param->identifier_, param->targets_);
 }
 
-int SyncAbleKvDBConnection::GetWatermarkInfo(const std::string &device, WatermarkInfo &info)
-{
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
-    }
-    return kvDB->GetWatermarkInfo(device, info);
+int SyncAbleKvDBConnection::SetPushDataInterceptor(
+    const PushDataInterceptor &interceptor) {
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+  kvDB->SetSendDataInterceptor(interceptor);
+  return E_OK;
 }
 
-int SyncAbleKvDBConnection::Sync(const CloudSyncOption &option, const SyncProcessCallback &onProcess)
-{
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
-    }
-
-    int securityLabel = INVALID_SEC_LABEL;
-    int securityFlag = INVALID_SEC_FLAG;
-    GetSecurityOption(securityLabel, securityFlag);
-    if (securityLabel == S4) {
-        LOGE("The current data does not support synchronization.");
-        return -E_SECURITY_OPTION_CHECK_ERROR;
-    }
-    return kvDB->Sync(option, onProcess);
+int SyncAbleKvDBConnection::GetSyncDataSize(const std::string &device,
+                                            size_t &size) const {
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+  return kvDB->GetSyncDataSize(device, size);
 }
 
-int SyncAbleKvDBConnection::SetCloudDB(const std::map<std::string, std::shared_ptr<ICloudDb>> &cloudDBs)
-{
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
-    }
-    return kvDB->SetCloudDB(cloudDBs);
+int SyncAbleKvDBConnection::GetWatermarkInfo(const std::string &device,
+                                             WatermarkInfo &info) {
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+  return kvDB->GetWatermarkInfo(device, info);
 }
 
-int32_t SyncAbleKvDBConnection::GetTaskCount()
-{
-    SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        LOGW("[SyncAbleKvDBConnection] Get task count with null db");
-        return 0;
-    }
-    return kvDB->GetTaskCount();
+int SyncAbleKvDBConnection::Sync(const CloudSyncOption &option,
+                                 const SyncProcessCallback &onProcess) {
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+
+  int securityLabel = INVALID_SEC_LABEL;
+  int securityFlag = INVALID_SEC_FLAG;
+  GetSecurityOption(securityLabel, securityFlag);
+  if (securityLabel == S4) {
+    LOGE("The current data does not support synchronization.");
+    return -E_SECURITY_OPTION_CHECK_ERROR;
+  }
+  return kvDB->Sync(option, onProcess);
 }
 
-void SyncAbleKvDBConnection::SetGenCloudVersionCallback(const GenerateCloudVersionCallback &callback)
-{
-    auto *kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        LOGW("[SyncAbleKvDBConnection] Set generate cloud version callback with null db");
-        return;
-    }
-    kvDB->SetGenCloudVersionCallback(callback);
+int SyncAbleKvDBConnection::SetCloudDB(
+    const std::map<std::string, std::shared_ptr<ICloudDb>> &cloudDBs) {
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+  return kvDB->SetCloudDB(cloudDBs);
 }
 
-int SyncAbleKvDBConnection::SetReceiveDataInterceptor(const DataInterceptor &interceptor)
-{
-    auto kvDB = GetDB<SyncAbleKvDB>();
-    if (kvDB == nullptr) {
-        return -E_INVALID_CONNECTION;
-    }
-    kvDB->SetReceiveDataInterceptor(interceptor);
-    return E_OK;
+int32_t SyncAbleKvDBConnection::GetTaskCount() {
+  SyncAbleKvDB *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    LOGW("[SyncAbleKvDBConnection] Get task count with null db");
+    return 0;
+  }
+  return kvDB->GetTaskCount();
 }
+
+void SyncAbleKvDBConnection::SetGenCloudVersionCallback(
+    const GenerateCloudVersionCallback &callback) {
+  auto *kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    LOGW("[SyncAbleKvDBConnection] Set generate cloud version callback with "
+         "null db");
+    return;
+  }
+  kvDB->SetGenCloudVersionCallback(callback);
 }
+
+int SyncAbleKvDBConnection::SetReceiveDataInterceptor(
+    const DataInterceptor &interceptor) {
+  auto kvDB = GetDB<SyncAbleKvDB>();
+  if (kvDB == nullptr) {
+    return -E_INVALID_CONNECTION;
+  }
+  kvDB->SetReceiveDataInterceptor(interceptor);
+  return E_OK;
+}
+} // namespace DistributedDB

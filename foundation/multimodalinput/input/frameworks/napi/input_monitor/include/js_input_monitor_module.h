@@ -22,7 +22,6 @@
 #include "napi/native_node_api.h"
 
 namespace OHOS {
-namespace MMI {
-} // namespace MMI
+namespace MMI {} // namespace MMI
 } // namespace OHOS
 #endif // JS_INPUT_MONITOR_MODULE_H

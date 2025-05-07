@@ -26,49 +26,48 @@ namespace PostProcessing {
 using DynamicColorSpaceConverterHandle = void;
 
 // function pointer types
-using DynamicIsColorSpaceConversionSupportedFunc = int32_t(*)(const void*, const void*);
-using DynamicCreateFunc = DynamicColorSpaceConverterHandle*(*)();
-using DynamicDestroyFunc = void(*)(DynamicColorSpaceConverterHandle*);
-using DynamicSetCallbackFunc = int32_t(*)(DynamicColorSpaceConverterHandle*, void*, void*);
-using DynamicSetOutputSurfaceFunc = int32_t(*)(DynamicColorSpaceConverterHandle*, void*);
-using DynamicCreateInputSurfaceFunc = int32_t(*)(DynamicColorSpaceConverterHandle*, void*);
-using DynamicSetParameterFunc = int32_t(*)(DynamicColorSpaceConverterHandle*, void*);
-using DynamicGetParameterFunc = int32_t(*)(DynamicColorSpaceConverterHandle*, void*);
-using DynamicConfigureFunc = int32_t(*)(DynamicColorSpaceConverterHandle*, void*);
-using DynamicPrepareFunc = int32_t(*)(DynamicColorSpaceConverterHandle*);
-using DynamicStartFunc = int32_t(*)(DynamicColorSpaceConverterHandle*);
-using DynamicStopFunc = int32_t(*)(DynamicColorSpaceConverterHandle*);
-using DynamicFlushFunc = int32_t(*)(DynamicColorSpaceConverterHandle*);
-using DynamicResetFunc = int32_t(*)(DynamicColorSpaceConverterHandle*);
-using DynamicReleaseFunc = int32_t(*)(DynamicColorSpaceConverterHandle*);
-using DynamicReleaseOutputBufferFunc = int32_t(*)(DynamicColorSpaceConverterHandle*, uint32_t, bool);
-using DynamicGetOutputFormatFunc = int32_t(*)(DynamicColorSpaceConverterHandle*, void*);
-using DynamicOnProducerBufferReleasedFunc = int32_t(*)(DynamicColorSpaceConverterHandle*);
+using DynamicIsColorSpaceConversionSupportedFunc = int32_t (*)(const void *,
+                                                               const void *);
+using DynamicCreateFunc = DynamicColorSpaceConverterHandle *(*)();
+using DynamicDestroyFunc = void (*)(DynamicColorSpaceConverterHandle *);
+using DynamicSetCallbackFunc = int32_t (*)(DynamicColorSpaceConverterHandle *,
+                                           void *, void *);
+using DynamicSetOutputSurfaceFunc =
+    int32_t (*)(DynamicColorSpaceConverterHandle *, void *);
+using DynamicCreateInputSurfaceFunc =
+    int32_t (*)(DynamicColorSpaceConverterHandle *, void *);
+using DynamicSetParameterFunc = int32_t (*)(DynamicColorSpaceConverterHandle *,
+                                            void *);
+using DynamicGetParameterFunc = int32_t (*)(DynamicColorSpaceConverterHandle *,
+                                            void *);
+using DynamicConfigureFunc = int32_t (*)(DynamicColorSpaceConverterHandle *,
+                                         void *);
+using DynamicPrepareFunc = int32_t (*)(DynamicColorSpaceConverterHandle *);
+using DynamicStartFunc = int32_t (*)(DynamicColorSpaceConverterHandle *);
+using DynamicStopFunc = int32_t (*)(DynamicColorSpaceConverterHandle *);
+using DynamicFlushFunc = int32_t (*)(DynamicColorSpaceConverterHandle *);
+using DynamicResetFunc = int32_t (*)(DynamicColorSpaceConverterHandle *);
+using DynamicReleaseFunc = int32_t (*)(DynamicColorSpaceConverterHandle *);
+using DynamicReleaseOutputBufferFunc =
+    int32_t (*)(DynamicColorSpaceConverterHandle *, uint32_t, bool);
+using DynamicGetOutputFormatFunc =
+    int32_t (*)(DynamicColorSpaceConverterHandle *, void *);
+using DynamicOnProducerBufferReleasedFunc =
+    int32_t (*)(DynamicColorSpaceConverterHandle *);
 
 // function pointer types array
-using DynamicInterfaceFuncTypes = TypeArray<
-    DynamicIsColorSpaceConversionSupportedFunc,
-    DynamicCreateFunc,
-    DynamicDestroyFunc,
-    DynamicSetCallbackFunc,
-    DynamicSetOutputSurfaceFunc,
-    DynamicCreateInputSurfaceFunc,
-    DynamicSetParameterFunc,
-    DynamicGetParameterFunc,
-    DynamicConfigureFunc,
-    DynamicPrepareFunc,
-    DynamicStartFunc,
-    DynamicStopFunc,
-    DynamicFlushFunc,
-    DynamicResetFunc,
-    DynamicReleaseFunc,
-    DynamicReleaseOutputBufferFunc,
-    DynamicGetOutputFormatFunc,
-    DynamicOnProducerBufferReleasedFunc
->;
+using DynamicInterfaceFuncTypes =
+    TypeArray<DynamicIsColorSpaceConversionSupportedFunc, DynamicCreateFunc,
+              DynamicDestroyFunc, DynamicSetCallbackFunc,
+              DynamicSetOutputSurfaceFunc, DynamicCreateInputSurfaceFunc,
+              DynamicSetParameterFunc, DynamicGetParameterFunc,
+              DynamicConfigureFunc, DynamicPrepareFunc, DynamicStartFunc,
+              DynamicStopFunc, DynamicFlushFunc, DynamicResetFunc,
+              DynamicReleaseFunc, DynamicReleaseOutputBufferFunc,
+              DynamicGetOutputFormatFunc, DynamicOnProducerBufferReleasedFunc>;
 
 // function symbols
-constexpr const char* DYNAMIC_INTERFACE_SYMBOLS[]{
+constexpr const char *DYNAMIC_INTERFACE_SYMBOLS[]{
     "ColorSpaceConvertVideoIsColorSpaceConversionSupported",
     "ColorSpaceConvertVideoCreate",
     "ColorSpaceConvertVideoDestroy",
@@ -91,39 +90,41 @@ constexpr const char* DYNAMIC_INTERFACE_SYMBOLS[]{
 
 // function name enumeration
 enum class DynamicInterfaceName : size_t {
-    IS_COLORSPACE_CONVERSION_SUPPORTED,
-    CREATE,
-    DESTROY,
-    SET_CALLBACK,
-    SET_OUTPUT_SURFACE,
-    CREATE_INPUT_SURFACE,
-    SET_PARAMETER,
-    GET_PARAMETER,
-    CONFIGURE,
-    PREPARE,
-    START,
-    STOP,
-    FLUSH,
-    RESET,
-    RELEASE,
-    RELEASE_OUPUT_BUFFER,
-    GET_OUTPUT_FORMAT,
-    ON_PRODUCER_BUFFER_RELEASED,
+  IS_COLORSPACE_CONVERSION_SUPPORTED,
+  CREATE,
+  DESTROY,
+  SET_CALLBACK,
+  SET_OUTPUT_SURFACE,
+  CREATE_INPUT_SURFACE,
+  SET_PARAMETER,
+  GET_PARAMETER,
+  CONFIGURE,
+  PREPARE,
+  START,
+  STOP,
+  FLUSH,
+  RESET,
+  RELEASE,
+  RELEASE_OUPUT_BUFFER,
+  GET_OUTPUT_FORMAT,
+  ON_PRODUCER_BUFFER_RELEASED,
 };
 
 // dynamic interface helper types
-template<DynamicInterfaceName E>
+template <DynamicInterfaceName E>
 using DynamicInterfaceIndex = EnumerationValue<DynamicInterfaceName, E>;
 
-template<DynamicInterfaceName E>
-using DynamicInterfaceIndexType = typename DynamicInterfaceIndex<E>::UnderlyingType;
+template <DynamicInterfaceName E>
+using DynamicInterfaceIndexType =
+    typename DynamicInterfaceIndex<E>::UnderlyingType;
 
-template<DynamicInterfaceName E>
-constexpr DynamicInterfaceIndexType<E> DynamicInterfaceIndexValue = DynamicInterfaceIndex<E>::value;
+template <DynamicInterfaceName E>
+constexpr DynamicInterfaceIndexType<E> DynamicInterfaceIndexValue =
+    DynamicInterfaceIndex<E>::value;
 
-template<DynamicInterfaceName E, typename... Args>
-using DynamicInterfaceReturnType =
-    std::invoke_result_t<DynamicInterfaceFuncTypes::Get<DynamicInterfaceIndexValue<E>>, Args...>;
+template <DynamicInterfaceName E, typename... Args>
+using DynamicInterfaceReturnType = std::invoke_result_t<
+    DynamicInterfaceFuncTypes::Get<DynamicInterfaceIndexValue<E>>, Args...>;
 
 constexpr size_t DYNAMIC_INTERFACE_NUM{DynamicInterfaceFuncTypes::size};
 

@@ -15,9 +15,9 @@
 
 #include "audiogetcontent_fuzzer.h"
 
+#include <array>
 #include <cstring>
 #include <securec.h>
-#include <array>
 
 #include "audio_renderer_adapter_impl.h"
 

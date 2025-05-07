@@ -14,14 +14,14 @@
  */
 #ifndef MAPLEBE_INCLUDE_X64_TARGET_MACHINE_H
 #define MAPLEBE_INCLUDE_X64_TARGET_MACHINE_H
-#include "target_registry.h"
 #include "target_machine.h"
+#include "target_registry.h"
 #include <iostream>
 
 namespace maplebe {
 class X64TargetMachine : public TargetMachine {
 public:
-    X64TargetMachine() : TargetMachine(kX8664) {}
+  X64TargetMachine() : TargetMachine(kX8664) {}
 };
-}
-#endif  /* MAPLEBE_INCLUDE_X64_TARGET_MACHINE_H */
+} // namespace maplebe
+#endif /* MAPLEBE_INCLUDE_X64_TARGET_MACHINE_H */

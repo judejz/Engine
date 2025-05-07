@@ -22,8 +22,10 @@
 
 namespace OHOS::NetStack::HttpOverCurl {
 
-using TransferDoneCallback = std::function<void(CURLMsg *curlMessage, void *opaqueData)>;
-using TransferStartedCallback = std::function<void(CURL *easyHandle, void *opaqueData)>;
+using TransferDoneCallback =
+    std::function<void(CURLMsg *curlMessage, void *opaqueData)>;
+using TransferStartedCallback =
+    std::function<void(CURL *easyHandle, void *opaqueData)>;
 
 } // namespace OHOS::NetStack::HttpOverCurl
 

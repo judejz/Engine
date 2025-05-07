@@ -18,6 +18,7 @@
 
 #include <map>
 #include <sstream>
+
 #include "errors.h"
 
 namespace OHOS {
@@ -32,7 +33,7 @@ namespace Notification {
  * +-----+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
  */
 
-constexpr uint32_t EVENT_SUB_MODULE_OFFSET = 8;  // sub-module offset value
+constexpr uint32_t EVENT_SUB_MODULE_OFFSET = 8; // sub-module offset value
 
 // ANS's module const defined.
 enum AnsModule : uint32_t {
@@ -103,47 +104,46 @@ enum ReminderErrorCode : uint32_t {
     ERR_REMINDER_PACKAGE_NOT_EXIST,
 };
 
-static std::map<uint32_t, std::string> reminderErrCodeMsgMap = {
-    { ERR_REMINDER_PERMISSION_DENIED, "BussinessError 201: Permission denied." },
+static std::map<uint32_t, std::string> reminderErrCodeMsgMap = { { ERR_REMINDER_PERMISSION_DENIED,
+                                                                     "BussinessError 201: Permission denied." },
     { ERR_REMINDER_INVALID_PARAM, "BussinessError 401: Parameter error." },
     { ERR_REMINDER_NOTIFICATION_NOT_ENABLE, "BussinessError 1700001: Notification not enable." },
     { ERR_REMINDER_NUMBER_OVERLOAD, "BussinessError 1700002: The number of reminders exceeds the limit." },
     { ERR_REMINDER_NOT_EXIST, "BussinessError 1700003: The reminder not exist." },
-    { ERR_REMINDER_PACKAGE_NOT_EXIST, "BussinessError 1700004: The package name not exist." }
-};
+    { ERR_REMINDER_PACKAGE_NOT_EXIST, "BussinessError 1700004: The package name not exist." } };
 
 // Notification error msg
 static inline std::string MANDATORY_PARAMETER_ARE_LEFT_UNSPECIFIED = "Mandatory parameters are left unspecified.";
-static inline std::string INCORRECT_PARAMETER_TYPES                = "Incorrect parameter types.";
-static inline std::string PARAMETER_VERIFICATION_FAILED            = "Parameter verification failed.";
+static inline std::string INCORRECT_PARAMETER_TYPES = "Incorrect parameter types.";
+static inline std::string PARAMETER_VERIFICATION_FAILED = "Parameter verification failed.";
 
 // Common error code
-const uint32_t ERROR_PERMISSION_DENIED = 201;          // No permission to call the interface.
-const uint32_t ERROR_NOT_SYSTEM_APP    = 202;          // Not system application to call the interface.
-const uint32_t ERROR_PARAM_INVALID     = 401;          // Invalid input parameter.
-const uint32_t ERROR_SYSTEM_CAP_ERROR  = 801;          // The specified SystemCapability names was not found.
+const uint32_t ERROR_PERMISSION_DENIED = 201; // No permission to call the interface.
+const uint32_t ERROR_NOT_SYSTEM_APP = 202;    // Not system application to call the interface.
+const uint32_t ERROR_PARAM_INVALID = 401;     // Invalid input parameter.
+const uint32_t ERROR_SYSTEM_CAP_ERROR = 801;  // The specified SystemCapability names was not found.
 
 // Notification error code
-const int32_t ERROR_INTERNAL_ERROR               = 1600001;    // Internal error.
-const int32_t ERROR_IPC_ERROR                    = 1600002;    // marshalling or unmarshalling error.
-const int32_t ERROR_SERVICE_CONNECT_ERROR        = 1600003;    // Failed to connect service.
-const int32_t ERROR_NOTIFICATION_CLOSED          = 1600004;    // Notification is not enabled.
-const int32_t ERROR_SLOT_CLOSED                  = 1600005;    // Notification slot is not enabled.
-const int32_t ERROR_NOTIFICATION_UNREMOVABLE     = 1600006;    // Notification is not allowed to remove.
-const int32_t ERROR_NOTIFICATION_NOT_EXIST       = 1600007;    // The notification is not exist.
-const int32_t ERROR_USER_NOT_EXIST               = 1600008;    // The user is not exist.
-const int32_t ERROR_OVER_MAX_NUM_PER_SECOND      = 1600009;    // Over max number notifications per second.
-const int32_t ERROR_DISTRIBUTED_OPERATION_FAILED = 1600010;    // Distributed operation failed.
-const int32_t ERROR_READ_TEMPLATE_CONFIG_FAILED  = 1600011;    // Read template config failed.
-const int32_t ERROR_NO_MEMORY                    = 1600012;    // No memory space.
-const int32_t ERROR_DIALOG_IS_POPPING            = 1600013;    // Enable notification dialog is popping.
-const int32_t ERROR_NO_RIGHT                     = 1600014;    // No right.
-const int32_t ERROR_REPEAT_SET                   = 1600015;    // Repeat create or end.
-const int32_t ERROR_EXPIRED_NOTIFICATION         = 1600016;    // Low update version.
-const int32_t ERROR_NO_AGENT_SETTING             = 1600017;    // No corresponding agent relationship configuration.
-const int32_t ERROR_NETWORK_UNREACHABLE          = 2300007;    // Network unreachable.
-const int32_t ERROR_BUNDLE_NOT_FOUND             = 17700001;   // The specified bundle name was not found.
-}  // namespace Notification
-}  // namespace OHOS
+const int32_t ERROR_INTERNAL_ERROR = 1600001;               // Internal error.
+const int32_t ERROR_IPC_ERROR = 1600002;                    // marshalling or unmarshalling error.
+const int32_t ERROR_SERVICE_CONNECT_ERROR = 1600003;        // Failed to connect service.
+const int32_t ERROR_NOTIFICATION_CLOSED = 1600004;          // Notification is not enabled.
+const int32_t ERROR_SLOT_CLOSED = 1600005;                  // Notification slot is not enabled.
+const int32_t ERROR_NOTIFICATION_UNREMOVABLE = 1600006;     // Notification is not allowed to remove.
+const int32_t ERROR_NOTIFICATION_NOT_EXIST = 1600007;       // The notification is not exist.
+const int32_t ERROR_USER_NOT_EXIST = 1600008;               // The user is not exist.
+const int32_t ERROR_OVER_MAX_NUM_PER_SECOND = 1600009;      // Over max number notifications per second.
+const int32_t ERROR_DISTRIBUTED_OPERATION_FAILED = 1600010; // Distributed operation failed.
+const int32_t ERROR_READ_TEMPLATE_CONFIG_FAILED = 1600011;  // Read template config failed.
+const int32_t ERROR_NO_MEMORY = 1600012;                    // No memory space.
+const int32_t ERROR_DIALOG_IS_POPPING = 1600013;            // Enable notification dialog is popping.
+const int32_t ERROR_NO_RIGHT = 1600014;                     // No right.
+const int32_t ERROR_REPEAT_SET = 1600015;                   // Repeat create or end.
+const int32_t ERROR_EXPIRED_NOTIFICATION = 1600016;         // Low update version.
+const int32_t ERROR_NO_AGENT_SETTING = 1600017;             // No corresponding agent relationship configuration.
+const int32_t ERROR_NETWORK_UNREACHABLE = 2300007;          // Network unreachable.
+const int32_t ERROR_BUNDLE_NOT_FOUND = 17700001;            // The specified bundle name was not found.
+} // namespace Notification
+} // namespace OHOS
 
-#endif  // BASE_NOTIFICATION_ANS_STANDARD_INNERKITS_BASE_INCLUDE_ANS_INNER_ERRORS_H
+#endif // BASE_NOTIFICATION_ANS_STANDARD_INNERKITS_BASE_INCLUDE_ANS_INNER_ERRORS_H

@@ -17,12 +17,12 @@
 #include <sys/mman.h>
 #include <unistd.h>
 
-#include "webview_log.h"
 #include "ohos_adapter_helper.h"
+#include "webview_log.h"
 
 #define MAX_FLOWBUF_DATA_SIZE 52428800 /* 50MB */
 #define MAX_ENTRIES 10
-#define HEADER_SIZE (MAX_ENTRIES * 8)  /* 10 * (int position + int length) */
+#define HEADER_SIZE (MAX_ENTRIES * 8) /* 10 * (int position + int length) */
 #define INDEX_SIZE 2
 
 using namespace OHOS::NWeb;
@@ -59,8 +59,8 @@ WebviewJavaScriptResultCallBackImpl::~WebviewJavaScriptResultCallBackImpl()
 }
 
 bool WebviewJavaScriptResultCallBackImpl::FindObjectIdInJsTd(
-    const std::vector<std::function<char*(const char*)>>& cjFuncs,
-    const std::vector<std::string>& methodList, JavaScriptOb::ObjectID& objectId)
+    const std::vector<std::function<char*(const char*)>>& cjFuncs, const std::vector<std::string>& methodList,
+    JavaScriptOb::ObjectID& objectId)
 {
     objectId = static_cast<JavaScriptOb::ObjectID>(JavaScriptOb::JavaScriptObjIdErrorCode::WEBVIEWCONTROLLERERROR);
     for (const auto& pair : objects_) {
@@ -68,8 +68,8 @@ bool WebviewJavaScriptResultCallBackImpl::FindObjectIdInJsTd(
         if (pair.second == nullptr) {
             result = false;
         } else {
-            result = (pair.second->GetFuncs().size() == cjFuncs.size())
-                && vectorEqual(pair.second->GetMethodNames(), methodList);
+            result = (pair.second->GetFuncs().size() == cjFuncs.size()) &&
+                     vectorEqual(pair.second->GetMethodNames(), methodList);
         }
         if (result) {
             objectId = pair.first;
@@ -87,7 +87,7 @@ JavaScriptOb::ObjectID WebviewJavaScriptResultCallBackImpl::AddObject(
         auto new_object = JavaScriptOb::CreateNamed(cjFuncs);
         objectId = nextObjectId_++;
         WEBVIEWLOGD("WebviewJavaScriptResultCallBackImpl::AddObject objectId = "
-                "%{public}d",
+                    "%{public}d",
             static_cast<int32_t>(objectId));
         objects_[objectId] = new_object;
     }
@@ -95,8 +95,8 @@ JavaScriptOb::ObjectID WebviewJavaScriptResultCallBackImpl::AddObject(
 }
 
 JavaScriptOb::ObjectID WebviewJavaScriptResultCallBackImpl::AddNamedObject(
-    const std::vector<std::function<char*(const char*)>>& cjFuncs,
-    const std::vector<std::string>& methodList, const std::string& objName)
+    const std::vector<std::function<char*(const char*)>>& cjFuncs, const std::vector<std::string>& methodList,
+    const std::string& objName)
 {
     JavaScriptOb::ObjectID objectId;
     NamedObjectMap::iterator iter = namedObjects_.find(objName);
@@ -120,7 +120,7 @@ JavaScriptOb::ObjectID WebviewJavaScriptResultCallBackImpl::AddNamedObject(
 bool WebviewJavaScriptResultCallBackImpl::RemoveNamedObject(const std::string& name)
 {
     WEBVIEWLOGD("WebviewJavaScriptResultCallBackImpl::RemoveNamedObject called, "
-            "name = %{public}s",
+                "name = %{public}s",
         name.c_str());
     NamedObjectMap::iterator iter = namedObjects_.find(name);
     if (iter == namedObjects_.end()) {
@@ -134,8 +134,8 @@ bool WebviewJavaScriptResultCallBackImpl::RemoveNamedObject(const std::string& n
 }
 
 JavaScriptOb::ObjectID WebviewJavaScriptResultCallBackImpl::RegisterJavaScriptProxy(
-    const std::vector<std::function<char*(const char*)>>& cjFuncs,
-    const std::string& objName, const std::vector<std::string>& methodList)
+    const std::vector<std::function<char*(const char*)>>& cjFuncs, const std::string& objName,
+    const std::vector<std::string>& methodList)
 {
     JavaScriptOb::ObjectID objId = AddNamedObject(cjFuncs, methodList, objName);
     // set up named object method
@@ -143,7 +143,7 @@ JavaScriptOb::ObjectID WebviewJavaScriptResultCallBackImpl::RegisterJavaScriptPr
         objects_[namedObjects_[objName]]->SetMethods(methodList);
     }
     WEBVIEWLOGD("WebviewJavaScriptResultCallBackImpl::RegisterJavaScriptProxy called, "
-            "objectId = %{public}d",
+                "objectId = %{public}d",
         static_cast<int32_t>(objId));
     return objId;
 }
@@ -155,7 +155,7 @@ std::shared_ptr<JavaScriptOb> WebviewJavaScriptResultCallBackImpl::FindObject(Ja
         return iter->second;
     }
     WEBVIEWLOGE("WebviewJavaScriptResultCallBackImpl::FindObject Unknown object: objectId = "
-            "%{public}d",
+                "%{public}d",
         objectId);
     return nullptr;
 }
@@ -204,15 +204,14 @@ std::shared_ptr<NWebValue> WebviewJavaScriptResultCallBackImpl::GetJavaScriptRes
     return GetJavaScriptResultSelf(args, method, objName, routingId, objectId);
 }
 
-char* WebviewJavaScriptResultCallBackImpl::FlowbufStrAtIndex(
-    void* mem, int flowbufIndex, int* argIndex, int* strLen)
+char* WebviewJavaScriptResultCallBackImpl::FlowbufStrAtIndex(void* mem, int flowbufIndex, int* argIndex, int* strLen)
 {
     int* header = static_cast<int*>(mem); // Cast the memory block to int* for easier access
     int offset = 0;
     if (argIndex == nullptr) {
         return nullptr;
     }
-    if (flowbufIndex >=  MAX_ENTRIES) {
+    if (flowbufIndex >= MAX_ENTRIES) {
         *argIndex = -1;
         return nullptr;
     }
@@ -242,11 +241,8 @@ char* WebviewJavaScriptResultCallBackImpl::FlowbufStrAtIndex(
     return currentString;
 }
 
-bool WebviewJavaScriptResultCallBackImpl::ConstructArgv(void* ashmem,
-    std::vector<std::shared_ptr<NWebValue>> args,
-    std::vector<std::string>& argv,
-    std::shared_ptr<JavaScriptOb> jsObj,
-    int32_t routingId)
+bool WebviewJavaScriptResultCallBackImpl::ConstructArgv(void* ashmem, std::vector<std::shared_ptr<NWebValue>> args,
+    std::vector<std::string>& argv, std::shared_ptr<JavaScriptOb> jsObj, int32_t routingId)
 {
     int argIndex = -1;
     int currIndex = 0;
@@ -256,7 +252,7 @@ bool WebviewJavaScriptResultCallBackImpl::ConstructArgv(void* ashmem,
     flowbufIndex++;
     while (argIndex == currIndex) {
         argv.push_back(std::string(flowbufStr));
-        currIndex ++;
+        currIndex++;
         flowbufStr = FlowbufStrAtIndex(ashmem, flowbufIndex, &argIndex, &strLen);
         flowbufIndex++;
     }
@@ -264,7 +260,7 @@ bool WebviewJavaScriptResultCallBackImpl::ConstructArgv(void* ashmem,
     for (std::shared_ptr<NWebValue> input : args) {
         while (argIndex == currIndex) {
             argv.push_back(std::string(flowbufStr));
-            currIndex ++;
+            currIndex++;
             flowbufStr = FlowbufStrAtIndex(ashmem, flowbufIndex, &argIndex, &strLen);
             flowbufIndex++;
         }
@@ -274,7 +270,7 @@ bool WebviewJavaScriptResultCallBackImpl::ConstructArgv(void* ashmem,
 
     while (argIndex == currIndex) {
         argv.push_back(std::string(flowbufStr));
-        currIndex ++;
+        currIndex++;
         flowbufStr = FlowbufStrAtIndex(ashmem, flowbufIndex, &argIndex, &strLen);
         flowbufIndex++;
     }
@@ -282,10 +278,7 @@ bool WebviewJavaScriptResultCallBackImpl::ConstructArgv(void* ashmem,
 }
 
 std::shared_ptr<NWebValue> WebviewJavaScriptResultCallBackImpl::GetJavaScriptResultSelfHelper(
-    std::shared_ptr<JavaScriptOb> jsObj,
-    const std::string& method,
-    int32_t routingId,
-    std::vector<std::string> argv)
+    std::shared_ptr<JavaScriptOb> jsObj, const std::string& method, int32_t routingId, std::vector<std::string> argv)
 {
     std::shared_ptr<NWebValue> ret = std::make_shared<NWebValue>(NWebValue::Type::NONE);
     auto callback = jsObj->FindMethod(method);
@@ -347,7 +340,7 @@ std::shared_ptr<NWebValue> WebviewJavaScriptResultCallBackImpl::GetJavaScriptRes
     if (!jsObj || jsObj->HasMethod(method) == -1) {
         return ret;
     }
-    return GetJavaScriptResultSelfFlowbuf(args, method, objName,fd, routingId, objectId);
+    return GetJavaScriptResultSelfFlowbuf(args, method, objName, fd, routingId, objectId);
 }
 
 std::shared_ptr<NWebValue> WebviewJavaScriptResultCallBackImpl::GetJavaScriptObjectMethods(int32_t objectId)
@@ -375,7 +368,7 @@ bool WebviewJavaScriptResultCallBackImpl::HasJavaScriptObjectMethods(int32_t obj
         ret = true;
     } else {
         WEBVIEWLOGD("WebviewJavaScriptResultCallBackImpl::HasJavaScriptObjectMethods cannot find "
-                "object");
+                    "object");
     }
     return ret;
 }
@@ -383,7 +376,6 @@ bool WebviewJavaScriptResultCallBackImpl::HasJavaScriptObjectMethods(int32_t obj
 void WebviewJavaScriptResultCallBackImpl::RemoveJavaScriptObjectHolder(int32_t holder, JavaScriptOb::ObjectID objectId)
 {}
 
-void WebviewJavaScriptResultCallBackImpl::RemoveTransientJavaScriptObject()
-{}
+void WebviewJavaScriptResultCallBackImpl::RemoveTransientJavaScriptObject() {}
 
 } // namespace OHOS::Webview

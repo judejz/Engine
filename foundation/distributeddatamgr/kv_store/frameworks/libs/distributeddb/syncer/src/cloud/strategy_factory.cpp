@@ -13,31 +13,31 @@
  * limitations under the License.
  */
 
+#include "strategy_factory.h"
 #include "cloud/cloud_force_pull_strategy.h"
 #include "cloud/cloud_force_push_strategy.h"
 #include "cloud/cloud_merge_strategy.h"
-#include "strategy_factory.h"
 
 namespace DistributedDB {
-std::shared_ptr<CloudSyncStrategy> StrategyFactory::BuildSyncStrategy(SyncMode mode,
-    SingleVerConflictResolvePolicy policy)
-{
-    std::shared_ptr<CloudSyncStrategy> strategy;
-    switch (mode) {
-        case SyncMode::SYNC_MODE_CLOUD_MERGE:
-            strategy = std::make_shared<CloudMergeStrategy>();
-            break;
-        case SyncMode::SYNC_MODE_CLOUD_FORCE_PULL:
-            strategy = std::make_shared<CloudForcePullStrategy>();
-            break;
-        case SyncMode::SYNC_MODE_CLOUD_FORCE_PUSH:
-            strategy = std::make_shared<CloudForcePushStrategy>();
-            break;
-        default:
-            LOGW("[StrategyFactory] Not support mode %d", static_cast<int>(mode));
-            strategy = std::make_shared<CloudSyncStrategy>();
-    }
-    strategy->SetConflictResolvePolicy(policy);
-    return strategy;
+std::shared_ptr<CloudSyncStrategy>
+StrategyFactory::BuildSyncStrategy(SyncMode mode,
+                                   SingleVerConflictResolvePolicy policy) {
+  std::shared_ptr<CloudSyncStrategy> strategy;
+  switch (mode) {
+  case SyncMode::SYNC_MODE_CLOUD_MERGE:
+    strategy = std::make_shared<CloudMergeStrategy>();
+    break;
+  case SyncMode::SYNC_MODE_CLOUD_FORCE_PULL:
+    strategy = std::make_shared<CloudForcePullStrategy>();
+    break;
+  case SyncMode::SYNC_MODE_CLOUD_FORCE_PUSH:
+    strategy = std::make_shared<CloudForcePushStrategy>();
+    break;
+  default:
+    LOGW("[StrategyFactory] Not support mode %d", static_cast<int>(mode));
+    strategy = std::make_shared<CloudSyncStrategy>();
+  }
+  strategy->SetConflictResolvePolicy(policy);
+  return strategy;
 }
-}
+} // namespace DistributedDB

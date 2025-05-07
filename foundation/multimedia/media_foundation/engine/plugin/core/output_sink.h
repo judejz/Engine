@@ -16,8 +16,8 @@
 #ifndef HISTREAMER_PLUGIN_CORE_OUTPUT_SINK_H
 #define HISTREAMER_PLUGIN_CORE_OUTPUT_SINK_H
 
-#include "plugin/common/plugin_buffer.h"
 #include "plugin/common/media_sink.h"
+#include "plugin/common/plugin_buffer.h"
 #include "plugin/core/base.h"
 
 namespace OHOS {
@@ -26,22 +26,24 @@ namespace Plugin {
 struct OutputSinkPlugin;
 class OutputSink : public Base {
 public:
-    OutputSink(const OutputSink &) = delete;
-    OutputSink operator = (const OutputSink &) = delete;
-    ~OutputSink() override = default;
+  OutputSink(const OutputSink &) = delete;
+  OutputSink operator=(const OutputSink &) = delete;
+  ~OutputSink() override = default;
 
-    Status SetSink(const MediaSink& sink);
-    Seekable GetSeekable();
-    Status SeekTo(uint64_t offset);
-    Status Write(const std::shared_ptr<Buffer>& buffer);
-    Status Flush();
-private:
-    friend class PluginManager;
-
-    OutputSink(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<OutputSinkPlugin> plugin);
+  Status SetSink(const MediaSink &sink);
+  Seekable GetSeekable();
+  Status SeekTo(uint64_t offset);
+  Status Write(const std::shared_ptr<Buffer> &buffer);
+  Status Flush();
 
 private:
-    std::shared_ptr<OutputSinkPlugin> outputSink_;
+  friend class PluginManager;
+
+  OutputSink(uint32_t pkgVer, uint32_t apiVer,
+             std::shared_ptr<OutputSinkPlugin> plugin);
+
+private:
+  std::shared_ptr<OutputSinkPlugin> outputSink_;
 };
 } // namespace Plugin
 } // namespace Media

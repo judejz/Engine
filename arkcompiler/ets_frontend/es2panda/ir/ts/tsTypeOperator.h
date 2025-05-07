@@ -20,53 +20,43 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class TSTypeOperator : public TypeNode {
 public:
-    explicit TSTypeOperator(Expression *type, TSOperatorType operatorType)
-        : TypeNode(AstNodeType::TS_TYPE_OPERATOR), type_(type), operatorType_(operatorType)
-    {
-    }
+  explicit TSTypeOperator(Expression *type, TSOperatorType operatorType)
+      : TypeNode(AstNodeType::TS_TYPE_OPERATOR), type_(type),
+        operatorType_(operatorType) {}
 
-    const Expression *Type() const
-    {
-        return type_;
-    }
+  const Expression *Type() const { return type_; }
 
-    bool IsReadonly() const
-    {
-        return operatorType_ == TSOperatorType::READONLY;
-    }
+  bool IsReadonly() const { return operatorType_ == TSOperatorType::READONLY; }
 
-    bool IsKeyof() const
-    {
-        return operatorType_ == TSOperatorType::KEYOF;
-    }
+  bool IsKeyof() const { return operatorType_ == TSOperatorType::KEYOF; }
 
-    bool IsUnique() const
-    {
-        return operatorType_ == TSOperatorType::UNIQUE;
-    }
+  bool IsUnique() const { return operatorType_ == TSOperatorType::UNIQUE; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    checker::Type *GetType([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  checker::Type *
+  GetType([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Expression *type_;
-    TSOperatorType operatorType_;
+  Expression *type_;
+  TSOperatorType operatorType_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

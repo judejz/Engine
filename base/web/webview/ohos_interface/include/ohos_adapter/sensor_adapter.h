@@ -18,30 +18,25 @@
 
 #include <string>
 
-
 namespace OHOS::NWeb {
 
 enum {
     SENSOR_ERROR = -1,
     SENSOR_SUCCESS = 0,
-    SENSOR_PERMISSION_DENIED = 201, // Use this error code when permission is denied.
-    SENSOR_PARAMETER_ERROR = 401, // Use this error code when the input parameter type or range does not match.
+    SENSOR_PERMISSION_DENIED = 201,      // Use this error code when permission is denied.
+    SENSOR_PARAMETER_ERROR = 401,        // Use this error code when the input parameter type or range does not match.
     SENSOR_SERVICE_EXCEPTION = 14500101, // Use this error code when the service is exception.
-    SENSOR_NO_SUPPORT = 14500102, // Use this error code when the sensor is not supported by the device.
-    SENSOR_NON_SYSTEM_API = 202 // Permission check failed. A non-system application uses the system API.
+    SENSOR_NO_SUPPORT = 14500102,        // Use this error code when the sensor is not supported by the device.
+    SENSOR_NON_SYSTEM_API = 202          // Permission check failed. A non-system application uses the system API.
 };
 
-enum {
-    SENSOR_DATA_REPORT_ON_CHANGE = 0,
-    SENSOR_DATA_REPORT_CONTINUOUS = 1    
-};
+enum { SENSOR_DATA_REPORT_ON_CHANGE = 0, SENSOR_DATA_REPORT_CONTINUOUS = 1 };
 
 class SensorCallbackAdapter {
 public:
     virtual ~SensorCallbackAdapter() = default;
 
-    virtual void UpdateOhosSensorData(double timestamp,
-        double value1, double value2, double value3, double value4) = 0;
+    virtual void UpdateOhosSensorData(double timestamp, double value1, double value2, double value3, double value4) = 0;
 };
 
 class SensorAdapter {
@@ -55,11 +50,11 @@ public:
     virtual double GetOhosSensorMinSupportedFrequency(int32_t sensorTypeId) = 0;
     virtual double GetOhosSensorMaxSupportedFrequency(int32_t sensorTypeId) = 0;
     virtual int32_t SubscribeOhosSensor(int32_t sensorTypeId, int64_t samplingInterval) = 0;
-    virtual int32_t RegistOhosSensorCallback(int32_t sensorTypeId,
-        std::shared_ptr<SensorCallbackAdapter> callbackAdapter) = 0;
+    virtual int32_t RegistOhosSensorCallback(
+        int32_t sensorTypeId, std::shared_ptr<SensorCallbackAdapter> callbackAdapter) = 0;
     virtual int32_t UnsubscribeOhosSensor(int32_t sensorTypeId) = 0;
 };
 
-}
+} // namespace OHOS::NWeb
 
 #endif // SENSOR_ADAPTER_H

@@ -16,84 +16,63 @@
 #ifndef MOCK_SINGLE_VER_STATE_MACHINE_H
 #define MOCK_SINGLE_VER_STATE_MACHINE_H
 
-#include <gmock/gmock.h>
 #include "single_ver_sync_state_machine.h"
+#include <gmock/gmock.h>
 
 namespace DistributedDB {
 class MockSingleVerStateMachine : public SingleVerSyncStateMachine {
 public:
-    void CallStepToTimeout(TimerId timerId)
-    {
-        SingleVerSyncStateMachine::StepToTimeout(timerId);
-    }
+  void CallStepToTimeout(TimerId timerId) {
+    SingleVerSyncStateMachine::StepToTimeout(timerId);
+  }
 
-    int CallExecNextTask()
-    {
-        return SyncStateMachine::ExecNextTask();
-    }
+  int CallExecNextTask() { return SyncStateMachine::ExecNextTask(); }
 
-    int CallTimeMarkSyncRecv(const Message *inMsg)
-    {
-        return SingleVerSyncStateMachine::TimeMarkSyncRecv(inMsg);
-    }
+  int CallTimeMarkSyncRecv(const Message *inMsg) {
+    return SingleVerSyncStateMachine::TimeMarkSyncRecv(inMsg);
+  }
 
-    void CallDataAckRecvErrCodeHandle(int errCode, bool handleError)
-    {
-        SingleVerSyncStateMachine::DataAckRecvErrCodeHandle(errCode, handleError);
-    }
+  void CallDataAckRecvErrCodeHandle(int errCode, bool handleError) {
+    SingleVerSyncStateMachine::DataAckRecvErrCodeHandle(errCode, handleError);
+  }
 
-    bool CallStartSaveDataNotify(uint32_t sessionId, uint32_t sequenceId, uint32_t inMsgId)
-    {
-        return SingleVerSyncStateMachine::StartSaveDataNotify(sessionId, sequenceId, inMsgId);
-    }
+  bool CallStartSaveDataNotify(uint32_t sessionId, uint32_t sequenceId,
+                               uint32_t inMsgId) {
+    return SingleVerSyncStateMachine::StartSaveDataNotify(sessionId, sequenceId,
+                                                          inMsgId);
+  }
 
-    void CallStopSaveDataNotify()
-    {
-        SingleVerSyncStateMachine::StopSaveDataNotify();
-    }
+  void CallStopSaveDataNotify() {
+    SingleVerSyncStateMachine::StopSaveDataNotify();
+  }
 
-    void CallSwitchMachineState(uint8_t event)
-    {
-        SyncStateMachine::SwitchMachineState(event);
-    }
+  void CallSwitchMachineState(uint8_t event) {
+    SyncStateMachine::SwitchMachineState(event);
+  }
 
-    int CallPrepareNextSyncTask()
-    {
-        return SingleVerSyncStateMachine::PrepareNextSyncTask();
-    }
+  int CallPrepareNextSyncTask() {
+    return SingleVerSyncStateMachine::PrepareNextSyncTask();
+  }
 
-    int CallStartWatchDog()
-    {
-        return SingleVerSyncStateMachine::StartWatchDog();
-    }
+  int CallStartWatchDog() { return SingleVerSyncStateMachine::StartWatchDog(); }
 
-    void CallStopWatchDog()
-    {
-        SingleVerSyncStateMachine::StopWatchDog();
-    }
+  void CallStopWatchDog() { SingleVerSyncStateMachine::StopWatchDog(); }
 
-    uint8_t GetCurrentState()
-    {
-        return currentState_;
-    }
+  uint8_t GetCurrentState() { return currentState_; }
 
-    void CallResponsePullError(int errCode, bool ignoreInnerErr)
-    {
-        SingleVerSyncStateMachine::ResponsePullError(errCode, ignoreInnerErr);
-    }
+  void CallResponsePullError(int errCode, bool ignoreInnerErr) {
+    SingleVerSyncStateMachine::ResponsePullError(errCode, ignoreInnerErr);
+  }
 
-    int32_t GetSaveDataNotifyRefCount()
-    {
-        return saveDataNotifyRefCount_;
-    }
+  int32_t GetSaveDataNotifyRefCount() { return saveDataNotifyRefCount_; }
 
-    MOCK_METHOD1(SwitchStateAndStep, void(uint8_t));
+  MOCK_METHOD1(SwitchStateAndStep, void(uint8_t));
 
-    MOCK_METHOD0(PrepareNextSyncTask, int(void));
+  MOCK_METHOD0(PrepareNextSyncTask, int(void));
 
-    MOCK_METHOD3(DoSaveDataNotify, void(uint32_t, uint32_t, uint32_t));
+  MOCK_METHOD3(DoSaveDataNotify, void(uint32_t, uint32_t, uint32_t));
 
-    MOCK_METHOD0(DoTimeSync, Event());
+  MOCK_METHOD0(DoTimeSync, Event());
 };
 } // namespace DistributedDB
-#endif  // #define MOCK_SINGLE_VER_STATE_MACHINE_H
+#endif // #define MOCK_SINGLE_VER_STATE_MACHINE_H

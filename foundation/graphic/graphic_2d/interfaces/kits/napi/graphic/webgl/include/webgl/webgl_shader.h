@@ -75,6 +75,7 @@ public:
     {
         return type_;
     }
+
 private:
     std::string res_ = {};
     uint32_t shaderId_ { 0 };

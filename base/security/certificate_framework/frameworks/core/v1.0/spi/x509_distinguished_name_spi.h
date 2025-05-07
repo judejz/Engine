@@ -23,11 +23,13 @@
 typedef struct HcfX509DistinguishedNameSpi HcfX509DistinguishedNameSpi;
 
 struct HcfX509DistinguishedNameSpi {
-    CfObjectBase base;
+  CfObjectBase base;
 
-    CfResult (*engineGetEncode)(HcfX509DistinguishedNameSpi *self, CfEncodingBlob *out);
+  CfResult (*engineGetEncode)(HcfX509DistinguishedNameSpi *self,
+                              CfEncodingBlob *out);
 
-    CfResult (*engineGetName)(HcfX509DistinguishedNameSpi *self, CfBlob *type, CfBlob *out, CfArray *outArr);
+  CfResult (*engineGetName)(HcfX509DistinguishedNameSpi *self, CfBlob *type,
+                            CfBlob *out, CfArray *outArr);
 };
 
 #endif // CF_X509_DISTINGUISHED_NAME_SPI_H

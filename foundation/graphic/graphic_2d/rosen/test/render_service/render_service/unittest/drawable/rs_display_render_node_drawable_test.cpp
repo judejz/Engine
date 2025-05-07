@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-
 #include <parameters.h>
+
+#include "gtest/gtest.h"
 
 #include "drawable/rs_display_render_node_drawable.h"
 #include "params/rs_display_render_params.h"
@@ -239,8 +239,7 @@ HWTEST_F(RSDisplayRenderNodeDrawableTest, CalculateVirtualDirtyForWiredScreen001
     auto renderFrame = std::make_unique<RSRenderFrame>(nullptr, nullptr);
     ASSERT_NE(renderFrame, nullptr);
     Drawing::Matrix canvasMatrix;
-    auto damageRects = displayDrawable_->CalculateVirtualDirtyForWiredScreen(
-        renderFrame, *params, canvasMatrix);
+    auto damageRects = displayDrawable_->CalculateVirtualDirtyForWiredScreen(renderFrame, *params, canvasMatrix);
     ASSERT_EQ(damageRects.size(), 0);
 
     auto node = std::make_shared<RSRenderNode>(0);
@@ -271,8 +270,7 @@ HWTEST_F(RSDisplayRenderNodeDrawableTest, CalculateVirtualDirtyForWiredScreen002
     if (rtThread.renderThreadParams_) {
         rtThread.renderThreadParams_->isVirtualDirtyEnabled_ = false;
     }
-    auto damageRects = displayDrawable_->CalculateVirtualDirtyForWiredScreen(
-        renderFrame, *params, canvasMatrix);
+    auto damageRects = displayDrawable_->CalculateVirtualDirtyForWiredScreen(renderFrame, *params, canvasMatrix);
     ASSERT_EQ(damageRects.size(), 0);
 }
 
@@ -298,8 +296,7 @@ HWTEST_F(RSDisplayRenderNodeDrawableTest, CalculateVirtualDirtyForWiredScreen003
     if (rtThread.renderThreadParams_) {
         rtThread.renderThreadParams_->isVirtualDirtyEnabled_ = true;
     }
-    auto damageRects = displayDrawable_->CalculateVirtualDirtyForWiredScreen(
-        renderFrame, *params, canvasMatrix);
+    auto damageRects = displayDrawable_->CalculateVirtualDirtyForWiredScreen(renderFrame, *params, canvasMatrix);
     ASSERT_EQ(damageRects.size(), 0);
 }
 
@@ -328,8 +325,7 @@ HWTEST_F(RSDisplayRenderNodeDrawableTest, CalculateVirtualDirtyForWiredScreen004
     displayDrawable_->syncDirtyManager_ = std::make_shared<RSDirtyRegionManager>(false);
     const Drawing::scalar scale = 100.0f;
     canvasMatrix.SetScale(scale, scale);
-    auto damageRects = displayDrawable_->CalculateVirtualDirtyForWiredScreen(
-        renderFrame, *params, canvasMatrix);
+    auto damageRects = displayDrawable_->CalculateVirtualDirtyForWiredScreen(renderFrame, *params, canvasMatrix);
     ASSERT_EQ(damageRects.size(), 0);
 }
 
@@ -385,8 +381,7 @@ HWTEST_F(RSDisplayRenderNodeDrawableTest, CalculateVirtualDirtyForWiredScreen006
         rtThread.renderThreadParams_->isVirtualDirtyDfxEnabled_ = true;
     }
     displayDrawable_->syncDirtyManager_ = std::make_shared<RSDirtyRegionManager>(false);
-    auto damageRects = displayDrawable_->CalculateVirtualDirtyForWiredScreen(
-        renderFrame, *params, canvasMatrix);
+    auto damageRects = displayDrawable_->CalculateVirtualDirtyForWiredScreen(renderFrame, *params, canvasMatrix);
     ASSERT_EQ(damageRects.size(), 0);
 }
 
@@ -401,7 +396,7 @@ HWTEST_F(RSDisplayRenderNodeDrawableTest, RequestFrameTest, TestSize.Level1)
     ASSERT_NE(renderNode_, nullptr);
     ASSERT_NE(displayDrawable_, nullptr);
     ASSERT_NE(displayDrawable_->renderParams_, nullptr);
-    
+
     auto params = static_cast<RSDisplayRenderParams*>(displayDrawable_->GetRenderParams().get());
     auto processor = RSProcessorFactory::CreateProcessor(params->GetCompositeType());
     auto result = displayDrawable_->RequestFrame(*params, processor);
@@ -428,7 +423,7 @@ HWTEST_F(RSDisplayRenderNodeDrawableTest, CheckDisplayNodeSkipTest, TestSize.Lev
     ASSERT_NE(renderNode_, nullptr);
     ASSERT_NE(displayDrawable_, nullptr);
     ASSERT_NE(displayDrawable_->renderParams_, nullptr);
-    
+
     auto params = static_cast<RSDisplayRenderParams*>(displayDrawable_->GetRenderParams().get());
     ASSERT_NE(params, nullptr);
     auto processor = RSProcessorFactory::CreateProcessor(params->GetCompositeType());
@@ -553,17 +548,16 @@ HWTEST_F(RSDisplayRenderNodeDrawableTest, DrawMirrorTest, TestSize.Level1)
     ASSERT_NE(renderNode_, nullptr);
     ASSERT_NE(displayDrawable_, nullptr);
     ASSERT_NE(displayDrawable_->renderParams_, nullptr);
-    
+
     displayDrawable_->PrepareOffscreenRender(*displayDrawable_);
     auto params = static_cast<RSDisplayRenderParams*>(displayDrawable_->GetRenderParams().get());
     auto processor = RSProcessorFactory::CreateProcessor(params->GetCompositeType());
     auto virtualProcesser = std::make_shared<RSUniRenderVirtualProcessor>();
     auto uniParam = RSUniRenderThread::Instance().GetRSRenderThreadParams().get();
 
-    displayDrawable_->DrawMirror(*params, virtualProcesser,
-        &RSDisplayRenderNodeDrawable::OnCapture, *uniParam);
-    displayDrawable_->DrawMirror(*params, virtualProcesser,
-        &RSDisplayRenderNodeDrawable::DrawHardwareEnabledNodes, *uniParam);
+    displayDrawable_->DrawMirror(*params, virtualProcesser, &RSDisplayRenderNodeDrawable::OnCapture, *uniParam);
+    displayDrawable_->DrawMirror(
+        *params, virtualProcesser, &RSDisplayRenderNodeDrawable::DrawHardwareEnabledNodes, *uniParam);
 }
 
 /**
@@ -591,7 +585,7 @@ HWTEST_F(RSDisplayRenderNodeDrawableTest, WiredScreenProjectionTest, TestSize.Le
     ASSERT_NE(renderNode_, nullptr);
     ASSERT_NE(displayDrawable_, nullptr);
     ASSERT_NE(displayDrawable_->renderParams_, nullptr);
-    
+
     auto params = static_cast<RSDisplayRenderParams*>(displayDrawable_->GetRenderParams().get());
     auto processor = RSProcessorFactory::CreateProcessor(params->GetCompositeType());
     auto virtualProcesser = std::make_shared<RSUniRenderVirtualProcessor>();
@@ -1152,4 +1146,4 @@ HWTEST_F(RSDisplayRenderNodeDrawableTest, SkipFrame, TestSize.Level1)
     res = displayDrawable_->SkipFrame(1, 2);
     ASSERT_FALSE(res);
 }
-}
+} // namespace OHOS::Rosen

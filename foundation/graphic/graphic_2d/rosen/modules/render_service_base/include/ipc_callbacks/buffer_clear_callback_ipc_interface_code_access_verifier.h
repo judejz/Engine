@@ -17,6 +17,7 @@
 #define ROSEN_RENDER_SERVICE_BASE_IBUFFER_CLEAR_CALLBACK_INTERFACE_CODE_ACCESS_VERIFIER_H
 
 #include "ipc_security/rs_ipc_interface_code_access_verifier_base.h"
+
 #include "ipc_callbacks/buffer_clear_callback_ipc_interface_code.h"
 
 namespace OHOS {
@@ -28,7 +29,7 @@ public:
      * note that term **CodeEnumType** should not be changed
      */
     using CodeEnumType = RSIBufferClearCallbackInterfaceCode;
-    static inline const std::string codeEnumTypeName_{"RSIBufferClearCallbackInterfaceCode"};
+    static inline const std::string codeEnumTypeName_ { "RSIBufferClearCallbackInterfaceCode" };
 
     /* specify constructor and destructor here */
     RSIBufferClearCallbackInterfaceCodeAccessVerifier();

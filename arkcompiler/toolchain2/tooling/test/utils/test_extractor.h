@@ -23,25 +23,27 @@ using EntityId = panda_file::File::EntityId;
 
 // NOLINTNEXTLINE(cppcoreguidelines-pro-type-member-init)
 struct SourceLocation {
-    const JSPandaFile *file;
-    int32_t line;
-    int32_t column;
+  const JSPandaFile *file;
+  int32_t line;
+  int32_t column;
 
-    bool operator==(const SourceLocation &other) const
-    {
-        return file == other.file && line == other.line && column == other.column;
-    }
+  bool operator==(const SourceLocation &other) const {
+    return file == other.file && line == other.line && column == other.column;
+  }
 };
 
 class TestExtractor : public DebugInfoExtractor {
 public:
-    explicit TestExtractor(const JSPandaFile *pandaFile) : DebugInfoExtractor(pandaFile) {}
-    ~TestExtractor() = default;
+  explicit TestExtractor(const JSPandaFile *pandaFile)
+      : DebugInfoExtractor(pandaFile) {}
+  ~TestExtractor() = default;
 
-    std::pair<EntityId, uint32_t> GetBreakpointAddress(const SourceLocation &sourceLocation);
+  std::pair<EntityId, uint32_t>
+  GetBreakpointAddress(const SourceLocation &sourceLocation);
 
-    SourceLocation GetSourceLocation(const JSPandaFile *file, EntityId methodId, uint32_t bytecodeOffset);
+  SourceLocation GetSourceLocation(const JSPandaFile *file, EntityId methodId,
+                                   uint32_t bytecodeOffset);
 };
-}  // namespace panda::ecmascript::tooling::test
+} // namespace panda::ecmascript::tooling::test
 
-#endif  // ECMASCRIPT_TOOLING_TEST_UTILS_TEST_EXTRACTOR_H
+#endif // ECMASCRIPT_TOOLING_TEST_UTILS_TEST_EXTRACTOR_H

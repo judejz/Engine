@@ -18,14 +18,15 @@
 
 #include "base/memory/referenced.h"
 #include "base/utils/singleton.h"
-#include "core/event/key_event.h"
 #include "core/common/clipboard/clipboard_proxy.h"
 #include "core/common/ime/text_input_connection.h"
+#include "core/event/key_event.h"
 
 namespace OHOS::Ace::Platform {
 
 class TextInputClientMgr : public Singleton<TextInputClientMgr> {
     DECLARE_SINGLETON(TextInputClientMgr);
+
 public:
     void InitTextInputProxy();
     void SetClientId(const int32_t clientId);

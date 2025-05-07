@@ -14,11 +14,12 @@
  */
 
 #include "hdi_backend.h"
-#include "hdi_log.h"
 
 #include <scoped_bytrace.h>
-#include "surface_buffer.h"
+
+#include "hdi_log.h"
 #include "hitrace_meter.h"
+#include "surface_buffer.h"
 #include "sync_fence_tracker.h"
 
 namespace OHOS {
@@ -134,7 +135,7 @@ RosenError HdiBackend::RegScreenVBlankIdleCallback(OnVBlankIdleCallback func, vo
     return ROSEN_ERROR_OK;
 }
 
-void HdiBackend::SetPendingMode(const OutputPtr &output, int64_t period, int64_t timestamp)
+void HdiBackend::SetPendingMode(const OutputPtr& output, int64_t period, int64_t timestamp)
 {
     if (output == nullptr) {
         HLOGE("output is nullptr.");
@@ -143,7 +144,7 @@ void HdiBackend::SetPendingMode(const OutputPtr &output, int64_t period, int64_t
     output->SetPendingMode(period, timestamp);
 }
 
-int32_t HdiBackend::PrepareCompleteIfNeed(const OutputPtr &output, bool needFlush)
+int32_t HdiBackend::PrepareCompleteIfNeed(const OutputPtr& output, bool needFlush)
 {
     std::vector<LayerPtr> compClientLayers;
     output->GetComposeClientLayers(compClientLayers);
@@ -162,7 +163,7 @@ int32_t HdiBackend::PrepareCompleteIfNeed(const OutputPtr &output, bool needFlus
     return GRAPHIC_DISPLAY_SUCCESS;
 }
 
-void HdiBackend::Repaint(const OutputPtr &output)
+void HdiBackend::Repaint(const OutputPtr& output)
 {
     ScopedBytrace bytrace(__func__);
     HLOGD("%{public}s: start", __func__);
@@ -220,7 +221,7 @@ void HdiBackend::Repaint(const OutputPtr &output)
     HLOGD("%{public}s: end", __func__);
 }
 
-void HdiBackend::StartSample(const OutputPtr &output)
+void HdiBackend::StartSample(const OutputPtr& output)
 {
     if (output == nullptr) {
         HLOGE("output is nullptr.");
@@ -241,7 +242,7 @@ void HdiBackend::ResetDevice()
     outputs_.clear();
 }
 
-void HdiBackend::OnPrepareComplete(bool needFlush, const OutputPtr &output, std::vector<LayerInfoPtr> &newLayerInfos)
+void HdiBackend::OnPrepareComplete(bool needFlush, const OutputPtr& output, std::vector<LayerInfoPtr>& newLayerInfos)
 {
     if (needFlush) {
         ReorderLayerInfo(newLayerInfos);
@@ -259,7 +260,7 @@ void HdiBackend::OnPrepareComplete(bool needFlush, const OutputPtr &output, std:
     }
 }
 
-static inline bool Cmp(const LayerInfoPtr &layer1, const LayerInfoPtr &layer2)
+static inline bool Cmp(const LayerInfoPtr& layer1, const LayerInfoPtr& layer2)
 {
     if (layer1 == nullptr || layer2 == nullptr) {
         return false;
@@ -267,17 +268,17 @@ static inline bool Cmp(const LayerInfoPtr &layer1, const LayerInfoPtr &layer2)
     return layer1->GetZorder() < layer2->GetZorder();
 }
 
-void HdiBackend::ReorderLayerInfo(std::vector<LayerInfoPtr> &newLayerInfos)
+void HdiBackend::ReorderLayerInfo(std::vector<LayerInfoPtr>& newLayerInfos)
 {
     std::sort(newLayerInfos.begin(), newLayerInfos.end(), Cmp);
 }
 
-void HdiBackend::OnHdiBackendHotPlugEvent(uint32_t screenId, bool connected, void *data)
+void HdiBackend::OnHdiBackendHotPlugEvent(uint32_t screenId, bool connected, void* data)
 {
     HLOGI("HotPlugEvent, screenId is %{public}u, connected is %{public}u", screenId, connected);
-    HdiBackend *hdiBackend = nullptr;
+    HdiBackend* hdiBackend = nullptr;
     if (data != nullptr) {
-        hdiBackend = static_cast<HdiBackend *>(data);
+        hdiBackend = static_cast<HdiBackend*>(data);
     } else {
         hdiBackend = HdiBackend::GetInstance();
     }
@@ -285,11 +286,11 @@ void HdiBackend::OnHdiBackendHotPlugEvent(uint32_t screenId, bool connected, voi
     hdiBackend->OnHdiBackendConnected(screenId, connected);
 }
 
-void HdiBackend::OnHdiBackendRefreshEvent(uint32_t deviceId, void *data)
+void HdiBackend::OnHdiBackendRefreshEvent(uint32_t deviceId, void* data)
 {
-    HdiBackend *hdiBackend = nullptr;
+    HdiBackend* hdiBackend = nullptr;
     if (data != nullptr) {
-        hdiBackend = static_cast<HdiBackend *>(data);
+        hdiBackend = static_cast<HdiBackend*>(data);
     } else {
         hdiBackend = HdiBackend::GetInstance();
     }

@@ -25,7 +25,6 @@ namespace OHOS::Ace {
 
 class ACE_EXPORT ShareData {
 public:
-
     ShareData() = delete;
     ~ShareData() = delete;
 

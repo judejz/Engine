@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
+#include "hisysevent_adapter_impl.h"
+
 #include "ability_manager_client.h"
 #include "application_context.h"
-#include "hisysevent_adapter_impl.h"
 #include "hisysevent.h"
 
 namespace OHOS::NWeb {
@@ -36,8 +37,8 @@ HiSysEventAdapterImpl& HiSysEventAdapterImpl::GetInstance()
 }
 
 template<typename... Args>
-static int ForwardToHiSysEvent(const std::string& eventName, HiSysEventAdapter::EventType type,
-    const std::tuple<Args...>& tp)
+static int ForwardToHiSysEvent(
+    const std::string& eventName, HiSysEventAdapter::EventType type, const std::tuple<Args...>& tp)
 {
     if (g_currentBundleName.empty()) {
         auto appInfo = AbilityRuntime::ApplicationContext::GetInstance()->GetApplicationInfo();
@@ -55,8 +56,8 @@ static int ForwardToHiSysEvent(const std::string& eventName, HiSysEventAdapter::
         mergeData);
 }
 
-int HiSysEventAdapterImpl::Write(const std::string& eventName, EventType type,
-    const std::tuple<const std::string, const std::string>& data)
+int HiSysEventAdapterImpl::Write(
+    const std::string& eventName, EventType type, const std::tuple<const std::string, const std::string>& data)
 {
     return ForwardToHiSysEvent(eventName, type, data);
 }
@@ -68,96 +69,85 @@ int HiSysEventAdapterImpl::Write(const std::string& eventName, EventType type,
 }
 
 int HiSysEventAdapterImpl::Write(const std::string& eventName, EventType type,
-    const std::tuple<const std::string, const std::string, const std::string, const std::string,
-                     const std::string, const std::string>& data)
+    const std::tuple<const std::string, const std::string, const std::string, const std::string, const std::string,
+        const std::string>& data)
 {
     return ForwardToHiSysEvent(eventName, type, data);
 }
 
 int HiSysEventAdapterImpl::Write(const std::string& eventName, EventType type,
-    const std::tuple<const std::string, const std::string, const std::string, const std::string,
-                     const std::string, const std::string, const std::string, const std::string>& data)
+    const std::tuple<const std::string, const std::string, const std::string, const std::string, const std::string,
+        const std::string, const std::string, const std::string>& data)
 {
     return ForwardToHiSysEvent(eventName, type, data);
 }
 
 int HiSysEventAdapterImpl::Write(const std::string& eventName, EventType type,
-    const std::tuple<const std::string, const std::string, const std::string, const std::string,
-                     const std::string, const std::string, const std::string, const std::string,
-                     const std::string, const std::string>& data)
+    const std::tuple<const std::string, const std::string, const std::string, const std::string, const std::string,
+        const std::string, const std::string, const std::string, const std::string, const std::string>& data)
 {
     return ForwardToHiSysEvent(eventName, type, data);
 }
 
 int HiSysEventAdapterImpl::Write(const std::string& eventName, EventType type,
-    const std::tuple<const std::string, const std::string, const std::string, const std::string,
-                     const std::string, const std::string, const std::string, const std::string,
-                     const std::string, const std::string, const std::string, const std::string>& data)
+    const std::tuple<const std::string, const std::string, const std::string, const std::string, const std::string,
+        const std::string, const std::string, const std::string, const std::string, const std::string,
+        const std::string, const std::string>& data)
 {
     return ForwardToHiSysEvent(eventName, type, data);
 }
 
-using systemData = std::tuple<const std::string, const int, const std::string, const std::string,
-                              const std::string, const std::string>;
+using systemData = std::tuple<const std::string, const int, const std::string, const std::string, const std::string,
+    const std::string>;
 
 int HiSysEventAdapterImpl::Write(const std::string& eventName, EventType type,
-    const std::tuple<const std::string, const int64_t, const std::string, const int,
-    const std::string, const std::vector<uint16_t>, const std::string, const int>& data)
+    const std::tuple<const std::string, const int64_t, const std::string, const int, const std::string,
+        const std::vector<uint16_t>, const std::string, const int>& data)
 {
     auto appInfo = AbilityRuntime::ApplicationContext::GetInstance()->GetApplicationInfo();
 
     AppExecFwk::ElementName elementName = AAFwk::AbilityManagerClient::GetInstance()->GetTopAbility();
 
-    systemData sysData = {
-        "VERSION_CODE", appInfo->versionCode,
-        "VERSION_NAME", appInfo->versionName.c_str(),
-        "ABILITY_NAME", elementName.GetAbilityName()
-    };
+    systemData sysData = { "VERSION_CODE", appInfo->versionCode, "VERSION_NAME", appInfo->versionName.c_str(),
+        "ABILITY_NAME", elementName.GetAbilityName() };
 
     auto mergeData = std::tuple_cat(data, sysData);
     return ForwardToHiSysEvent(eventName, type, mergeData);
 }
 
 int HiSysEventAdapterImpl::Write(const std::string& eventName, EventType type,
-    const std::tuple<const std::string, const int64_t, const std::string, const int64_t,
-    const std::string, const int, const std::string, const int,
-    const std::string, const int64_t, const std::string, const int>& data)
+    const std::tuple<const std::string, const int64_t, const std::string, const int64_t, const std::string, const int,
+        const std::string, const int, const std::string, const int64_t, const std::string, const int>& data)
 {
     auto appInfo = AbilityRuntime::ApplicationContext::GetInstance()->GetApplicationInfo();
 
     AppExecFwk::ElementName elementName = AAFwk::AbilityManagerClient::GetInstance()->GetTopAbility();
 
-    std::tuple<const std::string, const std::string, const std::string, const std::string,
-        const std::string, const std::string> sysData = {
-        "SCENE_ID", "WEB_LIST_FLING",
-        "ABILITY_NAME", elementName.GetAbilityName(),
-        "PAGE_URL", ""
-    };
+    std::tuple<const std::string, const std::string, const std::string, const std::string, const std::string,
+        const std::string>
+        sysData = { "SCENE_ID", "WEB_LIST_FLING", "ABILITY_NAME", elementName.GetAbilityName(), "PAGE_URL", "" };
 
     auto mergeData = std::tuple_cat(data, sysData);
     return ForwardToHiSysEvent(eventName, type, mergeData);
 }
 
 int HiSysEventAdapterImpl::Write(const std::string& eventName, EventType type,
-    const std::tuple<const std::string, const int64_t,
-    const std::string, const int64_t, const std::string, const uint32_t,
-    const std::string, const int64_t, const std::string, const int64_t,
-    const std::string, const int64_t, const std::string, const int64_t,
-    const std::string, const int64_t, const std::string, const int64_t,
-    const std::string, const int64_t, const std::string, const int64_t,
-    const std::string, const int64_t, const std::string, const int64_t,
-    const std::string, const int64_t, const std::string, const int64_t,
-    const std::string, const int64_t, const std::string, const int64_t,
-    const std::string, const int64_t, const std::string, const int64_t,
-    const std::string, const int64_t, const std::string, const int64_t,
-    const std::string, const int64_t, const std::string, const int64_t>& data)
+    const std::tuple<const std::string, const int64_t, const std::string, const int64_t, const std::string,
+        const uint32_t, const std::string, const int64_t, const std::string, const int64_t, const std::string,
+        const int64_t, const std::string, const int64_t, const std::string, const int64_t, const std::string,
+        const int64_t, const std::string, const int64_t, const std::string, const int64_t, const std::string,
+        const int64_t, const std::string, const int64_t, const std::string, const int64_t, const std::string,
+        const int64_t, const std::string, const int64_t, const std::string, const int64_t, const std::string,
+        const int64_t, const std::string, const int64_t, const std::string, const int64_t, const std::string,
+        const int64_t, const std::string, const int64_t, const std::string, const int64_t>& data)
 {
     auto appInfo = AbilityRuntime::ApplicationContext::GetInstance()->GetApplicationInfo();
 
     AppExecFwk::ElementName elementName = AAFwk::AbilityManagerClient::GetInstance()->GetTopAbility();
 
     std::tuple<const std::string, const std::string> sysData = {
-        "ABILITY_NAME", elementName.GetAbilityName(),
+        "ABILITY_NAME",
+        elementName.GetAbilityName(),
     };
 
     auto mergeData = std::tuple_cat(data, sysData);
@@ -165,19 +155,18 @@ int HiSysEventAdapterImpl::Write(const std::string& eventName, EventType type,
 }
 
 int HiSysEventAdapterImpl::Write(const std::string& eventName, EventType type,
-    const std::tuple<const std::string, const std::string, const std::string, const std::string,
-                     const std::string, const std::string, const std::string, const std::string,
-                     const std::string, const std::string, const std::string, const std::string,
-                     const std::string, const std::string>& data)
+    const std::tuple<const std::string, const std::string, const std::string, const std::string, const std::string,
+        const std::string, const std::string, const std::string, const std::string, const std::string,
+        const std::string, const std::string, const std::string, const std::string>& data)
 {
     return ForwardToHiSysEvent(eventName, type, data);
 }
 
 int HiSysEventAdapterImpl::Write(const std::string& eventName, EventType type,
-    const std::tuple<const std::string, const std::string, const std::string, const std::string,
-                     const std::string, const std::string, const std::string, const std::string,
-                     const std::string, const std::string, const std::string, const std::string,
-                     const std::string, const std::string, const std::string, const std::string>& data)
+    const std::tuple<const std::string, const std::string, const std::string, const std::string, const std::string,
+        const std::string, const std::string, const std::string, const std::string, const std::string,
+        const std::string, const std::string, const std::string, const std::string, const std::string,
+        const std::string>& data)
 {
     return std::apply(
         [&](auto&&... args) {

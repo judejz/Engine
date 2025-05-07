@@ -16,40 +16,36 @@
 #ifndef IMAGE_CODEC_FORMAT_H
 #define IMAGE_CODEC_FORMAT_H
 
-#include <string>
-#include <unordered_map>
 #include <any>
 #include <memory>
+#include <string>
+#include <unordered_map>
 
 namespace OHOS::ImagePlugin {
 class Format {
 public:
-    Format() = default;
-    ~Format() = default;
-    explicit Format(const Format& src);
-    Format& operator=(const Format& src);
+  Format() = default;
+  ~Format() = default;
+  explicit Format(const Format &src);
+  Format &operator=(const Format &src);
 
-    bool ContainKey(const std::string &key) const;
+  bool ContainKey(const std::string &key) const;
 
-    template<typename T>
-    void SetValue(const std::string &key, const T &value)
-    {
-        m_items[key] = value;
+  template <typename T> void SetValue(const std::string &key, const T &value) {
+    m_items[key] = value;
+  }
+
+  template <typename T> bool GetValue(const std::string &key, T &value) const {
+    const auto it = m_items.find(key);
+    if (it == m_items.end()) {
+      return false;
     }
-
-    template<typename T>
-    bool GetValue(const std::string &key, T &value) const
-    {
-        const auto it = m_items.find(key);
-        if (it == m_items.end()) {
-            return false;
-        }
-        value = std::any_cast<T>(it->second);
-        return true;
-    }
+    value = std::any_cast<T>(it->second);
+    return true;
+  }
 
 private:
-    std::unordered_map<std::string, std::any> m_items;
+  std::unordered_map<std::string, std::any> m_items;
 };
-}; // namespace OHOS::ImagePlugin
+};     // namespace OHOS::ImagePlugin
 #endif // IMAGE_CODEC_FORMAT_H

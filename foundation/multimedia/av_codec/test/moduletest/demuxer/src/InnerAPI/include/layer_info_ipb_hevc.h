@@ -411,4 +411,4 @@ auto FrameLayerInfoIpbHevc = R"([
 	{"frameId": 371, "dts": 12323000, "layer": 0, "discardable": true}
 ])"_json;
 
-#endif //LAYER_INFO_IPB_HEVC_H
+#endif // LAYER_INFO_IPB_HEVC_H

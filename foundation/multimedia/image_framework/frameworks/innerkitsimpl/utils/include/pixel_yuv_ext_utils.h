@@ -16,11 +16,11 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_PIXEL_YUV_EXT_UTILS_H
 #define FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_PIXEL_YUV_EXT_UTILS_H
 
-#include <cstdlib>
-#include <cstdio>
-#include <string>
 #include "image_type.h"
 #include "iosfwd"
+#include <cstdio>
+#include <cstdlib>
+#include <string>
 
 #include "image_convert_tools.h"
 #include "image_converter.h"
@@ -29,33 +29,43 @@
 namespace OHOS {
 namespace Media {
 struct YuvPixels {
-    uint8_t *srcPixels;
-    uint8_t *dstPixels;
-    float xAxis;
-    float yAxis;
+  uint8_t *srcPixels;
+  uint8_t *dstPixels;
+  float xAxis;
+  float yAxis;
 };
 
 class PixelYuvExtUtils {
 public:
-    static bool BGRAToYuv420(const uint8_t *src, uint8_t *dst, int srcW, int srcH,
-        PixelFormat pixelFormat, YUVDataInfo &yuvDataInfo);
-    static bool Yuv420ToBGRA(const uint8_t *sample, uint8_t *dst_argb, Size &size,
-        PixelFormat pixelFormat, YUVDataInfo &info);
-    static bool Yuv420ToARGB(const uint8_t *sample, uint8_t *dst_argb, Size &size,
-        PixelFormat pixelFormat, YUVDataInfo &info);
-    static bool YuvRotate(uint8_t* srcPixels, const PixelFormat& format, YUVDataInfo& info, Size& dstSize,
-        uint8_t* dstPixels, YUVStrideInfo& dstStrides, OpenSourceLibyuv::RotationMode &rotateNum);
-    static void ConvertYuvMode(OpenSourceLibyuv ::FilterMode &filterMode, const AntiAliasingOption &option);
-    static void ScaleYuv420(float xAxis, float yAxis, const AntiAliasingOption &option,
-        YuvImageInfo &yuvInfo, uint8_t *src, uint8_t *dst, YUVStrideInfo &dstStrides);
-    static void ScaleYuv420(int32_t dst_width, int32_t dst_height, const AntiAliasingOption &option,
-        YuvImageInfo &yuvInfo, uint8_t *src, uint8_t *dst, YUVStrideInfo &dstStrides);
-    static bool Mirror(uint8_t *src, uint8_t *dst, Size &size, PixelFormat format, YUVDataInfo &info,
-        YUVStrideInfo &dstStrides, bool isReversed);
-    static bool FlipXaxis(uint8_t *src, uint8_t *dst, Size &size, PixelFormat format, YUVDataInfo &info,
-        YUVStrideInfo &dstStrides);
-    static bool NV12Rotate(uint8_t *src, PixelSize &size, YUVDataInfo &info,
-        OpenSourceLibyuv::RotationMode &rotateNum, uint8_t* dst, YUVStrideInfo &dstStrides);
+  static bool BGRAToYuv420(const uint8_t *src, uint8_t *dst, int srcW, int srcH,
+                           PixelFormat pixelFormat, YUVDataInfo &yuvDataInfo);
+  static bool Yuv420ToBGRA(const uint8_t *sample, uint8_t *dst_argb, Size &size,
+                           PixelFormat pixelFormat, YUVDataInfo &info);
+  static bool Yuv420ToARGB(const uint8_t *sample, uint8_t *dst_argb, Size &size,
+                           PixelFormat pixelFormat, YUVDataInfo &info);
+  static bool YuvRotate(uint8_t *srcPixels, const PixelFormat &format,
+                        YUVDataInfo &info, Size &dstSize, uint8_t *dstPixels,
+                        YUVStrideInfo &dstStrides,
+                        OpenSourceLibyuv::RotationMode &rotateNum);
+  static void ConvertYuvMode(OpenSourceLibyuv ::FilterMode &filterMode,
+                             const AntiAliasingOption &option);
+  static void ScaleYuv420(float xAxis, float yAxis,
+                          const AntiAliasingOption &option,
+                          YuvImageInfo &yuvInfo, uint8_t *src, uint8_t *dst,
+                          YUVStrideInfo &dstStrides);
+  static void ScaleYuv420(int32_t dst_width, int32_t dst_height,
+                          const AntiAliasingOption &option,
+                          YuvImageInfo &yuvInfo, uint8_t *src, uint8_t *dst,
+                          YUVStrideInfo &dstStrides);
+  static bool Mirror(uint8_t *src, uint8_t *dst, Size &size, PixelFormat format,
+                     YUVDataInfo &info, YUVStrideInfo &dstStrides,
+                     bool isReversed);
+  static bool FlipXaxis(uint8_t *src, uint8_t *dst, Size &size,
+                        PixelFormat format, YUVDataInfo &info,
+                        YUVStrideInfo &dstStrides);
+  static bool NV12Rotate(uint8_t *src, PixelSize &size, YUVDataInfo &info,
+                         OpenSourceLibyuv::RotationMode &rotateNum,
+                         uint8_t *dst, YUVStrideInfo &dstStrides);
 };
 } // namespace Media
 } // namespace OHOS

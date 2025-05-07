@@ -20,9 +20,9 @@
 #include <uv.h>
 #endif
 
+#include "dispatcher.h"
 #include "tooling/base/pt_params.h"
 #include "tooling/base/pt_returns.h"
-#include "dispatcher.h"
 
 #include "ecmascript/dfx/cpu_profiler/samples_record.h"
 #include "ecmascript/dfx/tracing/tracing.h"
@@ -31,73 +31,74 @@
 namespace panda::ecmascript::tooling {
 class TracingImpl final {
 public:
-    explicit TracingImpl(const EcmaVM *vm, ProtocolChannel *channel) : vm_(vm), frontend_(channel)
-    {
-    }
-    ~TracingImpl() = default;
+  explicit TracingImpl(const EcmaVM *vm, ProtocolChannel *channel)
+      : vm_(vm), frontend_(channel) {}
+  ~TracingImpl() = default;
 
-    std::unique_ptr<std::vector<TraceEvent>> End();
-    DispatchResponse GetCategories(std::vector<std::string> categories);
-    DispatchResponse RecordClockSyncMarker(std::string syncId);
-    DispatchResponse RequestMemoryDump(std::unique_ptr<RequestMemoryDumpParams> params,
-                                       std::string dumpGuid,  bool success);
-    DispatchResponse Start(std::unique_ptr<StartParams> params);
+  std::unique_ptr<std::vector<TraceEvent>> End();
+  DispatchResponse GetCategories(std::vector<std::string> categories);
+  DispatchResponse RecordClockSyncMarker(std::string syncId);
+  DispatchResponse
+  RequestMemoryDump(std::unique_ptr<RequestMemoryDumpParams> params,
+                    std::string dumpGuid, bool success);
+  DispatchResponse Start(std::unique_ptr<StartParams> params);
 #if defined(ECMASCRIPT_SUPPORT_TRACING)
-    static void TracingBufferUsageReport(uv_timer_t* handle);
+  static void TracingBufferUsageReport(uv_timer_t *handle);
 #endif
 
-    class DispatcherImpl final : public DispatcherBase {
-    public:
-        DispatcherImpl(ProtocolChannel *channel, std::unique_ptr<TracingImpl> tracing)
-            : DispatcherBase(channel), tracing_(std::move(tracing)) {}
-        ~DispatcherImpl() override = default;
-        void Dispatch(const DispatchRequest &request) override;
-        void End(const DispatchRequest &request);
-        void GetCategories(const DispatchRequest &request);
-        void RecordClockSyncMarker(const DispatchRequest &request);
-        void RequestMemoryDump(const DispatchRequest &request);
-        void Start(const DispatchRequest &request);
+  class DispatcherImpl final : public DispatcherBase {
+  public:
+    DispatcherImpl(ProtocolChannel *channel,
+                   std::unique_ptr<TracingImpl> tracing)
+        : DispatcherBase(channel), tracing_(std::move(tracing)) {}
+    ~DispatcherImpl() override = default;
+    void Dispatch(const DispatchRequest &request) override;
+    void End(const DispatchRequest &request);
+    void GetCategories(const DispatchRequest &request);
+    void RecordClockSyncMarker(const DispatchRequest &request);
+    void RequestMemoryDump(const DispatchRequest &request);
+    void Start(const DispatchRequest &request);
 
-        enum class Method {
-            END,
-            GET_CATEGORIES,
-            RECORD_CLOCK_SYNC_MARKER,
-            REQUEST_MEMORY_DUMP,
-            START,
-            UNKNOWN
-        };
-        Method GetMethodEnum(const std::string& method);
-
-    private:
-        NO_COPY_SEMANTIC(DispatcherImpl);
-        NO_MOVE_SEMANTIC(DispatcherImpl);
-
-        std::unique_ptr<TracingImpl> tracing_ {};
+    enum class Method {
+      END,
+      GET_CATEGORIES,
+      RECORD_CLOCK_SYNC_MARKER,
+      REQUEST_MEMORY_DUMP,
+      START,
+      UNKNOWN
     };
+    Method GetMethodEnum(const std::string &method);
 
-    class Frontend {
-    public:
-        explicit Frontend(ProtocolChannel *channel) : channel_(channel) {}
-        ~Frontend() = default;
+  private:
+    NO_COPY_SEMANTIC(DispatcherImpl);
+    NO_MOVE_SEMANTIC(DispatcherImpl);
 
-        void BufferUsage(double percentFull, int32_t eventCount, double value);
-        void DataCollected(std::unique_ptr<std::vector<TraceEvent>> traceEvents);
-        void TracingComplete();
+    std::unique_ptr<TracingImpl> tracing_{};
+  };
 
-    private:
-        bool AllowNotify() const;
-        ProtocolChannel *channel_ {nullptr};
-    };
+  class Frontend {
+  public:
+    explicit Frontend(ProtocolChannel *channel) : channel_(channel) {}
+    ~Frontend() = default;
+
+    void BufferUsage(double percentFull, int32_t eventCount, double value);
+    void DataCollected(std::unique_ptr<std::vector<TraceEvent>> traceEvents);
+    void TracingComplete();
+
+  private:
+    bool AllowNotify() const;
+    ProtocolChannel *channel_{nullptr};
+  };
 
 private:
-    NO_COPY_SEMANTIC(TracingImpl);
-    NO_MOVE_SEMANTIC(TracingImpl);
+  NO_COPY_SEMANTIC(TracingImpl);
+  NO_MOVE_SEMANTIC(TracingImpl);
 
-    const EcmaVM *vm_ {nullptr};
-    Frontend frontend_;
+  const EcmaVM *vm_{nullptr};
+  Frontend frontend_;
 #if defined(ECMASCRIPT_SUPPORT_TRACING)
-    uv_timer_t handle_ {};
+  uv_timer_t handle_{};
 #endif
 };
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling
 #endif

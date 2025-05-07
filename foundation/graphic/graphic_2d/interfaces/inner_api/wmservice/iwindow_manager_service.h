@@ -16,14 +16,13 @@
 #ifndef INTERFACES_INNERKITS_WMSERVICE_IWINDOW_MANAGER_SERVICE_H
 #define INTERFACES_INNERKITS_WMSERVICE_IWINDOW_MANAGER_SERVICE_H
 
-#include <vector>
 #include <promise.h>
 #include <refbase.h>
+#include <vector>
 #include <window_manager_type.h>
 
 #include "iwindow_change_listener_clazz.h"
 #include "iwindow_manager_display_listener_clazz.h"
-
 #include "window_manager_service_type.h"
 
 namespace OHOS {
@@ -31,15 +30,15 @@ class IWindowManagerService : public RefBase {
 public:
     virtual ~IWindowManagerService() = default;
 
-    virtual GSError GetDisplays(std::vector<struct WMDisplayInfo> &displays) = 0;
+    virtual GSError GetDisplays(std::vector<struct WMDisplayInfo>& displays) = 0;
     virtual sptr<PromisePowerStatus> GetDisplayPower(int32_t did) = 0;
     virtual sptr<PromiseWMError> SetDisplayPower(int32_t did, DispPowerStatus status) = 0;
     virtual sptr<PromiseBacklight> GetDisplayBacklight(int32_t did) = 0;
     virtual sptr<PromiseWMError> SetDisplayBacklight(int32_t did, uint32_t level) = 0;
     virtual sptr<PromiseWMError> SetDisplayMode(WMSDisplayMode modes) = 0;
-    virtual sptr<PromiseWMError> OnWindowListChange(IWindowChangeListenerClazz *listener) = 0;
-    virtual GSError GetDisplayModes(uint32_t &displayModes) = 0;
-    virtual GSError AddDisplayChangeListener(IWindowManagerDisplayListenerClazz *listener) = 0;
+    virtual sptr<PromiseWMError> OnWindowListChange(IWindowChangeListenerClazz* listener) = 0;
+    virtual GSError GetDisplayModes(uint32_t& displayModes) = 0;
+    virtual GSError AddDisplayChangeListener(IWindowManagerDisplayListenerClazz* listener) = 0;
 
     virtual GSError SetDisplayDirection(WMSDisplayDirection direction) = 0;
     virtual GSError OnDisplayDirectionChange(DisplayDirectionChangeFunc func) = 0;
@@ -73,7 +72,7 @@ public:
         return nullptr;
     }
 
-    virtual GSError CreateLaunchPage(const std::string &filename)
+    virtual GSError CreateLaunchPage(const std::string& filename)
     {
         return GSERROR_NOT_SUPPORT;
     }

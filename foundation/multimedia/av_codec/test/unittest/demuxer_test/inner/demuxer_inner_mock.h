@@ -16,30 +16,34 @@
 #ifndef DEMUXER_INNER_MOCK_H
 #define DEMUXER_INNER_MOCK_H
 
-#include "demuxer_mock.h"
-#include "common_mock.h"
-#include "avformat_inner_mock.h"
 #include "avdemuxer.h"
+#include "avformat_inner_mock.h"
+#include "common_mock.h"
+#include "demuxer_mock.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 class DemuxerInnerMock : public DemuxerMock {
 public:
-    explicit DemuxerInnerMock(std::shared_ptr<AVDemuxer> demuxer) : demuxer_(demuxer) {}
-    ~DemuxerInnerMock() = default;
-    int32_t Destroy() override;
-    int32_t SelectTrackByID(uint32_t trackIndex) override;
-    int32_t UnselectTrackByID(uint32_t trackIndex) override;
-    int32_t ReadSample(uint32_t trackIndex, std::shared_ptr<AVMemoryMock> sample,
-        AVCodecBufferInfo *bufferInfo, uint32_t &flag, bool checkBufferInfo) override;
-    int32_t SeekToTime(int64_t mSeconds, SeekMode mode) override;
-    int32_t GetIndexByRelativePresentationTimeUs(const uint32_t trackIndex,
-        const uint64_t relativePresentationTimeUs, uint32_t &index) override;
-    int32_t GetRelativePresentationTimeUsByIndex(const uint32_t trackIndex,
-        const uint32_t index, uint64_t &relativePresentationTimeUs) override;
+  explicit DemuxerInnerMock(std::shared_ptr<AVDemuxer> demuxer)
+      : demuxer_(demuxer) {}
+  ~DemuxerInnerMock() = default;
+  int32_t Destroy() override;
+  int32_t SelectTrackByID(uint32_t trackIndex) override;
+  int32_t UnselectTrackByID(uint32_t trackIndex) override;
+  int32_t ReadSample(uint32_t trackIndex, std::shared_ptr<AVMemoryMock> sample,
+                     AVCodecBufferInfo *bufferInfo, uint32_t &flag,
+                     bool checkBufferInfo) override;
+  int32_t SeekToTime(int64_t mSeconds, SeekMode mode) override;
+  int32_t GetIndexByRelativePresentationTimeUs(
+      const uint32_t trackIndex, const uint64_t relativePresentationTimeUs,
+      uint32_t &index) override;
+  int32_t GetRelativePresentationTimeUsByIndex(
+      const uint32_t trackIndex, const uint32_t index,
+      uint64_t &relativePresentationTimeUs) override;
 
 private:
-    std::shared_ptr<AVDemuxer> demuxer_ = nullptr;
+  std::shared_ptr<AVDemuxer> demuxer_ = nullptr;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

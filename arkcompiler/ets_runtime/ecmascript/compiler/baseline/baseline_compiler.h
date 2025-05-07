@@ -16,90 +16,81 @@
 #ifndef ECMASCRIPT_COMPILER_BASELINE_BASELINE_COMPILER_H
 #define ECMASCRIPT_COMPILER_BASELINE_BASELINE_COMPILER_H
 
-#include <unordered_map>
-#include "ecmascript/ecma_vm.h"
-#include "ecmascript/mem/machine_code.h"
 #include "ecmascript/compiler/baseline/baseline_assembler.h"
 #include "ecmascript/compiler/ecma_opcode_des.h"
+#include "ecmascript/ecma_vm.h"
+#include "ecmascript/mem/machine_code.h"
+#include <unordered_map>
 
 namespace panda::ecmascript::kungfu {
 
 class BytecodeNativePcOffsetTable {
 public:
-    BytecodeNativePcOffsetTable() = default;
-    ~BytecodeNativePcOffsetTable() = default;
+  BytecodeNativePcOffsetTable() = default;
+  ~BytecodeNativePcOffsetTable() = default;
 
-    void AddPosition(uint64_t nativePc)
-    {
-        ASSERT(nativePc - prevNativePc < 256); // 256: the max number can be presented by uint8_t
-        auto nativePcDiff = static_cast<uint8_t>(nativePc - prevNativePc);
-        nativePcDiffInfo.emplace_back(static_cast<uint8_t>(nativePcDiff));
-        prevNativePc = nativePc;
-    }
+  void AddPosition(uint64_t nativePc) {
+    ASSERT(nativePc - prevNativePc <
+           256); // 256: the max number can be presented by uint8_t
+    auto nativePcDiff = static_cast<uint8_t>(nativePc - prevNativePc);
+    nativePcDiffInfo.emplace_back(static_cast<uint8_t>(nativePcDiff));
+    prevNativePc = nativePc;
+  }
 
-    uint8_t *GetData()
-    {
-        return nativePcDiffInfo.data();
-    }
+  uint8_t *GetData() { return nativePcDiffInfo.data(); }
 
-    size_t GetSize() const
-    {
-        return nativePcDiffInfo.size();
-    }
+  size_t GetSize() const { return nativePcDiffInfo.size(); }
 
-    uint64_t GetPrevNativePc() const
-    {
-        return prevNativePc;
-    }
+  uint64_t GetPrevNativePc() const { return prevNativePc; }
 
 private:
-    uint64_t prevNativePc = 0;
-    std::vector<uint8_t> nativePcDiffInfo;
+  uint64_t prevNativePc = 0;
+  std::vector<uint8_t> nativePcDiffInfo;
 };
 
 class BaselineCompiler {
 public:
-    explicit BaselineCompiler(EcmaVM *inputVM)
-        : vm(inputVM), baselineAssembler(vm->GetJSOptions().GetTargetTriple()) {}
+  explicit BaselineCompiler(EcmaVM *inputVM)
+      : vm(inputVM), baselineAssembler(vm->GetJSOptions().GetTargetTriple()) {}
 
-    ~BaselineCompiler()
-    {
-        for (auto elem : jumpMap) {
-            if (elem.second != nullptr) {
-                delete elem.second;
-                elem.second = nullptr;
-            }
-        }
-        jumpMap.clear();
+  ~BaselineCompiler() {
+    for (auto elem : jumpMap) {
+      if (elem.second != nullptr) {
+        delete elem.second;
+        elem.second = nullptr;
+      }
     }
+    jumpMap.clear();
+  }
 
-    void Compile(const JSPandaFile *jsPandaFile, const MethodLiteral *methodLiteral);
+  void Compile(const JSPandaFile *jsPandaFile,
+               const MethodLiteral *methodLiteral);
 
-    BaselineAssembler &GetBaselineAssembler()
-    {
-        return baselineAssembler;
-    }
+  BaselineAssembler &GetBaselineAssembler() { return baselineAssembler; }
 
-    void CollectMemoryCodeInfos(MachineCodeDesc &codeDesc);
+  void CollectMemoryCodeInfos(MachineCodeDesc &codeDesc);
 
-    void SetPfHeaderAddr(const JSPandaFile *jsPandaFile);
+  void SetPfHeaderAddr(const JSPandaFile *jsPandaFile);
 
-    void GetJumpToOffsets(const uint8_t *start, const uint8_t *end, std::unordered_set<size_t> &jumpToOffsets) const;
+  void GetJumpToOffsets(const uint8_t *start, const uint8_t *end,
+                        std::unordered_set<size_t> &jumpToOffsets) const;
+
 private:
-    EcmaVM *vm = nullptr;
-    BaselineAssembler baselineAssembler;
-    size_t bytecodeOffset = 0;
-    std::unordered_map<size_t, JumpLabel*> jumpMap;
+  EcmaVM *vm = nullptr;
+  BaselineAssembler baselineAssembler;
+  size_t bytecodeOffset = 0;
+  std::unordered_map<size_t, JumpLabel *> jumpMap;
 
-#define BYTECODE_BASELINE_HANDLER(name) void Handle##name(const uint8_t *bytecodeArray);
-    ECMA_OPCODE_LIST(BYTECODE_BASELINE_HANDLER)
+#define BYTECODE_BASELINE_HANDLER(name)                                        \
+  void Handle##name(const uint8_t *bytecodeArray);
+  ECMA_OPCODE_LIST(BYTECODE_BASELINE_HANDLER)
 #undef BYTECODE_BASELINE_HANDLER
-    const uint8_t *pfHeaderAddr = nullptr;
-    const uint8_t *firstPC = nullptr;
-    static constexpr uint32_t ONE_BYTE_SIZE = 8;
-    static constexpr uint32_t TWO_BYTE_SIZE = 16;
-    static constexpr uint32_t THREE_BYTE_SIZE = 24;
-    BytecodeNativePcOffsetTable nativePcOffsetTable;
+  const uint8_t *pfHeaderAddr = nullptr;
+  const uint8_t *firstPC = nullptr;
+  static constexpr uint32_t ONE_BYTE_SIZE = 8;
+  static constexpr uint32_t TWO_BYTE_SIZE = 16;
+  static constexpr uint32_t THREE_BYTE_SIZE = 24;
+  BytecodeNativePcOffsetTable nativePcOffsetTable;
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_BASELINE_BASELINE_COMPILER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_BASELINE_BASELINE_COMPILER_H

@@ -16,8 +16,8 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_divider.h"
 
 #include "base/geometry/dimension.h"
-#include "bridge/declarative_frontend/jsview/models/divider_model_impl.h"
 #include "bridge/declarative_frontend/ark_theme/theme_apply/js_divider_theme.h"
+#include "bridge/declarative_frontend/jsview/models/divider_model_impl.h"
 #include "core/components/divider/divider_theme.h"
 #include "core/components_ng/pattern/divider/divider_model_ng.h"
 #include "core/pipeline/pipeline_base.h"

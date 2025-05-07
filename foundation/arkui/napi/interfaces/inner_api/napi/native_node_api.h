@@ -22,12 +22,12 @@
 #include <vector>
 
 #include "js_native_api.h"
-#include "node_api.h"
 #include "native_common.h"
+#include "node_api.h"
 
 typedef void (*NAPIGetJSCode)(const char** buf, int* bufLen);
 typedef void (*NapiNativeFinalize)(napi_env env, void* data, void* hint);
-typedef void* (*NapiDetachCallback)(napi_env env, void* nativeObject, void* hint); // hint: detach params
+typedef void* (*NapiDetachCallback)(napi_env env, void* nativeObject, void* hint);      // hint: detach params
 typedef napi_value (*NapiAttachCallback)(napi_env env, void* nativeObject, void* hint); // hint: attach params
 typedef struct napi_fast_native_scope__* napi_fast_native_scope;
 
@@ -54,11 +54,19 @@ NAPI_EXTERN napi_status napi_create_limit_runtime(napi_env env, napi_env* result
 NAPI_EXTERN void napi_module_with_js_register(napi_module_with_js* mod);
 NAPI_EXTERN napi_status napi_is_callable(napi_env env, napi_value value, bool* result);
 NAPI_EXTERN napi_status napi_create_runtime(napi_env env, napi_env* result_env);
-NAPI_EXTERN napi_status napi_serialize_inner(napi_env env, napi_value object, napi_value transfer_list,
-                                             napi_value clone_list, bool defaultTransfer, bool defaultCloneSendable,
+NAPI_EXTERN napi_status napi_serialize_inner(napi_env env,
+                                             napi_value object,
+                                             napi_value transfer_list,
+                                             napi_value clone_list,
+                                             bool defaultTransfer,
+                                             bool defaultCloneSendable,
                                              void** result);
-NAPI_EXTERN napi_status napi_run_actor(napi_env env, uint8_t* buffer, size_t bufferSize,
-                                       const char* descriptor, napi_value* result, char* entryPoint = nullptr);
+NAPI_EXTERN napi_status napi_run_actor(napi_env env,
+                                       uint8_t* buffer,
+                                       size_t bufferSize,
+                                       const char* descriptor,
+                                       napi_value* result,
+                                       char* entryPoint = nullptr);
 NAPI_EXTERN napi_status napi_wrap_with_size(napi_env env,
                                             napi_value js_object,
                                             void* native_object,
@@ -112,9 +120,7 @@ NAPI_EXTERN napi_status napi_get_own_property_descriptor(napi_env env,
                                                          const char* utf8name,
                                                          napi_value* result);
 NAPI_EXTERN napi_status napi_object_get_keys(napi_env env, napi_value data, napi_value* result);
-NAPI_EXTERN napi_status napi_get_print_string(napi_env env,
-                                              napi_value value,
-                                              std::string& result);
+NAPI_EXTERN napi_status napi_get_print_string(napi_env env, napi_value value, std::string& result);
 NAPI_EXTERN napi_status napi_send_event(napi_env env, const std::function<void()> cb, napi_event_priority priority);
 NAPI_EXTERN napi_status napi_open_fast_native_scope(napi_env env, napi_fast_native_scope* scope);
 NAPI_EXTERN napi_status napi_close_fast_native_scope(napi_env env, napi_fast_native_scope scope);

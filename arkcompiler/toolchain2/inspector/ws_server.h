@@ -29,31 +29,31 @@ namespace OHOS::ArkCompiler::Toolchain {
 class WebSocketServer;
 
 struct DebugInfo {
-    int socketfd {-2};
-    std::string componentName {};
-    int32_t instanceId {0};
-    int port {-1};
+  int socketfd{-2};
+  std::string componentName{};
+  int32_t instanceId{0};
+  int port{-1};
 };
 
 class WsServer {
 public:
-    WsServer(const DebugInfo& debugInfo, const std::function<void(std::string&&)>& onMessage);
-    ~WsServer();
-    void RunServer();
-    void ContinueRunserver();
-    void StopServer();
-    void SendReply(const std::string& message) const;
-    void NotifyDisconnectEvent() const;
+  WsServer(const DebugInfo &debugInfo,
+           const std::function<void(std::string &&)> &onMessage);
+  ~WsServer();
+  void RunServer();
+  void ContinueRunserver();
+  void StopServer();
+  void SendReply(const std::string &message) const;
+  void NotifyDisconnectEvent() const;
 
-    pthread_t tid_ {0};
+  pthread_t tid_{0};
 
 private:
-
-    std::atomic<bool> terminateExecution_ { false };
-    std::mutex wsMutex_;
-    DebugInfo debugInfo_ {};
-    std::function<void(std::string&&)> wsOnMessage_ {};
-    std::unique_ptr<WebSocketServer> webSocket_ { nullptr };
+  std::atomic<bool> terminateExecution_{false};
+  std::mutex wsMutex_;
+  DebugInfo debugInfo_{};
+  std::function<void(std::string &&)> wsOnMessage_{};
+  std::unique_ptr<WebSocketServer> webSocket_{nullptr};
 };
 } // namespace OHOS::ArkCompiler::Toolchain
 

@@ -17,17 +17,17 @@
 #define HCF_DETAILED_ASY_KEY_PARAMS_H
 
 typedef enum {
-    HCF_COMMON_PARAMS_SPEC = 0,
-    HCF_PRIVATE_KEY_SPEC = 1,
-    HCF_PUBLIC_KEY_SPEC = 2,
-    HCF_KEY_PAIR_SPEC = 3,
+  HCF_COMMON_PARAMS_SPEC = 0,
+  HCF_PRIVATE_KEY_SPEC = 1,
+  HCF_PUBLIC_KEY_SPEC = 2,
+  HCF_KEY_PAIR_SPEC = 3,
 } HcfAsyKeySpecType;
 
 typedef struct HcfAsyKeyParamsSpec HcfAsyKeyParamsSpec;
 
 struct HcfAsyKeyParamsSpec {
-    char *algName;
-    HcfAsyKeySpecType specType;
+  char *algName;
+  HcfAsyKeySpecType specType;
 };
 
 #ifdef __cplusplus

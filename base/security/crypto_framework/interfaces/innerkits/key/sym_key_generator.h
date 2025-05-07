@@ -16,9 +16,9 @@
 #ifndef HCF_SYM_KEY_GENERATOR_H
 #define HCF_SYM_KEY_GENERATOR_H
 
-#include <stdint.h>
 #include "result.h"
 #include "sym_key.h"
+#include <stdint.h>
 
 /**
  * @brief Provides a wrapped HcfSymKeyGenerator instance.
@@ -35,16 +35,17 @@ typedef struct HcfSymKeyGenerator HcfSymKeyGenerator;
  * @version 1.0
  */
 struct HcfSymKeyGenerator {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    /** Generate symmetric key object */
-    HcfResult (*generateSymKey)(HcfSymKeyGenerator *self, HcfSymKey **symKey);
+  /** Generate symmetric key object */
+  HcfResult (*generateSymKey)(HcfSymKeyGenerator *self, HcfSymKey **symKey);
 
-    /** Convert byte data to symmetric key object */
-    HcfResult (*convertSymKey)(HcfSymKeyGenerator *self, const HcfBlob *key, HcfSymKey **symKey);
+  /** Convert byte data to symmetric key object */
+  HcfResult (*convertSymKey)(HcfSymKeyGenerator *self, const HcfBlob *key,
+                             HcfSymKey **symKey);
 
-    /** Get the algorithm name of the current these key generator objects */
-    const char *(*getAlgoName)(HcfSymKeyGenerator *self);
+  /** Get the algorithm name of the current these key generator objects */
+  const char *(*getAlgoName)(HcfSymKeyGenerator *self);
 };
 
 #ifdef __cplusplus
@@ -54,13 +55,15 @@ extern "C" {
 /**
  * @brief Generate a symmetric key generator object based on the algorithm name.
  *
- * @param algoName Specifies the type of generated symmetric key generator object.
+ * @param algoName Specifies the type of generated symmetric key generator
+ * object.
  * @param returnObj return pointer to generate symmetric key generator object.
  * @return Returns the status code of the execution
  * @since 9
  * @version 1.0
  */
-HcfResult HcfSymKeyGeneratorCreate(const char *algoName, HcfSymKeyGenerator **returnObj);
+HcfResult HcfSymKeyGeneratorCreate(const char *algoName,
+                                   HcfSymKeyGenerator **returnObj);
 
 #ifdef __cplusplus
 }

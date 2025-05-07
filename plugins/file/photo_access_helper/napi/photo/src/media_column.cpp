@@ -44,15 +44,11 @@ const std::string MediaColumn::MEDIA_HIDDEN = "hidden";
 const std::string MediaColumn::MEDIA_PARENT_ID = "parent";
 const std::string MediaColumn::MEDIA_RELATIVE_PATH = "relative_path";
 const std::string MediaColumn::MEDIA_VIRTURL_PATH = "virtual_path";
-const std::set<std::string> MediaColumn::MEDIA_COLUMNS = {
-    MEDIA_ID, MEDIA_FILE_PATH, MEDIA_SIZE, MEDIA_TITLE, MEDIA_NAME, MEDIA_TYPE, MEDIA_MIME_TYPE,
-    MEDIA_OWNER_PACKAGE, MEDIA_PACKAGE_NAME, MEDIA_DEVICE_NAME, MEDIA_DATE_MODIFIED, MEDIA_DATE_ADDED,
-    MEDIA_DATE_TAKEN, MEDIA_DURATION, MEDIA_TIME_PENDING, MEDIA_IS_FAV, MEDIA_DATE_TRASHED,
-    MEDIA_DATE_DELETED, MEDIA_HIDDEN, MEDIA_PARENT_ID, MEDIA_RELATIVE_PATH, MEDIA_VIRTURL_PATH
-};
-const std::set<std::string> MediaColumn::DEFAULT_FETCH_COLUMNS = {
-    MEDIA_ID, MEDIA_FILE_PATH, MEDIA_NAME, MEDIA_TYPE
-};
+const std::set<std::string> MediaColumn::MEDIA_COLUMNS = { MEDIA_ID, MEDIA_FILE_PATH, MEDIA_SIZE, MEDIA_TITLE,
+    MEDIA_NAME, MEDIA_TYPE, MEDIA_MIME_TYPE, MEDIA_OWNER_PACKAGE, MEDIA_PACKAGE_NAME, MEDIA_DEVICE_NAME,
+    MEDIA_DATE_MODIFIED, MEDIA_DATE_ADDED, MEDIA_DATE_TAKEN, MEDIA_DURATION, MEDIA_TIME_PENDING, MEDIA_IS_FAV,
+    MEDIA_DATE_TRASHED, MEDIA_DATE_DELETED, MEDIA_HIDDEN, MEDIA_PARENT_ID, MEDIA_RELATIVE_PATH, MEDIA_VIRTURL_PATH };
+const std::set<std::string> MediaColumn::DEFAULT_FETCH_COLUMNS = { MEDIA_ID, MEDIA_FILE_PATH, MEDIA_NAME, MEDIA_TYPE };
 
 const std::string PhotoColumn::PHOTO_DIRTY = "dirty";
 const std::string PhotoColumn::PHOTO_CLOUD_ID = "cloud_id";
@@ -108,22 +104,21 @@ const std::string PhotoColumn::DEFAULT_PHOTO_URI = "file://media/Photo";
 const std::string PhotoColumn::PHOTO_CACHE_URI_PREFIX = "file://media/Photo/cache/";
 const std::string PhotoColumn::PHOTO_TYPE_URI = "/Photo";
 
-const std::set<std::string> PhotoColumn::PHOTO_COLUMNS = {
-    PhotoColumn::PHOTO_ORIENTATION, PhotoColumn::PHOTO_LATITUDE, PhotoColumn::PHOTO_LONGITUDE,
-    PhotoColumn::PHOTO_HEIGHT, PhotoColumn::PHOTO_WIDTH, PhotoColumn::PHOTO_LCD_VISIT_TIME, PhotoColumn::PHOTO_POSITION,
-    PhotoColumn::PHOTO_DIRTY, PhotoColumn::PHOTO_CLOUD_ID, PhotoColumn::CAMERA_SHOT_KEY, PhotoColumn::PHOTO_ALL_EXIF,
+const std::set<std::string> PhotoColumn::PHOTO_COLUMNS = { PhotoColumn::PHOTO_ORIENTATION, PhotoColumn::PHOTO_LATITUDE,
+    PhotoColumn::PHOTO_LONGITUDE, PhotoColumn::PHOTO_HEIGHT, PhotoColumn::PHOTO_WIDTH,
+    PhotoColumn::PHOTO_LCD_VISIT_TIME, PhotoColumn::PHOTO_POSITION, PhotoColumn::PHOTO_DIRTY,
+    PhotoColumn::PHOTO_CLOUD_ID, PhotoColumn::CAMERA_SHOT_KEY, PhotoColumn::PHOTO_ALL_EXIF,
     PhotoColumn::PHOTO_USER_COMMENT, PhotoColumn::PHOTO_DATE_YEAR, PhotoColumn::PHOTO_DATE_MONTH,
     PhotoColumn::PHOTO_DATE_DAY, PhotoColumn::PHOTO_EDIT_TIME, PhotoColumn::PHOTO_CLEAN_FLAG,
-    PhotoColumn::PHOTO_SHOOTING_MODE, PhotoColumn::PHOTO_SHOOTING_MODE_TAG, PhotoColumn::PHOTO_THUMB_STATUS
-};
+    PhotoColumn::PHOTO_SHOOTING_MODE, PhotoColumn::PHOTO_SHOOTING_MODE_TAG, PhotoColumn::PHOTO_THUMB_STATUS };
 
-bool PhotoColumn::IsPhotoColumn(const std::string &columnName)
+bool PhotoColumn::IsPhotoColumn(const std::string& columnName)
 {
     if (columnName == "count(*)") {
         return true;
     }
     return (PHOTO_COLUMNS.find(columnName) != PHOTO_COLUMNS.end()) ||
-        (MEDIA_COLUMNS.find(columnName) != MEDIA_COLUMNS.end());
+           (MEDIA_COLUMNS.find(columnName) != MEDIA_COLUMNS.end());
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

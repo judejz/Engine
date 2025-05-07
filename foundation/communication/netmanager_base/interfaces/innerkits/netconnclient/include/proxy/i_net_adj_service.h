@@ -18,8 +18,8 @@
 #include <list>
 
 #include "conn_ipc_interface_code.h"
-#include "iremote_broker.h"
 #include "i_net_adj_callback.h"
+#include "iremote_broker.h"
 #include "net_adj_iface_info.h"
 
 namespace OHOS {

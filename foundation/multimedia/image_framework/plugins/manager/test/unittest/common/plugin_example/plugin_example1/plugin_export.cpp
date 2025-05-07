@@ -14,12 +14,12 @@
  */
 
 #include "plugin_export.h"
-#include <map>
+#include "cloud_label_detector.h"
 #include "image_log.h"
+#include "label_detector.h"
 #include "plugin_class_base.h"
 #include "plugin_utils.h"
-#include "cloud_label_detector.h"
-#include "label_detector.h"
+#include <map>
 
 #undef LOG_DOMAIN
 #define LOG_DOMAIN LOG_TAG_DOMAIN_ID_PLUGIN
@@ -28,8 +28,8 @@
 #define LOG_TAG "plugin_example1"
 
 // this file shows how to write plugin_export.cpp file directly.
-// but this file can also be simplified using the code elements provided by plugin_utils.h,
-// see plugin_example2 and plugin_example3.
+// but this file can also be simplified using the code elements provided by
+// plugin_utils.h, see plugin_example2 and plugin_example3.
 using std::map;
 using std::string;
 
@@ -38,43 +38,45 @@ using ImplClassMap = map<const string, PluginObjectCreatorFunc>;
 
 static ImplClassMap implClassMap = {
     PLUGIN_EXPORT_REGISTER_CLASS(OHOS::PluginExample::LabelDetector)
-    PLUGIN_EXPORT_REGISTER_CLASS(OHOS::PluginExample::CloudLabelDetector)
-};
+        PLUGIN_EXPORT_REGISTER_CLASS(OHOS::PluginExample::CloudLabelDetector)};
 
-bool PluginExternalStart()
-{
-    IMAGE_LOGD("call PluginExternalStart() in package: %{public}s.", PACKAGE_NAME.c_str());
-    // in this example we don't have to do anything,
-    // but you may need to do some preparations below for your plugin...
-    return true;
+bool PluginExternalStart() {
+  IMAGE_LOGD("call PluginExternalStart() in package: %{public}s.",
+             PACKAGE_NAME.c_str());
+  // in this example we don't have to do anything,
+  // but you may need to do some preparations below for your plugin...
+  return true;
 }
 
-void PluginExternalStop()
-{
-    IMAGE_LOGD("call PluginExternalStop() in package: %{public}s.", PACKAGE_NAME.c_str());
-    // in this example we don't have to do anything,
-    // but you may need to do some cleaning work below for your plugin...
-    return;
+void PluginExternalStop() {
+  IMAGE_LOGD("call PluginExternalStop() in package: %{public}s.",
+             PACKAGE_NAME.c_str());
+  // in this example we don't have to do anything,
+  // but you may need to do some cleaning work below for your plugin...
+  return;
 }
 
-OHOS::MultimediaPlugin::PluginClassBase *PluginExternalCreate(const string &className)
-{
-    IMAGE_LOGD("PluginExternalCreate: create object for package: %{public}s, class: %{public}s.",
-        PACKAGE_NAME.c_str(), className.c_str());
+OHOS::MultimediaPlugin::PluginClassBase *
+PluginExternalCreate(const string &className) {
+  IMAGE_LOGD("PluginExternalCreate: create object for package: %{public}s, "
+             "class: %{public}s.",
+             PACKAGE_NAME.c_str(), className.c_str());
 
-    auto iter = implClassMap.find(className);
-    if (iter == implClassMap.end()) {
-        IMAGE_LOGE("PluginExternalCreate: failed to find class: %{public}s, in package: %{public}s.",
-            className.c_str(), PACKAGE_NAME.c_str());
-        return nullptr;
-    }
+  auto iter = implClassMap.find(className);
+  if (iter == implClassMap.end()) {
+    IMAGE_LOGE("PluginExternalCreate: failed to find class: %{public}s, in "
+               "package: %{public}s.",
+               className.c_str(), PACKAGE_NAME.c_str());
+    return nullptr;
+  }
 
-    auto creator = iter->second;
-    if (creator == nullptr) {
-        IMAGE_LOGE("PluginExternalCreate: null creator for class: %{public}s, in package: %{public}s.",
-            className.c_str(), PACKAGE_NAME.c_str());
-        return nullptr;
-    }
+  auto creator = iter->second;
+  if (creator == nullptr) {
+    IMAGE_LOGE("PluginExternalCreate: null creator for class: %{public}s, in "
+               "package: %{public}s.",
+               className.c_str(), PACKAGE_NAME.c_str());
+    return nullptr;
+  }
 
-    return creator();
+  return creator();
 }

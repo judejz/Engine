@@ -99,10 +99,14 @@ public:
         const NetConnectType& netConnectType, const NetConnectSubtype& netConnectSubtype) = 0;
     virtual int32_t NetConnectionPropertiesChange() = 0;
     virtual int32_t NetUnavailable() = 0;
-    virtual int32_t OnNetCapabilitiesChanged(
-        const std::shared_ptr<NetCapabilitiesAdapter> capabilities) { return 0; }
-    virtual int32_t OnNetConnectionPropertiesChanged(
-        const std::shared_ptr<NetConnectionPropertiesAdapter> properties) { return 0; }
+    virtual int32_t OnNetCapabilitiesChanged(const std::shared_ptr<NetCapabilitiesAdapter> capabilities)
+    {
+        return 0;
+    }
+    virtual int32_t OnNetConnectionPropertiesChanged(const std::shared_ptr<NetConnectionPropertiesAdapter> properties)
+    {
+        return 0;
+    }
 };
 
 class NetConnectAdapter {

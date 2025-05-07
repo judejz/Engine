@@ -58,8 +58,8 @@ class JsiAnimationBridge : public BaseAnimationBridge {
     DECLARE_ACE_TYPE(JsiAnimationBridge, BaseAnimationBridge)
 
 public:
-    JsiAnimationBridge(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& animationContext,
-                       NodeId nodeId);
+    JsiAnimationBridge(
+        const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& animationContext, NodeId nodeId);
     ~JsiAnimationBridge() override = default;
 
     void OnJsEngineDestroy() override

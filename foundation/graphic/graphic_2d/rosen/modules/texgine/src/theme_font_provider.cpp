@@ -19,9 +19,9 @@
 #include <mutex>
 
 #include "dynamic_font_style_set.h"
+#include "texgine/utils/exlog.h"
 #include "texgine_exception.h"
 #include "texgine_stream.h"
-#include "texgine/utils/exlog.h"
 #include "typeface.h"
 #include "variant_font_style_set.h"
 
@@ -44,7 +44,7 @@ std::shared_ptr<ThemeFontProvider> ThemeFontProvider::GetInstance() noexcept(tru
     return tfp;
 }
 
-int ThemeFontProvider::LoadFont(const std::string &familyName, const void *data, size_t datalen) noexcept(true)
+int ThemeFontProvider::LoadFont(const std::string& familyName, const void* data, size_t datalen) noexcept(true)
 {
     if (familyName.empty() || data == nullptr) {
         familyName_ = "";
@@ -77,7 +77,7 @@ int ThemeFontProvider::LoadFont(const std::string &familyName, const void *data,
     return SUCCESS;
 }
 
-std::shared_ptr<VariantFontStyleSet> ThemeFontProvider::MatchFamily(const std::string &familyName) noexcept(true)
+std::shared_ptr<VariantFontStyleSet> ThemeFontProvider::MatchFamily(const std::string& familyName) noexcept(true)
 {
     if (themeFontStyleSet_ != nullptr && (familyName == familyName_ || familyName.empty())) {
         return themeFontStyleSet_;

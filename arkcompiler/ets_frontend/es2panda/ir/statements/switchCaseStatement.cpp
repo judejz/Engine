@@ -20,36 +20,37 @@
 
 namespace panda::es2panda::ir {
 
-void SwitchCaseStatement::Iterate(const NodeTraverser &cb) const
-{
-    if (test_) {
-        cb(test_);
-    }
+void SwitchCaseStatement::Iterate(const NodeTraverser &cb) const {
+  if (test_) {
+    cb(test_);
+  }
 
-    for (auto *it : consequent_) {
-        cb(it);
-    }
+  for (auto *it : consequent_) {
+    cb(it);
+  }
 }
 
-void SwitchCaseStatement::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "SwitchCase"}, {"test", AstDumper::Nullable(test_)}, {"consequent", consequent_}});
+void SwitchCaseStatement::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "SwitchCase"},
+               {"test", AstDumper::Nullable(test_)},
+               {"consequent", consequent_}});
 }
 
-void SwitchCaseStatement::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void SwitchCaseStatement::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *SwitchCaseStatement::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+SwitchCaseStatement::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void SwitchCaseStatement::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    if (test_) {
-        test_ = std::get<ir::AstNode *>(cb(test_))->AsExpression();
-    }
+void SwitchCaseStatement::UpdateSelf(const NodeUpdater &cb,
+                                     [[maybe_unused]] binder::Binder *binder) {
+  if (test_) {
+    test_ = std::get<ir::AstNode *>(cb(test_))->AsExpression();
+  }
 
-    UpdateForMultipleTransformedStatements(cb, consequent_);
+  UpdateForMultipleTransformedStatements(cb, consequent_);
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

@@ -19,41 +19,42 @@
 #include <servmgr_hdi.h>
 
 #include "audio_adapter_info.h"
-#include "idevice_status_observer.h"
 #include "audio_pnp_server.h"
+#include "idevice_status_observer.h"
 
 namespace OHOS {
 namespace AudioStandard {
 class AudioPnpStatusCallback;
 class DeviceStatusListener {
 public:
-    DeviceStatusListener(IDeviceStatusObserver &observer);
-    ~DeviceStatusListener();
+  DeviceStatusListener(IDeviceStatusObserver &observer);
+  ~DeviceStatusListener();
 
-    int32_t RegisterDeviceStatusListener();
-    int32_t UnRegisterDeviceStatusListener();
+  int32_t RegisterDeviceStatusListener();
+  int32_t UnRegisterDeviceStatusListener();
 
-    IDeviceStatusObserver &deviceObserver_;
-    void OnPnpDeviceStatusChanged(const std::string &info);
+  IDeviceStatusObserver &deviceObserver_;
+  void OnPnpDeviceStatusChanged(const std::string &info);
 
 private:
-    AudioPnpServer *audioPnpServer_;
-    std::shared_ptr<AudioPnpStatusCallback> pnpDeviceCB_ = nullptr;
-    struct HDIServiceManager *hdiServiceManager_;
-    struct ServiceStatusListener *listener_;
+  AudioPnpServer *audioPnpServer_;
+  std::shared_ptr<AudioPnpStatusCallback> pnpDeviceCB_ = nullptr;
+  struct HDIServiceManager *hdiServiceManager_;
+  struct ServiceStatusListener *listener_;
 };
 
 class AudioPnpStatusCallback : public AudioPnpDeviceChangeCallback {
 public:
-    AudioPnpStatusCallback();
+  AudioPnpStatusCallback();
 
-    virtual ~AudioPnpStatusCallback();
+  virtual ~AudioPnpStatusCallback();
 
-    void OnPnpDeviceStatusChanged(const std::string &info);
+  void OnPnpDeviceStatusChanged(const std::string &info);
 
-    void SetDeviceStatusListener(DeviceStatusListener *listener);
+  void SetDeviceStatusListener(DeviceStatusListener *listener);
+
 private:
-    DeviceStatusListener *listener_ = nullptr;
+  DeviceStatusListener *listener_ = nullptr;
 };
 } // namespace AudioStandard
 } // namespace OHOS

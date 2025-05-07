@@ -14,9 +14,9 @@
  */
 #ifndef DFXSTRING_H
 #define DFXSTRING_H
+#include <securec.h>
 #include <stdarg.h>
 #include <string>
-#include <securec.h>
 
 namespace OHOS::Rosen {
 constexpr int STRING_BUF_SIZE = 4096;
@@ -47,7 +47,7 @@ private:
         int n;
         std::string result;
         va_list tmp_args;
-        char buf[STRING_BUF_SIZE] = {0};
+        char buf[STRING_BUF_SIZE] = { 0 };
         va_copy(tmp_args, args);
         n = vsnprintf_s(buf, sizeof(buf), sizeof(buf) - 1, fmt, tmp_args);
         va_end(tmp_args);

@@ -23,59 +23,67 @@
 namespace maplebe {
 using namespace maple;
 
-bool CgRegSavesOpt::PhaseRun(maplebe::CGFunc &f)
-{
-    if (Globals::GetInstance()->GetOptimLevel() <= CGOptions::kLevel1) {
-        return false;
-    }
+bool CgRegSavesOpt::PhaseRun(maplebe::CGFunc &f) {
+  if (Globals::GetInstance()->GetOptimLevel() <= CGOptions::kLevel1) {
+    return false;
+  }
 
-    /* Perform loop analysis, result to be obtained in CGFunc */
-    (void)GetAnalysisInfoHook()->ForceRunAnalysisPhase<MapleFunctionPhase<CGFunc>, CGFunc>(&CgLoopAnalysis::id, f);
+  /* Perform loop analysis, result to be obtained in CGFunc */
+  (void)GetAnalysisInfoHook()
+      ->ForceRunAnalysisPhase<MapleFunctionPhase<CGFunc>, CGFunc>(
+          &CgLoopAnalysis::id, f);
 
-    /* Perform live analysis, result to be obtained in CGFunc */
-    LiveAnalysis *live = nullptr;
-    MaplePhase *it =
-        GetAnalysisInfoHook()->ForceRunAnalysisPhase<MapleFunctionPhase<CGFunc>, CGFunc>(&CgLiveAnalysis::id, f);
-    live = static_cast<CgLiveAnalysis *>(it)->GetResult();
-    CHECK_FATAL(live != nullptr, "null ptr check");
-    /* revert liveanalysis result container. */
-    live->ResetLiveSet();
+  /* Perform live analysis, result to be obtained in CGFunc */
+  LiveAnalysis *live = nullptr;
+  MaplePhase *it =
+      GetAnalysisInfoHook()
+          ->ForceRunAnalysisPhase<MapleFunctionPhase<CGFunc>, CGFunc>(
+              &CgLiveAnalysis::id, f);
+  live = static_cast<CgLiveAnalysis *>(it)->GetResult();
+  CHECK_FATAL(live != nullptr, "null ptr check");
+  /* revert liveanalysis result container. */
+  live->ResetLiveSet();
 
-    /* Perform dom analysis, result to be inserted into AArch64RegSavesOpt object */
-    DomAnalysis *dom = nullptr;
-    PostDomAnalysis *pdom = nullptr;
-    LoopAnalysis *loop = nullptr;
-    if (Globals::GetInstance()->GetOptimLevel() >= CGOptions::kLevel1 &&
-        f.GetCG()->GetCGOptions().DoColoringBasedRegisterAllocation()) {
-        MaplePhase *phase =
-            GetAnalysisInfoHook()->ForceRunAnalysisPhase<MapleFunctionPhase<CGFunc>, CGFunc>(&CgDomAnalysis::id, f);
-        dom = static_cast<CgDomAnalysis *>(phase)->GetResult();
-        CHECK_FATAL(dom != nullptr, "null ptr check");
-        phase =
-            GetAnalysisInfoHook()->ForceRunAnalysisPhase<MapleFunctionPhase<CGFunc>, CGFunc>(&CgPostDomAnalysis::id, f);
-        pdom = static_cast<CgPostDomAnalysis *>(phase)->GetResult();
-        CHECK_FATAL(pdom != nullptr, "null ptr check");
-        loop = static_cast<CgLoopAnalysis*>(phase)->GetResult();
-        CHECK_FATAL(loop != nullptr, "null ptr check");
-    }
+  /* Perform dom analysis, result to be inserted into AArch64RegSavesOpt object
+   */
+  DomAnalysis *dom = nullptr;
+  PostDomAnalysis *pdom = nullptr;
+  LoopAnalysis *loop = nullptr;
+  if (Globals::GetInstance()->GetOptimLevel() >= CGOptions::kLevel1 &&
+      f.GetCG()->GetCGOptions().DoColoringBasedRegisterAllocation()) {
+    MaplePhase *phase =
+        GetAnalysisInfoHook()
+            ->ForceRunAnalysisPhase<MapleFunctionPhase<CGFunc>, CGFunc>(
+                &CgDomAnalysis::id, f);
+    dom = static_cast<CgDomAnalysis *>(phase)->GetResult();
+    CHECK_FATAL(dom != nullptr, "null ptr check");
+    phase = GetAnalysisInfoHook()
+                ->ForceRunAnalysisPhase<MapleFunctionPhase<CGFunc>, CGFunc>(
+                    &CgPostDomAnalysis::id, f);
+    pdom = static_cast<CgPostDomAnalysis *>(phase)->GetResult();
+    CHECK_FATAL(pdom != nullptr, "null ptr check");
+    loop = static_cast<CgLoopAnalysis *>(phase)->GetResult();
+    CHECK_FATAL(loop != nullptr, "null ptr check");
+  }
 
-    MemPool *memPool = GetPhaseMemPool();
-    RegSavesOpt *regSavesOpt = nullptr;
+  MemPool *memPool = GetPhaseMemPool();
+  RegSavesOpt *regSavesOpt = nullptr;
 #if TARGAARCH64
-    DEBUG_ASSERT(dom != nullptr, "nullptr check");
-    regSavesOpt = memPool->New<AArch64RegSavesOpt>(f, *memPool, *dom, *pdom, *loop);
+  DEBUG_ASSERT(dom != nullptr, "nullptr check");
+  regSavesOpt =
+      memPool->New<AArch64RegSavesOpt>(f, *memPool, *dom, *pdom, *loop);
 #elif || TARGRISCV64
-    regSavesOpt = memPool->New<Riscv64RegSavesOpt>(f, *memPool);
+  regSavesOpt = memPool->New<Riscv64RegSavesOpt>(f, *memPool);
 #endif
 
-    if (regSavesOpt) {
-        regSavesOpt->SetEnabledDebug(false); /* To turn on debug trace */
-        if (regSavesOpt->GetEnabledDebug()) {
-            dom->Dump();
-        }
-        regSavesOpt->Run();
+  if (regSavesOpt) {
+    regSavesOpt->SetEnabledDebug(false); /* To turn on debug trace */
+    if (regSavesOpt->GetEnabledDebug()) {
+      dom->Dump();
     }
-    return true;
+    regSavesOpt->Run();
+  }
+  return true;
 }
 MAPLE_TRANSFORM_PHASE_REGISTER(CgRegSavesOpt, regsaves)
 } /* namespace maplebe */

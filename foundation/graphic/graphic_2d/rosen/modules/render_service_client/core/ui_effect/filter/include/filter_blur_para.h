@@ -15,6 +15,7 @@
 #ifndef UIEFFECT_FILTER_BLUR_PARA_H
 #define UIEFFECT_FILTER_BLUR_PARA_H
 #include <iostream>
+
 #include "filter_para.h"
 
 namespace OHOS {
@@ -26,7 +27,7 @@ public:
         this->type_ = FilterPara::ParaType::BLUR;
     }
     ~FilterBlurPara() override = default;
-    
+
     void SetRadius(float radius)
     {
         radius_ = radius;

@@ -19,59 +19,68 @@
 #include "ecmascript/js_iterator.h"
 
 namespace panda::ecmascript {
-JSHandle<JSObject> GeneratorHelper::Next(JSThread *thread, const JSHandle<GeneratorContext> &genContext,
-                                         JSTaggedValue value)
-{
-    JSHandle<JSGeneratorObject> genObject(thread, genContext->GetGeneratorObject());
-    genObject->SetResumeResult(thread, value);
-    genObject->SetGeneratorState(JSGeneratorState::EXECUTING);
-    genObject->SetResumeMode(GeneratorResumeMode::NEXT);
+JSHandle<JSObject>
+GeneratorHelper::Next(JSThread *thread,
+                      const JSHandle<GeneratorContext> &genContext,
+                      JSTaggedValue value) {
+  JSHandle<JSGeneratorObject> genObject(thread,
+                                        genContext->GetGeneratorObject());
+  genObject->SetResumeResult(thread, value);
+  genObject->SetGeneratorState(JSGeneratorState::EXECUTING);
+  genObject->SetResumeMode(GeneratorResumeMode::NEXT);
 
-    JSTaggedValue next = EcmaInterpreter::GeneratorReEnterInterpreter(thread, genContext);
-    JSHandle<JSTaggedValue> nextValue(thread, next);
+  JSTaggedValue next =
+      EcmaInterpreter::GeneratorReEnterInterpreter(thread, genContext);
+  JSHandle<JSTaggedValue> nextValue(thread, next);
 
-    if (genObject->IsSuspendYield()) {
-        return JSHandle<JSObject>::Cast(nextValue);
-    }
+  if (genObject->IsSuspendYield()) {
+    return JSHandle<JSObject>::Cast(nextValue);
+  }
+  genObject->SetGeneratorState(JSGeneratorState::COMPLETED);
+  RETURN_HANDLE_IF_ABRUPT_COMPLETION(JSObject, thread);
+  return JSIterator::CreateIterResultObject(thread, nextValue, true);
+}
+
+JSHandle<JSObject>
+GeneratorHelper::Return(JSThread *thread,
+                        const JSHandle<GeneratorContext> &genContext,
+                        JSTaggedValue value) {
+  JSHandle<JSGeneratorObject> genObject(thread,
+                                        genContext->GetGeneratorObject());
+  genObject->SetResumeMode(GeneratorResumeMode::RETURN);
+  genObject->SetResumeResult(thread, value);
+
+  JSTaggedValue res =
+      EcmaInterpreter::GeneratorReEnterInterpreter(thread, genContext);
+  JSHandle<JSTaggedValue> returnValue(thread, res);
+  // change state to completed
+  if (genObject->IsExecuting()) {
     genObject->SetGeneratorState(JSGeneratorState::COMPLETED);
-    RETURN_HANDLE_IF_ABRUPT_COMPLETION(JSObject, thread);
-    return JSIterator::CreateIterResultObject(thread, nextValue, true);
+  }
+  RETURN_HANDLE_IF_ABRUPT_COMPLETION(JSObject, thread);
+  return JSIterator::CreateIterResultObject(thread, returnValue, true);
 }
 
-JSHandle<JSObject> GeneratorHelper::Return(JSThread *thread, const JSHandle<GeneratorContext> &genContext,
-                                           JSTaggedValue value)
-{
-    JSHandle<JSGeneratorObject> genObject(thread, genContext->GetGeneratorObject());
-    genObject->SetResumeMode(GeneratorResumeMode::RETURN);
-    genObject->SetResumeResult(thread, value);
+JSHandle<JSObject>
+GeneratorHelper::Throw(JSThread *thread,
+                       const JSHandle<GeneratorContext> &genContext,
+                       JSTaggedValue value) {
+  JSHandle<JSGeneratorObject> genObject(thread,
+                                        genContext->GetGeneratorObject());
+  genObject->SetResumeMode(GeneratorResumeMode::THROW);
+  genObject->SetResumeResult(thread, value);
 
-    JSTaggedValue res = EcmaInterpreter::GeneratorReEnterInterpreter(thread, genContext);
-    JSHandle<JSTaggedValue> returnValue(thread, res);
-    // change state to completed
-    if (genObject->IsExecuting()) {
-        genObject->SetGeneratorState(JSGeneratorState::COMPLETED);
-    }
-    RETURN_HANDLE_IF_ABRUPT_COMPLETION(JSObject, thread);
-    return JSIterator::CreateIterResultObject(thread, returnValue, true);
+  JSTaggedValue res =
+      EcmaInterpreter::GeneratorReEnterInterpreter(thread, genContext);
+  JSHandle<JSTaggedValue> throwValue(thread, res);
+
+  if (genObject->IsSuspendYield()) {
+    return JSHandle<JSObject>::Cast(throwValue);
+  }
+
+  // change state to completed
+  genObject->SetGeneratorState(JSGeneratorState::COMPLETED);
+  RETURN_HANDLE_IF_ABRUPT_COMPLETION(JSObject, thread);
+  return JSIterator::CreateIterResultObject(thread, throwValue, true);
 }
-
-JSHandle<JSObject> GeneratorHelper::Throw(JSThread *thread, const JSHandle<GeneratorContext> &genContext,
-                                          JSTaggedValue value)
-{
-    JSHandle<JSGeneratorObject> genObject(thread, genContext->GetGeneratorObject());
-    genObject->SetResumeMode(GeneratorResumeMode::THROW);
-    genObject->SetResumeResult(thread, value);
-
-    JSTaggedValue res = EcmaInterpreter::GeneratorReEnterInterpreter(thread, genContext);
-    JSHandle<JSTaggedValue> throwValue(thread, res);
-
-    if (genObject->IsSuspendYield()) {
-        return JSHandle<JSObject>::Cast(throwValue);
-    }
-
-    // change state to completed
-    genObject->SetGeneratorState(JSGeneratorState::COMPLETED);
-    RETURN_HANDLE_IF_ABRUPT_COMPLETION(JSObject, thread);
-    return JSIterator::CreateIterResultObject(thread, throwValue, true);
-}
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

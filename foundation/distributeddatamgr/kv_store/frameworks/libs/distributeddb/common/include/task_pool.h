@@ -26,29 +26,29 @@ using Task = std::function<void(void)>;
 
 class TaskPool {
 public:
-    // Start the task pool.
-    virtual int Start() = 0;
+  // Start the task pool.
+  virtual int Start() = 0;
 
-    // Stop the task pool.
-    virtual void Stop() = 0;
+  // Stop the task pool.
+  virtual void Stop() = 0;
 
-    // Schedule a task, the task can be ran in any thread.
-    virtual int Schedule(const Task &task) = 0;
+  // Schedule a task, the task can be ran in any thread.
+  virtual int Schedule(const Task &task) = 0;
 
-    // Schedule tasks using FIFO policy(tasks with the same 'tag').
-    virtual int Schedule(const std::string &tag, const Task &task) = 0;
+  // Schedule tasks using FIFO policy(tasks with the same 'tag').
+  virtual int Schedule(const std::string &tag, const Task &task) = 0;
 
-    // Shrink memory associated with the given tag if possible.
-    virtual void ShrinkMemory(const std::string &tag) = 0;
+  // Shrink memory associated with the given tag if possible.
+  virtual void ShrinkMemory(const std::string &tag) = 0;
 
-    // Create/Destroy a task pool.
-    static TaskPool *Create(int maxThreads, int minThreads, int &errCode);
-    static void Release(TaskPool *&taskPool);
+  // Create/Destroy a task pool.
+  static TaskPool *Create(int maxThreads, int minThreads, int &errCode);
+  static void Release(TaskPool *&taskPool);
 
 protected:
-    TaskPool() = default;
-    virtual ~TaskPool() {}
-    DISABLE_COPY_ASSIGN_MOVE(TaskPool);
+  TaskPool() = default;
+  virtual ~TaskPool() {}
+  DISABLE_COPY_ASSIGN_MOVE(TaskPool);
 };
 } // namespace DistributedDB
 

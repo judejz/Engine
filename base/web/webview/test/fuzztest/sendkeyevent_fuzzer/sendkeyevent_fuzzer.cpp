@@ -21,28 +21,28 @@
 #include "nweb_create_window.h"
 
 namespace OHOS {
-    std::shared_ptr<OHOS::NWeb::NWeb> g_nweb = nullptr;
-    bool SendKeyEventFuzzTest(const uint8_t* data, size_t size)
-    {
-        if ((data == nullptr) || (size < sizeof(int32_t))) {
-            return true;
-        }
-        g_nweb = NWeb::GetNwebForTest();
-        if (g_nweb == nullptr) {
-            return true;
-        }
-        int32_t keyCode;
-        int32_t keyAction;
-        if (memcpy_s(&keyCode, sizeof(int32_t), data, sizeof(int32_t)) != 0) {
-            return true;
-        }
-        if (memcpy_s(&keyAction, sizeof(int32_t), data, sizeof(int32_t)) != 0) {
-            return true;
-        }
-        g_nweb->SendKeyEvent(keyCode, keyAction);
+std::shared_ptr<OHOS::NWeb::NWeb> g_nweb = nullptr;
+bool SendKeyEventFuzzTest(const uint8_t* data, size_t size)
+{
+    if ((data == nullptr) || (size < sizeof(int32_t))) {
         return true;
     }
+    g_nweb = NWeb::GetNwebForTest();
+    if (g_nweb == nullptr) {
+        return true;
+    }
+    int32_t keyCode;
+    int32_t keyAction;
+    if (memcpy_s(&keyCode, sizeof(int32_t), data, sizeof(int32_t)) != 0) {
+        return true;
+    }
+    if (memcpy_s(&keyAction, sizeof(int32_t), data, sizeof(int32_t)) != 0) {
+        return true;
+    }
+    g_nweb->SendKeyEvent(keyCode, keyAction);
+    return true;
 }
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

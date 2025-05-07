@@ -19,46 +19,50 @@
 #include "kv_store_delegate_manager.h"
 
 enum class CrudMode {
-    PUT_BATCH = 0,
-    UPDATE_BATCH = 1,
-    DELETE_BATCH = 2,
-    CLEAR = 3,
-    PUT = 4,
-    DELETE = 5,
+  PUT_BATCH = 0,
+  UPDATE_BATCH = 1,
+  DELETE_BATCH = 2,
+  CLEAR = 3,
+  PUT = 4,
+  DELETE = 5,
 };
 class DistributedCrudTransactionTools final {
 public:
+  DistributedCrudTransactionTools(DistributedDB::KvStoreDelegate &delegate,
+                                  CrudMode first, CrudMode second, bool preset,
+                                  bool isLocal);
+  ~DistributedCrudTransactionTools() {}
+  bool testCrudTransaction();
 
-    DistributedCrudTransactionTools(DistributedDB::KvStoreDelegate &delegate,
-        CrudMode first, CrudMode second, bool preset, bool isLocal);
-    ~DistributedCrudTransactionTools() {}
-    bool testCrudTransaction();
-
-    // Delete the copy and assign constructors
-    DistributedCrudTransactionTools(const DistributedCrudTransactionTools &distributeDBTools) = delete;
-    DistributedCrudTransactionTools& operator=(const DistributedCrudTransactionTools &distributeDBTools) = delete;
-    DistributedCrudTransactionTools(DistributedCrudTransactionTools &&distributeDBTools) = delete;
-    DistributedCrudTransactionTools& operator=(DistributedCrudTransactionTools &&distributeDBTools) = delete;
+  // Delete the copy and assign constructors
+  DistributedCrudTransactionTools(
+      const DistributedCrudTransactionTools &distributeDBTools) = delete;
+  DistributedCrudTransactionTools &
+  operator=(const DistributedCrudTransactionTools &distributeDBTools) = delete;
+  DistributedCrudTransactionTools(
+      DistributedCrudTransactionTools &&distributeDBTools) = delete;
+  DistributedCrudTransactionTools &
+  operator=(DistributedCrudTransactionTools &&distributeDBTools) = delete;
 
 private:
-    bool PresetValue();
-    bool CheckFirst();
-    bool CheckSecond();
-    void Check();
-    bool Action1(DistributedDB::KvStoreDelegate &delegate);
-    bool Action2(DistributedDB::KvStoreDelegate &delegate);
-    DistributedDB::KvStoreDelegate *storeDelegate_;
-    CrudMode firstMode_;
-    CrudMode secondMode_;
-    bool isLocal_;
-    bool needPresetData_;
-    unsigned long presetCount_ = 128;
-    int presetValue_ = 1;
-    std::vector<DistributedDB::Entry> entriesBatch_;
-    std::vector<DistributedDB::Key> allKeys_;
-    bool firstComplete_ = false;
-    bool secondComplete_ = false;
-    bool success_ = true;
+  bool PresetValue();
+  bool CheckFirst();
+  bool CheckSecond();
+  void Check();
+  bool Action1(DistributedDB::KvStoreDelegate &delegate);
+  bool Action2(DistributedDB::KvStoreDelegate &delegate);
+  DistributedDB::KvStoreDelegate *storeDelegate_;
+  CrudMode firstMode_;
+  CrudMode secondMode_;
+  bool isLocal_;
+  bool needPresetData_;
+  unsigned long presetCount_ = 128;
+  int presetValue_ = 1;
+  std::vector<DistributedDB::Entry> entriesBatch_;
+  std::vector<DistributedDB::Key> allKeys_;
+  bool firstComplete_ = false;
+  bool secondComplete_ = false;
+  bool success_ = true;
 };
 #endif // OMIT_MULTI_VER
 #endif // DISTRIBUTED_DB_MODULE_CRUD_TRANSACTION_TOOLS_H

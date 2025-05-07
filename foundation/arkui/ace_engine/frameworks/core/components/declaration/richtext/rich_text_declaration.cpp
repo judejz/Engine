@@ -33,8 +33,7 @@ bool RichTextDeclaration::SetSpecializedAttr(const std::pair<std::string, std::s
 {
     static const LinearMapNode<void (*)(RichTextDeclaration&, const std::string&)> richTextAttrOperators[] = {
         { DOM_RICH_TEXT_DATA,
-          [](RichTextDeclaration& declaration, const std::string& data) { declaration.SetData(data); }
-        },
+            [](RichTextDeclaration& declaration, const std::string& data) { declaration.SetData(data); } },
     };
     auto item = BinarySearchFindIndex(richTextAttrOperators, ArraySize(richTextAttrOperators), attr.first.c_str());
     if (item != -1) {
@@ -47,18 +46,20 @@ bool RichTextDeclaration::SetSpecializedAttr(const std::pair<std::string, std::s
 bool RichTextDeclaration::SetSpecializedEvent(int32_t pageId, const std::string& eventId, const std::string& event)
 {
     static const LinearMapNode<void (*)(RichTextDeclaration&, const EventMarker&)> eventOperators[] = {
-        { DOM_LOAD_COMPLETE, [](RichTextDeclaration& declaration, const EventMarker& event) {
-            auto& richTextEvent = declaration.MaybeResetEvent<RichTextEvent>(EventTag::SPECIALIZED_EVENT);
-            if (richTextEvent.IsValid()) {
-                richTextEvent.pageFinishEventId = event;
-            }}
-        },
-        { DOM_LOAD_START, [](RichTextDeclaration& declaration, const EventMarker& event) {
-            auto& richTextEvent = declaration.MaybeResetEvent<RichTextEvent>(EventTag::SPECIALIZED_EVENT);
-            if (richTextEvent.IsValid()) {
-                richTextEvent.pageStartEventId = event;
-            }}
-        },
+        { DOM_LOAD_COMPLETE,
+            [](RichTextDeclaration& declaration, const EventMarker& event) {
+                auto& richTextEvent = declaration.MaybeResetEvent<RichTextEvent>(EventTag::SPECIALIZED_EVENT);
+                if (richTextEvent.IsValid()) {
+                    richTextEvent.pageFinishEventId = event;
+                }
+            } },
+        { DOM_LOAD_START,
+            [](RichTextDeclaration& declaration, const EventMarker& event) {
+                auto& richTextEvent = declaration.MaybeResetEvent<RichTextEvent>(EventTag::SPECIALIZED_EVENT);
+                if (richTextEvent.IsValid()) {
+                    richTextEvent.pageStartEventId = event;
+                }
+            } },
     };
     auto operatorIter = BinarySearchFindIndex(eventOperators, ArraySize(eventOperators), event.c_str());
     if (operatorIter != -1) {

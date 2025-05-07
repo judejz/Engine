@@ -26,36 +26,37 @@
 
 namespace panda::pandasm {
 struct Program;
-}  // namespace panda::pandasm
+} // namespace panda::pandasm
 
 namespace panda::es2panda::parser {
 class Program;
-}  // namespace panda::es2panda::parser
+} // namespace panda::es2panda::parser
 
 namespace panda::es2panda::compiler {
 class CompileFuncQueue;
 
 class CompilerImpl {
 public:
-    explicit CompilerImpl(size_t threadCount): threadCount_(threadCount) {}
-    ~CompilerImpl();
-    NO_COPY_SEMANTIC(CompilerImpl);
-    NO_MOVE_SEMANTIC(CompilerImpl);
+  explicit CompilerImpl(size_t threadCount) : threadCount_(threadCount) {}
+  ~CompilerImpl();
+  NO_COPY_SEMANTIC(CompilerImpl);
+  NO_MOVE_SEMANTIC(CompilerImpl);
 
-    panda::pandasm::Program *Compile(parser::Program *program, const es2panda::CompilerOptions &options,
-                                     const std::string &debugInfoSourceFile, const std::string &pkgName);
-    static void DumpAsm(const panda::pandasm::Program *prog);
+  panda::pandasm::Program *Compile(parser::Program *program,
+                                   const es2panda::CompilerOptions &options,
+                                   const std::string &debugInfoSourceFile,
+                                   const std::string &pkgName);
+  static void DumpAsm(const panda::pandasm::Program *prog);
 
-    void AddPatchFixHelper(util::PatchFix *patchFixHelper)
-    {
-        patchFixHelper_ = patchFixHelper;
-    }
+  void AddPatchFixHelper(util::PatchFix *patchFixHelper) {
+    patchFixHelper_ = patchFixHelper;
+  }
 
 private:
-    size_t threadCount_ {0};
-    CompileFuncQueue *queue_ {nullptr};
-    util::PatchFix *patchFixHelper_ {nullptr};
+  size_t threadCount_{0};
+  CompileFuncQueue *queue_{nullptr};
+  util::PatchFix *patchFixHelper_{nullptr};
 };
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

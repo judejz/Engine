@@ -85,7 +85,7 @@ float LayoutNavBar(LayoutWrapper* layoutWrapper, const RefPtr<NavigationGroupNod
     auto navigationGeometryNode = layoutWrapper->GetGeometryNode();
     auto navBarOffset = OffsetT<float>(0.0f, 0.0f);
     bool isNavBarInRight = (position == NavBarPosition::END && !AceApplicationInfo::GetInstance().IsRightToLeft()) ||
-        (position == NavBarPosition::START && AceApplicationInfo::GetInstance().IsRightToLeft());
+                           (position == NavBarPosition::START && AceApplicationInfo::GetInstance().IsRightToLeft());
     if (isNavBarInRight) {
         navBarOffset.SetX(navigationGeometryNode->GetFrameSize().Width() - geometryNode->GetFrameSize().Width());
     }
@@ -217,19 +217,22 @@ void SwitchModeWithAnimation(const RefPtr<NavigationGroupNode>& hostNode)
             hostNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
         }
     });
-    AnimationUtils::Animate(option, [weakHost = WeakPtr<NavigationGroupNode>(hostNode)]() {
-        auto hostNode = weakHost.Upgrade();
-        CHECK_NULL_VOID(hostNode);
-        auto dividerNode = AceType::DynamicCast<FrameNode>(hostNode->GetDividerNode());
-        CHECK_NULL_VOID(dividerNode);
-        auto layoutProperty = dividerNode->GetLayoutProperty();
-        CHECK_NULL_VOID(layoutProperty);
-        layoutProperty->UpdateVisibility(VisibleType::INVISIBLE);
-        hostNode->IncreaseModeSwitchAnimationCnt();
-        hostNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-        hostNode->GetContext()->FlushUITasks();
-        hostNode->SetDoingModeSwitchAnimationFlag(false);
-    }, option.GetOnFinishEvent());
+    AnimationUtils::Animate(
+        option,
+        [weakHost = WeakPtr<NavigationGroupNode>(hostNode)]() {
+            auto hostNode = weakHost.Upgrade();
+            CHECK_NULL_VOID(hostNode);
+            auto dividerNode = AceType::DynamicCast<FrameNode>(hostNode->GetDividerNode());
+            CHECK_NULL_VOID(dividerNode);
+            auto layoutProperty = dividerNode->GetLayoutProperty();
+            CHECK_NULL_VOID(layoutProperty);
+            layoutProperty->UpdateVisibility(VisibleType::INVISIBLE);
+            hostNode->IncreaseModeSwitchAnimationCnt();
+            hostNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+            hostNode->GetContext()->FlushUITasks();
+            hostNode->SetDoingModeSwitchAnimationFlag(false);
+        },
+        option.GetOnFinishEvent());
 }
 
 } // namespace
@@ -281,8 +284,8 @@ void NavigationLayoutAlgorithm::RangeCalculation(
         maxNavBarWidth =
             static_cast<float>(userSetMaxNavBarWidthValue.ConvertToPxWithSize(parentSize.Width().value_or(0.0f)));
     }
-    maxNavBarWidthValue_ = Dimension(Dimension(std::max(maxNavBarWidth, minNavBarWidth)).ConvertToVp(),
-        DimensionUnit::VP);
+    maxNavBarWidthValue_ =
+        Dimension(Dimension(std::max(maxNavBarWidth, minNavBarWidth)).ConvertToVp(), DimensionUnit::VP);
     auto currentPlatformVersion = pipeline->GetMinPlatformVersion();
     if (currentPlatformVersion >= PLATFORM_VERSION_TEN) {
         auto minNavBarWidth = minNavBarWidthValue_.ConvertToPxWithSize(parentSize.Width().value_or(0.0f));
@@ -368,8 +371,8 @@ void NavigationLayoutAlgorithm::UpdateNavigationMode(const RefPtr<NavigationLayo
 
     auto pipeline = hostNode->GetContext();
     CHECK_NULL_VOID(pipeline);
-    pipeline->AddAfterLayoutTask([weakNavigationPattern = WeakPtr<NavigationPattern>(navigationPattern),
-        modeChange, doModeSwitchAnimationInAnotherTask]() {
+    pipeline->AddAfterLayoutTask([weakNavigationPattern = WeakPtr<NavigationPattern>(navigationPattern), modeChange,
+                                     doModeSwitchAnimationInAnotherTask]() {
         auto navigationPattern = weakNavigationPattern.Upgrade();
         CHECK_NULL_VOID(navigationPattern);
         if (doModeSwitchAnimationInAnotherTask) {
@@ -608,9 +611,8 @@ void NavigationLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     if (opts) {
         auto geometryNode = hostNode->GetGeometryNode();
         CHECK_NULL_VOID(geometryNode);
-        TAG_LOGD(AceLogTag::ACE_NAVIGATION,
-            "Navigation id is %d{public}, frameRect is %{public}s",
-            hostNode->GetId(), geometryNode->GetFrameRect().ToString().c_str());
+        TAG_LOGD(AceLogTag::ACE_NAVIGATION, "Navigation id is %d{public}, frameRect is %{public}s", hostNode->GetId(),
+            geometryNode->GetFrameRect().ToString().c_str());
     }
 }
 

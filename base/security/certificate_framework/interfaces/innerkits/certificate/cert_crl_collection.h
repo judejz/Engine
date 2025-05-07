@@ -16,39 +16,41 @@
 #ifndef CERT_CRL_COLLECTION_H
 #define CERT_CRL_COLLECTION_H
 
-#include <stddef.h>
-#include <stdint.h>
 #include "cf_blob.h"
 #include "cf_object_base.h"
 #include "cf_result.h"
 #include "x509_cert_match_parameters.h"
-#include "x509_crl_match_parameters.h"
 #include "x509_certificate.h"
 #include "x509_crl.h"
+#include "x509_crl_match_parameters.h"
+#include <stddef.h>
+#include <stdint.h>
 
 #define MAX_LEN_OF_CERT_CRL_ARR 1024
 
 typedef struct HcfCertCrlCollection HcfCertCrlCollection;
 
 struct HcfCertCrlCollection {
-    struct CfObjectBase base;
+  struct CfObjectBase base;
 
-    /** Get certs list which match HcfX509CertMatchParams. */
-    CfResult (*selectCerts)(
-        HcfCertCrlCollection *self, const HcfX509CertMatchParams *matchParams, HcfX509CertificateArray *retCerts);
+  /** Get certs list which match HcfX509CertMatchParams. */
+  CfResult (*selectCerts)(HcfCertCrlCollection *self,
+                          const HcfX509CertMatchParams *matchParams,
+                          HcfX509CertificateArray *retCerts);
 
-    /** Get CRLs list which match HcfX509CrlMatchParams. */
-    CfResult (*selectCRLs)(
-        HcfCertCrlCollection *self, const HcfX509CrlMatchParams *matchParams, HcfX509CrlArray *retCrls);
+  /** Get CRLs list which match HcfX509CrlMatchParams. */
+  CfResult (*selectCRLs)(HcfCertCrlCollection *self,
+                         const HcfX509CrlMatchParams *matchParams,
+                         HcfX509CrlArray *retCrls);
 
-    /** Get CRLs list (without clone) in cert crl collection. */
-    CfResult (*getCRLs)(HcfCertCrlCollection *self, HcfX509CrlArray **retCrls);
+  /** Get CRLs list (without clone) in cert crl collection. */
+  CfResult (*getCRLs)(HcfCertCrlCollection *self, HcfX509CrlArray **retCrls);
 };
 
 typedef struct HcfCertCRLCollectionArray HcfCertCRLCollectionArray;
 struct HcfCertCRLCollectionArray {
-    HcfCertCrlCollection **data;
-    uint32_t count;
+  HcfCertCrlCollection **data;
+  uint32_t count;
 };
 
 #ifdef __cplusplus
@@ -58,8 +60,9 @@ extern "C" {
 /**
  * @brief Generate cert crl collection instance.
  */
-CfResult HcfCertCrlCollectionCreate(
-    const HcfX509CertificateArray *inCerts, const HcfX509CrlArray *inCrls, HcfCertCrlCollection **out);
+CfResult HcfCertCrlCollectionCreate(const HcfX509CertificateArray *inCerts,
+                                    const HcfX509CrlArray *inCrls,
+                                    HcfCertCrlCollection **out);
 
 #ifdef __cplusplus
 }

@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/common_view/common_view_model_ng.h"
 #include "core/components_ng/pattern/common_view/common_view_pattern.h"

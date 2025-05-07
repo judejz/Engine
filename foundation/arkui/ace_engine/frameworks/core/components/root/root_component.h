@@ -51,6 +51,7 @@ public:
     {
         return isContextMenu_;
     }
+
 private:
     RefPtr<Component> child_;
     bool isContextMenu_ = false;

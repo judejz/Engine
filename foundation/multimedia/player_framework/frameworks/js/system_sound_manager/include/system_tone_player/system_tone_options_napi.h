@@ -21,32 +21,34 @@
 
 namespace OHOS {
 namespace Media {
-static const std::string SYSTEM_TONE_OPTIONS_NAPI_CLASS_NAME = "SystemToneOptions";
+static const std::string SYSTEM_TONE_OPTIONS_NAPI_CLASS_NAME =
+    "SystemToneOptions";
 
 class SystemToneOptionsNapi {
 public:
-    SystemToneOptionsNapi();
-    ~SystemToneOptionsNapi();
+  SystemToneOptionsNapi();
+  ~SystemToneOptionsNapi();
 
-    static napi_value Init(napi_env env, napi_value exports);
-    static napi_value CreateSystemToneOptionsWrapper(napi_env env, bool muteAudio, bool muteHaptics);
+  static napi_value Init(napi_env env, napi_value exports);
+  static napi_value CreateSystemToneOptionsWrapper(napi_env env, bool muteAudio,
+                                                   bool muteHaptics);
 
 private:
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
-    static napi_value Construct(napi_env env, napi_callback_info info);
-    static napi_value IsAudioMute(napi_env env, napi_callback_info info);
-    static napi_value SetAudioMute(napi_env env, napi_callback_info info);
-    static napi_value IsHapticsMute(napi_env env, napi_callback_info info);
-    static napi_value SetHapticsMute(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+  static napi_value Construct(napi_env env, napi_callback_info info);
+  static napi_value IsAudioMute(napi_env env, napi_callback_info info);
+  static napi_value SetAudioMute(napi_env env, napi_callback_info info);
+  static napi_value IsHapticsMute(napi_env env, napi_callback_info info);
+  static napi_value SetHapticsMute(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref sConstructor_;
+  static thread_local napi_ref sConstructor_;
 
-    static bool sMuteAudio_;
-    static bool sMuteHaptics_;
+  static bool sMuteAudio_;
+  static bool sMuteHaptics_;
 
-    bool muteAudio_ = false;
-    bool muteHaptics_ = false;
-    napi_env env_;
+  bool muteAudio_ = false;
+  bool muteHaptics_ = false;
+  napi_env env_;
 };
 } // namespace Media
 } // namespace OHOS

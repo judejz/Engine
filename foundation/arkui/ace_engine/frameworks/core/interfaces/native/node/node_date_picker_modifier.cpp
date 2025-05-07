@@ -28,8 +28,8 @@
 #include "core/interfaces/arkoala/arkoala_api.h"
 #include "core/interfaces/native/node/node_api.h"
 #include "core/pipeline/base/element_register.h"
-#include "frameworks/core/components/common/properties/text_style.h"
 #include "core/pipeline_ng/pipeline_context.h"
+#include "frameworks/core/components/common/properties/text_style.h"
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -53,7 +53,7 @@ ArkUI_CharPtr GetSelectedTextStyle(ArkUINodeHandle node)
         fontFamilies.emplace_back("HarmonyOS Sans");
     }
     std::string families;
-    //set index start
+    // set index start
     int index = 0;
     for (auto& family : fontFamilies) {
         families += family;
@@ -64,8 +64,7 @@ ArkUI_CharPtr GetSelectedTextStyle(ArkUINodeHandle node)
     }
     g_strValue = pickerTextStyle.textColor->ColorToString() + ";";
     g_strValue = g_strValue + std::to_string(static_cast<int>(pickerTextStyle.fontSize->ConvertToFp())) + ";";
-    g_strValue =
-        g_strValue + StringUtils::ToString(pickerTextStyle.fontWeight.value_or(FontWeight::W100)) + ";";
+    g_strValue = g_strValue + StringUtils::ToString(pickerTextStyle.fontWeight.value_or(FontWeight::W100)) + ";";
     g_strValue = g_strValue + families + ";";
     g_strValue = g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(FontStyle::NORMAL));
     return g_strValue.c_str();
@@ -127,7 +126,7 @@ ArkUI_CharPtr GetDatePickerTextStyle(ArkUINodeHandle node)
     if (fontFamilies.size() == 0) {
         fontFamilies.emplace_back("HarmonyOS Sans");
     }
-    //set index start
+    // set index start
     int index = 0;
     for (auto& family : fontFamilies) {
         families += family;
@@ -138,8 +137,7 @@ ArkUI_CharPtr GetDatePickerTextStyle(ArkUINodeHandle node)
     }
     g_strValue = pickerTextStyle.textColor->ColorToString() + ";";
     g_strValue = g_strValue + std::to_string(static_cast<int>(pickerTextStyle.fontSize->ConvertToFp())) + ";";
-    g_strValue =
-        g_strValue + StringUtils::ToString(pickerTextStyle.fontWeight.value_or(FontWeight::W100)) + ";";
+    g_strValue = g_strValue + StringUtils::ToString(pickerTextStyle.fontWeight.value_or(FontWeight::W100)) + ";";
     g_strValue = g_strValue + families + ";";
     g_strValue = g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(FontStyle::NORMAL));
     return g_strValue.c_str();
@@ -202,7 +200,7 @@ ArkUI_CharPtr GetDisappearTextStyle(ArkUINodeHandle node)
     if (fontFamilies.size() == 0) {
         fontFamilies.emplace_back("HarmonyOS Sans");
     }
-    //set index start
+    // set index start
     int index = 0;
     for (auto& family : fontFamilies) {
         families += family;
@@ -213,8 +211,7 @@ ArkUI_CharPtr GetDisappearTextStyle(ArkUINodeHandle node)
     }
     g_strValue = pickerTextStyle.textColor->ColorToString() + ";";
     g_strValue = g_strValue + std::to_string(static_cast<int>(pickerTextStyle.fontSize->ConvertToFp())) + ";";
-    g_strValue =
-        g_strValue + StringUtils::ToString(pickerTextStyle.fontWeight.value_or(FontWeight::W100)) + ";";
+    g_strValue = g_strValue + StringUtils::ToString(pickerTextStyle.fontWeight.value_or(FontWeight::W100)) + ";";
     g_strValue = g_strValue + families + ";";
     g_strValue = g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(FontStyle::NORMAL));
     return g_strValue.c_str();
@@ -411,12 +408,11 @@ const ArkUIDatePickerModifier* GetDatePickerModifier()
 
 const CJUIDatePickerModifier* GetCJUIDatePickerModifier()
 {
-    static const CJUIDatePickerModifier modifier = { GetSelectedTextStyle, SetSelectedTextStyle,
-        ResetSelectedTextStyle, GetDatePickerTextStyle, SetDatePickerTextStyle, ResetDatePickerTextStyle,
-        GetDisappearTextStyle, SetDisappearTextStyle, ResetDisappearTextStyle, GetLunar, SetLunar, ResetLunar,
-        GetStartDate, SetStartDate, ResetStartDate, GetEndDate, SetEndDate, ResetEndDate, GetSelectedDate,
-        SetSelectedDate, ResetSelectedDate, GetDatePickerBackgroundColor, SetDatePickerBackgroundColor,
-        ResetDatePickerBackgroundColor };
+    static const CJUIDatePickerModifier modifier = { GetSelectedTextStyle, SetSelectedTextStyle, ResetSelectedTextStyle,
+        GetDatePickerTextStyle, SetDatePickerTextStyle, ResetDatePickerTextStyle, GetDisappearTextStyle,
+        SetDisappearTextStyle, ResetDisappearTextStyle, GetLunar, SetLunar, ResetLunar, GetStartDate, SetStartDate,
+        ResetStartDate, GetEndDate, SetEndDate, ResetEndDate, GetSelectedDate, SetSelectedDate, ResetSelectedDate,
+        GetDatePickerBackgroundColor, SetDatePickerBackgroundColor, ResetDatePickerBackgroundColor };
 
     return &modifier;
 }

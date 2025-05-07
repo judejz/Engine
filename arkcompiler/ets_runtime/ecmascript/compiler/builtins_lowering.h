@@ -16,43 +16,50 @@
 #ifndef ECMASCRIPT_COMPILER_BUILTIN_LOWERING_H
 #define ECMASCRIPT_COMPILER_BUILTIN_LOWERING_H
 
-#include <string>
 #include "ecmascript/compiler/argument_accessor.h"
 #include "ecmascript/compiler/builtins/builtins_call_signature.h"
 #include "ecmascript/compiler/circuit_builder-inl.h"
+#include <string>
 
 namespace panda::ecmascript::kungfu {
 class BuiltinLowering {
 public:
-    explicit BuiltinLowering(Circuit *circuit): circuit_(circuit), builder_(circuit), acc_(circuit) {}
-    ~BuiltinLowering() = default;
-    void LowerTypedCallBuitin(GateRef gate);
-    GateRef LowerCallTargetCheck(Environment *env, GateRef gate);
-    GateRef CheckPara(GateRef gate, GateRef funcCheck);
-    void LowerTypedLocaleCompare(GateRef gate);
-    void LowerTypedArraySort(GateRef gate);
+  explicit BuiltinLowering(Circuit *circuit)
+      : circuit_(circuit), builder_(circuit), acc_(circuit) {}
+  ~BuiltinLowering() = default;
+  void LowerTypedCallBuitin(GateRef gate);
+  GateRef LowerCallTargetCheck(Environment *env, GateRef gate);
+  GateRef CheckPara(GateRef gate, GateRef funcCheck);
+  void LowerTypedLocaleCompare(GateRef gate);
+  void LowerTypedArraySort(GateRef gate);
 
 private:
-    void LowerTypedFloor(GateRef gate);
-    GateRef TypedLocaleCompare(GateRef glue, GateRef gate, GateRef thisObj, GateRef thatObj);
-    GateRef TypedFloor(GateRef gate);
-    GateRef IntToTaggedIntPtr(GateRef x);
-    GateRef LowerCallRuntime(GateRef glue, GateRef gate, int index, const std::vector<GateRef> &args,
-                             bool useLabel = false);
-    void ReplaceHirWithValue(GateRef hirGate, GateRef value, bool noThrow = false);
-    GateRef LowerCallTargetCheckDefault(GateRef gate, BuiltinsStubCSigns::ID id);
-    GateRef LowerCallTargetCheckWithGlobalEnv(GateRef gate, BuiltinsStubCSigns::ID id);
-    GateRef LowerCallTargetCheckWithDetector(GateRef gate, BuiltinsStubCSigns::ID id);
-    GateRef LowerCallTargetCheckWithObjectType(GateRef gate, BuiltinsStubCSigns::ID id);
-    void LowerTypedStringify(GateRef gate);
-    void LowerBuiltinIterator(GateRef gate, BuiltinsStubCSigns::ID id);
-    void LowerIteratorNext(GateRef gate, BuiltinsStubCSigns::ID id);
-    void LowerIteratorReturn(GateRef gate, BuiltinsStubCSigns::ID id);
-    void LowerNumberConstructor(GateRef gate);
+  void LowerTypedFloor(GateRef gate);
+  GateRef TypedLocaleCompare(GateRef glue, GateRef gate, GateRef thisObj,
+                             GateRef thatObj);
+  GateRef TypedFloor(GateRef gate);
+  GateRef IntToTaggedIntPtr(GateRef x);
+  GateRef LowerCallRuntime(GateRef glue, GateRef gate, int index,
+                           const std::vector<GateRef> &args,
+                           bool useLabel = false);
+  void ReplaceHirWithValue(GateRef hirGate, GateRef value,
+                           bool noThrow = false);
+  GateRef LowerCallTargetCheckDefault(GateRef gate, BuiltinsStubCSigns::ID id);
+  GateRef LowerCallTargetCheckWithGlobalEnv(GateRef gate,
+                                            BuiltinsStubCSigns::ID id);
+  GateRef LowerCallTargetCheckWithDetector(GateRef gate,
+                                           BuiltinsStubCSigns::ID id);
+  GateRef LowerCallTargetCheckWithObjectType(GateRef gate,
+                                             BuiltinsStubCSigns::ID id);
+  void LowerTypedStringify(GateRef gate);
+  void LowerBuiltinIterator(GateRef gate, BuiltinsStubCSigns::ID id);
+  void LowerIteratorNext(GateRef gate, BuiltinsStubCSigns::ID id);
+  void LowerIteratorReturn(GateRef gate, BuiltinsStubCSigns::ID id);
+  void LowerNumberConstructor(GateRef gate);
 
-    Circuit *circuit_ {nullptr};
-    CircuitBuilder builder_;
-    GateAccessor acc_;
+  Circuit *circuit_{nullptr};
+  CircuitBuilder builder_;
+  GateAccessor acc_;
 };
-}  // panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_BUILTIN_LOWERING_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_BUILTIN_LOWERING_H

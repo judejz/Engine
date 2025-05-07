@@ -24,7 +24,6 @@ namespace OHOS {
 namespace AbilityRuntime {
 class JsAotReader {
 public:
-
     JsAotReader() = default;
     ~JsAotReader() = default;
 
@@ -33,7 +32,7 @@ public:
     JsAotReader& operator=(const JsAotReader&) = default;
     JsAotReader& operator=(JsAotReader&&) = default;
 
-    bool operator()(const std::string &fileName, uint8_t **buff, size_t *buffSize);
+    bool operator()(const std::string& fileName, uint8_t** buff, size_t* buffSize);
 
 private:
     std::vector<uint8_t> aotBuffer_;

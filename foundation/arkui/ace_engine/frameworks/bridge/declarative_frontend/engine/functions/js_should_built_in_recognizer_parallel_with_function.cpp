@@ -91,8 +91,7 @@ void JSGestureRecognizer::JSBind(BindingTarget globalObj)
     JSClass<JSGestureRecognizer>::CustomMethod("getEventTargetInfo", &JSGestureRecognizer::GetEventTargetInfo);
     JSClass<JSGestureRecognizer>::CustomMethod("getState", &JSGestureRecognizer::GetRefereeState);
     JSClass<JSGestureRecognizer>::CustomMethod("isValid", &JSGestureRecognizer::IsValid);
-    JSClass<JSGestureRecognizer>::Bind(
-        globalObj, &JSGestureRecognizer::Constructor, &JSGestureRecognizer::Destructor);
+    JSClass<JSGestureRecognizer>::Bind(globalObj, &JSGestureRecognizer::Constructor, &JSGestureRecognizer::Destructor);
 }
 
 void JSPanRecognizer::JSBind(BindingTarget globalObj)

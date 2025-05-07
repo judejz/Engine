@@ -25,44 +25,39 @@ namespace Media {
 namespace Record {
 class PauseState : public State {
 public:
-    explicit PauseState(StateId stateId, RecorderExecutor& executor) : State(stateId, "PauseState", executor)
-    {
-    }
+  explicit PauseState(StateId stateId, RecorderExecutor &executor)
+      : State(stateId, "PauseState", executor) {}
 
-    ~PauseState() override = default;
+  ~PauseState() override = default;
 
-    std::tuple<ErrorCode, Action> Enter(Intent) override
-    {
-        MEDIA_LOG_D("Pause state entered.");
-        auto ret = executor_.DoPause();
-        return {ret, Action::ACTION_BUTT};
-    }
+  std::tuple<ErrorCode, Action> Enter(Intent) override {
+    MEDIA_LOG_D("Pause state entered.");
+    auto ret = executor_.DoPause();
+    return {ret, Action::ACTION_BUTT};
+  }
 
-    std::tuple<ErrorCode, Action> Start() override
-    {
-        MEDIA_LOG_D("Start in pause state.");
-        return {ErrorCode::SUCCESS, Action::TRANS_TO_RECORDING};
-    }
+  std::tuple<ErrorCode, Action> Start() override {
+    MEDIA_LOG_D("Start in pause state.");
+    return {ErrorCode::SUCCESS, Action::TRANS_TO_RECORDING};
+  }
 
-    std::tuple<ErrorCode, Action> Pause() override
-    {
-        MEDIA_LOG_D("Pause in pause state.");
-        return {ErrorCode::SUCCESS, Action::ACTION_BUTT};
-    }
+  std::tuple<ErrorCode, Action> Pause() override {
+    MEDIA_LOG_D("Pause in pause state.");
+    return {ErrorCode::SUCCESS, Action::ACTION_BUTT};
+  }
 
-    std::tuple<ErrorCode, Action> Resume() override
-    {
-        MEDIA_LOG_D("Resume in pause state.");
-        return {ErrorCode::SUCCESS, Action::TRANS_TO_RECORDING};
-    }
+  std::tuple<ErrorCode, Action> Resume() override {
+    MEDIA_LOG_D("Resume in pause state.");
+    return {ErrorCode::SUCCESS, Action::TRANS_TO_RECORDING};
+  }
 
-    std::tuple<ErrorCode, Action> Stop(const Plugin::Any& param) override
-    {
-        MEDIA_LOG_D("Stop called in pause state.");
-        auto ret = executor_.DoStop(param);
-        Action action = (ret == ErrorCode::SUCCESS) ? Action::TRANS_TO_INIT : Action::TRANS_TO_ERROR;
-        return {ret, action};
-    }
+  std::tuple<ErrorCode, Action> Stop(const Plugin::Any &param) override {
+    MEDIA_LOG_D("Stop called in pause state.");
+    auto ret = executor_.DoStop(param);
+    Action action = (ret == ErrorCode::SUCCESS) ? Action::TRANS_TO_INIT
+                                                : Action::TRANS_TO_ERROR;
+    return {ret, action};
+  }
 };
 } // namespace Record
 } // namespace Media

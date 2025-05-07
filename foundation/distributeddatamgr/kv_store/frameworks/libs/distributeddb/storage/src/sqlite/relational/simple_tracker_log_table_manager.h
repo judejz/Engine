@@ -21,24 +21,31 @@
 namespace DistributedDB {
 class SimpleTrackerLogTableManager : public SqliteLogTableManager {
 public:
-    SimpleTrackerLogTableManager() = default;
-    ~SimpleTrackerLogTableManager() override = default;
+  SimpleTrackerLogTableManager() = default;
+  ~SimpleTrackerLogTableManager() override = default;
 
-    // The parameter "references" is "", "NEW." or "OLD.". "identity" is a hash string that identifies a device.
-    std::string CalcPrimaryKeyHash(const std::string &references, const TableInfo &table,
-        const std::string &identity) override;
+  // The parameter "references" is "", "NEW." or "OLD.". "identity" is a hash
+  // string that identifies a device.
+  std::string CalcPrimaryKeyHash(const std::string &references,
+                                 const TableInfo &table,
+                                 const std::string &identity) override;
 
 private:
-    void GetIndexSql(const TableInfo &table, std::vector<std::string> &schema) override;
-    std::string GetPrimaryKeySql(const TableInfo &table) override;
+  void GetIndexSql(const TableInfo &table,
+                   std::vector<std::string> &schema) override;
+  std::string GetPrimaryKeySql(const TableInfo &table) override;
 
-    // The parameter "identity" is a hash string that identifies a device. The same for the next two functions.
-    std::string GetInsertTrigger(const TableInfo &table, const std::string &identity) override;
-    std::string GetUpdateTrigger(const TableInfo &table, const std::string &identity) override;
-    std::string GetDeleteTrigger(const TableInfo &table, const std::string &identity) override;
-    std::vector<std::string> GetDropTriggers(const TableInfo &table) override;
+  // The parameter "identity" is a hash string that identifies a device. The
+  // same for the next two functions.
+  std::string GetInsertTrigger(const TableInfo &table,
+                               const std::string &identity) override;
+  std::string GetUpdateTrigger(const TableInfo &table,
+                               const std::string &identity) override;
+  std::string GetDeleteTrigger(const TableInfo &table,
+                               const std::string &identity) override;
+  std::vector<std::string> GetDropTriggers(const TableInfo &table) override;
 };
 
-} // DistributedDB
+} // namespace DistributedDB
 
 #endif // SIMPLE_TRACKER_LOG_TABLE_MANAGER_H

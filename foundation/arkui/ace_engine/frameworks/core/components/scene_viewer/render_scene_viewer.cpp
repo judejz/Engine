@@ -15,10 +15,11 @@
 
 #include "core/components/scene_viewer/render_scene_viewer.h"
 
-#include "base/log/ace_trace.h"
-#include "core/event/ace_event_helper.h"
 #include "graphics_manager.h"
 #include "graphics_task.h"
+
+#include "base/log/ace_trace.h"
+#include "core/event/ace_event_helper.h"
 
 namespace OHOS::Ace {
 
@@ -48,10 +49,10 @@ void RenderSceneViewer::Initialize()
     auto wp = AceType::WeakClaim(this);
     touchHandler_ = AceType::MakeRefPtr<SceneViewerTouchHandler>();
     touchHandler_->SetEventCallback([wp](const OHOS::Render3D::SceneViewerTouchEvent& event) {
-      auto sv = wp.Upgrade();
-      if (sv) {
-          sv->HandleEvent(event);
-      }
+        auto sv = wp.Upgrade();
+        if (sv) {
+            sv->HandleEvent(event);
+        }
     });
 }
 
@@ -104,8 +105,8 @@ void RenderSceneViewer::HandleEvent(const OHOS::Render3D::SceneViewerTouchEvent&
     MarkNeedRender();
 }
 
-void RenderSceneViewer::RenderWithContext(RenderContext& context, const Offset& offset) {
-
+void RenderSceneViewer::RenderWithContext(RenderContext& context, const Offset& offset)
+{
     ACE_SCOPED_TRACE("RenderSceneViewer::RenderWithContext()");
 
     auto pipelineContext = GetContext().Upgrade();
@@ -135,8 +136,8 @@ void RenderSceneViewer::RenderWithContext(RenderContext& context, const Offset& 
             gfxManager.Register(delegate->GetKey());
 
             delegate->eglContext_ = gfxManager.CreateOffScreenContext(eglContext);
-            delegate->textureInfo_ = delegate->CreateRenderTarget(delegate->sceneSize_.Width(),
-                delegate->sceneSize_.Height());
+            delegate->textureInfo_ =
+                delegate->CreateRenderTarget(delegate->sceneSize_.Width(), delegate->sceneSize_.Height());
         });
 
         PrepareTextureLayer(textureInfo_);
@@ -155,7 +156,7 @@ void RenderSceneViewer::RenderWithContext(RenderContext& context, const Offset& 
             }
 
             auto& gfxManager = OHOS::Render3D::GraphicsManager::GetInstance();
-            auto &&engine = gfxManager.GetEngine(OHOS::Render3D::EngineFactory::EngineType::LUME, eglContext);
+            auto&& engine = gfxManager.GetEngine(OHOS::Render3D::EngineFactory::EngineType::LUME, eglContext);
             delegate->sceneViewerAdapter_.SetEngine(std::move(engine));
         });
     }
@@ -181,22 +182,21 @@ void RenderSceneViewer::RenderWithContext(RenderContext& context, const Offset& 
                 return;
             }
 
-            delegate->sceneViewerAdapter_.SetUpCameraTransform(
-                delegate->cameraPosition_, delegate->cameraLookAtVec_,
+            delegate->sceneViewerAdapter_.SetUpCameraTransform(delegate->cameraPosition_, delegate->cameraLookAtVec_,
                 delegate->cameraUpVec_, delegate->cameraRotation_);
             delegate->sceneViewerAdapter_.SetUpCameraViewProjection(
                 delegate->zNear_, delegate->zFar_, delegate->fovDegrees_);
 
-            auto bg_type = delegate->isTransparent_ ? OHOS::Render3D::SceneViewerBackgroundType::TRANSPARENT :
-                OHOS::Render3D::SceneViewerBackgroundType::CUBE_MAP;
+            auto bg_type = delegate->isTransparent_ ? OHOS::Render3D::SceneViewerBackgroundType::TRANSPARENT
+                                                    : OHOS::Render3D::SceneViewerBackgroundType::CUBE_MAP;
 
             // Pass the lights to backend if any.
             if (!delegate->lights_.empty()) {
                 delegate->sceneViewerAdapter_.AddLights(delegate->lights_);
             }
 
-            delegate->sceneViewerAdapter_.SetUpSceneViewer(delegate->textureInfo_, delegate->glTFSrc_,
-                delegate->backgroundSrc_, bg_type);
+            delegate->sceneViewerAdapter_.SetUpSceneViewer(
+                delegate->textureInfo_, delegate->glTFSrc_, delegate->backgroundSrc_, bg_type);
         });
         needsSceneSetup_ = false;
         SetNeedRender(true);
@@ -310,7 +310,7 @@ void RenderSceneViewer::Update(const RefPtr<Component>& component)
 
     onClick_ = AceAsyncEvent<void()>::Create(svComponent->GetClickedEventId(), context_);
     isHandleCameraMove_ = svComponent->IsHandleCameraMove();
-    isTransparent_= svComponent->IsTransparent();
+    isTransparent_ = svComponent->IsTransparent();
 
     if (!svComponent->GetGeometries().empty()) {
         shapes_ = svComponent->GetGeometries();
@@ -352,20 +352,24 @@ void RenderSceneViewer::OnSurfaceChanged()
     }
 }
 
-void RenderSceneViewer::ClearRenderObject() {
+void RenderSceneViewer::ClearRenderObject()
+{
     RenderNode::ClearRenderObject();
 }
 
-uint32_t RenderSceneViewer::GetKey() {
+uint32_t RenderSceneViewer::GetKey()
+{
     return key_;
 }
 
-Size RenderSceneViewer::GetSize() {
+Size RenderSceneViewer::GetSize()
+{
     return sceneSize_;
 }
 
 void RenderSceneViewer::OnTouchTestHit(
-    const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) {
+    const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result)
+{
     ACE_SCOPED_TRACE("RenderSceneViewer::OnTouchTestHit()");
     touchHandler_->SetCoordinateOffset(coordinateOffset);
     result.emplace_back(touchHandler_);
@@ -484,14 +488,12 @@ bool RenderSceneViewer::IsCameraPropertyChanged(const RefPtr<SceneViewerComponen
         return false;
     }
 
-    if (cameraPosition_.GetVec() != svComponent->GetCameraPositionVec()
-        || cameraPosition_.GetDistance() != svComponent->GetCameraPosDistance()
-        || !NearEqual(zNear_, svComponent->GetZNear())
-        || !NearEqual(zFar_, svComponent->GetZFar())
-        || !NearEqual(fovDegrees_, svComponent->GetFovDegrees())
-        || cameraLookAtVec_ != svComponent->GetCameraLookAtVec()
-        || cameraUpVec_ != svComponent->GetCameraUpVec()
-        || cameraRotation_ != svComponent->GetCameraRotation()) {
+    if (cameraPosition_.GetVec() != svComponent->GetCameraPositionVec() ||
+        cameraPosition_.GetDistance() != svComponent->GetCameraPosDistance() ||
+        !NearEqual(zNear_, svComponent->GetZNear()) || !NearEqual(zFar_, svComponent->GetZFar()) ||
+        !NearEqual(fovDegrees_, svComponent->GetFovDegrees()) ||
+        cameraLookAtVec_ != svComponent->GetCameraLookAtVec() || cameraUpVec_ != svComponent->GetCameraUpVec() ||
+        cameraRotation_ != svComponent->GetCameraRotation()) {
         return true;
     }
     return false;
@@ -508,9 +510,7 @@ void RenderSceneViewer::HandleLightsUpdate(const RefPtr<SceneViewerComponent>& s
     if (lights_.empty()) {
         lights_ = svComponent->GetLights();
         for (auto& light : lights_) {
-            light->SetContextAndCallback(
-                context_,
-                std::bind(&RenderSceneViewer::PerformLightUpdate, this));
+            light->SetContextAndCallback(context_, std::bind(&RenderSceneViewer::PerformLightUpdate, this));
         }
         PerformLightUpdate();
         return;
@@ -545,13 +545,13 @@ bool RenderSceneViewer::IsLightPropertyChanged(const RefPtr<SceneViewerComponent
     std::vector<OHOS::Ace::RefPtr<OHOS::Render3D::SVLight>> newLights = svComponent->GetLights();
     int index = 0;
     for (auto& light : lights_) {
-        if (light->GetLightType() != newLights.at(index)->GetLightType()
-            || light->GetLightIntensity() != newLights.at(index)->GetLightIntensity()
-            || light->GetLightColor() != newLights.at(index)->GetLightColor()
-            || light->GetLightShadow() != newLights.at(index)->GetLightShadow()
-            || light->GetPosition().GetVec() != newLights.at(index)->GetPosition().GetVec()
-            || light->GetPosition().GetDistance() != newLights.at(index)->GetPosition().GetDistance()
-            || light->GetRotation() != newLights.at(index)->GetRotation()) {
+        if (light->GetLightType() != newLights.at(index)->GetLightType() ||
+            light->GetLightIntensity() != newLights.at(index)->GetLightIntensity() ||
+            light->GetLightColor() != newLights.at(index)->GetLightColor() ||
+            light->GetLightShadow() != newLights.at(index)->GetLightShadow() ||
+            light->GetPosition().GetVec() != newLights.at(index)->GetPosition().GetVec() ||
+            light->GetPosition().GetDistance() != newLights.at(index)->GetPosition().GetDistance() ||
+            light->GetRotation() != newLights.at(index)->GetRotation()) {
             return true;
         }
         index++;

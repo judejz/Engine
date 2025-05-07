@@ -18,9 +18,9 @@
 
 #include "gtest/gtest.h"
 
+#include "accesstoken_kit.h"
 #include "audio_haptic_manager.h"
 #include "audio_haptic_player.h"
-#include "accesstoken_kit.h"
 #include "nativetoken_kit.h"
 #include "token_setproc.h"
 
@@ -28,23 +28,23 @@ namespace OHOS {
 namespace Media {
 class AudioHapticUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 
-    static std::shared_ptr<AudioHapticManager> g_audioHapticManager;
-    static int32_t g_normalSourceId;
-    static int32_t g_lowLatencySourceId;
-    static int32_t g_effectSourceId;
-    static std::shared_ptr<AudioHapticPlayer> g_normalAudioHapticPlayer;
-    static std::shared_ptr<AudioHapticPlayer> g_lowLatencyAudioHapticPlayer;
-    static std::shared_ptr<AudioHapticPlayer> g_effectAudioHapticPlayer;
-    static Security::AccessToken::AccessTokenID g_tokenId;
+  static std::shared_ptr<AudioHapticManager> g_audioHapticManager;
+  static int32_t g_normalSourceId;
+  static int32_t g_lowLatencySourceId;
+  static int32_t g_effectSourceId;
+  static std::shared_ptr<AudioHapticPlayer> g_normalAudioHapticPlayer;
+  static std::shared_ptr<AudioHapticPlayer> g_lowLatencyAudioHapticPlayer;
+  static std::shared_ptr<AudioHapticPlayer> g_effectAudioHapticPlayer;
+  static Security::AccessToken::AccessTokenID g_tokenId;
 };
 } // namespace Media
 } // namespace OHOS

@@ -91,8 +91,7 @@ void ScrollFadeEffect::SetPaintDirection(Axis axis, double overScroll)
     }
 }
 
-void ScrollFadeEffect::Paint(
-    RenderContext& context, const Size& viewPort, const Offset& offset)
+void ScrollFadeEffect::Paint(RenderContext& context, const Size& viewPort, const Offset& offset)
 {
     if (fadePainter_) {
         fadePainter_->SetColor(fadeColor_);
@@ -124,8 +123,8 @@ void ScrollFadeEffect::HandleOverScroll(Axis axis, double overScroll, const Size
             fadeController_->ProcessAbsorb(std::abs(dragVelocity));
         } else {
             axis == Axis::VERTICAL
-            ? fadeController_->ProcessPull(std::abs(overScroll), viewPort.Height(), viewPort.Width())
-            : fadeController_->ProcessPull(std::abs(overScroll), viewPort.Width(), viewPort.Height());
+                ? fadeController_->ProcessPull(std::abs(overScroll), viewPort.Height(), viewPort.Width())
+                : fadeController_->ProcessPull(std::abs(overScroll), viewPort.Width(), viewPort.Height());
         }
     }
 }

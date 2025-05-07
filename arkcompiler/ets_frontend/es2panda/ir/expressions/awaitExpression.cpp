@@ -17,47 +17,44 @@
 
 #include <compiler/core/pandagen.h>
 #include <compiler/core/regScope.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void AwaitExpression::Iterate(const NodeTraverser &cb) const
-{
-    if (argument_) {
-        cb(argument_);
-    }
+void AwaitExpression::Iterate(const NodeTraverser &cb) const {
+  if (argument_) {
+    cb(argument_);
+  }
 }
 
-void AwaitExpression::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "AwaitExpression"}, {"argument", AstDumper::Nullable(argument_)}});
+void AwaitExpression::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "AwaitExpression"},
+               {"argument", AstDumper::Nullable(argument_)}});
 }
 
-void AwaitExpression::Compile(compiler::PandaGen *pg) const
-{
-    compiler::RegScope rs(pg);
+void AwaitExpression::Compile(compiler::PandaGen *pg) const {
+  compiler::RegScope rs(pg);
 
-    if (argument_) {
-        argument_->Compile(pg);
-    } else {
-        pg->LoadConst(this, compiler::Constant::JS_UNDEFINED);
-    }
+  if (argument_) {
+    argument_->Compile(pg);
+  } else {
+    pg->LoadConst(this, compiler::Constant::JS_UNDEFINED);
+  }
 
-    pg->EmitAwait(this);
+  pg->EmitAwait(this);
 }
 
-checker::Type *AwaitExpression::Check(checker::Checker *checker) const
-{
-    // TODO(aszilagyi)
-    return checker->GlobalAnyType();
+checker::Type *AwaitExpression::Check(checker::Checker *checker) const {
+  // TODO(aszilagyi)
+  return checker->GlobalAnyType();
 }
 
-void AwaitExpression::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    if (argument_) {
-        argument_ = std::get<ir::AstNode *>(cb(argument_))->AsExpression();
-    }
+void AwaitExpression::UpdateSelf(const NodeUpdater &cb,
+                                 [[maybe_unused]] binder::Binder *binder) {
+  if (argument_) {
+    argument_ = std::get<ir::AstNode *>(cb(argument_))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

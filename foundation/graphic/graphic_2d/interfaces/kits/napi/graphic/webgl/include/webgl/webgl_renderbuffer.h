@@ -84,6 +84,7 @@ public:
     {
         return height_;
     }
+
 private:
     uint32_t renderbuffer_;
     GLenum target_ { 0 };

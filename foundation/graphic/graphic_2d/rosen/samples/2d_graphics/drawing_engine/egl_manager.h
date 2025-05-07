@@ -34,6 +34,7 @@ public:
     void SwapBuffers();
     static void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height);
     EGLSurface CreateSurface(EGLNativeWindowType eglNativeWindow);
+
 private:
     struct NativeWindow* nativeWindow_;
     EGLDisplay eglDisplay_;
@@ -41,6 +42,6 @@ private:
     EGLSurface eglSurface_;
     EGLConfig eglConfig_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

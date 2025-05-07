@@ -18,6 +18,11 @@
 
 #include <string>
 
+#include "platform_view_interface.h"
+#include "platformview_event_hub.h"
+#include "platformview_layout_algorithm.h"
+#include "platformview_layout_property.h"
+
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/size_t.h"
 #include "base/memory/referenced.h"
@@ -28,10 +33,6 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/property/property.h"
 #include "core/components_ng/render/render_surface.h"
-#include "platform_view_interface.h"
-#include "platformview_event_hub.h"
-#include "platformview_layout_algorithm.h"
-#include "platformview_layout_property.h"
 
 namespace OHOS::Ace::NG {
 class PlatformViewPattern : public Pattern {

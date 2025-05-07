@@ -14,44 +14,53 @@
  */
 
 #include "screen_capture_controller_impl.h"
-#include "media_log.h"
-#include "media_errors.h"
 #include "i_media_service.h"
+#include "media_errors.h"
+#include "media_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureController"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {
+    LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureController"};
 }
 namespace OHOS {
 namespace Media {
-std::shared_ptr<ScreenCaptureController> ScreenCaptureControllerFactory::CreateScreenCaptureController()
-{
-    std::shared_ptr<ScreenCaptureControllerImpl> impl = std::make_shared<ScreenCaptureControllerImpl>();
-    CHECK_AND_RETURN_RET_LOG(impl != nullptr, nullptr, "failed to new ScreenCaptureControllerImpl");
+std::shared_ptr<ScreenCaptureController>
+ScreenCaptureControllerFactory::CreateScreenCaptureController() {
+  std::shared_ptr<ScreenCaptureControllerImpl> impl =
+      std::make_shared<ScreenCaptureControllerImpl>();
+  CHECK_AND_RETURN_RET_LOG(impl != nullptr, nullptr,
+                           "failed to new ScreenCaptureControllerImpl");
 
-    return impl;
+  return impl;
 }
 
-void ScreenCaptureControllerImpl::ReportAVScreenCaptureUserChoice(int32_t sessionId, std::string choice)
-{
-    MEDIA_LOGI("ScreenCaptureController::ReportAVScreenCaptureUserChoice start");
-    std::shared_ptr<IScreenCaptureController> controllerClient =
-        MediaServiceFactory::GetInstance().CreateScreenCaptureControllerClient();
+void ScreenCaptureControllerImpl::ReportAVScreenCaptureUserChoice(
+    int32_t sessionId, std::string choice) {
+  MEDIA_LOGI("ScreenCaptureController::ReportAVScreenCaptureUserChoice start");
+  std::shared_ptr<IScreenCaptureController> controllerClient =
+      MediaServiceFactory::GetInstance().CreateScreenCaptureControllerClient();
 
-    int32_t ret = controllerClient->ReportAVScreenCaptureUserChoice(sessionId, choice);
-    MEDIA_LOGI("ScreenCaptureController::ReportAVScreenCaptureUserChoice Report result: %{public}d", ret);
+  int32_t ret =
+      controllerClient->ReportAVScreenCaptureUserChoice(sessionId, choice);
+  MEDIA_LOGI("ScreenCaptureController::ReportAVScreenCaptureUserChoice Report "
+             "result: %{public}d",
+             ret);
 
-    (void)MediaServiceFactory::GetInstance().DestroyScreenCaptureControllerClient(controllerClient);
-    controllerClient = nullptr;
+  (void)MediaServiceFactory::GetInstance().DestroyScreenCaptureControllerClient(
+      controllerClient);
+  controllerClient = nullptr;
 }
 
-ScreenCaptureControllerImpl::ScreenCaptureControllerImpl()
-{
-    MEDIA_LOGD("ScreenCaptureControllerImpl:0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
+ScreenCaptureControllerImpl::ScreenCaptureControllerImpl() {
+  MEDIA_LOGD("ScreenCaptureControllerImpl:0x%{public}06" PRIXPTR
+             " Instances create",
+             FAKE_POINTER(this));
 }
 
-ScreenCaptureControllerImpl::~ScreenCaptureControllerImpl()
-{
-    MEDIA_LOGD("ScreenCaptureControllerImpl:0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
+ScreenCaptureControllerImpl::~ScreenCaptureControllerImpl() {
+  MEDIA_LOGD("ScreenCaptureControllerImpl:0x%{public}06" PRIXPTR
+             " Instances destroy",
+             FAKE_POINTER(this));
 }
 
 } // namespace Media

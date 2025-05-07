@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "event_loop_impl.h"
 #include "db_errno.h"
+#include "event_loop_impl.h"
 
 #ifdef EVENT_LOOP_USE_EPOLL
 #include "event_loop_epoll.h"
@@ -25,19 +25,18 @@ using EventLoop = DistributedDB::EventLoopSelect;
 #endif
 
 namespace DistributedDB {
-IEventLoop *IEventLoop::CreateEventLoop(int &errCode)
-{
-    EventLoopImpl *loop = new (std::nothrow) EventLoop;
-    if (loop == nullptr) {
-        errCode = -E_OUT_OF_MEMORY;
-        return nullptr;
-    }
+IEventLoop *IEventLoop::CreateEventLoop(int &errCode) {
+  EventLoopImpl *loop = new (std::nothrow) EventLoop;
+  if (loop == nullptr) {
+    errCode = -E_OUT_OF_MEMORY;
+    return nullptr;
+  }
 
-    errCode = loop->Initialize();
-    if (errCode != E_OK) {
-        delete loop;
-        loop = nullptr;
-    }
-    return loop;
+  errCode = loop->Initialize();
+  if (errCode != E_OK) {
+    delete loop;
+    loop = nullptr;
+  }
+  return loop;
 }
-}
+} // namespace DistributedDB

@@ -19,9 +19,9 @@
 #include "foundation/window/window_manager/interfaces/innerkits/wm/window.h"
 #include "libxml/parser.h"
 #include "libxml/tree.h"
+#include "nweb_config_helper.h"
 #include "nweb_helper.h"
 #include "nweb_init_params.h"
-#include "nweb_config_helper.h"
 
 namespace OHOS {
 class Surface;
@@ -30,27 +30,21 @@ class Surface;
 namespace OHOS::NWeb {
 class OHOS_NWEB_EXPORT NWebAdapterHelper {
 public:
-    static NWebAdapterHelper &Instance();
+    static NWebAdapterHelper& Instance();
     ~NWebAdapterHelper() = default;
     bool Init(bool from_ark = true);
-    std::shared_ptr<NWeb> CreateNWeb(sptr<Surface> surface,
-                                     std::shared_ptr<NWebEngineInitArgsImpl> initArgs,
-                                     uint32_t width = 0,
-                                     uint32_t height = 0,
-                                     bool incognitoMode = false);
-    std::shared_ptr<NWeb> CreateNWeb(void *enhanceSurfaceInfo,
-                                     std::shared_ptr<NWebEngineInitArgsImpl> initArgs,
-                                     uint32_t width = 0,
-                                     uint32_t height = 0,
-                                     bool incognitoMode = false);
+    std::shared_ptr<NWeb> CreateNWeb(sptr<Surface> surface, std::shared_ptr<NWebEngineInitArgsImpl> initArgs,
+        uint32_t width = 0, uint32_t height = 0, bool incognitoMode = false);
+    std::shared_ptr<NWeb> CreateNWeb(void* enhanceSurfaceInfo, std::shared_ptr<NWebEngineInitArgsImpl> initArgs,
+        uint32_t width = 0, uint32_t height = 0, bool incognitoMode = false);
     void ParseConfig(std::shared_ptr<NWebEngineInitArgsImpl> initArgs);
     void ReadConfigIfNeeded();
-    std::string ParsePerfConfig(const std::string &configNodeName, const std::string &argsNodeName);
+    std::string ParsePerfConfig(const std::string& configNodeName, const std::string& argsNodeName);
     std::vector<FrameRateSetting> GetPerfConfig(const std::string& settingName);
 
 private:
     NWebAdapterHelper() = default;
 };
-} // namespace OHOS
+} // namespace OHOS::NWeb
 
 #endif // NWEB_ADAPTER_HELPER_H

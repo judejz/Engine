@@ -43,10 +43,10 @@
 #include "core/components_ng/pattern/scroll_bar/scroll_bar_pattern.h"
 #include "core/components_ng/pattern/scrollable/scrollable.h"
 #include "core/components_ng/pattern/scrollable/scrollable_paint_property.h"
-#include "core/components_ng/pattern/stack/stack_pattern.h"
-#include "core/components_ng/pattern/stack/stack_model_ng.h"
 #include "core/components_ng/pattern/stack/stack_layout_algorithm.h"
 #include "core/components_ng/pattern/stack/stack_layout_property.h"
+#include "core/components_ng/pattern/stack/stack_model_ng.h"
+#include "core/components_ng/pattern/stack/stack_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
 using namespace testing;
@@ -311,7 +311,7 @@ HWTEST_F(ScrollBarTestNg, HandleDrag001, TestSize.Level1)
     EXPECT_TRUE(IsEqual(GetChildRect(stackNode_, 1), RectF(460.f, 0, SCROLL_BAR_CHILD_WIDTH, SCROLL_HEIGHT)));
     float controlDistance = scrollBarPattern_->GetControlDistance();
     float scrollableDistance = scrollBarPattern_->GetScrollableDistance();
-    EXPECT_EQ(controlDistance, CONTENT_HEIGHT - SCROLL_HEIGHT); // 200.f
+    EXPECT_EQ(controlDistance, CONTENT_HEIGHT - SCROLL_HEIGHT);             // 200.f
     EXPECT_EQ(scrollableDistance, SCROLL_HEIGHT - SCROLL_BAR_CHILD_HEIGHT); // 640.f
 
     /**
@@ -406,7 +406,7 @@ HWTEST_F(ScrollBarTestNg, HandleDrag002, TestSize.Level1)
     HandleDragUpdate(info);
     FlushLayoutTask(stackNode_);
     EXPECT_EQ(scrollBarPattern_->GetCurrentPosition(), scrollableDistance - expectBarPosition); // 138
-    EXPECT_EQ(scrollPattern_->GetTotalOffset(), controlDistance + delta); // 40.f
+    EXPECT_EQ(scrollPattern_->GetTotalOffset(), controlDistance + delta);                       // 40.f
 
     /**
      * @tc.steps: step5. HandleDragEnd, mouse wheel end
@@ -414,7 +414,7 @@ HWTEST_F(ScrollBarTestNg, HandleDrag002, TestSize.Level1)
     HandleDragEnd(info);
     FlushLayoutTask(stackNode_);
     EXPECT_EQ(scrollBarPattern_->GetCurrentPosition(), scrollableDistance - expectBarPosition); // 138
-    EXPECT_EQ(scrollPattern_->GetTotalOffset(), controlDistance + delta); // 40.f
+    EXPECT_EQ(scrollPattern_->GetTotalOffset(), controlDistance + delta);                       // 40.f
 }
 
 /**
@@ -433,7 +433,7 @@ HWTEST_F(ScrollBarTestNg, HandleDrag003, TestSize.Level1)
     EXPECT_TRUE(IsEqual(GetChildRect(stackNode_, 1), RectF(0.f, 780.f, SCROLL_WIDTH, SCROLL_BAR_CHILD_WIDTH)));
     float controlDistance = scrollBarPattern_->GetControlDistance();
     float scrollableDistance = scrollBarPattern_->GetScrollableDistance();
-    EXPECT_EQ(controlDistance, CONTENT_WIDTH - SCROLL_WIDTH); // 120.f
+    EXPECT_EQ(controlDistance, CONTENT_WIDTH - SCROLL_WIDTH);              // 120.f
     EXPECT_EQ(scrollableDistance, SCROLL_WIDTH - SCROLL_BAR_CHILD_HEIGHT); // 320.f
     EXPECT_EQ(scrollBarPattern_->GetCurrentPosition(), scrollableDistance);
 

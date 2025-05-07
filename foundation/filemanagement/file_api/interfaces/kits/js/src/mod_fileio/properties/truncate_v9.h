@@ -26,8 +26,8 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 class TruncateV9 final {
 public:
-    static napi_value Sync(napi_env env, napi_callback_info info);
-    static napi_value Async(napi_env env, napi_callback_info info);
+  static napi_value Sync(napi_env env, napi_callback_info info);
+  static napi_value Async(napi_env env, napi_callback_info info);
 };
 const std::string PROCEDURE_TRUNCATE_NAME = "FileIOTruncateV9";
 } // namespace ModuleFileIO

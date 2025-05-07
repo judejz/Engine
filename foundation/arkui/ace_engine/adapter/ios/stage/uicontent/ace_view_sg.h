@@ -30,8 +30,8 @@
 #include "core/common/thread_model_impl.h"
 #endif
 
-#include "adapter/ios/entrance/virtual_rs_window.h"
 #include "adapter/ios/entrance/mmi_event_convertor.h"
+#include "adapter/ios/entrance/virtual_rs_window.h"
 #include "core/event/touch_event.h"
 
 namespace OHOS::Ace::Platform {
@@ -84,7 +84,7 @@ public:
     void RegisterTransformHintChangeCallback(TransformHintChangeCallback&& callback) override {}
     void RegisterSystemBarHeightChangeCallback(SystemBarHeightChangeCallback&& callback) override;
     void RegisterIdleCallback(IdleCallback&& callback) override {}
-    bool DispatchBasicEvent (const std::vector<TouchEvent>& touchEvents);
+    bool DispatchBasicEvent(const std::vector<TouchEvent>& touchEvents);
 
     bool Dump(const std::vector<std::string>& params) override;
     const void* GetNativeWindowById(uint64_t textureId) override;
@@ -115,8 +115,8 @@ public:
 
     void ProcessTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
         const RefPtr<OHOS::Ace::NG::FrameNode>& node = nullptr, const std::function<void()>& callback = nullptr);
-    void ProcessDragEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-        const RefPtr<OHOS::Ace::NG::FrameNode>& node);
+    void ProcessDragEvent(
+        const std::shared_ptr<MMI::PointerEvent>& pointerEvent, const RefPtr<OHOS::Ace::NG::FrameNode>& node);
     void ProcessDragEvent(
         int32_t x, int32_t y, const DragEventAction& action, const RefPtr<OHOS::Ace::NG::FrameNode>& node);
 

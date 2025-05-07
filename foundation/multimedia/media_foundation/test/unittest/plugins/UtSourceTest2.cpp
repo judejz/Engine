@@ -19,65 +19,48 @@ using namespace OHOS::Media::Plugin;
 
 bool UtSourceTest2::available = true;
 
-static std::shared_ptr<SourcePlugin> PluginCreator(const std::string &name)
-{
-    return std::make_shared<UtSourceTest2>(name);
+static std::shared_ptr<SourcePlugin> PluginCreator(const std::string &name) {
+  return std::make_shared<UtSourceTest2>(name);
 }
 
-static Status SourceRegister(const std::shared_ptr<Register> &reg)
-{
-    if (UtSourceTest2::available) {
-        SourcePluginDef definition;
-        definition.name = "UtSourceTest2";
-        definition.description = "unit test source test2";
-        definition.rank = 100; // 100
-        definition.protocol.emplace_back(ProtocolType::FILE);
-        definition.creator = PluginCreator;
-        return reg->AddPlugin(definition);
-    } else {
-        return Status::ERROR_UNIMPLEMENTED;
-    }
+static Status SourceRegister(const std::shared_ptr<Register> &reg) {
+  if (UtSourceTest2::available) {
+    SourcePluginDef definition;
+    definition.name = "UtSourceTest2";
+    definition.description = "unit test source test2";
+    definition.rank = 100; // 100
+    definition.protocol.emplace_back(ProtocolType::FILE);
+    definition.creator = PluginCreator;
+    return reg->AddPlugin(definition);
+  } else {
+    return Status::ERROR_UNIMPLEMENTED;
+  }
 }
 
 PLUGIN_DEFINITION(UtSourceTest2, LicenseType::APACHE_V2, SourceRegister, [] {});
 
-Status UtSourceTest2::SetSource(std::shared_ptr<MediaSource> source)
-{
-    return Status::OK;
+Status UtSourceTest2::SetSource(std::shared_ptr<MediaSource> source) {
+  return Status::OK;
 }
 
-Status UtSourceTest2::Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen)
-{
-    return Status::OK;
+Status UtSourceTest2::Read(std::shared_ptr<Buffer> &buffer,
+                           size_t expectedLen) {
+  return Status::OK;
 }
 
-Status UtSourceTest2::GetSize(uint64_t &size)
-{
-    return Status::OK;
+Status UtSourceTest2::GetSize(uint64_t &size) { return Status::OK; }
+
+Status UtSourceTest2::IsSeekable(bool &seekable) {
+  seekable = false;
+  return Status::OK;
 }
 
-Status UtSourceTest2::IsSeekable(bool& seekable)
-{
-    seekable = false;
-    return Status::OK;
+Seekable UtSourceTest2::GetSeekable() { return Seekable::UNSEEKABLE; }
+
+Status UtSourceTest2::SeekToPos(int64_t offset) { return Status::OK; }
+
+std::shared_ptr<Allocator> UtSourceTest2::GetAllocator() {
+  return std::shared_ptr<Allocator>();
 }
 
-Seekable UtSourceTest2::GetSeekable()
-{
-    return Seekable::UNSEEKABLE;
-}
-
-Status UtSourceTest2::SeekToPos(int64_t offset)
-{
-    return Status::OK;
-}
-
-std::shared_ptr<Allocator> UtSourceTest2::GetAllocator()
-{
-    return std::shared_ptr<Allocator>();
-}
-
-Status UtSourceTest2::SetCallback(Callback* cb)
-{
-    return Status::OK;
-}
+Status UtSourceTest2::SetCallback(Callback *cb) { return Status::OK; }

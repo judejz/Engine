@@ -50,13 +50,8 @@ const std::regex SYS_MEDIA_RES_ID_REGEX(R"(^@sys\.media\.([0-9]+)$)", std::regex
 const std::regex APP_MEDIA_RES_NAME_REGEX(R"(^@app\.media\.(\w+)$)", std::regex::icase);
 constexpr uint32_t MEDIA_RESOURCE_MATCH_SIZE = 2;
 
-const std::set<uint32_t> FONT_WEIGHT_STYLE_ID = {
-    THEME_BUTTON_TEXT_FONTWEIGHT,
-    THEME_DIALOG_TITLE_TEXT_FONTWEIGHT,
-    THEME_TOAST_TEXT_TEXT_FONTWEIGHT,
-    THEME_TEXTFIELD_FONT_WEIGHT,
-    THEME_SEARCH_FONT_WEIGHT
-};
+const std::set<uint32_t> FONT_WEIGHT_STYLE_ID = { THEME_BUTTON_TEXT_FONTWEIGHT, THEME_DIALOG_TITLE_TEXT_FONTWEIGHT,
+    THEME_TOAST_TEXT_TEXT_FONTWEIGHT, THEME_TEXTFIELD_FONT_WEIGHT, THEME_SEARCH_FONT_WEIGHT };
 
 } // namespace
 
@@ -108,8 +103,7 @@ IdParseResult ThemeUtils::ParseThemeIdReference(const std::string& str, const Re
     return result;
 }
 
-ResValueWrapper ThemeUtils::ParseStyleValue(
-    uint32_t styleId, const ResValueWrapper& model, const std::string& value)
+ResValueWrapper ThemeUtils::ParseStyleValue(uint32_t styleId, const ResValueWrapper& model, const std::string& value)
 {
     ResValueWrapper resultValue = { .type = model.type, .isPublic = model.isPublic };
     if (FONT_WEIGHT_STYLE_ID.count(styleId) > 0) {

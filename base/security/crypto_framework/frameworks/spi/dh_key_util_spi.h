@@ -16,14 +16,14 @@
 #ifndef HCF_DH_KEY_UTIL_SPI_H
 #define HCF_DH_KEY_UTIL_SPI_H
 
-#include <stdint.h>
-#include "result.h"
 #include "detailed_dh_key_params.h"
+#include "result.h"
+#include <stdint.h>
 
 typedef struct HcfDhCommParamsSpecSpi HcfDhCommParamsSpecSpi;
 
 struct HcfDhCommParamsSpecSpi {
-    HcfDhCommParamsSpec paramsSpec;
+  HcfDhCommParamsSpec paramsSpec;
 };
 
 #endif

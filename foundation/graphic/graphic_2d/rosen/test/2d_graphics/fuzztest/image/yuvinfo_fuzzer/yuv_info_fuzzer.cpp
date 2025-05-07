@@ -20,6 +20,7 @@
 #include <securec.h>
 
 #include "get_object.h"
+
 #include "image/yuv_info.h"
 
 namespace OHOS {

@@ -30,7 +30,6 @@
 #endif
 
 #include "memory/rs_tag_tracker.h"
-
 #include "render_context_log.h"
 
 namespace OHOS {
@@ -85,8 +84,8 @@ static EGLDisplay GetPlatformEglDisplay(EGLenum platform, void* native_display, 
         if (extensions &&
             (CheckEglExtension(extensions, EGL_EXT_PLATFORM_WAYLAND) ||
                 CheckEglExtension(extensions, EGL_KHR_PLATFORM_WAYLAND))) {
-            eglGetPlatformDisplayExt = reinterpret_cast<GetPlatformDisplayExt>(
-                eglGetProcAddress(EGL_GET_PLATFORM_DISPLAY_EXT));
+            eglGetPlatformDisplayExt =
+                reinterpret_cast<GetPlatformDisplayExt>(eglGetProcAddress(EGL_GET_PLATFORM_DISPLAY_EXT));
         }
     }
 
@@ -135,10 +134,9 @@ void RenderContext::CreatePbufferSurface()
 {
     const char* extensions = eglQueryString(EGL_NO_DISPLAY, EGL_EXTENSIONS);
 
-    if ((extensions != nullptr) &&
-       (!CheckEglExtension(extensions, EGL_KHR_SURFACELESS_CONTEXT)) &&
-       (pbufferSurface_ == EGL_NO_SURFACE)) {
-        EGLint attribs[] = {EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE};
+    if ((extensions != nullptr) && (!CheckEglExtension(extensions, EGL_KHR_SURFACELESS_CONTEXT)) &&
+        (pbufferSurface_ == EGL_NO_SURFACE)) {
+        EGLint attribs[] = { EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE };
         pbufferSurface_ = eglCreatePbufferSurface(eglDisplay_, config_, attribs);
         if (pbufferSurface_ == EGL_NO_SURFACE) {
             LOGE("Failed to create pbuffer surface");
@@ -236,7 +234,7 @@ void RenderContext::MakeSelfCurrent()
 EGLContext RenderContext::CreateShareContext()
 {
     std::unique_lock<std::mutex> lock(shareContextMutex_);
-    static const EGLint context_attribs[] = {EGL_CONTEXT_CLIENT_VERSION, EGL_CONTEXT_CLIENT_VERSION_NUM, EGL_NONE};
+    static const EGLint context_attribs[] = { EGL_CONTEXT_CLIENT_VERSION, EGL_CONTEXT_CLIENT_VERSION_NUM, EGL_NONE };
     auto eglShareContext = eglCreateContext(eglDisplay_, config_, eglContext_, context_attribs);
     return eglShareContext;
 }
@@ -351,16 +349,16 @@ std::shared_ptr<Drawing::Surface> RenderContext::AcquireSurface(int width, int h
         // [planning] in order to stay consistant with the colorspace used before, we disabled
         // COLOR_GAMUT_SRGB to let the branch to default, then skColorSpace is set to nullptr
         case GRAPHIC_COLOR_GAMUT_DISPLAY_P3:
-            colorSpace = Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB,
-                Drawing::CMSMatrixType::DCIP3);
+            colorSpace =
+                Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::DCIP3);
             break;
         case GRAPHIC_COLOR_GAMUT_ADOBE_RGB:
-            colorSpace = Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB,
-                Drawing::CMSMatrixType::ADOBE_RGB);
+            colorSpace =
+                Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::ADOBE_RGB);
             break;
         case GRAPHIC_COLOR_GAMUT_BT2020:
-            colorSpace = Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB,
-                Drawing::CMSMatrixType::REC2020);
+            colorSpace =
+                Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::REC2020);
             break;
         default:
             break;
@@ -441,7 +439,7 @@ void RenderContext::DamageFrame(int32_t left, int32_t top, int32_t width, int32_
     }
 }
 
-void RenderContext::DamageFrame(const std::vector<RectI> &rects)
+void RenderContext::DamageFrame(const std::vector<RectI>& rects)
 {
     if ((eglDisplay_ == nullptr) || (eglSurface_ == nullptr)) {
         LOGE("eglDisplay or eglSurface is nullptr");
@@ -458,9 +456,9 @@ void RenderContext::DamageFrame(const std::vector<RectI> &rects)
     EGLint eglRect[size * 4]; // 4 is size of RectI.
     int index = 0;
     for (const RectI& rect : rects) {
-        eglRect[index * 4] = rect.left_; // 4 is size of RectI.
-        eglRect[index * 4 + 1] = rect.top_; // 4 is size of RectI.
-        eglRect[index * 4 + 2] = rect.width_; // 4 is size of RectI, 2 is the index of the width_ subscript.
+        eglRect[index * 4] = rect.left_;       // 4 is size of RectI.
+        eglRect[index * 4 + 1] = rect.top_;    // 4 is size of RectI.
+        eglRect[index * 4 + 2] = rect.width_;  // 4 is size of RectI, 2 is the index of the width_ subscript.
         eglRect[index * 4 + 3] = rect.height_; // 4 is size of RectI, 3 is the index of the height_ subscript.
         index++;
     }

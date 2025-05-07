@@ -37,31 +37,23 @@ public:
     void TearDown();
 };
 
-void LocationProxyAdapterTest::SetUpTestCase(void)
-{}
+void LocationProxyAdapterTest::SetUpTestCase(void) {}
 
-void LocationProxyAdapterTest::TearDownTestCase(void)
-{}
+void LocationProxyAdapterTest::TearDownTestCase(void) {}
 
-void LocationProxyAdapterTest::SetUp(void)
-{}
+void LocationProxyAdapterTest::SetUp(void) {}
 
-void LocationProxyAdapterTest::TearDown(void)
-{}
+void LocationProxyAdapterTest::TearDown(void) {}
 
 class LocationCallbackAdapterMock : public LocationCallbackAdapter {
 public:
     LocationCallbackAdapterMock() = default;
 
-    void OnLocationReport(
-        const std::shared_ptr<LocationInfo> location)  override
-    {}
+    void OnLocationReport(const std::shared_ptr<LocationInfo> location) override {}
 
-    void OnLocatingStatusChange(const int status) override
-    {}
+    void OnLocatingStatusChange(const int status) override {}
 
-    void OnErrorReport(const int errorCode) override
-    {}
+    void OnErrorReport(const int errorCode) override {}
 };
 
 /**
@@ -228,7 +220,7 @@ HWTEST_F(LocationProxyAdapterTest, LocationProxyAdapterTest_EnableAbility_006, T
     } else {
         EXPECT_FALSE(enabled);
     }
-    
+
     int32_t id = proxyAdapterImpl->StartLocating(requestConfig, nullptr);
     EXPECT_EQ(id, -1);
     id = proxyAdapterImpl->StartLocating(requestConfig, callback);

@@ -20,9 +20,9 @@
 #include "include/pathops/SkPathOps.h"
 #endif
 
+#include "frameworks/core/components/svg/parse/svg_filter.h"
 #include "frameworks/core/components/svg/parse/svg_mask.h"
 #include "frameworks/core/components/svg/parse/svg_pattern.h"
-#include "frameworks/core/components/svg/parse/svg_filter.h"
 
 namespace OHOS::Ace {
 
@@ -50,8 +50,7 @@ public:
             return nullptr;
         }
         for (auto& child : children_) {
-            if (AceType::InstanceOf<SvgMask>(child) ||
-                AceType::InstanceOf<SvgPattern>(child) ||
+            if (AceType::InstanceOf<SvgMask>(child) || AceType::InstanceOf<SvgPattern>(child) ||
                 AceType::InstanceOf<SvgFilter>(child)) {
                 auto childRender = child->CreateRender(layoutParam, nullptr, useBox);
                 if (childRender) {

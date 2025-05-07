@@ -147,9 +147,9 @@ HWTEST_F(RSForegroundEffectFilterTest, GetDescriptionTest, TestSize.Level1)
     float blurRadius = 401.f;
     auto rsForegroundEffectFilter = std::make_shared<RSForegroundEffectFilter>(blurRadius);
     std::string expectRes = "ForegroundEffect radius: " + std::to_string(blurRadius) +
-        ", scale: " + std::to_string(rsForegroundEffectFilter->blurScale_) + ", passNum: " +
-        std::to_string(rsForegroundEffectFilter->numberOfPasses_) + ", dirtyExtension: " +
-        std::to_string(rsForegroundEffectFilter->GetDirtyExtension());
+                            ", scale: " + std::to_string(rsForegroundEffectFilter->blurScale_) +
+                            ", passNum: " + std::to_string(rsForegroundEffectFilter->numberOfPasses_) +
+                            ", dirtyExtension: " + std::to_string(rsForegroundEffectFilter->GetDirtyExtension());
     EXPECT_NE(rsForegroundEffectFilter->blurRadius_, blurRadius);
 
     blurRadius = 151.f;

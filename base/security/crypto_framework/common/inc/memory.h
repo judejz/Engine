@@ -22,8 +22,8 @@
 extern "C" {
 #endif
 
-void* HcfMalloc(uint32_t size, char val);
-void HcfFree(void* addr);
+void *HcfMalloc(uint32_t size, char val);
+void HcfFree(void *addr);
 
 #ifdef __cplusplus
 }

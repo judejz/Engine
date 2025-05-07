@@ -23,69 +23,52 @@
 
 namespace panda::ecmascript {
 enum class PrimitiveType : uint8_t {
-    PRIMITIVE_BOOLEAN = 0,
-    PRIMITIVE_NUMBER,
-    PRIMITIVE_STRING,
-    PRIMITIVE_SYMBOL,
-    PRIMITIVE_BIGINT,
+  PRIMITIVE_BOOLEAN = 0,
+  PRIMITIVE_NUMBER,
+  PRIMITIVE_STRING,
+  PRIMITIVE_SYMBOL,
+  PRIMITIVE_BIGINT,
 };
 
 class JSPrimitiveRef : public JSObject {
 public:
-    CAST_CHECK(JSPrimitiveRef, IsJSPrimitiveRef);
+  CAST_CHECK(JSPrimitiveRef, IsJSPrimitiveRef);
 
-    JSPrimitiveRef() = delete;
+  JSPrimitiveRef() = delete;
 
-    bool IsNumber() const
-    {
-        return GetValue().IsNumber();
-    }
+  bool IsNumber() const { return GetValue().IsNumber(); }
 
-    bool IsBigInt() const
-    {
-        return GetValue().IsBigInt();
-    }
+  bool IsBigInt() const { return GetValue().IsBigInt(); }
 
-    bool IsInt() const
-    {
-        return GetValue().IsInt();
-    }
+  bool IsInt() const { return GetValue().IsInt(); }
 
-    bool IsBoolean() const
-    {
-        return GetValue().IsBoolean();
-    }
+  bool IsBoolean() const { return GetValue().IsBoolean(); }
 
-    bool IsString() const
-    {
-        return GetValue().IsString();
-    }
+  bool IsString() const { return GetValue().IsString(); }
 
-    bool IsSymbol() const
-    {
-        return GetValue().IsSymbol();
-    }
+  bool IsSymbol() const { return GetValue().IsSymbol(); }
 
-    uint32_t GetStringLength() const
-    {
-        ASSERT(IsString());
-        return EcmaStringAccessor(GetValue()).GetLength();
-    }
+  uint32_t GetStringLength() const {
+    ASSERT(IsString());
+    return EcmaStringAccessor(GetValue()).GetLength();
+  }
 
-    // ES6 9.4.3 String Exotic Objects
-    // ES6 9.4.3.4 StringCreate( value, prototype)
-    static JSHandle<JSPrimitiveRef> StringCreate(JSThread *thread, const JSHandle<JSTaggedValue> &value,
-                                                 const JSHandle<JSTaggedValue> &newTarget);
-    static bool StringGetIndexProperty(const JSThread *thread, const JSHandle<JSObject> &obj, uint32_t index,
-                                       PropertyDescriptor *desc);
+  // ES6 9.4.3 String Exotic Objects
+  // ES6 9.4.3.4 StringCreate( value, prototype)
+  static JSHandle<JSPrimitiveRef>
+  StringCreate(JSThread *thread, const JSHandle<JSTaggedValue> &value,
+               const JSHandle<JSTaggedValue> &newTarget);
+  static bool StringGetIndexProperty(const JSThread *thread,
+                                     const JSHandle<JSObject> &obj,
+                                     uint32_t index, PropertyDescriptor *desc);
 
-    static constexpr size_t VALUE_OFFSET = JSObject::SIZE;
-    ACCESSORS(Value, VALUE_OFFSET, SIZE);
+  static constexpr size_t VALUE_OFFSET = JSObject::SIZE;
+  ACCESSORS(Value, VALUE_OFFSET, SIZE);
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, VALUE_OFFSET, SIZE)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, VALUE_OFFSET, SIZE)
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JSPRIMITIVEREF_H
+#endif // ECMASCRIPT_JSPRIMITIVEREF_H

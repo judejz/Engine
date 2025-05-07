@@ -27,24 +27,24 @@ namespace OHOS {
 namespace CryptoFramework {
 class NapiMd {
 public:
-    explicit NapiMd(HcfMd *mdObj);
-    ~NapiMd();
-    HcfMd *GetMd();
+  explicit NapiMd(HcfMd *mdObj);
+  ~NapiMd();
+  HcfMd *GetMd();
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 
-    static void DefineMdJSClass(napi_env env, napi_value exports);
-    static napi_value CreateMd(napi_env env, napi_callback_info info);
-    static napi_value MdConstructor(napi_env env, napi_callback_info info);
+  static void DefineMdJSClass(napi_env env, napi_value exports);
+  static napi_value CreateMd(napi_env env, napi_callback_info info);
+  static napi_value MdConstructor(napi_env env, napi_callback_info info);
 
-    static napi_value JsMdUpdate(napi_env env, napi_callback_info info);
-    static napi_value JsMdUpdateSync(napi_env env, napi_callback_info info);
-    static napi_value JsMdDoFinal(napi_env env, napi_callback_info info);
-    static napi_value JsMdDoFinalSync(napi_env env, napi_callback_info info);
-    static napi_value JsGetMdLength(napi_env env, napi_callback_info info);
+  static napi_value JsMdUpdate(napi_env env, napi_callback_info info);
+  static napi_value JsMdUpdateSync(napi_env env, napi_callback_info info);
+  static napi_value JsMdDoFinal(napi_env env, napi_callback_info info);
+  static napi_value JsMdDoFinalSync(napi_env env, napi_callback_info info);
+  static napi_value JsGetMdLength(napi_env env, napi_callback_info info);
 
 private:
-    HcfMd *mdObj_ = nullptr;
+  HcfMd *mdObj_ = nullptr;
 };
 } // namespace CryptoFramework
 } // namespace OHOS

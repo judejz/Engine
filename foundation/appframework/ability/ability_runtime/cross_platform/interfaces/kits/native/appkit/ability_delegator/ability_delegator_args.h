@@ -69,7 +69,7 @@ public:
      *
      * @param want Indicates the Want that contains parameters.
      */
-    explicit AbilityDelegatorArgs(const AAFwk::Want &want);
+    explicit AbilityDelegatorArgs(const AAFwk::Want& want);
 
     /**
      * Default deconstructor used to deconstruct.
@@ -126,7 +126,7 @@ public:
     bool FindDebugFlag() const;
 
 private:
-    std::string GetParamValue(const std::string &key) const;
+    std::string GetParamValue(const std::string& key) const;
 
 private:
     std::string bundleName_;
@@ -134,7 +134,7 @@ private:
     std::string abilityName_;
     std::map<std::string, std::string> params_;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_ARGS_H
+#endif // OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_ARGS_H

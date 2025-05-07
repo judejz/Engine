@@ -21,6 +21,7 @@
 namespace OHOS::Ace::NG {
 class SecurityComponentAccessibilityProperty : public AccessibilityProperty {
     DECLARE_ACE_TYPE(SecurityComponentAccessibilityProperty, AccessibilityProperty);
+
 public:
     SecurityComponentAccessibilityProperty() = default;
 

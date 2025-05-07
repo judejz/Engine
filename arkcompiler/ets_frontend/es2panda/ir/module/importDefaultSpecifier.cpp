@@ -20,26 +20,25 @@
 
 namespace panda::es2panda::ir {
 
-void ImportDefaultSpecifier::Iterate(const NodeTraverser &cb) const
-{
-    cb(local_);
+void ImportDefaultSpecifier::Iterate(const NodeTraverser &cb) const {
+  cb(local_);
 }
 
-void ImportDefaultSpecifier::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ImportDefaultSpecifier"}, {"local", local_}});
+void ImportDefaultSpecifier::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "ImportDefaultSpecifier"}, {"local", local_}});
 }
 
-void ImportDefaultSpecifier::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void ImportDefaultSpecifier::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *ImportDefaultSpecifier::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *ImportDefaultSpecifier::Check(
+    [[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void ImportDefaultSpecifier::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    local_ = std::get<ir::AstNode *>(cb(local_))->AsIdentifier();
+void ImportDefaultSpecifier::UpdateSelf(
+    const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {
+  local_ = std::get<ir::AstNode *>(cb(local_))->AsIdentifier();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

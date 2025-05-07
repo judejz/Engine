@@ -116,8 +116,8 @@ public:
 private:
     sptr<MiscServices::OnTextChangedListener> textListener_ = nullptr;
 
-    bool ParseFillContentJsonValue(const std::string& jsonStr,
-        std::unordered_map<std::string, std::variant<std::string, bool, int32_t>>& map);
+    bool ParseFillContentJsonValue(
+        const std::string& jsonStr, std::unordered_map<std::string, std::variant<std::string, bool, int32_t>>& map);
 };
 } // namespace OHOS::NWeb
 

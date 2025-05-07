@@ -16,15 +16,13 @@
 #define FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_TEXT_DRAG_TEST_NG_H
 
 #include "gtest/gtest.h"
+#include "test/mock/core/render/mock_paragraph.h"
 #include "test/unittest/core/pattern/test_ng.h"
 
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
-
 #include "core/components_ng/pattern/text/text_model_ng.h"
 #include "core/components_ng/pattern/text_drag/text_drag_pattern.h"
-
-#include "test/mock/core/render/mock_paragraph.h"
 
 namespace OHOS::Ace::NG {
 struct TextProperty {

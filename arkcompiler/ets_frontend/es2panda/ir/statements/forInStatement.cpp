@@ -28,88 +28,88 @@
 
 namespace panda::es2panda::ir {
 
-void ForInStatement::Iterate(const NodeTraverser &cb) const
-{
-    cb(left_);
-    cb(right_);
-    cb(body_);
+void ForInStatement::Iterate(const NodeTraverser &cb) const {
+  cb(left_);
+  cb(right_);
+  cb(body_);
 }
 
-void ForInStatement::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ForInStatement"}, {"left", left_}, {"right", right_}, {"body", body_}});
+void ForInStatement::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "ForInStatement"},
+               {"left", left_},
+               {"right", right_},
+               {"body", body_}});
 }
 
-void ForInStatement::Compile(compiler::PandaGen *pg) const
-{
+void ForInStatement::Compile(compiler::PandaGen *pg) const {
+  if (scope_->NeedLexEnv()) {
+    pg->NewLexEnv(this, scope_->LexicalSlots());
+  }
+
+  compiler::LocalRegScope loopRegScope(pg, scope_);
+  compiler::VReg iter = pg->AllocReg();
+  compiler::VReg propName = pg->AllocReg();
+
+  // create enumerator
+  {
+    compiler::TryContext enumeratorInitTryCtx(pg);
+    const auto &labelSet = enumeratorInitTryCtx.LabelSet();
+    pg->SetLabel(right_, labelSet.TryBegin());
+    right_->Compile(pg);
+    pg->GetPropIterator(this);
+    pg->StoreAccumulator(this, iter);
+    pg->SetLabel(right_, labelSet.TryEnd());
+    pg->Branch(right_, labelSet.CatchEnd());
+
+    pg->SetLabel(right_, labelSet.CatchBegin());
+    compiler::VReg exception = pg->AllocReg();
+    pg->StoreAccumulator(right_, exception);
     if (scope_->NeedLexEnv()) {
-        pg->NewLexEnv(this, scope_->LexicalSlots());
+      pg->PopLexEnv(this);
     }
+    pg->LoadAccumulator(right_, exception);
+    pg->EmitThrow(right_);
+    pg->SetLabel(right_, labelSet.CatchEnd());
+  }
 
-    compiler::LocalRegScope loopRegScope(pg, scope_);
-    compiler::VReg iter = pg->AllocReg();
-    compiler::VReg propName = pg->AllocReg();
+  if (scope_->NeedLexEnv()) {
+    pg->PopLexEnv(this);
+  }
 
-    // create enumerator
-    {
-        compiler::TryContext enumeratorInitTryCtx(pg);
-        const auto &labelSet = enumeratorInitTryCtx.LabelSet();
-        pg->SetLabel(right_, labelSet.TryBegin());
-        right_->Compile(pg);
-        pg->GetPropIterator(this);
-        pg->StoreAccumulator(this, iter);
-        pg->SetLabel(right_, labelSet.TryEnd());
-        pg->Branch(right_, labelSet.CatchEnd());
+  compiler::LabelTarget labelTarget(pg);
+  // loop start
+  pg->SetLabel(this, labelTarget.ContinueTarget());
 
-        pg->SetLabel(right_, labelSet.CatchBegin());
-        compiler::VReg exception = pg->AllocReg();
-        pg->StoreAccumulator(right_, exception);
-        if (scope_->NeedLexEnv()) {
-            pg->PopLexEnv(this);
-        }
-        pg->LoadAccumulator(right_, exception);
-        pg->EmitThrow(right_);
-        pg->SetLabel(right_, labelSet.CatchEnd());
-    }
+  // get next prop of enumerator
+  pg->GetNextPropName(this, iter);
+  pg->StoreAccumulator(this, propName);
+  pg->BranchIfUndefined(this, labelTarget.BreakTarget());
 
-    if (scope_->NeedLexEnv()) {
-        pg->PopLexEnv(this);
-    }
+  auto lref = compiler::LReference::CreateLRef(pg, left_, false);
+  {
+    compiler::LoopEnvScope envScope(pg, scope_, labelTarget);
+    pg->LoadAccumulator(this, propName);
+    lref.SetValue();
+    body_->Compile(pg);
+  }
 
-    compiler::LabelTarget labelTarget(pg);
-    // loop start
-    pg->SetLabel(this, labelTarget.ContinueTarget());
-
-    // get next prop of enumerator
-    pg->GetNextPropName(this, iter);
-    pg->StoreAccumulator(this, propName);
-    pg->BranchIfUndefined(this, labelTarget.BreakTarget());
-
-    auto lref = compiler::LReference::CreateLRef(pg, left_, false);
-    {
-        compiler::LoopEnvScope envScope(pg, scope_, labelTarget);
-        pg->LoadAccumulator(this, propName);
-        lref.SetValue();
-        body_->Compile(pg);
-    }
-
-    pg->Branch(this, labelTarget.ContinueTarget());
-    pg->SetLabel(this, labelTarget.BreakTarget());
+  pg->Branch(this, labelTarget.ContinueTarget());
+  pg->SetLabel(this, labelTarget.BreakTarget());
 }
 
-checker::Type *ForInStatement::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+ForInStatement::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void ForInStatement::UpdateSelf(const NodeUpdater &cb, binder::Binder *binder)
-{
-    auto *loopScope = Scope();
-    auto loopCtx = binder::LexicalScope<binder::LoopScope>::Enter(binder, loopScope);
-    left_ = std::get<ir::AstNode *>(cb(left_));
-    right_ = std::get<ir::AstNode *>(cb(right_))->AsExpression();
+void ForInStatement::UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) {
+  auto *loopScope = Scope();
+  auto loopCtx =
+      binder::LexicalScope<binder::LoopScope>::Enter(binder, loopScope);
+  left_ = std::get<ir::AstNode *>(cb(left_));
+  right_ = std::get<ir::AstNode *>(cb(right_))->AsExpression();
 
-    body_ = UpdateChildStatement(cb, binder, body_);
+  body_ = UpdateChildStatement(cb, binder, body_);
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

@@ -25,8 +25,9 @@
 namespace OHOS {
 namespace AppDataMgrJsKit {
 namespace JSUtils {
-#define DECLARE_SENDABLE_PROPERTY(env, key, value) \
-    napi_property_descriptor(DECLARE_NAPI_DEFAULT_PROPERTY((key), Convert2Sendable((env), (value))))
+#define DECLARE_SENDABLE_PROPERTY(env, key, value)                             \
+  napi_property_descriptor(                                                    \
+      DECLARE_NAPI_DEFAULT_PROPERTY((key), Convert2Sendable((env), (value))))
 
 int32_t Convert2Sendable(napi_env env, std::string value, napi_value &output);
 int32_t Convert2Sendable(napi_env env, bool value, napi_value &output);
@@ -42,29 +43,26 @@ napi_value Convert2Sendable(napi_env env, double value);
 napi_value Convert2Sendable(napi_env env, bool value);
 napi_value Convert2Sendable(napi_env env, const std::monostate &value);
 
-template<typename T>
-napi_value Convert2Sendable(napi_env env, const T &value);
+template <typename T> napi_value Convert2Sendable(napi_env env, const T &value);
 
-template<typename T>
+template <typename T>
 napi_value Convert2Sendable(napi_env env, const std::vector<T> &value);
 
-template<typename... Types>
+template <typename... Types>
 napi_value Convert2Sendable(napi_env env, const std::variant<Types...> &value);
 
-template<typename T>
-napi_value GetSendableValue(napi_env env, const T &value)
-{
-    return nullptr;
+template <typename T>
+napi_value GetSendableValue(napi_env env, const T &value) {
+  return nullptr;
 }
 
-template<typename T, typename First, typename... Types>
-napi_value GetSendableValue(napi_env env, const T &value)
-{
-    auto *val = std::get_if<First>(&value);
-    if (val != nullptr) {
-        return Convert2Sendable(env, *val);
-    }
-    return GetSendableValue<T, Types...>(env, value);
+template <typename T, typename First, typename... Types>
+napi_value GetSendableValue(napi_env env, const T &value) {
+  auto *val = std::get_if<First>(&value);
+  if (val != nullptr) {
+    return Convert2Sendable(env, *val);
+  }
+  return GetSendableValue<T, Types...>(env, value);
 }
 
 napi_value ToSendableObject(napi_env env, napi_value jsValue);
@@ -73,25 +71,26 @@ napi_value ToSendableTypedArray(napi_env env, napi_value jsValue);
 napi_value Convert2Sendable(napi_env env, napi_value jsValue);
 } // namespace JSUtils
 
-template<typename T>
-napi_value JSUtils::Convert2Sendable(napi_env env, const std::vector<T> &value)
-{
-    napi_value jsValue;
-    napi_status status = napi_create_sendable_array_with_length(env, value.size(), &jsValue);
-    if (status != napi_ok) {
-        return nullptr;
-    }
+template <typename T>
+napi_value JSUtils::Convert2Sendable(napi_env env,
+                                     const std::vector<T> &value) {
+  napi_value jsValue;
+  napi_status status =
+      napi_create_sendable_array_with_length(env, value.size(), &jsValue);
+  if (status != napi_ok) {
+    return nullptr;
+  }
 
-    for (size_t i = 0; i < value.size(); ++i) {
-        napi_set_element(env, jsValue, i, Convert2Sendable(env, value[i]));
-    }
-    return jsValue;
+  for (size_t i = 0; i < value.size(); ++i) {
+    napi_set_element(env, jsValue, i, Convert2Sendable(env, value[i]));
+  }
+  return jsValue;
 }
 
-template<typename... Types>
-napi_value JSUtils::Convert2Sendable(napi_env env, const std::variant<Types...> &value)
-{
-    return GetSendableValue<decltype(value), Types...>(env, value);
+template <typename... Types>
+napi_value JSUtils::Convert2Sendable(napi_env env,
+                                     const std::variant<Types...> &value) {
+  return GetSendableValue<decltype(value), Types...>(env, value);
 }
 } // namespace AppDataMgrJsKit
 } // namespace OHOS

@@ -45,6 +45,7 @@ using panda::panda_file::ForeignFieldItem;
 using panda::panda_file::ForeignMethodItem;
 using panda::panda_file::ItemContainer;
 using panda::panda_file::LineNumberProgramItem;
+using panda::panda_file::LiteralArrayItem;
 using panda::panda_file::MemoryBufferWriter;
 using panda::panda_file::MethodHandleItem;
 using panda::panda_file::MethodItem;
@@ -58,7 +59,6 @@ using panda::panda_file::Type;
 using panda::panda_file::TypeItem;
 using panda::panda_file::ValueItem;
 using panda::panda_file::Writer;
-using panda::panda_file::LiteralArrayItem;
 
 std::unordered_map<Type::TypeId, PrimitiveTypeItem *> CreatePrimitiveTypes(ItemContainer *container)
 {
@@ -145,9 +145,9 @@ std::string AsmEmitter::GetMethodSignatureFromProgram(const std::string &name, c
 }
 
 /* static */
-panda_file::LiteralItem *AsmEmitter::CreateLiteralItem(
-    ItemContainer *container, const Value *value, std::vector<panda_file::LiteralItem> *out,
-    const AsmEmitter::AsmEntityCollections &entities)
+panda_file::LiteralItem *AsmEmitter::CreateLiteralItem(ItemContainer *container, const Value *value,
+                                                       std::vector<panda_file::LiteralItem> *out,
+                                                       const AsmEmitter::AsmEntityCollections &entities)
 {
     ASSERT(out != nullptr);
 
@@ -313,9 +313,9 @@ ScalarValueItem *AsmEmitter::CreateScalarEnumValueItem(ItemContainer *container,
 }
 
 /* static */
-ScalarValueItem *AsmEmitter::CreateScalarAnnotationValueItem(
-    ItemContainer *container, const Value *value, std::vector<ScalarValueItem> *out, const Program &program,
-    const AsmEmitter::AsmEntityCollections &entities)
+ScalarValueItem *AsmEmitter::CreateScalarAnnotationValueItem(ItemContainer *container, const Value *value,
+                                                             std::vector<ScalarValueItem> *out, const Program &program,
+                                                             const AsmEmitter::AsmEntityCollections &entities)
 {
     auto annotation = value->GetAsScalar()->GetValue<AnnotationData>();
     auto *annotation_item = CreateAnnotationItem(container, annotation, program, entities);
@@ -392,8 +392,7 @@ ValueItem *AsmEmitter::CreateValueItem(ItemContainer *container, const Value *va
         case Value::Type::ARRAY: {
             std::vector<ScalarValueItem> elements;
             for (const auto &elem_value : value->GetAsArray()->GetValues()) {
-                auto *item =
-                    CreateScalarValueItem(container, &elem_value, &elements, program, entities);
+                auto *item = CreateScalarValueItem(container, &elem_value, &elements, program, entities);
                 if (item == nullptr) {
                     return nullptr;
                 }
@@ -411,7 +410,8 @@ ValueItem *AsmEmitter::CreateValueItem(ItemContainer *container, const Value *va
 
 /* static */
 AnnotationItem *AsmEmitter::CreateAnnotationItem(ItemContainer *container, const AnnotationData &annotation,
-    const Program &program, const AsmEmitter::AsmEntityCollections &entities)
+                                                 const Program &program,
+                                                 const AsmEmitter::AsmEntityCollections &entities)
 {
     auto record_name = annotation.GetName();
     auto it = program.record_table.find(record_name);
@@ -515,8 +515,8 @@ bool AsmEmitter::AddAnnotations(T *item, ItemContainer *container, const Annotat
 }
 
 template <class T>
-static bool AddDependencyByIndex(MethodItem *method, const Ins &insn,
-                                 const std::unordered_map<std::string, T *> &items, size_t idx = 0)
+static bool AddDependencyByIndex(MethodItem *method, const Ins &insn, const std::unordered_map<std::string, T *> &items,
+                                 size_t idx = 0)
 {
     if (idx >= insn.ids.size()) {
         return false;
@@ -674,7 +674,7 @@ void AsmEmitter::MakeLiteralItems(ItemContainer *items, const Program &program,
                 }
                 case panda_file::LiteralTag::ARRAY_STRING:
                     ASSERT(program.array_types.find(Type(
-                        Type::FromDescriptor(panda::panda_file::GetStringClassDescriptor(program.lang)), 1)) !=
+                               Type::FromDescriptor(panda::panda_file::GetStringClassDescriptor(program.lang)), 1)) !=
                            program.array_types.end());
                     value = std::make_unique<ScalarValue>(ScalarValue::Create<Value::Type::STRING>(
                         std::string_view(std::get<std::string>(literal.value_))));
@@ -1337,8 +1337,8 @@ bool AsmEmitter::EmitFunctions(ItemContainer *items, const Program &program,
 }
 
 /* static */
-bool AsmEmitter::MakeItemsForSingleProgram(ItemContainer *items, const Program &program, bool emit_debug_info,
-    AsmEmitter::AsmEntityCollections &entities,
+bool AsmEmitter::MakeItemsForSingleProgram(
+    ItemContainer *items, const Program &program, bool emit_debug_info, AsmEmitter::AsmEntityCollections &entities,
     std::unordered_map<panda_file::Type::TypeId, PrimitiveTypeItem *> primitive_types)
 {
     MakeStringItems(items, program, entities);
@@ -1379,7 +1379,8 @@ static void MakeSlotNumberAnnotation(Program *prog)
         }
         pandasm::AnnotationData anno(SLOT_NUMBER);
         pandasm::AnnotationElement ele(ELEMENT_NAME, std::make_unique<pandasm::ScalarValue>(
-            pandasm::ScalarValue::Create<pandasm::Value::Type::U32>(static_cast<uint32_t>(func.GetSlotsNum()))));
+                                                         pandasm::ScalarValue::Create<pandasm::Value::Type::U32>(
+                                                             static_cast<uint32_t>(func.GetSlotsNum()))));
         anno.AddElement(std::move(ele));
         std::vector<pandasm::AnnotationData> annos;
         annos.emplace_back(anno);
@@ -1412,8 +1413,9 @@ static void MakeConcurrentModuleRequestsAnnotation(Program *prog)
 
         pandasm::AnnotationData anno(CONCURRENT_MODULE_REQUESTS);
         for (auto &it : func.concurrent_module_requests) {
-            panda::pandasm::AnnotationElement module_request(ELEMENT_NAME, std::make_unique<pandasm::ScalarValue>(
-                pandasm::ScalarValue::Create<pandasm::Value::Type::U32>(static_cast<uint32_t>(it))));
+            panda::pandasm::AnnotationElement module_request(
+                ELEMENT_NAME, std::make_unique<pandasm::ScalarValue>(
+                                  pandasm::ScalarValue::Create<pandasm::Value::Type::U32>(static_cast<uint32_t>(it))));
             anno.AddElement(std::move(module_request));
         }
 
@@ -1620,8 +1622,7 @@ bool Function::Emit(BytecodeEmitter &emitter, panda_file::MethodItem *method,
     return true;
 }
 
-static void TryEmitPc(panda_file::LineNumberProgramItem *program, std::vector<uint8_t> *constant_pool,
-                      uint32_t &pc_inc)
+static void TryEmitPc(panda_file::LineNumberProgramItem *program, std::vector<uint8_t> *constant_pool, uint32_t &pc_inc)
 {
     if (pc_inc) {
         program->EmitAdvancePc(constant_pool, pc_inc);
@@ -1715,17 +1716,17 @@ void Function::CollectLocalVariable(std::vector<Function::LocalVariablePair> &lo
     }
 
     std::sort(local_variable_info.begin(), local_variable_info.end(),
-        [this](const Function::LocalVariablePair &a, const Function::LocalVariablePair &b) {
-        auto a_var = this->local_variable_debug[a.variable_index];
-        auto b_var = this->local_variable_debug[b.variable_index];
-        // If the same register is first used by a_var, and then used by b_var, the ending position of a_var needs
-        // to be equal or less then the starting position of b_var. This is to keep the order in local_variable_debug
-        // to make sure that if the usage of a_var start first, it will end first.
-        if (a.insn_order == b.insn_order && a_var.reg == b_var.reg) {
-            return a_var.start < b_var.start;
-        }
-        return a.insn_order < b.insn_order;
-    });
+              [this](const Function::LocalVariablePair &a, const Function::LocalVariablePair &b) {
+                  auto a_var = this->local_variable_debug[a.variable_index];
+                  auto b_var = this->local_variable_debug[b.variable_index];
+                  // If the same register is first used by a_var, and then used by b_var, the ending position of a_var
+                  // needs to be equal or less then the starting position of b_var. This is to keep the order in
+                  // local_variable_debug to make sure that if the usage of a_var start first, it will end first.
+                  if (a.insn_order == b.insn_order && a_var.reg == b_var.reg) {
+                      return a_var.start < b_var.start;
+                  }
+                  return a.insn_order < b.insn_order;
+              });
 }
 
 void Function::BuildLineNumberProgram(panda_file::DebugInfoItem *debug_item, const std::vector<uint8_t> &bytecode,

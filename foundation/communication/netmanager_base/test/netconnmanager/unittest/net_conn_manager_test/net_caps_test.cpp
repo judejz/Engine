@@ -38,12 +38,9 @@ public:
 
 void NetCapsTest::SetUpTestCase()
 {
-    std::set<NetCap> caps = {NetCap::NET_CAPABILITY_MMS,
-                             NetCap::NET_CAPABILITY_NOT_METERED,
-                             NetCap::NET_CAPABILITY_INTERNET,
-                             NetCap::NET_CAPABILITY_VALIDATED,
-                             NetCap::NET_CAPABILITY_PORTAL,
-                             NetCap::NET_CAPABILITY_INTERNAL_DEFAULT,
+    std::set<NetCap> caps = {NetCap::NET_CAPABILITY_MMS,      NetCap::NET_CAPABILITY_NOT_METERED,
+                             NetCap::NET_CAPABILITY_INTERNET, NetCap::NET_CAPABILITY_VALIDATED,
+                             NetCap::NET_CAPABILITY_PORTAL,   NetCap::NET_CAPABILITY_INTERNAL_DEFAULT,
                              NetCap::NET_CAPABILITY_END};
     instance_ = std::make_unique<NetCaps>(caps);
 }

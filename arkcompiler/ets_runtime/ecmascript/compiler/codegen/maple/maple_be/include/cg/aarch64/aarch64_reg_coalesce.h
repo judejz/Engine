@@ -15,42 +15,39 @@
 
 #ifndef MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_REGCOALESCE_H
 #define MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_REGCOALESCE_H
-#include "reg_coalesce.h"
 #include "aarch64_isa.h"
 #include "live.h"
+#include "reg_coalesce.h"
 
 namespace maplebe {
 class AArch64LiveIntervalAnalysis : public LiveIntervalAnalysis {
 public:
-    AArch64LiveIntervalAnalysis(CGFunc &func, MemPool &memPool)
-        : LiveIntervalAnalysis(func, memPool), vregLive(alloc.Adapter()), candidates(alloc.Adapter())
-    {
-    }
+  AArch64LiveIntervalAnalysis(CGFunc &func, MemPool &memPool)
+      : LiveIntervalAnalysis(func, memPool), vregLive(alloc.Adapter()),
+        candidates(alloc.Adapter()) {}
 
-    ~AArch64LiveIntervalAnalysis() override = default;
+  ~AArch64LiveIntervalAnalysis() override = default;
 
-    bool IsUnconcernedReg(const RegOperand &regOpnd) const;
-    LiveInterval *GetOrCreateLiveInterval(regno_t regNO);
-    void UpdateCallInfo();
-    void SetupLiveIntervalByOp(Operand &op, Insn &insn, bool isDef);
-    void ComputeLiveIntervalsForEachDefOperand(Insn &insn);
-    void ComputeLiveIntervalsForEachUseOperand(Insn &insn);
-    void SetupLiveIntervalInLiveOut(regno_t liveOut, const BB &bb, uint32 currPoint);
-    void CoalesceRegPair(RegOperand &regDest, RegOperand &regSrc);
-    void CoalesceRegisters() override;
-    void CollectMoveForEachBB(BB &bb, std::vector<Insn *> &movInsns) const;
-    void CoalesceMoves(std::vector<Insn *> &movInsns, bool phiOnly);
-    void CheckInterference(LiveInterval &li1, LiveInterval &li2) const;
-    void CollectCandidate();
-    std::string PhaseName() const
-    {
-        return "regcoalesce";
-    }
+  bool IsUnconcernedReg(const RegOperand &regOpnd) const;
+  LiveInterval *GetOrCreateLiveInterval(regno_t regNO);
+  void UpdateCallInfo();
+  void SetupLiveIntervalByOp(Operand &op, Insn &insn, bool isDef);
+  void ComputeLiveIntervalsForEachDefOperand(Insn &insn);
+  void ComputeLiveIntervalsForEachUseOperand(Insn &insn);
+  void SetupLiveIntervalInLiveOut(regno_t liveOut, const BB &bb,
+                                  uint32 currPoint);
+  void CoalesceRegPair(RegOperand &regDest, RegOperand &regSrc);
+  void CoalesceRegisters() override;
+  void CollectMoveForEachBB(BB &bb, std::vector<Insn *> &movInsns) const;
+  void CoalesceMoves(std::vector<Insn *> &movInsns, bool phiOnly);
+  void CheckInterference(LiveInterval &li1, LiveInterval &li2) const;
+  void CollectCandidate();
+  std::string PhaseName() const { return "regcoalesce"; }
 
 private:
-    static bool IsRegistersCopy(Insn &insn);
-    MapleUnorderedSet<regno_t> vregLive;
-    MapleSet<regno_t> candidates;
+  static bool IsRegistersCopy(Insn &insn);
+  MapleUnorderedSet<regno_t> vregLive;
+  MapleSet<regno_t> candidates;
 };
 
 } /* namespace maplebe */

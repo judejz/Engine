@@ -17,16 +17,16 @@
 #define AAFWK_BROWSER_HOST_IMPL_H
 
 #include <cstdint>
-#include <memory>
+#include <functional>
 #include <map>
+#include <memory>
 
 #include "aafwk_browser_host_adapter.h"
-#include <functional>
+#include "ibrowser.h"
+#include "iconsumer_surface.h"
 #include "iremote_object.h"
 #include "iremote_stub.h"
-#include "iconsumer_surface.h"
 #include "nocopyable.h"
-#include "ibrowser.h"
 #include "res_sched_client_adapter.h"
 
 namespace OHOS::NWeb {
@@ -37,17 +37,18 @@ public:
     virtual ~BrowserHost();
 
     virtual int OnRemoteRequest(
-        uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+        uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+
 private:
-    int32_t HandleQueryRenderSurface(MessageParcel &data, MessageParcel &reply);
+    int32_t HandleQueryRenderSurface(MessageParcel& data, MessageParcel& reply);
 
-    int32_t HandleReportThread(MessageParcel &data, MessageParcel &reply);
+    int32_t HandleReportThread(MessageParcel& data, MessageParcel& reply);
 
-    int32_t HandlePassSurface(MessageParcel &data, MessageParcel &reply);
+    int32_t HandlePassSurface(MessageParcel& data, MessageParcel& reply);
 
-    int32_t HandleDestroyRenderSurface(MessageParcel &data, MessageParcel &reply);
+    int32_t HandleDestroyRenderSurface(MessageParcel& data, MessageParcel& reply);
 
-    using BrowserHostFunc = std::function<int32_t(BrowserHost*, MessageParcel &data, MessageParcel &reply)>;
+    using BrowserHostFunc = std::function<int32_t(BrowserHost*, MessageParcel& data, MessageParcel& reply)>;
 
     std::map<uint32_t, BrowserHostFunc> memberFuncMap_;
 
@@ -67,10 +68,11 @@ public:
     void PassSurface(sptr<Surface> surface, int64_t surface_id) override;
 
     void DestroyRenderSurface(int32_t surface_id) override;
+
 private:
     std::map<int64_t, sptr<Surface>> surface_map_;
     std::shared_ptr<AafwkBrowserHostAdapter> browserHostAdapter_;
 };
-} //namespace content
+} // namespace OHOS::NWeb
 
 #endif // AAFWK_BROWSER_HOST_IMPL_H

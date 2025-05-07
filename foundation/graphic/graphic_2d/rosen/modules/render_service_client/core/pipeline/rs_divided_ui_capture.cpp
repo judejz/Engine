@@ -21,25 +21,25 @@
 #include <sys/mman.h>
 #endif
 
-#include "utils/matrix.h"
+#include "offscreen_render/rs_offscreen_render_thread.h"
 
 #include "common/rs_common_def.h"
 #include "common/rs_obj_abs_geometry.h"
-#include "offscreen_render/rs_offscreen_render_thread.h"
 #include "pipeline/rs_canvas_drawing_render_node.h"
 #include "pipeline/rs_dirty_region_manager.h"
 #include "pipeline/rs_render_node_map.h"
 #include "pipeline/rs_render_thread.h"
 #include "pipeline/rs_root_render_node.h"
-#include "render/rs_pixel_map_util.h"
-#include "transaction/rs_render_service_client.h"
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
+#include "render/rs_pixel_map_util.h"
+#include "transaction/rs_render_service_client.h"
+#include "utils/matrix.h"
 
 namespace OHOS {
 namespace Rosen {
 
-const int FAKE_WIDTH = 10; // When the width and height of the node are not set, use the fake width
+const int FAKE_WIDTH = 10;  // When the width and height of the node are not set, use the fake width
 const int FAKE_HEIGHT = 10; // When the width and height of the node are not set, use the fake height
 const int MAX_WAIT_TIME = 2000;
 
@@ -241,6 +241,7 @@ public:
         }
         return pixelMap_;
     }
+
 private:
     std::shared_ptr<Media::PixelMap> pixelMap_ = nullptr;
     std::mutex mutex_;
@@ -255,8 +256,7 @@ void RSDividedUICapture::RSDividedUICaptureVisitor::ProcessSurfaceRenderNode(RSS
         return;
     }
     if (!node.GetRenderProperties().GetVisible()) {
-        ROSEN_LOGI(
-            "RSDividedUICaptureVisitor::ProcessSurfaceRenderNode node : %{public}" PRIu64 " is invisible",
+        ROSEN_LOGI("RSDividedUICaptureVisitor::ProcessSurfaceRenderNode node : %{public}" PRIu64 " is invisible",
             node.GetId());
         return;
     }

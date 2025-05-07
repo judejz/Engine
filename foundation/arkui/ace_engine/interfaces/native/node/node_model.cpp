@@ -145,10 +145,9 @@ ArkUI_NodeHandle CreateNode(ArkUI_NodeType type)
     static const ArkUINodeType nodes[] = { ARKUI_CUSTOM, ARKUI_TEXT, ARKUI_SPAN, ARKUI_IMAGE_SPAN, ARKUI_IMAGE,
         ARKUI_TOGGLE, ARKUI_LOADING_PROGRESS, ARKUI_TEXT_INPUT, ARKUI_TEXTAREA, ARKUI_BUTTON, ARKUI_PROGRESS,
         ARKUI_CHECKBOX, ARKUI_XCOMPONENT, ARKUI_DATE_PICKER, ARKUI_TIME_PICKER, ARKUI_TEXT_PICKER,
-        ARKUI_CALENDAR_PICKER, ARKUI_SLIDER, ARKUI_RADIO, ARKUI_IMAGE_ANIMATOR, ARKUI_STACK, ARKUI_SWIPER,
-        ARKUI_SCROLL, ARKUI_LIST, ARKUI_LIST_ITEM, ARKUI_LIST_ITEM_GROUP, ARKUI_COLUMN, ARKUI_ROW, ARKUI_FLEX,
-        ARKUI_REFRESH, ARKUI_WATER_FLOW, ARKUI_FLOW_ITEM, ARKUI_RELATIVE_CONTAINER, ARKUI_GRID, ARKUI_GRID_ITEM,
-        ARKUI_CUSTOM_SPAN };
+        ARKUI_CALENDAR_PICKER, ARKUI_SLIDER, ARKUI_RADIO, ARKUI_IMAGE_ANIMATOR, ARKUI_STACK, ARKUI_SWIPER, ARKUI_SCROLL,
+        ARKUI_LIST, ARKUI_LIST_ITEM, ARKUI_LIST_ITEM_GROUP, ARKUI_COLUMN, ARKUI_ROW, ARKUI_FLEX, ARKUI_REFRESH,
+        ARKUI_WATER_FLOW, ARKUI_FLOW_ITEM, ARKUI_RELATIVE_CONTAINER, ARKUI_GRID, ARKUI_GRID_ITEM, ARKUI_CUSTOM_SPAN };
     // already check in entry point.
     uint32_t nodeType = type < MAX_NODE_SCOPE_NUM ? type : (type - MAX_NODE_SCOPE_NUM + BASIC_COMPONENT_NUM);
     auto* impl = GetFullImpl();
@@ -174,8 +173,8 @@ void DisposeNativeSource(ArkUI_NodeHandle nativePtr)
 {
     CHECK_NULL_VOID(nativePtr);
     if (nativePtr->customEventListeners) {
-        auto eventListenersSet = reinterpret_cast<std::set<void (*)(ArkUI_NodeCustomEvent*)>*>(
-        nativePtr->customEventListeners);
+        auto eventListenersSet =
+            reinterpret_cast<std::set<void (*)(ArkUI_NodeCustomEvent*)>*>(nativePtr->customEventListeners);
         if (eventListenersSet) {
             eventListenersSet->clear();
         }
@@ -183,8 +182,7 @@ void DisposeNativeSource(ArkUI_NodeHandle nativePtr)
         nativePtr->customEventListeners = nullptr;
     }
     if (nativePtr->eventListeners) {
-        auto eventListenersSet = reinterpret_cast<std::set<void (*)(ArkUI_NodeEvent*)>*>(
-        nativePtr->eventListeners);
+        auto eventListenersSet = reinterpret_cast<std::set<void (*)(ArkUI_NodeEvent*)>*>(nativePtr->eventListeners);
         if (eventListenersSet) {
             eventListenersSet->clear();
         }
@@ -448,12 +446,12 @@ void HandleInnerNodeEvent(ArkUINodeEvent* innerEvent)
     event.node = nodePtr;
     event.eventId = innerEventExtraParam->second->targetId;
     event.userData = innerEventExtraParam->second->userData;
-    if (!g_eventReceiver && !g_compatibleEventReceiver && (!(event.node) ||
-        (event.node && !(event.node->eventListeners)))) {
+    if (!g_eventReceiver && !g_compatibleEventReceiver &&
+        (!(event.node) || (event.node && !(event.node->eventListeners)))) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "event receiver is not register");
         return;
     }
-    if ((g_eventReceiver || (event.node && event.node->eventListeners))  && ConvertEvent(innerEvent, &event)) {
+    if ((g_eventReceiver || (event.node && event.node->eventListeners)) && ConvertEvent(innerEvent, &event)) {
         event.targetId = innerEvent->nodeId;
         ArkUI_UIInputEvent uiEvent;
         if (eventType == NODE_TOUCH_EVENT || eventType == NODE_ON_TOUCH_INTERCEPT) {
@@ -585,7 +583,7 @@ int32_t SetLengthMetricUnit(ArkUI_NodeHandle nodePtr, ArkUI_LengthMetricUnit uni
         return ERROR_CODE_PARAM_INVALID;
     }
     if (!InRegion(static_cast<int32_t>(ARKUI_LENGTH_METRIC_UNIT_DEFAULT),
-        static_cast<int32_t>(ARKUI_LENGTH_METRIC_UNIT_FP), static_cast<int32_t>(unit))) {
+            static_cast<int32_t>(ARKUI_LENGTH_METRIC_UNIT_FP), static_cast<int32_t>(unit))) {
         return ERROR_CODE_PARAM_INVALID;
     }
     nodePtr->lengthMetricUnit = unit;
@@ -672,8 +670,7 @@ void* GetParseJsMedia()
         return nullptr;
     }
     void (*parseJsMedia)(void* value, void* resource) = nullptr;
-    parseJsMedia = reinterpret_cast<void (*)(void*, void*)>(
-        FindFunction(module, "OHOS_ACE_ParseJsMedia"));
+    parseJsMedia = reinterpret_cast<void (*)(void*, void*)>(FindFunction(module, "OHOS_ACE_ParseJsMedia"));
     if (!parseJsMedia) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "Cannot find OHOS_ACE_ParseJsMedia");
         return nullptr;
@@ -717,7 +714,7 @@ int32_t OH_ArkUI_NodeContent_RegisterCallback(ArkUI_NodeContentHandle content, A
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     CHECK_NULL_RETURN(impl, OHOS::Ace::ERROR_CODE_NATIVE_IMPL_LIBRARY_NOT_FOUND);
-    auto innerCallback = reinterpret_cast<void (*)(ArkUINodeContentEvent* event)>(callback);
+    auto innerCallback = reinterpret_cast<void (*)(ArkUINodeContentEvent * event)>(callback);
     return impl->getNodeModifiers()->getNodeContentModifier()->registerEvent(
         reinterpret_cast<ArkUINodeContentHandle>(content), nullptr, innerCallback);
 }

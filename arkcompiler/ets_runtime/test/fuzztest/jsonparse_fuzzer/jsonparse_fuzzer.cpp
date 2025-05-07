@@ -26,38 +26,36 @@ using namespace panda::ecmascript::base::utf_helper;
 #define MAXBYTELEN sizeof(uint32_t)
 
 namespace OHOS {
-    void JSONParseFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        const char *const test{R"({"orientation": "portrait"})"};
-        int32_t input = 0;
-        if (size <= 0) {
-            return;
-        }
-        if (size > MAXBYTELEN) {
-            JSNApi::DestroyJSVM(vm);
-            return;
-        }
-        if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-            std::cout << "memcpy_s failed!";
-            UNREACHABLE();
-        }
-        {
-            JsiFastNativeScope scope(vm);
-            Local<StringRef> res = StringRef::NewFromUtf8(vm, test, (int)size);
-            Local<JSValueRef> jsValue = JSON::Parse(vm, res);
-            JSON::Stringify(vm, jsValue);
-        }
-        JSNApi::DestroyJSVM(vm);
-    }
+void JSONParseFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  const char *const test{R"({"orientation": "portrait"})"};
+  int32_t input = 0;
+  if (size <= 0) {
+    return;
+  }
+  if (size > MAXBYTELEN) {
+    JSNApi::DestroyJSVM(vm);
+    return;
+  }
+  if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  {
+    JsiFastNativeScope scope(vm);
+    Local<StringRef> res = StringRef::NewFromUtf8(vm, test, (int)size);
+    Local<JSValueRef> jsValue = JSON::Parse(vm, res);
+    JSON::Stringify(vm, jsValue);
+  }
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSONParseFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSONParseFuzzTest(data, size);
+  return 0;
 }

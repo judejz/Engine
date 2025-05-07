@@ -39,12 +39,11 @@ void NavigationModelImpl::SetCustomTitle(const RefPtr<AceType>& customTitle)
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
     auto navigationContainer = AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
     if (!navigationContainer) {
-    LOGI("component is not navigationContainer.");
-    return;
+        LOGI("component is not navigationContainer.");
+        return;
     }
 #if defined(PREVIEW)
-    auto composedComponent =
-        ViewStackProcessor::GetInstance()->CreateInspectorWrapper("NavigationTitle");
+    auto composedComponent = ViewStackProcessor::GetInstance()->CreateInspectorWrapper("NavigationTitle");
     composedComponent->SetChild(customTile);
     navigationContainer->GetDeclaration()->customTitle = composedComponent;
 #else

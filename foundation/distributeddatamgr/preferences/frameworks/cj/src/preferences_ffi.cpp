@@ -13,14 +13,14 @@
  * limitations under the License.
  */
 
-#include <vector>
-#include <map>
 #include <cinttypes>
+#include <map>
+#include <vector>
 
+#include "cj_lambda.h"
 #include "preferences_ffi.h"
 #include "preferences_impl.h"
 #include "preferences_log.h"
-#include "cj_lambda.h"
 
 using namespace OHOS::FFI;
 using namespace OHOS::Preferences;
@@ -28,131 +28,131 @@ using namespace OHOS::Preferences;
 namespace OHOS {
 namespace Preferences {
 extern "C" {
-int64_t FfiOHOSPreferencesGetPreferences(OHOS::AbilityRuntime::Context* context, const char* name,
-    const char* dataGroupId, int32_t* errCode)
-{
-    auto nativePreferences = FFIData::Create<PreferencesImpl>(context, name, dataGroupId, errCode);
-    if (!nativePreferences) {
-        return 0;
-    }
-    return nativePreferences->GetID();
+int64_t FfiOHOSPreferencesGetPreferences(OHOS::AbilityRuntime::Context *context,
+                                         const char *name,
+                                         const char *dataGroupId,
+                                         int32_t *errCode) {
+  auto nativePreferences =
+      FFIData::Create<PreferencesImpl>(context, name, dataGroupId, errCode);
+  if (!nativePreferences) {
+    return 0;
+  }
+  return nativePreferences->GetID();
 }
 
-int32_t FfiOHOSPreferencesDeletePreferences(OHOS::AbilityRuntime::Context* context, const char* name,
-    const char* dataGroupId)
-{
-    return PreferencesImpl::DeletePreferences(context, name, dataGroupId);
+int32_t
+FfiOHOSPreferencesDeletePreferences(OHOS::AbilityRuntime::Context *context,
+                                    const char *name, const char *dataGroupId) {
+  return PreferencesImpl::DeletePreferences(context, name, dataGroupId);
 }
 
-int32_t FfiOHOSPreferencesRemovePreferencesFromCache(OHOS::AbilityRuntime::Context* context, const char* name,
-    const char* dataGroupId)
-{
-    return PreferencesImpl::RemovePreferencesFromCache(context, name, dataGroupId);
+int32_t FfiOHOSPreferencesRemovePreferencesFromCache(
+    OHOS::AbilityRuntime::Context *context, const char *name,
+    const char *dataGroupId) {
+  return PreferencesImpl::RemovePreferencesFromCache(context, name,
+                                                     dataGroupId);
 }
 
-ValueType FfiOHOSPreferencesGet(int64_t id, const char* key, ValueType defValue)
-{
-    auto instance = FFIData::GetData<PreferencesImpl>(id);
-    if (!instance) {
-        LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
-        return ValueType{0};
-    }
-    return instance->Get(key, defValue);
+ValueType FfiOHOSPreferencesGet(int64_t id, const char *key,
+                                ValueType defValue) {
+  auto instance = FFIData::GetData<PreferencesImpl>(id);
+  if (!instance) {
+    LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
+    return ValueType{0};
+  }
+  return instance->Get(key, defValue);
 }
 
-int32_t FfiOHOSPreferencesPut(int64_t id, const char* key, ValueType value)
-{
-    auto instance = FFIData::GetData<PreferencesImpl>(id);
-    if (!instance) {
-        LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    return instance->Put(key, value);
+int32_t FfiOHOSPreferencesPut(int64_t id, const char *key, ValueType value) {
+  auto instance = FFIData::GetData<PreferencesImpl>(id);
+  if (!instance) {
+    LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
+    return ERR_INVALID_INSTANCE_CODE;
+  }
+  return instance->Put(key, value);
 }
 
-ValueTypes FfiOHOSPreferencesGetAll(int64_t id)
-{
-    auto instance = FFIData::GetData<PreferencesImpl>(id);
-    if (!instance) {
-        LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
-        return ValueTypes{0};
-    }
-    return instance->GetAll();
+ValueTypes FfiOHOSPreferencesGetAll(int64_t id) {
+  auto instance = FFIData::GetData<PreferencesImpl>(id);
+  if (!instance) {
+    LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
+    return ValueTypes{0};
+  }
+  return instance->GetAll();
 }
 
-void FfiOHOSPreferencesFlush(int64_t id)
-{
-    auto instance = FFIData::GetData<PreferencesImpl>(id);
-    if (!instance) {
-        LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
-        return;
-    }
-    instance->Flush();
+void FfiOHOSPreferencesFlush(int64_t id) {
+  auto instance = FFIData::GetData<PreferencesImpl>(id);
+  if (!instance) {
+    LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
     return;
+  }
+  instance->Flush();
+  return;
 }
 
-void FfiOHOSPreferencesClear(int64_t id)
-{
-    auto instance = FFIData::GetData<PreferencesImpl>(id);
-    if (!instance) {
-        LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
-        return;
-    }
-    instance->Clear();
+void FfiOHOSPreferencesClear(int64_t id) {
+  auto instance = FFIData::GetData<PreferencesImpl>(id);
+  if (!instance) {
+    LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
     return;
+  }
+  instance->Clear();
+  return;
 }
 
-bool FfiOHOSPreferencesHas(int64_t id, const char* key)
-{
-    auto instance = FFIData::GetData<PreferencesImpl>(id);
-    if (!instance) {
-        LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
-        return false;
-    }
-    return instance->HasKey(key);
+bool FfiOHOSPreferencesHas(int64_t id, const char *key) {
+  auto instance = FFIData::GetData<PreferencesImpl>(id);
+  if (!instance) {
+    LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
+    return false;
+  }
+  return instance->HasKey(key);
 }
 
-int32_t FfiOHOSPreferencesDelete(int64_t id, const char* key)
-{
-    auto instance = FFIData::GetData<PreferencesImpl>(id);
-    if (!instance) {
-        LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    return instance->Delete(key);
-}
-    
-int32_t FfiOHOSPreferencesOn(int64_t id, const char* mode, void (*callbackRef)(const char* valueRef))
-{
-    auto instance = FFIData::GetData<PreferencesImpl>(id);
-    if (!instance) {
-        LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    auto onChange = [lambda = CJLambda::Create(callbackRef)](const std::string& valueRef) ->
-        void { lambda(valueRef.c_str()); };
-    return instance->RegisterObserver(mode, (std::function<void(std::string)>*)(callbackRef), onChange);
+int32_t FfiOHOSPreferencesDelete(int64_t id, const char *key) {
+  auto instance = FFIData::GetData<PreferencesImpl>(id);
+  if (!instance) {
+    LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
+    return ERR_INVALID_INSTANCE_CODE;
+  }
+  return instance->Delete(key);
 }
 
-int32_t FfiOHOSPreferencesOff(int64_t id, const char* mode, void (*callbackRef)(const char* value))
-{
-    auto instance = FFIData::GetData<PreferencesImpl>(id);
-    if (!instance) {
-        LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    return instance->UnRegisterObserver(mode, (std::function<void(std::string)>*)(callbackRef));
+int32_t FfiOHOSPreferencesOn(int64_t id, const char *mode,
+                             void (*callbackRef)(const char *valueRef)) {
+  auto instance = FFIData::GetData<PreferencesImpl>(id);
+  if (!instance) {
+    LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
+    return ERR_INVALID_INSTANCE_CODE;
+  }
+  auto onChange = [lambda = CJLambda::Create(callbackRef)](
+                      const std::string &valueRef) -> void {
+    lambda(valueRef.c_str());
+  };
+  return instance->RegisterObserver(
+      mode, (std::function<void(std::string)> *)(callbackRef), onChange);
 }
 
-int32_t FfiOHOSPreferencesOffAll(int64_t id, const char* mode)
-{
-    auto instance = FFIData::GetData<PreferencesImpl>(id);
-    if (!instance) {
-        LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    return instance->UnRegisteredAllObservers(mode);
+int32_t FfiOHOSPreferencesOff(int64_t id, const char *mode,
+                              void (*callbackRef)(const char *value)) {
+  auto instance = FFIData::GetData<PreferencesImpl>(id);
+  if (!instance) {
+    LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
+    return ERR_INVALID_INSTANCE_CODE;
+  }
+  return instance->UnRegisterObserver(
+      mode, (std::function<void(std::string)> *)(callbackRef));
+}
+
+int32_t FfiOHOSPreferencesOffAll(int64_t id, const char *mode) {
+  auto instance = FFIData::GetData<PreferencesImpl>(id);
+  if (!instance) {
+    LOGE("[Preferences] instance not exist. %{public}" PRId64, id);
+    return ERR_INVALID_INSTANCE_CODE;
+  }
+  return instance->UnRegisteredAllObservers(mode);
 }
 }
-}
-}
+} // namespace Preferences
+} // namespace OHOS

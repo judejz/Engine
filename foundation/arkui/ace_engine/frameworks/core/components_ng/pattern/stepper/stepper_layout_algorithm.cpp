@@ -402,7 +402,7 @@ void StepperLayoutAlgorithm::LayoutRightButton(LayoutWrapper* layoutWrapper)
     CHECK_NULL_VOID(layoutProperty);
     const auto& stepperPadding = layoutProperty->CreatePaddingAndBorder();
     buttonOffset -= OffsetF(stepperPadding.right.value_or(0.0), stepperPadding.bottom.value_or(0.0));
- 
+
     auto stepperLayoutProperty = hostNode->GetLayoutProperty<StepperLayoutProperty>();
     CHECK_NULL_VOID(stepperLayoutProperty);
     auto isRightToLeft = stepperLayoutProperty->GetNonAutoLayoutDirection() == TextDirection::RTL;

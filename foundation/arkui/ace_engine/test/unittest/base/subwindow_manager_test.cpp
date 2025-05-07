@@ -21,8 +21,7 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS::Ace {
-namespace {
-} // namespace
+namespace {} // namespace
 
 class SubwindowManagerTest : public testing::Test {
 public:
@@ -71,4 +70,4 @@ HWTEST_F(SubwindowManagerTest, HidePreviewNG001, TestSize.Level1)
      */
     manager->HidePreviewNG();
 }
-}
+} // namespace OHOS::Ace

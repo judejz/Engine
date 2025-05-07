@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "drawing_color_space.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;

@@ -14,9 +14,12 @@
  */
 
 #include "typeface_fuzzer.h"
+
 #include <cstddef>
 #include <cstdint>
+
 #include "get_object.h"
+
 #include "text/font_arguments.h"
 #include "text/typeface.h"
 
@@ -72,7 +75,7 @@ bool TypefaceFuzzTest002(const uint8_t* data, size_t size)
     path[length - 1] = '\0';
     std::shared_ptr<Typeface> typeface = Typeface::MakeFromFile(path, length);
     if (path != nullptr) {
-        delete [] path;
+        delete[] path;
         path = nullptr;
     }
     return true;
@@ -95,13 +98,13 @@ bool TypefaceFuzzTest003(const uint8_t* data, size_t size)
     }
     fontData[length - 1] = '\0';
     bool copyData = GetObject<bool>();
-    std::unique_ptr<MemoryStream> memoryStream = std::make_unique<MemoryStream>(
-        reinterpret_cast<const void*>(fontData), length, copyData);
+    std::unique_ptr<MemoryStream> memoryStream =
+        std::make_unique<MemoryStream>(reinterpret_cast<const void*>(fontData), length, copyData);
     int32_t index = GetObject<int32_t>();
     std::shared_ptr<Typeface> typeface = Typeface::MakeFromStream(std::move(memoryStream), index);
 
     if (fontData != nullptr) {
-        delete [] fontData;
+        delete[] fontData;
         fontData = nullptr;
     }
     return true;
@@ -122,10 +125,10 @@ bool TypefaceFuzzTest004(const uint8_t* data, size_t size)
     int fontCollectionIndex = GetObject<int>();
     arg.SetCollectionIndex(fontCollectionIndex);
     size_t coordinateCount = GetObject<size_t>() % MAX_SIZE + 1;
-    FontArguments::VariationPosition::Coordinate* coordinates = new
-        FontArguments::VariationPosition::Coordinate[coordinateCount];
+    FontArguments::VariationPosition::Coordinate* coordinates =
+        new FontArguments::VariationPosition::Coordinate[coordinateCount];
     for (size_t i = 0; i < coordinateCount; i++) {
-        coordinates[i] = {GetObject<uint32_t>(), GetObject<float>()};
+        coordinates[i] = { GetObject<uint32_t>(), GetObject<float>() };
     }
     FontArguments::VariationPosition variationPosition = { 0 };
     variationPosition.coordinates = coordinates;
@@ -134,17 +137,17 @@ bool TypefaceFuzzTest004(const uint8_t* data, size_t size)
     size_t overrideCount = GetObject<size_t>() % MAX_SIZE + 1;
     FontArguments::Palette::Override* overrides = new FontArguments::Palette::Override[overrideCount];
     for (size_t i = 0; i < overrideCount; i++) {
-        overrides[i] = {GetObject<int>(), GetObject<uint32_t>()};
+        overrides[i] = { GetObject<int>(), GetObject<uint32_t>() };
     }
-    FontArguments::Palette palette = {index, overrides, overrideCount};
+    FontArguments::Palette palette = { index, overrides, overrideCount };
     arg.SetPalette(palette);
     typeface->MakeClone(arg);
     if (coordinates != nullptr) {
-        delete [] coordinates;
+        delete[] coordinates;
         coordinates = nullptr;
     }
     if (overrides != nullptr) {
-        delete [] overrides;
+        delete[] overrides;
         overrides = nullptr;
     }
     return true;
@@ -163,7 +166,7 @@ bool TypefaceFuzzTest005(const uint8_t* data, size_t size)
     uint32_t count = GetObject<uint32_t>() % MAX_SIZE + 1;
     char* familyName = new char[count];
     for (size_t i = 0; i < count; i++) {
-        familyName[i] =  GetObject<char>();
+        familyName[i] = GetObject<char>();
     }
     familyName[count - 1] = '\0';
     int weight = GetObject<int>();
@@ -172,7 +175,7 @@ bool TypefaceFuzzTest005(const uint8_t* data, size_t size)
     FontStyle fontStyle = FontStyle(weight, width, static_cast<FontStyle::Slant>(slant % SLANT_SIZE));
     std::shared_ptr<Typeface> typeface = Typeface::MakeFromName(familyName, fontStyle);
     if (familyName != nullptr) {
-        delete [] familyName;
+        delete[] familyName;
         familyName = nullptr;
     }
     return true;

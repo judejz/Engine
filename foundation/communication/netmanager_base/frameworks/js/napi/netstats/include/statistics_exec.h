@@ -25,11 +25,11 @@
 #include "get_iface_rxbytes_context.h"
 #include "get_iface_stats_context.h"
 #include "get_iface_uid_stats_context.h"
+#include "get_sockfd_rxbytes_context.h"
 #include "get_traffic_stats_by_network_context.h"
 #include "get_traffic_stats_by_uid_network_context.h"
 #include "get_uid_rxbytes_context.h"
 #include "update_iface_stats_context.h"
-#include "get_sockfd_rxbytes_context.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

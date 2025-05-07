@@ -20,9 +20,9 @@ namespace OHOS {
 namespace Media {
 class PeerListener {
 public:
-    PeerListener() = default;
-    virtual ~PeerListener() = default;
-    virtual void OnPeerDestory() = 0;
+  PeerListener() = default;
+  virtual ~PeerListener() = default;
+  virtual void OnPeerDestory() = 0;
 };
 } // namespace Media
 } // namespace OHOS

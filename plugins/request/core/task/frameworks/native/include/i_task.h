@@ -18,27 +18,46 @@
 
 #include <memory>
 #include <string>
+
 #include "constant.h"
 #include "i_task_notify.h"
 namespace OHOS::Plugin::Request {
 class ITask {
 public:
-    explicit ITask(const Config &config) : taskId_(INVALID_TASK_ID), config_(config) {}
+    explicit ITask(const Config& config) : taskId_(INVALID_TASK_ID), config_(config) {}
     virtual ~ITask() {}
-    void SetId(int64_t taskId) { taskId_ = taskId; }
-    int64_t GetId() const { return taskId_; }
-    std::string GetTid() const { return std::to_string(taskId_); }
-    Version GetVersion() const { return config_.version; }
-    Action GetAction() const { return config_.action; }
-    std::string GetToken() const { return config_.token; }
+    void SetId(int64_t taskId)
+    {
+        taskId_ = taskId;
+    }
+    int64_t GetId() const
+    {
+        return taskId_;
+    }
+    std::string GetTid() const
+    {
+        return std::to_string(taskId_);
+    }
+    Version GetVersion() const
+    {
+        return config_.version;
+    }
+    Action GetAction() const
+    {
+        return config_.action;
+    }
+    std::string GetToken() const
+    {
+        return config_.token;
+    }
 
     virtual int32_t Start() = 0;
     virtual bool IsStarted() = 0;
     virtual int32_t Pause() = 0;
     virtual int32_t Resume() = 0;
     virtual int32_t Stop() = 0;
-    virtual int32_t AddListener(const std::string &type, std::shared_ptr<TaskNotifyInterface> listener) = 0;
-    virtual int32_t RemoveListener(const std::string &type, std::shared_ptr<TaskNotifyInterface> listener) = 0;
+    virtual int32_t AddListener(const std::string& type, std::shared_ptr<TaskNotifyInterface> listener) = 0;
+    virtual int32_t RemoveListener(const std::string& type, std::shared_ptr<TaskNotifyInterface> listener) = 0;
 
 protected:
     int64_t taskId_ = INVALID_TASK_ID;

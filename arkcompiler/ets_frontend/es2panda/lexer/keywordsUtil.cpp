@@ -23,22 +23,21 @@
 namespace panda::es2panda::lexer {
 
 enum class AsciiFlags : uint8_t {
-    NONE = 0,
-    ID_START = 1 << 0,
-    ID_CONTINUE = 1 << 1,
+  NONE = 0,
+  ID_START = 1 << 0,
+  ID_CONTINUE = 1 << 1,
 };
 
-constexpr AsciiFlags operator|(AsciiFlags a, AsciiFlags b)
-{
-    using utype = std::underlying_type_t<AsciiFlags>;
-    return static_cast<AsciiFlags>(static_cast<utype>(a) | static_cast<utype>(b));
+constexpr AsciiFlags operator|(AsciiFlags a, AsciiFlags b) {
+  using utype = std::underlying_type_t<AsciiFlags>;
+  return static_cast<AsciiFlags>(static_cast<utype>(a) | static_cast<utype>(b));
 }
 
-inline std::underlying_type_t<AsciiFlags> operator&(AsciiFlags a, AsciiFlags b)
-{
-    using utype = std::underlying_type_t<AsciiFlags>;
-    /* NOLINTNEXTLINE(hicpp-signed-bitwise) */
-    return static_cast<utype>(static_cast<utype>(a) & static_cast<utype>(b));
+inline std::underlying_type_t<AsciiFlags> operator&(AsciiFlags a,
+                                                    AsciiFlags b) {
+  using utype = std::underlying_type_t<AsciiFlags>;
+  /* NOLINTNEXTLINE(hicpp-signed-bitwise) */
+  return static_cast<utype>(static_cast<utype>(a) & static_cast<utype>(b));
 }
 
 constexpr std::array<AsciiFlags, 128> ASCII_FLAGS = {{
@@ -172,136 +171,133 @@ constexpr std::array<AsciiFlags, 128> ASCII_FLAGS = {{
     AsciiFlags::NONE                                /* DEL */
 }};
 
-bool KeywordsUtil::IsIdentifierStart(char32_t cp)
-{
-    if (cp < LEX_ASCII_MAX_BITS) {
-        return (ASCII_FLAGS[cp] & AsciiFlags::ID_START) != 0;
-    }
-    // Unicode {xxxxx} may consist of 4 bytes information and cannot be forcibly converted to 2 bytes
-    auto uchar = static_cast<UChar32>(cp);
-    return u_hasBinaryProperty(uchar, UCHAR_ID_START);
+bool KeywordsUtil::IsIdentifierStart(char32_t cp) {
+  if (cp < LEX_ASCII_MAX_BITS) {
+    return (ASCII_FLAGS[cp] & AsciiFlags::ID_START) != 0;
+  }
+  // Unicode {xxxxx} may consist of 4 bytes information and cannot be forcibly
+  // converted to 2 bytes
+  auto uchar = static_cast<UChar32>(cp);
+  return u_hasBinaryProperty(uchar, UCHAR_ID_START);
 }
 
-bool KeywordsUtil::IsIdentifierPart(char32_t cp)
-{
-    if (cp < LEX_ASCII_MAX_BITS) {
-        return (ASCII_FLAGS[cp] & AsciiFlags::ID_CONTINUE) != 0;
-    }
+bool KeywordsUtil::IsIdentifierPart(char32_t cp) {
+  if (cp < LEX_ASCII_MAX_BITS) {
+    return (ASCII_FLAGS[cp] & AsciiFlags::ID_CONTINUE) != 0;
+  }
 
-    /**
-     * u_isIDPart or Other_ID_Continue characters or ZWJ/ZWNJ.
-     * Unicode {xxxxx} may consist of 4 bytes information and cannot be forcibly converted to 2 bytes
-     */
-    auto uchar = static_cast<UChar32>(cp);
-    return (u_hasBinaryProperty(uchar, UCHAR_ID_CONTINUE) || cp == LEX_CHAR_ZWNJ || cp == LEX_CHAR_ZWJ);
+  /**
+   * u_isIDPart or Other_ID_Continue characters or ZWJ/ZWNJ.
+   * Unicode {xxxxx} may consist of 4 bytes information and cannot be forcibly
+   * converted to 2 bytes
+   */
+  auto uchar = static_cast<UChar32>(cp);
+  return (u_hasBinaryProperty(uchar, UCHAR_ID_CONTINUE) ||
+          cp == LEX_CHAR_ZWNJ || cp == LEX_CHAR_ZWJ);
 }
 
-void KeywordsUtil::ScanIdentifierStart(char32_t cp)
-{
-    if (!KeywordsUtil::IsIdentifierStart(cp)) {
-        lexer_->ThrowError("Expected an identifier");
-    }
+void KeywordsUtil::ScanIdentifierStart(char32_t cp) {
+  if (!KeywordsUtil::IsIdentifierStart(cp)) {
+    lexer_->ThrowError("Expected an identifier");
+  }
 
-    cp_ = cp;
-    const auto map = KeywordsMap::Map(cp);
-    ScanIdContinueMaybeKeyword(map);
+  cp_ = cp;
+  const auto map = KeywordsMap::Map(cp);
+  ScanIdContinueMaybeKeyword(map);
 }
 
-void KeywordsUtil::ScanIdContinue()
-{
-    util::UString ident(lexer_->Allocator());
-    size_t startPos = lexer_->GetToken().Start().index;
+void KeywordsUtil::ScanIdContinue() {
+  util::UString ident(lexer_->Allocator());
+  size_t startPos = lexer_->GetToken().Start().index;
 
-    if (HasEscape()) {
-        ident.Append(cp_);
-        startPos = Iterator().Index();
+  if (HasEscape()) {
+    ident.Append(cp_);
+    startPos = Iterator().Index();
+  }
+
+  auto escapeEnd = startPos;
+
+  do {
+    if (Iterator().Peek() == LEX_CHAR_BACKSLASH) {
+      ident.Append(lexer_->SourceView(escapeEnd, Iterator().Index()));
+
+      auto cp = ScanUnicodeEscapeSequence();
+      if (!IsIdentifierPart(cp)) {
+        lexer_->ThrowError("Invalid identifier part");
+      }
+
+      escapeEnd = Iterator().Index();
+      ident.Append(cp);
+      continue;
     }
 
-    auto escapeEnd = startPos;
+    size_t cpSize{};
+    auto cp = Iterator().PeekCp(&cpSize);
+    if (!IsIdentifierPart(cp)) {
+      break;
+    }
 
-    do {
-        if (Iterator().Peek() == LEX_CHAR_BACKSLASH) {
-            ident.Append(lexer_->SourceView(escapeEnd, Iterator().Index()));
+    Iterator().Forward(cpSize);
+  } while (true);
 
-            auto cp = ScanUnicodeEscapeSequence();
-            if (!IsIdentifierPart(cp)) {
-                lexer_->ThrowError("Invalid identifier part");
-            }
+  lexer_->GetToken().type_ = TokenType::LITERAL_IDENT;
+  lexer_->GetToken().keywordType_ = TokenType::EOS;
 
-            escapeEnd = Iterator().Index();
-            ident.Append(cp);
-            continue;
-        }
+  if (HasEscape()) {
+    ident.Append(lexer_->SourceView(escapeEnd, Iterator().Index()));
+    lexer_->GetToken().src_ = ident.View();
+  } else {
+    lexer_->GetToken().src_ = lexer_->SourceView(startPos, Iterator().Index());
+  }
+}
 
-        size_t cpSize {};
-        auto cp = Iterator().PeekCp(&cpSize);
-        if (!IsIdentifierPart(cp)) {
-            break;
-        }
+void KeywordsUtil::ScanIdContinueMaybeKeyword(Span<const KeywordString> map) {
+  ScanIdContinue();
 
-        Iterator().Forward(cpSize);
-    } while (true);
+  if (!HasEscape() || map.empty()) {
+    return;
+  }
 
-    lexer_->GetToken().type_ = TokenType::LITERAL_IDENT;
-    lexer_->GetToken().keywordType_ = TokenType::EOS;
+  const auto &str = lexer_->GetToken().Ident().Utf8();
 
-    if (HasEscape()) {
-        ident.Append(lexer_->SourceView(escapeEnd, Iterator().Index()));
-        lexer_->GetToken().src_ = ident.View();
+  int start = 0;
+  int end = static_cast<int>(map.size());
+  int middle = end / 2;
+
+  while (true) {
+    const auto &kws = map[middle];
+
+    int relation = str.compare(kws.str);
+    if (relation == 0) {
+      Keywords::SetKeyword(this, kws);
+    }
+
+    if (relation > 0) {
+      start = middle + 1;
     } else {
-        lexer_->GetToken().src_ = lexer_->SourceView(startPos, Iterator().Index());
+      end = middle;
     }
+
+    middle = (start + end) / 2;
+
+    if (start >= end) {
+      return;
+    }
+  }
 }
 
-void KeywordsUtil::ScanIdContinueMaybeKeyword(Span<const KeywordString> map)
-{
-    ScanIdContinue();
+char32_t KeywordsUtil::ScanUnicodeEscapeSequence() {
+  ASSERT(Iterator().Peek() == LEX_CHAR_BACKSLASH);
 
-    if (!HasEscape() || map.empty()) {
-        return;
-    }
+  lexer_->GetToken().flags_ |= lexer::TokenFlags::HAS_ESCAPE;
 
-    const auto &str = lexer_->GetToken().Ident().Utf8();
+  Iterator().Forward(1);
 
-    int start = 0;
-    int end = static_cast<int>(map.size());
-    int middle = end / 2;
+  if (Iterator().Peek() != LEX_CHAR_LOWERCASE_U) {
+    return util::StringView::Iterator::INVALID_CP;
+  }
 
-    while (true) {
-        const auto &kws = map[middle];
-
-        int relation = str.compare(kws.str);
-        if (relation == 0) {
-            Keywords::SetKeyword(this, kws);
-        }
-
-        if (relation > 0) {
-            start = middle + 1;
-        } else {
-            end = middle;
-        }
-
-        middle = (start + end) / 2;
-
-        if (start >= end) {
-            return;
-        }
-    }
+  return lexer_->ScanUnicodeEscapeSequence();
 }
 
-char32_t KeywordsUtil::ScanUnicodeEscapeSequence()
-{
-    ASSERT(Iterator().Peek() == LEX_CHAR_BACKSLASH);
-
-    lexer_->GetToken().flags_ |= lexer::TokenFlags::HAS_ESCAPE;
-
-    Iterator().Forward(1);
-
-    if (Iterator().Peek() != LEX_CHAR_LOWERCASE_U) {
-        return util::StringView::Iterator::INVALID_CP;
-    }
-
-    return lexer_->ScanUnicodeEscapeSequence();
-}
-
-}  // namespace panda::es2panda::lexer
+} // namespace panda::es2panda::lexer

@@ -26,147 +26,128 @@ namespace panda {
 namespace ecmascript {
 class Stack {
 public:
-    Stack() = default;
-    virtual ~Stack() = default;
-    NO_COPY_SEMANTIC(Stack);
-    NO_MOVE_SEMANTIC(Stack);
-    uintptr_t GetBegin() const
-    {
-        return begin_;
-    }
+  Stack() = default;
+  virtual ~Stack() = default;
+  NO_COPY_SEMANTIC(Stack);
+  NO_MOVE_SEMANTIC(Stack);
+  uintptr_t GetBegin() const { return begin_; }
 
-    uintptr_t PopBackChecked()
-    {
-        if (UNLIKELY(top_ <= reinterpret_cast<uintptr_t *>(begin_))) {
-            return 0;
-        }
-        // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic)
-        return *--top_;
+  uintptr_t PopBackChecked() {
+    if (UNLIKELY(top_ <= reinterpret_cast<uintptr_t *>(begin_))) {
+      return 0;
     }
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+    return *--top_;
+  }
 
-    void PushBackUnchecked(uintptr_t obj)
-    {
-        // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic)
-        *top_++ = obj;
-    }
+  void PushBackUnchecked(uintptr_t obj) {
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+    *top_++ = obj;
+  }
 
-    uintptr_t PopBackUnchecked()
-    {
-        // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic)
-        return *--top_;
-    }
+  uintptr_t PopBackUnchecked() {
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+    return *--top_;
+  }
 
-    bool PushBackChecked(uintptr_t obj)
-    {
-        if (UNLIKELY(top_ >= end_)) {
-            return false;
-        }
-        // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic)
-        *top_++ = obj;
-        return true;
+  bool PushBackChecked(uintptr_t obj) {
+    if (UNLIKELY(top_ >= end_)) {
+      return false;
     }
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+    *top_++ = obj;
+    return true;
+  }
 
-    bool IsEmpty() const
-    {
-        return top_ == reinterpret_cast<uintptr_t *>(begin_);
-    }
+  bool IsEmpty() const { return top_ == reinterpret_cast<uintptr_t *>(begin_); }
 
-    void ResetBegin(uintptr_t begin, uintptr_t end)
-    {
-        begin_ = begin;
-        top_ = reinterpret_cast<uintptr_t *>(begin);
-        end_ = reinterpret_cast<uintptr_t *>(end);
-    }
+  void ResetBegin(uintptr_t begin, uintptr_t end) {
+    begin_ = begin;
+    top_ = reinterpret_cast<uintptr_t *>(begin);
+    end_ = reinterpret_cast<uintptr_t *>(end);
+  }
 
-    void ResetTop(uintptr_t begin, uintptr_t end)
-    {
-        begin_ = begin;
-        top_ = end_ = reinterpret_cast<uintptr_t *>(end);
-    }
+  void ResetTop(uintptr_t begin, uintptr_t end) {
+    begin_ = begin;
+    top_ = end_ = reinterpret_cast<uintptr_t *>(end);
+  }
 
 private:
-    template<class T>
-    friend class ContinuousStack;
-    friend class WorkNode;
-    uintptr_t begin_ {0};
-    uintptr_t *end_ {nullptr};
-    uintptr_t *top_ {nullptr};
+  template <class T> friend class ContinuousStack;
+  friend class WorkNode;
+  uintptr_t begin_{0};
+  uintptr_t *end_{nullptr};
+  uintptr_t *top_{nullptr};
 };
 
-template<class T>
-class ContinuousStack : public Stack {
+template <class T> class ContinuousStack : public Stack {
 public:
-    ContinuousStack() = default;
-    ~ContinuousStack() override = default;
-    NO_COPY_SEMANTIC(ContinuousStack);
-    NO_MOVE_SEMANTIC(ContinuousStack);
+  ContinuousStack() = default;
+  ~ContinuousStack() override = default;
+  NO_COPY_SEMANTIC(ContinuousStack);
+  NO_MOVE_SEMANTIC(ContinuousStack);
 
-    inline void BeginMarking(ContinuousStack<T> *other)
-    {
-        currentArea_ = other->currentArea_;
-        if (currentArea_ == nullptr) {
-            currentArea_ = NativeAreaAllocator::AllocateSpace(DEFAULT_MARK_STACK_SIZE);
-        }
-        ResetBegin(currentArea_->GetBegin(), currentArea_->GetEnd());
+  inline void BeginMarking(ContinuousStack<T> *other) {
+    currentArea_ = other->currentArea_;
+    if (currentArea_ == nullptr) {
+      currentArea_ =
+          NativeAreaAllocator::AllocateSpace(DEFAULT_MARK_STACK_SIZE);
     }
-    inline void FinishMarking(ContinuousStack<T> *other)
-    {
-        other->currentArea_ = currentArea_;
+    ResetBegin(currentArea_->GetBegin(), currentArea_->GetEnd());
+  }
+  inline void FinishMarking(ContinuousStack<T> *other) {
+    other->currentArea_ = currentArea_;
 
-        while (!unusedList_.IsEmpty()) {
-            Area *node = unusedList_.PopBack();
-            NativeAreaAllocator::FreeSpace(node);
-        }
+    while (!unusedList_.IsEmpty()) {
+      Area *node = unusedList_.PopBack();
+      NativeAreaAllocator::FreeSpace(node);
     }
+  }
 
-    T *PopBack()
-    {
-        if (UNLIKELY(top_ <= reinterpret_cast<uintptr_t *>(begin_))) {
-            if (!areaList_.IsEmpty()) {
-                unusedList_.AddNode(currentArea_);
-                Area *last = areaList_.PopBack();
-                currentArea_ = last;
-                ResetTop(currentArea_->GetBegin(), currentArea_->GetEnd());
-            } else {
-                return nullptr;
-            }
-        }
-        return reinterpret_cast<T *>(PopBackUnchecked());
+  T *PopBack() {
+    if (UNLIKELY(top_ <= reinterpret_cast<uintptr_t *>(begin_))) {
+      if (!areaList_.IsEmpty()) {
+        unusedList_.AddNode(currentArea_);
+        Area *last = areaList_.PopBack();
+        currentArea_ = last;
+        ResetTop(currentArea_->GetBegin(), currentArea_->GetEnd());
+      } else {
+        return nullptr;
+      }
     }
+    return reinterpret_cast<T *>(PopBackUnchecked());
+  }
 
-    void PushBack(T *obj)
-    {
-        if (UNLIKELY(top_ >= end_)) {
-            Extend();
-        }
-        PushBackUnchecked(ToUintPtr(obj));
+  void PushBack(T *obj) {
+    if (UNLIKELY(top_ >= end_)) {
+      Extend();
     }
+    PushBackUnchecked(ToUintPtr(obj));
+  }
 
-    inline void Destroy()
-    {
-        if (currentArea_ != nullptr) {
-            NativeAreaAllocator::FreeSpace(currentArea_);
-            currentArea_ = nullptr;
-        }
+  inline void Destroy() {
+    if (currentArea_ != nullptr) {
+      NativeAreaAllocator::FreeSpace(currentArea_);
+      currentArea_ = nullptr;
     }
+  }
 
 private:
-    inline void Extend()
-    {
-        auto area = NativeAreaAllocator::AllocateSpace(DEFAULT_MARK_STACK_SIZE);
-        areaList_.AddNode(currentArea_);
-        currentArea_ = area;
-        ResetBegin(currentArea_->GetBegin(), currentArea_->GetEnd());
-    }
+  inline void Extend() {
+    auto area = NativeAreaAllocator::AllocateSpace(DEFAULT_MARK_STACK_SIZE);
+    areaList_.AddNode(currentArea_);
+    currentArea_ = area;
+    ResetBegin(currentArea_->GetBegin(), currentArea_->GetEnd());
+  }
 
-    Area *currentArea_ {nullptr};
-    EcmaList<Area> areaList_ {};
-    EcmaList<Area> unusedList_ {};
+  Area *currentArea_{nullptr};
+  EcmaList<Area> areaList_{};
+  EcmaList<Area> unusedList_{};
 };
 
 using MarkStack = ContinuousStack<TaggedObject>;
 using ProcessQueue = ContinuousStack<JSTaggedType>;
-}  // namespace ecmascript
-}  // namespace panda
+} // namespace ecmascript
+} // namespace panda
 
-#endif  // ECMASCRIPT_MEM_MARK_STACK_H
+#endif // ECMASCRIPT_MEM_MARK_STACK_H

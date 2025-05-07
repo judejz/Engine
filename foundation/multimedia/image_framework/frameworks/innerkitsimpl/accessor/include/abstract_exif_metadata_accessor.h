@@ -16,8 +16,8 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_ABSTRACT_EXIF_METADATA_ACCESSOR_H
 #define FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_ABSTRACT_EXIF_METADATA_ACCESSOR_H
 
-#include "image_log.h"
 #include "exif_metadata.h"
+#include "image_log.h"
 #include "media_errors.h"
 #include "metadata_accessor.h"
 
@@ -25,25 +25,23 @@ namespace OHOS {
 namespace Media {
 class AbstractExifMetadataAccessor : public MetadataAccessor {
 public:
-    AbstractExifMetadataAccessor(std::shared_ptr<MetadataStream> &stream);
-    virtual ~AbstractExifMetadataAccessor();
+  AbstractExifMetadataAccessor(std::shared_ptr<MetadataStream> &stream);
+  virtual ~AbstractExifMetadataAccessor();
 
-    virtual bool Create() override;
-    virtual std::shared_ptr<ExifMetadata> Get() override;
-    virtual void Set(std::shared_ptr<ExifMetadata> &ptr) override;
-    virtual bool WriteToOutput(SkWStream &output) override;
-    virtual std::shared_ptr<MetadataStream> GetOutputStream() override;
-    virtual uint32_t GetFilterArea(const std::vector<std::string> &exifKeys,
-                                   std::vector<std::pair<uint32_t, uint32_t>> &ranges) override;
-    virtual long GetTiffOffset()
-    {
-        return tiffOffset_;
-    }
+  virtual bool Create() override;
+  virtual std::shared_ptr<ExifMetadata> Get() override;
+  virtual void Set(std::shared_ptr<ExifMetadata> &ptr) override;
+  virtual bool WriteToOutput(SkWStream &output) override;
+  virtual std::shared_ptr<MetadataStream> GetOutputStream() override;
+  virtual uint32_t
+  GetFilterArea(const std::vector<std::string> &exifKeys,
+                std::vector<std::pair<uint32_t, uint32_t>> &ranges) override;
+  virtual long GetTiffOffset() { return tiffOffset_; }
 
 protected:
-    std::shared_ptr<ExifMetadata> exifMetadata_ = nullptr;
-    std::shared_ptr<MetadataStream> imageStream_ = nullptr;
-    long tiffOffset_ = 0;
+  std::shared_ptr<ExifMetadata> exifMetadata_ = nullptr;
+  std::shared_ptr<MetadataStream> imageStream_ = nullptr;
+  long tiffOffset_ = 0;
 };
 } // namespace Media
 } // namespace OHOS

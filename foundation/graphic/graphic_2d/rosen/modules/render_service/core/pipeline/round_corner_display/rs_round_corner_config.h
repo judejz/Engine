@@ -17,16 +17,17 @@
 #define RENDER_SERVICE_CORE_PIPELINE_RS_RCD_CONFIG_H
 
 #pragma once
+#include <cstdlib>
+#include <cstring>
+#include <iostream>
 #include <libxml/parser.h>
 #include <libxml/tree.h>
-#include "image/bitmap.h"
-#include <cstring>
-#include <vector>
-#include <iostream>
-#include <cstdlib>
 #include <unordered_map>
+#include <vector>
 
 #include "securec.h"
+
+#include "image/bitmap.h"
 #include "platform/common/rs_log.h"
 
 namespace OHOS {
@@ -169,6 +170,7 @@ struct RCDConfig {
     static void PrintParseRog(rs_rcd::ROGSetting* rog);
     LCDModel* GetLcdModel(const std::string& name) const;
     bool Load(const std::string& configFile);
+
 private:
     xmlDocPtr pDoc = nullptr;
     xmlNodePtr pRoot = nullptr;

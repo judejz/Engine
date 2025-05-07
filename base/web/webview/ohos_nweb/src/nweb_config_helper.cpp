@@ -13,18 +13,18 @@
  * limitations under the License.
  */
 
+#include "nweb_config_helper.h"
 
 #include <cstdint>
 #include <dirent.h>
 #include <dlfcn.h>
+#include <fcntl.h>
 #include <memory>
 #include <sys/stat.h>
 #include <thread>
 #include <unistd.h>
-#include <fcntl.h>
 
 #include "config_policy_utils.h"
-#include "nweb_config_helper.h"
 #include "nweb_log.h"
 #include "parameters.h"
 
@@ -127,7 +127,7 @@ const std::unordered_map<std::string_view, std::function<std::string(std::string
 } // namespace
 
 namespace OHOS::NWeb {
-NWebConfigHelper &NWebConfigHelper::Instance()
+NWebConfigHelper& NWebConfigHelper::Instance()
 {
     static NWebConfigHelper helper;
     return helper;
@@ -141,10 +141,10 @@ void NWebConfigHelper::ReadConfigIfNeeded()
     }
 }
 
-std::string NWebConfigHelper::GetConfigPath(const std::string &configFileName)
+std::string NWebConfigHelper::GetConfigPath(const std::string& configFileName)
 {
     char buf[PATH_MAX + 1];
-    char *configPath = GetOneCfgFile(configFileName.c_str(), buf, PATH_MAX + 1);
+    char* configPath = GetOneCfgFile(configFileName.c_str(), buf, PATH_MAX + 1);
     char tmpPath[PATH_MAX + 1] = { 0 };
     if (!configPath || strlen(configPath) == 0 || strlen(configPath) > PATH_MAX || !realpath(configPath, tmpPath)) {
         WVLOG_I("can not get customization config file");
@@ -153,27 +153,27 @@ std::string NWebConfigHelper::GetConfigPath(const std::string &configFileName)
     return std::string(tmpPath);
 }
 
-void NWebConfigHelper::ReadConfig(const xmlNodePtr &rootPtr, std::shared_ptr<NWebEngineInitArgsImpl> initArgs)
+void NWebConfigHelper::ReadConfig(const xmlNodePtr& rootPtr, std::shared_ptr<NWebEngineInitArgsImpl> initArgs)
 {
     for (xmlNodePtr curNodePtr = rootPtr->xmlChildrenNode; curNodePtr != nullptr; curNodePtr = curNodePtr->next) {
         if (curNodePtr->name == nullptr || curNodePtr->type == XML_COMMENT_NODE) {
             WVLOG_E("invalid node!");
             continue;
         }
-        std::string nodeName = reinterpret_cast<const char *>(curNodePtr->name);
+        std::string nodeName = reinterpret_cast<const char*>(curNodePtr->name);
         for (xmlNodePtr curChildNodePtr = curNodePtr->xmlChildrenNode; curChildNodePtr != nullptr;
-            curChildNodePtr = curChildNodePtr->next) {
+             curChildNodePtr = curChildNodePtr->next) {
             if (curChildNodePtr->name == nullptr || curChildNodePtr->type == XML_COMMENT_NODE) {
                 WVLOG_E("invalid node!");
                 continue;
             }
-            std::string childNodeName = reinterpret_cast<const char *>(curChildNodePtr->name);
-            xmlChar *content = xmlNodeGetContent(curChildNodePtr);
+            std::string childNodeName = reinterpret_cast<const char*>(curChildNodePtr->name);
+            xmlChar* content = xmlNodeGetContent(curChildNodePtr);
             if (content == nullptr) {
                 WVLOG_E("read xml node error: nodeName:(%{public}s)", curChildNodePtr->name);
                 continue;
             }
-            std::string contentStr = reinterpret_cast<const char *>(content);
+            std::string contentStr = reinterpret_cast<const char*>(content);
             xmlFree(content);
             auto it = configMap.find(nodeName + "/" + childNodeName);
             if (it == configMap.end()) {
@@ -188,7 +188,7 @@ void NWebConfigHelper::ReadConfig(const xmlNodePtr &rootPtr, std::shared_ptr<NWe
     }
 }
 
-xmlNodePtr NWebConfigHelper::GetChildrenNode(xmlNodePtr NodePtr, const std::string &childrenNodeName)
+xmlNodePtr NWebConfigHelper::GetChildrenNode(xmlNodePtr NodePtr, const std::string& childrenNodeName)
 {
     WVLOG_D("GetChildrenNode:(%{public}s)", childrenNodeName.c_str());
     for (xmlNodePtr curNodePtr = NodePtr->xmlChildrenNode; curNodePtr != nullptr; curNodePtr = curNodePtr->next) {
@@ -230,8 +230,8 @@ void NWebConfigHelper::ParseConfig(std::shared_ptr<NWebEngineInitArgsImpl> initA
     FreeCfgFiles(cfgFiles);
 }
 
-void NWebConfigHelper::ParseWebConfigXml(const std::string& configFilePath,
-    std::shared_ptr<NWebEngineInitArgsImpl> initArgs)
+void NWebConfigHelper::ParseWebConfigXml(
+    const std::string& configFilePath, std::shared_ptr<NWebEngineInitArgsImpl> initArgs)
 {
     xmlDocPtr docPtr = xmlReadFile(configFilePath.c_str(), nullptr, XML_PARSE_NOBLANKS);
     if (docPtr == nullptr) {
@@ -241,7 +241,7 @@ void NWebConfigHelper::ParseWebConfigXml(const std::string& configFilePath,
 
     xmlNodePtr rootPtr = xmlDocGetRootElement(docPtr);
     if (rootPtr == nullptr || rootPtr->name == nullptr ||
-        xmlStrcmp(rootPtr->name, reinterpret_cast<const xmlChar *>("WEB"))) {
+        xmlStrcmp(rootPtr->name, reinterpret_cast<const xmlChar*>("WEB"))) {
         WVLOG_E("get root element failed!");
         xmlFreeDoc(docPtr);
         return;
@@ -289,23 +289,23 @@ void NWebConfigHelper::ParseNWebLTPOConfig(xmlNodePtr nodePtr)
             WVLOG_E("invalid node!");
             continue;
         }
-        char* namePtr = (char *)xmlGetProp(curNodePtr, BAD_CAST(XML_ATTR_NAME));
+        char* namePtr = (char*)xmlGetProp(curNodePtr, BAD_CAST(XML_ATTR_NAME));
         if (!namePtr) {
             WVLOG_E("invalid name!");
             continue;
         }
-        std::string settingName = (char *)xmlGetProp(curNodePtr, BAD_CAST(XML_ATTR_NAME));
+        std::string settingName = (char*)xmlGetProp(curNodePtr, BAD_CAST(XML_ATTR_NAME));
         std::vector<FrameRateSetting> frameRateSetting;
         for (xmlNodePtr curDynamicNodePtr = curNodePtr->xmlChildrenNode; curDynamicNodePtr;
-            curDynamicNodePtr = curDynamicNodePtr->next) {
+             curDynamicNodePtr = curDynamicNodePtr->next) {
             if (curDynamicNodePtr->name == nullptr || curDynamicNodePtr->type == XML_COMMENT_NODE) {
                 WVLOG_E("invalid node!");
                 continue;
             }
             FrameRateSetting setting;
-            setting.min_ = atoi((char *)xmlGetProp(curDynamicNodePtr, BAD_CAST(XML_ATTR_MIN)));
-            setting.max_ = atoi((char *)xmlGetProp(curDynamicNodePtr, BAD_CAST(XML_ATTR_MAX)));
-            setting.preferredFrameRate_ = atoi((char *)xmlGetProp(curDynamicNodePtr, BAD_CAST(XML_ATTR_FPS)));
+            setting.min_ = atoi((char*)xmlGetProp(curDynamicNodePtr, BAD_CAST(XML_ATTR_MIN)));
+            setting.max_ = atoi((char*)xmlGetProp(curDynamicNodePtr, BAD_CAST(XML_ATTR_MAX)));
+            setting.preferredFrameRate_ = atoi((char*)xmlGetProp(curDynamicNodePtr, BAD_CAST(XML_ATTR_FPS)));
             if ((setting.max_ >= 0 && setting.min_ >= setting.max_) || setting.preferredFrameRate_ <= 0) {
                 continue;
             }
@@ -318,7 +318,7 @@ void NWebConfigHelper::ParseNWebLTPOConfig(xmlNodePtr nodePtr)
 std::vector<FrameRateSetting> NWebConfigHelper::GetPerfConfig(const std::string& settingName)
 {
     if (ltpoConfig_.find(settingName) == ltpoConfig_.end()) {
-        WVLOG_E("%{public}s is not exist", settingName.c_str()) ;
+        WVLOG_E("%{public}s is not exist", settingName.c_str());
         return {};
     }
     return ltpoConfig_[settingName];
@@ -353,12 +353,12 @@ void NWebConfigHelper::ParsePerfConfig(xmlNodePtr NodePtr)
     }
 }
 
-std::string NWebConfigHelper::ParsePerfConfig(const std::string &configNodeName, const std::string &argsNodeName)
+std::string NWebConfigHelper::ParsePerfConfig(const std::string& configNodeName, const std::string& argsNodeName)
 {
     auto it = perfConfig_.find(configNodeName + "/" + argsNodeName);
     if (it == perfConfig_.end()) {
         WVLOG_W("not found perf config for web_config: %{public}s/%{public}s", configNodeName.c_str(),
-                argsNodeName.c_str());
+            argsNodeName.c_str());
         return "";
     }
     WVLOG_D("find performance config %{public}s/%{public}s, value is %{public}s.", configNodeName.c_str(),
@@ -366,34 +366,34 @@ std::string NWebConfigHelper::ParsePerfConfig(const std::string &configNodeName,
     return it->second;
 }
 
-void NWebConfigHelper::WriteConfigValueToSysPara(const std::string &configName, const std::string &value)
+void NWebConfigHelper::WriteConfigValueToSysPara(const std::string& configName, const std::string& value)
 {
     if (configName == "flowBufferConfig/maxFdNumber") {
         OHOS::system::SetParameter("web.flowbuffer.maxfd", value);
     }
 }
 
-void NWebConfigHelper::ParseDeleteConfig(const xmlNodePtr &rootPtr, std::shared_ptr<NWebEngineInitArgsImpl> initArgs)
+void NWebConfigHelper::ParseDeleteConfig(const xmlNodePtr& rootPtr, std::shared_ptr<NWebEngineInitArgsImpl> initArgs)
 {
     for (xmlNodePtr curNodePtr = rootPtr->xmlChildrenNode; curNodePtr != nullptr; curNodePtr = curNodePtr->next) {
         if (curNodePtr->name == nullptr || curNodePtr->type == XML_COMMENT_NODE) {
             WVLOG_E("invalid node!");
             continue;
         }
-        std::string nodeName = reinterpret_cast<const char *>(curNodePtr->name);
+        std::string nodeName = reinterpret_cast<const char*>(curNodePtr->name);
         for (xmlNodePtr curChildNodePtr = curNodePtr->xmlChildrenNode; curChildNodePtr != nullptr;
-            curChildNodePtr = curChildNodePtr->next) {
+             curChildNodePtr = curChildNodePtr->next) {
             if (curChildNodePtr->name == nullptr || curChildNodePtr->type == XML_COMMENT_NODE) {
                 WVLOG_E("invalid node!");
                 continue;
             }
-            std::string childNodeName = reinterpret_cast<const char *>(curChildNodePtr->name);
-            xmlChar *content = xmlNodeGetContent(curChildNodePtr);
+            std::string childNodeName = reinterpret_cast<const char*>(curChildNodePtr->name);
+            xmlChar* content = xmlNodeGetContent(curChildNodePtr);
             if (content == nullptr) {
                 WVLOG_E("read xml node error: nodeName:(%{public}s)", curChildNodePtr->name);
                 continue;
             }
-            std::string contentStr = reinterpret_cast<const char *>(content);
+            std::string contentStr = reinterpret_cast<const char*>(content);
             xmlFree(content);
             auto it = configMap.find(nodeName + "/" + childNodeName);
             if (it == configMap.end()) {

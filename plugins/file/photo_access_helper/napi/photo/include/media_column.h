@@ -20,7 +20,7 @@
 #include <string>
 
 namespace OHOS::Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 
 class MediaColumn {
 public:
@@ -122,7 +122,7 @@ public:
     // all columns
     static const std::set<std::string> PHOTO_COLUMNS EXPORT;
 
-    EXPORT static bool IsPhotoColumn(const std::string &columnName);
+    EXPORT static bool IsPhotoColumn(const std::string& columnName);
 };
 } // namespace OHOS::Media
 #endif // INTERFACES_INNERKITS_NATIVE_INCLUDE_MEDIA_COLUMN_H_

@@ -15,8 +15,8 @@
 
 #include "interfaces/napi/kits/utils/napi_utils.h"
 #include "napi/native_api.h"
-#include "native_value.h"
 #include "napi/native_node_api.h"
+#include "native_value.h"
 
 #include "bridge/common/utils/engine_helper.h"
 #include "bridge/js_frontend/engine/common/js_engine.h"
@@ -137,16 +137,12 @@ static napi_value JSHideAllFrameNodes(napi_env env, napi_callback_info info)
 
 static napi_value OverlayManagerExport(napi_env env, napi_value exports)
 {
-    napi_property_descriptor overlayManagerDesc[] = {
-        DECLARE_NAPI_FUNCTION("addFrameNode", JSAddFrameNode),
-        DECLARE_NAPI_FUNCTION("removeFrameNode", JSRemoveFrameNode),
-        DECLARE_NAPI_FUNCTION("showNode", JSShowNode),
-        DECLARE_NAPI_FUNCTION("hideNode", JSHideNode),
-        DECLARE_NAPI_FUNCTION("showAllFrameNodes", JSShowAllFrameNodes),
-        DECLARE_NAPI_FUNCTION("hideAllFrameNodes", JSHideAllFrameNodes)
-    };
+    napi_property_descriptor overlayManagerDesc[] = { DECLARE_NAPI_FUNCTION("addFrameNode", JSAddFrameNode),
+        DECLARE_NAPI_FUNCTION("removeFrameNode", JSRemoveFrameNode), DECLARE_NAPI_FUNCTION("showNode", JSShowNode),
+        DECLARE_NAPI_FUNCTION("hideNode", JSHideNode), DECLARE_NAPI_FUNCTION("showAllFrameNodes", JSShowAllFrameNodes),
+        DECLARE_NAPI_FUNCTION("hideAllFrameNodes", JSHideAllFrameNodes) };
     NAPI_CALL(env, napi_define_properties(
-        env, exports, sizeof(overlayManagerDesc) / sizeof(overlayManagerDesc[0]), overlayManagerDesc));
+                       env, exports, sizeof(overlayManagerDesc) / sizeof(overlayManagerDesc[0]), overlayManagerDesc));
     return exports;
 }
 

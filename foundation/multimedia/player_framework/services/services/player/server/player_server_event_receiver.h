@@ -26,12 +26,13 @@ class PlayerServer;
 
 class PlayerServerCommonEventReceiver : public CommonEventReceiver {
 public:
-    explicit PlayerServerCommonEventReceiver(const std::weak_ptr<PlayerServer>& server);
-    ~PlayerServerCommonEventReceiver();
-    void OnCommonEventReceived(const std::string &event) override;
+  explicit PlayerServerCommonEventReceiver(
+      const std::weak_ptr<PlayerServer> &server);
+  ~PlayerServerCommonEventReceiver();
+  void OnCommonEventReceived(const std::string &event) override;
 
 private:
-    std::weak_ptr<PlayerServer> server_;
+  std::weak_ptr<PlayerServer> server_;
 };
 } // namespace Media
 } // namespace OHOS

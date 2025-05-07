@@ -16,30 +16,32 @@
 #ifndef CONCURRENT_TASK_SEVICES_INCLUDE_CONCURRENT_TASK_SERVICE_STUB_H
 #define CONCURRENT_TASK_SEVICES_INCLUDE_CONCURRENT_TASK_SERVICE_STUB_H
 
-#include <map>
-#include "iremote_stub.h"
-#include "iconcurrent_task_service.h"
 #include "concurrent_task_service_ipc_interface_code.h"
+#include "iconcurrent_task_service.h"
+#include "iremote_stub.h"
+#include <map>
 
 namespace OHOS {
 namespace ConcurrentTask {
 class ConcurrentTaskServiceStub : public IRemoteStub<IConcurrentTaskService> {
 public:
-    ConcurrentTaskServiceStub();
-    ~ConcurrentTaskServiceStub();
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+  ConcurrentTaskServiceStub();
+  ~ConcurrentTaskServiceStub();
+  int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                          MessageParcel &reply, MessageOption &option) override;
 
 private:
-    int32_t ReportDataInner(MessageParcel& data, MessageParcel& reply);
-    int32_t QueryIntervalInner(MessageParcel& data, MessageParcel& reply);
-    int32_t QueryDeadlineInner(MessageParcel& data, MessageParcel& reply);
-    int32_t RequestAuthInner(MessageParcel& data, MessageParcel& reply);
-    Json::Value StringToJson(const std::string& str);
+  int32_t ReportDataInner(MessageParcel &data, MessageParcel &reply);
+  int32_t QueryIntervalInner(MessageParcel &data, MessageParcel &reply);
+  int32_t QueryDeadlineInner(MessageParcel &data, MessageParcel &reply);
+  int32_t RequestAuthInner(MessageParcel &data, MessageParcel &reply);
+  Json::Value StringToJson(const std::string &str);
 
-    void Init();
+  void Init();
 
-    using RequestFuncType = std::function<int32_t (MessageParcel& data, MessageParcel& reply)>;
-    std::map<uint32_t, RequestFuncType> funcMap_;
+  using RequestFuncType =
+      std::function<int32_t(MessageParcel &data, MessageParcel &reply)>;
+  std::map<uint32_t, RequestFuncType> funcMap_;
 };
 } // namespace ConcurrentTask
 } // namespace OHOS

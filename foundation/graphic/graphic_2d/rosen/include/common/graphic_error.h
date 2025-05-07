@@ -28,69 +28,69 @@ namespace Rosen {
 
 // Graphic Rosen Error, number just find fast, it may change
 enum RosenError : int32_t {
-    ROSEN_ERROR_OK                    = 0,
+    ROSEN_ERROR_OK = 0,
 
     // 400 BAD_REQUEST
-    ROSEN_ERROR_INVALID_ARGUMENTS     = 40001000,
+    ROSEN_ERROR_INVALID_ARGUMENTS = 40001000,
 
     // 403 FORBIDDEN
-    ROSEN_ERROR_NO_PERMISSION         = 40301000,
+    ROSEN_ERROR_NO_PERMISSION = 40301000,
 
     // 404 NOT_FOUND
-    ROSEN_ERROR_CONNOT_CONNECT_SAMGR  = 40401000,
+    ROSEN_ERROR_CONNOT_CONNECT_SAMGR = 40401000,
     ROSEN_ERROR_CONNOT_CONNECT_SERVER = 40402000,
     ROSEN_ERROR_CONNOT_CONNECT_WESTON = 40403000,
 
     // 406 NOT_ACCEPTABLE
-    ROSEN_ERROR_NO_BUFFER             = 40601000,
-    ROSEN_ERROR_NO_ENTRY              = 40602000,
-    ROSEN_ERROR_OUT_OF_RANGE          = 40603000,
+    ROSEN_ERROR_NO_BUFFER = 40601000,
+    ROSEN_ERROR_NO_ENTRY = 40602000,
+    ROSEN_ERROR_OUT_OF_RANGE = 40603000,
 
     // 412 PRECONDITION_FAILED
-    ROSEN_ERROR_INVALID_OPERATING     = 41201000,
-    ROSEN_ERROR_NO_CONSUMER           = 41202000,
-    ROSEN_ERROR_NOT_INIT              = 41203000,
-    ROSEN_ERROR_TYPE_ERROR            = 41204000,
-    ROSEN_ERROR_DESTROYED_OBJECT      = 41205000,
+    ROSEN_ERROR_INVALID_OPERATING = 41201000,
+    ROSEN_ERROR_NO_CONSUMER = 41202000,
+    ROSEN_ERROR_NOT_INIT = 41203000,
+    ROSEN_ERROR_TYPE_ERROR = 41204000,
+    ROSEN_ERROR_DESTROYED_OBJECT = 41205000,
 
     // 500 INTERNAL ERROR
-    ROSEN_ERROR_API_FAILED            = 50001000,
-    ROSEN_ERROR_INTERNAL              = 50002000,
-    ROSEN_ERROR_NO_MEM                = 50003000,
-    ROSEN_ERROR_PROXY_NOT_INCLUDE     = 50004000,
-    ROSEN_ERROR_SERVER_ERROR          = 50005000,
+    ROSEN_ERROR_API_FAILED = 50001000,
+    ROSEN_ERROR_INTERNAL = 50002000,
+    ROSEN_ERROR_NO_MEM = 50003000,
+    ROSEN_ERROR_PROXY_NOT_INCLUDE = 50004000,
+    ROSEN_ERROR_SERVER_ERROR = 50005000,
 
     // 501 NOT_IMPLEMENTED
-    ROSEN_ERROR_NOT_IMPLEMENT         = 50101000,
-    ROSEN_ERROR_NOT_SUPPORT           = 50102000,
+    ROSEN_ERROR_NOT_IMPLEMENT = 50101000,
+    ROSEN_ERROR_NOT_SUPPORT = 50102000,
 
     // 504 GATEWAY ERROR
-    ROSEN_ERROR_BINDER                = 50401000,
+    ROSEN_ERROR_BINDER = 50401000,
 };
 
 #ifdef __cplusplus
 static const std::map<RosenError, std::string> RosenErrorStrs = {
-    {ROSEN_ERROR_OK,                    "<200 ok>"},
-    {ROSEN_ERROR_INVALID_ARGUMENTS,     "<400 invalid arguments>"},
-    {ROSEN_ERROR_NO_PERMISSION,         "<403 no permission>"},
-    {ROSEN_ERROR_CONNOT_CONNECT_SAMGR,  "<404 connot connect to samgr>"},
-    {ROSEN_ERROR_CONNOT_CONNECT_SERVER, "<404 connot connect to server>"},
-    {ROSEN_ERROR_CONNOT_CONNECT_WESTON, "<404 connot connect to weston>"},
-    {ROSEN_ERROR_NO_BUFFER,             "<406 no buffer>"},
-    {ROSEN_ERROR_NO_ENTRY,              "<406 no entry>"},
-    {ROSEN_ERROR_OUT_OF_RANGE,          "<406 out of range>"},
-    {ROSEN_ERROR_INVALID_OPERATING,     "<412 invalid operating>"},
-    {ROSEN_ERROR_NO_CONSUMER,           "<412 no consumer>"},
-    {ROSEN_ERROR_NOT_INIT,              "<412 not init>"},
-    {ROSEN_ERROR_TYPE_ERROR,            "<412 type error>"},
-    {ROSEN_ERROR_API_FAILED,            "<500 api call failed>"},
-    {ROSEN_ERROR_INTERNAL,              "<500 internal error>"},
-    {ROSEN_ERROR_NO_MEM,                "<500 no memory>"},
-    {ROSEN_ERROR_PROXY_NOT_INCLUDE,     "<500 proxy not include>"},
-    {ROSEN_ERROR_SERVER_ERROR,          "<500 server occur error>"},
-    {ROSEN_ERROR_NOT_IMPLEMENT,         "<501 not implement>"},
-    {ROSEN_ERROR_NOT_SUPPORT,           "<501 not support>"},
-    {ROSEN_ERROR_BINDER,                "<504 binder occur error>"},
+    { ROSEN_ERROR_OK, "<200 ok>" },
+    { ROSEN_ERROR_INVALID_ARGUMENTS, "<400 invalid arguments>" },
+    { ROSEN_ERROR_NO_PERMISSION, "<403 no permission>" },
+    { ROSEN_ERROR_CONNOT_CONNECT_SAMGR, "<404 connot connect to samgr>" },
+    { ROSEN_ERROR_CONNOT_CONNECT_SERVER, "<404 connot connect to server>" },
+    { ROSEN_ERROR_CONNOT_CONNECT_WESTON, "<404 connot connect to weston>" },
+    { ROSEN_ERROR_NO_BUFFER, "<406 no buffer>" },
+    { ROSEN_ERROR_NO_ENTRY, "<406 no entry>" },
+    { ROSEN_ERROR_OUT_OF_RANGE, "<406 out of range>" },
+    { ROSEN_ERROR_INVALID_OPERATING, "<412 invalid operating>" },
+    { ROSEN_ERROR_NO_CONSUMER, "<412 no consumer>" },
+    { ROSEN_ERROR_NOT_INIT, "<412 not init>" },
+    { ROSEN_ERROR_TYPE_ERROR, "<412 type error>" },
+    { ROSEN_ERROR_API_FAILED, "<500 api call failed>" },
+    { ROSEN_ERROR_INTERNAL, "<500 internal error>" },
+    { ROSEN_ERROR_NO_MEM, "<500 no memory>" },
+    { ROSEN_ERROR_PROXY_NOT_INCLUDE, "<500 proxy not include>" },
+    { ROSEN_ERROR_SERVER_ERROR, "<500 server occur error>" },
+    { ROSEN_ERROR_NOT_IMPLEMENT, "<501 not implement>" },
+    { ROSEN_ERROR_NOT_SUPPORT, "<501 not support>" },
+    { ROSEN_ERROR_BINDER, "<504 binder occur error>" },
 };
 
 // backstore error

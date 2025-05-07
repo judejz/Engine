@@ -27,26 +27,22 @@ namespace panda {
 namespace ecmascript {
 class PropertyBox : public TaggedObject {
 public:
-    static PropertyBox *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsPropertyBox());
-        return static_cast<PropertyBox *>(object);
-    }
+  static PropertyBox *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsPropertyBox());
+    return static_cast<PropertyBox *>(object);
+  }
 
-    void Clear(const JSThread *thread);
+  void Clear(const JSThread *thread);
 
-    inline bool IsInvalid() const
-    {
-        return GetValue().IsHole();
-    }
+  inline bool IsInvalid() const { return GetValue().IsHole(); }
 
-    static constexpr size_t VALUE_OFFSET = TaggedObjectSize();
-    ACCESSORS(Value, VALUE_OFFSET, SIZE);
+  static constexpr size_t VALUE_OFFSET = TaggedObjectSize();
+  ACCESSORS(Value, VALUE_OFFSET, SIZE);
 
-    DECL_VISIT_OBJECT(VALUE_OFFSET, SIZE)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT(VALUE_OFFSET, SIZE)
+  DECL_DUMP()
 };
-}  // namespace ecmascript
-}  // namespace panda
+} // namespace ecmascript
+} // namespace panda
 
 #endif

@@ -27,46 +27,46 @@ namespace panda::es2panda::util {
 
 class WorkerJob {
 public:
-    explicit WorkerJob() {};
-    NO_COPY_SEMANTIC(WorkerJob);
-    NO_MOVE_SEMANTIC(WorkerJob);
-    virtual ~WorkerJob() = default;
+  explicit WorkerJob(){};
+  NO_COPY_SEMANTIC(WorkerJob);
+  NO_MOVE_SEMANTIC(WorkerJob);
+  virtual ~WorkerJob() = default;
 
-    virtual void Run() = 0;
-    void DependsOn(WorkerJob *job);
-    void Signal();
+  virtual void Run() = 0;
+  void DependsOn(WorkerJob *job);
+  void Signal();
 
 protected:
-    std::mutex m_;
-    std::condition_variable cond_;
-    std::vector<WorkerJob *> dependants_ {};
-    size_t dependencies_ {0};
+  std::mutex m_;
+  std::condition_variable cond_;
+  std::vector<WorkerJob *> dependants_{};
+  size_t dependencies_{0};
 };
 
 class WorkerQueue {
 public:
-    explicit WorkerQueue(size_t threadCount);
-    NO_COPY_SEMANTIC(WorkerQueue);
-    NO_MOVE_SEMANTIC(WorkerQueue);
-    virtual ~WorkerQueue();
+  explicit WorkerQueue(size_t threadCount);
+  NO_COPY_SEMANTIC(WorkerQueue);
+  NO_MOVE_SEMANTIC(WorkerQueue);
+  virtual ~WorkerQueue();
 
-    virtual void Schedule() = 0;
-    void Consume();
-    void Wait();
+  virtual void Schedule() = 0;
+  void Consume();
+  void Wait();
 
 protected:
-    static void Worker(WorkerQueue *queue);
+  static void Worker(WorkerQueue *queue);
 
-    std::vector<os::thread::native_handle_type> threads_;
-    std::vector<Error> errors_;
-    std::mutex m_;
-    std::condition_variable jobsAvailable_;
-    std::condition_variable jobsFinished_;
-    std::vector<WorkerJob *> jobs_ {};
-    size_t jobsCount_ {0};
-    size_t activeWorkers_ {0};
-    bool terminate_ {false};
+  std::vector<os::thread::native_handle_type> threads_;
+  std::vector<Error> errors_;
+  std::mutex m_;
+  std::condition_variable jobsAvailable_;
+  std::condition_variable jobsFinished_;
+  std::vector<WorkerJob *> jobs_{};
+  size_t jobsCount_{0};
+  size_t activeWorkers_{0};
+  bool terminate_{false};
 };
-}  // namespace panda::es2panda::util
+} // namespace panda::es2panda::util
 
 #endif

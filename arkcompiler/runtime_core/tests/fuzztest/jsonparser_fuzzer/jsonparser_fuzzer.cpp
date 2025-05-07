@@ -18,23 +18,23 @@
 #include "utils/json_parser.h"
 
 namespace OHOS {
-    void JsonParserFuzzTest(const uint8_t* data, size_t size)
-    {
-        std::string str(data, data + size);
-        panda::JsonObject obj(str);
+void JsonParserFuzzTest(const uint8_t *data, size_t size)
+{
+    std::string str(data, data + size);
+    panda::JsonObject obj(str);
 
-        auto strBool = R"(
+    auto strBool = R"(
         {
             "first_key" : true,
             "second_key" : true
         }
         )";
-        panda::JsonObject objBool(strBool);
-    }
+    panda::JsonObject objBool(strBool);
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::JsonParserFuzzTest(data, size);

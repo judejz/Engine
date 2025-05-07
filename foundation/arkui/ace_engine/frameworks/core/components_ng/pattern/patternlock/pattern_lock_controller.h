@@ -16,9 +16,10 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PATTERNLOCK_PATTERN_LOCK_CONTROLLER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PATTERNLOCK_PATTERN_LOCK_CONTROLLER_H
 
+#include "napi/native_api.h"
+
 #include "core/components_v2/pattern_lock/pattern_lock_controller.h"
 #include "frameworks/base/memory/referenced.h"
-#include "napi/native_api.h"
 
 namespace OHOS::Ace {
 class PatternLockController {

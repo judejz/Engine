@@ -15,11 +15,11 @@
 #if defined(VIDEO_SUPPORT)
 #ifndef HISTREAMER_PLUGIN_HDI_CODEC_MANAGER_H
 #define HISTREAMER_PLUGIN_HDI_CODEC_MANAGER_H
-#include "codec_manager.h"
-#include <unordered_map>
-#include "codec_component_manager.h"
 #include "codec_callback_type_stub.h"
+#include "codec_component_manager.h"
+#include "codec_manager.h"
 #include "codec_omx_ext.h"
+#include <unordered_map>
 
 namespace OHOS {
 namespace Media {
@@ -27,27 +27,31 @@ namespace Plugin {
 namespace CodecAdapter {
 class HdiCodecManager : public CodecManager {
 public:
-    static HdiCodecManager& GetInstance();
-    ~HdiCodecManager() override;
+  static HdiCodecManager &GetInstance();
+  ~HdiCodecManager() override;
 
-    int32_t CreateComponent(const Plugin::Any& component, uint32_t& id, const std::string& name,
-                                 const Plugin::Any& appData, const Plugin::Any& callbacks) override;
-    int32_t DestroyComponent(const Plugin::Any& component, uint32_t id) override;
+  int32_t CreateComponent(const Plugin::Any &component, uint32_t &id,
+                          const std::string &name, const Plugin::Any &appData,
+                          const Plugin::Any &callbacks) override;
+  int32_t DestroyComponent(const Plugin::Any &component, uint32_t id) override;
 
-    Status RegisterCodecPlugins(const std::shared_ptr<OHOS::Media::Plugin::Register>& reg) override;
-    Status UnRegisterCodecPlugins() override;
+  Status RegisterCodecPlugins(
+      const std::shared_ptr<OHOS::Media::Plugin::Register> &reg) override;
+  Status UnRegisterCodecPlugins() override;
+
 private:
-    HdiCodecManager();
-    void Init();
-    void Reset();
-    void AddHdiCap(const CodecCompCapability& hdiCap);
-    void InitCaps();
-    static std::vector<VideoPixelFormat> GetCodecFormats(const CodecVideoPortCap& port);
-    static std::string GetCodecMime(const AvCodecRole& role);
-    static PluginType GetCodecType(const CodecType& hdiType);
+  HdiCodecManager();
+  void Init();
+  void Reset();
+  void AddHdiCap(const CodecCompCapability &hdiCap);
+  void InitCaps();
+  static std::vector<VideoPixelFormat>
+  GetCodecFormats(const CodecVideoPortCap &port);
+  static std::string GetCodecMime(const AvCodecRole &role);
+  static PluginType GetCodecType(const CodecType &hdiType);
 
-    CodecComponentManager* mgr_ {nullptr};
-    std::vector<CodecCapability> codecCapabilitys_;
+  CodecComponentManager *mgr_{nullptr};
+  std::vector<CodecCapability> codecCapabilitys_;
 };
 } // namespace CodecAdapter
 } // namespace Plugin

@@ -15,13 +15,15 @@
 #include "ecmascript/dfx/native_module_failure_info.h"
 
 namespace panda::ecmascript {
-JSHandle<NativeModuleFailureInfo> NativeModuleFailureInfo::CreateNativeModuleFailureInfo(const EcmaVM *vm,
-    const std::string &failureInfo)
-{
-    ObjectFactory *factory = vm->GetFactory();
-    JSHandle<NativeModuleFailureInfo> nativeModuleFailureInfo = factory->NewNativeModuleFailureInfo();
-    JSHandle<EcmaString> failureInfoStr = factory->NewFromUtf8(failureInfo);
-    nativeModuleFailureInfo->SetArkNativeModuleFailureInfo(vm->GetJSThread(), JSHandle<JSTaggedValue>(failureInfoStr));
-    return nativeModuleFailureInfo;
+JSHandle<NativeModuleFailureInfo>
+NativeModuleFailureInfo::CreateNativeModuleFailureInfo(
+    const EcmaVM *vm, const std::string &failureInfo) {
+  ObjectFactory *factory = vm->GetFactory();
+  JSHandle<NativeModuleFailureInfo> nativeModuleFailureInfo =
+      factory->NewNativeModuleFailureInfo();
+  JSHandle<EcmaString> failureInfoStr = factory->NewFromUtf8(failureInfo);
+  nativeModuleFailureInfo->SetArkNativeModuleFailureInfo(
+      vm->GetJSThread(), JSHandle<JSTaggedValue>(failureInfoStr));
+  return nativeModuleFailureInfo;
 }
-}
+} // namespace panda::ecmascript

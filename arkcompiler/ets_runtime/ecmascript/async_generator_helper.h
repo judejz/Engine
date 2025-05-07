@@ -21,13 +21,16 @@
 namespace panda::ecmascript {
 class AsyncGeneratorHelper {
 public:
-    static JSTaggedValue Next(JSThread *thread, const JSHandle<GeneratorContext> &genContext,
-                              const JSTaggedValue value);
-    static JSTaggedValue Throw(JSThread *thread, const JSHandle<GeneratorContext> &genContext,
-                               const JSHandle<CompletionRecord> completionRecord);
-    static JSTaggedValue Return(JSThread *thread, const JSHandle<GeneratorContext> &genContext,
-                                const JSHandle<CompletionRecord> completionRecord);
+  static JSTaggedValue Next(JSThread *thread,
+                            const JSHandle<GeneratorContext> &genContext,
+                            const JSTaggedValue value);
+  static JSTaggedValue Throw(JSThread *thread,
+                             const JSHandle<GeneratorContext> &genContext,
+                             const JSHandle<CompletionRecord> completionRecord);
+  static JSTaggedValue
+  Return(JSThread *thread, const JSHandle<GeneratorContext> &genContext,
+         const JSHandle<CompletionRecord> completionRecord);
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_ASYNC_GENERATOR_HELPER_H
+#endif // ECMASCRIPT_ASYNC_GENERATOR_HELPER_H

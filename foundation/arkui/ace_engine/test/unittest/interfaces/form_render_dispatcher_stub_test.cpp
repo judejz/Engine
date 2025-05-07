@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <thread>
 #include <chrono>
+#include <thread>
 #define private public
 #include "interfaces/inner_api/form_render/include/form_renderer.h"
 #include "interfaces/inner_api/form_render/include/form_renderer_dispatcher_stub.h"
@@ -93,7 +93,7 @@ HWTEST_F(FormRendererDispatcherStubTest, FormRendererDispatcherStubTest_002, Tes
     sptr<AppExecFwk::MockFormRendererDispatherStub> renderDispather = new AppExecFwk::MockFormRendererDispatherStub();
     MessageParcel data;
     MessageParcel reply;
-    
+
     EXPECT_EQ(renderDispather->HandleDispatchPointerEvent(data, reply), ERR_INVALID_VALUE);
 
     std::shared_ptr<MMI::PointerEvent> pointerEvent = MMI::PointerEvent::Create();
@@ -119,7 +119,7 @@ HWTEST_F(FormRendererDispatcherStubTest, FormRendererDispatcherStubTest_003, Tes
     sptr<AppExecFwk::MockFormRendererDispatherStub> renderDispather = new AppExecFwk::MockFormRendererDispatherStub();
     MessageParcel data;
     MessageParcel reply;
-    
+
     EXPECT_EQ(renderDispather->HandleSetAllowUpdate(data, reply), ERR_OK);
     EXPECT_EQ(renderDispather->HandleDispatchSurfaceChangeEvent(data, reply), ERR_OK);
     EXPECT_EQ(renderDispather->HandleSetObscured(data, reply), ERR_OK);
@@ -150,5 +150,5 @@ HWTEST_F(FormRendererDispatcherStubTest, FormRendererDispatcherStubTest_004, Tes
     EXPECT_TRUE(data.ReadInt32(type));
     EXPECT_TRUE(data.ReadInt64(time));
 }
-}
-}
+} // namespace
+} // namespace OHOS::Ace

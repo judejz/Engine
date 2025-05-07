@@ -25,13 +25,14 @@ namespace OHOS {
 namespace MMI {
 class VirtualKeyboard : public VirtualDevice {
 public:
-    VirtualKeyboard();
-    DISALLOW_COPY_AND_MOVE(VirtualKeyboard);
-    ~VirtualKeyboard() = default;
-protected:
-    const std::vector<uint32_t> &GetEventTypes() const override;
+  VirtualKeyboard();
+  DISALLOW_COPY_AND_MOVE(VirtualKeyboard);
+  ~VirtualKeyboard() = default;
 
-    const std::vector<uint32_t> &GetKeys() const override;
+protected:
+  const std::vector<uint32_t> &GetEventTypes() const override;
+
+  const std::vector<uint32_t> &GetKeys() const override;
 };
 } // namespace MMI
 } // namespace OHOS

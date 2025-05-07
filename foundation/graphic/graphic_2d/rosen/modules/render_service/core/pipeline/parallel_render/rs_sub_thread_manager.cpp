@@ -14,14 +14,16 @@
  */
 
 #include "rs_sub_thread_manager.h"
+
 #include <chrono>
+
 #include "rs_trace.h"
 
-#include "common/rs_singleton.h"
 #include "common/rs_optional_trace.h"
+#include "common/rs_singleton.h"
+#include "memory/rs_memory_manager.h"
 #include "pipeline/rs_main_thread.h"
 #include "pipeline/rs_task_dispatcher.h"
-#include "memory/rs_memory_manager.h"
 
 namespace OHOS::Rosen {
 static constexpr uint32_t SUB_THREAD_NUM = 3;
@@ -35,7 +37,7 @@ RSSubThreadManager* RSSubThreadManager::Instance()
     return &instance;
 }
 
-void RSSubThreadManager::Start(RenderContext *context)
+void RSSubThreadManager::Start(RenderContext* context)
 {
     if (!threadList_.empty()) {
         return;
@@ -142,10 +144,10 @@ void RSSubThreadManager::SubmitSubThreadTask(const std::shared_ptr<RSDisplayRend
             continue;
         }
         if (cacheSkippedNodeMap.count(child->GetId()) != 0 && child->HasCachedTexture()) {
-            RS_OPTIONAL_TRACE_NAME_FMT("SubmitTask cacheCmdSkippedNode: [%s, %llu]",
-                child->GetName().c_str(), child->GetId());
+            RS_OPTIONAL_TRACE_NAME_FMT(
+                "SubmitTask cacheCmdSkippedNode: [%s, %llu]", child->GetName().c_str(), child->GetId());
             ROSEN_LOGE("RSSubThreadManager::SubmitSubThreadTask "
-                "cacheSkippedNodeMap.count(child->GetId()) != 0 && child->HasCachedTexture()");
+                       "cacheSkippedNodeMap.count(child->GetId()) != 0 && child->HasCachedTexture()");
             continue;
         }
         nodeTaskState_[child->GetId()] = 1;
@@ -160,8 +162,8 @@ void RSSubThreadManager::SubmitSubThreadTask(const std::shared_ptr<RSDisplayRend
 
     std::vector<std::shared_ptr<RSSuperRenderTask>> superRenderTaskList;
     for (uint32_t i = 0; i < SUB_THREAD_NUM; i++) {
-        superRenderTaskList.emplace_back(std::make_shared<RSSuperRenderTask>(node,
-            RSMainThread::Instance()->GetFrameCount()));
+        superRenderTaskList.emplace_back(
+            std::make_shared<RSSuperRenderTask>(node, RSMainThread::Instance()->GetFrameCount()));
     }
 
     for (auto& renderTask : renderTaskList) {
@@ -174,13 +176,13 @@ void RSSubThreadManager::SubmitSubThreadTask(const std::shared_ptr<RSDisplayRend
         auto threadIndex = surfaceNode->GetSubmittedSubThreadIndex();
         if (threadIndex != INT_MAX && superRenderTaskList[threadIndex]) {
             RS_OPTIONAL_TRACE_NAME("node:[ " + surfaceNode->GetName() + ", " + std::to_string(surfaceNode->GetId()) +
-                ", " + std::to_string(threadIndex) + " ]; ");
+                                   ", " + std::to_string(threadIndex) + " ]; ");
             superRenderTaskList[threadIndex]->AddTask(std::move(renderTask));
         } else {
             if (superRenderTaskList[minLoadThreadIndex_]) {
-                RS_OPTIONAL_TRACE_NAME("node:[ " + surfaceNode->GetName() +
-                    ", " + std::to_string(surfaceNode->GetId()) +
-                    ", " + std::to_string(minLoadThreadIndex_) + " ]; ");
+                RS_OPTIONAL_TRACE_NAME("node:[ " + surfaceNode->GetName() + ", " +
+                                       std::to_string(surfaceNode->GetId()) + ", " +
+                                       std::to_string(minLoadThreadIndex_) + " ]; ");
                 superRenderTaskList[minLoadThreadIndex_]->AddTask(std::move(renderTask));
                 surfaceNode->SetSubmittedSubThreadIndex(minLoadThreadIndex_);
             }
@@ -199,9 +201,7 @@ void RSSubThreadManager::SubmitSubThreadTask(const std::shared_ptr<RSDisplayRend
 
     for (uint32_t i = 0; i < SUB_THREAD_NUM; i++) {
         auto subThread = threadList_[i];
-        subThread->PostTask([subThread, renderTask = superRenderTaskList[i]]() {
-            subThread->RenderCache(renderTask);
-        });
+        subThread->PostTask([subThread, renderTask = superRenderTaskList[i]]() { subThread->RenderCache(renderTask); });
     }
     needResetContext_ = true;
     if (ifNeedRequestNextVsync) {
@@ -214,9 +214,8 @@ void RSSubThreadManager::WaitNodeTask(uint64_t nodeId)
 {
     RS_TRACE_NAME_FMT("SSubThreadManager::WaitNodeTask for node %d", nodeId);
     std::unique_lock<std::mutex> lock(parallelRenderMutex_);
-    cvParallelRender_.wait_for(lock, std::chrono::milliseconds(WAIT_NODE_TASK_TIMEOUT), [&]() {
-        return !nodeTaskState_[nodeId];
-    });
+    cvParallelRender_.wait_for(
+        lock, std::chrono::milliseconds(WAIT_NODE_TASK_TIMEOUT), [&]() { return !nodeTaskState_[nodeId]; });
 }
 
 void RSSubThreadManager::NodeTaskNotify(uint64_t nodeId)
@@ -239,9 +238,7 @@ void RSSubThreadManager::ResetSubThreadGrContext()
     }
     for (uint32_t i = 0; i < SUB_THREAD_NUM; i++) {
         auto subThread = threadList_[i];
-        subThread->PostTask(
-            [subThread]() { subThread->ResetGrContext(); },
-            RELEASE_RESOURCE);
+        subThread->PostTask([subThread]() { subThread->ResetGrContext(); }, RELEASE_RESOURCE);
     }
     needResetContext_ = false;
     needCancelTask_ = true;
@@ -269,11 +266,7 @@ void RSSubThreadManager::ReleaseTexture()
     }
     for (uint32_t i = 0; i < SUB_THREAD_NUM; i++) {
         auto subThread = threadList_[i];
-        subThread->PostTask(
-            [subThread]() {
-                subThread->ThreadSafetyReleaseTexture();
-            },
-            RELEASE_TEXTURE);
+        subThread->PostTask([subThread]() { subThread->ThreadSafetyReleaseTexture(); }, RELEASE_TEXTURE);
     }
     needCancelReleaseTextureTask_ = true;
 }
@@ -320,9 +313,7 @@ void RSSubThreadManager::ReleaseSurface(uint32_t threadIndex) const
         return;
     }
     auto subThread = threadList_[threadIndex];
-    subThread->PostTask([subThread]() {
-        subThread->ReleaseSurface();
-    });
+    subThread->PostTask([subThread]() { subThread->ReleaseSurface(); });
 }
 
 void RSSubThreadManager::AddToReleaseQueue(std::shared_ptr<Drawing::Surface>&& surface, uint32_t threadIndex)

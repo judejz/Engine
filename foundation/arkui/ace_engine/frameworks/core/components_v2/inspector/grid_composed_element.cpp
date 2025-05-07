@@ -45,22 +45,14 @@ const std::unordered_map<std::string, std::function<std::string(const GridCompos
 void GridComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("columnsTemplate: ").append(GetColumnsTemplate()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("rowsTemplate: ").append(GetRowsTemplate()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("columnsGap: ").append(GetColumnsGap()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("rowsGap: ").append(GetRowsGap()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("editMode: ").append(GetGridEditMode()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("maxCount: ").append(GetGridMaxCount()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("minCount: ").append(GetGridMinCount()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("cellLength: ").append(GetGridCellLength()));
+    DumpLog::GetInstance().AddDesc(std::string("columnsTemplate: ").append(GetColumnsTemplate()));
+    DumpLog::GetInstance().AddDesc(std::string("rowsTemplate: ").append(GetRowsTemplate()));
+    DumpLog::GetInstance().AddDesc(std::string("columnsGap: ").append(GetColumnsGap()));
+    DumpLog::GetInstance().AddDesc(std::string("rowsGap: ").append(GetRowsGap()));
+    DumpLog::GetInstance().AddDesc(std::string("editMode: ").append(GetGridEditMode()));
+    DumpLog::GetInstance().AddDesc(std::string("maxCount: ").append(GetGridMaxCount()));
+    DumpLog::GetInstance().AddDesc(std::string("minCount: ").append(GetGridMinCount()));
+    DumpLog::GetInstance().AddDesc(std::string("cellLength: ").append(GetGridCellLength()));
 }
 
 std::unique_ptr<JsonValue> GridComposedElement::ToJsonObject() const

@@ -65,8 +65,7 @@ public:
             theme->height_ = pattern->GetAttr<Dimension>("search_default_height", 0.0_vp);
             theme->iconSize_ = pattern->GetAttr<Dimension>("search_icon_size", 0.0_vp);
             theme->closeIconSize_ = pattern->GetAttr<Dimension>("search_close_icon_size", 0.0_vp);
-            theme->closeIconHotZoneSize_ =
-                pattern->GetAttr<Dimension>("search_close_icon_hot_zone_horizontal", 0.0_vp);
+            theme->closeIconHotZoneSize_ = pattern->GetAttr<Dimension>("search_close_icon_hot_zone_horizontal", 0.0_vp);
             theme->textFieldWidthReserved_ = theme->closeIconHotZoneSize_;
             theme->leftPadding_ = pattern->GetAttr<Dimension>("search_text_field_padding_left", 0.0_vp);
             theme->rightPadding_ = pattern->GetAttr<Dimension>("search_text_field_padding_right", 0.0_vp);

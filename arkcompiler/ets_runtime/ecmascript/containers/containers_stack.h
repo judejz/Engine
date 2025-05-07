@@ -22,15 +22,15 @@
 namespace panda::ecmascript::containers {
 class ContainersStack : public base::BuiltinsBase {
 public:
-    static JSTaggedValue StackConstructor(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Iterator(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue IsEmpty(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Push(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Peek(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Pop(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Locate(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetLength(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue StackConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Iterator(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue IsEmpty(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Push(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Peek(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Pop(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Locate(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetLength(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::containers
-#endif  // ECMASCRIPT_CONTAINERS_CONTAINERS_STACK_H
+} // namespace panda::ecmascript::containers
+#endif // ECMASCRIPT_CONTAINERS_CONTAINERS_STACK_H

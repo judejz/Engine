@@ -18,16 +18,16 @@
 #include "base/i18n/localization.h"
 #include "base/subwindow/subwindow_manager.h"
 #include "base/utils/measure_util.h"
-#include "core/common/container.h"
-#include "core/common/container_scope.h"
 #include "bridge/cj_frontend/frontend/cj_frontend_loader.h"
 #include "bridge/cj_frontend/runtime/cj_runtime_delegate.h"
 #include "bridge/common/accessibility/accessibility_node_manager.h"
-#include "core/components/page/page_target.h"
+#include "core/common/container.h"
+#include "core/common/container_scope.h"
+#include "core/common/font_manager.h"
 #include "core/components/navigator/navigator_component.h"
+#include "core/components/page/page_target.h"
 #include "core/components_ng/pattern/overlay/overlay_manager.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "core/common/font_manager.h"
 
 using namespace OHOS::Ace::NG;
 using namespace OHOS::Ace;
@@ -63,11 +63,11 @@ void FrontendLoader::SetCJBinPath(const std::string& src)
 {
     FA_DEFAULT_APP_LIB_PATH = src;
 }
-}
+} // namespace Framework
 
 #if defined(PREVIEW)
-void CJFrontendAbstract::TransferJsResponseDataPreview(int32_t callbackId, int32_t code,
-    ResponseData responseData) const
+void CJFrontendAbstract::TransferJsResponseDataPreview(
+    int32_t callbackId, int32_t code, ResponseData responseData) const
 {}
 #endif
 
@@ -155,8 +155,7 @@ void CJFrontendAbstract::Destroy()
 
 bool CJFrontendAbstract::LoadAppLibrary()
 {
-    return Framework::CJRuntimeDelegate::GetInstance()->LoadCJLibrary(
-        FA_DEFAULT_APP_LIB_PATH.c_str());
+    return Framework::CJRuntimeDelegate::GetInstance()->LoadCJLibrary(FA_DEFAULT_APP_LIB_PATH.c_str());
 }
 
 void CJFrontendAbstract::AttachPipelineContext(const RefPtr<PipelineBase>& context)
@@ -200,8 +199,8 @@ void CJFrontendAbstract::Back(const std::string& uri, const std::string& params)
     pageRouterManager_->BackWithTarget({ uri }, params);
 }
 
-void CJFrontendAbstract::Replace(const std::string& url, const std::string& params,
-    CJPageRouterAbstract::RouterMode modeValue)
+void CJFrontendAbstract::Replace(
+    const std::string& url, const std::string& params, CJPageRouterAbstract::RouterMode modeValue)
 {
     pageRouterManager_->Replace({ url }, params, modeValue);
 }
@@ -263,9 +262,8 @@ void CJFrontendAbstract::ShowDialogInner(DialogProperties& dialogProperties,
     auto pipelineContext = pipelineContextHolder_.Get();
     LOGI("Dialog IsCurrentUseNewPipeline.");
     dialogProperties.onCancel = [callback, taskExecutor = taskExecutor_] {
-        taskExecutor->PostTask(
-            [callback]() { callback(CALLBACK_ERRORCODE_CANCEL, CALLBACK_DATACODE_ZERO); }, TaskExecutor::TaskType::JS,
-            "CJFroentendShowDialogInner");
+        taskExecutor->PostTask([callback]() { callback(CALLBACK_ERRORCODE_CANCEL, CALLBACK_DATACODE_ZERO); },
+            TaskExecutor::TaskType::JS, "CJFroentendShowDialogInner");
     };
     dialogProperties.onSuccess = std::move(callback);
     auto task = [dialogProperties](const RefPtr<NG::OverlayManager>& overlayManager) {
@@ -292,8 +290,8 @@ void CJFrontendAbstract::ShowDialogInner(DialogProperties& dialogProperties,
     MainWindowOverlay(std::move(task), "ArkUIShowDialogInner");
 }
 
-void CJFrontendAbstract::ShowActionMenu(const std::string& title, const std::vector<ButtonInfo>& button,
-    std::function<void(int32_t, int32_t)>&& callback)
+void CJFrontendAbstract::ShowActionMenu(
+    const std::string& title, const std::vector<ButtonInfo>& button, std::function<void(int32_t, int32_t)>&& callback)
 {
     DialogProperties dialogProperties = {
         .title = title,
@@ -341,17 +339,14 @@ void CJFrontendAbstract::ShowActionMenuInner(DialogProperties& dialogProperties,
         TaskExecutor::TaskType::UI, "CJFroentendShowActionMenuInner");
 }
 
-void CJFrontendAbstract::OpenCustomDialog(const PromptDialogAttr &dialogAttr,
-    std::function<void(int32_t)> &&callback)
+void CJFrontendAbstract::OpenCustomDialog(const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback)
 {
-    DialogProperties dialogProperties = {
-        .onWillDismiss = dialogAttr.customOnWillDismiss,
+    DialogProperties dialogProperties = { .onWillDismiss = dialogAttr.customOnWillDismiss,
         .isShowInSubWindow = dialogAttr.showInSubWindow,
         .isModal = dialogAttr.isModal,
         .isSysBlurStyle = false,
         .customBuilder = dialogAttr.customBuilder,
-        .maskRect = dialogAttr.maskRect
-    };
+        .maskRect = dialogAttr.maskRect };
 #if defined(PREVIEW)
     if (dialogProperties.isShowInSubWindow) {
         LOGW("[Engine Log] Unable to use the SubWindow in the Previewer. Perform this operation on the "
@@ -415,15 +410,10 @@ NativeOptionFontInfo CJFrontendAbstract::GetSystemFont(const std::string& fontNa
 {
     FontInfo fontInfo;
     if (!pipelineContextHolder_.Get()->GetSystemFont(fontName, fontInfo)) {
-        return NativeOptionFontInfo {
-            .hasValue = false,
-            .info = nullptr
-        };
+        return NativeOptionFontInfo { .hasValue = false, .info = nullptr };
     }
-    return NativeOptionFontInfo {
-        .hasValue = true,
-        .info = new NativeFontInfo {
-            .path = fontInfo.path.c_str(),
+    return NativeOptionFontInfo { .hasValue = true,
+        .info = new NativeFontInfo { .path = fontInfo.path.c_str(),
             .postScriptName = fontInfo.postScriptName.c_str(),
             .fullName = fontInfo.fullName.c_str(),
             .family = fontInfo.family.c_str(),
@@ -432,8 +422,6 @@ NativeOptionFontInfo CJFrontendAbstract::GetSystemFont(const std::string& fontNa
             .width = fontInfo.width,
             .italic = fontInfo.italic,
             .monoSpace = fontInfo.monoSpace,
-            .symbolic =  fontInfo.symbolic
-        }
-    };
+            .symbolic = fontInfo.symbolic } };
 }
 } // namespace OHOS::Ace

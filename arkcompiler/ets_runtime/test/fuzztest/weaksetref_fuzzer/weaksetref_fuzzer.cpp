@@ -19,106 +19,108 @@
 #include "ecmascript/global_env.h"
 #include "ecmascript/js_handle.h"
 #include "ecmascript/js_weak_container.h"
+#include "ecmascript/linked_hash_table.h"
 #include "ecmascript/napi/include/jsnapi.h"
 #include "ecmascript/napi/jsnapi_helper.h"
-#include "ecmascript/linked_hash_table.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 using namespace panda::ecmascript::base::utf_helper;
 
 namespace OHOS {
-void WeakSetRefGetSizeFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    {
-        JsiFastNativeScope scope(vm);
-        if (size <= 0) {
-            return;
-        }
-        JSThread *thread = vm->GetJSThread();
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
-        JSHandle<JSTaggedValue> constructor = env->GetBuiltinsWeakSetFunction();
-        auto obj = factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor);
-        JSHandle<JSWeakSet> weakSet = JSHandle<JSWeakSet>::Cast(obj);
-        JSHandle<LinkedHashSet> hashSet = LinkedHashSet::Create(thread);
-        weakSet->SetLinkedSet(thread, hashSet);
-        JSHandle<JSTaggedValue> weakSetTag = JSHandle<JSTaggedValue>::Cast(weakSet);
-        Local<WeakSetRef> set = JSNApiHelper::ToLocal<WeakSetRef>(weakSetTag);
-        JSHandle<JSTaggedValue> value(factory->NewFromASCII("value"));
-        JSWeakSet::Add(thread, weakSet, value);
-        set->GetSize(vm);
+void WeakSetRefGetSizeFuzzTest([[maybe_unused]] const uint8_t *data,
+                               size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (size <= 0) {
+      return;
     }
-    JSNApi::DestroyJSVM(vm);
-    return;
+    JSThread *thread = vm->GetJSThread();
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+    JSHandle<JSTaggedValue> constructor = env->GetBuiltinsWeakSetFunction();
+    auto obj = factory->NewJSObjectByConstructor(
+        JSHandle<JSFunction>(constructor), constructor);
+    JSHandle<JSWeakSet> weakSet = JSHandle<JSWeakSet>::Cast(obj);
+    JSHandle<LinkedHashSet> hashSet = LinkedHashSet::Create(thread);
+    weakSet->SetLinkedSet(thread, hashSet);
+    JSHandle<JSTaggedValue> weakSetTag = JSHandle<JSTaggedValue>::Cast(weakSet);
+    Local<WeakSetRef> set = JSNApiHelper::ToLocal<WeakSetRef>(weakSetTag);
+    JSHandle<JSTaggedValue> value(factory->NewFromASCII("value"));
+    JSWeakSet::Add(thread, weakSet, value);
+    set->GetSize(vm);
+  }
+  JSNApi::DestroyJSVM(vm);
+  return;
 }
 
-void WeakSetRefGetTotalElementsFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    {
-        JsiFastNativeScope scope(vm);
-        if (size <= 0) {
-            return;
-        }
-        JSThread *thread = vm->GetJSThread();
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
-        JSHandle<JSTaggedValue> constructor = env->GetBuiltinsWeakSetFunction();
-        auto obj = factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor);
-        JSHandle<JSWeakSet> weakSet = JSHandle<JSWeakSet>::Cast(obj);
-        JSHandle<LinkedHashSet> hashSet = LinkedHashSet::Create(thread);
-        weakSet->SetLinkedSet(thread, hashSet);
-        JSHandle<JSTaggedValue> weakSetTag = JSHandle<JSTaggedValue>::Cast(weakSet);
-        Local<WeakSetRef> set = JSNApiHelper::ToLocal<WeakSetRef>(weakSetTag);
-        JSHandle<JSTaggedValue> value(factory->NewFromASCII("value"));
-        JSWeakSet::Add(thread, weakSet, value);
-        set->GetTotalElements(vm);
+void WeakSetRefGetTotalElementsFuzzTest([[maybe_unused]] const uint8_t *data,
+                                        size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (size <= 0) {
+      return;
     }
-    JSNApi::DestroyJSVM(vm);
-    return;
+    JSThread *thread = vm->GetJSThread();
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+    JSHandle<JSTaggedValue> constructor = env->GetBuiltinsWeakSetFunction();
+    auto obj = factory->NewJSObjectByConstructor(
+        JSHandle<JSFunction>(constructor), constructor);
+    JSHandle<JSWeakSet> weakSet = JSHandle<JSWeakSet>::Cast(obj);
+    JSHandle<LinkedHashSet> hashSet = LinkedHashSet::Create(thread);
+    weakSet->SetLinkedSet(thread, hashSet);
+    JSHandle<JSTaggedValue> weakSetTag = JSHandle<JSTaggedValue>::Cast(weakSet);
+    Local<WeakSetRef> set = JSNApiHelper::ToLocal<WeakSetRef>(weakSetTag);
+    JSHandle<JSTaggedValue> value(factory->NewFromASCII("value"));
+    JSWeakSet::Add(thread, weakSet, value);
+    set->GetTotalElements(vm);
+  }
+  JSNApi::DestroyJSVM(vm);
+  return;
 }
 
-void WeakSetRefGetValueFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    {
-        JsiFastNativeScope scope(vm);
-        if (size <= 0) {
-            return;
-        }
-        JSThread *thread = vm->GetJSThread();
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
-        JSHandle<JSTaggedValue> constructor = env->GetBuiltinsWeakSetFunction();
-        auto obj = factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor);
-        JSHandle<JSWeakSet> weakSet = JSHandle<JSWeakSet>::Cast(obj);
-        JSHandle<LinkedHashSet> hashSet = LinkedHashSet::Create(thread);
-        weakSet->SetLinkedSet(thread, hashSet);
-        JSHandle<JSTaggedValue> weakSetTag = JSHandle<JSTaggedValue>::Cast(weakSet);
-        Local<WeakSetRef> set = JSNApiHelper::ToLocal<WeakSetRef>(weakSetTag);
-        JSHandle<JSTaggedValue> value(factory->NewFromASCII("value"));
-        JSWeakSet::Add(thread, weakSet, value);
-        set->GetValue(vm, 0);
+void WeakSetRefGetValueFuzzTest([[maybe_unused]] const uint8_t *data,
+                                size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (size <= 0) {
+      return;
     }
-    JSNApi::DestroyJSVM(vm);
-    return;
+    JSThread *thread = vm->GetJSThread();
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+    JSHandle<JSTaggedValue> constructor = env->GetBuiltinsWeakSetFunction();
+    auto obj = factory->NewJSObjectByConstructor(
+        JSHandle<JSFunction>(constructor), constructor);
+    JSHandle<JSWeakSet> weakSet = JSHandle<JSWeakSet>::Cast(obj);
+    JSHandle<LinkedHashSet> hashSet = LinkedHashSet::Create(thread);
+    weakSet->SetLinkedSet(thread, hashSet);
+    JSHandle<JSTaggedValue> weakSetTag = JSHandle<JSTaggedValue>::Cast(weakSet);
+    Local<WeakSetRef> set = JSNApiHelper::ToLocal<WeakSetRef>(weakSetTag);
+    JSHandle<JSTaggedValue> value(factory->NewFromASCII("value"));
+    JSWeakSet::Add(thread, weakSet, value);
+    set->GetValue(vm, 0);
+  }
+  JSNApi::DestroyJSVM(vm);
+  return;
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::WeakSetRefGetSizeFuzzTest(data, size);
-    OHOS::WeakSetRefGetTotalElementsFuzzTest(data, size);
-    OHOS::WeakSetRefGetValueFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::WeakSetRefGetSizeFuzzTest(data, size);
+  OHOS::WeakSetRefGetTotalElementsFuzzTest(data, size);
+  OHOS::WeakSetRefGetValueFuzzTest(data, size);
+  return 0;
 }

@@ -29,11 +29,11 @@ public:
 };
 
 /**
-* @tc.name: disassembler_line_number_test_001
-* @tc.desc: Check abc file line number function.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_line_number_test_001
+ * @tc.desc: Check abc file line number function.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisasmTest, disassembler_line_number_test_001, TestSize.Level1)
 {
     const std::string file_name = GRAPH_TEST_ABC_DIR "line-number1.abc";
@@ -50,11 +50,11 @@ HWTEST_F(DisasmTest, disassembler_line_number_test_001, TestSize.Level1)
 }
 
 /**
-* @tc.name: disassembler_line_number_test_002
-* @tc.desc: Check abc file line number function.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_line_number_test_002
+ * @tc.desc: Check abc file line number function.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisasmTest, disassembler_line_number_test_002, TestSize.Level1)
 {
     const std::string file_name = GRAPH_TEST_ABC_DIR "line-number2.abc";
@@ -62,8 +62,7 @@ HWTEST_F(DisasmTest, disassembler_line_number_test_002, TestSize.Level1)
     disasm.Disassemble(file_name, false, false);
     disasm.CollectInfo();
     // The known line number in the abc file
-    std::vector<size_t> expectedLineNumber = {-1, 25, 26, 27, -1, 29, -1, 17,
-                                              18, 19, -1, 21, -1, 15, -1};
+    std::vector<size_t> expectedLineNumber = {-1, 25, 26, 27, -1, 29, -1, 17, 18, 19, -1, 21, -1, 15, -1};
     std::vector<size_t> lineNumber = disasm.GetLineNumber();
     ASSERT_EQ(expectedLineNumber.size(), lineNumber.size());
     for (size_t i = 0; i < lineNumber.size(); ++i) {
@@ -72,11 +71,11 @@ HWTEST_F(DisasmTest, disassembler_line_number_test_002, TestSize.Level1)
 }
 
 /**
-* @tc.name: disassembler_line_number_test_003
-* @tc.desc: Check abc file line number function.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_line_number_test_003
+ * @tc.desc: Check abc file line number function.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisasmTest, disassembler_line_number_test_003, TestSize.Level1)
 {
     const std::string file_name = GRAPH_TEST_ABC_DIR "line-number3.abc";
@@ -93,11 +92,11 @@ HWTEST_F(DisasmTest, disassembler_line_number_test_003, TestSize.Level1)
 }
 
 /**
-* @tc.name: disassembler_line_number_test_004
-* @tc.desc: Check abc file line number function.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_line_number_test_004
+ * @tc.desc: Check abc file line number function.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisasmTest, disassembler_line_number_test_004, TestSize.Level1)
 {
     const std::string file_name = GRAPH_TEST_ABC_DIR "line-number4.abc";
@@ -114,11 +113,11 @@ HWTEST_F(DisasmTest, disassembler_line_number_test_004, TestSize.Level1)
 }
 
 /**
-* @tc.name: disassembler_line_number_test_005
-* @tc.desc: Check abc file line number function.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_line_number_test_005
+ * @tc.desc: Check abc file line number function.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisasmTest, disassembler_line_number_test_005, TestSize.Level1)
 {
     const std::string file_name = GRAPH_TEST_ABC_DIR "line-number5.abc";
@@ -134,4 +133,4 @@ HWTEST_F(DisasmTest, disassembler_line_number_test_005, TestSize.Level1)
     }
 }
 
-}
+}  // namespace panda::disasm

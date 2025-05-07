@@ -22,9 +22,9 @@ namespace OHOS {
 namespace MMI {
 class VirtualKeyboardConsumerCtrl : public VirtualDevice {
 public:
-    VirtualKeyboardConsumerCtrl();
-    DISALLOW_COPY_AND_MOVE(VirtualKeyboardConsumerCtrl);
-    ~VirtualKeyboardConsumerCtrl() = default;
+  VirtualKeyboardConsumerCtrl();
+  DISALLOW_COPY_AND_MOVE(VirtualKeyboardConsumerCtrl);
+  ~VirtualKeyboardConsumerCtrl() = default;
 };
 } // namespace MMI
 } // namespace OHOS

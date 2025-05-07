@@ -16,11 +16,11 @@
 #ifndef FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DISPATCHER_IMPL_H
 #define FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DISPATCHER_IMPL_H
 
+#include "event_handler.h"
 #include "form_renderer_dispatcher_stub.h"
+#include "ui_content.h"
 
 #include "base/utils/macros.h"
-#include "ui_content.h"
-#include "event_handler.h"
 
 namespace OHOS {
 namespace AppExecFwk {
@@ -35,16 +35,14 @@ class FormRenderer;
 class ACE_EXPORT FormRendererDispatcherImpl : public FormRendererDispatcherStub {
 public:
     FormRendererDispatcherImpl(const std::shared_ptr<UIContent> uiContent,
-        const std::shared_ptr<FormRenderer> formRenderer,
-        std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler);
+        const std::shared_ptr<FormRenderer> formRenderer, std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler);
     ~FormRendererDispatcherImpl() override = default;
     /**
      * @brief Dispatcher pointer event.
      * @param pointerEvent The pointer event info.
      */
     void DispatchPointerEvent(
-        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent,
-        SerializedGesture& serializedGesture) override;
+        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture) override;
     /**
      * @brief Set AllowUpdate.
      * @param allowUpdate The allowUpdate.
@@ -57,8 +55,9 @@ public:
     void OnAccessibilityChildTreeRegister(uint32_t windowId, int32_t treeId, int64_t accessibilityId) override;
     void OnAccessibilityChildTreeDeregister() override;
     void OnAccessibilityDumpChildInfo(const std::vector<std::string>& params, std::vector<std::string>& info) override;
-    void OnAccessibilityTransferHoverEvent(float pointX, float pointY, int32_t sourceType,
-        int32_t eventType, int64_t timeMs) override;
+    void OnAccessibilityTransferHoverEvent(
+        float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs) override;
+
 private:
     std::weak_ptr<UIContent> uiContent_;
     std::weak_ptr<FormRenderer> formRenderer_;
@@ -67,4 +66,4 @@ private:
 };
 } // namespace Ace
 } // namespace OHOS
-#endif  // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DISPATCHER_IMPL_H
+#endif // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DISPATCHER_IMPL_H

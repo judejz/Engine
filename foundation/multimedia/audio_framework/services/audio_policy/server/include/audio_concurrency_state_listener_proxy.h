@@ -22,25 +22,28 @@
 
 namespace OHOS {
 namespace AudioStandard {
-class AudioConcurrencyStateListenerProxy : public IRemoteProxy<IStandardConcurrencyStateListener> {
+class AudioConcurrencyStateListenerProxy
+    : public IRemoteProxy<IStandardConcurrencyStateListener> {
 public:
-    explicit AudioConcurrencyStateListenerProxy(const sptr<IRemoteObject> &impl);
-    virtual ~AudioConcurrencyStateListenerProxy();
-    DISALLOW_COPY_AND_MOVE(AudioConcurrencyStateListenerProxy);
-    void OnConcedeStream() override;
+  explicit AudioConcurrencyStateListenerProxy(const sptr<IRemoteObject> &impl);
+  virtual ~AudioConcurrencyStateListenerProxy();
+  DISALLOW_COPY_AND_MOVE(AudioConcurrencyStateListenerProxy);
+  void OnConcedeStream() override;
 
 private:
-    static inline BrokerDelegator<AudioConcurrencyStateListenerProxy> delegator_;
+  static inline BrokerDelegator<AudioConcurrencyStateListenerProxy> delegator_;
 };
 
 class AudioConcurrencyListenerCallback : public AudioConcurrencyCallback {
 public:
-    AudioConcurrencyListenerCallback(const sptr<IStandardConcurrencyStateListener> &listener);
-    virtual ~AudioConcurrencyListenerCallback();
-    DISALLOW_COPY_AND_MOVE(AudioConcurrencyListenerCallback);
-    void OnConcedeStream() override;
+  AudioConcurrencyListenerCallback(
+      const sptr<IStandardConcurrencyStateListener> &listener);
+  virtual ~AudioConcurrencyListenerCallback();
+  DISALLOW_COPY_AND_MOVE(AudioConcurrencyListenerCallback);
+  void OnConcedeStream() override;
+
 private:
-    sptr<IStandardConcurrencyStateListener> listener_ = nullptr;
+  sptr<IStandardConcurrencyStateListener> listener_ = nullptr;
 };
 } // namespace AudioStandard
 } // namespace OHOS

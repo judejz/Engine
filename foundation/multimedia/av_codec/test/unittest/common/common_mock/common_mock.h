@@ -16,13 +16,13 @@
 #ifndef COMMON_MOCK_H
 #define COMMON_MOCK_H
 
-#include <string>
 #include "buffer/avbuffer.h"
 #include "buffer/avsharedmemory.h"
 #include "buffer/avsharedmemorybase.h"
 #include "native_avcodec_base.h"
 #include "nocopyable.h"
 #include "surface.h"
+#include <string>
 
 using AVBuffer = OHOS::Media::AVBuffer;
 using Status = OHOS::Media::Status;
@@ -33,34 +33,35 @@ namespace OHOS {
 namespace MediaAVCodec {
 class SurfaceMock : public NoCopyable {
 public:
-    virtual ~SurfaceMock() = default;
+  virtual ~SurfaceMock() = default;
 };
 
 class AVMemoryMock : public NoCopyable {
 public:
-    virtual ~AVMemoryMock() = default;
-    virtual uint8_t *GetAddr() const = 0;
-    virtual int32_t GetSize() const = 0;
-    virtual uint32_t GetFlags() const = 0;
-    virtual int32_t Destory() = 0;
+  virtual ~AVMemoryMock() = default;
+  virtual uint8_t *GetAddr() const = 0;
+  virtual int32_t GetSize() const = 0;
+  virtual uint32_t GetFlags() const = 0;
+  virtual int32_t Destory() = 0;
 };
 
 class __attribute__((visibility("default"))) SurfaceMockFactory {
 public:
-    static std::shared_ptr<SurfaceMock> CreateSurface();
-    static std::shared_ptr<SurfaceMock> CreateSurface(sptr<Surface> &surface);
+  static std::shared_ptr<SurfaceMock> CreateSurface();
+  static std::shared_ptr<SurfaceMock> CreateSurface(sptr<Surface> &surface);
 
 private:
-    SurfaceMockFactory() = delete;
-    ~SurfaceMockFactory() = delete;
+  SurfaceMockFactory() = delete;
+  ~SurfaceMockFactory() = delete;
 };
 
 class __attribute__((visibility("default"))) AVMemoryMockFactory {
 public:
-    static std::shared_ptr<AVMemoryMock> CreateAVMemoryMock(int32_t size);
+  static std::shared_ptr<AVMemoryMock> CreateAVMemoryMock(int32_t size);
+
 private:
-    AVMemoryMockFactory() = delete;
-    ~AVMemoryMockFactory() = delete;
+  AVMemoryMockFactory() = delete;
+  ~AVMemoryMockFactory() = delete;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

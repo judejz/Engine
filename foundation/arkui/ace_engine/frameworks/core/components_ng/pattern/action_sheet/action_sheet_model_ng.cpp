@@ -16,9 +16,8 @@
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
 #endif
 #include "base/subwindow/subwindow_manager.h"
-#include "core/components_ng/pattern/action_sheet/action_sheet_model_ng.h"
-
 #include "core/components_ng/event/click_event.h"
+#include "core/components_ng/pattern/action_sheet/action_sheet_model_ng.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
@@ -65,8 +64,8 @@ void ActionSheetModelNG::SetCancel(std::function<void()>&& eventFunc, DialogProp
     arg.onCancel = eventFunc;
 }
 
-void ActionSheetModelNG::SetOnWillDismiss(std::function<void(const int32_t& info)>&& onWillDismissFunc,
-    DialogProperties& arg)
+void ActionSheetModelNG::SetOnWillDismiss(
+    std::function<void(const int32_t& info)>&& onWillDismissFunc, DialogProperties& arg)
 {
     arg.onWillDismiss = std::move(onWillDismissFunc);
 }

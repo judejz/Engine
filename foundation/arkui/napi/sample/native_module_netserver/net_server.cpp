@@ -15,9 +15,9 @@
 
 #include "net_server.h"
 
-#include "utils/log.h"
-
 #include <cstdlib>
+
+#include "utils/log.h"
 
 using namespace std;
 

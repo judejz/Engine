@@ -990,8 +990,9 @@ void DrawingDecorationPainter::PaintColorBlend(const RSRoundRect& rRect, RSCanva
             RSBrush brush;
             brush.SetAntiAlias(true);
             RSFilter filter;
-            filter.SetColorFilter(RSRecordingColorFilter::CreateBlendModeColorFilter(RSColor::ColorQuadSetARGB(
-                colorBlend.GetAlpha(), colorBlend.GetRed(), colorBlend.GetGreen(), colorBlend.GetBlue()),
+            filter.SetColorFilter(RSRecordingColorFilter::CreateBlendModeColorFilter(
+                RSColor::ColorQuadSetARGB(
+                    colorBlend.GetAlpha(), colorBlend.GetRed(), colorBlend.GetGreen(), colorBlend.GetBlue()),
                 RSBlendMode::PLUS));
             brush.SetFilter(filter);
             RSSaveLayerOps slr(nullptr, &brush, RSSaveLayerOps::Flags::INIT_WITH_PREVIOUS);

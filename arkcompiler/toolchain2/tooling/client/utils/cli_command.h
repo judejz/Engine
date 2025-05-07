@@ -25,66 +25,59 @@
 #include "tooling/client/domain/heapprofiler_client.h"
 #include "tooling/client/domain/profiler_client.h"
 #include "tooling/client/manager/domain_manager.h"
-#include "tooling/client/utils/utils.h"
 #include "tooling/client/session/session.h"
+#include "tooling/client/utils/utils.h"
 
 namespace OHOS::ArkCompiler::Toolchain {
 using StrPair = std::pair<std::string, std::string>;
 using VecStr = std::vector<std::string>;
 
-enum class ErrCode : uint8_t {
-    ERR_OK   = 0,
-    ERR_FAIL = 1
-};
+enum class ErrCode : uint8_t { ERR_OK = 0, ERR_FAIL = 1 };
 
 class CliCommand {
 public:
-    CliCommand(std::vector<std::string> cliCmdStr, uint32_t sessionId)
-        : cmd_(cliCmdStr[0]), sessionId_(sessionId)
-    {
-        for (size_t i = 1u; i < cliCmdStr.size(); i++) {
-            argList_.push_back(cliCmdStr[i]);
-        }
+  CliCommand(std::vector<std::string> cliCmdStr, uint32_t sessionId)
+      : cmd_(cliCmdStr[0]), sessionId_(sessionId) {
+    for (size_t i = 1u; i < cliCmdStr.size(); i++) {
+      argList_.push_back(cliCmdStr[i]);
     }
+  }
 
-    ~CliCommand() = default;
+  ~CliCommand() = default;
 
-    ErrCode OnCommand();
-    ErrCode ExecCommand();
-    void CreateCommandMap();
-    void CreateOtherCommandMap();
-    ErrCode HeapProfilerCommand(const std::string &cmd);
-    ErrCode DebuggerCommand(const std::string &cmd);
-    ErrCode CpuProfileCommand(const std::string &cmd);
-    ErrCode RuntimeCommand(const std::string &cmd);
-    ErrCode BreakCommand(const std::string &cmd);
-    ErrCode DeleteCommand(const std::string &cmd);
-    ErrCode StepCommand(const std::string &cmd);
-    ErrCode ShowstackCommand(const std::string &cmd);
-    ErrCode DisplayCommand(const std::string &cmd);
-    ErrCode InfosourceCommand(const std::string &cmd);
-    ErrCode ListCommand(const std::string &cmd);
-    ErrCode PrintCommand(const std::string &cmd);
-    ErrCode WatchCommand(const std::string &cmd);
-    ErrCode SessionAddCommand(const std::string &cmd);
-    ErrCode SessionDelCommand(const std::string &cmd);
-    ErrCode SessionListCommand(const std::string &cmd);
-    ErrCode SessionSwitchCommand(const std::string &cmd);
-    ErrCode TestCommand(const std::string &cmd);
-    ErrCode ExecHelpCommand();
-    void OutputCommand(const std::string &cmd, bool flag);
+  ErrCode OnCommand();
+  ErrCode ExecCommand();
+  void CreateCommandMap();
+  void CreateOtherCommandMap();
+  ErrCode HeapProfilerCommand(const std::string &cmd);
+  ErrCode DebuggerCommand(const std::string &cmd);
+  ErrCode CpuProfileCommand(const std::string &cmd);
+  ErrCode RuntimeCommand(const std::string &cmd);
+  ErrCode BreakCommand(const std::string &cmd);
+  ErrCode DeleteCommand(const std::string &cmd);
+  ErrCode StepCommand(const std::string &cmd);
+  ErrCode ShowstackCommand(const std::string &cmd);
+  ErrCode DisplayCommand(const std::string &cmd);
+  ErrCode InfosourceCommand(const std::string &cmd);
+  ErrCode ListCommand(const std::string &cmd);
+  ErrCode PrintCommand(const std::string &cmd);
+  ErrCode WatchCommand(const std::string &cmd);
+  ErrCode SessionAddCommand(const std::string &cmd);
+  ErrCode SessionDelCommand(const std::string &cmd);
+  ErrCode SessionListCommand(const std::string &cmd);
+  ErrCode SessionSwitchCommand(const std::string &cmd);
+  ErrCode TestCommand(const std::string &cmd);
+  ErrCode ExecHelpCommand();
+  void OutputCommand(const std::string &cmd, bool flag);
 
-    VecStr GetArgList()
-    {
-        return argList_;
-    }
+  VecStr GetArgList() { return argList_; }
 
 private:
-    std::string cmd_ ;
-    VecStr argList_ {};
-    std::map<StrPair, std::function<ErrCode()>> commandMap_;
-    std::string resultReceiver_ = "";
-    uint32_t sessionId_;
+  std::string cmd_;
+  VecStr argList_{};
+  std::map<StrPair, std::function<ErrCode()>> commandMap_;
+  std::string resultReceiver_ = "";
+  uint32_t sessionId_;
 };
 } // namespace OHOS::ArkCompiler::Toolchain
 

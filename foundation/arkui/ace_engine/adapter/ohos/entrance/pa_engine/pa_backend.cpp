@@ -15,9 +15,9 @@
 
 #include "adapter/ohos/entrance/pa_engine/pa_backend.h"
 
+#include "ability.h"
 #include "napi_remote_object.h"
 
-#include "ability.h"
 #include "adapter/ohos/entrance/pa_engine/engine/common/js_backend_engine_loader.h"
 #include "base/log/dump_log.h"
 #include "base/log/event_report.h"
@@ -69,7 +69,8 @@ void PaBackend::UpdateState(Backend::State state)
                         auto jsBackendEngine = weakEngine.Upgrade();
                         CHECK_NULL_VOID(jsBackendEngine);
                         jsBackendEngine->DestroyApplication("pa");
-                    }, "ArkUIPaBackendDestroyApplication");
+                    },
+                    "ArkUIPaBackendDestroyApplication");
             }
             break;
         default:
@@ -85,7 +86,8 @@ void PaBackend::OnCommand(const OHOS::AAFwk::Want& want, int startId)
             auto jsBackendEngine = weakEngine.Upgrade();
             CHECK_NULL_VOID(jsBackendEngine);
             jsBackendEngine->OnCommand(want, startId);
-        }, "ArkUIPaBackendOnCommand");
+        },
+        "ArkUIPaBackendOnCommand");
 }
 
 void PaBackend::SetAssetManager(const RefPtr<AssetManager>& assetManager)
@@ -107,7 +109,8 @@ int32_t PaBackend::Insert(const Uri& uri, const OHOS::NativeRdb::ValuesBucket& v
             if (jsBackendEngine != nullptr) {
                 ret = jsBackendEngine->Insert(uri, value, callingInfo);
             }
-        }, "ArkUIPaBackendInsert");
+        },
+        "ArkUIPaBackendInsert");
     return ret;
 }
 
@@ -124,7 +127,8 @@ std::shared_ptr<AppExecFwk::PacMap> PaBackend::Call(
             if (jsBackendEngine != nullptr) {
                 ret = jsBackendEngine->Call(method, arg, pacMap, callingInfo);
             }
-        }, "ArkUIPaBackendCall");
+        },
+        "ArkUIPaBackendCall");
     return ret;
 }
 
@@ -141,7 +145,8 @@ std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> PaBackend::Query(
             if (jsBackendEngine != nullptr) {
                 ret = jsBackendEngine->Query(uri, columns, predicates, callingInfo);
             }
-        }, "ArkUIPaBackendQuery");
+        },
+        "ArkUIPaBackendQuery");
     return ret;
 }
 
@@ -158,7 +163,8 @@ int32_t PaBackend::Update(const Uri& uri, const OHOS::NativeRdb::ValuesBucket& v
             if (jsBackendEngine != nullptr) {
                 ret = jsBackendEngine->Update(uri, value, predicates, callingInfo);
             }
-        }, "ArkUIPaBackendUpdate");
+        },
+        "ArkUIPaBackendUpdate");
     return ret;
 }
 
@@ -174,7 +180,8 @@ int32_t PaBackend::Delete(const Uri& uri, const OHOS::NativeRdb::DataAbilityPred
             if (jsBackendEngine != nullptr) {
                 ret = jsBackendEngine->Delete(uri, predicates, callingInfo);
             }
-        }, "ArkUIPaBackendDelete");
+        },
+        "ArkUIPaBackendDelete");
     return ret;
 }
 
@@ -190,7 +197,8 @@ int32_t PaBackend::BatchInsert(const Uri& uri, const std::vector<OHOS::NativeRdb
             if (jsBackendEngine != nullptr) {
                 ret = jsBackendEngine->BatchInsert(uri, values, callingInfo);
             }
-        }, "ArkUIPaBackendBatchInsert");
+        },
+        "ArkUIPaBackendBatchInsert");
     return ret;
 }
 
@@ -206,7 +214,8 @@ std::string PaBackend::GetType(const Uri& uri)
             if (jsBackendEngine != nullptr) {
                 ret = jsBackendEngine->GetType(uri, callingInfo);
             }
-        }, "ArkUIPaBackendGetType");
+        },
+        "ArkUIPaBackendGetType");
     return ret;
 }
 
@@ -222,7 +231,8 @@ std::vector<std::string> PaBackend::GetFileTypes(const Uri& uri, const std::stri
             if (jsBackendEngine != nullptr) {
                 ret = jsBackendEngine->GetFileTypes(uri, mimeTypeFilter, callingInfo);
             }
-        }, "ArkUIPaBackendGetFileTypes");
+        },
+        "ArkUIPaBackendGetFileTypes");
     return ret;
 }
 
@@ -238,7 +248,8 @@ int32_t PaBackend::OpenFile(const Uri& uri, const std::string& mode)
             if (jsBackendEngine != nullptr) {
                 ret = jsBackendEngine->OpenFile(uri, mode, callingInfo);
             }
-        }, "ArkUIPaBackendOpenFile");
+        },
+        "ArkUIPaBackendOpenFile");
     return ret;
 }
 
@@ -254,7 +265,8 @@ int32_t PaBackend::OpenRawFile(const Uri& uri, const std::string& mode)
             if (jsBackendEngine != nullptr) {
                 ret = jsBackendEngine->OpenRawFile(uri, mode, callingInfo);
             }
-        }, "ArkUIPaBackendOpenRawFile");
+        },
+        "ArkUIPaBackendOpenRawFile");
     return ret;
 }
 
@@ -270,7 +282,8 @@ Uri PaBackend::NormalizeUri(const Uri& uri)
             if (jsBackendEngine != nullptr) {
                 ret = jsBackendEngine->NormalizeUri(uri, callingInfo);
             }
-        }, "ArkUIPaBackendNormalizeUri");
+        },
+        "ArkUIPaBackendNormalizeUri");
     return ret;
 }
 
@@ -286,7 +299,8 @@ Uri PaBackend::DenormalizeUri(const Uri& uri)
             if (jsBackendEngine != nullptr) {
                 ret = jsBackendEngine->DenormalizeUri(uri, callingInfo);
             }
-        }, "ArkUIPaBackendDenormalizeUri");
+        },
+        "ArkUIPaBackendDenormalizeUri");
     return ret;
 }
 
@@ -326,14 +340,16 @@ void PaBackend::LoadPa(const std::string& url, const OHOS::AAFwk::Want& want)
                 auto jsBackendEngine = weak.Upgrade();
                 CHECK_NULL_VOID(jsBackendEngine);
                 jsBackendEngine->LoadJs(url, want);
-            }, "ArkUIPaBackendFormLoadPa");
+            },
+            "ArkUIPaBackendFormLoadPa");
     } else {
         jsBackendEngine_->PostTask(
             [weak = WeakPtr<JsBackendEngine>(jsBackendEngine_), url, want] {
                 auto jsBackendEngine = weak.Upgrade();
                 CHECK_NULL_VOID(jsBackendEngine);
                 jsBackendEngine->LoadJs(url, want);
-            }, "ArkUIPaBackendLoadPa");
+            },
+            "ArkUIPaBackendLoadPa");
     }
 }
 
@@ -353,7 +369,8 @@ void PaBackend::OnCreate(const OHOS::AAFwk::Want& want)
             auto jsBackendEngine = weakEngine.Upgrade();
             CHECK_NULL_VOID(jsBackendEngine);
             jsBackendEngine->OnCreate(want);
-        }, "ArkUIPaBackendOnCreate");
+        },
+        "ArkUIPaBackendOnCreate");
 }
 
 void PaBackend::OnDelete(const int64_t formId)
@@ -364,7 +381,8 @@ void PaBackend::OnDelete(const int64_t formId)
             auto jsBackendEngine = weakEngine.Upgrade();
             CHECK_NULL_VOID(jsBackendEngine);
             jsBackendEngine->OnDelete(formId);
-        }, "ArkUIPaBackendOnDelete");
+        },
+        "ArkUIPaBackendOnDelete");
 }
 
 void PaBackend::OnTriggerEvent(const int64_t formId, const std::string& message)
@@ -375,7 +393,8 @@ void PaBackend::OnTriggerEvent(const int64_t formId, const std::string& message)
             auto jsBackendEngine = weakEngine.Upgrade();
             CHECK_NULL_VOID(jsBackendEngine);
             jsBackendEngine->OnTriggerEvent(formId, message);
-        }, "ArkUIPaBackendOnTriggerEvent");
+        },
+        "ArkUIPaBackendOnTriggerEvent");
 }
 
 void PaBackend::OnUpdate(const int64_t formId)
@@ -386,7 +405,8 @@ void PaBackend::OnUpdate(const int64_t formId)
             auto jsBackendEngine = weakEngine.Upgrade();
             CHECK_NULL_VOID(jsBackendEngine);
             jsBackendEngine->OnUpdate(formId);
-        }, "ArkUIPaBackendOnUpdate");
+        },
+        "ArkUIPaBackendOnUpdate");
 }
 
 void PaBackend::OnCastTemptoNormal(const int64_t formId)
@@ -397,7 +417,8 @@ void PaBackend::OnCastTemptoNormal(const int64_t formId)
             auto jsBackendEngine = weakEngine.Upgrade();
             CHECK_NULL_VOID(jsBackendEngine);
             jsBackendEngine->OnCastTemptoNormal(formId);
-        }, "ArkUIPaBackendOnCastTempToNormal");
+        },
+        "ArkUIPaBackendOnCastTempToNormal");
 }
 
 void PaBackend::OnVisibilityChanged(const std::map<int64_t, int32_t>& formEventsMap)
@@ -408,7 +429,8 @@ void PaBackend::OnVisibilityChanged(const std::map<int64_t, int32_t>& formEvents
             auto jsBackendEngine = weakEngine.Upgrade();
             CHECK_NULL_VOID(jsBackendEngine);
             jsBackendEngine->OnVisibilityChanged(formEventsMap);
-        }, "ArkUIPaBackendOnVisibilityChanged");
+        },
+        "ArkUIPaBackendOnVisibilityChanged");
 }
 
 int32_t PaBackend::OnAcquireFormState(const OHOS::AAFwk::Want& want)
@@ -421,7 +443,8 @@ int32_t PaBackend::OnAcquireFormState(const OHOS::AAFwk::Want& want)
             if (jsBackendEngine != nullptr) {
                 ret = jsBackendEngine->OnAcquireFormState(want);
             }
-        }, "ArkUIPaBackendOnAcquireFormState");
+        },
+        "ArkUIPaBackendOnAcquireFormState");
     return ret;
 }
 
@@ -435,7 +458,8 @@ sptr<IRemoteObject> PaBackend::OnConnect(const OHOS::AAFwk::Want& want)
             if (jsBackendEngine != nullptr) {
                 ret = jsBackendEngine->OnConnectService(want);
             }
-        }, "ArkUIPaBackendConnectService");
+        },
+        "ArkUIPaBackendConnectService");
     return ret;
 }
 
@@ -447,7 +471,8 @@ void PaBackend::OnDisConnect(const OHOS::AAFwk::Want& want)
             auto jsBackendEngine = weakEngine.Upgrade();
             CHECK_NULL_VOID(jsBackendEngine);
             jsBackendEngine->OnDisconnectService(want);
-        }, "ArkUIPaBackendDisconnectService");
+        },
+        "ArkUIPaBackendDisconnectService");
 }
 
 bool PaBackend::OnShare(int64_t formId, OHOS::AAFwk::WantParams& wantParams)
@@ -460,7 +485,8 @@ bool PaBackend::OnShare(int64_t formId, OHOS::AAFwk::WantParams& wantParams)
             if (jsBackendEngine != nullptr) {
                 result = jsBackendEngine->OnShare(formId, wantParams);
             }
-        }, "ArkUIPaBackendOnShare");
+        },
+        "ArkUIPaBackendOnShare");
     return result;
 }
 } // namespace OHOS::Ace

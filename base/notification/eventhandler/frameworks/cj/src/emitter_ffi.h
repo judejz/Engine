@@ -16,32 +16,37 @@
 #ifndef COMMON_EVENT_MANAGER_FFI_H
 #define COMMON_EVENT_MANAGER_FFI_H
 
-#include "ffi_remote_data.h"
 #include "cj_common_ffi.h"
 #include "emitter_common.h"
+#include "ffi_remote_data.h"
 
 using CEventData = OHOS::EventsEmitter::CEventData;
 
 extern "C" {
-    struct CEventCallback {
-        char* name;
-        void (*callbackRef)(const CEventData data);
-    };
+struct CEventCallback {
+  char *name;
+  void (*callbackRef)(const CEventData data);
+};
 
-    // CommonEventManager ffi apis
-    FFI_EXPORT int32_t CJ_OnWithId(uint32_t eventId, CEventCallback callbackInfo);
-    FFI_EXPORT int32_t CJ_OnWithStringId(char* eventId, CEventCallback callbackInfo);
-    FFI_EXPORT int32_t CJ_OnceWithId(uint32_t eventId, CEventCallback callbackInfo);
-    FFI_EXPORT int32_t CJ_OnceWithStringId(char* eventId, CEventCallback callbackInfo);
-    FFI_EXPORT void CJ_OffWithId(uint32_t eventId);
-    FFI_EXPORT void CJ_OffWithString(char* eventId);
-    FFI_EXPORT int32_t CJ_OffWithIdCallback(uint32_t eventId, CEventCallback callbackInfo);
-    FFI_EXPORT int32_t CJ_OffWithStringCallback(char* eventId, CEventCallback callbackInfo);
-    FFI_EXPORT void CJ_EmitWithId(uint32_t eventId, uint32_t priority, CEventData data);
-    FFI_EXPORT void CJ_EmitWithString(char* eventId, uint32_t priority, CEventData data);
-    FFI_EXPORT uint32_t CJ_GetListenerCountById(uint32_t eventId);
-    FFI_EXPORT uint32_t CJ_GetListenerCountByString(char* eventId);
+// CommonEventManager ffi apis
+FFI_EXPORT int32_t CJ_OnWithId(uint32_t eventId, CEventCallback callbackInfo);
+FFI_EXPORT int32_t CJ_OnWithStringId(char *eventId,
+                                     CEventCallback callbackInfo);
+FFI_EXPORT int32_t CJ_OnceWithId(uint32_t eventId, CEventCallback callbackInfo);
+FFI_EXPORT int32_t CJ_OnceWithStringId(char *eventId,
+                                       CEventCallback callbackInfo);
+FFI_EXPORT void CJ_OffWithId(uint32_t eventId);
+FFI_EXPORT void CJ_OffWithString(char *eventId);
+FFI_EXPORT int32_t CJ_OffWithIdCallback(uint32_t eventId,
+                                        CEventCallback callbackInfo);
+FFI_EXPORT int32_t CJ_OffWithStringCallback(char *eventId,
+                                            CEventCallback callbackInfo);
+FFI_EXPORT void CJ_EmitWithId(uint32_t eventId, uint32_t priority,
+                              CEventData data);
+FFI_EXPORT void CJ_EmitWithString(char *eventId, uint32_t priority,
+                                  CEventData data);
+FFI_EXPORT uint32_t CJ_GetListenerCountById(uint32_t eventId);
+FFI_EXPORT uint32_t CJ_GetListenerCountByString(char *eventId);
 }
-
 
 #endif

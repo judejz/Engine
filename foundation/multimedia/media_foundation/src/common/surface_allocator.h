@@ -18,32 +18,35 @@
 
 #if !defined(OHOS_LITE) && defined(VIDEO_SUPPORT)
 
+#include "meta/video_types.h"
 #include "plugin/plugin_memory.h"
 #include "refbase.h"
 #include "surface/surface.h"
-#include "meta/video_types.h"
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
 class SurfaceAllocator : public Allocator {
 public:
-    explicit SurfaceAllocator(sptr<Surface> surface = nullptr);
-    ~SurfaceAllocator() override = default;
+  explicit SurfaceAllocator(sptr<Surface> surface = nullptr);
+  ~SurfaceAllocator() override = default;
 
-    sptr<SurfaceBuffer> AllocSurfaceBuffer();
-    void ReleaseSurfaceBuffer(sptr<SurfaceBuffer>& surfaceBuffer, bool needRender);
+  sptr<SurfaceBuffer> AllocSurfaceBuffer();
+  void ReleaseSurfaceBuffer(sptr<SurfaceBuffer> &surfaceBuffer,
+                            bool needRender);
 
-    void* Alloc(size_t size) override;
-    void Free(void* ptr) override; // NOLINT: void*
+  void *Alloc(size_t size) override;
+  void Free(void *ptr) override; // NOLINT: void*
 
-    void Config(int32_t width, int32_t height, uint64_t usage, int32_t format, int32_t strideAlign, int32_t timeout);
-    void SetScaleType(VideoScaleType videoScaleType);
-    void UpdateSurfaceBufferScaleMode(sptr<SurfaceBuffer>& surfaceBuffer);
+  void Config(int32_t width, int32_t height, uint64_t usage, int32_t format,
+              int32_t strideAlign, int32_t timeout);
+  void SetScaleType(VideoScaleType videoScaleType);
+  void UpdateSurfaceBufferScaleMode(sptr<SurfaceBuffer> &surfaceBuffer);
+
 private:
-    sptr<Surface> surface_ {nullptr};
-    BufferRequestConfig requestConfig_;
-    ScalingMode scalingMode_ {ScalingMode::SCALING_MODE_SCALE_TO_WINDOW};
+  sptr<Surface> surface_{nullptr};
+  BufferRequestConfig requestConfig_;
+  ScalingMode scalingMode_{ScalingMode::SCALING_MODE_SCALE_TO_WINDOW};
 };
 } // namespace Plugins
 } // namespace Media

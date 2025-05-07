@@ -103,6 +103,6 @@ extern maplecl::Option<uint32_t> numOfCallSiteLowBound;
 extern maplecl::Option<uint32_t> numOfCallSiteUpBound;
 extern maplecl::Option<uint32_t> numOfConstpropValue;
 
-}  // namespace opts::mpl2mpl
+} // namespace opts::mpl2mpl
 
 #endif /* MAPLE_IR_INCLUDE_MPL2MPL_OPTION_H */

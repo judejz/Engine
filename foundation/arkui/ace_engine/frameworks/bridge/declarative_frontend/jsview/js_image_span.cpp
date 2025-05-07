@@ -14,6 +14,7 @@
  */
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_image_span.h"
+
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_span.h"
 
 #if !defined(PREVIEW)
@@ -21,10 +22,10 @@
 #endif
 
 #include "base/log/ace_scoring_log.h"
+#include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/pattern/image/image_model.h"
 #include "core/components_ng/pattern/text/image_span_view.h"
-#include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_image.h"
 
 namespace OHOS::Ace::Framework {
@@ -123,8 +124,7 @@ void JSImageSpan::SetBaselineOffset(const JSCallbackInfo& info)
         return;
     }
     NG::CalcLength value;
-    if (ConvertFromJSValueNG(info[0], value) &&
-        value.GetDimensionContainsNegative().Unit() != DimensionUnit::PERCENT) {
+    if (ConvertFromJSValueNG(info[0], value) && value.GetDimensionContainsNegative().Unit() != DimensionUnit::PERCENT) {
         NG::ImageSpanView::SetBaselineOffset(value.GetDimensionContainsNegative());
         return;
     }

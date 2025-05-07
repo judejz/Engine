@@ -19,82 +19,72 @@ using namespace std;
 
 namespace OHOS {
 namespace MediaAVCodec {
-AVMuxerSample::AVMuxerSample()
-{
+AVMuxerSample::AVMuxerSample() {}
+
+AVMuxerSample::~AVMuxerSample() {}
+
+bool AVMuxerSample::CreateMuxer(int32_t fd, const OH_AVOutputFormat format) {
+  muxer_ = AVMuxerMockFactory::CreateMuxer(fd, format);
+  return muxer_ != nullptr;
 }
 
-AVMuxerSample::~AVMuxerSample()
-{
+int32_t AVMuxerSample::Destroy() {
+  if (muxer_ == nullptr) {
+    return AV_ERR_INVALID_VAL;
+  }
+  return muxer_->Destroy();
 }
 
-bool AVMuxerSample::CreateMuxer(int32_t fd, const OH_AVOutputFormat format)
-{
-    muxer_ = AVMuxerMockFactory::CreateMuxer(fd, format);
-    return muxer_ != nullptr;
+int32_t AVMuxerSample::Start() {
+  if (muxer_ == nullptr) {
+    return AV_ERR_INVALID_VAL;
+  }
+  return muxer_->Start();
 }
 
-int32_t AVMuxerSample::Destroy()
-{
-    if (muxer_ == nullptr) {
-        return AV_ERR_INVALID_VAL;
-    }
-    return muxer_->Destroy();
+int32_t AVMuxerSample::Stop() {
+  if (muxer_ == nullptr) {
+    return AV_ERR_INVALID_VAL;
+  }
+  return muxer_->Stop();
 }
 
-int32_t AVMuxerSample::Start()
-{
-    if (muxer_ == nullptr) {
-        return AV_ERR_INVALID_VAL;
-    }
-    return muxer_->Start();
+int32_t AVMuxerSample::AddTrack(int32_t &trackIndex,
+                                std::shared_ptr<FormatMock> &trackFormat) {
+  if (muxer_ == nullptr) {
+    return AV_ERR_INVALID_VAL;
+  }
+  return muxer_->AddTrack(trackIndex, trackFormat);
 }
 
-int32_t AVMuxerSample::Stop()
-{
-    if (muxer_ == nullptr) {
-        return AV_ERR_INVALID_VAL;
-    }
-    return muxer_->Stop();
+int32_t AVMuxerSample::WriteSample(uint32_t trackIndex, const uint8_t *sample,
+                                   const OH_AVCodecBufferAttr &info) {
+  if (muxer_ == nullptr) {
+    return AV_ERR_INVALID_VAL;
+  }
+  return muxer_->WriteSample(trackIndex, sample, info);
 }
 
-int32_t AVMuxerSample::AddTrack(int32_t &trackIndex, std::shared_ptr<FormatMock> &trackFormat)
-{
-    if (muxer_ == nullptr) {
-        return AV_ERR_INVALID_VAL;
-    }
-    return muxer_->AddTrack(trackIndex, trackFormat);
+int32_t AVMuxerSample::WriteSampleBuffer(uint32_t trackIndex,
+                                         const OH_AVBuffer *sample) {
+  if (muxer_ == nullptr) {
+    return AV_ERR_INVALID_VAL;
+  }
+  return muxer_->WriteSampleBuffer(trackIndex, sample);
 }
 
-int32_t AVMuxerSample::WriteSample(uint32_t trackIndex, const uint8_t *sample, const OH_AVCodecBufferAttr &info)
-{
-    if (muxer_ == nullptr) {
-        return AV_ERR_INVALID_VAL;
-    }
-    return muxer_->WriteSample(trackIndex, sample, info);
+int32_t AVMuxerSample::SetTimedMetadata() {
+  if (muxer_ == nullptr) {
+    return AV_ERR_INVALID_VAL;
+  }
+  return muxer_->SetTimedMetadata();
 }
 
-int32_t AVMuxerSample::WriteSampleBuffer(uint32_t trackIndex, const OH_AVBuffer *sample)
-{
-    if (muxer_ == nullptr) {
-        return AV_ERR_INVALID_VAL;
-    }
-    return muxer_->WriteSampleBuffer(trackIndex, sample);
+int32_t AVMuxerSample::SetRotation(int32_t rotation) {
+  if (muxer_ == nullptr) {
+    return AV_ERR_INVALID_VAL;
+  }
+  return muxer_->SetRotation(rotation);
 }
-
-int32_t AVMuxerSample::SetTimedMetadata()
-{
-    if (muxer_ == nullptr) {
-        return AV_ERR_INVALID_VAL;
-    }
-    return muxer_->SetTimedMetadata();
-}
-
-int32_t AVMuxerSample::SetRotation(int32_t rotation)
-{
-    if (muxer_ == nullptr) {
-        return AV_ERR_INVALID_VAL;
-    }
-    return muxer_->SetRotation(rotation);
-}
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS

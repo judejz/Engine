@@ -22,24 +22,27 @@ namespace OHOS {
 namespace AudioStandard {
 class PolicyProviderProxy : public IRemoteProxy<IPolicyProviderIpc> {
 public:
-    explicit PolicyProviderProxy(const sptr<IRemoteObject>& impl);
-    virtual ~PolicyProviderProxy();
+  explicit PolicyProviderProxy(const sptr<IRemoteObject> &impl);
+  virtual ~PolicyProviderProxy();
 
-    int32_t GetProcessDeviceInfo(const AudioProcessConfig &config, DeviceInfo &deviceInfo) override;
+  int32_t GetProcessDeviceInfo(const AudioProcessConfig &config,
+                               DeviceInfo &deviceInfo) override;
 
-    int32_t InitSharedVolume(std::shared_ptr<AudioSharedMemory> &buffer) override;
+  int32_t InitSharedVolume(std::shared_ptr<AudioSharedMemory> &buffer) override;
 
-    int32_t SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig &config) override;
+  int32_t SetWakeUpAudioCapturerFromAudioServer(
+      const AudioProcessConfig &config) override;
 
-    int32_t NotifyCapturerAdded(AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo,
-        uint32_t sessionId) override;
+  int32_t NotifyCapturerAdded(AudioCapturerInfo capturerInfo,
+                              AudioStreamInfo streamInfo,
+                              uint32_t sessionId) override;
 
-    int32_t NotifyWakeUpCapturerRemoved() override;
+  int32_t NotifyWakeUpCapturerRemoved() override;
 
-    bool IsAbsVolumeSupported() override;
+  bool IsAbsVolumeSupported() override;
 
 private:
-    static inline BrokerDelegator<PolicyProviderProxy> delegator_;
+  static inline BrokerDelegator<PolicyProviderProxy> delegator_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

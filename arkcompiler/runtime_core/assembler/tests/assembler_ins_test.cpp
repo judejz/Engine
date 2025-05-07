@@ -26,8 +26,7 @@
 using namespace testing::ext;
 
 namespace panda::pandasm {
-class AssemblerInsTest : public testing::Test {
-};
+class AssemblerInsTest : public testing::Test {};
 
 /**
  * @tc.name: assembler_ins_test_001
@@ -323,4 +322,4 @@ HWTEST_F(AssemblerInsTest, assembler_ins_test_006, TestSize.Level1)
     con.end = true;
     EXPECT_TRUE(con.NextMask());
 }
-}
+}  // namespace panda::pandasm

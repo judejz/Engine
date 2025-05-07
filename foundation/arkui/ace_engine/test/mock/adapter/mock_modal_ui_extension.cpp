@@ -16,9 +16,8 @@
 #include "core/common/modal_ui_extension.h"
 
 namespace OHOS::Ace {
-RefPtr<NG::FrameNode> ModalUIExtension::Create(
-    const AAFwk::Want& /* want */, const ModalUIExtensionCallbacks& /* callbacks */,
-    bool isAsyncModalBinding, bool isModal)
+RefPtr<NG::FrameNode> ModalUIExtension::Create(const AAFwk::Want& /* want */,
+    const ModalUIExtensionCallbacks& /* callbacks */, bool isAsyncModalBinding, bool isModal)
 {
     return nullptr;
 }
@@ -30,6 +29,5 @@ int32_t ModalUIExtension::GetSessionId(const RefPtr<NG::FrameNode>& /* uiExtNode
 
 void ModalUIExtension::SetBindModalCallback(
     const RefPtr<NG::FrameNode>& uiExtNode, std::function<void()>&& bindModalCallback)
-{
-}
+{}
 } // namespace OHOS::Ace

@@ -33,12 +33,17 @@
 #include "hilog/log.h"
 
 namespace OHOS::HiviewDFX {
-    #define RESMGR_HILOGE(tag, fmt, ...) HILOG_IMPL(LOG_CORE, LOG_ERROR, 0xD001E00, tag, fmt, ##__VA_ARGS__)
-    #define RESMGR_HILOGW(tag, fmt, ...) HILOG_IMPL(LOG_CORE, LOG_WARN, 0xD001E00, tag, fmt, ##__VA_ARGS__)
-    #define RESMGR_HILOGI(tag, fmt, ...) HILOG_IMPL(LOG_CORE, LOG_INFO, 0xD001E00, tag, fmt, ##__VA_ARGS__)
-    #define RESMGR_HILOGD(tag, fmt, ...) HILOG_IMPL(LOG_CORE, LOG_DEBUG, 0xD001E00, tag, fmt, ##__VA_ARGS__)
-    #define RESMGR_HILOGF(tag, fmt, ...) HILOG_IMPL(LOG_CORE, LOG_FATAL, 0xD001E00, tag, fmt, ##__VA_ARGS__)
-}
+#define RESMGR_HILOGE(tag, fmt, ...)                                           \
+  HILOG_IMPL(LOG_CORE, LOG_ERROR, 0xD001E00, tag, fmt, ##__VA_ARGS__)
+#define RESMGR_HILOGW(tag, fmt, ...)                                           \
+  HILOG_IMPL(LOG_CORE, LOG_WARN, 0xD001E00, tag, fmt, ##__VA_ARGS__)
+#define RESMGR_HILOGI(tag, fmt, ...)                                           \
+  HILOG_IMPL(LOG_CORE, LOG_INFO, 0xD001E00, tag, fmt, ##__VA_ARGS__)
+#define RESMGR_HILOGD(tag, fmt, ...)                                           \
+  HILOG_IMPL(LOG_CORE, LOG_DEBUG, 0xD001E00, tag, fmt, ##__VA_ARGS__)
+#define RESMGR_HILOGF(tag, fmt, ...)                                           \
+  HILOG_IMPL(LOG_CORE, LOG_FATAL, 0xD001E00, tag, fmt, ##__VA_ARGS__)
+} // namespace OHOS::HiviewDFX
 
 namespace OHOS {
 namespace Global {
@@ -56,6 +61,6 @@ extern LogLevel g_logLevel;
 #define RESMGR_HILOGD(tag, fmt, ...)
 #define RESMGR_HILOGF(tag, fmt, ...)
 
-#endif  // CONFIG_HILOG
+#endif // CONFIG_HILOG
 
-#endif  // HILOG_WRAPPER_H
+#endif // HILOG_WRAPPER_H

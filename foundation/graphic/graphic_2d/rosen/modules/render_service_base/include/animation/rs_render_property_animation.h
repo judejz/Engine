@@ -39,14 +39,15 @@ public:
 
     void AttachRenderProperty(const std::shared_ptr<RSRenderPropertyBase>& property) override;
     bool Marshalling(Parcel& parcel) const override;
+
 protected:
-    RSRenderPropertyAnimation(AnimationId id, const PropertyId& propertyId,
-        const std::shared_ptr<RSRenderPropertyBase>& originValue);
+    RSRenderPropertyAnimation(
+        AnimationId id, const PropertyId& propertyId, const std::shared_ptr<RSRenderPropertyBase>& originValue);
     RSRenderPropertyAnimation(AnimationId id, const PropertyId& propertyId) : RSRenderAnimation(id)
     {
         propertyId_ = propertyId;
     }
-    RSRenderPropertyAnimation() =default;
+    RSRenderPropertyAnimation() = default;
     bool ParseParam(Parcel& parcel) override;
     void SetPropertyValue(const std::shared_ptr<RSRenderPropertyBase>& value);
 

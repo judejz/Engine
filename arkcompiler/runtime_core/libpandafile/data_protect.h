@@ -42,19 +42,19 @@ public:
 
     ~DataProtect() = default;
 
-    static inline uintptr_t DataProtectAut(const uintptr_t pointer, [[maybe_unused]]const uintptr_t address)
+    static inline uintptr_t DataProtectAut(const uintptr_t pointer, [[maybe_unused]] const uintptr_t address)
     {
 #if defined(PANDA_ENABLE_DATA_PROTECT)
         uint64_t hwcaps = getauxval(AT_HWCAP);
         if (!(hwcaps & HWCAP_PACA) || !(hwcaps & HWCAP_PACG)) {
             return pointer;
         }
-        void *t1 = reinterpret_cast<void*>(pointer);
-        void *t2 = reinterpret_cast<void*>(address);
+        void *t1 = reinterpret_cast<void *>(pointer);
+        void *t2 = reinterpret_cast<void *>(address);
 #ifdef PAC_DFI_PTR_BKEY
-        __asm__ __volatile__("autdb %0, %1":"+r"(t1):"r"(t2):);
+        __asm__ __volatile__("autdb %0, %1" : "+r"(t1) : "r"(t2) :);
 #else
-        __asm__ __volatile__("autda %0, %1":"+r"(t1):"r"(t2):);
+        __asm__ __volatile__("autda %0, %1" : "+r"(t1) : "r"(t2) :);
 #endif
         return reinterpret_cast<uintptr_t>(t1);
 #else
@@ -62,19 +62,19 @@ public:
 #endif
     }
 
-    static inline uintptr_t DataProtectPac(const uintptr_t pointer, [[maybe_unused]]const uintptr_t address)
+    static inline uintptr_t DataProtectPac(const uintptr_t pointer, [[maybe_unused]] const uintptr_t address)
     {
 #if defined(PANDA_ENABLE_DATA_PROTECT)
         uint64_t hwcaps = getauxval(AT_HWCAP);
         if (!(hwcaps & HWCAP_PACA) || !(hwcaps & HWCAP_PACG)) {
             return pointer;
         }
-        void *t1 = reinterpret_cast<void*>(pointer);
-        void *t2 = reinterpret_cast<void*>(address);
+        void *t1 = reinterpret_cast<void *>(pointer);
+        void *t2 = reinterpret_cast<void *>(address);
 #ifdef PAC_DFI_PTR_BKEY
-        __asm__ __volatile__("pacdb %0, %1":"+r"(t1):"r"(t2):);
+        __asm__ __volatile__("pacdb %0, %1" : "+r"(t1) : "r"(t2) :);
 #else
-        __asm__ __volatile__("pacda %0, %1":"+r"(t1):"r"(t2):);
+        __asm__ __volatile__("pacda %0, %1" : "+r"(t1) : "r"(t2) :);
 #endif
         return reinterpret_cast<uintptr_t>(t1);
 #else
@@ -98,7 +98,7 @@ public:
         }
         return DataProtectAut(protect_pointer_, reinterpret_cast<uintptr_t>(&protect_pointer_));
     }
-    
+
 private:
     uintptr_t protect_pointer_;
 };
@@ -122,8 +122,8 @@ public:
 
     void Update(const bool flag)
     {
-        protect_bool_ = DataProtect::DataProtectPac(flag ? PAC_TRUE : PAC_FALSE,
-            reinterpret_cast<uintptr_t>(&protect_bool_));
+        protect_bool_ =
+            DataProtect::DataProtectPac(flag ? PAC_TRUE : PAC_FALSE, reinterpret_cast<uintptr_t>(&protect_bool_));
     }
 
     bool GetBool() const
@@ -138,13 +138,7 @@ private:
 
 class StringPacProtect {
 public:
-
-    enum Shift : uint8_t {
-        SHIFT8 = 8,
-        SHIFT16 = 16,
-        SHIFT24 = 24,
-        SHIFT32 = 32
-    };
+    enum Shift : uint8_t { SHIFT8 = 8, SHIFT16 = 16, SHIFT24 = 24, SHIFT32 = 32 };
 
     StringPacProtect() : data_(std::vector<uintptr_t>()), origin_length_(0) {}
 
@@ -191,7 +185,7 @@ public:
             return;
         }
         constexpr uint32_t step = 4;
-        
+
         auto str = reinterpret_cast<const uint8_t *>(str_data.data());
         auto len = str_data.length();
         if (origin_length_ % step != 0) {
@@ -200,7 +194,7 @@ public:
             uint32_t empty_count = step - (origin_length_ % step);
             auto last_data = DataProtect::DataProtectAut(data_.back(), reinterpret_cast<uintptr_t>(&data_));
             data_.pop_back();
-            
+
             last_data >>= SHIFT8 * empty_count;
             while (iter < empty_count) {
                 last_data <<= SHIFT8;
@@ -253,7 +247,7 @@ public:
         int32_t len = static_cast<int32_t>(str_data.length());
         constexpr int32_t step = 4;
         auto str = reinterpret_cast<const uint8_t *>(str_data.data());
-        
+
         auto data_ptr = data_.begin();
         int32_t left = 0;
         while (left < len) {
@@ -293,7 +287,6 @@ public:
     }
 
 private:
-
     void AppendWithoutCheckBack(std::string_view str_data)
     {
         if (str_data.empty()) {
@@ -301,7 +294,7 @@ private:
         }
         auto str = reinterpret_cast<const uint8_t *>(str_data.data());
         int32_t len = static_cast<int32_t>(str_data.length());
-        
+
         constexpr int32_t step = 4;
         int32_t left = 0;
         // uint32 = char << 24 | char << 16 | char << 8 | char
@@ -320,9 +313,9 @@ private:
         origin_length_ += str_data.length();
     }
 
-    std::vector<uintptr_t>data_;
+    std::vector<uintptr_t> data_;
     uint32_t origin_length_;
 };
 
-}
+}  // namespace panda::panda_file
 #endif  // LIBPANDAFILE_DATA_PROTECT_H

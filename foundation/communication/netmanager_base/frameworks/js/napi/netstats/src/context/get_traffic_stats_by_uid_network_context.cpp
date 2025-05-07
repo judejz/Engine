@@ -29,7 +29,9 @@ constexpr const char *SIM_ID = "simId";
 } // namespace
 
 GetTrafficStatsByUidNetworkContext::GetTrafficStatsByUidNetworkContext(napi_env env, EventManager *manager)
-    : BaseContext(env, manager) {}
+    : BaseContext(env, manager)
+{
+}
 
 void GetTrafficStatsByUidNetworkContext::ParseParams(napi_value *params, size_t paramsCount)
 {
@@ -78,16 +80,17 @@ bool GetTrafficStatsByUidNetworkContext::CheckNetworkParams(napi_value *params, 
         SetNeedThrowException(true);
         return false;
     }
-    bool checkNetBearType = NapiUtils::GetValueType(
-        GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1], NET_BEAR_TYPE)) == napi_number;
-    bool checkStartTime = NapiUtils::GetValueType(
-        GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1], START_TIME)) == napi_number;
-    bool checkEndTime = NapiUtils::GetValueType(
-        GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1], END_TIME)) == napi_number;
+    bool checkNetBearType =
+        NapiUtils::GetValueType(GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1], NET_BEAR_TYPE)) ==
+        napi_number;
+    bool checkStartTime = NapiUtils::GetValueType(GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1],
+                                                                                        START_TIME)) == napi_number;
+    bool checkEndTime = NapiUtils::GetValueType(GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1],
+                                                                                      END_TIME)) == napi_number;
     bool checkSimId = true;
     if (hasSimId) {
         checkSimId = NapiUtils::GetValueType(
-            GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1], SIM_ID)) == napi_number;
+                         GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1], SIM_ID)) == napi_number;
     }
     if (!(checkNetBearType && checkStartTime && checkEndTime && checkSimId)) {
         NETMANAGER_BASE_LOGE(

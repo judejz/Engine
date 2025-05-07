@@ -95,7 +95,7 @@ HWTEST_F(TextFieldOverlayModifierTest, TextFieldOverlayModifierTest002, TestSize
     pattern_->SetMovingCaretOffset(caretOffset);
     textFieldOverlayModifier = AceType::MakeRefPtr<TextFieldOverlayModifier>(pattern_, scrollEdgeEffect);
     EXPECT_NE(textFieldOverlayModifier, nullptr);
-    
+
     /**
      * @tc.steps: step5. Create DrawingContext
      */

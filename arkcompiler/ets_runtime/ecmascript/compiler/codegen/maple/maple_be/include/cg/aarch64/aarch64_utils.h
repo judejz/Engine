@@ -17,8 +17,8 @@
 #define MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_UTILS_H
 
 #include "aarch64_cg.h"
-#include "aarch64_operand.h"
 #include "aarch64_cgfunc.h"
+#include "aarch64_operand.h"
 
 namespace maplebe {
 
@@ -31,7 +31,8 @@ namespace maplebe {
  * @return memory operand for new load machine opcode
  *         or nullptr if memory operand can't be obtained
  */
-MemOperand *GetOrCreateMemOperandForNewMOP(CGFunc &cgFunc, const Insn &loadIns, MOperator newLoadMop);
-}  // namespace maplebe
+MemOperand *GetOrCreateMemOperandForNewMOP(CGFunc &cgFunc, const Insn &loadIns,
+                                           MOperator newLoadMop);
+} // namespace maplebe
 
-#endif  // MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_UTILS_H
+#endif // MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_UTILS_H

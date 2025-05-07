@@ -16,36 +16,35 @@
 #include "bigIntLiteral.h"
 
 #include <compiler/core/pandagen.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
 void BigIntLiteral::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
 
-void BigIntLiteral::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "BigIntLiteral"}, {"value", src_}});
+void BigIntLiteral::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "BigIntLiteral"}, {"value", src_}});
 }
 
-void BigIntLiteral::Compile(compiler::PandaGen *pg) const
-{
-    util::StringView bigIntValue = src_.Substr(0, src_.Length() - 1);
-    pg->LoadAccumulatorBigInt(this, bigIntValue);
+void BigIntLiteral::Compile(compiler::PandaGen *pg) const {
+  util::StringView bigIntValue = src_.Substr(0, src_.Length() - 1);
+  pg->LoadAccumulatorBigInt(this, bigIntValue);
 }
 
-checker::Type *BigIntLiteral::Check(checker::Checker *checker) const
-{
-    auto search = checker->BigintLiteralMap().find(src_);
-    if (search != checker->BigintLiteralMap().end()) {
-        return search->second;
-    }
+checker::Type *BigIntLiteral::Check(checker::Checker *checker) const {
+  auto search = checker->BigintLiteralMap().find(src_);
+  if (search != checker->BigintLiteralMap().end()) {
+    return search->second;
+  }
 
-    auto *newBigintLiteralType = checker->Allocator()->New<checker::BigintLiteralType>(src_, false);
-    checker->BigintLiteralMap().insert({src_, newBigintLiteralType});
-    return newBigintLiteralType;
+  auto *newBigintLiteralType =
+      checker->Allocator()->New<checker::BigintLiteralType>(src_, false);
+  checker->BigintLiteralMap().insert({src_, newBigintLiteralType});
+  return newBigintLiteralType;
 }
 
-void BigIntLiteral::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+void BigIntLiteral::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                               [[maybe_unused]] binder::Binder *binder) {}
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

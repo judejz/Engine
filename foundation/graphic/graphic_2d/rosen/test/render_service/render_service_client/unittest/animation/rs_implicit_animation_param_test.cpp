@@ -13,17 +13,19 @@
  * limitations under the License.
  */
 
+#include <unistd.h>
+
 #include "gtest/gtest.h"
+
 #include "animation/rs_animation.h"
+#include "animation/rs_curve_animation.h"
 #include "animation/rs_implicit_animation_param.h"
+#include "animation/rs_keyframe_animation.h"
 #include "animation/rs_motion_path_option.h"
 #include "modifier/rs_property.h"
-#include "ui/rs_node.h"
-#include "ui/rs_canvas_node.h"
-#include "animation/rs_curve_animation.h"
-#include "animation/rs_keyframe_animation.h"
 #include "modifier/rs_property_modifier.h"
-#include <unistd.h>
+#include "ui/rs_canvas_node.h"
+#include "ui/rs_node.h"
 #ifdef ROSEN_OHOS
 #include "base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/hisysevent.h"
 #include "sandbox_utils.h"
@@ -158,8 +160,8 @@ HWTEST_F(RSImplicitAnimationParamTest, AddKeyframe001, TestSize.Level1)
     RSAnimationTimingCurve timingCurve = RSAnimationTimingCurve::EASE_IN_OUT;
     float fraction = 0.1f;
     int duration = 1000;
-    auto animationParam = std::make_shared<RSImplicitKeyframeAnimationParam>(
-        timingProtocol, timingCurve, fraction, duration);
+    auto animationParam =
+        std::make_shared<RSImplicitKeyframeAnimationParam>(timingProtocol, timingCurve, fraction, duration);
 
     int startDuration = 500;
     auto property = std::make_shared<RSAnimatableProperty<float>>(100.f);

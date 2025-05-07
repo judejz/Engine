@@ -30,58 +30,57 @@ using PGORWOpType = pgo::PGORWOpType;
 
 class PGOTypeRecorder {
 public:
-    explicit PGOTypeRecorder(const PGOProfilerDecoder &decoder);
-    PUBLIC_API PGOTypeRecorder(const PGOProfilerDecoder &decoder,
-        const JSPandaFile *jsPandaFile, uint32_t methodOffset);
-    ~PGOTypeRecorder() = default;
+  explicit PGOTypeRecorder(const PGOProfilerDecoder &decoder);
+  PUBLIC_API PGOTypeRecorder(const PGOProfilerDecoder &decoder,
+                             const JSPandaFile *jsPandaFile,
+                             uint32_t methodOffset);
+  ~PGOTypeRecorder() = default;
 
-    std::vector<ElementsKind> PUBLIC_API GetTransitionElementsKindsForUser(int32_t offset) const;
-    std::vector<ElementsKind> PUBLIC_API GetElementsKindsForUser(int32_t offset) const;
-    ElementsKind PUBLIC_API GetElementsKindForCreater(int32_t offset) const;
-    uint32_t PUBLIC_API GetElementsLength(int32_t offset) const;
+  std::vector<ElementsKind>
+      PUBLIC_API GetTransitionElementsKindsForUser(int32_t offset) const;
+  std::vector<ElementsKind>
+      PUBLIC_API GetElementsKindsForUser(int32_t offset) const;
+  ElementsKind PUBLIC_API GetElementsKindForCreater(int32_t offset) const;
+  uint32_t PUBLIC_API GetElementsLength(int32_t offset) const;
 
-    PGOTypeRef PUBLIC_API GetPGOType(int32_t offset) const;
+  PGOTypeRef PUBLIC_API GetPGOType(int32_t offset) const;
 
-    inline PGODefineOpType GetPGODefOpType(int32_t bcOffset) const
-    {
-        auto typeIter = bcOffsetPGODefOpTypeMap_.find(bcOffset);
-        if (typeIter == bcOffsetPGODefOpTypeMap_.end()) {
-            return PGODefineOpType(ProfileType::PROFILE_TYPE_NONE);
-        }
-        return *(typeIter->second);
+  inline PGODefineOpType GetPGODefOpType(int32_t bcOffset) const {
+    auto typeIter = bcOffsetPGODefOpTypeMap_.find(bcOffset);
+    if (typeIter == bcOffsetPGODefOpTypeMap_.end()) {
+      return PGODefineOpType(ProfileType::PROFILE_TYPE_NONE);
     }
+    return *(typeIter->second);
+  }
 
-    inline bool GetHClassTreeDesc(PGOSampleType type, PGOHClassTreeDesc **desc) const
-    {
-        return decoder_.GetHClassTreeDesc(type, desc);
-    }
+  inline bool GetHClassTreeDesc(PGOSampleType type,
+                                PGOHClassTreeDesc **desc) const {
+    return decoder_.GetHClassTreeDesc(type, desc);
+  }
 
-    template <typename Callback>
-    void IterateHClassTreeDesc(Callback callback) const
-    {
-        decoder_.IterateHClassTreeDesc(callback);
-    }
+  template <typename Callback>
+  void IterateHClassTreeDesc(Callback callback) const {
+    decoder_.IterateHClassTreeDesc(callback);
+  }
 
-    template <typename Callback>
-    void IterateProtoTransitionPool(Callback callback) const
-    {
-        decoder_.IterateProtoTransitionPool(callback);
-    }
+  template <typename Callback>
+  void IterateProtoTransitionPool(Callback callback) const {
+    decoder_.IterateProtoTransitionPool(callback);
+  }
 
-    void InitMap(JITProfiler* jitProfile)
-    {
-        bcOffsetPGOOpTypeMap_ = jitProfile->GetOpTypeMap();
-        bcOffsetPGODefOpTypeMap_ = jitProfile->GetDefOpTypeMap();
-        bcOffsetPGORwTypeMap_ = jitProfile->GetRwTypeMap();
-    }
+  void InitMap(JITProfiler *jitProfile) {
+    bcOffsetPGOOpTypeMap_ = jitProfile->GetOpTypeMap();
+    bcOffsetPGODefOpTypeMap_ = jitProfile->GetDefOpTypeMap();
+    bcOffsetPGORwTypeMap_ = jitProfile->GetRwTypeMap();
+  }
 
-    bool IsValidPt(ProfileType type) const;
+  bool IsValidPt(ProfileType type) const;
 
 private:
-    const PGOProfilerDecoder &decoder_;
-    std::unordered_map<int32_t, const PGOSampleType*> bcOffsetPGOOpTypeMap_ {};
-    std::unordered_map<int32_t, const PGORWOpType*> bcOffsetPGORwTypeMap_ {};
-    std::unordered_map<int32_t, const PGODefineOpType*> bcOffsetPGODefOpTypeMap_;
+  const PGOProfilerDecoder &decoder_;
+  std::unordered_map<int32_t, const PGOSampleType *> bcOffsetPGOOpTypeMap_{};
+  std::unordered_map<int32_t, const PGORWOpType *> bcOffsetPGORwTypeMap_{};
+  std::unordered_map<int32_t, const PGODefineOpType *> bcOffsetPGODefOpTypeMap_;
 };
-}  // panda::ecmascript::kungfu
+} // namespace panda::ecmascript::kungfu
 #endif // ECMASCRIPT_COMPILER_PGO_TYPE_PGO_TYPE_RECORD_H

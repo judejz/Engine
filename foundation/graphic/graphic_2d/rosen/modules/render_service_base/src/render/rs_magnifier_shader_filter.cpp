@@ -14,8 +14,9 @@
  */
 #include "render/rs_magnifier_shader_filter.h"
 
-#include "platform/common/rs_log.h"
 #include "src/core/SkOpts.h"
+
+#include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -23,8 +24,7 @@ namespace {
 constexpr static float FLOAT_ZERO_THRESHOLD = 0.001f;
 } // namespace
 
-RSMagnifierShaderFilter::RSMagnifierShaderFilter(const std::shared_ptr<RSMagnifierParams>& para)
-    : magnifierPara_(para)
+RSMagnifierShaderFilter::RSMagnifierShaderFilter(const std::shared_ptr<RSMagnifierParams>& para) : magnifierPara_(para)
 {
     type_ = ShaderFilterType::MAGNIFIER;
     hash_ = SkOpts::hash(&magnifierPara_, sizeof(magnifierPara_), hash_);
@@ -77,14 +77,14 @@ void RSMagnifierShaderFilter::SetMagnifierOffset(Drawing::Matrix& mat)
         scaleY_ = -mat.Get(3); // 3 represents index
         offsetX_ = magnifierPara_->offsetY_ * scaleX_;
         offsetY_ = -magnifierPara_->offsetX_ * scaleY_;
-    // 0 and 4 represents index
+        // 0 and 4 represents index
     } else if ((mat.Get(0) < (0 - FLOAT_ZERO_THRESHOLD)) && (mat.Get(4) < (0 - FLOAT_ZERO_THRESHOLD))) {
         rotateDegree_ = 180; // 180 represents rotate degree
         scaleX_ = -mat.Get(0);
         scaleY_ = -mat.Get(4); // 4 represents index
         offsetX_ = -magnifierPara_->offsetX_ * scaleX_;
         offsetY_ = -magnifierPara_->offsetY_ * scaleY_;
-    // 1 and 3 represents index
+        // 1 and 3 represents index
     } else if ((mat.Get(1) < (0 - FLOAT_ZERO_THRESHOLD)) && (mat.Get(3) > FLOAT_ZERO_THRESHOLD)) {
         rotateDegree_ = 270; // 270 represents rotate degree
         scaleX_ = -mat.Get(1);

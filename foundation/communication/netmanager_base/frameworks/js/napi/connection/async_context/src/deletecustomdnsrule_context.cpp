@@ -21,8 +21,9 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-DeleteCustomDNSRuleContext::DeleteCustomDNSRuleContext(napi_env env, EventManager *manager)
-    : BaseContext(env, manager) {}
+DeleteCustomDNSRuleContext::DeleteCustomDNSRuleContext(napi_env env, EventManager *manager) : BaseContext(env, manager)
+{
+}
 
 bool DeleteCustomDNSRuleContext::CheckParamsType(napi_value *params, size_t paramsCount)
 {

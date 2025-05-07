@@ -22,25 +22,23 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void StartCpuProfilerForFileFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        std::string fileName(data, data + size);
-        DFXJSNApi::StartCpuProfilerForFile(vm, fileName);
-        DFXJSNApi::StopCpuProfilerForFile(vm);
-        JSNApi::DestroyJSVM(vm);
-    }
+void StartCpuProfilerForFileFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  std::string fileName(data, data + size);
+  DFXJSNApi::StartCpuProfilerForFile(vm, fileName);
+  DFXJSNApi::StopCpuProfilerForFile(vm);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::StartCpuProfilerForFileFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::StartCpuProfilerForFileFuzzTest(data, size);
+  return 0;
 }

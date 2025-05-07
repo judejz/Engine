@@ -22,24 +22,23 @@ namespace panda::es2panda::ir {
 
 void TSSymbolKeyword::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
 
-void TSSymbolKeyword::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSSymbolKeyword"}});
+void TSSymbolKeyword::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSSymbolKeyword"}});
 }
 
 void TSSymbolKeyword::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSSymbolKeyword::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    // TODO(xucheng): Implement checker for ts symbol keyword
-    return nullptr;
+checker::Type *
+TSSymbolKeyword::Check([[maybe_unused]] checker::Checker *checker) const {
+  // TODO(xucheng): Implement checker for ts symbol keyword
+  return nullptr;
 }
 
-checker::Type *TSSymbolKeyword::GetType(checker::Checker *checker) const
-{
-    return checker->GlobalSymbolType();
+checker::Type *TSSymbolKeyword::GetType(checker::Checker *checker) const {
+  return checker->GlobalSymbolType();
 }
 
-void TSSymbolKeyword::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+void TSSymbolKeyword::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                                 [[maybe_unused]] binder::Binder *binder) {}
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

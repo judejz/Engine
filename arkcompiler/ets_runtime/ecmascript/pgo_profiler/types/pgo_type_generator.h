@@ -16,8 +16,8 @@
 #ifndef ECMASCRIPT_PGO_PROFILER_TYPES_PGO_TYPE_GENERATOR_H
 #define ECMASCRIPT_PGO_PROFILER_TYPES_PGO_TYPE_GENERATOR_H
 
-#include "ecmascript/js_tagged_value.h"
 #include "ecmascript/js_hclass.h"
+#include "ecmascript/js_tagged_value.h"
 #include "ecmascript/mem/c_containers.h"
 #include "ecmascript/pgo_profiler/types/pgo_profile_type.h"
 #include "ecmascript/platform/mutex.h"
@@ -26,27 +26,26 @@
 namespace panda::ecmascript::pgo {
 class PGOTypeGenerator {
 public:
-    static ProfileType GenerateProfileType(JSTaggedType child, ProfileType rootType)
-    {
-        CString result = JSHClass::DumpToString(child);
-        uint32_t traceId = ComputeHashCode(result);
-        ProfileType type(rootType.GetAbcId(), traceId, rootType.GetKind());
-        return type;
-    }
+  static ProfileType GenerateProfileType(JSTaggedType child,
+                                         ProfileType rootType) {
+    CString result = JSHClass::DumpToString(child);
+    uint32_t traceId = ComputeHashCode(result);
+    ProfileType type(rootType.GetAbcId(), traceId, rootType.GetKind());
+    return type;
+  }
 
 private:
-    static constexpr uint32_t INVALID_ID = 0;
+  static constexpr uint32_t INVALID_ID = 0;
 
-    static uint32_t ComputeHashCode(const CString &string)
-    {
-        uint32_t hash = INVALID_ID;
-        Span<const char> sp(string.c_str(), string.size());
-        for (auto c : sp) {
-            constexpr size_t SHIFT = 5;
-            hash = (hash << SHIFT) - hash + c;
-        }
-        return hash;
+  static uint32_t ComputeHashCode(const CString &string) {
+    uint32_t hash = INVALID_ID;
+    Span<const char> sp(string.c_str(), string.size());
+    for (auto c : sp) {
+      constexpr size_t SHIFT = 5;
+      hash = (hash << SHIFT) - hash + c;
     }
+    return hash;
+  }
 };
 } // namespace panda::ecmascript::pgo
-#endif  // ECMASCRIPT_PGO_PROFILER_TYPES_PGO_TYPE_GENERATOR_H
+#endif // ECMASCRIPT_PGO_PROFILER_TYPES_PGO_TYPE_GENERATOR_H

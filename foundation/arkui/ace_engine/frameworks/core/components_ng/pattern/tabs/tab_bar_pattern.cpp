@@ -23,37 +23,37 @@
 #include "base/geometry/ng/size_t.h"
 #include "base/log/dump_log.h"
 #include "base/memory/ace_type.h"
+#include "base/perfmonitor/perf_constants.h"
+#include "base/perfmonitor/perf_monitor.h"
 #include "base/utils/utils.h"
 #include "core/common/agingadapation/aging_adapation_dialog_util.h"
 #include "core/components/common/layout/constants.h"
-#include "core/components_ng/pattern/scrollable/scrollable.h"
 #include "core/components/tab_bar/tab_theme.h"
+#include "core/components/text_field/textfield_theme.h"
+#include "core/components/toast/toast_theme.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/inspector_filter.h"
+#include "core/components_ng/pattern/app_bar/app_bar_theme.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
+#include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/scroll/scroll_spring_effect.h"
+#include "core/components_ng/pattern/scrollable/scrollable.h"
 #include "core/components_ng/pattern/swiper/swiper_event_hub.h"
 #include "core/components_ng/pattern/swiper/swiper_model.h"
 #include "core/components_ng/pattern/swiper/swiper_pattern.h"
+#include "core/components_ng/pattern/symbol/constants.h"
+#include "core/components_ng/pattern/symbol/symbol_effect_options.h"
+#include "core/components_ng/pattern/tabs/tab_content_model_ng.h"
 #include "core/components_ng/pattern/tabs/tabs_layout_property.h"
 #include "core/components_ng/pattern/tabs/tabs_node.h"
 #include "core/components_ng/pattern/tabs/tabs_pattern.h"
-#include "core/components_ng/pattern/tabs/tab_content_model_ng.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
-#include "core/components_ng/pattern/symbol/constants.h"
-#include "core/components_ng/pattern/symbol/symbol_effect_options.h"
+#include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_ng/property/property.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "base/perfmonitor/perf_constants.h"
-#include "base/perfmonitor/perf_monitor.h"
-#include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
-#include "core/components_ng/pattern/text/text_pattern.h"
-#include "core/components/toast/toast_theme.h"
-#include "core/components/text_field/textfield_theme.h"
-#include "core/components_ng/pattern/app_bar/app_bar_theme.h"
 namespace OHOS::Ace::NG {
 namespace {
 constexpr int8_t LEFT_GRADIENT = 0;
@@ -208,8 +208,8 @@ void TabBarPattern::AddMaskItemClickEvent()
             CHECK_NULL_VOID(tabBar);
             auto layoutProperty = tabBar->GetLayoutProperty<TabBarLayoutProperty>();
             CHECK_NULL_VOID(layoutProperty);
-            auto index = (maskIndex == 0) ? layoutProperty->GetSelectedMask().value_or(-1) :
-                layoutProperty->GetUnselectedMask().value_or(-1);
+            auto index = (maskIndex == 0) ? layoutProperty->GetSelectedMask().value_or(-1)
+                                          : layoutProperty->GetUnselectedMask().value_or(-1);
             if (index >= 0) {
                 tabBar->HandleClick(info, index);
             }
@@ -356,7 +356,7 @@ bool TabBarPattern::CanScroll() const
     auto contentMainSize =
         geometryNode->GetPaddingSize().MainSize(layoutProperty->GetAxis().value_or(Axis::HORIZONTAL));
     return visibleItemStartIndex > 0 || LessNotEqual(visibleItemStartPos, scrollMargin_) ||
-        visibleItemEndIndex < (childCount - 1) || GreatNotEqual(visibleItemEndPos, contentMainSize - scrollMargin_);
+           visibleItemEndIndex < (childCount - 1) || GreatNotEqual(visibleItemEndPos, contentMainSize - scrollMargin_);
 }
 
 std::pair<float, float> TabBarPattern::GetOverScrollInfo(const SizeF& size)
@@ -546,7 +546,8 @@ bool TabBarPattern::OnKeyEvent(const KeyEvent& event)
     auto tabBarLayoutProperty = GetLayoutProperty<TabBarLayoutProperty>();
     auto indicator = tabBarLayoutProperty->GetIndicatorValue(0);
     if (event.code == (tabBarLayoutProperty->GetAxisValue(Axis::HORIZONTAL) == Axis::HORIZONTAL
-                        ? KeyCode::KEY_DPAD_LEFT : KeyCode::KEY_DPAD_UP) ||
+                              ? KeyCode::KEY_DPAD_LEFT
+                              : KeyCode::KEY_DPAD_UP) ||
         event.IsShiftWith(KeyCode::KEY_TAB)) {
         if (indicator <= 0) {
             return false;
@@ -556,7 +557,8 @@ bool TabBarPattern::OnKeyEvent(const KeyEvent& event)
         return true;
     }
     if (event.code == (tabBarLayoutProperty->GetAxisValue(Axis::HORIZONTAL) == Axis::HORIZONTAL
-                        ? KeyCode::KEY_DPAD_RIGHT : KeyCode::KEY_DPAD_DOWN) ||
+                              ? KeyCode::KEY_DPAD_RIGHT
+                              : KeyCode::KEY_DPAD_DOWN) ||
         event.code == KeyCode::KEY_TAB) {
         if (indicator >= host->TotalChildCount() - MASK_COUNT - 1) {
             return false;
@@ -650,7 +652,7 @@ void TabBarPattern::FocusIndexChange(int32_t index)
     CHECK_NULL_VOID(tabsPattern);
     auto tabBarLayoutProperty = GetLayoutProperty<TabBarLayoutProperty>();
     CHECK_NULL_VOID(tabBarLayoutProperty);
-    
+
     if (!ContentWillChange(tabBarLayoutProperty->GetIndicatorValue(0), index)) {
         return;
     }
@@ -660,8 +662,7 @@ void TabBarPattern::FocusIndexChange(int32_t index)
         PaintFocusState(false);
     } else {
         UpdateAnimationDuration();
-        if (GetAnimationDuration().has_value()
-            && tabsPattern->GetAnimateMode() != TabAnimateMode::NO_ANIMATION) {
+        if (GetAnimationDuration().has_value() && tabsPattern->GetAnimateMode() != TabAnimateMode::NO_ANIMATION) {
             tabContentWillChangeFlag_ = true;
             swiperController_->SwipeTo(index);
         } else {
@@ -956,7 +957,7 @@ bool TabBarPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty,
             animationTargetIndex_.reset();
             windowSizeChangeReason_.reset();
         } else if (prevRootSize_.first != PipelineContext::GetCurrentRootWidth() ||
-            prevRootSize_.second != PipelineContext::GetCurrentRootHeight()) {
+                   prevRootSize_.second != PipelineContext::GetCurrentRootHeight()) {
             StopTranslateAnimation();
             jumpIndex_ = indicator_;
             UpdateSubTabBoard(indicator_);
@@ -1025,9 +1026,8 @@ void TabBarPattern::ShowDialogWithNode(int32_t index)
     if (imageNode->GetTag() == V2::SYMBOL_ETS_TAG) {
         auto symbolProperty = imageNode->GetLayoutProperty<TextLayoutProperty>();
         CHECK_NULL_VOID(symbolProperty);
-        dialogNode_ =
-            AgingAdapationDialogUtil::ShowLongPressDialog(textValue.value_or(""),
-                symbolProperty->GetSymbolSourceInfoValue());
+        dialogNode_ = AgingAdapationDialogUtil::ShowLongPressDialog(
+            textValue.value_or(""), symbolProperty->GetSymbolSourceInfoValue());
     } else {
         auto imageProperty = imageNode->GetLayoutProperty<ImageLayoutProperty>();
         CHECK_NULL_VOID(imageProperty);
@@ -1135,12 +1135,12 @@ void TabBarPattern::HandleBottomTabBarChange(int32_t index)
     }
     UpdateImageColor(index);
     UpdateSymbolStats(index, preIndex);
-    if (preIndex < 0 || preIndex >= static_cast<int32_t>(tabBarStyles_.size()) ||
-        index < 0 || index >= static_cast<int32_t>(tabBarStyles_.size())) {
+    if (preIndex < 0 || preIndex >= static_cast<int32_t>(tabBarStyles_.size()) || index < 0 ||
+        index >= static_cast<int32_t>(tabBarStyles_.size())) {
         return;
     }
     if (preIndex != index && (tabBarStyles_[preIndex] == TabBarStyle::BOTTOMTABBATSTYLE ||
-                                   tabBarStyles_[index] == TabBarStyle::BOTTOMTABBATSTYLE)) {
+                                 tabBarStyles_[index] == TabBarStyle::BOTTOMTABBATSTYLE)) {
         auto host = GetHost();
         CHECK_NULL_VOID(host);
         auto childCount = host->TotalChildCount() - MASK_COUNT;
@@ -1178,7 +1178,7 @@ void TabBarPattern::HandleBottomTabBarClick(int32_t selectedIndex, int32_t unsel
     auto layoutProperty = host->GetLayoutProperty<TabBarLayoutProperty>();
     CHECK_NULL_VOID(layoutProperty);
 
-    std::vector<int32_t> selectedIndexes = {selectedIndex, unselectedIndex};
+    std::vector<int32_t> selectedIndexes = { selectedIndex, unselectedIndex };
     OffsetF originalSelectedMaskOffset, originalUnselectedMaskOffset;
     float selectedImageSize = 0.0f, unselectedImageSize = 0.0f;
     for (int32_t maskIndex = 0; maskIndex < MASK_COUNT; maskIndex++) {
@@ -1194,8 +1194,8 @@ void TabBarPattern::HandleBottomTabBarClick(int32_t selectedIndex, int32_t unsel
             originalSelectedMaskOffset, originalUnselectedMaskOffset);
     }
     ChangeMask(selectedIndex, selectedImageSize, originalSelectedMaskOffset, NO_OPACITY, HALF_MASK_RADIUS_RATIO, true);
-    ChangeMask(unselectedIndex, unselectedImageSize, originalUnselectedMaskOffset, FULL_OPACITY,
-        FULL_MASK_RADIUS_RATIO, false);
+    ChangeMask(unselectedIndex, unselectedImageSize, originalUnselectedMaskOffset, FULL_OPACITY, FULL_MASK_RADIUS_RATIO,
+        false);
 
     host->MarkDirtyNode(PROPERTY_UPDATE_LAYOUT);
     PlayMaskAnimation(selectedImageSize, originalSelectedMaskOffset, selectedIndex, unselectedImageSize,
@@ -1304,50 +1304,51 @@ void TabBarPattern::UpdateBottomTabBarImageColor(const std::vector<int32_t>& sel
     }
 }
 
-void TabBarPattern::PlayMaskAnimation(float selectedImageSize,
-    const OffsetF& originalSelectedMaskOffset, int32_t selectedIndex, float unselectedImageSize,
-    const OffsetF& originalUnselectedMaskOffset, int32_t unselectedIndex)
+void TabBarPattern::PlayMaskAnimation(float selectedImageSize, const OffsetF& originalSelectedMaskOffset,
+    int32_t selectedIndex, float unselectedImageSize, const OffsetF& originalUnselectedMaskOffset,
+    int32_t unselectedIndex)
 {
     auto curve = AceType::MakeRefPtr<CubicCurve>(0.4f, 0.0f, 0.2f, 1.0f);
     AnimationOption option;
     option.SetDuration(MASK_ANIMATION_DURATION);
     option.SetCurve(curve);
 
-    AnimationUtils::OpenImplicitAnimation(option, option.GetCurve(), [weak = AceType::WeakClaim(this),
-        selectedIndex, unselectedIndex]() {
-        auto tabBar = weak.Upgrade();
-        if (tabBar) {
-            auto host = tabBar->GetHost();
-            CHECK_NULL_VOID(host);
-            MaskAnimationFinish(host, selectedIndex, true);
-            MaskAnimationFinish(host, unselectedIndex, false);
-        }
-    });
-    AnimationUtils::AddKeyFrame(HALF_PROGRESS, [weak = AceType::WeakClaim(this), selectedIndex, unselectedIndex,
-        selectedImageSize, originalSelectedMaskOffset, unselectedImageSize, originalUnselectedMaskOffset]() {
-        auto tabBar = weak.Upgrade();
-        if (tabBar) {
-            tabBar->ChangeMask(selectedIndex, selectedImageSize, originalSelectedMaskOffset, FULL_OPACITY,
-                INVALID_RATIO, true);
-            tabBar->ChangeMask(unselectedIndex, unselectedImageSize, originalUnselectedMaskOffset, NEAR_FULL_OPACITY,
-                INVALID_RATIO, false);
-        }
-    });
-    AnimationUtils::AddKeyFrame(FULL_PROGRESS, [weak = AceType::WeakClaim(this), selectedIndex, unselectedIndex,
-        selectedImageSize, originalSelectedMaskOffset, unselectedImageSize, originalUnselectedMaskOffset]() {
-        auto tabBar = weak.Upgrade();
-        if (tabBar) {
-            tabBar->ChangeMask(selectedIndex, selectedImageSize, originalSelectedMaskOffset, FULL_OPACITY,
-                FULL_MASK_RADIUS_RATIO, true);
-            tabBar->ChangeMask(unselectedIndex, unselectedImageSize, originalUnselectedMaskOffset, NO_OPACITY,
-                HALF_MASK_RADIUS_RATIO, false);
-        }
-    });
+    AnimationUtils::OpenImplicitAnimation(
+        option, option.GetCurve(), [weak = AceType::WeakClaim(this), selectedIndex, unselectedIndex]() {
+            auto tabBar = weak.Upgrade();
+            if (tabBar) {
+                auto host = tabBar->GetHost();
+                CHECK_NULL_VOID(host);
+                MaskAnimationFinish(host, selectedIndex, true);
+                MaskAnimationFinish(host, unselectedIndex, false);
+            }
+        });
+    AnimationUtils::AddKeyFrame(
+        HALF_PROGRESS, [weak = AceType::WeakClaim(this), selectedIndex, unselectedIndex, selectedImageSize,
+                           originalSelectedMaskOffset, unselectedImageSize, originalUnselectedMaskOffset]() {
+            auto tabBar = weak.Upgrade();
+            if (tabBar) {
+                tabBar->ChangeMask(
+                    selectedIndex, selectedImageSize, originalSelectedMaskOffset, FULL_OPACITY, INVALID_RATIO, true);
+                tabBar->ChangeMask(unselectedIndex, unselectedImageSize, originalUnselectedMaskOffset,
+                    NEAR_FULL_OPACITY, INVALID_RATIO, false);
+            }
+        });
+    AnimationUtils::AddKeyFrame(
+        FULL_PROGRESS, [weak = AceType::WeakClaim(this), selectedIndex, unselectedIndex, selectedImageSize,
+                           originalSelectedMaskOffset, unselectedImageSize, originalUnselectedMaskOffset]() {
+            auto tabBar = weak.Upgrade();
+            if (tabBar) {
+                tabBar->ChangeMask(selectedIndex, selectedImageSize, originalSelectedMaskOffset, FULL_OPACITY,
+                    FULL_MASK_RADIUS_RATIO, true);
+                tabBar->ChangeMask(unselectedIndex, unselectedImageSize, originalUnselectedMaskOffset, NO_OPACITY,
+                    HALF_MASK_RADIUS_RATIO, false);
+            }
+        });
     AnimationUtils::CloseImplicitAnimation();
 }
 
-void TabBarPattern::MaskAnimationFinish(const RefPtr<FrameNode>& host, int32_t selectedIndex,
-    bool isSelected)
+void TabBarPattern::MaskAnimationFinish(const RefPtr<FrameNode>& host, int32_t selectedIndex, bool isSelected)
 {
     if (selectedIndex < 0) {
         return;
@@ -1439,8 +1440,8 @@ void TabBarPattern::ChangeMask(int32_t index, float imageSize, const OffsetF& or
         BorderRadiusProperty borderRadiusProperty;
         borderRadiusProperty.SetRadius(Dimension(imageSize * radiusRatio));
         maskRenderContext->UpdateBorderRadius(borderRadiusProperty);
-        maskImageRenderContext->UpdateOffset(OffsetT<Dimension>(Dimension(imageSize * radiusRatio),
-            Dimension(imageSize * (radiusRatio - 1.0f))));
+        maskImageRenderContext->UpdateOffset(
+            OffsetT<Dimension>(Dimension(imageSize * radiusRatio), Dimension(imageSize * (radiusRatio - 1.0f))));
         auto maskImageGeometryNode = maskImageNode->GetGeometryNode();
         CHECK_NULL_VOID(maskImageGeometryNode);
         maskImageGeometryNode->SetFrameSize(SizeF(imageSize, imageSize));
@@ -1480,7 +1481,7 @@ void TabBarPattern::HandleSubTabBarClick(const RefPtr<TabBarLayoutProperty>& lay
     if (tabsPattern->GetIsCustomAnimation()) {
         OnCustomContentTransition(indicator, index);
     } else {
-        if (duration> 0 && tabsPattern->GetAnimateMode() != TabAnimateMode::NO_ANIMATION) {
+        if (duration > 0 && tabsPattern->GetAnimateMode() != TabAnimateMode::NO_ANIMATION) {
             PerfMonitor::GetPerfMonitor()->Start(PerfConstants::APP_TAB_SWITCH, PerfActionType::LAST_UP, "");
             tabContentWillChangeFlag_ = true;
             swiperController_->SwipeTo(index);
@@ -1522,7 +1523,7 @@ void TabBarPattern::HandleTouchEvent(const TouchLocationInfo& info)
     if (totalCount < 0) {
         return;
     }
-   
+
     if (touchType == TouchType::DOWN && index >= 0 && index < totalCount) {
         HandleTouchDown(index);
         touchingIndex_ = index;
@@ -1624,37 +1625,40 @@ void TabBarPattern::PlayPressAnimation(int32_t index, const Color& pressColor, A
         layoutProperty->GetAxis().value_or(Axis::HORIZONTAL) == Axis::HORIZONTAL) {
         color = indicatorStyles_[index].color;
     }
-    AnimationUtils::Animate(option, [weak = AceType::WeakClaim(this), selectedIndex = index, color = color]() {
-        auto tabBar = weak.Upgrade();
-        if (tabBar) {
-            auto host = tabBar->GetHost();
-            CHECK_NULL_VOID(host);
-            auto columnNode = AceType::DynamicCast<FrameNode>(host->GetChildAtIndex(selectedIndex));
-            CHECK_NULL_VOID(columnNode);
-            auto renderContext = columnNode->GetRenderContext();
-            CHECK_NULL_VOID(renderContext);
-            if (tabBar->tabBarStyles_[selectedIndex] != TabBarStyle::SUBTABBATSTYLE) {
-                BorderRadiusProperty borderRadiusProperty;
-                auto pipelineContext = PipelineContext::GetCurrentContext();
-                auto tabTheme = pipelineContext->GetTheme<TabTheme>();
-                borderRadiusProperty.SetRadius(tabTheme->GetFocusIndicatorRadius());
-                renderContext->UpdateBorderRadius(borderRadiusProperty);
-            }
-            renderContext->UpdateBackgroundColor(color);
-            columnNode->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
-        }
-    }, [weak = AceType::WeakClaim(this), selectedIndex = index]() {
-        auto tabBar = weak.Upgrade();
-        if (tabBar) {
-            if (tabBar->tabBarStyles_[selectedIndex] != TabBarStyle::SUBTABBATSTYLE) {
+    AnimationUtils::Animate(
+        option,
+        [weak = AceType::WeakClaim(this), selectedIndex = index, color = color]() {
+            auto tabBar = weak.Upgrade();
+            if (tabBar) {
                 auto host = tabBar->GetHost();
+                CHECK_NULL_VOID(host);
                 auto columnNode = AceType::DynamicCast<FrameNode>(host->GetChildAtIndex(selectedIndex));
+                CHECK_NULL_VOID(columnNode);
                 auto renderContext = columnNode->GetRenderContext();
-                renderContext->ResetBorderRadius();
+                CHECK_NULL_VOID(renderContext);
+                if (tabBar->tabBarStyles_[selectedIndex] != TabBarStyle::SUBTABBATSTYLE) {
+                    BorderRadiusProperty borderRadiusProperty;
+                    auto pipelineContext = PipelineContext::GetCurrentContext();
+                    auto tabTheme = pipelineContext->GetTheme<TabTheme>();
+                    borderRadiusProperty.SetRadius(tabTheme->GetFocusIndicatorRadius());
+                    renderContext->UpdateBorderRadius(borderRadiusProperty);
+                }
+                renderContext->UpdateBackgroundColor(color);
                 columnNode->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
             }
-        }
-    });
+        },
+        [weak = AceType::WeakClaim(this), selectedIndex = index]() {
+            auto tabBar = weak.Upgrade();
+            if (tabBar) {
+                if (tabBar->tabBarStyles_[selectedIndex] != TabBarStyle::SUBTABBATSTYLE) {
+                    auto host = tabBar->GetHost();
+                    auto columnNode = AceType::DynamicCast<FrameNode>(host->GetChildAtIndex(selectedIndex));
+                    auto renderContext = columnNode->GetRenderContext();
+                    renderContext->ResetBorderRadius();
+                    columnNode->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
+                }
+            }
+        });
 }
 
 void TabBarPattern::OnTabBarIndexChange(int32_t index)
@@ -1740,13 +1744,11 @@ void TabBarPattern::UpdateGradientRegions(bool needMarkDirty)
         auto visibleItemStartPos = visibleItemPosition_.begin()->second.startPos;
         auto visibleItemEndPos = visibleItemPosition_.rbegin()->second.endPos;
         if (visibleItemStartIndex > 0 || LessNotEqual(visibleItemStartPos, scrollMargin_)) {
-            auto gradientIndex = axis == Axis::HORIZONTAL ? (isRTL_ ? RIGHT_GRADIENT : LEFT_GRADIENT)
-                                                          : TOP_GRADIENT;
+            auto gradientIndex = axis == Axis::HORIZONTAL ? (isRTL_ ? RIGHT_GRADIENT : LEFT_GRADIENT) : TOP_GRADIENT;
             gradientRegions_[gradientIndex] = true;
         }
         if (visibleItemEndIndex < childCount - 1 || GreatNotEqual(visibleItemEndPos + scrollMargin_, mainSize)) {
-            auto gradientIndex = axis == Axis::HORIZONTAL ? (isRTL_ ? LEFT_GRADIENT : RIGHT_GRADIENT)
-                                                          : BOTTOM_GRADIENT;
+            auto gradientIndex = axis == Axis::HORIZONTAL ? (isRTL_ ? LEFT_GRADIENT : RIGHT_GRADIENT) : BOTTOM_GRADIENT;
             gradientRegions_[gradientIndex] = true;
         }
     }
@@ -1785,13 +1787,16 @@ void TabBarPattern::UpdateTextColorAndFontWeight(int32_t indicator)
         auto isSelected = columnNode->GetId() == selectedColumnId;
         if (index >= 0 && index < static_cast<int32_t>(labelStyles_.size())) {
             if (isSelected) {
-                auto selectColor = selectedModes_[index] == SelectedMode::BOARD && axis == Axis::HORIZONTAL ?
-                    tabTheme->GetSubTabBoardTextOnColor() : tabTheme->GetSubTabTextOnColor();
-                textLayoutProperty->UpdateTextColor(labelStyles_[index].selectedColor.has_value() ?
-                    labelStyles_[index].selectedColor.value() : selectColor);
+                auto selectColor = selectedModes_[index] == SelectedMode::BOARD && axis == Axis::HORIZONTAL
+                                       ? tabTheme->GetSubTabBoardTextOnColor()
+                                       : tabTheme->GetSubTabTextOnColor();
+                textLayoutProperty->UpdateTextColor(labelStyles_[index].selectedColor.has_value()
+                                                        ? labelStyles_[index].selectedColor.value()
+                                                        : selectColor);
             } else {
-                textLayoutProperty->UpdateTextColor(labelStyles_[index].unselectedColor.has_value() ?
-                    labelStyles_[index].unselectedColor.value() : tabTheme->GetSubTabTextOffColor());
+                textLayoutProperty->UpdateTextColor(labelStyles_[index].unselectedColor.has_value()
+                                                        ? labelStyles_[index].unselectedColor.value()
+                                                        : tabTheme->GetSubTabTextOffColor());
             }
         }
         if (IsNeedUpdateFontWeight(index)) {
@@ -1845,11 +1850,13 @@ void TabBarPattern::UpdateImageColor(int32_t indicator)
         auto imageSourceInfo = imageLayoutProperty->GetImageSourceInfo().value_or(info);
         if (index >= 0 && index < static_cast<int32_t>(iconStyles_.size())) {
             if (indicator == index) {
-                imagePaintProperty->UpdateSvgFillColor(iconStyles_[index].selectedColor.has_value() ?
-                    iconStyles_[index].selectedColor.value() : tabTheme->GetBottomTabIconOn());
+                imagePaintProperty->UpdateSvgFillColor(iconStyles_[index].selectedColor.has_value()
+                                                           ? iconStyles_[index].selectedColor.value()
+                                                           : tabTheme->GetBottomTabIconOn());
             } else {
-                imagePaintProperty->UpdateSvgFillColor(iconStyles_[index].unselectedColor.has_value() ?
-                    iconStyles_[index].unselectedColor.value() : tabTheme->GetBottomTabIconOff());
+                imagePaintProperty->UpdateSvgFillColor(iconStyles_[index].unselectedColor.has_value()
+                                                           ? iconStyles_[index].unselectedColor.value()
+                                                           : tabTheme->GetBottomTabIconOff());
             }
         }
         imageLayoutProperty->UpdateImageSourceInfo(imageSourceInfo);
@@ -1873,7 +1880,7 @@ void TabBarPattern::UpdateSymbolStats(int32_t index, int32_t preIndex)
     if (tabBarPattern->IsContainsBuilder()) {
         return;
     }
-    std::vector<int32_t> indexes = {index, preIndex};
+    std::vector<int32_t> indexes = { index, preIndex };
     for (uint32_t i = 0; i < indexes.size(); i++) {
         if (indexes[i] < 0 || indexes[i] >= static_cast<int32_t>(symbolArray_.size())) {
             continue;
@@ -1889,14 +1896,14 @@ void TabBarPattern::UpdateSymbolStats(int32_t index, int32_t preIndex)
         CHECK_NULL_VOID(symbolLayoutProperty);
         TabContentModelNG::UpdateDefaultSymbol(tabTheme, symbolLayoutProperty);
         if (i == 0) {
-            symbolLayoutProperty->UpdateSymbolColorList({tabTheme->GetBottomTabSymbolOn()});
+            symbolLayoutProperty->UpdateSymbolColorList({ tabTheme->GetBottomTabSymbolOn() });
             auto modifierOnApply = symbolArray_[indexes[i]].onApply;
             UpdateSymbolApply(symbolNode, symbolLayoutProperty, indexes[i], "selected");
             if (preIndex != -1) {
                 TabContentModelNG::UpdateSymbolEffect(symbolLayoutProperty, true);
             }
         } else {
-            symbolLayoutProperty->UpdateSymbolColorList({tabTheme->GetBottomTabSymbolOff()});
+            symbolLayoutProperty->UpdateSymbolColorList({ tabTheme->GetBottomTabSymbolOff() });
             UpdateSymbolApply(symbolNode, symbolLayoutProperty, indexes[i], "normal");
         }
         symbolNode->MarkModifyDone();
@@ -2021,7 +2028,8 @@ void TabBarPattern::PlayTabBarTranslateAnimation(AnimationOption option, float t
     });
     host->UpdateAnimatablePropertyFloat(TAB_BAR_PROPERTY_NAME, currentOffset_);
     translateAnimationIsRunning_ = true;
-    translateAnimation_ = AnimationUtils::StartAnimation(option,
+    translateAnimation_ = AnimationUtils::StartAnimation(
+        option,
         [host, targetCurrentOffset]() {
             host->UpdateAnimatablePropertyFloat(TAB_BAR_PROPERTY_NAME, targetCurrentOffset);
         },
@@ -2032,8 +2040,8 @@ void TabBarPattern::PlayTabBarTranslateAnimation(AnimationOption option, float t
         });
 }
 
-void TabBarPattern::PlayIndicatorTranslateAnimation(AnimationOption option, RectF originalPaintRect,
-    RectF targetPaintRect, float targetOffset)
+void TabBarPattern::PlayIndicatorTranslateAnimation(
+    AnimationOption option, RectF originalPaintRect, RectF targetPaintRect, float targetOffset)
 {
     auto weak = AceType::WeakClaim(this);
     const auto& pattern = weak.Upgrade();
@@ -2057,7 +2065,7 @@ void TabBarPattern::PlayIndicatorTranslateAnimation(AnimationOption option, Rect
                 return;
             }
             tabBarPattern->turnPageRate_ = (value - tabBarPattern->indicatorStartPos_) /
-                (tabBarPattern->indicatorEndPos_ - tabBarPattern->indicatorStartPos_);
+                                           (tabBarPattern->indicatorEndPos_ - tabBarPattern->indicatorStartPos_);
             tabBarPattern->UpdateIndicatorCurrentOffset(0.0f);
         });
     } else {
@@ -2069,14 +2077,15 @@ void TabBarPattern::PlayIndicatorTranslateAnimation(AnimationOption option, Rect
                 return;
             }
             tabBarPattern->turnPageRate_ = (value - tabBarPattern->indicatorStartPos_) /
-                (tabBarPattern->indicatorEndPos_ - tabBarPattern->indicatorStartPos_);
+                                           (tabBarPattern->indicatorEndPos_ - tabBarPattern->indicatorStartPos_);
             tabBarPattern->UpdateIndicatorCurrentOffset(
                 static_cast<float>(value - tabBarPattern->currentIndicatorOffset_));
         });
     }
     host->UpdateAnimatablePropertyFloat(propertyName, indicatorStartPos_);
     indicatorAnimationIsRunning_ = true;
-    tabbarIndicatorAnimation_ = AnimationUtils::StartAnimation(option,
+    tabbarIndicatorAnimation_ = AnimationUtils::StartAnimation(
+        option,
         [host, propertyName, endPos = indicatorEndPos_]() {
             host->UpdateAnimatablePropertyFloat(propertyName, endPos);
         },
@@ -2113,8 +2122,8 @@ void TabBarPattern::TriggerTranslateAnimation(int32_t currentIndex, int32_t targ
     CHECK_NULL_VOID(tabTheme);
     UpdateAnimationDuration();
     AnimationOption option = AnimationOption();
-    option.SetDuration(static_cast<int32_t>(GetAnimationDuration().value_or(
-        tabTheme->GetTabContentAnimationDuration())));
+    option.SetDuration(
+        static_cast<int32_t>(GetAnimationDuration().value_or(tabTheme->GetTabContentAnimationDuration())));
     option.SetCurve(curve);
     option.SetFillMode(FillMode::FORWARDS);
 
@@ -2158,17 +2167,16 @@ float TabBarPattern::CalculateTargetOffset(int32_t targetIndex)
     auto frontChildrenMainSize = CalculateFrontChildrenMainSize(targetIndex);
     auto backChildrenMainSize = CalculateBackChildrenMainSize(targetIndex);
     if (Negative(space)) {
-        targetOffset = isRTL_ && axis_ == Axis::HORIZONTAL ? (startPos - scrollMargin_)
-                                                            : (scrollMargin_ - startPos);
+        targetOffset = isRTL_ && axis_ == Axis::HORIZONTAL ? (startPos - scrollMargin_) : (scrollMargin_ - startPos);
     } else if (LessOrEqual(frontChildrenMainSize, space)) {
         targetOffset = isRTL_ && axis_ == Axis::HORIZONTAL ? (startPos - frontChildrenMainSize)
-                                                            : (frontChildrenMainSize - startPos);
+                                                           : (frontChildrenMainSize - startPos);
     } else if (LessOrEqual(backChildrenMainSize, space)) {
         auto host = GetHost();
         CHECK_NULL_RETURN(host, targetOffset);
         auto mainSize = host->GetGeometryNode()->GetPaddingSize().MainSize(axis_);
         targetOffset = isRTL_ && axis_ == Axis::HORIZONTAL ? (backChildrenMainSize - (mainSize - endPos))
-                                                            : (mainSize - backChildrenMainSize - endPos);
+                                                           : (mainSize - backChildrenMainSize - endPos);
     } else {
         targetOffset = isRTL_ && axis_ == Axis::HORIZONTAL ? (startPos - space) : (space - startPos);
     }
@@ -2206,9 +2214,10 @@ RefPtr<NodePaintMethod> TabBarPattern::CreateNodePaintMethod()
     GetIndicatorStyle(indicatorStyle, indicatorOffset);
     indicatorOffset.AddX(-indicatorStyle.width.ConvertToPx() / HALF_OF_WIDTH);
     auto hasIndicator = std::count(selectedModes_.begin(), selectedModes_.end(), SelectedMode::INDICATOR) ==
-        static_cast<int32_t>(selectedModes_.size()) && !NearZero(tabBarItemRect.Height());
-    return MakeRefPtr<TabBarPaintMethod>(tabBarModifier_, gradientRegions_, bgColor, indicatorStyle,
-        indicatorOffset, hasIndicator);
+                            static_cast<int32_t>(selectedModes_.size()) &&
+                        !NearZero(tabBarItemRect.Height());
+    return MakeRefPtr<TabBarPaintMethod>(
+        tabBarModifier_, gradientRegions_, bgColor, indicatorStyle, indicatorOffset, hasIndicator);
 }
 
 Color TabBarPattern::GetTabBarBackgroundColor() const
@@ -2298,14 +2307,17 @@ void TabBarPattern::CalculateIndicatorStyle(
         nextIndicatorStyle.width = Dimension(nextItemRect.Width());
     }
 
-    indicatorStyle.width = Dimension(indicatorStyle.width.ConvertToPx() +
-        (nextIndicatorStyle.width.ConvertToPx() - indicatorStyle.width.ConvertToPx()) * turnPageRate_);
-    indicatorStyle.marginTop = Dimension(indicatorStyle.marginTop.ConvertToPx() +
+    indicatorStyle.width =
+        Dimension(indicatorStyle.width.ConvertToPx() +
+                  (nextIndicatorStyle.width.ConvertToPx() - indicatorStyle.width.ConvertToPx()) * turnPageRate_);
+    indicatorStyle.marginTop = Dimension(
+        indicatorStyle.marginTop.ConvertToPx() +
         (nextIndicatorStyle.marginTop.ConvertToPx() - indicatorStyle.marginTop.ConvertToPx()) * turnPageRate_);
-    indicatorStyle.height = Dimension(indicatorStyle.height.ConvertToPx() +
-        (nextIndicatorStyle.height.ConvertToPx() - indicatorStyle.height.ConvertToPx()) * turnPageRate_);
+    indicatorStyle.height =
+        Dimension(indicatorStyle.height.ConvertToPx() +
+                  (nextIndicatorStyle.height.ConvertToPx() - indicatorStyle.height.ConvertToPx()) * turnPageRate_);
     LinearColor color = LinearColor(indicatorStyle.color) +
-        (LinearColor(nextIndicatorStyle.color) - LinearColor(indicatorStyle.color)) * turnPageRate_;
+                        (LinearColor(nextIndicatorStyle.color) - LinearColor(indicatorStyle.color)) * turnPageRate_;
     indicatorStyle.color = color.ToColor();
     indicatorOffset.SetY(startItemRect.GetY() + (nextItemRect.GetY() - startItemRect.GetY()) * turnPageRate_);
 }
@@ -2387,7 +2399,7 @@ void TabBarPattern::SetEdgeEffectCallback(const RefPtr<ScrollEdgeEffect>& scroll
         }
         if (tabBar->isRTL_ && tabBar->axis_ == Axis::HORIZONTAL) {
             return geometryNode->GetPaddingSize().Width() - tabBar->visibleItemPosition_.rbegin()->second.endPos +
-                tabBar->currentDelta_;
+                   tabBar->currentDelta_;
         } else {
             return tabBar->visibleItemPosition_.begin()->second.startPos + tabBar->currentDelta_;
         }
@@ -2403,7 +2415,7 @@ void TabBarPattern::SetEdgeEffectCallback(const RefPtr<ScrollEdgeEffect>& scroll
             return geometryNode->GetPaddingSize().MainSize(tabBar->axis_) - tabBar->scrollMargin_;
         }
         auto visibleChildrenMainSize = tabBar->visibleItemPosition_.rbegin()->second.endPos -
-            tabBar->visibleItemPosition_.begin()->second.startPos;
+                                       tabBar->visibleItemPosition_.begin()->second.startPos;
         return geometryNode->GetPaddingSize().MainSize(tabBar->axis_) - visibleChildrenMainSize - tabBar->scrollMargin_;
     };
     auto trailingCallback = [weak = AceType::WeakClaim(this)]() -> double {
@@ -2458,10 +2470,10 @@ bool TabBarPattern::IsOutOfBoundary()
     auto visibleItemStartPos = visibleItemPosition_.begin()->second.startPos;
     auto visibleItemEndPos = visibleItemPosition_.rbegin()->second.endPos;
     auto mainSize = geometryNode->GetPaddingSize().MainSize(axis_);
-    bool outOfStart = Positive(visibleItemStartPos - scrollMargin_) &&
-        GreatNotEqual(visibleItemEndPos + scrollMargin_, mainSize);
-    bool outOfEnd = LessNotEqual(visibleItemEndPos + scrollMargin_, mainSize) &&
-        Negative(visibleItemStartPos - scrollMargin_);
+    bool outOfStart =
+        Positive(visibleItemStartPos - scrollMargin_) && GreatNotEqual(visibleItemEndPos + scrollMargin_, mainSize);
+    bool outOfEnd =
+        LessNotEqual(visibleItemEndPos + scrollMargin_, mainSize) && Negative(visibleItemStartPos - scrollMargin_);
     return outOfStart || outOfEnd;
 }
 
@@ -2494,7 +2506,7 @@ void TabBarPattern::SetAccessibilityAction()
         auto frameNode = pattern->GetHost();
         CHECK_NULL_VOID(frameNode);
         if (tabBarLayoutProperty->GetTabBarMode().value_or(TabBarMode::FIXED) == TabBarMode::SCROLLABLE &&
-           frameNode->TotalChildCount() - MASK_COUNT > 1) {
+            frameNode->TotalChildCount() - MASK_COUNT > 1) {
             auto index = pattern->GetIndicator() - 1;
             pattern->FocusIndexChange(index);
             // AccessibilityEventType::SCROLL_END
@@ -2533,8 +2545,8 @@ void TabBarPattern::OnRestoreInfo(const std::string& restoreInfo)
     auto tabsPattern = tabsFrameNode->GetPattern<TabsPattern>();
     tabBarLayoutProperty->UpdateIndicator(index);
     UpdateAnimationDuration();
-    if (GetAnimationDuration().has_value()
-        && (!tabsPattern || tabsPattern->GetAnimateMode() != TabAnimateMode::NO_ANIMATION)) {
+    if (GetAnimationDuration().has_value() &&
+        (!tabsPattern || tabsPattern->GetAnimateMode() != TabAnimateMode::NO_ANIMATION)) {
         swiperController_->SwipeTo(index);
     } else {
         swiperController_->SwipeToWithoutAnimation(index);
@@ -2630,7 +2642,6 @@ void TabBarPattern::TabBarClickEvent(int32_t index) const
     auto event = *tabBarClickEvent;
     event(index);
 }
-
 
 void TabBarPattern::OnCustomContentTransition(int32_t fromIndex, int32_t toIndex)
 {
@@ -2749,26 +2760,26 @@ void TabBarPattern::InitTurnPageRateEvent()
     auto eventHub = swiperNode->GetEventHub<SwiperEventHub>();
     CHECK_NULL_VOID(eventHub);
     if (!animationStartEvent_) {
-        AnimationStartEvent animationStartEvent =
-            [weak = WeakClaim(this)](int32_t index, int32_t targetIndex, const AnimationCallbackInfo& info) {
-                auto pattern = weak.Upgrade();
-                if (pattern) {
-                    pattern->HandleBottomTabBarAnimation(targetIndex);
-                }
-            };
+        AnimationStartEvent animationStartEvent = [weak = WeakClaim(this)](int32_t index, int32_t targetIndex,
+                                                      const AnimationCallbackInfo& info) {
+            auto pattern = weak.Upgrade();
+            if (pattern) {
+                pattern->HandleBottomTabBarAnimation(targetIndex);
+            }
+        };
         animationStartEvent_ = std::make_shared<AnimationStartEvent>(std::move(animationStartEvent));
         eventHub->AddAnimationStartEvent(animationStartEvent_);
     }
     if (!animationEndEvent_) {
-        AnimationEndEvent animationEndEvent =
-            [weak = WeakClaim(this)](int32_t index, const AnimationCallbackInfo& info) {
-                PerfMonitor::GetPerfMonitor()->End(PerfConstants::APP_TAB_SWITCH, true);
-                auto pattern = weak.Upgrade();
-                if (pattern && (NearZero(pattern->turnPageRate_) || NearEqual(pattern->turnPageRate_, 1.0f))) {
-                    pattern->isTouchingSwiper_ = false;
-                }
-                pattern->SetMaskAnimationExecuted(false);
-            };
+        AnimationEndEvent animationEndEvent = [weak = WeakClaim(this)](
+                                                  int32_t index, const AnimationCallbackInfo& info) {
+            PerfMonitor::GetPerfMonitor()->End(PerfConstants::APP_TAB_SWITCH, true);
+            auto pattern = weak.Upgrade();
+            if (pattern && (NearZero(pattern->turnPageRate_) || NearEqual(pattern->turnPageRate_, 1.0f))) {
+                pattern->isTouchingSwiper_ = false;
+            }
+            pattern->SetMaskAnimationExecuted(false);
+        };
         animationEndEvent_ = std::make_shared<AnimationEndEvent>(std::move(animationEndEvent));
         eventHub->AddAnimationEndEvent(animationEndEvent_);
     }
@@ -2777,8 +2788,8 @@ void TabBarPattern::InitTurnPageRateEvent()
 void TabBarPattern::HandleBottomTabBarAnimation(int32_t index)
 {
     auto preIndex = GetImageColorOnIndex().value_or(indicator_);
-    if (preIndex < 0 || preIndex >= static_cast<int32_t>(tabBarStyles_.size())
-        || index < 0 || index >= static_cast<int32_t>(tabBarStyles_.size())) {
+    if (preIndex < 0 || preIndex >= static_cast<int32_t>(tabBarStyles_.size()) || index < 0 ||
+        index >= static_cast<int32_t>(tabBarStyles_.size())) {
         return;
     }
     if (tabBarStyles_[preIndex] != TabBarStyle::BOTTOMTABBATSTYLE &&
@@ -2837,7 +2848,7 @@ void TabBarPattern::UpdateAnimationDuration()
     CHECK_NULL_VOID(swiperPaintProperty);
     duration = static_cast<int32_t>(tabTheme->GetTabContentAnimationDuration());
     if ((Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN) &&
-        std::count(tabBarStyles_.begin(), tabBarStyles_.end(), TabBarStyle::BOTTOMTABBATSTYLE)) ||
+            std::count(tabBarStyles_.begin(), tabBarStyles_.end(), TabBarStyle::BOTTOMTABBATSTYLE)) ||
         (!animationDuration_.has_value() && Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN))) {
         duration = 0;
     }

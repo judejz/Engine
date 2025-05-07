@@ -23,6 +23,7 @@
 namespace OHOS::Ace {
 class MockSystemBarStyle : public SystemBarStyle {
     DECLARE_ACE_TYPE(MockSystemBarStyle, SystemBarStyle);
+
 public:
     MockSystemBarStyle() = default;
     ~MockSystemBarStyle() override = default;

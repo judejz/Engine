@@ -16,8 +16,8 @@
 #include "gtest/gtest.h"
 #include "limit_number.h"
 
-#include "ui/rs_proxy_node.h"
 #include "ui/rs_canvas_node.h"
+#include "ui/rs_proxy_node.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -26,9 +26,12 @@ namespace OHOS::Rosen {
 class RSProxyNodeTest : public testing::Test {
 public:
     constexpr static float floatData[] = {
-        0.0f, 485.44f, -34.4f,
-        std::numeric_limits<float>::max(), std::numeric_limits<float>::min(),
-        };
+        0.0f,
+        485.44f,
+        -34.4f,
+        std::numeric_limits<float>::max(),
+        std::numeric_limits<float>::min(),
+    };
     static void SetUpTestCase();
     static void TearDownTestCase();
     void SetUp() override;
@@ -47,7 +50,7 @@ void RSProxyNodeTest::TearDown() {}
  */
 HWTEST_F(RSProxyNodeTest, LifeCycle001, TestSize.Level1)
 {
-	// return shared_ptr
+    // return shared_ptr
     constexpr NodeId nodeId = TestSrc::limitNumber::Uint64[1];
     auto node = RSProxyNode::Create(nodeId);
     ASSERT_TRUE(node != nullptr);
@@ -66,7 +69,7 @@ HWTEST_F(RSProxyNodeTest, LifeCycle001, TestSize.Level1)
  */
 HWTEST_F(RSProxyNodeTest, LifeCycle002, TestSize.Level1)
 {
-	// return shared_ptr
+    // return shared_ptr
     constexpr NodeId nodeId = TestSrc::limitNumber::Uint64[1];
     auto node = RSProxyNode::Create(nodeId);
     ASSERT_TRUE(node != nullptr);
@@ -85,7 +88,7 @@ HWTEST_F(RSProxyNodeTest, LifeCycle002, TestSize.Level1)
  */
 HWTEST_F(RSProxyNodeTest, LifeCycle003, TestSize.Level1)
 {
-	// return shared_ptr
+    // return shared_ptr
     constexpr NodeId nodeId = TestSrc::limitNumber::Uint64[1];
     auto node = RSProxyNode::Create(nodeId);
     ASSERT_TRUE(node != nullptr);
@@ -94,7 +97,7 @@ HWTEST_F(RSProxyNodeTest, LifeCycle003, TestSize.Level1)
     RSProxyNode::SharedPtr child2 = RSProxyNode::Create(child1->GetId());
     ASSERT_FALSE(child2 != nullptr);
 
-    //for test
+    // for test
     int index = 1;
     node->AddChild(child1, index);
     node->RemoveChild(child1);
@@ -108,7 +111,7 @@ HWTEST_F(RSProxyNodeTest, LifeCycle003, TestSize.Level1)
  */
 HWTEST_F(RSProxyNodeTest, LifeCycle004, TestSize.Level1)
 {
-	// return shared_ptr
+    // return shared_ptr
     constexpr NodeId nodeId = TestSrc::limitNumber::Uint64[1];
     auto node = RSProxyNode::Create(nodeId);
     ASSERT_TRUE(node != nullptr);
@@ -117,7 +120,7 @@ HWTEST_F(RSProxyNodeTest, LifeCycle004, TestSize.Level1)
     RSProxyNode::SharedPtr child2 = RSProxyNode::Create(child1->GetId());
     ASSERT_FALSE(child2 != nullptr);
 
-    const Vector4f& bounds = {0.1};
+    const Vector4f& bounds = { 0.1 };
     float positionX = 0.1;
     float positionY = 0.1;
     float width = 0.1;
@@ -135,7 +138,7 @@ HWTEST_F(RSProxyNodeTest, LifeCycle004, TestSize.Level1)
  */
 HWTEST_F(RSProxyNodeTest, LifeCycle005, TestSize.Level1)
 {
-	// return shared_ptr
+    // return shared_ptr
     constexpr NodeId nodeId = TestSrc::limitNumber::Uint64[1];
     auto node = RSProxyNode::Create(nodeId);
     ASSERT_TRUE(node != nullptr);
@@ -144,7 +147,7 @@ HWTEST_F(RSProxyNodeTest, LifeCycle005, TestSize.Level1)
     RSProxyNode::SharedPtr child2 = RSProxyNode::Create(child1->GetId());
     ASSERT_FALSE(child2 != nullptr);
 
-    const Vector4f& frame = {0.1};
+    const Vector4f& frame = { 0.1 };
     float positionX = 0.1;
     float positionY = 0.1;
     float width = 0.1;
@@ -162,7 +165,7 @@ HWTEST_F(RSProxyNodeTest, LifeCycle005, TestSize.Level1)
  */
 HWTEST_F(RSProxyNodeTest, LifeCycle007, TestSize.Level1)
 {
-	// return shared_ptr
+    // return shared_ptr
     constexpr NodeId nodeId = TestSrc::limitNumber::Uint64[1];
     auto node = RSProxyNode::Create(nodeId);
     ASSERT_TRUE(node != nullptr);
@@ -175,4 +178,4 @@ HWTEST_F(RSProxyNodeTest, LifeCycle007, TestSize.Level1)
     NodeId res = node->GetHierarchyCommandNodeId();
     ASSERT_FALSE(res != 0);
 }
-}
+} // namespace OHOS::Rosen

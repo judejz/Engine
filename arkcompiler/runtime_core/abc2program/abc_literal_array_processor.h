@@ -22,8 +22,7 @@ namespace panda::abc2program {
 
 class AbcLiteralArrayProcessor : public AbcFileEntityProcessor {
 public:
-    AbcLiteralArrayProcessor(panda_file::File::EntityId entity_id,
-                             Abc2ProgramEntityContainer &entity_container,
+    AbcLiteralArrayProcessor(panda_file::File::EntityId entity_id, Abc2ProgramEntityContainer &entity_container,
                              panda_file::LiteralDataAccessor &literal_data_accessor);
     void FillProgramData() override;
     void FillModuleRequestPhase();
@@ -39,6 +38,6 @@ private:
     pandasm::LiteralArray literal_array_;
 };
 
-} // namespace panda::abc2program
+}  // namespace panda::abc2program
 
-#endif // ABC2PROGRAM_ABC_LITERAL_ARRAY_PROCESSOR_H
+#endif  // ABC2PROGRAM_ABC_LITERAL_ARRAY_PROCESSOR_H

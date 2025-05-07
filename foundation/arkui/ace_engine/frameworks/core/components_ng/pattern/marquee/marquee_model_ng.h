@@ -42,8 +42,8 @@ public:
     static void SetFontFamily(FrameNode* frameNode, const std::optional<std::vector<std::string>>& fontFamilies);
     static void SetFontSize(FrameNode* frameNode, const std::optional<Dimension>& fontSize);
     static void SetTextColor(FrameNode* frameNode, const std::optional<Color>& textColor);
-    static void SetMarqueeUpdateStrategy(FrameNode* frameNode,
-        const std::optional<MarqueeUpdateStrategy>& marqueeUpdateStrategy);
+    static void SetMarqueeUpdateStrategy(
+        FrameNode* frameNode, const std::optional<MarqueeUpdateStrategy>& marqueeUpdateStrategy);
     static void SetOnStart(FrameNode* frameNode, std::function<void()>&& onChange);
     static void SetOnBounce(FrameNode* frameNode, std::function<void()>&& onChange);
     static void SetOnFinish(FrameNode* frameNode, std::function<void()>&& onChange);

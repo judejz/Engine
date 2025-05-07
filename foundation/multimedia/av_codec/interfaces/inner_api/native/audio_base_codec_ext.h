@@ -14,26 +14,28 @@
  */
 #ifndef AUDIO_BASE_CODEC_EXT_H
 #define AUDIO_BASE_CODEC_EXT_H
-#include <string>
 #include <stdint.h>
+#include <string>
 
 namespace OHOS {
 namespace MediaAVCodec {
 class AudioBaseCodecExt {
 public:
-    virtual ~AudioBaseCodecExt() = default;
-    virtual int32_t Init() = 0;
-    virtual int32_t ProcessSendData(void *inputBuffer, int32_t *len) = 0;
-    virtual int32_t ProcessRecieveData(unsigned char **outBuffer, int32_t len) = 0;
-    virtual int32_t SetPluginParameter(int32_t key, int32_t value) = 0;
-    virtual int32_t Reset() = 0;
-    virtual int32_t Release() = 0;
-    virtual int32_t Flush() = 0;
-    virtual int32_t GetInputBufferSize() = 0;
-    virtual int32_t GetOutputBufferSize() = 0;
+  virtual ~AudioBaseCodecExt() = default;
+  virtual int32_t Init() = 0;
+  virtual int32_t ProcessSendData(void *inputBuffer, int32_t *len) = 0;
+  virtual int32_t ProcessRecieveData(unsigned char **outBuffer,
+                                     int32_t len) = 0;
+  virtual int32_t SetPluginParameter(int32_t key, int32_t value) = 0;
+  virtual int32_t Reset() = 0;
+  virtual int32_t Release() = 0;
+  virtual int32_t Flush() = 0;
+  virtual int32_t GetInputBufferSize() = 0;
+  virtual int32_t GetOutputBufferSize() = 0;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS
 
-typedef int32_t OpusPluginClassCreateFun(OHOS::MediaAVCodec::AudioBaseCodecExt **pluginPtr);
+typedef int32_t
+OpusPluginClassCreateFun(OHOS::MediaAVCodec::AudioBaseCodecExt **pluginPtr);
 #endif

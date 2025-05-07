@@ -14,6 +14,7 @@
  */
 
 #include "brightness_filter_unittest.h"
+
 #include "brightness_filter.h"
 
 using namespace testing;

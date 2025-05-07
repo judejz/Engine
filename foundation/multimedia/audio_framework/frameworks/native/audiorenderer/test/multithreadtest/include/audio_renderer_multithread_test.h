@@ -16,29 +16,30 @@
 #ifndef AUDIO_RENDERER_MULTITHREAD_TEST_H
 #define AUDIO_RENDERER_MULTITHREAD_TEST_H
 
+#include "audio_renderer.h"
+#include "unistd.h"
 #include "gtest/gtest.h"
 #include "gtest/hwext/gtest-multithread.h"
-#include "unistd.h"
-#include "audio_renderer.h"
 
 namespace OHOS {
 namespace AudioStandard {
 class AudioRendererMultithreadTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
-    // Init Renderer
-    static int32_t InitializeRenderer(std::unique_ptr<AudioRenderer> &audioRenderer);
-    // Init Renderer Options
-    static void InitializeRendererOptions(AudioRendererOptions &rendererOptions);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
+  // Init Renderer
+  static int32_t
+  InitializeRenderer(std::unique_ptr<AudioRenderer> &audioRenderer);
+  // Init Renderer Options
+  static void InitializeRendererOptions(AudioRendererOptions &rendererOptions);
 
-    static void Write(std::unique_ptr<AudioRenderer> &audioRenderer);
+  static void Write(std::unique_ptr<AudioRenderer> &audioRenderer);
 };
 } // namespace AudioStandard
 } // namespace OHOS

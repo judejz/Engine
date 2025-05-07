@@ -46,7 +46,7 @@ HWTEST_F(DominatorsTreeTest, dominators_tree_test_001, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -62,13 +62,13 @@ HWTEST_F(DominatorsTreeTest, dominators_tree_test_001, TestSize.Level1)
             EXPECT_NE(bb->GetPredecessor(1)->GetDominator(), nullptr);
             bb->GetPredecessor(0)->AddDominatedBlock(bb->GetPredecessor(1));
             dominators_tree.UpdateAfterResolverInsertion(bb->GetPredecessor(0), bb->GetPredecessor(1),
-                bb->GetPredecessor(0)->GetSuccsBlocks()[0]);
+                                                         bb->GetPredecessor(0)->GetSuccsBlocks()[0]);
             EXPECT_TRUE(dominators_tree.IsValid());
         }
     });
     EXPECT_TRUE(status);
 }
-    
+
 /**
  * @tc.name: dominators_tree_test_002
  * @tc.desc: Verify the UpdateAfterResolverInsertion function.
@@ -81,7 +81,7 @@ HWTEST_F(DominatorsTreeTest, dominators_tree_test_002, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -96,7 +96,7 @@ HWTEST_F(DominatorsTreeTest, dominators_tree_test_002, TestSize.Level1)
             bb->GetPredecessor(1)->SetDominator(bb->GetPredecessor(0));
             EXPECT_NE(bb->GetPredecessor(1)->GetDominator(), nullptr);
             dominators_tree.UpdateAfterResolverInsertion(bb->GetPredecessor(0), bb->GetPredecessor(1),
-                bb->GetSuccessor(0));
+                                                         bb->GetSuccessor(0));
             EXPECT_TRUE(dominators_tree.IsValid());
         }
     });
@@ -115,7 +115,7 @@ HWTEST_F(DominatorsTreeTest, dominators_tree_test_003, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }

@@ -67,7 +67,6 @@ void RichEditorPreviewTextTestNg::TearDownTestSuite()
     TestNG::TearDownTestSuite();
 }
 
-
 /**
  * @tc.name: SetPreviewText001
  * @tc.desc: test setPreviewText and decoration available

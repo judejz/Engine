@@ -17,32 +17,31 @@
 #include "securec.h"
 
 namespace panda::ecmascript {
-void BinaryBufferParser::ParseBuffer(void *dst, uint32_t count)
-{
-    if (count > 0 && count + offset_ <= length_) {
-        if (memcpy_s(dst, count, buffer_ + offset_, count) != EOK) {
-            LOG_FULL(FATAL) << "memcpy_s failed";
-        }
-        offset_ = offset_ + count;
-    } else {
-        LOG_FULL(FATAL) << "parse buffer error, length is 0 or overflow";
+void BinaryBufferParser::ParseBuffer(void *dst, uint32_t count) {
+  if (count > 0 && count + offset_ <= length_) {
+    if (memcpy_s(dst, count, buffer_ + offset_, count) != EOK) {
+      LOG_FULL(FATAL) << "memcpy_s failed";
     }
+    offset_ = offset_ + count;
+  } else {
+    LOG_FULL(FATAL) << "parse buffer error, length is 0 or overflow";
+  }
 }
 
-void BinaryBufferParser::ParseBuffer(void *dst, uint32_t count, uint32_t offset)
-{
-    offset_ = offset;
-    ParseBuffer(dst, count);
+void BinaryBufferParser::ParseBuffer(void *dst, uint32_t count,
+                                     uint32_t offset) {
+  offset_ = offset;
+  ParseBuffer(dst, count);
 }
 
-void BinaryBufferParser::ParseBuffer(uint8_t *dst, uint32_t count, uint8_t *src)
-{
-    if (src >= buffer_ && src + count <= buffer_ + length_) {
-        if (memcpy_s(dst, count, src, count) != EOK) {
-            LOG_FULL(FATAL) << "memcpy_s failed";
-        }
-    } else {
-        LOG_FULL(FATAL) << "parse buffer error, length is 0 or overflow";
+void BinaryBufferParser::ParseBuffer(uint8_t *dst, uint32_t count,
+                                     uint8_t *src) {
+  if (src >= buffer_ && src + count <= buffer_ + length_) {
+    if (memcpy_s(dst, count, src, count) != EOK) {
+      LOG_FULL(FATAL) << "memcpy_s failed";
     }
+  } else {
+    LOG_FULL(FATAL) << "parse buffer error, length is 0 or overflow";
+  }
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

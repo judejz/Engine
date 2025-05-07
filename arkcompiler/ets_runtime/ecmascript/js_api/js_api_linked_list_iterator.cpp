@@ -15,8 +15,8 @@
 
 #include "ecmascript/js_api/js_api_linked_list_iterator.h"
 
-#include "ecmascript/base/typed_array_helper.h"
 #include "ecmascript/base/typed_array_helper-inl.h"
+#include "ecmascript/base/typed_array_helper.h"
 #include "ecmascript/builtins/builtins_errors.h"
 #include "ecmascript/containers/containers_errors.h"
 #include "ecmascript/global_env.h"
@@ -29,54 +29,60 @@ namespace panda::ecmascript {
 using BuiltinsBase = base::BuiltinsBase;
 using ContainerError = containers::ContainerError;
 using ErrorFlag = containers::ErrorFlag;
-JSTaggedValue JSAPILinkedListIterator::Next(EcmaRuntimeCallInfo *argv)
-{
-    ASSERT(argv);
-    JSThread *thread = argv->GetThread();
-    [[maybe_unused]] EcmaHandleScope handleScope(thread);
-    JSHandle<JSTaggedValue> input(BuiltinsBase::GetThis(argv));
-    if (!input->IsJSAPILinkedListIterator()) {
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::BIND_ERROR,
-                                                            "The Symbol.iterator method cannot be bound");
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
-    }
-    JSHandle<JSAPILinkedListIterator> iter(input);
-    JSHandle<JSTaggedValue> linkedList(thread, iter->GetIteratedLinkedList());
-    const GlobalEnvConstants *globalConst = thread->GlobalConstants();
-    JSHandle<TaggedDoubleList> list(linkedList);
-    if (linkedList->IsUndefined()) {
-        return globalConst->GetUndefinedIterResult();
-    }
-    int index = static_cast<int>(iter->GetNextIndex());
-    int length = list->Length();
-    if (index >= length) {
-        JSHandle<JSTaggedValue> undefinedHandle = globalConst->GetHandledUndefined();
-        iter->SetIteratedLinkedList(thread, undefinedHandle);
-        return globalConst->GetUndefinedIterResult();
-    }
-    iter->SetNextIndex(index + 1);
-    int dataIndex = static_cast<int>(iter->GetDataIndex());
-    std::pair<int, JSTaggedValue> resultPair = list->GetByDataIndex(dataIndex);
-    iter->SetDataIndex(resultPair.first);
-    JSHandle<JSTaggedValue> value(thread, resultPair.second);
-    return JSIterator::CreateIterResultObject(thread, value, false).GetTaggedValue();
+JSTaggedValue JSAPILinkedListIterator::Next(EcmaRuntimeCallInfo *argv) {
+  ASSERT(argv);
+  JSThread *thread = argv->GetThread();
+  [[maybe_unused]] EcmaHandleScope handleScope(thread);
+  JSHandle<JSTaggedValue> input(BuiltinsBase::GetThis(argv));
+  if (!input->IsJSAPILinkedListIterator()) {
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::BIND_ERROR,
+        "The Symbol.iterator method cannot be bound");
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
+  }
+  JSHandle<JSAPILinkedListIterator> iter(input);
+  JSHandle<JSTaggedValue> linkedList(thread, iter->GetIteratedLinkedList());
+  const GlobalEnvConstants *globalConst = thread->GlobalConstants();
+  JSHandle<TaggedDoubleList> list(linkedList);
+  if (linkedList->IsUndefined()) {
+    return globalConst->GetUndefinedIterResult();
+  }
+  int index = static_cast<int>(iter->GetNextIndex());
+  int length = list->Length();
+  if (index >= length) {
+    JSHandle<JSTaggedValue> undefinedHandle =
+        globalConst->GetHandledUndefined();
+    iter->SetIteratedLinkedList(thread, undefinedHandle);
+    return globalConst->GetUndefinedIterResult();
+  }
+  iter->SetNextIndex(index + 1);
+  int dataIndex = static_cast<int>(iter->GetDataIndex());
+  std::pair<int, JSTaggedValue> resultPair = list->GetByDataIndex(dataIndex);
+  iter->SetDataIndex(resultPair.first);
+  JSHandle<JSTaggedValue> value(thread, resultPair.second);
+  return JSIterator::CreateIterResultObject(thread, value, false)
+      .GetTaggedValue();
 }
 
-JSHandle<JSTaggedValue> JSAPILinkedListIterator::CreateLinkedListIterator(JSThread *thread,
-                                                                          JSHandle<JSTaggedValue> &obj)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    if (!obj->IsJSAPILinkedList()) {
-        if (obj->IsJSProxy() && JSHandle<JSProxy>::Cast(obj)->GetTarget().IsJSAPILinkedList()) {
-            obj = JSHandle<JSTaggedValue>(thread, JSHandle<JSProxy>::Cast(obj)->GetTarget());
-        } else {
-            JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::BIND_ERROR,
-                                                                "The Symbol.iterator method cannot be bound");
-            THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error,
-                                             JSHandle<JSTaggedValue>(thread, JSTaggedValue::Exception()));
-        }
+JSHandle<JSTaggedValue> JSAPILinkedListIterator::CreateLinkedListIterator(
+    JSThread *thread, JSHandle<JSTaggedValue> &obj) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  if (!obj->IsJSAPILinkedList()) {
+    if (obj->IsJSProxy() &&
+        JSHandle<JSProxy>::Cast(obj)->GetTarget().IsJSAPILinkedList()) {
+      obj = JSHandle<JSTaggedValue>(thread,
+                                    JSHandle<JSProxy>::Cast(obj)->GetTarget());
+    } else {
+      JSTaggedValue error = ContainerError::BusinessError(
+          thread, ErrorFlag::BIND_ERROR,
+          "The Symbol.iterator method cannot be bound");
+      THROW_NEW_ERROR_AND_RETURN_VALUE(
+          thread, error,
+          JSHandle<JSTaggedValue>(thread, JSTaggedValue::Exception()));
     }
-    JSHandle<JSTaggedValue> iter(factory->NewJSAPILinkedListIterator(JSHandle<JSAPILinkedList>(obj)));
-    return iter;
+  }
+  JSHandle<JSTaggedValue> iter(
+      factory->NewJSAPILinkedListIterator(JSHandle<JSAPILinkedList>(obj)));
+  return iter;
 }
 } // namespace panda::ecmascript

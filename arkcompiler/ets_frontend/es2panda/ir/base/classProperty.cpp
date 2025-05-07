@@ -27,76 +27,79 @@
 
 namespace panda::es2panda::ir {
 
-void ClassProperty::Iterate(const NodeTraverser &cb) const
-{
-    cb(key_);
+void ClassProperty::Iterate(const NodeTraverser &cb) const {
+  cb(key_);
 
-    if (value_) {
-        cb(value_);
-    }
+  if (value_) {
+    cb(value_);
+  }
 
-    if (typeAnnotation_) {
-        cb(typeAnnotation_);
-    }
+  if (typeAnnotation_) {
+    cb(typeAnnotation_);
+  }
 
-    for (auto *it : decorators_) {
-        cb(it);
-    }
+  for (auto *it : decorators_) {
+    cb(it);
+  }
 }
 
-void ClassProperty::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ClassProperty"},
-                 {"key", key_},
-                 {"value", AstDumper::Optional(value_)},
-                 {"accessibility", AstDumper::Optional(AstDumper::ModifierToString(modifiers_))},
-                 {"abstract", AstDumper::Optional((modifiers_ & ModifierFlags::ABSTRACT) != 0)},
-                 {"static", (modifiers_ & ModifierFlags::STATIC) != 0},
-                 {"readonly", (modifiers_ & ModifierFlags::READONLY) != 0},
-                 {"override", AstDumper::Optional((modifiers_ & ModifierFlags::OVERRIDE) != 0)},
-                 {"declare", (modifiers_ & ModifierFlags::DECLARE) != 0},
-                 {"optional", (modifiers_ & ModifierFlags::OPTIONAL) != 0},
-                 {"computed", isComputed_},
-                 {"typeAnnotation", AstDumper::Optional(typeAnnotation_)},
-                 {"definite", AstDumper::Optional(definite_)},
-                 {"decorators", decorators_}});
+void ClassProperty::Dump(ir::AstDumper *dumper) const {
+  dumper->Add(
+      {{"type", "ClassProperty"},
+       {"key", key_},
+       {"value", AstDumper::Optional(value_)},
+       {"accessibility",
+        AstDumper::Optional(AstDumper::ModifierToString(modifiers_))},
+       {"abstract",
+        AstDumper::Optional((modifiers_ & ModifierFlags::ABSTRACT) != 0)},
+       {"static", (modifiers_ & ModifierFlags::STATIC) != 0},
+       {"readonly", (modifiers_ & ModifierFlags::READONLY) != 0},
+       {"override",
+        AstDumper::Optional((modifiers_ & ModifierFlags::OVERRIDE) != 0)},
+       {"declare", (modifiers_ & ModifierFlags::DECLARE) != 0},
+       {"optional", (modifiers_ & ModifierFlags::OPTIONAL) != 0},
+       {"computed", isComputed_},
+       {"typeAnnotation", AstDumper::Optional(typeAnnotation_)},
+       {"definite", AstDumper::Optional(definite_)},
+       {"decorators", decorators_}});
 }
 
 void ClassProperty::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *ClassProperty::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+ClassProperty::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void ClassProperty::UpdateChildNodes(const NodeUpdater &cb)
-{
-    key_ = std::get<ir::AstNode *>(cb(key_))->AsExpression();
+void ClassProperty::UpdateChildNodes(const NodeUpdater &cb) {
+  key_ = std::get<ir::AstNode *>(cb(key_))->AsExpression();
 
-    if (value_) {
-        value_ = std::get<ir::AstNode *>(cb(value_))->AsExpression();
-    }
+  if (value_) {
+    value_ = std::get<ir::AstNode *>(cb(value_))->AsExpression();
+  }
 
-    if (typeAnnotation_) {
-        typeAnnotation_ = std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
-    }
+  if (typeAnnotation_) {
+    typeAnnotation_ =
+        std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
+  }
 
-    for (auto iter = decorators_.begin(); iter != decorators_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsDecorator();
-    }
+  for (auto iter = decorators_.begin(); iter != decorators_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsDecorator();
+  }
 }
 
-void ClassProperty::UpdateSelf(const NodeUpdater &cb, binder::Binder *binder)
-{
-    if (!IsStatic()) {
-        const ir::ScriptFunction *ctor = util::Helpers::GetContainingConstructor(this);
-        CHECK_NOT_NULL(ctor);
-        auto scopeCtx = binder::LexicalScope<binder::FunctionScope>::Enter(binder, ctor->Scope());
+void ClassProperty::UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) {
+  if (!IsStatic()) {
+    const ir::ScriptFunction *ctor =
+        util::Helpers::GetContainingConstructor(this);
+    CHECK_NOT_NULL(ctor);
+    auto scopeCtx = binder::LexicalScope<binder::FunctionScope>::Enter(
+        binder, ctor->Scope());
 
-        UpdateChildNodes(cb);
-    } else {
-        UpdateChildNodes(cb);
-    }
+    UpdateChildNodes(cb);
+  } else {
+    UpdateChildNodes(cb);
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

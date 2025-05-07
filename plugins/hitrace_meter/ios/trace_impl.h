@@ -17,6 +17,7 @@
 #define PLUGINS_HITRACEMETER_IOS_TRACE_IMPL_H
 
 #include <memory>
+
 #include "plugins/hitrace_meter/trace.h"
 
 namespace OHOS::Plugin {

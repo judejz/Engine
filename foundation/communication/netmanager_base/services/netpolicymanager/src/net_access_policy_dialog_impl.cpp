@@ -19,12 +19,12 @@
 #include <fstream>
 #include <memory>
 #include <set>
-#include <string_ex.h>
 #include <string>
+#include <string_ex.h>
 
+#include "net_mgr_log_wrapper.h"
 #include <ability_manager_client.h>
 #include <message_parcel.h>
-#include "net_mgr_log_wrapper.h"
 
 using namespace OHOS::AAFwk;
 
@@ -74,8 +74,9 @@ bool NetAccessPolicyDialogImpl::ConnectSystemUi(uint32_t uid)
     return true;
 }
 
-void NetAccessPolicyDialogImpl::DialogAbilityConnection::OnAbilityConnectDone(
-    const AppExecFwk::ElementName& element, const sptr<IRemoteObject>& remoteObject, int resultCode)
+void NetAccessPolicyDialogImpl::DialogAbilityConnection::OnAbilityConnectDone(const AppExecFwk::ElementName &element,
+                                                                              const sptr<IRemoteObject> &remoteObject,
+                                                                              int resultCode)
 {
     NETMGR_LOG_I("OnAbilityConnectDone");
     std::lock_guard lock(mutex_);
@@ -97,7 +98,7 @@ void NetAccessPolicyDialogImpl::DialogAbilityConnection::OnAbilityConnectDone(
     data.WriteString16(u"UIExtensionProvider");
     data.WriteString16(u"parameters");
     data.WriteString16(Str8ToStr16(tmpParameters));
- 
+
     int32_t ret = remoteObject->SendRequest(IAbilityConnection::ON_ABILITY_CONNECT_DONE, data, reply, option);
     if (ret != ERR_OK) {
         NETMGR_LOG_E("Show power dialog is failed:%{public}d", ret);
@@ -107,8 +108,8 @@ void NetAccessPolicyDialogImpl::DialogAbilityConnection::OnAbilityConnectDone(
     NETMGR_LOG_I("Show network access policy dialog is success");
 }
 
-void NetAccessPolicyDialogImpl::DialogAbilityConnection::OnAbilityDisconnectDone(
-    const AppExecFwk::ElementName& element, int resultCode)
+void NetAccessPolicyDialogImpl::DialogAbilityConnection::OnAbilityDisconnectDone(const AppExecFwk::ElementName &element,
+                                                                                 int resultCode)
 {
     NETMGR_LOG_I("OnAbilityDisconnectDone");
     std::lock_guard lock(mutex_);

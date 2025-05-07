@@ -18,21 +18,28 @@
 
 namespace opts {
 
-/* ##################### BOOL Options ############################################################### */
+/* ##################### BOOL Options
+ * ############################################################### */
 
-maplecl::Option<bool> verbose({"-verbose"}, "  -verbose                    \tPrint informations\n",
-                              {driverCategory, jbc2mplCategory, hir2mplCategory, meCategory, mpl2mplCategory,
-                               cgCategory});
+maplecl::Option<bool>
+    verbose({"-verbose"},
+            "  -verbose                    \tPrint informations\n",
+            {driverCategory, jbc2mplCategory, hir2mplCategory, meCategory,
+             mpl2mplCategory, cgCategory});
 
-maplecl::Option<bool> genLMBC({"--genlmbc"}, "  --genlmbc                \tGenerate .lmbc file\n",
-                              {driverCategory, mpl2mplCategory});
+maplecl::Option<bool>
+    genLMBC({"--genlmbc"}, "  --genlmbc                \tGenerate .lmbc file\n",
+            {driverCategory, mpl2mplCategory});
 
 maplecl::Option<bool> profileGen({"--profileGen"},
-                                 "  --profileGen                \tGenerate profile data for static languages\n",
-                                 {driverCategory, meCategory, mpl2mplCategory, cgCategory});
+                                 "  --profileGen                \tGenerate "
+                                 "profile data for static languages\n",
+                                 {driverCategory, meCategory, mpl2mplCategory,
+                                  cgCategory});
 
 maplecl::Option<bool> profileUse({"--profileUse"},
-                                 "  --profileUse                \tOptimize static languages with profile data\n",
+                                 "  --profileUse                \tOptimize "
+                                 "static languages with profile data\n",
                                  {driverCategory, mpl2mplCategory});
 
 } /* namespace opts */

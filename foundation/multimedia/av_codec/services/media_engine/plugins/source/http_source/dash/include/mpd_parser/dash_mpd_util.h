@@ -16,9 +16,9 @@
 #ifndef DASH_MPD_UTIL_H
 #define DASH_MPD_UTIL_H
 
-#include <cstdint>
-#include "mpd_parser_def.h"
 #include "dash_mpd_def.h"
+#include "mpd_parser_def.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace Media {
@@ -38,16 +38,19 @@ void BuildSrcUrl(std::string &srcUrl, std::string &baseUrl);
  *
  * @return   0 -- success or -1 -- failed
  */
-int32_t DashSubstituteTmpltStr(std::string &segTmpltStr, const std::string &segTmpltIdentifier,
+int32_t DashSubstituteTmpltStr(std::string &segTmpltStr,
+                               const std::string &segTmpltIdentifier,
                                std::string substitutionStr);
 
 int32_t DashStrToDuration(const std::string &str, uint32_t &duration);
-uint32_t DashGetAttrIndex(const std::string &attrName, const char *const *nodeAttrs, uint32_t attrNums);
-void DashParseRange(const std::string &rangeStr, int64_t &startRange, int64_t &endRange);
-bool DashStreamIsHdr(DashList<DashDescriptor*> essentialPropertyList);
+uint32_t DashGetAttrIndex(const std::string &attrName,
+                          const char *const *nodeAttrs, uint32_t attrNums);
+void DashParseRange(const std::string &rangeStr, int64_t &startRange,
+                    int64_t &endRange);
+bool DashStreamIsHdr(DashList<DashDescriptor *> essentialPropertyList);
 void GetSubstitutionStr(std::string &substitutionStr, std::string &str);
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_MPD_UTIL_H

@@ -167,7 +167,6 @@ bool AceViewSG::DispatchBasicEvent(const std::vector<TouchEvent>& touchEvents)
     return !(IsLastPage());
 }
 
-
 bool AceViewSG::DispatchTouchEvent(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent)
 {
     ProcessTouchEvent(pointerEvent);
@@ -206,8 +205,8 @@ bool AceViewSG::DispatchMouseEvent(const std::vector<uint8_t>& data)
     return (!IsLastPage());
 }
 
-void AceViewSG::ProcessDragEvent(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent,
-    const RefPtr<OHOS::Ace::NG::FrameNode>& node)
+void AceViewSG::ProcessDragEvent(
+    const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const RefPtr<OHOS::Ace::NG::FrameNode>& node)
 {
     CHECK_NULL_VOID(pointerEvent);
     DragEventAction action;
@@ -316,11 +315,9 @@ void AceViewSG::DispatchEventToPerf(const TouchEvent& pointerEvent)
 
 void AceViewSG::DispatchEventToPerf(const KeyEvent& keyEvent)
 {
-    if (keyEvent.code != KeyCode::KEY_VOLUME_DOWN
-        && keyEvent.code != KeyCode::KEY_VOLUME_UP
-        && keyEvent.code != KeyCode::KEY_POWER
-        && keyEvent.code != KeyCode::KEY_META_LEFT
-        && keyEvent.code != KeyCode::KEY_ESCAPE) {
+    if (keyEvent.code != KeyCode::KEY_VOLUME_DOWN && keyEvent.code != KeyCode::KEY_VOLUME_UP &&
+        keyEvent.code != KeyCode::KEY_POWER && keyEvent.code != KeyCode::KEY_META_LEFT &&
+        keyEvent.code != KeyCode::KEY_ESCAPE) {
         return;
     }
     if (!PerfMonitor::GetPerfMonitor()) {
@@ -368,8 +365,8 @@ void AceViewSG::SetViewportMetrics(AceViewSG* view, const ViewportConfig& config
     view->NotifyDensityChanged(config.Density());
 }
 
-void AceViewSG::SurfaceChanged(AceViewSG* view, int32_t width, int32_t height, int32_t orientation,
-    WindowSizeChangeReason type)
+void AceViewSG::SurfaceChanged(
+    AceViewSG* view, int32_t width, int32_t height, int32_t orientation, WindowSizeChangeReason type)
 {
     CHECK_NULL_VOID(view);
     view->NotifySurfaceChanged(width, height, type);

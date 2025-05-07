@@ -16,8 +16,8 @@
 #ifndef DGRAM_SOCKET_CLIENT_H
 #define DGRAM_SOCKET_CLIENT_H
 
-#include <cstdint>
 #include <atomic>
+#include <cstdint>
 #include <iosfwd>
 #include <string>
 #include <sys/socket.h>
@@ -28,18 +28,18 @@ namespace OHOS {
 namespace HiviewDFX {
 class DgramSocketClient : public SocketClient {
 public:
-    DgramSocketClient(std::string serverPath, uint32_t socketOption)
-        : SocketClient(serverPath, SOCK_DGRAM), fdHandler(-1)
-    {
-        socketType = (socketOption & allowOption);
-        SetType(SOCK_DGRAM | socketType);
-    }
-    ~DgramSocketClient() = default;
-    int CheckSocket();
+  DgramSocketClient(std::string serverPath, uint32_t socketOption)
+      : SocketClient(serverPath, SOCK_DGRAM), fdHandler(-1) {
+    socketType = (socketOption & allowOption);
+    SetType(SOCK_DGRAM | socketType);
+  }
+  ~DgramSocketClient() = default;
+  int CheckSocket();
+
 private:
-    std::atomic_int fdHandler;
-    uint32_t allowOption = SOCK_NONBLOCK | SOCK_CLOEXEC;
-    uint32_t socketType;
+  std::atomic_int fdHandler;
+  uint32_t allowOption = SOCK_NONBLOCK | SOCK_CLOEXEC;
+  uint32_t socketType;
 };
 } // namespace HiviewDFX
 } // namespace OHOS

@@ -25,27 +25,29 @@ namespace OHOS {
 namespace AudioStandard {
 class NapiRendererDataRequestCallback : public AudioRendererWriteCallback {
 public:
-    NapiRendererDataRequestCallback(napi_env env, NapiAudioRenderer *napiRenderer);
-    virtual ~NapiRendererDataRequestCallback();
-    void SaveCallbackReference(const std::string &callbackName, napi_value args);
-    void OnWriteData(size_t length) override;
+  NapiRendererDataRequestCallback(napi_env env,
+                                  NapiAudioRenderer *napiRenderer);
+  virtual ~NapiRendererDataRequestCallback();
+  void SaveCallbackReference(const std::string &callbackName, napi_value args);
+  void OnWriteData(size_t length) override;
 
 private:
-    struct RendererDataRequestJsCallback {
-        std::shared_ptr<AutoRef> callback = nullptr;
-        std::string callbackName = "unknown";
-        BufferDesc bufDesc_ {};
-        NapiAudioRenderer *rendererNapiObj;
-        AudioRendererDataInfo audioRendererDataInfo;
-    };
-    void OnJsRendererDataRequestCallback(std::unique_ptr<RendererDataRequestJsCallback> &jsCb);
-    static void WorkCallbackRendererDataRequest(uv_work_t *work, int status);
+  struct RendererDataRequestJsCallback {
+    std::shared_ptr<AutoRef> callback = nullptr;
+    std::string callbackName = "unknown";
+    BufferDesc bufDesc_{};
+    NapiAudioRenderer *rendererNapiObj;
+    AudioRendererDataInfo audioRendererDataInfo;
+  };
+  void OnJsRendererDataRequestCallback(
+      std::unique_ptr<RendererDataRequestJsCallback> &jsCb);
+  static void WorkCallbackRendererDataRequest(uv_work_t *work, int status);
 
-    std::mutex mutex_;
-    napi_env env_ = nullptr;
-    std::shared_ptr<AutoRef> rendererDataRequestCallback_ = nullptr;
-    NapiAudioRenderer *napiRenderer_;
+  std::mutex mutex_;
+  napi_env env_ = nullptr;
+  std::shared_ptr<AutoRef> rendererDataRequestCallback_ = nullptr;
+  NapiAudioRenderer *napiRenderer_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // NAPI_RENDERER_DATA_REQUEST_CALLBACK_H

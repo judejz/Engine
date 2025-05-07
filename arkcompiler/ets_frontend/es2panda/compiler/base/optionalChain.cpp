@@ -19,63 +19,63 @@
 #include <ir/expressions/callExpression.h>
 
 namespace panda::es2panda::compiler {
-OptionalChain::OptionalChain(PandaGen *pg, const ir::AstNode *node) : pg_(pg), node_(node), prev_(pg->optionalChain_)
-{
-    pg_->optionalChain_ = this;
+OptionalChain::OptionalChain(PandaGen *pg, const ir::AstNode *node)
+    : pg_(pg), node_(node), prev_(pg->optionalChain_) {
+  pg_->optionalChain_ = this;
 }
 
-OptionalChain::~OptionalChain()
-{
-    if (label_) {
-        pg_->SetLabel(node_, label_);
-    }
-    pg_->optionalChain_ = prev_;
+OptionalChain::~OptionalChain() {
+  if (label_) {
+    pg_->SetLabel(node_, label_);
+  }
+  pg_->optionalChain_ = prev_;
 }
 
-void OptionalChain::CheckNullish(bool optional, compiler::VReg obj)
-{
-    if (!optional) {
-        return;
-    }
+void OptionalChain::CheckNullish(bool optional, compiler::VReg obj) {
+  if (!optional) {
+    return;
+  }
 
-    if (!label_) {
-        label_ = pg_->AllocLabel();
-    }
+  if (!label_) {
+    label_ = pg_->AllocLabel();
+  }
 
-    RegScope rs(pg_);
+  RegScope rs(pg_);
 
-    auto *notNullish = pg_->AllocLabel();
-    auto *nullish = pg_->AllocLabel();
+  auto *notNullish = pg_->AllocLabel();
+  auto *nullish = pg_->AllocLabel();
 
-    pg_->LoadConst(node_, Constant::JS_NULL);
-    pg_->Condition(node_, lexer::TokenType::PUNCTUATOR_NOT_STRICT_EQUAL, obj, nullish);
-    pg_->LoadConst(node_, Constant::JS_UNDEFINED);
-    pg_->Condition(node_, lexer::TokenType::PUNCTUATOR_NOT_STRICT_EQUAL, obj, nullish);
-    pg_->Branch(node_, notNullish);
-    pg_->SetLabel(node_, nullish);
+  pg_->LoadConst(node_, Constant::JS_NULL);
+  pg_->Condition(node_, lexer::TokenType::PUNCTUATOR_NOT_STRICT_EQUAL, obj,
+                 nullish);
+  pg_->LoadConst(node_, Constant::JS_UNDEFINED);
+  pg_->Condition(node_, lexer::TokenType::PUNCTUATOR_NOT_STRICT_EQUAL, obj,
+                 nullish);
+  pg_->Branch(node_, notNullish);
+  pg_->SetLabel(node_, nullish);
 
-    pg_->LoadConst(node_, compiler::Constant::JS_UNDEFINED);
-    InitThisVRegForCallExpression();
-    pg_->Branch(node_, label_);
-    pg_->SetLabel(node_, notNullish);
-    pg_->LoadAccumulator(node_, obj);
+  pg_->LoadConst(node_, compiler::Constant::JS_UNDEFINED);
+  InitThisVRegForCallExpression();
+  pg_->Branch(node_, label_);
+  pg_->SetLabel(node_, notNullish);
+  pg_->LoadAccumulator(node_, obj);
 }
 
-void OptionalChain::InitThisVRegForCallExpression()
-{
-    auto *iter = node_->Parent();
-    while (iter->IsTSNonNullExpression() || iter->IsTSAsExpression() || iter->IsTSTypeAssertion()) {
-        iter = iter->Parent();
-    }
+void OptionalChain::InitThisVRegForCallExpression() {
+  auto *iter = node_->Parent();
+  while (iter->IsTSNonNullExpression() || iter->IsTSAsExpression() ||
+         iter->IsTSTypeAssertion()) {
+    iter = iter->Parent();
+  }
 
-    if (!iter->IsCallExpression()) {
-        return;
-    }
+  if (!iter->IsCallExpression()) {
+    return;
+  }
 
-    auto callExpr = iter->AsCallExpression();
-    if (callExpr->HasThisVReg()) {
-        pg_->StoreAccumulator(node_, callExpr->GetThisVReg());
-    }
+  auto callExpr = iter->AsCallExpression();
+  if (callExpr->HasThisVReg()) {
+    pg_->StoreAccumulator(node_, callExpr->GetThisVReg());
+  }
 }
 
-}   // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler

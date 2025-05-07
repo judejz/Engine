@@ -21,9 +21,9 @@
 #define private public
 #define protected public
 #include "aot_compiler_client.h"
-#include "aot_compiler_service.h"
 #include "aot_compiler_error_utils.h"
 #include "aot_compiler_load_callback.h"
+#include "aot_compiler_service.h"
 #undef protected
 #undef private
 #include "iservice_registry.h"
@@ -36,30 +36,29 @@ namespace {
 const std::string TASK_ID = "UnLoadSA";
 constexpr int32_t NO_DELAY_TIME = 0;
 constexpr int32_t SLEEP_TIME_FOR_WAITTING_UNLOAD_SA = 5 * 1000; // 5 ms
-}
+} // namespace
 
 class AotCompilerServiceTest : public testing::Test {
 public:
-    AotCompilerServiceTest() {}
-    virtual ~AotCompilerServiceTest() {}
+  AotCompilerServiceTest() {}
+  virtual ~AotCompilerServiceTest() {}
 
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() override {}
-    void TearDown() override {}
-    void OnStart(AotCompilerService &aotService);
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() override {}
+  void TearDown() override {}
+  void OnStart(AotCompilerService &aotService);
 };
 
-void AotCompilerServiceTest::OnStart(AotCompilerService &aotService)
-{
-    if (aotService.state_ == ServiceRunningState::STATE_RUNNING) {
-        return;
-    }
-    if (!aotService.Init()) {
-        return;
-    }
-    aotService.state_ = ServiceRunningState::STATE_RUNNING;
-    aotService.RegisterPowerDisconnectedListener();
+void AotCompilerServiceTest::OnStart(AotCompilerService &aotService) {
+  if (aotService.state_ == ServiceRunningState::STATE_RUNNING) {
+    return;
+  }
+  if (!aotService.Init()) {
+    return;
+  }
+  aotService.state_ = ServiceRunningState::STATE_RUNNING;
+  aotService.RegisterPowerDisconnectedListener();
 }
 
 /**
@@ -67,11 +66,10 @@ void AotCompilerServiceTest::OnStart(AotCompilerService &aotService)
  * @tc.desc: AotCompilerService instance initialization
  * @tc.type: Func
  * @tc.require: IR/AR/SR
-*/
-HWTEST_F(AotCompilerServiceTest, AotCompilerServiceTest_001, TestSize.Level0)
-{
-    AotCompilerService aotService;
-    EXPECT_EQ(aotService.state_, ServiceRunningState::STATE_NOT_START);
+ */
+HWTEST_F(AotCompilerServiceTest, AotCompilerServiceTest_001, TestSize.Level0) {
+  AotCompilerService aotService;
+  EXPECT_EQ(aotService.state_, ServiceRunningState::STATE_NOT_START);
 }
 
 /**
@@ -79,28 +77,27 @@ HWTEST_F(AotCompilerServiceTest, AotCompilerServiceTest_001, TestSize.Level0)
  * @tc.desc: Init() in AotCompilerService
  * @tc.type: Func
  * @tc.require: IR/AR/SR
-*/
-HWTEST_F(AotCompilerServiceTest, AotCompilerServiceTest_002, TestSize.Level0)
-{
-    AotCompilerService aotService;
-    EXPECT_TRUE(aotService.Init());
-    EXPECT_NE(aotService.unLoadHandler_, nullptr);
+ */
+HWTEST_F(AotCompilerServiceTest, AotCompilerServiceTest_002, TestSize.Level0) {
+  AotCompilerService aotService;
+  EXPECT_TRUE(aotService.Init());
+  EXPECT_NE(aotService.unLoadHandler_, nullptr);
 }
 
 /**
  * @tc.name: AotCompilerServiceTest_003
- * @tc.desc: RegisterPowerDisconnectedListener() && UnRegisterPowerDisconnectedListener()
+ * @tc.desc: RegisterPowerDisconnectedListener() &&
+ * UnRegisterPowerDisconnectedListener()
  * @tc.type: Func
  * @tc.require: IR/AR/SR
-*/
-HWTEST_F(AotCompilerServiceTest, AotCompilerServiceTest_003, TestSize.Level0)
-{
-    AotCompilerService aotService;
-    aotService.RegisterPowerDisconnectedListener();
-    EXPECT_TRUE(aotService.isPowerEventSubscribered_);
+ */
+HWTEST_F(AotCompilerServiceTest, AotCompilerServiceTest_003, TestSize.Level0) {
+  AotCompilerService aotService;
+  aotService.RegisterPowerDisconnectedListener();
+  EXPECT_TRUE(aotService.isPowerEventSubscribered_);
 
-    aotService.UnRegisterPowerDisconnectedListener();
-    EXPECT_FALSE(aotService.isPowerEventSubscribered_);
+  aotService.UnRegisterPowerDisconnectedListener();
+  EXPECT_FALSE(aotService.isPowerEventSubscribered_);
 }
 
 /**
@@ -108,15 +105,14 @@ HWTEST_F(AotCompilerServiceTest, AotCompilerServiceTest_003, TestSize.Level0)
  * @tc.desc: OnStart()/OnStop() in AotCompilerService
  * @tc.type: Func
  * @tc.require: IR/AR/SR
-*/
-HWTEST_F(AotCompilerServiceTest, AotCompilerServiceTest_004, TestSize.Level0)
-{
-    AotCompilerService aotService;
-    OnStart(aotService);
-    EXPECT_EQ(aotService.state_, ServiceRunningState::STATE_RUNNING);
+ */
+HWTEST_F(AotCompilerServiceTest, AotCompilerServiceTest_004, TestSize.Level0) {
+  AotCompilerService aotService;
+  OnStart(aotService);
+  EXPECT_EQ(aotService.state_, ServiceRunningState::STATE_RUNNING);
 
-    aotService.OnStop();
-    EXPECT_EQ(aotService.state_, ServiceRunningState::STATE_NOT_START);
+  aotService.OnStop();
+  EXPECT_EQ(aotService.state_, ServiceRunningState::STATE_NOT_START);
 }
 
 /**
@@ -124,23 +120,24 @@ HWTEST_F(AotCompilerServiceTest, AotCompilerServiceTest_004, TestSize.Level0)
  * @tc.desc: DelayUnloadTask(TASK_ID, DELAY_TIME)
  * @tc.type: Func
  * @tc.require: IR/AR/SR
-*/
-HWTEST_F(AotCompilerServiceTest, AotCompilerServiceTest_005, TestSize.Level0)
-{
-    AotCompilerService aotService;
-    EXPECT_TRUE(aotService.Init());
-    EXPECT_NE(aotService.unLoadHandler_, nullptr);
+ */
+HWTEST_F(AotCompilerServiceTest, AotCompilerServiceTest_005, TestSize.Level0) {
+  AotCompilerService aotService;
+  EXPECT_TRUE(aotService.Init());
+  EXPECT_NE(aotService.unLoadHandler_, nullptr);
 
-    AotCompilerClient &aotClient = AotCompilerClient::GetInstance();
-    EXPECT_NE(aotClient.GetAotCompilerProxy(), nullptr);
-    auto systemAbilityMgr = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
-    ASSERT_NE(systemAbilityMgr, nullptr);
-    auto remoteObject = systemAbilityMgr->CheckSystemAbility(AOT_COMPILER_SERVICE_ID);
-    EXPECT_NE(remoteObject, nullptr);
+  AotCompilerClient &aotClient = AotCompilerClient::GetInstance();
+  EXPECT_NE(aotClient.GetAotCompilerProxy(), nullptr);
+  auto systemAbilityMgr =
+      SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
+  ASSERT_NE(systemAbilityMgr, nullptr);
+  auto remoteObject =
+      systemAbilityMgr->CheckSystemAbility(AOT_COMPILER_SERVICE_ID);
+  EXPECT_NE(remoteObject, nullptr);
 
-    aotService.DelayUnloadTask(TASK_ID, NO_DELAY_TIME);
-    usleep(SLEEP_TIME_FOR_WAITTING_UNLOAD_SA);
-    aotService.OnStop();
-    EXPECT_EQ(aotClient.GetAotCompiler(), nullptr);
+  aotService.DelayUnloadTask(TASK_ID, NO_DELAY_TIME);
+  usleep(SLEEP_TIME_FOR_WAITTING_UNLOAD_SA);
+  aotService.OnStop();
+  EXPECT_EQ(aotClient.GetAotCompiler(), nullptr);
 }
 } // namespace OHOS::ArkCompiler

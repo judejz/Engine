@@ -19,67 +19,69 @@
 
 namespace panda::ecmascript::tooling {
 
-void HotReloadManager::NotifyPatchLoaded(const JSPandaFile *baseFile, const JSPandaFile *patchFile)
-{
-    if (vm_->GetJsDebuggerManager()->GetDebuggerHandler() == nullptr) {
-        return;
-    }
-    LOG_DEBUGGER(DEBUG) << "HotReloadManager::NotifyPatchLoaded";
-    baseJSPandaFiles_[patchFile] = baseFile;
+void HotReloadManager::NotifyPatchLoaded(const JSPandaFile *baseFile,
+                                         const JSPandaFile *patchFile) {
+  if (vm_->GetJsDebuggerManager()->GetDebuggerHandler() == nullptr) {
+    return;
+  }
+  LOG_DEBUGGER(DEBUG) << "HotReloadManager::NotifyPatchLoaded";
+  baseJSPandaFiles_[patchFile] = baseFile;
 
-    ExtractPatch(patchFile);
-    vm_->GetJsDebuggerManager()->ClearSingleStepper();
+  ExtractPatch(patchFile);
+  vm_->GetJsDebuggerManager()->ClearSingleStepper();
 }
 
-void HotReloadManager::NotifyPatchUnloaded(const JSPandaFile *patchFile)
-{
-    if (vm_->GetJsDebuggerManager()->GetDebuggerHandler() == nullptr) {
-        return;
-    }
-    LOG_DEBUGGER(DEBUG) << "HotReloadManager::NotifyPatchUnloaded";
-    baseJSPandaFiles_.erase(patchFile);
-    patchExtractors_.clear();
-    vm_->GetJsDebuggerManager()->ClearSingleStepper();
+void HotReloadManager::NotifyPatchUnloaded(const JSPandaFile *patchFile) {
+  if (vm_->GetJsDebuggerManager()->GetDebuggerHandler() == nullptr) {
+    return;
+  }
+  LOG_DEBUGGER(DEBUG) << "HotReloadManager::NotifyPatchUnloaded";
+  baseJSPandaFiles_.erase(patchFile);
+  patchExtractors_.clear();
+  vm_->GetJsDebuggerManager()->ClearSingleStepper();
 }
 
-const JSPandaFile *HotReloadManager::GetBaseJSPandaFile(const JSPandaFile *jsPandaFile) const
-{
-    auto iter = baseJSPandaFiles_.find(jsPandaFile);
-    if (iter == baseJSPandaFiles_.end()) {
-        // if the file is non-patch, the base file is itself
-        return jsPandaFile;
-    }
-    return iter->second;
+const JSPandaFile *
+HotReloadManager::GetBaseJSPandaFile(const JSPandaFile *jsPandaFile) const {
+  auto iter = baseJSPandaFiles_.find(jsPandaFile);
+  if (iter == baseJSPandaFiles_.end()) {
+    // if the file is non-patch, the base file is itself
+    return jsPandaFile;
+  }
+  return iter->second;
 }
 
-std::vector<DebugInfoExtractor *> HotReloadManager::GetPatchExtractors(const std::string &url) const
-{
-    std::vector<DebugInfoExtractor *> extractors;
-    auto iter = patchExtractors_.find(url);
-    if (iter == patchExtractors_.end()) {
-        return extractors;
-    }
-    return iter->second;
+std::vector<DebugInfoExtractor *>
+HotReloadManager::GetPatchExtractors(const std::string &url) const {
+  std::vector<DebugInfoExtractor *> extractors;
+  auto iter = patchExtractors_.find(url);
+  if (iter == patchExtractors_.end()) {
+    return extractors;
+  }
+  return iter->second;
 }
 
-void HotReloadManager::ExtractPatch(const JSPandaFile *jsPandaFile)
-{
-    auto *patchExtractor = JSPandaFileManager::GetInstance()->GetJSPtExtractor(jsPandaFile);
-    if (patchExtractor == nullptr) {
-        LOG_DEBUGGER(ERROR) << "ExtractPatch: patch extractor is nullptr";
-        return;
-    }
+void HotReloadManager::ExtractPatch(const JSPandaFile *jsPandaFile) {
+  auto *patchExtractor =
+      JSPandaFileManager::GetInstance()->GetJSPtExtractor(jsPandaFile);
+  if (patchExtractor == nullptr) {
+    LOG_DEBUGGER(ERROR) << "ExtractPatch: patch extractor is nullptr";
+    return;
+  }
 
-    const auto &recordInfos = jsPandaFile->GetJSRecordInfo();
-    for (const auto &[recordName, _] : recordInfos) {
-        auto mainMethodIndex = panda_file::File::EntityId(jsPandaFile->GetMainMethodIndex(recordName));
-        auto *notificationMgr = vm_->GetJsDebuggerManager()->GetNotificationManager();
-        const std::string &url = patchExtractor->GetSourceFile(mainMethodIndex);
-        if (url.empty()) {
-            continue;
-        }
-        notificationMgr->LoadModuleEvent(jsPandaFile->GetJSPandaFileDesc(), recordName);
-        patchExtractors_[url].emplace_back(patchExtractor);
+  const auto &recordInfos = jsPandaFile->GetJSRecordInfo();
+  for (const auto &[recordName, _] : recordInfos) {
+    auto mainMethodIndex =
+        panda_file::File::EntityId(jsPandaFile->GetMainMethodIndex(recordName));
+    auto *notificationMgr =
+        vm_->GetJsDebuggerManager()->GetNotificationManager();
+    const std::string &url = patchExtractor->GetSourceFile(mainMethodIndex);
+    if (url.empty()) {
+      continue;
     }
+    notificationMgr->LoadModuleEvent(jsPandaFile->GetJSPandaFileDesc(),
+                                     recordName);
+    patchExtractors_[url].emplace_back(patchExtractor);
+  }
 }
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling

@@ -54,8 +54,7 @@ void SelectComponent::InitTheme(const RefPtr<ThemeManager>& themeManager)
     theme_ = selectTheme->clone();
     theme_->SetFontWeight(FontWeight::W500);
 
-    innerPadding_ =
-        Edge(8.0, 9.25, 8.0, 9.25, DimensionUnit::VP); // the best effect for round triangle.
+    innerPadding_ = Edge(8.0, 9.25, 8.0, 9.25, DimensionUnit::VP); // the best effect for round triangle.
 }
 
 bool SelectComponent::Initialize()

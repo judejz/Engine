@@ -50,8 +50,8 @@ void SwiperComponent::AppendChild(const RefPtr<Component>& child)
         auto composed = AceType::DynamicCast<ComposedComponent>(child);
         auto display = AceType::MakeRefPtr<DisplayComponent>(child);
         display->SetOpacity(MAX_OPACITY);
-        ComponentGroup::AppendChild(AceType::MakeRefPtr<ComposedComponent>("display" + composed->GetName(),
-            DISPLAY_COMPOSED_NAME, display));
+        ComponentGroup::AppendChild(
+            AceType::MakeRefPtr<ComposedComponent>("display" + composed->GetName(), DISPLAY_COMPOSED_NAME, display));
     } else {
         ComponentGroup::AppendChild(child);
     }
@@ -275,7 +275,7 @@ void SwiperComponent::SetItemSpace(const Dimension& space)
 
 Color SwiperComponent::GetFadeColor() const
 {
-    return  declaration_->GetFadeColor();
+    return declaration_->GetFadeColor();
 }
 
 void SwiperComponent::SetFadeColor(const Color& fadeColor)

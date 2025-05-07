@@ -17,8 +17,8 @@
 
 #include "command/rs_effect_node_command.h"
 #include "command/rs_node_command.h"
-#include "platform/common/rs_log.h"
 #include "pipeline/rs_node_map.h"
+#include "platform/common/rs_log.h"
 #include "transaction/rs_transaction_proxy.h"
 
 namespace OHOS {
@@ -51,7 +51,8 @@ void RSEffectNode::SetFreeze(bool isFreeze)
 }
 
 RSEffectNode::RSEffectNode(bool isRenderServiceNode, bool isTextureExportNode)
-    : RSNode(isRenderServiceNode, isTextureExportNode) {}
+    : RSNode(isRenderServiceNode, isTextureExportNode)
+{}
 
 } // namespace Rosen
 } // namespace OHOS

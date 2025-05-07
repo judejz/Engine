@@ -19,34 +19,34 @@
 #include <algorithm>
 #include <atomic>
 #include <deque>
-#include <memory>
 #include <functional>
+#include <memory>
 
-#include "ecmascript/taskpool/task.h"
 #include "ecmascript/platform/mutex.h"
+#include "ecmascript/taskpool/task.h"
 
 namespace panda::ecmascript {
 class TaskQueue {
 public:
-    TaskQueue() = default;
-    ~TaskQueue() = default;
+  TaskQueue() = default;
+  ~TaskQueue() = default;
 
-    NO_COPY_SEMANTIC(TaskQueue);
-    NO_MOVE_SEMANTIC(TaskQueue);
+  NO_COPY_SEMANTIC(TaskQueue);
+  NO_MOVE_SEMANTIC(TaskQueue);
 
-    void PostTask(std::unique_ptr<Task> task);
-    std::unique_ptr<Task> PopTask();
+  void PostTask(std::unique_ptr<Task> task);
+  std::unique_ptr<Task> PopTask();
 
-    void Terminate();
-    void TerminateTask(int32_t id, TaskType type);
-    void ForEachTask(const std::function<void(Task*)> &f);
+  void Terminate();
+  void TerminateTask(int32_t id, TaskType type);
+  void ForEachTask(const std::function<void(Task *)> &f);
 
 private:
-    std::deque<std::unique_ptr<Task>> tasks_;
+  std::deque<std::unique_ptr<Task>> tasks_;
 
-    std::atomic_bool terminate_ = false;
-    Mutex mtx_;
-    ConditionVariable cv_;
+  std::atomic_bool terminate_ = false;
+  Mutex mtx_;
+  ConditionVariable cv_;
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_TASKPOOL_TASK_QUEUE_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_TASKPOOL_TASK_QUEUE_H

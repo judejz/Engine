@@ -15,40 +15,49 @@
 #ifndef AUDIO_VOLUME_PARSER_H
 #define AUDIO_VOLUME_PARSER_H
 
-#include <libxml/parser.h>
-#include <libxml/tree.h>
-#include <map>
-#include <string>
-#include <vector>
-#include <unordered_map>
 #include "audio_errors.h"
 #include "audio_info.h"
 #include "audio_policy_log.h"
 #include "audio_volume_config.h"
+#include <libxml/parser.h>
+#include <libxml/tree.h>
+#include <map>
+#include <string>
+#include <unordered_map>
+#include <vector>
 
 namespace OHOS {
 namespace AudioStandard {
 
 #ifdef USE_CONFIG_POLICY
-static constexpr char AUDIO_VOLUME_CONFIG_FILE[] = "etc/audio/audio_volume_config.xml";
+static constexpr char AUDIO_VOLUME_CONFIG_FILE[] =
+    "etc/audio/audio_volume_config.xml";
 #else
-static constexpr char AUDIO_VOLUME_CONFIG_FILE[] = "system/etc/audio/audio_volume_config.xml";
+static constexpr char AUDIO_VOLUME_CONFIG_FILE[] =
+    "system/etc/audio/audio_volume_config.xml";
 #endif
 class AudioVolumeParser {
 public:
-    AudioVolumeParser();
-    virtual ~AudioVolumeParser();
-    int32_t LoadConfig(StreamVolumeInfoMap &streamVolumeInfoMap);
-private:
-    std::map<std::string, AudioVolumeType> audioStreamMap_;
-    std::map<std::string, DeviceVolumeType> audioDeviceMap_;
+  AudioVolumeParser();
+  virtual ~AudioVolumeParser();
+  int32_t LoadConfig(StreamVolumeInfoMap &streamVolumeInfoMap);
 
-    void ParseStreamInfos(xmlNode *node, StreamVolumeInfoMap &streamVolumeInfoMap);
-    void ParseStreamVolumeInfoAttr(xmlNode *node, std::shared_ptr<StreamVolumeInfo> &streamVolInfo);
-    void ParseDeviceVolumeInfos(xmlNode *node, std::shared_ptr<StreamVolumeInfo> &streamVolInfo);
-    void ParseVolumePoints(xmlNode *node, std::shared_ptr<DeviceVolumeInfo> &deviceVolInfo);
-    int32_t ParseVolumeConfig(const char *path, StreamVolumeInfoMap &streamVolumeInfoMap);
-    void WriteVolumeConfigErrorEvent();
+private:
+  std::map<std::string, AudioVolumeType> audioStreamMap_;
+  std::map<std::string, DeviceVolumeType> audioDeviceMap_;
+
+  void ParseStreamInfos(xmlNode *node,
+                        StreamVolumeInfoMap &streamVolumeInfoMap);
+  void
+  ParseStreamVolumeInfoAttr(xmlNode *node,
+                            std::shared_ptr<StreamVolumeInfo> &streamVolInfo);
+  void ParseDeviceVolumeInfos(xmlNode *node,
+                              std::shared_ptr<StreamVolumeInfo> &streamVolInfo);
+  void ParseVolumePoints(xmlNode *node,
+                         std::shared_ptr<DeviceVolumeInfo> &deviceVolInfo);
+  int32_t ParseVolumeConfig(const char *path,
+                            StreamVolumeInfoMap &streamVolumeInfoMap);
+  void WriteVolumeConfigErrorEvent();
 };
 } // namespace AudioStandard
 } // namespace OHOS

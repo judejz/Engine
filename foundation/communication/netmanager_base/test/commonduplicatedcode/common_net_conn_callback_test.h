@@ -22,7 +22,6 @@
 #include "net_manager_constants.h"
 #include "net_supplier_callback_base.h"
 #include "net_supplier_callback_stub.h"
-#include "net_manager_constants.h"
 #include <iostream>
 
 namespace OHOS {
@@ -74,7 +73,7 @@ public:
     virtual ~NetSupplierCallbackBaseTestCb() = default;
 
     int32_t RequestNetwork(const std::string &ident, const std::set<NetCap> &netCaps,
-        const NetRequest &netrequest = {}) override
+                           const NetRequest &netrequest = {}) override
     {
         return NETMANAGER_SUCCESS;
     };

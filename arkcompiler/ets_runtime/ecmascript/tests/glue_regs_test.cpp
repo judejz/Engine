@@ -27,78 +27,73 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::base;
 
 namespace panda::test {
-class GlueRegsTest :  public BaseTestWithScope<false> {
-};
+class GlueRegsTest : public BaseTestWithScope<false> {};
 
-HWTEST_F_L0(GlueRegsTest, ConstantClassTest)
-{
-    const GlobalEnvConstants *globalConst = thread->GlobalConstants();
-    ASSERT_NE(globalConst, nullptr);
+HWTEST_F_L0(GlueRegsTest, ConstantClassTest) {
+  const GlobalEnvConstants *globalConst = thread->GlobalConstants();
+  ASSERT_NE(globalConst, nullptr);
 
-    const JSTaggedValue *address = globalConst->BeginSlot();
-    size_t curIndex = static_cast<size_t>(ConstantIndex::CONSTANT_BEGIN);
-    size_t holeIndex = static_cast<size_t>(ConstantIndex::HOLE_INDEX);
-    while (address < globalConst->EndSlot()) {
-        if (curIndex != holeIndex) {
-            EXPECT_TRUE(!(*address).IsHole());  // Visit barely
-        }
-        address += 1;
-        curIndex += 1;
+  const JSTaggedValue *address = globalConst->BeginSlot();
+  size_t curIndex = static_cast<size_t>(ConstantIndex::CONSTANT_BEGIN);
+  size_t holeIndex = static_cast<size_t>(ConstantIndex::HOLE_INDEX);
+  while (address < globalConst->EndSlot()) {
+    if (curIndex != holeIndex) {
+      EXPECT_TRUE(!(*address).IsHole()); // Visit barely
     }
+    address += 1;
+    curIndex += 1;
+  }
 }
 
-HWTEST_F_L0(GlueRegsTest, ConstantSpecialTest)
-{
-    const GlobalEnvConstants *globalConst = thread->GlobalConstants();
-    ASSERT_NE(globalConst, nullptr);
+HWTEST_F_L0(GlueRegsTest, ConstantSpecialTest) {
+  const GlobalEnvConstants *globalConst = thread->GlobalConstants();
+  ASSERT_NE(globalConst, nullptr);
 
-    EXPECT_TRUE(globalConst->GetUndefined().IsUndefined());
-    EXPECT_TRUE(globalConst->GetHandledUndefined()->IsUndefined());
-    EXPECT_TRUE(globalConst->GetNull().IsNull());
-    EXPECT_TRUE(globalConst->GetHandledNull()->IsNull());
-    EXPECT_TRUE(globalConst->GetEmptyString().IsString());
-    EXPECT_TRUE(globalConst->GetHandledEmptyString()->IsString());
+  EXPECT_TRUE(globalConst->GetUndefined().IsUndefined());
+  EXPECT_TRUE(globalConst->GetHandledUndefined()->IsUndefined());
+  EXPECT_TRUE(globalConst->GetNull().IsNull());
+  EXPECT_TRUE(globalConst->GetHandledNull()->IsNull());
+  EXPECT_TRUE(globalConst->GetEmptyString().IsString());
+  EXPECT_TRUE(globalConst->GetHandledEmptyString()->IsString());
 }
 
-HWTEST_F_L0(GlueRegsTest, ConstantConstantTest)
-{
-    const GlobalEnvConstants *globalConst = thread->GlobalConstants();
-    ASSERT_NE(globalConst, nullptr);
+HWTEST_F_L0(GlueRegsTest, ConstantConstantTest) {
+  const GlobalEnvConstants *globalConst = thread->GlobalConstants();
+  ASSERT_NE(globalConst, nullptr);
 
-#define CONSTANT_CONSTANT_ITERATOR(Type, Name, Index, Desc)              \
-    Type Name##value = globalConst->Get##Name();                         \
-    EXPECT_TRUE(!Name##value.IsNull());                                  \
-    JSHandle<Type> Name##handledValue = globalConst->GetHandled##Name(); \
-    EXPECT_TRUE(!Name##handledValue->IsNull());
-    GLOBAL_ENV_CONSTANT_CONSTANT(CONSTANT_CONSTANT_ITERATOR)
+#define CONSTANT_CONSTANT_ITERATOR(Type, Name, Index, Desc)                    \
+  Type Name##value = globalConst->Get##Name();                                 \
+  EXPECT_TRUE(!Name##value.IsNull());                                          \
+  JSHandle<Type> Name##handledValue = globalConst->GetHandled##Name();         \
+  EXPECT_TRUE(!Name##handledValue->IsNull());
+  GLOBAL_ENV_CONSTANT_CONSTANT(CONSTANT_CONSTANT_ITERATOR)
 #undef CONSTANT_CONSTANT_ITERATOR
 }
 
-HWTEST_F_L0(GlueRegsTest, ConstantStringTest)
-{
-    const GlobalEnvConstants *globalConst = thread->GlobalConstants();
-    ASSERT_NE(globalConst, nullptr);
+HWTEST_F_L0(GlueRegsTest, ConstantStringTest) {
+  const GlobalEnvConstants *globalConst = thread->GlobalConstants();
+  ASSERT_NE(globalConst, nullptr);
 
-#define CONSTANT_STRING_ITERATOR(Name, Index, Desc)                                     \
-    JSTaggedValue Name##value = globalConst->Get##Name();                               \
-    EXPECT_TRUE(Name##value.IsString());                                                \
-    Region *Name##region = Region::ObjectAddressToRange(Name##value.GetTaggedObject()); \
-    EXPECT_TRUE(Name##region->InSharedReadOnlySpace());
-    SHARED_GLOBAL_ENV_CONSTANT_STRING(CONSTANT_STRING_ITERATOR)
+#define CONSTANT_STRING_ITERATOR(Name, Index, Desc)                            \
+  JSTaggedValue Name##value = globalConst->Get##Name();                        \
+  EXPECT_TRUE(Name##value.IsString());                                         \
+  Region *Name##region =                                                       \
+      Region::ObjectAddressToRange(Name##value.GetTaggedObject());             \
+  EXPECT_TRUE(Name##region->InSharedReadOnlySpace());
+  SHARED_GLOBAL_ENV_CONSTANT_STRING(CONSTANT_STRING_ITERATOR)
 #undef CONSTANT_STRING_ITERATOR
 }
 
-HWTEST_F_L0(GlueRegsTest, ConstantAccessorTest)
-{
-    const GlobalEnvConstants *globalConst = thread->GlobalConstants();
-    ASSERT_NE(globalConst, nullptr);
+HWTEST_F_L0(GlueRegsTest, ConstantAccessorTest) {
+  const GlobalEnvConstants *globalConst = thread->GlobalConstants();
+  ASSERT_NE(globalConst, nullptr);
 
-#define CONSTANT_ACCESSOR_ITERATOR(Type, Name, Index, Desc)              \
-    Type Name##value = globalConst->Get##Name();                         \
-    EXPECT_TRUE(!Name##value.IsNull());                                  \
-    JSHandle<Type> Name##handledValue = globalConst->GetHandled##Name(); \
-    EXPECT_TRUE(!Name##handledValue->IsNull());
-    SHARED_GLOBAL_ENV_CONSTANT_ACCESSOR(CONSTANT_ACCESSOR_ITERATOR)
+#define CONSTANT_ACCESSOR_ITERATOR(Type, Name, Index, Desc)                    \
+  Type Name##value = globalConst->Get##Name();                                 \
+  EXPECT_TRUE(!Name##value.IsNull());                                          \
+  JSHandle<Type> Name##handledValue = globalConst->GetHandled##Name();         \
+  EXPECT_TRUE(!Name##handledValue->IsNull());
+  SHARED_GLOBAL_ENV_CONSTANT_ACCESSOR(CONSTANT_ACCESSOR_ITERATOR)
 #undef CONSTANT_ACCESSOR_ITERATOR
 }
-}  // namespace panda::test
+} // namespace panda::test

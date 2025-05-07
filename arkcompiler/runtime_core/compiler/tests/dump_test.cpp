@@ -59,7 +59,7 @@ HWTEST_F(DumpTest, dump_test_001, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
     compiler::options.SetCompilerDumpCompact(true);
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -92,7 +92,7 @@ HWTEST_F(DumpTest, dump_test_002, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -122,12 +122,13 @@ HWTEST_F(DumpTest, dump_test_002, TestSize.Level1)
         EXPECT_EQ(data.str(), test_data);
         data.clear();
         data.str("");
-        test_data = "prop: loop 0, try_begin (id 0), bc: 0x00000015\n"
-                    "prop: loop (irreducible) 2, try (id 0), bc: 0x00000015\n"
-                    "prop: try_end (id 0), bc: 0x0000001e\n"
-                    "prop: catch_begin, catch, bc: 0x00000020\n"
-                    "prop: catch_begin, catch, bc: 0x00000020\n"
-                    "prop: catch, bc: 0x00000020\n";
+        test_data =
+            "prop: loop 0, try_begin (id 0), bc: 0x00000015\n"
+            "prop: loop (irreducible) 2, try (id 0), bc: 0x00000015\n"
+            "prop: try_end (id 0), bc: 0x0000001e\n"
+            "prop: catch_begin, catch, bc: 0x00000020\n"
+            "prop: catch_begin, catch, bc: 0x00000020\n"
+            "prop: catch, bc: 0x00000020\n";
         for (auto block : graph->GetBlocksRPO()) {
             if (block->IsTry()) {
                 block->SetLoop(&loop1);
@@ -168,7 +169,7 @@ HWTEST_F(DumpTest, dump_test_003, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -248,7 +249,7 @@ HWTEST_F(DumpTest, dump_test_005, TestSize.Level1)
 {
     std::stringstream out;
     uintptr_t value = 255;  // 255: random number
-    uintptr_t num = 2;  // 2: random number
+    uintptr_t num = 2;      // 2: random number
     Location location(Location::Kind::REGISTER, value);
     PrintIfValidLocation(location, Arch::AARCH64, &out, false);
     EXPECT_EQ(out.str(), "");
@@ -287,7 +288,7 @@ HWTEST_F(DumpTest, dump_test_006, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -367,7 +368,7 @@ HWTEST_F(DumpTest, dump_test_007, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -394,7 +395,7 @@ HWTEST_F(DumpTest, dump_test_008, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -428,7 +429,7 @@ HWTEST_F(DumpTest, dump_test_009, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func4";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -471,7 +472,7 @@ HWTEST_F(DumpTest, dump_test_010, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -499,15 +500,16 @@ HWTEST_F(DumpTest, dump_test_011, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
 
         EXPECT_NE(graph, nullptr);
         std::stringstream data;
-        std::string test_data = "             Compare EQ any             Compare EQ any             Compare EQ any"
-                                "             Compare EQ any             Compare EQ any";
+        std::string test_data =
+            "             Compare EQ any             Compare EQ any             Compare EQ any"
+            "             Compare EQ any             Compare EQ any";
         for (auto bb : graph->GetBlocksRPO()) {
             for (auto inst : bb->AllInsts()) {
                 auto value = inst->IsZeroRegInst();
@@ -536,7 +538,7 @@ HWTEST_F(DumpTest, dump_test_012, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "foo";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -571,7 +573,7 @@ HWTEST_F(DumpTest, dump_test_013, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "foo";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -605,17 +607,18 @@ HWTEST_F(DumpTest, dump_test_014, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
 
         EXPECT_NE(graph, nullptr);
         std::stringstream data;
-        std::string test_data = "       Intrinsic.definefunc"
-                                "       Intrinsic.stglobalvar        Intrinsic.definefunc"
-                                "       Intrinsic.stglobalvar Intrinsic.trystglobalbyname Intrinsic.tryldglobalbyname"
-                                "       Intrinsic.ldundefined   Intrinsic.returnundefined ";
+        std::string test_data =
+            "       Intrinsic.definefunc"
+            "       Intrinsic.stglobalvar        Intrinsic.definefunc"
+            "       Intrinsic.stglobalvar Intrinsic.trystglobalbyname Intrinsic.tryldglobalbyname"
+            "       Intrinsic.ldundefined   Intrinsic.returnundefined ";
         for (auto bb : graph->GetBlocksRPO()) {
             for (auto inst : bb->AllInsts()) {
                 if (inst->GetOpcode() != Opcode::Intrinsic) {
@@ -642,7 +645,7 @@ HWTEST_F(DumpTest, dump_test_015, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -679,7 +682,7 @@ HWTEST_F(DumpTest, dump_test_016, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "foo";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -711,7 +714,7 @@ HWTEST_F(DumpTest, dump_test_017, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -742,69 +745,70 @@ HWTEST_F(DumpTest, dump_test_018, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
         status = true;
         EXPECT_NE(graph, nullptr);
         std::stringstream out;
-        std::string test_data = "Method: L_GLOBAL;::func_main_0\n\n"
-                                "BB 7\n"
-                                "prop: start, bc: 0x00000000\n"
-                                "    5.any  Parameter                  "
-                                "arg 0                                                           \n ->  [u64]\n"
-                                "    6.any  Parameter                  "
-                                "arg 1                                                           \n ->  [u64]\n"
-                                "    7.any  Parameter                  "
-                                "arg 2                                                           \n ->  [u64]\n"
-                                "   16.i32  Constant                   0x1 -> "
-                                "(v17)                                                    \n"
-                                "succs: [bb 0]\n\n"
-                                "BB 0  preds: [bb 7]\n"
-                                "prop: bc: 0x00000000\n"
-                                "    8.any  Intrinsic.definefunc        ss9 -> (v10)"
-                                "                                                    \n"
-                                "   10.void Intrinsic.stglobalvar       v8, ss11"
-                                "                                                        \n"
-                                "   12.any  Intrinsic.definefunc        ss13 -> (v14)"
-                                "                                                   \n"
-                                "   14.void Intrinsic.stglobalvar       v12, ss15"
-                                "                                                       \n"
-                                "succs: [bb 2]\n\n"
-                                "BB 2  preds: [bb 0]\n"
-                                "prop: try_begin (id 0), bc: 0x00000015\n"
-                                "    0.     Try                                   "
-                                "                                                     \n"
-                                "succs: [bb 4, bb 9]\n\n"
-                                "BB 4  preds: [bb 2]\n"
-                                "prop: try (id 0), bc: 0x00000015\n"
-                                "   17.void Intrinsic.trystglobalbyname v16, ss18"
-                                "                                                       \n"
-                                "succs: [bb 3]\n\n"
-                                "BB 3  preds: [bb 4]\n"
-                                "prop: try_end (id 0), bc: 0x0000001e\n"
-                                "succs: [bb 5, bb 9]\n\n"
-                                "BB 9  preds: [bb 2, bb 3]\n"
-                                "prop: catch_begin, catch, bc: 0x00000020\n"
-                                "succs: [bb 6]\n\n"
-                                "BB 6  preds: [bb 9]\n"
-                                "prop: catch, bc: 0x00000020\n"
-                                "   19.any  Intrinsic.tryldglobalbyname ss20                        "
-                                "                                    \n"
-                                "succs: [bb 1]\n\n"
-                                "BB 5  preds: [bb 3]\n"
-                                "prop: bc: 0x0000001e\n"
-                                "succs: [bb 1]\n\n"
-                                "BB 1  preds: [bb 5, bb 6]\n"
-                                "prop: bc: 0x00000024\n"
-                                "   25.any  Intrinsic.ldundefined       ss26"
-                                "                                                            \n"
-                                "   27.void Intrinsic.returnundefined   ss28"
-                                "                                                            \n"
-                                "succs: [bb 8]\n\n"
-                                "BB 8  preds: [bb 1]\n"
-                                "prop: end, bc: 0x00000026\n\n";
+        std::string test_data =
+            "Method: L_GLOBAL;::func_main_0\n\n"
+            "BB 7\n"
+            "prop: start, bc: 0x00000000\n"
+            "    5.any  Parameter                  "
+            "arg 0                                                           \n ->  [u64]\n"
+            "    6.any  Parameter                  "
+            "arg 1                                                           \n ->  [u64]\n"
+            "    7.any  Parameter                  "
+            "arg 2                                                           \n ->  [u64]\n"
+            "   16.i32  Constant                   0x1 -> "
+            "(v17)                                                    \n"
+            "succs: [bb 0]\n\n"
+            "BB 0  preds: [bb 7]\n"
+            "prop: bc: 0x00000000\n"
+            "    8.any  Intrinsic.definefunc        ss9 -> (v10)"
+            "                                                    \n"
+            "   10.void Intrinsic.stglobalvar       v8, ss11"
+            "                                                        \n"
+            "   12.any  Intrinsic.definefunc        ss13 -> (v14)"
+            "                                                   \n"
+            "   14.void Intrinsic.stglobalvar       v12, ss15"
+            "                                                       \n"
+            "succs: [bb 2]\n\n"
+            "BB 2  preds: [bb 0]\n"
+            "prop: try_begin (id 0), bc: 0x00000015\n"
+            "    0.     Try                                   "
+            "                                                     \n"
+            "succs: [bb 4, bb 9]\n\n"
+            "BB 4  preds: [bb 2]\n"
+            "prop: try (id 0), bc: 0x00000015\n"
+            "   17.void Intrinsic.trystglobalbyname v16, ss18"
+            "                                                       \n"
+            "succs: [bb 3]\n\n"
+            "BB 3  preds: [bb 4]\n"
+            "prop: try_end (id 0), bc: 0x0000001e\n"
+            "succs: [bb 5, bb 9]\n\n"
+            "BB 9  preds: [bb 2, bb 3]\n"
+            "prop: catch_begin, catch, bc: 0x00000020\n"
+            "succs: [bb 6]\n\n"
+            "BB 6  preds: [bb 9]\n"
+            "prop: catch, bc: 0x00000020\n"
+            "   19.any  Intrinsic.tryldglobalbyname ss20                        "
+            "                                    \n"
+            "succs: [bb 1]\n\n"
+            "BB 5  preds: [bb 3]\n"
+            "prop: bc: 0x0000001e\n"
+            "succs: [bb 1]\n\n"
+            "BB 1  preds: [bb 5, bb 6]\n"
+            "prop: bc: 0x00000024\n"
+            "   25.any  Intrinsic.ldundefined       ss26"
+            "                                                            \n"
+            "   27.void Intrinsic.returnundefined   ss28"
+            "                                                            \n"
+            "succs: [bb 8]\n\n"
+            "BB 8  preds: [bb 1]\n"
+            "prop: end, bc: 0x00000026\n\n";
         graph->Dump(&out);
         EXPECT_TRUE(graph->HasEndBlock());
         EXPECT_EQ(out.str(), test_data);
@@ -823,68 +827,69 @@ HWTEST_F(DumpTest, dump_test_019, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
         status = true;
         EXPECT_NE(graph, nullptr);
         std::stringstream out;
-        std::string test_data = "BB 7\n"
-                                "prop: start, bc: 0x00000000\n"
-                                "    5.any  Parameter                  arg 0"
-                                "                                                           \n ->  [u64]\n"
-                                "    6.any  Parameter                  arg 1"
-                                "                                                           \n ->  [u64]\n"
-                                "    7.any  Parameter                  arg 2"
-                                "                                                           \n ->  [u64]\n"
-                                "   16.i32  Constant                   0x1 -> (v17)"
-                                "                                                    \n"
-                                "succs: [bb 0]\n"
-                                "BB 0  preds: [bb 7]\n"
-                                "prop: bc: 0x00000000\n"
-                                "    8.any  Intrinsic.definefunc        ss9 -> (v10)"
-                                "                                                    \n"
-                                "   10.void Intrinsic.stglobalvar       v8, ss11"
-                                "                                                        \n"
-                                "   12.any  Intrinsic.definefunc        ss13 -> (v14)"
-                                "                                                   \n"
-                                "   14.void Intrinsic.stglobalvar       v12, ss15"
-                                "                                                       \n"
-                                "succs: [bb 2]\n"
-                                "BB 2  preds: [bb 0]\n"
-                                "prop: try_begin (id 0), bc: 0x00000015\n"
-                                "    0.     Try                                                       "
-                                "                                 \n"
-                                "succs: [bb 4, bb 9]\n"
-                                "BB 4  preds: [bb 2]\n"
-                                "prop: try (id 0), bc: 0x00000015\n"
-                                "   17.void Intrinsic.trystglobalbyname v16, ss18"
-                                "                                                       \n"
-                                "succs: [bb 3]\n"
-                                "BB 3  preds: [bb 4]\n"
-                                "prop: try_end (id 0), bc: 0x0000001e\n"
-                                "succs: [bb 5, bb 9]\n"
-                                "BB 9  preds: [bb 2, bb 3]\n"
-                                "prop: catch_begin, catch, bc: 0x00000020\n"
-                                "succs: [bb 6]\n"
-                                "BB 6  preds: [bb 9]\n"
-                                "prop: catch, bc: 0x00000020\n"
-                                "   19.any  Intrinsic.tryldglobalbyname ss20"
-                                "                                                            \n"
-                                "succs: [bb 1]\n"
-                                "BB 5  preds: [bb 3]\n"
-                                "prop: bc: 0x0000001e\n"
-                                "succs: [bb 1]\n"
-                                "BB 1  preds: [bb 5, bb 6]\n"
-                                "prop: bc: 0x00000024\n"
-                                "   25.any  Intrinsic.ldundefined       ss26"
-                                "                                                            \n"
-                                "   27.void Intrinsic.returnundefined   ss28"
-                                "                                                            \n"
-                                "succs: [bb 8]\n"
-                                "BB 8  preds: [bb 1]\n"
-                                "prop: end, bc: 0x00000026\n";
+        std::string test_data =
+            "BB 7\n"
+            "prop: start, bc: 0x00000000\n"
+            "    5.any  Parameter                  arg 0"
+            "                                                           \n ->  [u64]\n"
+            "    6.any  Parameter                  arg 1"
+            "                                                           \n ->  [u64]\n"
+            "    7.any  Parameter                  arg 2"
+            "                                                           \n ->  [u64]\n"
+            "   16.i32  Constant                   0x1 -> (v17)"
+            "                                                    \n"
+            "succs: [bb 0]\n"
+            "BB 0  preds: [bb 7]\n"
+            "prop: bc: 0x00000000\n"
+            "    8.any  Intrinsic.definefunc        ss9 -> (v10)"
+            "                                                    \n"
+            "   10.void Intrinsic.stglobalvar       v8, ss11"
+            "                                                        \n"
+            "   12.any  Intrinsic.definefunc        ss13 -> (v14)"
+            "                                                   \n"
+            "   14.void Intrinsic.stglobalvar       v12, ss15"
+            "                                                       \n"
+            "succs: [bb 2]\n"
+            "BB 2  preds: [bb 0]\n"
+            "prop: try_begin (id 0), bc: 0x00000015\n"
+            "    0.     Try                                                       "
+            "                                 \n"
+            "succs: [bb 4, bb 9]\n"
+            "BB 4  preds: [bb 2]\n"
+            "prop: try (id 0), bc: 0x00000015\n"
+            "   17.void Intrinsic.trystglobalbyname v16, ss18"
+            "                                                       \n"
+            "succs: [bb 3]\n"
+            "BB 3  preds: [bb 4]\n"
+            "prop: try_end (id 0), bc: 0x0000001e\n"
+            "succs: [bb 5, bb 9]\n"
+            "BB 9  preds: [bb 2, bb 3]\n"
+            "prop: catch_begin, catch, bc: 0x00000020\n"
+            "succs: [bb 6]\n"
+            "BB 6  preds: [bb 9]\n"
+            "prop: catch, bc: 0x00000020\n"
+            "   19.any  Intrinsic.tryldglobalbyname ss20"
+            "                                                            \n"
+            "succs: [bb 1]\n"
+            "BB 5  preds: [bb 3]\n"
+            "prop: bc: 0x0000001e\n"
+            "succs: [bb 1]\n"
+            "BB 1  preds: [bb 5, bb 6]\n"
+            "prop: bc: 0x00000024\n"
+            "   25.any  Intrinsic.ldundefined       ss26"
+            "                                                            \n"
+            "   27.void Intrinsic.returnundefined   ss28"
+            "                                                            \n"
+            "succs: [bb 8]\n"
+            "BB 8  preds: [bb 1]\n"
+            "prop: end, bc: 0x00000026\n";
         for (auto bb : graph->GetBlocksRPO()) {
             bb->Dump(&out);
         }
@@ -904,7 +909,7 @@ HWTEST_F(DumpTest, dump_test_020, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func5";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -914,8 +919,9 @@ HWTEST_F(DumpTest, dump_test_020, TestSize.Level1)
         uint16_t vreg = 2;  // 2: random number
         bool isAcc = true;
         std::stringstream out;
-        std::string test_data = "0x1(acc)0x1(acc)0x1(acc)0x1(acc)0x1(acc)0x1(acc)0x1(acc)0x1(acc)0x1(acc)0x1(acc)0x1"
-                                "(acc)0x1(acc)0x1(acc)0x1(acc)0x1(acc)";
+        std::string test_data =
+            "0x1(acc)0x1(acc)0x1(acc)0x1(acc)0x1(acc)0x1(acc)0x1(acc)0x1(acc)0x1(acc)0x1(acc)0x1"
+            "(acc)0x1(acc)0x1(acc)0x1(acc)0x1(acc)";
 
         for (auto bb : graph->GetVectorBlocks()) {
             for (auto inst : bb->AllInsts()) {
@@ -944,7 +950,7 @@ HWTEST_F(DumpTest, dump_test_021, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "foo";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }

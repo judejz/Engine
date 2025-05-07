@@ -113,8 +113,8 @@ bool RSCanvasRenderNodeDrawable::EnableRecordingOptimization(RSRenderParams& par
         NodeId nodeId = threadParams->GetRootIdOfCaptureWindow();
         bool hasCaptureImg = threadParams->GetHasCaptureImg();
         if (nodeId == params.GetId()) {
-            RS_LOGD("RSCanvasRenderNodeDrawable::EnableRecordingOptimization: (id:[%{public}" PRIu64 "])",
-                params.GetId());
+            RS_LOGD(
+                "RSCanvasRenderNodeDrawable::EnableRecordingOptimization: (id:[%{public}" PRIu64 "])", params.GetId());
             threadParams->SetStartVisit(true);
         }
         if (hasCaptureImg && !threadParams->GetStartVisit()) {

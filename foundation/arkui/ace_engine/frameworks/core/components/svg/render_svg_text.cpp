@@ -27,7 +27,7 @@ const char ATTR_NAME_ROTATE[] = "rotate";
 
 } // namespace
 
-void RenderSvgText::Update(const RefPtr<Component> &component)
+void RenderSvgText::Update(const RefPtr<Component>& component)
 {
     const RefPtr<SvgTextComponent> textComponent = AceType::DynamicCast<SvgTextComponent>(component);
     if (!textComponent) {
@@ -47,7 +47,7 @@ void RenderSvgText::Update(const RefPtr<Component> &component)
     MarkNeedLayout();
 }
 
-void RenderSvgText::PrepareAnimations(const RefPtr<Component> &component)
+void RenderSvgText::PrepareAnimations(const RefPtr<Component>& component)
 {
     const RefPtr<SvgTextComponent> textComponent = AceType::DynamicCast<SvgTextComponent>(component);
     if (!textComponent) {
@@ -65,8 +65,7 @@ bool RenderSvgText::PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate)
         return false;
     }
     std::function<void(Dimension)> callback;
-    callback = [weakText = AceType::WeakClaim(this), attributeName = svgAnimate->GetAttributeName()](
-            Dimension value) {
+    callback = [weakText = AceType::WeakClaim(this), attributeName = svgAnimate->GetAttributeName()](Dimension value) {
         auto text = weakText.Upgrade();
         if (!text) {
             LOGE("svg text is null");

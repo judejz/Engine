@@ -64,7 +64,7 @@ public:
          * Such notifications are created using NotificationLocalLiveViewContent.
          */
         LOCAL_LIVE_VIEW,
-		/**
+        /**
          * Indicates notifications that include a live view.
          * Such notifications are created using NotificationLiveViewContent.
          */
@@ -78,7 +78,7 @@ public:
      *
      * @param normalContent Indicates the NotificationNormalContent object.
      */
-    explicit NotificationContent(const std::shared_ptr<NotificationNormalContent> &normalContent);
+    explicit NotificationContent(const std::shared_ptr<NotificationNormalContent>& normalContent);
 
     /**
      * @brief A constructor used to create a NotificationLongTextContent instance (obtained by calling
@@ -87,7 +87,7 @@ public:
      *
      * @param longTextContent Indicates the NotificationLongTextContent object.
      */
-    explicit NotificationContent(const std::shared_ptr<NotificationLongTextContent> &longTextContent);
+    explicit NotificationContent(const std::shared_ptr<NotificationLongTextContent>& longTextContent);
 
     /**
      * @brief A constructor used to create a NotificationMultiLineContent instance (obtained by calling
@@ -96,7 +96,7 @@ public:
      *
      * @param multiLineContent Indicates the NotificationMultiLineContent object.
      */
-    explicit NotificationContent(const std::shared_ptr<NotificationMultiLineContent> &multiLineContent);
+    explicit NotificationContent(const std::shared_ptr<NotificationMultiLineContent>& multiLineContent);
 
     virtual ~NotificationContent();
 
@@ -132,16 +132,16 @@ public:
      * @param jsonObject Indicates the Json object.
      * @return Returns true if succeed; returns false otherwise.
      */
-    bool ToJson(nlohmann::json &jsonObject) const override;
+    bool ToJson(nlohmann::json& jsonObject) const override;
 
 private:
     NotificationContent() = default;
 
 private:
-    NotificationContent::Type contentType_ {NotificationContent::Type::NONE};
+    NotificationContent::Type contentType_ { NotificationContent::Type::NONE };
     std::shared_ptr<NotificationBasicContent> content_ {};
 };
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS
 
-#endif  // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_CONTENT_H
+#endif // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_CONTENT_H

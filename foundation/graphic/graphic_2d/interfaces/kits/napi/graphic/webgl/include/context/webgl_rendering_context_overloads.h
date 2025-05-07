@@ -16,9 +16,10 @@
 #ifndef WEBGL_RENDERING_CONTEXT_OVERLOADS_H
 #define WEBGL_RENDERING_CONTEXT_OVERLOADS_H
 
-#include <GLES2/gl2.h>
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
+#include <GLES2/gl2.h>
+
 #include "napi/n_exporter.h"
 
 #ifdef __cplusplus

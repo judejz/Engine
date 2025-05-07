@@ -13,13 +13,13 @@
  * limitations under the License.
  */
 
-#include "rs_upload_resource_thread.h"
-
-#include "platform/common/rs_system_properties.h"
 #include "rs_trace.h"
-#include "platform/common/rs_log.h"
+#include "rs_upload_resource_thread.h"
 #include "src/core/SkImagePriv.h"
 #include "src/image/SkImage_Base.h"
+
+#include "platform/common/rs_log.h"
+#include "platform/common/rs_system_properties.h"
 
 namespace OHOS::Rosen {
 
@@ -29,8 +29,8 @@ void UploadTextureWithSkia(bool paraUpload, const sk_sp<SkImage>& imageUp,
     auto& instance = RSUploadResourceThread::Instance();
     if (paraUpload && instance.IsEnable() && imageUp &&
         (instance.ImageSupportParallelUpload(imageUp->width(), imageUp->height()))) {
-        std::function<void()> uploadTexturetask =
-            [image = imageUp, pixelMap = pixelMapUp, count = instance.GetFrameCount()]() -> void {
+        std::function<void()> uploadTexturetask = [image = imageUp, pixelMap = pixelMapUp,
+                                                      count = instance.GetFrameCount()]() -> void {
             auto& instance = RSUploadResourceThread::Instance();
             auto grContext = instance.GetShareGrContext().get();
             if (grContext && image && pixelMap && instance.TaskIsValid(count)) {
@@ -47,4 +47,4 @@ void UploadTextureWithSkia(bool paraUpload, const sk_sp<SkImage>& imageUp,
         RSUploadResourceThread::Instance().PostTask(uploadTexturetask, std::to_string(uniqueId));
     }
 }
-}
+} // namespace OHOS::Rosen

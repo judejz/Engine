@@ -38,13 +38,9 @@ private:
     HdiFramebufferSurface& fbSurface_;
 };
 
-HdiFramebufferSurface::HdiFramebufferSurface()
-{
-}
+HdiFramebufferSurface::HdiFramebufferSurface() {}
 
-HdiFramebufferSurface::~HdiFramebufferSurface() noexcept
-{
-}
+HdiFramebufferSurface::~HdiFramebufferSurface() noexcept {}
 
 sptr<HdiFramebufferSurface> HdiFramebufferSurface::CreateFramebufferSurface()
 {
@@ -114,10 +110,9 @@ void HdiFramebufferSurface::OnBufferAvailable()
     }
     sptr<SurfaceBuffer> buffer = nullptr;
     int64_t timestamp = 0;
-    Rect damage = {0};
+    Rect damage = { 0 };
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
-    SurfaceError ret = consumerSurface_->AcquireBuffer(buffer, acquireFence,
-                                                       timestamp, damage);
+    SurfaceError ret = consumerSurface_->AcquireBuffer(buffer, acquireFence, timestamp, damage);
     if (ret != SURFACE_ERROR_OK || buffer == nullptr) {
         HLOGE("AcquireBuffer failed, ret is %{public}d", ret);
         return;
@@ -148,12 +143,11 @@ std::unique_ptr<FrameBufferEntry> HdiFramebufferSurface::GetFramebuffer()
     return fbEntry;
 }
 
-int32_t HdiFramebufferSurface::ReleaseFramebuffer(
-    sptr<SurfaceBuffer> &buffer, const sptr<SyncFence>& releaseFence)
+int32_t HdiFramebufferSurface::ReleaseFramebuffer(sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& releaseFence)
 {
     if (buffer == nullptr || consumerSurface_ == nullptr) {
         HLOGI("HdiFramebufferSurface::ReleaseFramebuffer:"
-            " buffer or consumerSurface_ is null, no need to release.");
+              " buffer or consumerSurface_ is null, no need to release.");
         return 0;
     }
 
@@ -173,7 +167,7 @@ void HdiFramebufferSurface::ClearFrameBuffer()
     }
 }
 
-void HdiFramebufferSurface::Dump(std::string &result)
+void HdiFramebufferSurface::Dump(std::string& result)
 {
     if (consumerSurface_ != nullptr) {
         consumerSurface_->Dump(result);

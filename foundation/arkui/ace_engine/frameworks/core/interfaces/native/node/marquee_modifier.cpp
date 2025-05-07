@@ -191,24 +191,22 @@ void ResetMarqueeOnFinish(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUIMarqueeModifier* GetMarqueeModifier()
 {
-    static const ArkUIMarqueeModifier modifier = {
-        SetMarqueeFontSize, ResetMarqueeFontSize, SetMarqueeFontColor,
+    static const ArkUIMarqueeModifier modifier = { SetMarqueeFontSize, ResetMarqueeFontSize, SetMarqueeFontColor,
         ResetMarqueeFontColor, SetMarqueeAllowScale, ResetMarqueeAllowScale, SetMarqueeFontWeight,
         ResetMarqueeFontWeight, SetMarqueeFontFamily, ResetMarqueeFontFamily, SetMarqueeUpdateStrategy,
-        ResetMarqueeUpdateStrategy, SetMarqueeOnStart, ResetMarqueeOnStart,
-        SetMarqueeOnBounce, ResetMarqueeOnBounce, SetMarqueeOnFinish, ResetMarqueeOnFinish };
+        ResetMarqueeUpdateStrategy, SetMarqueeOnStart, ResetMarqueeOnStart, SetMarqueeOnBounce, ResetMarqueeOnBounce,
+        SetMarqueeOnFinish, ResetMarqueeOnFinish };
     return &modifier;
 }
 
 const CJUIMarqueeModifier* GetCJUIMarqueeModifier()
 {
-    static const CJUIMarqueeModifier modifier = {
-        SetMarqueeFontSize, ResetMarqueeFontSize, SetMarqueeFontColor,
+    static const CJUIMarqueeModifier modifier = { SetMarqueeFontSize, ResetMarqueeFontSize, SetMarqueeFontColor,
         ResetMarqueeFontColor, SetMarqueeAllowScale, ResetMarqueeAllowScale, SetMarqueeFontWeight,
         ResetMarqueeFontWeight, SetMarqueeFontFamily, ResetMarqueeFontFamily, SetMarqueeUpdateStrategy,
-        ResetMarqueeUpdateStrategy, SetMarqueeOnStart, ResetMarqueeOnStart,
-        SetMarqueeOnBounce, ResetMarqueeOnBounce, SetMarqueeOnFinish, ResetMarqueeOnFinish };
+        ResetMarqueeUpdateStrategy, SetMarqueeOnStart, ResetMarqueeOnStart, SetMarqueeOnBounce, ResetMarqueeOnBounce,
+        SetMarqueeOnFinish, ResetMarqueeOnFinish };
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

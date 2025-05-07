@@ -125,8 +125,8 @@ RefPtr<PixelMap> PixelMap::GetFromDrawable(void* ptr)
     return AceType::MakeRefPtr<PixelMapOhos>(drawable->GetPixelMap());
 }
 
-bool PixelMap::GetPxielMapListFromAnimatedDrawable(void* ptr, std::vector<RefPtr<PixelMap>>& pixelMaps,
-    int32_t& duration, int32_t& iterations)
+bool PixelMap::GetPxielMapListFromAnimatedDrawable(
+    void* ptr, std::vector<RefPtr<PixelMap>>& pixelMaps, int32_t& duration, int32_t& iterations)
 {
     CHECK_NULL_RETURN(ptr, false);
     auto* drawable = reinterpret_cast<Napi::DrawableDescriptor*>(ptr);
@@ -219,7 +219,7 @@ void PixelMapOhos::Scale(float xAxis, float yAxis)
     pixmap_->scale(xAxis, yAxis);
 }
 
-void PixelMapOhos::Scale(float xAxis, float yAxis, const AceAntiAliasingOption &option)
+void PixelMapOhos::Scale(float xAxis, float yAxis, const AceAntiAliasingOption& option)
 {
     CHECK_NULL_VOID(pixmap_);
     switch (option) {
@@ -322,7 +322,7 @@ RefPtr<PixelMap> PixelMapOhos::GetCropPixelMap(const Rect& srcRect)
     options.alphaType = Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
     options.scaleMode = Media::ScaleMode::FIT_TARGET_SIZE;
 
-    Media::Rect rect {srcRect.Left(), srcRect.Top(), srcRect.Width(), srcRect.Height()};
+    Media::Rect rect { srcRect.Left(), srcRect.Top(), srcRect.Width(), srcRect.Height() };
     auto resPixelmap = OHOS::Media::PixelMap::Create(*pixmap_, rect, options);
     return AceType::MakeRefPtr<PixelMapOhos>(std::move(resPixelmap));
 }

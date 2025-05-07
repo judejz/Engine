@@ -24,13 +24,12 @@ static napi_module mmiTouchEventModule = {
     .nm_filename = nullptr,
     .nm_register_func = JsTouchEvent::Export,
     .nm_modname = "multimodalInput.touchEvent",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 
-extern "C" __attribute__((constructor)) void RegisterModule(void)
-{
-    napi_module_register(&mmiTouchEventModule);
+extern "C" __attribute__((constructor)) void RegisterModule(void) {
+  napi_module_register(&mmiTouchEventModule);
 }
 } // namespace MMI
 } // namespace OHOS

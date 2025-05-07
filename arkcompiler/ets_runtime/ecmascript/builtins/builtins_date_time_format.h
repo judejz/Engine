@@ -22,31 +22,31 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsDateTimeFormat : public base::BuiltinsBase {
 public:
-    // 13.2.1 Intl.DateTimeFormat ( [ locales [ , options ] ] )
-    static JSTaggedValue DateTimeFormatConstructor(EcmaRuntimeCallInfo *argv);
+  // 13.2.1 Intl.DateTimeFormat ( [ locales [ , options ] ] )
+  static JSTaggedValue DateTimeFormatConstructor(EcmaRuntimeCallInfo *argv);
 
-    // 13.3.2 Intl.DateTimeFormat.supportedLocalesOf ( locales [ , options ] )
-    static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
+  // 13.3.2 Intl.DateTimeFormat.supportedLocalesOf ( locales [ , options ] )
+  static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
 
-    // 13.4.3 get Intl.DateTimeFormat.prototype.format
-    static JSTaggedValue Format(EcmaRuntimeCallInfo *argv);
+  // 13.4.3 get Intl.DateTimeFormat.prototype.format
+  static JSTaggedValue Format(EcmaRuntimeCallInfo *argv);
 
-    // 13.4.4 Intl.DateTimeFormat.prototype.formatToParts ( date )
-    static JSTaggedValue FormatToParts(EcmaRuntimeCallInfo *argv);
+  // 13.4.4 Intl.DateTimeFormat.prototype.formatToParts ( date )
+  static JSTaggedValue FormatToParts(EcmaRuntimeCallInfo *argv);
 
-    // 13.4.5 Intl.DateTimeFormat.prototype.resolvedOptions ()
-    static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
+  // 13.4.5 Intl.DateTimeFormat.prototype.resolvedOptions ()
+  static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
 
-    // Intl.DateTimeFormat.prototype.formatRange
-    static JSTaggedValue FormatRange(EcmaRuntimeCallInfo *argv);
+  // Intl.DateTimeFormat.prototype.formatRange
+  static JSTaggedValue FormatRange(EcmaRuntimeCallInfo *argv);
 
-    // Intl.DateTimeFormat.prototype.formatRangeToParts
-    static JSTaggedValue FormatRangeToParts(EcmaRuntimeCallInfo *argv);
+  // Intl.DateTimeFormat.prototype.formatRangeToParts
+  static JSTaggedValue FormatRangeToParts(EcmaRuntimeCallInfo *argv);
 
 private:
-    friend class panda::ecmascript::EcmaVM;
-    // 13.1.5 DateTime Format Functions
-    static JSTaggedValue AnonymousDateTimeFormat(EcmaRuntimeCallInfo *argv);
+  friend class panda::ecmascript::EcmaVM;
+  // 13.1.5 DateTime Format Functions
+  static JSTaggedValue AnonymousDateTimeFormat(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_DATE_TIME_FORMAT_H_
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_DATE_TIME_FORMAT_H_

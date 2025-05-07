@@ -250,8 +250,8 @@ HWTEST(File, OpenPandaFileFromZipErrorHandler, testing::ext::TestSize.Level0)
     // Create ZIP
     const char *file_name_zip_with_entry = "test_file_with_entry.zip";
     std::vector<uint8_t> data = {};
-    int ret = CreateOrAddZipPandaFile(&data, file_name_zip_with_entry, ARCHIVE_FILENAME,
-        APPEND_STATUS_CREATE, Z_BEST_COMPRESSION);
+    int ret = CreateOrAddZipPandaFile(&data, file_name_zip_with_entry, ARCHIVE_FILENAME, APPEND_STATUS_CREATE,
+                                      Z_BEST_COMPRESSION);
     ASSERT_EQ(ret, 0);
     pf = OpenPandaFile(file_name_zip_with_entry);
     EXPECT_EQ(pf, nullptr);
@@ -309,7 +309,8 @@ HWTEST(File, CheckHeader, testing::ext::TestSize.Level0)
     EXPECT_NE(fp, nullptr);
 
     os::mem::ConstBytePtr ptr = os::mem::MapFile(os::file::File(fileno(fp)), os::mem::MMAP_PROT_READ,
-        os::mem::MMAP_FLAG_PRIVATE, writer.GetOffset()).ToConst();
+                                                 os::mem::MMAP_FLAG_PRIVATE, writer.GetOffset())
+                                    .ToConst();
     EXPECT_NE(ptr.Get(), nullptr);
     EXPECT_TRUE(CheckHeader(ptr, ABC_FILE));
     fclose(fp);
@@ -375,7 +376,7 @@ HWTEST(File, CheckSecureMem, testing::ext::TestSize.Level0)
 {
     uint8_t *data1 = nullptr;
     uintptr_t value1 = reinterpret_cast<uintptr_t>(data1);
-    bool res1 = CheckSecureMem(value1, 0); // 0: size
+    bool res1 = CheckSecureMem(value1, 0);  // 0: size
     EXPECT_TRUE(res1);
 
     int data2 = 256;

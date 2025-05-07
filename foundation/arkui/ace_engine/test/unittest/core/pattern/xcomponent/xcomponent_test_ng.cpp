@@ -30,17 +30,17 @@
 #include "core/common/ai/image_analyzer_mgr.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
+#include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_ng/pattern/xcomponent/xcomponent_controller_ng.h"
+#include "core/components_ng/pattern/xcomponent/xcomponent_ext_surface_callback_client.h"
 #include "core/components_ng/pattern/xcomponent/xcomponent_layout_algorithm.h"
 #include "core/components_ng/pattern/xcomponent/xcomponent_model_ng.h"
 #include "core/components_ng/pattern/xcomponent/xcomponent_pattern.h"
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/event/touch_event.h"
-#include "frameworks/core/gestures/press_recognizer.h"
 #include "frameworks/core/components_ng/pattern/node_container/node_container_pattern.h"
-#include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
-#include "core/components_ng/pattern/xcomponent/xcomponent_ext_surface_callback_client.h"
+#include "frameworks/core/gestures/press_recognizer.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -610,7 +610,7 @@ HWTEST_F(XComponentTestNg, XComponentControllerTest, TestSize.Level1)
     EXPECT_TRUE(pattern->IsAtomicNode());
     auto renderContext = AceType::MakeRefPtr<MockRenderContext>();
     pattern->handlingSurfaceRenderContext_ = renderContext;
- 
+
     /**
      * @tc.steps: step2. call XcomponentController's interface releative to SetSurfaceRect
      * @tc.expected: handlingSurfaceRenderContext_->SetBounds(SURFACE_OFFSETX, SURFACE_OFFSETY,
@@ -627,7 +627,7 @@ HWTEST_F(XComponentTestNg, XComponentControllerTest, TestSize.Level1)
         SetBounds(SURFACE_OFFSETX, SURFACE_OFFSETY, SURFACE_WIDTH, SURFACE_HEIGHT))
         .WillOnce(Return());
     xcomponentController->UpdateSurfaceBounds();
- 
+
     /**
      * @tc.steps: step3. call XcomponentController's interface releative to GetSurfaceRect
      * @tc.expected: the rect get from GetSurfaceRect equals the rect set by SetSurfaceRect
@@ -642,7 +642,7 @@ HWTEST_F(XComponentTestNg, XComponentControllerTest, TestSize.Level1)
     EXPECT_EQ(surfaceOffsetY, SURFACE_OFFSETY);
     EXPECT_EQ(surfaceWidth, SURFACE_WIDTH);
     EXPECT_EQ(surfaceHeight, SURFACE_HEIGHT);
- 
+
     /**
      * @tc.steps: step4. call XcomponentController's ClearIdealSurfaceOffset
      * @tc.expected: handlingSurfaceRenderContext_->SetBounds(newSurfaceOffsetX, newSurfaceOffsetY,
@@ -665,7 +665,7 @@ HWTEST_F(XComponentTestNg, XComponentControllerTest, TestSize.Level1)
         *AceType::DynamicCast<MockRenderContext>(pattern->handlingSurfaceRenderContext_), SetSurfaceRotation(isLock))
         .WillOnce(Return());
     xcomponentController->SetSurfaceRotation(isLock);
- 
+
     /**
      * @tc.steps: step6. call XcomponentController's interface relative to GetSurfaceRotation
      * @tc.expected: the lock status get from GetSurfaceRotation equals the lock status set by SetSurfaceRotation
@@ -756,7 +756,7 @@ HWTEST_F(XComponentTestNg, XComponentOnAreaChangedInnerTest019, TestSize.Level1)
     geometryNode->SetContentSize(MAX_SIZE);
 
     EXPECT_CALL(*AceType::DynamicCast<MockRenderSurface>(pattern->renderSurface_),
-                SetExtSurfaceBounds(0, 0, MAX_WIDTH, MAX_HEIGHT))
+        SetExtSurfaceBounds(0, 0, MAX_WIDTH, MAX_HEIGHT))
         .WillOnce(Return());
     SystemProperties::SetExtSurfaceEnabled(true);
     pattern->OnAreaChangedInner();
@@ -852,9 +852,7 @@ HWTEST_F(XComponentTestNg, XComponentSetDetachEventTest021, TestSize.Level1)
     ASSERT_TRUE(xComponentEventHub);
 
     bool detachFlage = false;
-    auto detachCallback = [&detachFlage](const std::string& xcomponentId) {
-        detachFlage = true;
-    };
+    auto detachCallback = [&detachFlage](const std::string& xcomponentId) { detachFlage = true; };
     xComponentEventHub->SetDetachEvent(std::move(detachCallback));
 
     xComponentEventHub->FireDetachEvent(XCOMPONENT_ID);
@@ -892,11 +890,11 @@ HWTEST_F(XComponentTestNg, XComponentFrameCallbackTest022, TestSize.Level1)
      * @tc.steps: step2. call RegisterOnFrameCallback
      */
     auto frameCallback = [](OH_NativeXComponent* /* component */, uint64_t /* timestamp */,
-                            uint64_t /* targetTimestamp */) {};
+                             uint64_t /* targetTimestamp */) {};
     nativeXComponent->RegisterOnFrameCallback(frameCallback);
 
     xComponentPattern->NativeXComponentInit();
-    OH_NativeXComponent_ExpectedRateRange range = {0, 120, 90};
+    OH_NativeXComponent_ExpectedRateRange range = { 0, 120, 90 };
     nativeXComponent->SetExpectedFrameRateRange(&range);
 
     /**
@@ -1107,9 +1105,8 @@ HWTEST_F(XComponentTestNg, XComponentExtSurfaceCallbackClient026, TestSize.Level
     ASSERT_TRUE(xComponentEventHub);
 
     std::string surfaceInitFlage;
-    auto surfaceInitCallback = [&surfaceInitFlage](const std::string&, const uint32_t, const bool) {
-        surfaceInitFlage = CHECK_KEY;
-    };
+    auto surfaceInitCallback = [&surfaceInitFlage](
+                                   const std::string&, const uint32_t, const bool) { surfaceInitFlage = CHECK_KEY; };
     xComponentEventHub->SetOnSurfaceInitEvent(std::move(surfaceInitCallback));
 
     /**

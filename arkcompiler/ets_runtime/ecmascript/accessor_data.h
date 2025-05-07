@@ -28,83 +28,79 @@
 namespace panda::ecmascript {
 class AccessorData final : public Record {
 public:
-    using InternalGetFunc = JSTaggedValue (*)(JSThread *, const JSHandle<JSObject> &);
-    using InternalSetFunc = bool (*)(JSThread *, const JSHandle<JSObject> &, const JSHandle<JSTaggedValue> &, bool);
+  using InternalGetFunc = JSTaggedValue (*)(JSThread *,
+                                            const JSHandle<JSObject> &);
+  using InternalSetFunc = bool (*)(JSThread *, const JSHandle<JSObject> &,
+                                   const JSHandle<JSTaggedValue> &, bool);
 
-    static AccessorData *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsAccessorData() || JSTaggedValue(object).IsInternalAccessor());
-        return static_cast<AccessorData *>(object);
-    }
+  static AccessorData *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsAccessorData() ||
+           JSTaggedValue(object).IsInternalAccessor());
+    return static_cast<AccessorData *>(object);
+  }
 
-    inline bool IsInternal() const
-    {
-        return GetClass()->IsInternalAccessor();
-    }
+  inline bool IsInternal() const { return GetClass()->IsInternalAccessor(); }
 
-    inline bool HasSetter() const
-    {
-        return !GetSetter().IsUndefined();
-    }
+  inline bool HasSetter() const { return !GetSetter().IsUndefined(); }
 
-    JSTaggedValue CallInternalGet(JSThread *thread, const JSHandle<JSObject> &obj) const
-    {
-        ASSERT(GetGetter().IsJSNativePointer());
-        JSNativePointer *getter = JSNativePointer::Cast(GetGetter().GetTaggedObject());
-        auto getFunc = reinterpret_cast<InternalGetFunc>(getter->GetExternalPointer());
-        return getFunc(thread, obj);
-    }
+  JSTaggedValue CallInternalGet(JSThread *thread,
+                                const JSHandle<JSObject> &obj) const {
+    ASSERT(GetGetter().IsJSNativePointer());
+    JSNativePointer *getter =
+        JSNativePointer::Cast(GetGetter().GetTaggedObject());
+    auto getFunc =
+        reinterpret_cast<InternalGetFunc>(getter->GetExternalPointer());
+    return getFunc(thread, obj);
+  }
 
-    bool CallInternalSet(JSThread *thread, const JSHandle<JSObject> &obj, const JSHandle<JSTaggedValue> &value,
-                         bool mayThrow = false) const
-    {
-        ASSERT(GetSetter().IsJSNativePointer());
-        JSNativePointer *setter = JSNativePointer::Cast(GetSetter().GetTaggedObject());
-        auto setFunc = reinterpret_cast<InternalSetFunc>(setter->GetExternalPointer());
-        return setFunc(thread, obj, value, mayThrow);
-    }
+  bool CallInternalSet(JSThread *thread, const JSHandle<JSObject> &obj,
+                       const JSHandle<JSTaggedValue> &value,
+                       bool mayThrow = false) const {
+    ASSERT(GetSetter().IsJSNativePointer());
+    JSNativePointer *setter =
+        JSNativePointer::Cast(GetSetter().GetTaggedObject());
+    auto setFunc =
+        reinterpret_cast<InternalSetFunc>(setter->GetExternalPointer());
+    return setFunc(thread, obj, value, mayThrow);
+  }
 
-    static constexpr size_t GETTER_OFFSET = Record::SIZE;
-    ACCESSORS(Getter, GETTER_OFFSET, SETTER_OFFSET);
-    ACCESSORS(Setter, SETTER_OFFSET, SIZE);
+  static constexpr size_t GETTER_OFFSET = Record::SIZE;
+  ACCESSORS(Getter, GETTER_OFFSET, SETTER_OFFSET);
+  ACCESSORS(Setter, SETTER_OFFSET, SIZE);
 
-    DECL_DUMP()
-    DECL_VISIT_OBJECT(GETTER_OFFSET, SIZE)
+  DECL_DUMP()
+  DECL_VISIT_OBJECT(GETTER_OFFSET, SIZE)
 };
 
 enum class CompletionRecordType : uint8_t {
-    NORMAL = 0U,
-    BREAK,
-    CONTINUE,
-    RETURN,
-    THROW
+  NORMAL = 0U,
+  BREAK,
+  CONTINUE,
+  RETURN,
+  THROW
 };
 
 class CompletionRecord final : public Record {
 public:
-    static CompletionRecord *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsCompletionRecord());
-        return static_cast<CompletionRecord *>(object);
-    }
+  static CompletionRecord *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsCompletionRecord());
+    return static_cast<CompletionRecord *>(object);
+  }
 
-    bool IsThrow() const
-    {
-        return GetType() == CompletionRecordType::THROW;
-    }
+  bool IsThrow() const { return GetType() == CompletionRecordType::THROW; }
 
-    static constexpr size_t VALUE_OFFSET = Record::SIZE;
-    ACCESSORS(Value, VALUE_OFFSET, BIT_FIELD_OFFSET)
-    ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t VALUE_OFFSET = Record::SIZE;
+  ACCESSORS(Value, VALUE_OFFSET, BIT_FIELD_OFFSET)
+  ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    // define BitField
-    static constexpr size_t TYPE_BITS = 3;
-    FIRST_BIT_FIELD(BitField, Type, CompletionRecordType, TYPE_BITS)
+  // define BitField
+  static constexpr size_t TYPE_BITS = 3;
+  FIRST_BIT_FIELD(BitField, Type, CompletionRecordType, TYPE_BITS)
 
-    DECL_DUMP()
+  DECL_DUMP()
 
-    DECL_VISIT_OBJECT(VALUE_OFFSET, BIT_FIELD_OFFSET)
+  DECL_VISIT_OBJECT(VALUE_OFFSET, BIT_FIELD_OFFSET)
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_ACCESSOR_DATA_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_ACCESSOR_DATA_H

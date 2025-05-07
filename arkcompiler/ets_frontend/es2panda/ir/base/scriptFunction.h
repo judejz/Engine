@@ -22,16 +22,16 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::binder {
 class FunctionScope;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::ir {
 
@@ -39,233 +39,160 @@ class TSTypeParameterDeclaration;
 
 class ScriptFunction : public AstNode {
 public:
-    explicit ScriptFunction(binder::FunctionScope *scope, ArenaVector<Expression *> &&params,
-                            TSTypeParameterDeclaration *typeParams, AstNode *body, Expression *returnTypeAnnotation,
-                            ir::ScriptFunctionFlags flags, bool declare, bool isTsFunction)
-        : AstNode(AstNodeType::SCRIPT_FUNCTION),
-          scope_(scope),
-          id_(nullptr),
-          params_(std::move(params)),
-          typeParams_(typeParams),
-          body_(body),
-          returnTypeAnnotation_(returnTypeAnnotation),
-          flags_(flags),
-          declare_(declare),
-          exportDefault_(false)
-    {
-        thisParam_ = nullptr;
-        if (isTsFunction && !params_.empty()) {
-            auto *firstParam = params_.front();
-            if (firstParam->IsIdentifier() && firstParam->AsIdentifier()->Name().Is(THIS_PARAM)) {
-                thisParam_ = firstParam;
-                params_.erase(params_.begin());
-                scope_->ParamScope()->RemoveThisParam(THIS_PARAM);
-                scope_->Bindings().erase(THIS_PARAM);
-            }
-        }
+  explicit ScriptFunction(binder::FunctionScope *scope,
+                          ArenaVector<Expression *> &&params,
+                          TSTypeParameterDeclaration *typeParams, AstNode *body,
+                          Expression *returnTypeAnnotation,
+                          ir::ScriptFunctionFlags flags, bool declare,
+                          bool isTsFunction)
+      : AstNode(AstNodeType::SCRIPT_FUNCTION), scope_(scope), id_(nullptr),
+        params_(std::move(params)), typeParams_(typeParams), body_(body),
+        returnTypeAnnotation_(returnTypeAnnotation), flags_(flags),
+        declare_(declare), exportDefault_(false) {
+    thisParam_ = nullptr;
+    if (isTsFunction && !params_.empty()) {
+      auto *firstParam = params_.front();
+      if (firstParam->IsIdentifier() &&
+          firstParam->AsIdentifier()->Name().Is(THIS_PARAM)) {
+        thisParam_ = firstParam;
+        params_.erase(params_.begin());
+        scope_->ParamScope()->RemoveThisParam(THIS_PARAM);
+        scope_->Bindings().erase(THIS_PARAM);
+      }
+    }
+  }
+
+  const Identifier *Id() const { return id_; }
+
+  Identifier *Id() { return id_; }
+
+  const ArenaVector<Expression *> &Params() const { return params_; }
+
+  ArenaVector<Expression *> &Params() { return params_; }
+
+  const TSTypeParameterDeclaration *TypeParams() const { return typeParams_; }
+
+  TSTypeParameterDeclaration *TypeParams() { return typeParams_; }
+
+  const Expression *ThisParams() const { return thisParam_; }
+
+  Expression *ThisParams() { return thisParam_; }
+
+  const AstNode *Body() const { return body_; }
+
+  AstNode *Body() { return body_; }
+
+  const Expression *ReturnTypeAnnotation() const {
+    return returnTypeAnnotation_;
+  }
+
+  Expression *ReturnTypeAnnotation() { return returnTypeAnnotation_; }
+
+  bool IsGenerator() const {
+    return (flags_ & ir::ScriptFunctionFlags::GENERATOR) != 0;
+  }
+
+  bool IsAsync() const {
+    return (flags_ & ir::ScriptFunctionFlags::ASYNC) != 0;
+  }
+
+  bool IsArrow() const {
+    return (flags_ & ir::ScriptFunctionFlags::ARROW) != 0;
+  }
+
+  bool IsOverload() const {
+    return (flags_ & ir::ScriptFunctionFlags::OVERLOAD) != 0;
+  }
+
+  bool IsConstructor() const {
+    return (flags_ & ir::ScriptFunctionFlags::CONSTRUCTOR) != 0;
+  }
+
+  bool IsStaticInitializer() const {
+    return (flags_ & ir::ScriptFunctionFlags::STATIC_INITIALIZER) != 0;
+  }
+
+  bool IsInstanceInitializer() const {
+    return (flags_ & ir::ScriptFunctionFlags::INSTANCE_INITIALIZER) != 0;
+  }
+
+  bool IsMethod() const {
+    return (flags_ & ir::ScriptFunctionFlags::METHOD) != 0 ||
+           IsInstanceInitializer() || IsStaticInitializer();
+  }
+
+  bool FunctionBodyIsExpression() const {
+    return (flags_ & ir::ScriptFunctionFlags::EXPRESSION) != 0;
+  }
+
+  bool Declare() const { return declare_; }
+
+  void SetIdent(Identifier *id) { id_ = id; }
+
+  void SetAsExportDefault() { exportDefault_ = true; }
+
+  void AddFlag(ir::ScriptFunctionFlags flags) { flags_ |= flags; }
+
+  bool HasFlag(ir::ScriptFunctionFlags flag) const {
+    return (flags_ & flag) != 0;
+  }
+
+  void SetInSendable() { inSendable_ = true; }
+
+  size_t FormalParamsLength() const;
+  util::StringView GetName() const;
+
+  binder::FunctionScope *Scope() const { return scope_; }
+
+  bool IsConcurrent() const {
+    return (flags_ & ir::ScriptFunctionFlags::CONCURRENT) != 0;
+  }
+
+  bool IsSendable() const {
+    return (flags_ & ir::ScriptFunctionFlags::SENDABLE) != 0;
+  }
+
+  bool CanBeConcurrent() const { return !(IsGenerator() || IsArrow()); }
+
+  void AddConcurrentModuleRequest(int moduleRequestId) {
+    if (!IsConcurrent()) {
+      return;
     }
 
-    const Identifier *Id() const
-    {
-        return id_;
-    }
+    concurrentModuleRequests_.emplace_back(moduleRequestId);
+  }
 
-    Identifier *Id()
-    {
-        return id_;
-    }
+  std::vector<int> GetConcurrentModuleRequests() const {
+    return concurrentModuleRequests_;
+  }
 
-    const ArenaVector<Expression *> &Params() const
-    {
-        return params_;
-    }
+  bool InSendable() const { return inSendable_; }
 
-    ArenaVector<Expression *> &Params()
-    {
-        return params_;
-    }
-
-    const TSTypeParameterDeclaration *TypeParams() const
-    {
-        return typeParams_;
-    }
-
-    TSTypeParameterDeclaration *TypeParams()
-    {
-        return typeParams_;
-    }
-
-    const Expression *ThisParams() const
-    {
-        return thisParam_;
-    }
-
-    Expression *ThisParams()
-    {
-        return thisParam_;
-    }
-
-    const AstNode *Body() const
-    {
-        return body_;
-    }
-
-    AstNode *Body()
-    {
-        return body_;
-    }
-
-    const Expression *ReturnTypeAnnotation() const
-    {
-        return returnTypeAnnotation_;
-    }
-
-    Expression *ReturnTypeAnnotation()
-    {
-        return returnTypeAnnotation_;
-    }
-
-    bool IsGenerator() const
-    {
-        return (flags_ & ir::ScriptFunctionFlags::GENERATOR) != 0;
-    }
-
-    bool IsAsync() const
-    {
-        return (flags_ & ir::ScriptFunctionFlags::ASYNC) != 0;
-    }
-
-    bool IsArrow() const
-    {
-        return (flags_ & ir::ScriptFunctionFlags::ARROW) != 0;
-    }
-
-    bool IsOverload() const
-    {
-        return (flags_ & ir::ScriptFunctionFlags::OVERLOAD) != 0;
-    }
-
-    bool IsConstructor() const
-    {
-        return (flags_ & ir::ScriptFunctionFlags::CONSTRUCTOR) != 0;
-    }
-
-    bool IsStaticInitializer() const
-    {
-        return (flags_ & ir::ScriptFunctionFlags::STATIC_INITIALIZER) != 0;
-    }
-
-    bool IsInstanceInitializer() const
-    {
-        return (flags_ & ir::ScriptFunctionFlags::INSTANCE_INITIALIZER) != 0;
-    }
-
-    bool IsMethod() const
-    {
-        return (flags_ & ir::ScriptFunctionFlags::METHOD) != 0 || IsInstanceInitializer() || IsStaticInitializer();
-    }
-
-    bool FunctionBodyIsExpression() const
-    {
-        return (flags_ & ir::ScriptFunctionFlags::EXPRESSION) != 0;
-    }
-
-    bool Declare() const
-    {
-        return declare_;
-    }
-
-    void SetIdent(Identifier *id)
-    {
-        id_ = id;
-    }
-
-    void SetAsExportDefault()
-    {
-        exportDefault_ = true;
-    }
-
-    void AddFlag(ir::ScriptFunctionFlags flags)
-    {
-        flags_ |= flags;
-    }
-
-    bool HasFlag(ir::ScriptFunctionFlags flag) const
-    {
-        return (flags_ & flag) != 0;
-    }
-
-    void SetInSendable()
-    {
-        inSendable_ = true;
-    }
-
-    size_t FormalParamsLength() const;
-    util::StringView GetName() const;
-
-    binder::FunctionScope *Scope() const
-    {
-        return scope_;
-    }
-
-    bool IsConcurrent() const
-    {
-        return (flags_ & ir::ScriptFunctionFlags::CONCURRENT) != 0;
-    }
-
-    bool IsSendable() const
-    {
-        return (flags_ & ir::ScriptFunctionFlags::SENDABLE) != 0;
-    }
-
-    bool CanBeConcurrent() const
-    {
-        return !(IsGenerator() || IsArrow());
-    }
-
-    void AddConcurrentModuleRequest(int moduleRequestId)
-    {
-        if (!IsConcurrent()) {
-            return;
-        }
-
-        concurrentModuleRequests_.emplace_back(moduleRequestId);
-    }
-
-    std::vector<int> GetConcurrentModuleRequests() const
-    {
-        return concurrentModuleRequests_;
-    }
-
-    bool InSendable() const
-    {
-        return inSendable_;
-    }
-
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
-    util::StringView SourceCode(binder::Binder *binder) const;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
+  util::StringView SourceCode(binder::Binder *binder) const;
 
 private:
-    static constexpr std::string_view THIS_PARAM = "this";
+  static constexpr std::string_view THIS_PARAM = "this";
 
-    binder::FunctionScope *scope_;
-    Identifier *id_;
-    Expression *thisParam_;
-    ArenaVector<Expression *> params_;
-    TSTypeParameterDeclaration *typeParams_;
-    AstNode *body_;
-    Expression *returnTypeAnnotation_;
-    ir::ScriptFunctionFlags flags_;
-    bool declare_;
-    bool exportDefault_;
-    std::vector<int> concurrentModuleRequests_;
-    bool inSendable_ {false};
+  binder::FunctionScope *scope_;
+  Identifier *id_;
+  Expression *thisParam_;
+  ArenaVector<Expression *> params_;
+  TSTypeParameterDeclaration *typeParams_;
+  AstNode *body_;
+  Expression *returnTypeAnnotation_;
+  ir::ScriptFunctionFlags flags_;
+  bool declare_;
+  bool exportDefault_;
+  std::vector<int> concurrentModuleRequests_;
+  bool inSendable_{false};
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

@@ -16,8 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXTTIMER_TEXTTIMER_CONTROLLER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXTTIMER_TEXTTIMER_CONTROLLER_H
 
-#include "base/memory/ace_type.h"
 #include <functional>
+
+#include "base/memory/ace_type.h"
 
 namespace OHOS::Ace {
 using TimerFuncImpl = std::function<void()>;
@@ -67,7 +68,7 @@ public:
     {
         return start_ && pause_ && reset_;
     }
-    
+
 private:
     TimerFuncImpl start_;
     TimerFuncImpl pause_;

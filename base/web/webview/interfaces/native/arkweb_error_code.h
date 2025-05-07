@@ -33,61 +33,61 @@
 #define ARKWEB_ERROR_CODE_H
 
 typedef enum ArkWeb_ErrorCode {
-/*
- * @brief Success.
- *
- * @syscap SystemCapability.Web.Webview.Core
- * @since 12
- */
-ARKWEB_SUCCESS = 0,
- 
-/*
- * @brief Init error. The WebviewController must be associated with a Web component.
- *
- * @syscap SystemCapability.Web.Webview.Core
- * @since 12
- */
-ARKWEB_INIT_ERROR = 17100001,
+    /*
+     * @brief Success.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @since 12
+     */
+    ARKWEB_SUCCESS = 0,
 
-/*
- * @brief Unknown error.
- *
- * @syscap SystemCapability.Web.Webview.Core
- * @since 12
- */
-ARKWEB_ERROR_UNKNOWN = 17100100,
+    /*
+     * @brief Init error. The WebviewController must be associated with a Web component.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @since 12
+     */
+    ARKWEB_INIT_ERROR = 17100001,
 
-/*
- * @brief Invalid param.
- *
- * @syscap SystemCapability.Web.Webview.Core
- * @since 12
- */
-ARKWEB_INVALID_PARAM = 17100101,
+    /*
+     * @brief Unknown error.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @since 12
+     */
+    ARKWEB_ERROR_UNKNOWN = 17100100,
 
-/*
- * @brief Register custom schemes should be called before create any ArkWeb.
- *
- * @syscap SystemCapability.Web.Webview.Core
- * @since 12
- */
-ARKWEB_SCHEME_REGISTER_FAILED = 17100102,
+    /*
+     * @brief Invalid param.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @since 12
+     */
+    ARKWEB_INVALID_PARAM = 17100101,
 
-/*
- * @brief Invalid url.
- *
- * @syscap SystemCapability.Web.Webview.Core
- * @since 12
- */
-ARKWEB_INVALID_URL = 17100103,
- 
-/*
- * @brief Invalid cookie value.
- *
- * @syscap SystemCapability.Web.Webview.Core
- * @since 12
- */
-ARKWEB_INVALID_COOKIE_VALUE = 17100104,
+    /*
+     * @brief Register custom schemes should be called before create any ArkWeb.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @since 12
+     */
+    ARKWEB_SCHEME_REGISTER_FAILED = 17100102,
+
+    /*
+     * @brief Invalid url.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @since 12
+     */
+    ARKWEB_INVALID_URL = 17100103,
+
+    /*
+     * @brief Invalid cookie value.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @since 12
+     */
+    ARKWEB_INVALID_COOKIE_VALUE = 17100104,
 } ArkWeb_ErrorCode;
 
 #endif // ARKWEB_ERROR_CODE_H

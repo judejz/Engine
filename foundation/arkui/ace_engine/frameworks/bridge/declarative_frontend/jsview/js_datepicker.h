@@ -16,15 +16,15 @@
 #ifndef FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_DATEPICKER_H
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_DATEPICKER_H
 
+#include "bridge/declarative_frontend/ark_theme/theme_apply/js_theme_utils.h"
 #include "bridge/declarative_frontend/jsview/js_interactable_view.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "core/components/picker/picker_base_component.h"
 #include "core/components_ng/pattern/picker/datepicker_event_hub.h"
+#include "core/components_ng/pattern/picker/picker_model.h"
 #include "core/components_ng/pattern/picker/picker_type_define.h"
 #include "frameworks/base/i18n/time_format.h"
 #include "frameworks/bridge/declarative_frontend/jsview/dialog/js_alert_dialog.h"
-#include "bridge/declarative_frontend/ark_theme/theme_apply/js_theme_utils.h"
-#include "core/components_ng/pattern/picker/picker_model.h"
 
 namespace OHOS::Ace::Framework {
 class JSDatePicker : public JSViewAbstract {

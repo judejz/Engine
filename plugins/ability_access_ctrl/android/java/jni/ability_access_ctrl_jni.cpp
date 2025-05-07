@@ -16,8 +16,8 @@
 #include "plugins/ability_access_ctrl/android/java/jni/ability_access_ctrl_jni.h"
 
 #include <codecvt>
-#include <locale>
 #include <jni.h>
+#include <locale>
 
 #include "inner_api/plugin_utils_inner.h"
 #include "log.h"
@@ -44,10 +44,10 @@ struct {
 } g_pluginClass;
 } // namespace
 
-static jstring StringToJavaString(JNIEnv* env, const std::string &string)
+static jstring StringToJavaString(JNIEnv* env, const std::string& string)
 {
     std::u16string str = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(string);
-    return env->NewString(reinterpret_cast<const jchar *>(str.data()), str.length());
+    return env->NewString(reinterpret_cast<const jchar*>(str.data()), str.length());
 }
 
 bool AbilityAccessCtrlJni::Register(void* env)
@@ -91,8 +91,8 @@ bool AbilityAccessCtrlJni::CheckPermission(const std::string& permission)
     }
 
     jstring jPermission = StringToJavaString(env, permission);
-    bool isGranted = static_cast<bool>(env->CallBooleanMethod(
-        g_pluginClass.globalRef, g_pluginClass.checkPermission, jPermission));
+    bool isGranted =
+        static_cast<bool>(env->CallBooleanMethod(g_pluginClass.globalRef, g_pluginClass.checkPermission, jPermission));
     if (env->ExceptionCheck()) {
         LOGE("AbilityAccessCtrl JNI: call Check failed");
         env->ExceptionDescribe();

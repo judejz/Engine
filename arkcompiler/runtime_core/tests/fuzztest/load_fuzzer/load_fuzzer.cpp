@@ -20,27 +20,27 @@
 #include "os/library_loader.h"
 
 namespace OHOS {
-    void LoadFuzzTest(const uint8_t* data, size_t size)
-    {
-        /* Create data source */
-        const char *name = "__LoadFuzzTest.tmp";
-        FILE *fp = fopen(name, "wb");
-        if (fp == nullptr) {
-            return;
-        }
-        (void)fwrite(data, sizeof(uint8_t), size, fp);
-        (void)fclose(fp);
-
-        {
-            panda::os::library_loader::Load(name);
-        }
-
-        (void)remove(name);
+void LoadFuzzTest(const uint8_t *data, size_t size)
+{
+    /* Create data source */
+    const char *name = "__LoadFuzzTest.tmp";
+    FILE *fp = fopen(name, "wb");
+    if (fp == nullptr) {
+        return;
     }
+    (void)fwrite(data, sizeof(uint8_t), size, fp);
+    (void)fclose(fp);
+
+    {
+        panda::os::library_loader::Load(name);
+    }
+
+    (void)remove(name);
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::LoadFuzzTest(data, size);

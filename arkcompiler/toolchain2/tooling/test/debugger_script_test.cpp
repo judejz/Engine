@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
+#include "debugger_service.h"
+#include "dispatcher.h"
 #include "tooling/base/pt_params.h"
 #include "tooling/base/pt_returns.h"
 #include "tooling/base/pt_script.h"
-#include "debugger_service.h"
-#include "dispatcher.h"
 
 #include "ecmascript/debugger/js_debugger.h"
 #include "ecmascript/js_array.h"
@@ -32,78 +32,70 @@ using namespace panda::ecmascript::tooling;
 namespace panda::test {
 class DebuggerScriptTest : public testing::Test {
 public:
-    static void SetUpTestCase()
-    {
-        GTEST_LOG_(INFO) << "SetUpTestCase";
-    }
+  static void SetUpTestCase() { GTEST_LOG_(INFO) << "SetUpTestCase"; }
 
-    static void TearDownTestCase()
-    {
-        GTEST_LOG_(INFO) << "TearDownCase";
-    }
+  static void TearDownTestCase() { GTEST_LOG_(INFO) << "TearDownCase"; }
 
-    void SetUp() override
-    {
-        TestHelper::CreateEcmaVMWithScope(ecmaVm, thread, scope);
-    }
+  void SetUp() override {
+    TestHelper::CreateEcmaVMWithScope(ecmaVm, thread, scope);
+  }
 
-    void TearDown() override
-    {
-        TestHelper::DestroyEcmaVMWithScope(ecmaVm, scope);
-    }
+  void TearDown() override {
+    TestHelper::DestroyEcmaVMWithScope(ecmaVm, scope);
+  }
 
 protected:
-    EcmaVM *ecmaVm {nullptr};
-    EcmaHandleScope *scope {nullptr};
-    JSThread *thread {nullptr};
+  EcmaVM *ecmaVm{nullptr};
+  EcmaHandleScope *scope{nullptr};
+  JSThread *thread{nullptr};
 };
 
-HWTEST_F_L0(DebuggerScriptTest, ScriptIdTest)
-{
-    std::unique_ptr<PtScript> script = std::make_unique<PtScript>(1, "name_1", "url_1", "source_1");
-    script->SetScriptId(100);
-    ASSERT_EQ(script->GetScriptId(), 100);
+HWTEST_F_L0(DebuggerScriptTest, ScriptIdTest) {
+  std::unique_ptr<PtScript> script =
+      std::make_unique<PtScript>(1, "name_1", "url_1", "source_1");
+  script->SetScriptId(100);
+  ASSERT_EQ(script->GetScriptId(), 100);
 }
 
-HWTEST_F_L0(DebuggerScriptTest, FileNameTest)
-{
-    std::unique_ptr<PtScript> script = std::make_unique<PtScript>(1, "name_1", "url_1", "source_1");
-    script->SetFileName("xx");
-    ASSERT_EQ(script->GetFileName(), "xx");
+HWTEST_F_L0(DebuggerScriptTest, FileNameTest) {
+  std::unique_ptr<PtScript> script =
+      std::make_unique<PtScript>(1, "name_1", "url_1", "source_1");
+  script->SetFileName("xx");
+  ASSERT_EQ(script->GetFileName(), "xx");
 }
 
-HWTEST_F_L0(DebuggerScriptTest, UrlTest)
-{
-    std::unique_ptr<PtScript> script = std::make_unique<PtScript>(1, "name_1", "url_1", "source_1");
-    script->SetUrl("121");
-    ASSERT_EQ(script->GetUrl(), "121");
+HWTEST_F_L0(DebuggerScriptTest, UrlTest) {
+  std::unique_ptr<PtScript> script =
+      std::make_unique<PtScript>(1, "name_1", "url_1", "source_1");
+  script->SetUrl("121");
+  ASSERT_EQ(script->GetUrl(), "121");
 }
 
-HWTEST_F_L0(DebuggerScriptTest, HashTest)
-{
-    std::unique_ptr<PtScript> script = std::make_unique<PtScript>(1, "name_1", "url_1", "source_1");
-    script->SetHash("111");
-    ASSERT_EQ(script->GetHash(), "111");
+HWTEST_F_L0(DebuggerScriptTest, HashTest) {
+  std::unique_ptr<PtScript> script =
+      std::make_unique<PtScript>(1, "name_1", "url_1", "source_1");
+  script->SetHash("111");
+  ASSERT_EQ(script->GetHash(), "111");
 }
 
-HWTEST_F_L0(DebuggerScriptTest, ScriptSourceTest)
-{
-    std::unique_ptr<PtScript> script = std::make_unique<PtScript>(1, "name_1", "url_1", "source_1");
-    script->SetScriptSource("a=1");
-    ASSERT_EQ(script->GetScriptSource(), "a=1");
+HWTEST_F_L0(DebuggerScriptTest, ScriptSourceTest) {
+  std::unique_ptr<PtScript> script =
+      std::make_unique<PtScript>(1, "name_1", "url_1", "source_1");
+  script->SetScriptSource("a=1");
+  ASSERT_EQ(script->GetScriptSource(), "a=1");
 }
 
-HWTEST_F_L0(DebuggerScriptTest, SourceMapUrlTest)
-{
-    std::unique_ptr<PtScript> script = std::make_unique<PtScript>(1, "name_1", "url_1", "source_1");
-    script->SetSourceMapUrl("192");
-    ASSERT_EQ(script->GetSourceMapUrl(), "192");
+HWTEST_F_L0(DebuggerScriptTest, SourceMapUrlTest) {
+  std::unique_ptr<PtScript> script =
+      std::make_unique<PtScript>(1, "name_1", "url_1", "source_1");
+  script->SetSourceMapUrl("192");
+  ASSERT_EQ(script->GetSourceMapUrl(), "192");
 }
 
-HWTEST_F_L0(DebuggerScriptTest, EndLineTest)
-{
-    std::unique_ptr<PtScript> script = std::make_unique<PtScript>(1, "name_1", "url_1", "source_1");
-    script->SetEndLine(200);
-    ASSERT_EQ(script->GetEndLine(), 200);
+HWTEST_F_L0(DebuggerScriptTest, EndLineTest) {
+  std::unique_ptr<PtScript> script =
+      std::make_unique<PtScript>(1, "name_1", "url_1", "source_1");
+  script->SetEndLine(200);
+  ASSERT_EQ(script->GetEndLine(), 200);
 }
-}  // namespace panda::test
+} // namespace panda::test

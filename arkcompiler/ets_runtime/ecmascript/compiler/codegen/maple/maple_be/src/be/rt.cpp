@@ -17,5 +17,6 @@
 
 namespace maplebe {
 const std::string RTSupport::kObjectMapSectionName = ".maple.objectmap";
-const std::string RTSupport::kGctibLabelArrayOfObject = "MCC_GCTIB___ArrayOfObject";
+const std::string RTSupport::kGctibLabelArrayOfObject =
+    "MCC_GCTIB___ArrayOfObject";
 } /* namespace maplebe */

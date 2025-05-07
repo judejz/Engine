@@ -42,9 +42,8 @@ RefPtr<RepeatVirtualScrollNode> RepeatVirtualScrollNode::GetOrCreateRepeatNode(i
         node->UpdateTotalCount(totalCount);
         return node;
     }
-    node = MakeRefPtr<RepeatVirtualScrollNode>(
-        nodeId, totalCount, templateCachedCountMap, onCreateNode, onUpdateNode, onGetKeys4Range, onGetTypes4Range,
-        onSetActiveRange);
+    node = MakeRefPtr<RepeatVirtualScrollNode>(nodeId, totalCount, templateCachedCountMap, onCreateNode, onUpdateNode,
+        onGetKeys4Range, onGetTypes4Range, onSetActiveRange);
 
     ElementRegister::GetInstance()->AddUINode(node);
     return node;
@@ -59,10 +58,8 @@ RepeatVirtualScrollNode::RepeatVirtualScrollNode(int32_t nodeId, int32_t totalCo
     const std::function<void(int32_t, int32_t)>& onSetActiveRange)
     : ForEachBaseNode(V2::JS_REPEAT_ETS_TAG, nodeId), totalCount_(totalCount),
       caches_(templateCachedCountMap, onCreateNode, onUpdateNode, onGetKeys4Range, onGetTypes4Range),
-      onSetActiveRange_(onSetActiveRange),
-      postUpdateTaskHasBeenScheduled_(false)
-{
-}
+      onSetActiveRange_(onSetActiveRange), postUpdateTaskHasBeenScheduled_(false)
+{}
 
 void RepeatVirtualScrollNode::UpdateTotalCount(uint32_t totalCount)
 {
@@ -70,18 +67,15 @@ void RepeatVirtualScrollNode::UpdateTotalCount(uint32_t totalCount)
     totalCount_ = totalCount;
 }
 
-
-void RepeatVirtualScrollNode::DoSetActiveChildRange(
-    int32_t start, int32_t end,
-    int32_t cacheStart, int32_t cacheEnd)
+void RepeatVirtualScrollNode::DoSetActiveChildRange(int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd)
 {
     TAG_LOGD(AceLogTag::ACE_REPEAT,
         "DoSetActiveChildRange: Repeat(nodeId): %{public}d: start: %{public}d - end: %{public}d; cacheStart: "
         "%{public}d, cacheEnd: %{public}d: ==> keep in L1: %{public}d - %{public}d,",
         GetId(), start, end, cacheStart, cacheEnd, start - cacheStart, end + cacheEnd);
 
-    ACE_SCOPED_TRACE("Repeat.DoSetActiveChildRange start [%d] - end [%d; cacheStart: [%d], cacheEnd: [%d]",
-        start, end, cacheStart, cacheEnd);
+    ACE_SCOPED_TRACE("Repeat.DoSetActiveChildRange start [%d] - end [%d; cacheStart: [%d], cacheEnd: [%d]", start, end,
+        cacheStart, cacheEnd);
 
     // memorize active range
     caches_.SetLastActiveRange(start - cacheStart, end + cacheEnd);
@@ -89,7 +83,7 @@ void RepeatVirtualScrollNode::DoSetActiveChildRange(
     onSetActiveRange_(start, end);
 
     bool needSync = caches_.RebuildL1([start, end, cacheStart, cacheEnd, this](
-        int32_t index, const RefPtr<UINode>& node) -> bool {
+                                          int32_t index, const RefPtr<UINode>& node) -> bool {
         if (node == nullptr) {
             return false;
         }
@@ -103,8 +97,10 @@ void RepeatVirtualScrollNode::DoSetActiveChildRange(
                 static_cast<int32_t>(index), frameNode->GetId());
             return true;
         }
-        TAG_LOGD(AceLogTag::ACE_REPEAT, "...out of visible, index %{public}d -> nodeId %{public}d: SetActive(false), "
-            "detach, move to spare items L2", index, frameNode->GetId());
+        TAG_LOGD(AceLogTag::ACE_REPEAT,
+            "...out of visible, index %{public}d -> nodeId %{public}d: SetActive(false), "
+            "detach, move to spare items L2",
+            index, frameNode->GetId());
 
         // move active node into L2 cached. check transition flag.
         if (node->OnRemoveFromParent(true)) {
@@ -122,12 +118,12 @@ void RepeatVirtualScrollNode::DoSetActiveChildRange(
     }
 }
 
-bool RepeatVirtualScrollNode::CheckNode4IndexInL1(int32_t index, int32_t start, int32_t end,
-    int32_t cacheStart, int32_t cacheEnd, RefPtr<FrameNode>& frameNode)
+bool RepeatVirtualScrollNode::CheckNode4IndexInL1(
+    int32_t index, int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd, RefPtr<FrameNode>& frameNode)
 {
     if (((start <= index) && (index <= end)) || ((end < start) && (index <= end || start <= index))) {
-        TAG_LOGD(AceLogTag::ACE_REPEAT, "...in range: index %{public}d -> nodeId %{public}d: SetActive(true)",
-            index, static_cast<int32_t>(frameNode->GetId()));
+        TAG_LOGD(AceLogTag::ACE_REPEAT, "...in range: index %{public}d -> nodeId %{public}d: SetActive(true)", index,
+            static_cast<int32_t>(frameNode->GetId()));
         frameNode->SetActive(true);
     } else {
         TAG_LOGD(AceLogTag::ACE_REPEAT, "...out of range: index %{public}d -> nodeId %{public}d: SetActive(false)",
@@ -281,8 +277,8 @@ RefPtr<UINode> RepeatVirtualScrollNode::GetFrameChildByIndex(
     TAG_LOGD(AceLogTag::ACE_REPEAT,
         "nodeId: %{public}d: GetFrameChildByIndex(index: %{public}d, "
         "key %{public}s, needBuild:  %{public}d, isCache: %{public}d, "
-        "addToRenderTree: %{public}d) ...", static_cast<int32_t>(GetId()),
-        static_cast<int32_t>(index), key->c_str(), static_cast<int32_t>(needBuild),
+        "addToRenderTree: %{public}d) ...",
+        static_cast<int32_t>(GetId()), static_cast<int32_t>(index), key->c_str(), static_cast<int32_t>(needBuild),
         static_cast<int32_t>(isCache), static_cast<int32_t>(addToRenderTree));
 
     // search if index -> key -> Node exist
@@ -313,8 +309,7 @@ RefPtr<UINode> RepeatVirtualScrollNode::GetFrameChildByIndex(
         }
     }
 
-    TAG_LOGD(AceLogTag::ACE_REPEAT,
-        "index %{public}d  -> key '%{public}s', needBuild==true, node: %{public}s .",
+    TAG_LOGD(AceLogTag::ACE_REPEAT, "index %{public}d  -> key '%{public}s', needBuild==true, node: %{public}s .",
         static_cast<int32_t>(index), key->c_str(), caches_.DumpUINode(node4Index).c_str());
 
     if (isActive_) {
@@ -322,8 +317,7 @@ RefPtr<UINode> RepeatVirtualScrollNode::GetFrameChildByIndex(
     }
 
     if (addToRenderTree && !isCache) {
-        TAG_LOGD(AceLogTag::ACE_REPEAT,
-            "index %{public}d isCache==false setActive and adding to L1 cache",
+        TAG_LOGD(AceLogTag::ACE_REPEAT, "index %{public}d isCache==false setActive and adding to L1 cache",
             static_cast<int32_t>(index));
         node4Index->SetActive(true);
     }
@@ -419,8 +413,7 @@ void RepeatVirtualScrollNode::SetNodeIndexOffset(int32_t start, int32_t /*count*
 
 int32_t RepeatVirtualScrollNode::FrameCount() const
 {
-    TAG_LOGD(AceLogTag::ACE_REPEAT, "FrameCount returns %{public}d",
-        static_cast<int32_t>(totalCount_));
+    TAG_LOGD(AceLogTag::ACE_REPEAT, "FrameCount returns %{public}d", static_cast<int32_t>(totalCount_));
     return totalCount_;
 }
 

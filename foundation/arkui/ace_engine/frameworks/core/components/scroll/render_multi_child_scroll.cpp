@@ -296,21 +296,21 @@ void RenderMultiChildScroll::Update(const RefPtr<Component>& component)
     if (positionController_ != newController) {
         positionController_ = newController;
         if (positionController_) {
-            positionController_->SetScrollEvent(ScrollEvent::SCROLL_TOP,
-                AceAsyncEvent<void(std::shared_ptr<ScrollEventInfo>&)>::Create(listComponent->GetOnScrollTop(),
-                GetContext()));
-            positionController_->SetScrollEvent(ScrollEvent::SCROLL_BOTTOM,
-                AceAsyncEvent<void(std::shared_ptr<ScrollEventInfo>&)>::Create(listComponent->GetOnScrollBottom(),
-                GetContext()));
-            positionController_->SetScrollEvent(ScrollEvent::SCROLL_TOUCHUP,
-                AceAsyncEvent<void(std::shared_ptr<ScrollEventInfo>&)>::Create(listComponent->GetOnScrollTouchUp(),
-                GetContext()));
-            positionController_->SetScrollEvent(ScrollEvent::SCROLL_END,
-                AceAsyncEvent<void(std::shared_ptr<ScrollEventInfo>&)>::Create(listComponent->GetOnScrollEnd(),
-                GetContext()));
-            positionController_->SetScrollEvent(ScrollEvent::SCROLL_POSITION,
-                AceAsyncEvent<void(std::shared_ptr<ScrollEventInfo>&)>::Create(listComponent->GetOnScroll(),
-                GetContext()));
+            positionController_->SetScrollEvent(
+                ScrollEvent::SCROLL_TOP, AceAsyncEvent<void(std::shared_ptr<ScrollEventInfo>&)>::Create(
+                                             listComponent->GetOnScrollTop(), GetContext()));
+            positionController_->SetScrollEvent(
+                ScrollEvent::SCROLL_BOTTOM, AceAsyncEvent<void(std::shared_ptr<ScrollEventInfo>&)>::Create(
+                                                listComponent->GetOnScrollBottom(), GetContext()));
+            positionController_->SetScrollEvent(
+                ScrollEvent::SCROLL_TOUCHUP, AceAsyncEvent<void(std::shared_ptr<ScrollEventInfo>&)>::Create(
+                                                 listComponent->GetOnScrollTouchUp(), GetContext()));
+            positionController_->SetScrollEvent(
+                ScrollEvent::SCROLL_END, AceAsyncEvent<void(std::shared_ptr<ScrollEventInfo>&)>::Create(
+                                             listComponent->GetOnScrollEnd(), GetContext()));
+            positionController_->SetScrollEvent(
+                ScrollEvent::SCROLL_POSITION, AceAsyncEvent<void(std::shared_ptr<ScrollEventInfo>&)>::Create(
+                                                  listComponent->GetOnScroll(), GetContext()));
             positionController_->SetScrollNode(AceType::WeakClaim(this));
         }
     }
@@ -787,7 +787,7 @@ void RenderMultiChildScroll::HandleRotate(double rotateValue, bool isVertical)
     }
 
     if (listBase->GetOnRotateCallback()) {
-        RotationEvent event = {rotateValue};
+        RotationEvent event = { rotateValue };
         (listBase->GetOnRotateCallback())(event);
     }
 
@@ -918,7 +918,7 @@ double RenderMultiChildScroll::GetFixPositionOnWatch(double destination, double 
         // scroll to bottom direction
         listBase->CalculateItemPosition(listPosition);
         double centerPosition = listPosition + GetMainSize(viewPort_) * HALF_ITEM_SIZE;
-        for (const auto &itemPair : listBase->GetItems()) {
+        for (const auto& itemPair : listBase->GetItems()) {
             int32_t index = itemPair.first;
             auto item = RenderListItem::GetRenderListItem(itemPair.second);
             if (!item) {

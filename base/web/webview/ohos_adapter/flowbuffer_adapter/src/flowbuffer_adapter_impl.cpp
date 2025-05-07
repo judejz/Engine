@@ -26,7 +26,7 @@
 
 namespace OHOS::NWeb {
 namespace {
-    const int64_t PERFORMANCE_PERIOD_MS = 300;
+const int64_t PERFORMANCE_PERIOD_MS = 300;
 }
 
 int64_t FlowbufferAdapterImpl::timeStamp_ = 0;
@@ -76,7 +76,7 @@ void* FlowbufferAdapterImpl::CreateAshmem(size_t size, int mapType, int& fd)
         return nullptr;
     }
 
-    void *startAddr = ::mmap(nullptr, size, mapType, MAP_SHARED, fd, 0);
+    void* startAddr = ::mmap(nullptr, size, mapType, MAP_SHARED, fd, 0);
     if (startAddr == MAP_FAILED) {
         close(fd);
         WVLOG_E("Map ashmem failed");
@@ -100,7 +100,7 @@ void* FlowbufferAdapterImpl::CreateAshmemWithFd(const int fd, size_t size, int m
         return nullptr;
     }
 
-    void *startAddr = ::mmap(nullptr, size, mapType, MAP_SHARED, fd, 0);
+    void* startAddr = ::mmap(nullptr, size, mapType, MAP_SHARED, fd, 0);
     if (startAddr == MAP_FAILED) {
         close(fd);
         WVLOG_E("Map ashmem failed");

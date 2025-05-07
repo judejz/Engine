@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef UDS_CLIENT_H
 #define UDS_CLIENT_H
 
@@ -27,35 +27,33 @@
 namespace OHOS {
 namespace MMI {
 class UDSClient;
-using MsgClientFunCallback = std::function<void(const UDSClient&, NetPacket&)>;
+using MsgClientFunCallback =
+    std::function<void(const UDSClient &, NetPacket &)>;
 class UDSClient : public UDSSocket {
 public:
-    UDSClient();
-    DISALLOW_COPY_AND_MOVE(UDSClient);
-    virtual ~UDSClient();
+  UDSClient();
+  DISALLOW_COPY_AND_MOVE(UDSClient);
+  virtual ~UDSClient();
 
-    virtual int32_t Socket() = 0;
-    virtual void Stop();
+  virtual int32_t Socket() = 0;
+  virtual void Stop();
 
-    int32_t ConnectTo();
-    bool SendMsg(const char *buf, size_t size) const;
-    bool SendMsg(const NetPacket &pkt) const;
+  int32_t ConnectTo();
+  bool SendMsg(const char *buf, size_t size) const;
+  bool SendMsg(const NetPacket &pkt) const;
 
-    bool GetConnectedStatus() const
-    {
-        return isConnected_;
-    }
+  bool GetConnectedStatus() const { return isConnected_; }
 
 protected:
-    virtual void OnConnected() {}
-    virtual void OnDisconnected() {}
-    bool StartClient(MsgClientFunCallback fun);
+  virtual void OnConnected() {}
+  virtual void OnDisconnected() {}
+  bool StartClient(MsgClientFunCallback fun);
 
 protected:
-    bool isExit { false };
-    bool isRunning_ { false };
-    bool isConnected_ { false };
-    MsgClientFunCallback recvFun_;
+  bool isExit{false};
+  bool isRunning_{false};
+  bool isConnected_{false};
+  MsgClientFunCallback recvFun_;
 };
 } // namespace MMI
 } // namespace OHOS

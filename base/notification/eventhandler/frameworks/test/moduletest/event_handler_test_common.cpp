@@ -17,28 +17,26 @@
 
 namespace OHOS {
 namespace AppExecFwk {
-std::atomic<bool> CommonUtils::eventRun_ {false};
-std::atomic<bool> CommonUtils::taskCalled_ {false};
-std::atomic<uint32_t> CommonUtils::eventRunTimes_ {0};
+std::atomic<bool> CommonUtils::eventRun_{false};
+std::atomic<bool> CommonUtils::taskCalled_{false};
+std::atomic<uint32_t> CommonUtils::eventRunTimes_{0};
 std::vector<std::string> CommonUtils::threads_ = {};
 
-MyEventHandler::MyEventHandler(const std::shared_ptr<EventRunner> &runner) : EventHandler(runner)
-{}
+MyEventHandler::MyEventHandler(const std::shared_ptr<EventRunner> &runner)
+    : EventHandler(runner) {}
 
-MyEventHandler::~MyEventHandler()
-{}
+MyEventHandler::~MyEventHandler() {}
 
-void MyEventHandler::ProcessEvent(const InnerEvent::Pointer &event)
-{
-    auto eventId = event->GetInnerEventId();
-    if (eventId == STOP_EVENT_ID) {
-        GetEventRunner()->Stop();
-    }
+void MyEventHandler::ProcessEvent(const InnerEvent::Pointer &event) {
+  auto eventId = event->GetInnerEventId();
+  if (eventId == STOP_EVENT_ID) {
+    GetEventRunner()->Stop();
+  }
 
-    if (eventId == RUN_EVENT_ID) {
-        CommonUtils::EventRunSet(true);
-        CommonUtils::EventRunCountIncrement();
-    }
+  if (eventId == RUN_EVENT_ID) {
+    CommonUtils::EventRunSet(true);
+    CommonUtils::EventRunCountIncrement();
+  }
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS

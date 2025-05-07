@@ -13,39 +13,37 @@
  * limitations under the License.
  */
 
+#include "stringrefgetnapiwrapperstring_fuzzer.h"
 #include "ecmascript/base/utf_helper.h"
 #include "ecmascript/ecma_string-inl.h"
 #include "ecmascript/napi/include/jsnapi.h"
-#include "stringrefgetnapiwrapperstring_fuzzer.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 using namespace panda::ecmascript::base::utf_helper;
 
 namespace OHOS {
-    void StringRefGetNapiWrapperStringFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (data == nullptr || size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        size_t temp = 0;
-        temp = size;
-        uint8_t *ptr = nullptr;
-        ptr = const_cast<uint8_t*>(data);
-        StringRef::GetNapiWrapperString(vm);
-        JSNApi::DestroyJSVM(vm);
-        return;
-    }
+void StringRefGetNapiWrapperStringFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  size_t temp = 0;
+  temp = size;
+  uint8_t *ptr = nullptr;
+  ptr = const_cast<uint8_t *>(data);
+  StringRef::GetNapiWrapperString(vm);
+  JSNApi::DestroyJSVM(vm);
+  return;
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::StringRefGetNapiWrapperStringFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::StringRefGetNapiWrapperStringFuzzTest(data, size);
+  return 0;
 }

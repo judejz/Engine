@@ -21,6 +21,6 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUIPolygonModifier* GetPolygonModifier();
 const CJUIPolygonModifier* GetCJUIPolygonModifier();
-}
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_POLYGON_MODIFIER_H

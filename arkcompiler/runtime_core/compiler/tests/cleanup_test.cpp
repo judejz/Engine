@@ -18,8 +18,7 @@
 #include "optimizer/optimizations/cleanup.h"
 
 namespace panda::compiler {
-class CleanupTest : public GraphTest {
-};
+class CleanupTest : public GraphTest {};
 
 TEST_F(CleanupTest, Simple)
 {

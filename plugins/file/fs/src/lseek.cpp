@@ -29,7 +29,7 @@ namespace ModuleFileIO {
 using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
-static tuple<bool, int, int, int> GetLseekArg(napi_env env, const NFuncArg &funcArg)
+static tuple<bool, int, int, int> GetLseekArg(napi_env env, const NFuncArg& funcArg)
 {
     auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
     if (!resGetFirstArg) {
@@ -79,5 +79,5 @@ napi_value Lseek::Sync(napi_env env, napi_callback_info info)
     return NVal::CreateInt64(env, ret).val_;
 }
 } // namespace ModuleFileIO
-} // namespace DistributedFS
+} // namespace FileManagement
 } // namespace OHOS

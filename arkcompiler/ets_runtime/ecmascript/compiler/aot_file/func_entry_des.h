@@ -24,50 +24,44 @@
 
 namespace panda::ecmascript {
 struct FuncEntryDes {
-    uint64_t codeAddr_ {};
-    CallSignature::TargetKind kind_;
-    bool isMainFunc_ {};
-    bool isFastCall_ {};
-    uint32_t indexInKindOrMethodId_ {};
-    uint32_t moduleIndex_ {};
-    uint32_t abcIndexInAi_ {INVALID_INDEX};
-    int fpDeltaPrevFrameSp_ {};
-    uint32_t funcSize_ {};
-    uint32_t calleeRegisterNum_ {};
-    int32_t CalleeReg2Offset_[2 * kungfu::MAX_CALLEE_SAVE_REIGISTER_NUM];
-    bool IsStub() const
-    {
-        return CallSignature::TargetKind::STUB_BEGIN <= kind_ && kind_ < CallSignature::TargetKind::STUB_END;
-    }
-    bool IsBCStub() const
-    {
-        return CallSignature::TargetKind::BCHANDLER_BEGIN <= kind_ &&
-               kind_ < CallSignature::TargetKind::BCHANDLER_END;
-    }
-    bool IsBCHandlerStub() const
-    {
-        return (kind_ == CallSignature::TargetKind::BYTECODE_HANDLER);
-    }
-    bool IsBuiltinsStub() const
-    {
-        return (kind_ == CallSignature::TargetKind::BUILTINS_STUB ||
-                kind_ == CallSignature::TargetKind::BUILTINS_WITH_ARGV_STUB);
-    }
+  uint64_t codeAddr_{};
+  CallSignature::TargetKind kind_;
+  bool isMainFunc_{};
+  bool isFastCall_{};
+  uint32_t indexInKindOrMethodId_{};
+  uint32_t moduleIndex_{};
+  uint32_t abcIndexInAi_{INVALID_INDEX};
+  int fpDeltaPrevFrameSp_{};
+  uint32_t funcSize_{};
+  uint32_t calleeRegisterNum_{};
+  int32_t CalleeReg2Offset_[2 * kungfu::MAX_CALLEE_SAVE_REIGISTER_NUM];
+  bool IsStub() const {
+    return CallSignature::TargetKind::STUB_BEGIN <= kind_ &&
+           kind_ < CallSignature::TargetKind::STUB_END;
+  }
+  bool IsBCStub() const {
+    return CallSignature::TargetKind::BCHANDLER_BEGIN <= kind_ &&
+           kind_ < CallSignature::TargetKind::BCHANDLER_END;
+  }
+  bool IsBCHandlerStub() const {
+    return (kind_ == CallSignature::TargetKind::BYTECODE_HANDLER);
+  }
+  bool IsBuiltinsStub() const {
+    return (kind_ == CallSignature::TargetKind::BUILTINS_STUB ||
+            kind_ == CallSignature::TargetKind::BUILTINS_WITH_ARGV_STUB);
+  }
 
-    bool IsCommonStub() const
-    {
-        return (kind_ == CallSignature::TargetKind::COMMON_STUB);
-    }
+  bool IsCommonStub() const {
+    return (kind_ == CallSignature::TargetKind::COMMON_STUB);
+  }
 
-    bool IsBaselineStub() const
-    {
-        return (kind_ == CallSignature::TargetKind::BASELINE_STUB);
-    }
-    bool IsGeneralRTStub() const
-    {
-        return (kind_ >= CallSignature::TargetKind::RUNTIME_STUB && kind_ <= CallSignature::TargetKind::DEOPT_STUB);
-    }
+  bool IsBaselineStub() const {
+    return (kind_ == CallSignature::TargetKind::BASELINE_STUB);
+  }
+  bool IsGeneralRTStub() const {
+    return (kind_ >= CallSignature::TargetKind::RUNTIME_STUB &&
+            kind_ <= CallSignature::TargetKind::DEOPT_STUB);
+  }
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_COMPILER_FUNC_ENTRY_DES_H
-
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_COMPILER_FUNC_ENTRY_DES_H

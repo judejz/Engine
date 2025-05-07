@@ -14,14 +14,15 @@
  */
 
 #include "pipeline/rs_render_engine.h"
-#include "pipeline/rs_divided_render_util.h"
-#include "string_utils.h"
-#include "render/rs_drawing_filter.h"
-#include "render/rs_skia_filter.h"
+
 #include "rs_trace.h"
-#include "platform/common/rs_log.h"
+#include "string_utils.h"
 
 #include "image/image.h"
+#include "pipeline/rs_divided_render_util.h"
+#include "platform/common/rs_log.h"
+#include "render/rs_drawing_filter.h"
+#include "render/rs_skia_filter.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -56,10 +57,10 @@ void RSRenderEngine::DrawSurfaceNodeWithParams(RSPaintFilterCanvas& canvas, RSSu
     DrawWithParams(canvas, params, nodePreProcessFunc, nodePostProcessFunc);
 }
 
-void RSRenderEngine::DrawLayers(RSPaintFilterCanvas& canvas, const std::vector<LayerInfoPtr>& layers, bool forceCPU,
-    const ScreenInfo& screenInfo)
+void RSRenderEngine::DrawLayers(
+    RSPaintFilterCanvas& canvas, const std::vector<LayerInfoPtr>& layers, bool forceCPU, const ScreenInfo& screenInfo)
 {
-    (void) screenInfo;
+    (void)screenInfo;
     for (const auto& layer : layers) {
         if (layer == nullptr) {
             continue;
@@ -87,8 +88,8 @@ void RSRenderEngine::DrawLayers(RSPaintFilterCanvas& canvas, const std::vector<L
                 layer->GetLayerSize().x, layer->GetLayerSize().y, layer->GetLayerSize().w, layer->GetLayerSize().h);
             const std::vector<GraphicIRect>& dirtyRegions = layer->GetDirtyRegions();
             for (auto iter = dirtyRegions.begin(); iter != dirtyRegions.end(); iter++) {
-                RS_LOGD("RSRenderEngine::DrawLayers SrcRect[%{public}d %{public}d %{public}d %{public}d]",
-                    iter->x, iter->y, iter->w, iter->h);
+                RS_LOGD("RSRenderEngine::DrawLayers SrcRect[%{public}d %{public}d %{public}d %{public}d]", iter->x,
+                    iter->y, iter->w, iter->h);
             }
             DrawSurfaceNode(canvas, node, forceCPU);
         } else {
@@ -100,8 +101,8 @@ void RSRenderEngine::DrawLayers(RSPaintFilterCanvas& canvas, const std::vector<L
     }
 }
 
-void RSRenderEngine::DrawWithParams(RSPaintFilterCanvas& canvas, BufferDrawParam& params,
-    PreProcessFunc preProcess, PostProcessFunc postProcess)
+void RSRenderEngine::DrawWithParams(
+    RSPaintFilterCanvas& canvas, BufferDrawParam& params, PreProcessFunc preProcess, PostProcessFunc postProcess)
 {
     if (params.setColorFilter) {
         SetColorFilterModeToPaint(params.paint);
@@ -128,8 +129,8 @@ void RSRenderEngine::DrawWithParams(RSPaintFilterCanvas& canvas, BufferDrawParam
     canvas.Restore();
 }
 
-void RSRenderEngine::RSSurfaceNodeCommonPreProcess(RSSurfaceRenderNode& node, RSPaintFilterCanvas& canvas,
-    BufferDrawParam& params)
+void RSRenderEngine::RSSurfaceNodeCommonPreProcess(
+    RSSurfaceRenderNode& node, RSPaintFilterCanvas& canvas, BufferDrawParam& params)
 {
     const auto& property = node.GetRenderProperties();
 
@@ -143,8 +144,8 @@ void RSRenderEngine::RSSurfaceNodeCommonPreProcess(RSSurfaceRenderNode& node, RS
         Drawing::Rect(0, 0, params.srcRect.GetWidth(), params.srcRect.GetHeight()));
 }
 
-void RSRenderEngine::RSSurfaceNodeCommonPostProcess(RSSurfaceRenderNode& node, RSPaintFilterCanvas& canvas,
-    BufferDrawParam& params)
+void RSRenderEngine::RSSurfaceNodeCommonPostProcess(
+    RSSurfaceRenderNode& node, RSPaintFilterCanvas& canvas, BufferDrawParam& params)
 {
     const auto& property = node.GetRenderProperties();
 
@@ -166,8 +167,8 @@ void RSRenderEngine::ClipHoleForLayer(RSPaintFilterCanvas& canvas, RSSurfaceRend
     BufferDrawParam params = RSDividedRenderUtil::CreateBufferDrawParam(node, false, true);
 
     std::string traceInfo;
-    AppendFormat(traceInfo, "Node name:%s ClipHole[%d %d %d %d]", node.GetName().c_str(),
-        params.clipRect.GetLeft(), params.clipRect.GetTop(), params.clipRect.GetWidth(), params.clipRect.GetHeight());
+    AppendFormat(traceInfo, "Node name:%s ClipHole[%d %d %d %d]", node.GetName().c_str(), params.clipRect.GetLeft(),
+        params.clipRect.GetTop(), params.clipRect.GetWidth(), params.clipRect.GetHeight());
     RS_LOGD("RSRenderEngine::Redraw layer composition ClipHoleForLayer, %{public}s.", traceInfo.c_str());
     RS_TRACE_NAME(traceInfo);
 

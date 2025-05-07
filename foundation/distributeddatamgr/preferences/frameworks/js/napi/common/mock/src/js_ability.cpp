@@ -22,33 +22,30 @@
 namespace OHOS {
 namespace PreferencesJsKit {
 namespace JSAbility {
-CONTEXT_MODE GetContextMode(napi_env env, napi_value value)
-{
-    return STAGE;
-}
+CONTEXT_MODE GetContextMode(napi_env env, napi_value value) { return STAGE; }
 
 std::shared_ptr<JSError> GetContextInfo(napi_env env, napi_value value,
-    const std::string &dataGroupId, ContextInfo &contextInfo)
-{
-    if (!dataGroupId.empty()) {
-        return std::make_shared<InnerError>(E_NOT_SUPPORTED);
-    }
-    std::string baseDir = "";
+                                        const std::string &dataGroupId,
+                                        ContextInfo &contextInfo) {
+  if (!dataGroupId.empty()) {
+    return std::make_shared<InnerError>(E_NOT_SUPPORTED);
+  }
+  std::string baseDir = "";
 #ifdef WINDOWS_PLATFORM
-    baseDir = getenv("TEMP");
-    if (!baseDir.empty()) {
-        contextInfo.preferencesDir = baseDir + "\\HuaweiDevEcoStudioPreferences";
-    }
+  baseDir = getenv("TEMP");
+  if (!baseDir.empty()) {
+    contextInfo.preferencesDir = baseDir + "\\HuaweiDevEcoStudioPreferences";
+  }
 #endif
 
 #ifdef MAC_PLATFORM
-    baseDir = getenv("LOGNAME");
-    if (!baseDir.empty()) {
-        baseDir = "/Users/" + baseDir + "/Library/Caches";
-        contextInfo.preferencesDir = baseDir + "/HuaweiDevEcoStudioPreferences";
-    }
+  baseDir = getenv("LOGNAME");
+  if (!baseDir.empty()) {
+    baseDir = "/Users/" + baseDir + "/Library/Caches";
+    contextInfo.preferencesDir = baseDir + "/HuaweiDevEcoStudioPreferences";
+  }
 #endif
-    return nullptr;
+  return nullptr;
 }
 } // namespace JSAbility
 } // namespace PreferencesJsKit

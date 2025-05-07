@@ -28,43 +28,49 @@ class Stream;
 struct SamplingInfo;
 enum class DumpFormat { JSON, BINARY, OTHER };
 struct DumpSnapShotOption {
-    DumpFormat dumpFormat; // dumpformat like JSON BINARY and OTHER
-    bool isVmMode = true; // vmMode do more dump.
-    bool isPrivate = false;
-    bool captureNumericValue = false; // heapdump add numeric object.
-    bool isFullGC = true; // whether do FullGC.
-    bool isSimplify = false; // whether trim heapdump snapshot.
-    bool isSync = true; // OOM and Ide dump need sync dump.
-    bool isBeforeFill = true; // whether do fillmap on main thread.
-    bool isDumpOOM = false; // whether dump oom heapdump.
+  DumpFormat dumpFormat; // dumpformat like JSON BINARY and OTHER
+  bool isVmMode = true;  // vmMode do more dump.
+  bool isPrivate = false;
+  bool captureNumericValue = false; // heapdump add numeric object.
+  bool isFullGC = true;             // whether do FullGC.
+  bool isSimplify = false;          // whether trim heapdump snapshot.
+  bool isSync = true;               // OOM and Ide dump need sync dump.
+  bool isBeforeFill = true;         // whether do fillmap on main thread.
+  bool isDumpOOM = false;           // whether dump oom heapdump.
 };
 
 class HeapProfilerInterface {
 public:
-    static HeapProfilerInterface *GetInstance(EcmaVM *vm);
-    static void Destroy(EcmaVM *vm);
+  static HeapProfilerInterface *GetInstance(EcmaVM *vm);
+  static void Destroy(EcmaVM *vm);
 
-    HeapProfilerInterface() = default;
-    virtual ~HeapProfilerInterface() = default;
+  HeapProfilerInterface() = default;
+  virtual ~HeapProfilerInterface() = default;
 
-    virtual size_t GetIdCount() = 0;
-    virtual void AllocationEvent(TaggedObject *address, size_t size) = 0;
-    virtual void MoveEvent(uintptr_t address, TaggedObject *forwardAddress, size_t size)= 0;
-    virtual bool DumpHeapSnapshot(Stream *stream, const DumpSnapShotOption &dumpOption,
-                                  Progress *progress = nullptr) = 0;
-    // Provide an internal interface for oom dump.
-    virtual void DumpHeapSnapshot(const DumpSnapShotOption &dumpOption) = 0;
+  virtual size_t GetIdCount() = 0;
+  virtual void AllocationEvent(TaggedObject *address, size_t size) = 0;
+  virtual void MoveEvent(uintptr_t address, TaggedObject *forwardAddress,
+                         size_t size) = 0;
+  virtual bool DumpHeapSnapshot(Stream *stream,
+                                const DumpSnapShotOption &dumpOption,
+                                Progress *progress = nullptr) = 0;
+  // Provide an internal interface for oom dump.
+  virtual void DumpHeapSnapshot(const DumpSnapShotOption &dumpOption) = 0;
 
-    virtual bool StartHeapTracking(double timeInterval, bool isVmMode = true, Stream *stream = nullptr,
-                                   bool traceAllocation = false, bool newThread = true) = 0;
-    virtual bool UpdateHeapTracking(Stream *stream) = 0;
-    virtual bool StopHeapTracking(Stream *stream, Progress *progress = nullptr, bool newThread = true) = 0;
-    virtual bool StartHeapSampling(uint64_t samplingInterval, int stackDepth = 128) = 0;
-    virtual void StopHeapSampling() = 0;
-    virtual const struct SamplingInfo *GetAllocationProfile() = 0;
+  virtual bool StartHeapTracking(double timeInterval, bool isVmMode = true,
+                                 Stream *stream = nullptr,
+                                 bool traceAllocation = false,
+                                 bool newThread = true) = 0;
+  virtual bool UpdateHeapTracking(Stream *stream) = 0;
+  virtual bool StopHeapTracking(Stream *stream, Progress *progress = nullptr,
+                                bool newThread = true) = 0;
+  virtual bool StartHeapSampling(uint64_t samplingInterval,
+                                 int stackDepth = 128) = 0;
+  virtual void StopHeapSampling() = 0;
+  virtual const struct SamplingInfo *GetAllocationProfile() = 0;
 
-    NO_MOVE_SEMANTIC(HeapProfilerInterface);
-    NO_COPY_SEMANTIC(HeapProfilerInterface);
+  NO_MOVE_SEMANTIC(HeapProfilerInterface);
+  NO_COPY_SEMANTIC(HeapProfilerInterface);
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_DFX_HPROF_HEAP_PROFILER_INTERFACE_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_DFX_HPROF_HEAP_PROFILER_INTERFACE_H

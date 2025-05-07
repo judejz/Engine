@@ -32,7 +32,7 @@ private:
     std::string tag_;
     bool isCanceled_;
 };
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS
 
-#endif  // OHOS_ACE_UI_SERVICE_MANAGER_XCOLLIE_H
+#endif // OHOS_ACE_UI_SERVICE_MANAGER_XCOLLIE_H

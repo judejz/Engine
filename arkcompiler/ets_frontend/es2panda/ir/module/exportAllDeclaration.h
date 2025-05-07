@@ -21,12 +21,12 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -35,34 +35,29 @@ class StringLiteral;
 
 class ExportAllDeclaration : public Statement {
 public:
-    explicit ExportAllDeclaration(StringLiteral *source, Identifier *exported, AssertClause *assertClause)
-        : Statement(AstNodeType::EXPORT_ALL_DECLARATION),
-          source_(source), exported_(exported), assertClause_(assertClause)
-    {
-    }
+  explicit ExportAllDeclaration(StringLiteral *source, Identifier *exported,
+                                AssertClause *assertClause)
+      : Statement(AstNodeType::EXPORT_ALL_DECLARATION), source_(source),
+        exported_(exported), assertClause_(assertClause) {}
 
-    const StringLiteral *Source() const
-    {
-        return source_;
-    }
+  const StringLiteral *Source() const { return source_; }
 
-    const Identifier *Exported() const
-    {
-        return exported_;
-    }
+  const Identifier *Exported() const { return exported_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    StringLiteral *source_;
-    Identifier *exported_;
-    AssertClause *assertClause_;
+  StringLiteral *source_;
+  Identifier *exported_;
+  AssertClause *assertClause_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

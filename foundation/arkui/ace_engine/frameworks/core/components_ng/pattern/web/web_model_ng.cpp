@@ -48,9 +48,9 @@ void WebModelNG::Create(const std::string& src, const RefPtr<WebController>& web
     auto webPattern = frameNode->GetPattern<WebPattern>();
     CHECK_NULL_VOID(webPattern);
     webPattern->SetNestedScroll(NestedScrollOptions({
-            .forward = NestedScrollMode::SELF_FIRST,
-            .backward = NestedScrollMode::SELF_FIRST,
-        }));
+        .forward = NestedScrollMode::SELF_FIRST,
+        .backward = NestedScrollMode::SELF_FIRST,
+    }));
     webPattern->SetWebSrc(src);
     webPattern->SetWebController(webController);
     webPattern->SetRenderMode(renderMode);
@@ -74,9 +74,9 @@ void WebModelNG::Create(const std::string& src, std::function<void(int32_t)>&& s
     auto webPattern = frameNode->GetPattern<WebPattern>();
     CHECK_NULL_VOID(webPattern);
     webPattern->SetNestedScroll(NestedScrollOptions({
-            .forward = NestedScrollMode::SELF_FIRST,
-            .backward = NestedScrollMode::SELF_FIRST,
-        }));
+        .forward = NestedScrollMode::SELF_FIRST,
+        .backward = NestedScrollMode::SELF_FIRST,
+    }));
     webPattern->SetWebSrc(src);
     webPattern->SetPopup(popup);
     webPattern->SetSetWebIdCallback(std::move(setWebIdCallback));
@@ -883,14 +883,11 @@ void WebModelNG::SetSafeBrowsingCheckResultId(
 }
 
 void WebModelNG::SetIntelligentTrackingPreventionResultId(
-    std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&&
-        intelligentTrackingPreventionResultId)
+    std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& intelligentTrackingPreventionResultId)
 {
-    auto webEventHub = ViewStackProcessor::GetInstance()->
-        GetMainFrameNodeEventHub<WebEventHub>();
+    auto webEventHub = ViewStackProcessor::GetInstance()->GetMainFrameNodeEventHub<WebEventHub>();
     CHECK_NULL_VOID(webEventHub);
-    webEventHub->SetOnIntelligentTrackingPreventionResultEvent(
-        std::move(intelligentTrackingPreventionResultId));
+    webEventHub->SetOnIntelligentTrackingPreventionResultEvent(std::move(intelligentTrackingPreventionResultId));
 }
 
 void WebModelNG::SetDarkMode(WebDarkMode mode)
@@ -1123,8 +1120,8 @@ void WebModelNG::SetSelectionMenuOptions(const WebMenuOptionsParam& webMenuOptio
     webPattern->UpdateSelectionMenuOptions(std::move(webMenuOption));
 }
 
-void WebModelNG::SetEditMenuOptions(const NG::OnCreateMenuCallback&& onCreateMenuCallback,
-                                    const NG::OnMenuItemClickCallback&& onMenuItemClick)
+void WebModelNG::SetEditMenuOptions(
+    const NG::OnCreateMenuCallback&& onCreateMenuCallback, const NG::OnMenuItemClickCallback&& onMenuItemClick)
 {
     auto webPattern = ViewStackProcessor::GetInstance()->GetMainFrameNodePattern<WebPattern>();
     CHECK_NULL_VOID(webPattern);
@@ -1143,9 +1140,8 @@ void WebModelNG::SetAdsBlockedEventId(std::function<void(const BaseEventInfo* in
 void WebModelNG::SetOnInterceptKeyboardAttach(std::function<WebKeyboardOption(const BaseEventInfo* info)>&& jsCallback)
 {
     auto func = jsCallback;
-    auto uiCallback = [func](const std::shared_ptr<BaseEventInfo>& info) -> WebKeyboardOption {
-        return func(info.get());
-    };
+    auto uiCallback = [func](
+                          const std::shared_ptr<BaseEventInfo>& info) -> WebKeyboardOption { return func(info.get()); };
     auto webEventHub = ViewStackProcessor::GetInstance()->GetMainFrameNodeEventHub<WebEventHub>();
     CHECK_NULL_VOID(webEventHub);
     webEventHub->SetOnInterceptKeyboardAttachEvent(std::move(uiCallback));

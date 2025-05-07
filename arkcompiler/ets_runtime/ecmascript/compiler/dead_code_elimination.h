@@ -22,28 +22,27 @@ namespace panda::ecmascript::kungfu {
 
 class DeadCodeElimination : public PassVisitor {
 public:
-    DeadCodeElimination(Circuit* circuit, RPOVisitor* visitor, Chunk* chunk)
-        : PassVisitor(circuit, chunk, visitor)
-        {
-            deadGate_ = circuit->DeadGate();
-        }
-    GateRef VisitGate(GateRef gate) override;
+  DeadCodeElimination(Circuit *circuit, RPOVisitor *visitor, Chunk *chunk)
+      : PassVisitor(circuit, chunk, visitor) {
+    deadGate_ = circuit->DeadGate();
+  }
+  GateRef VisitGate(GateRef gate) override;
 
 private:
-    GateRef StateIsDead(GateRef gate);
-    GateRef EliminateMergeAndLoopBegin(GateRef gate);
-    GateRef EliminateBranch(GateRef gate);
-    GateRef EliminateReturn(GateRef gate);
-    GateRef EliminateIfException(GateRef gate);
-    GateRef EliminateLoopExit(GateRef gate);
-    GateRef EliminateDependSelector(GateRef gate);
-    GateRef EliminateValueSelector(GateRef gate);
-    GateRef EliminateGate(GateRef gate);
-    GateRef DeleteLoopExit(GateRef gate);
-    void TryFindAndDeleteLoopExit(GateRef gate);
-    void DecreaseAllSelectors(GateRef gate, size_t count);
-    GateRef deadGate_;
+  GateRef StateIsDead(GateRef gate);
+  GateRef EliminateMergeAndLoopBegin(GateRef gate);
+  GateRef EliminateBranch(GateRef gate);
+  GateRef EliminateReturn(GateRef gate);
+  GateRef EliminateIfException(GateRef gate);
+  GateRef EliminateLoopExit(GateRef gate);
+  GateRef EliminateDependSelector(GateRef gate);
+  GateRef EliminateValueSelector(GateRef gate);
+  GateRef EliminateGate(GateRef gate);
+  GateRef DeleteLoopExit(GateRef gate);
+  void TryFindAndDeleteLoopExit(GateRef gate);
+  void DecreaseAllSelectors(GateRef gate, size_t count);
+  GateRef deadGate_;
 };
-}
+} // namespace panda::ecmascript::kungfu
 
 #endif

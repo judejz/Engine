@@ -332,9 +332,9 @@ void RosenRenderSurface::DrawBuffer(int32_t width, int32_t height)
         Rosen::RSModifierType::CONTENT_STYLE,
         [surfaceNode](const std::shared_ptr<RSCanvas>& canvas) {
             CHECK_NULL_VOID(canvas);
-            Rosen::DrawingSurfaceBufferInfo info {surfaceNode->buffer_, surfaceNode->orgin_.GetX(),
+            Rosen::DrawingSurfaceBufferInfo info { surfaceNode->buffer_, surfaceNode->orgin_.GetX(),
                 surfaceNode->orgin_.GetY(), surfaceNode->buffer_->GetSurfaceBufferWidth(),
-                surfaceNode->buffer_->GetSurfaceBufferHeight()};
+                surfaceNode->buffer_->GetSurfaceBufferHeight() };
             auto* recordingCanvas = static_cast<RSRecordingCanvas*>(canvas.get());
             CHECK_NULL_VOID(recordingCanvas);
             recordingCanvas->DrawSurfaceBuffer(info);
@@ -345,15 +345,15 @@ void RosenRenderSurface::DrawBuffer(int32_t width, int32_t height)
 }
 
 #ifdef OHOS_PLATFORM
-bool RosenRenderSurface::CompareBufferSize(int32_t width, int32_t height,
-                                           std::shared_ptr<SurfaceBufferNode> surfaceNode)
+bool RosenRenderSurface::CompareBufferSize(
+    int32_t width, int32_t height, std::shared_ptr<SurfaceBufferNode> surfaceNode)
 {
     int32_t bufferWidth = surfaceNode->buffer_->GetSurfaceBufferWidth();
     int32_t bufferHeight = surfaceNode->buffer_->GetSurfaceBufferHeight();
     auto pipeline = AceType::DynamicCast<NG::PipelineContext>(PipelineBase::GetCurrentContext());
 
-    if (bufferWidth > SIZE_LIMIT || bufferHeight > SIZE_LIMIT
-        || (abs(height - bufferHeight) < PERMITTED_DIFFERENCE && abs(width - bufferWidth) < PERMITTED_DIFFERENCE)) {
+    if (bufferWidth > SIZE_LIMIT || bufferHeight > SIZE_LIMIT ||
+        (abs(height - bufferHeight) < PERMITTED_DIFFERENCE && abs(width - bufferWidth) < PERMITTED_DIFFERENCE)) {
         failTimes_ = 0;
     } else {
         failTimes_++;
@@ -403,8 +403,8 @@ void RosenRenderSurface::ConsumeWebBuffer()
             orgin_.SetX(stepStear * ADJUST_WEB_DRAW_LENGTH);
         }
     }
-    LOGD("ConsumeWebBuffer x : %{public}f, y : %{public}f, width : %{public}d, height : %{public}d",
-        orgin_.GetX(), orgin_.GetY(), bufferWidth, bufferHeight);
+    LOGD("ConsumeWebBuffer x : %{public}f, y : %{public}f, width : %{public}d, height : %{public}d", orgin_.GetX(),
+        orgin_.GetY(), bufferWidth, bufferHeight);
     std::shared_ptr<SurfaceBufferNode> surfaceNode = nullptr;
     {
         std::lock_guard<std::mutex> lock(surfaceNodeMutex_);

@@ -16,29 +16,30 @@
 #ifndef OHOS_DRM_KEY_SESSION_STUB_H
 #define OHOS_DRM_KEY_SESSION_STUB_H
 
-#include <iostream>
-#include <vector>
-#include "i_keysession_service.h"
 #include "drm_death_recipient.h"
 #include "i_drm_listener.h"
+#include "i_keysession_service.h"
 #include "iremote_stub.h"
 #include "remote_request_code.h"
+#include <iostream>
+#include <vector>
 
 namespace OHOS {
 namespace DrmStandard {
 class MediaKeySessionServiceStub : public IRemoteStub<IMediaKeySessionService> {
 public:
-    MediaKeySessionServiceStub() = default;
-    ~MediaKeySessionServiceStub() = default;
-    virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-        MessageOption &option) override;
-    int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
+  MediaKeySessionServiceStub() = default;
+  ~MediaKeySessionServiceStub() = default;
+  virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                                  MessageParcel &reply,
+                                  MessageOption &option) override;
+  int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
 
 private:
-    void MediaKeySessionClientDied(pid_t pid);
-    std::recursive_mutex drmSessionStubMutex_;
-    sptr<DrmDeathRecipient> deathRecipient_ = nullptr;
-    sptr<IDrmListener> clientListener_ = nullptr;
+  void MediaKeySessionClientDied(pid_t pid);
+  std::recursive_mutex drmSessionStubMutex_;
+  sptr<DrmDeathRecipient> deathRecipient_ = nullptr;
+  sptr<IDrmListener> clientListener_ = nullptr;
 };
 } // namespace DrmStandard
 } // namespace OHOS

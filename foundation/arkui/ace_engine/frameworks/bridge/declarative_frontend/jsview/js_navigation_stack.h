@@ -95,8 +95,8 @@ public:
     void InitNavPathIndex(const std::vector<std::string>& pathNames) override;
     void SetDestinationIdToJsStack(int32_t index, const std::string& navDestinationId) override;
     RefPtr<NG::UINode> CreateNodeByIndex(int32_t index, const WeakPtr<NG::UINode>& node) override;
-    RefPtr<NG::UINode> CreateNodeByRouteInfo(const RefPtr<NG::RouteInfo>& routeInfo,
-        const WeakPtr<NG::UINode>& node) override;
+    RefPtr<NG::UINode> CreateNodeByRouteInfo(
+        const RefPtr<NG::RouteInfo>& routeInfo, const WeakPtr<NG::UINode>& node) override;
     void SetJSExecutionContext(const JSExecutionContext& context);
     std::string GetRouteParam() const override;
     void OnAttachToParent(RefPtr<NG::NavigationStack> parent) override;
@@ -136,8 +136,8 @@ private:
     void ParseJsObject(
         std::unique_ptr<JsonValue>& json, const JSRef<JSObject>& obj, int32_t depthLimit, bool needLimit) const;
     static void UpdateOnStateChangedCallback(JSRef<JSObject> obj, std::function<void()> callback);
-    static void UpdateCheckNavDestinationExistsFunc(JSRef<JSObject> obj,
-        std::function<int32_t(JSRef<JSObject>)> checkFunc);
+    static void UpdateCheckNavDestinationExistsFunc(
+        JSRef<JSObject> obj, std::function<int32_t(JSRef<JSObject>)> checkFunc);
 
     int LoadDestination(const std::string& name, const JSRef<JSVal>& param, const WeakPtr<NG::UINode>& customNode,
         RefPtr<NG::UINode>& node, RefPtr<NG::NavDestinationGroupNode>& desNode);
@@ -146,8 +146,8 @@ private:
     bool GetFlagByIndex(int32_t index) const;
     bool CallByPushDestination(int32_t index);
     void SaveNodeToPreBuildList(const std::string& name, const JSRef<JSVal>& param, RefPtr<NG::UINode>& node);
-    bool GetNodeFromPreBuildList(int32_t index, const std::string& name,
-        const JSRef<JSVal>& param, RefPtr<NG::UINode>& node);
+    bool GetNodeFromPreBuildList(
+        int32_t index, const std::string& name, const JSRef<JSVal>& param, RefPtr<NG::UINode>& node);
     bool CheckAndGetInterceptionFunc(const std::string& name, JSRef<JSFunc>& func);
 
     bool GetNeedUpdatePathInfo(int32_t index);

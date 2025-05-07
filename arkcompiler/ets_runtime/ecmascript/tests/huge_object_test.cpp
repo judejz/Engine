@@ -26,64 +26,64 @@ using namespace panda::ecmascript;
 namespace panda::test {
 class HugeObjectTest : public BaseTestWithScope<false> {
 public:
-    void SetUp() override
-    {
-        TestHelper::CreateEcmaVMWithScope(instance, thread, scope);
-        thread->GetEcmaVM()->SetEnableForceGC(false);
-        const_cast<Heap *>(thread->GetEcmaVM()->GetHeap())->SetMarkType(MarkType::MARK_FULL);
-    }
+  void SetUp() override {
+    TestHelper::CreateEcmaVMWithScope(instance, thread, scope);
+    thread->GetEcmaVM()->SetEnableForceGC(false);
+    const_cast<Heap *>(thread->GetEcmaVM()->GetHeap())
+        ->SetMarkType(MarkType::MARK_FULL);
+  }
 };
 
-static TaggedArray *LargeArrayTestCreate(JSThread *thread)
-{
+static TaggedArray *LargeArrayTestCreate(JSThread *thread) {
+  [[maybe_unused]] ecmascript::EcmaHandleScope scope(thread);
+  static constexpr size_t SIZE = 1ULL << 20UL;
+  JSHandle<TaggedArray> array =
+      thread->GetEcmaVM()->GetFactory()->NewTaggedArray(SIZE);
+  return *array;
+}
+
+HWTEST_F_L0(HugeObjectTest, LargeArrayKeep) {
+  TaggedArray *array = LargeArrayTestCreate(thread);
+  EXPECT_TRUE(array != nullptr);
+  JSHandle<TaggedArray> arrayHandle(thread, array);
+  JSHandle<JSObject> newObj(thread,
+                            EcmaContainerCommon::JSObjectTestCreate(thread));
+  arrayHandle->Set(thread, 0, newObj.GetTaggedValue());
+  auto ecmaVm = thread->GetEcmaVM();
+  EXPECT_EQ(*arrayHandle, reinterpret_cast<TaggedObject *>(array));
+  ecmaVm->CollectGarbage(TriggerGCType::YOUNG_GC); // Trigger GC.
+  ecmaVm->CollectGarbage(TriggerGCType::OLD_GC);   // Trigger GC.
+  EXPECT_EQ(*newObj, array->Get(0).GetTaggedObject());
+  EXPECT_EQ(*arrayHandle, reinterpret_cast<TaggedObject *>(array));
+}
+
+HWTEST_F_L0(HugeObjectTest, MultipleArrays) {
+  auto ecmaVm = thread->GetEcmaVM();
+  auto heap = ecmaVm->GetHeap();
+  {
     [[maybe_unused]] ecmascript::EcmaHandleScope scope(thread);
-    static constexpr size_t SIZE = 1ULL << 20UL;
-    JSHandle<TaggedArray> array = thread->GetEcmaVM()->GetFactory()->NewTaggedArray(SIZE);
-    return *array;
-}
-
-HWTEST_F_L0(HugeObjectTest, LargeArrayKeep)
-{
-    TaggedArray *array = LargeArrayTestCreate(thread);
-    EXPECT_TRUE(array != nullptr);
-    JSHandle<TaggedArray> arrayHandle(thread, array);
-    JSHandle<JSObject> newObj(thread, EcmaContainerCommon::JSObjectTestCreate(thread));
-    arrayHandle->Set(thread, 0, newObj.GetTaggedValue());
-    auto ecmaVm = thread->GetEcmaVM();
-    EXPECT_EQ(*arrayHandle, reinterpret_cast<TaggedObject *>(array));
-    ecmaVm->CollectGarbage(TriggerGCType::YOUNG_GC);   // Trigger GC.
-    ecmaVm->CollectGarbage(TriggerGCType::OLD_GC);  // Trigger GC.
-    EXPECT_EQ(*newObj, array->Get(0).GetTaggedObject());
-    EXPECT_EQ(*arrayHandle, reinterpret_cast<TaggedObject *>(array));
-}
-
-HWTEST_F_L0(HugeObjectTest, MultipleArrays)
-{
-    auto ecmaVm = thread->GetEcmaVM();
-    auto heap = ecmaVm->GetHeap();
-    {
-        [[maybe_unused]] ecmascript::EcmaHandleScope scope(thread);
-        for (int i = 0; i <= 14; i++) {
-            JSHandle<TaggedArray> array1(thread, LargeArrayTestCreate(thread));
-        }
+    for (int i = 0; i <= 14; i++) {
+      JSHandle<TaggedArray> array1(thread, LargeArrayTestCreate(thread));
     }
+  }
 
-    {
-        [[maybe_unused]] ecmascript::EcmaHandleScope scope(thread);
-        for (int i = 0; i <= 14; i++) {
-            JSHandle<TaggedArray> array2(thread, LargeArrayTestCreate(thread));
-        }
+  {
+    [[maybe_unused]] ecmascript::EcmaHandleScope scope(thread);
+    for (int i = 0; i <= 14; i++) {
+      JSHandle<TaggedArray> array2(thread, LargeArrayTestCreate(thread));
     }
+  }
 
-    {
-        [[maybe_unused]] ecmascript::EcmaHandleScope scope(thread);
-        for (int i = 0; i <= 14; i++) {
-            JSHandle<TaggedArray> array2(thread, LargeArrayTestCreate(thread));
-        }
+  {
+    [[maybe_unused]] ecmascript::EcmaHandleScope scope(thread);
+    for (int i = 0; i <= 14; i++) {
+      JSHandle<TaggedArray> array2(thread, LargeArrayTestCreate(thread));
     }
-    size_t failCount = 0;
-    VerifyObjectVisitor objVerifier(heap, &failCount);
-    heap->GetHugeObjectSpace()->IterateOverObjects(objVerifier);  // newspace reference the old space
-    EXPECT_EQ(failCount, 0U);
+  }
+  size_t failCount = 0;
+  VerifyObjectVisitor objVerifier(heap, &failCount);
+  heap->GetHugeObjectSpace()->IterateOverObjects(
+      objVerifier); // newspace reference the old space
+  EXPECT_EQ(failCount, 0U);
 }
-}  // namespace panda::test
+} // namespace panda::test

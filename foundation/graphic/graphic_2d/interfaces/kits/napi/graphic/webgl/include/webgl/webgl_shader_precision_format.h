@@ -31,11 +31,11 @@ public:
     std::string GetClassName() override;
 
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static WebGLShaderPrecisionFormat *GetObjectFromArg(napi_env env, napi_callback_info info);
+    static WebGLShaderPrecisionFormat* GetObjectFromArg(napi_env env, napi_callback_info info);
     static napi_value GetShaderPrecisionFormatRangeMin(napi_env env, napi_callback_info info);
     static napi_value GetShaderPrecisionFormatRangeMax(napi_env env, napi_callback_info info);
     static napi_value GetShaderPrecisionFormatPrecision(napi_env env, napi_callback_info info);
-    static NVal CreateObjectInstance(napi_env env, WebGLShaderPrecisionFormat **instance)
+    static NVal CreateObjectInstance(napi_env env, WebGLShaderPrecisionFormat** instance)
     {
         return WebGLObject::CreateObjectInstance<WebGLShaderPrecisionFormat>(env, instance);
     }
@@ -71,10 +71,11 @@ public:
     }
     explicit WebGLShaderPrecisionFormat() : rangeMin_(0), rangeMax_(0), precision_(0) {};
 
-    WebGLShaderPrecisionFormat(napi_env env, napi_value exports) : NExporter(env, exports),
-        rangeMin_(0), rangeMax_(0), precision_(0) {};
+    WebGLShaderPrecisionFormat(napi_env env, napi_value exports)
+        : NExporter(env, exports), rangeMin_(0), rangeMax_(0), precision_(0) {};
 
     ~WebGLShaderPrecisionFormat() {};
+
 private:
     int rangeMin_;
     int rangeMax_;

@@ -26,7 +26,7 @@ static napi_value CreateArrayBuffer(napi_env env, napi_callback_info info)
 
     void* arrayBufferPtr = nullptr;
     napi_value arrayBuffer = nullptr;
-    size_t arrayBufferSize = 1024*4;
+    size_t arrayBufferSize = 1024 * 4;
     NAPI_CALL(env, napi_create_arraybuffer(env, arrayBufferSize, &arrayBufferPtr, &arrayBuffer));
 
     return arrayBuffer;
@@ -40,7 +40,7 @@ static napi_value DetachArrayBuffer(napi_env env, napi_callback_info info)
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, args, nullptr, nullptr));
     NAPI_ASSERT(env, argc == 1, "Wrong number of arguments.");
 
-    bool  isArrayBuffer = false;
+    bool isArrayBuffer = false;
     NAPI_CALL(env, napi_is_arraybuffer(env, args[0], &isArrayBuffer));
     HILOG_INFO("%{public}s called isArrayBuffer = %{public}s", __func__, (isArrayBuffer == true) ? "true" : "false");
     NAPI_ASSERT(env, isArrayBuffer, "Wrong type of arguments. Expects a typedarray as first argument.");

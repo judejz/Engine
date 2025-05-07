@@ -46,18 +46,11 @@ void SvgPattern::OnDrawTraversedAfter(RSCanvas& canvas, const Size& viewPort, co
 bool SvgPattern::ParseAndSetSpecializedAttr(const std::string& name, const std::string& value)
 {
     static const LinearMapNode<void (*)(const std::string&, SvgPatternAttribute&)> attrs[] = {
-        { DOM_SVG_HEIGHT,
-            [](const std::string& val, SvgPatternAttribute& attr) {
-                attr.height = SvgAttributesParser::ParseDimension(val);
-            } },
+        { DOM_SVG_HEIGHT, [](const std::string& val,
+                              SvgPatternAttribute& attr) { attr.height = SvgAttributesParser::ParseDimension(val); } },
         { DOM_SVG_PATTERN_CONTENT_UNITS,
-            [](const std::string& val, SvgPatternAttribute& attr) {
-                attr.patternContentUnits = val;
-            } },
-        { DOM_SVG_PATTERN_UNITS,
-            [](const std::string& val, SvgPatternAttribute& attr) {
-                attr.patternUnits = val;
-            } },
+            [](const std::string& val, SvgPatternAttribute& attr) { attr.patternContentUnits = val; } },
+        { DOM_SVG_PATTERN_UNITS, [](const std::string& val, SvgPatternAttribute& attr) { attr.patternUnits = val; } },
         { DOM_SVG_VIEW_BOX,
             [](const std::string& val, SvgPatternAttribute& attr) {
                 if (val.empty()) {
@@ -69,18 +62,12 @@ bool SvgPattern::ParseAndSetSpecializedAttr(const std::string& name, const std::
                     attr.viewBox = Rect(viewBox[0], viewBox[1], viewBox[2], viewBox[3]);
                 }
             } },
-        { DOM_SVG_WIDTH,
-            [](const std::string& val, SvgPatternAttribute& attr) {
-                attr.width = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_X,
-            [](const std::string& val, SvgPatternAttribute& attr) {
-                attr.x = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_Y,
-            [](const std::string& val, SvgPatternAttribute& attr) {
-                attr.y = SvgAttributesParser::ParseDimension(val);
-            } },
+        { DOM_SVG_WIDTH, [](const std::string& val,
+                             SvgPatternAttribute& attr) { attr.width = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_X, [](const std::string& val,
+                         SvgPatternAttribute& attr) { attr.x = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_Y, [](const std::string& val,
+                         SvgPatternAttribute& attr) { attr.y = SvgAttributesParser::ParseDimension(val); } },
     };
 
     std::string key = name;

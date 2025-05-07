@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_tabcontent_bridge.h"
+
 #include "frameworks/bridge/declarative_frontend/jsview/js_tab_content.h"
 
 namespace OHOS::Ace::NG {

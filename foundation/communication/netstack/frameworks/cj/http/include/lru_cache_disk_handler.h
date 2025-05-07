@@ -16,11 +16,11 @@
 #ifndef LRU_CACHE_DISK_HANDLER_H
 #define LRU_CACHE_DISK_HANDLER_H
 
+#include "cJSON.h"
 #include <list>
+#include <mutex>
 #include <string>
 #include <unordered_map>
-#include "cJSON.h"
-#include <mutex>
 
 namespace OHOS::NetStack::Http {
 
@@ -33,89 +33,91 @@ constexpr const int MIN_DISK_CACHE_SIZE = 1024 * 1024;
 
 class LRUCache {
 public:
-    LRUCache();
+  LRUCache();
 
-    explicit LRUCache(size_t capacity);
+  explicit LRUCache(size_t capacity);
 
-    std::unordered_map<std::string, std::string> Get(const std::string &key);
+  std::unordered_map<std::string, std::string> Get(const std::string &key);
 
-    void Put(const std::string &key, const std::unordered_map<std::string, std::string> &value);
+  void Put(const std::string &key,
+           const std::unordered_map<std::string, std::string> &value);
 
-    void MergeOtherCache(const LRUCache &other);
+  void MergeOtherCache(const LRUCache &other);
 
-    cJSON* WriteCacheToJsonValue();
+  cJSON *WriteCacheToJsonValue();
 
-    void ReadCacheFromJsonValue(const cJSON* root);
+  void ReadCacheFromJsonValue(const cJSON *root);
 
-    void Clear();
+  void Clear();
 
 private:
-    struct Node {
-        std::string key;
-        std::unordered_map<std::string, std::string> value;
+  struct Node {
+    std::string key;
+    std::unordered_map<std::string, std::string> value;
 
-        Node() = delete;
+    Node() = delete;
 
-        Node(std::string key, std::unordered_map<std::string, std::string> value);
-    };
+    Node(std::string key, std::unordered_map<std::string, std::string> value);
+  };
 
-    void AddNode(const Node &node);
+  void AddNode(const Node &node);
 
-    void MoveNodeToHead(const std::list<Node>::iterator &it);
+  void MoveNodeToHead(const std::list<Node>::iterator &it);
 
-    void EraseTailNode();
+  void EraseTailNode();
 
-    std::mutex mutex_;
-    std::unordered_map<std::string, std::list<Node>::iterator> cache_;
-    std::list<Node> nodeList_;
-    size_t capacity_;
-    size_t size_;
+  std::mutex mutex_;
+  std::unordered_map<std::string, std::list<Node>::iterator> cache_;
+  std::list<Node> nodeList_;
+  size_t capacity_;
+  size_t size_;
 };
 
 class DiskHandler final {
 public:
-    DiskHandler() = delete;
+  DiskHandler() = delete;
 
-    explicit DiskHandler(std::string fileName);
+  explicit DiskHandler(std::string fileName);
 
-    void Write(const std::string &str);
+  void Write(const std::string &str);
 
-    void Delete();
+  void Delete();
 
-    [[nodiscard]] std::string Read();
+  [[nodiscard]] std::string Read();
 
 private:
-    std::mutex mutex_;
+  std::mutex mutex_;
 
-    std::string fileName_;
+  std::string fileName_;
 };
 
 class LRUCacheDiskHandler {
 public:
-    LRUCacheDiskHandler() = delete;
+  LRUCacheDiskHandler() = delete;
 
-    LRUCacheDiskHandler(std::string fileName, size_t capacity);
+  LRUCacheDiskHandler(std::string fileName, size_t capacity);
 
-    void WriteCacheToJsonFile();
+  void WriteCacheToJsonFile();
 
-    void ReadCacheFromJsonFile();
+  void ReadCacheFromJsonFile();
 
-    void Delete();
+  void Delete();
 
-    void SetCapacity(size_t capacity);
+  void SetCapacity(size_t capacity);
 
-    std::unordered_map<std::string, std::string> Get(const std::string &key);
+  std::unordered_map<std::string, std::string> Get(const std::string &key);
 
-    void Put(const std::string &key, const std::unordered_map<std::string, std::string> &value);
+  void Put(const std::string &key,
+           const std::unordered_map<std::string, std::string> &value);
 
 private:
-    LRUCache cache_;
-    DiskHandler diskHandler_;
-    std::atomic<size_t> capacity_;
+  LRUCache cache_;
+  DiskHandler diskHandler_;
+  std::atomic<size_t> capacity_;
 
-    cJSON* ReadJsonValueFromFile();
+  cJSON *ReadJsonValueFromFile();
 
-    void WriteJsonValueToFile(const cJSON *root);
+  void WriteJsonValueToFile(const cJSON *root);
 };
 
 } // namespace OHOS::NetStack::Http

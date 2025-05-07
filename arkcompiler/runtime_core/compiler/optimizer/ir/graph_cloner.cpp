@@ -986,9 +986,7 @@ void GraphCloner::BuildLoopCloneDataFlow(LoopClonerData *unroll_data)
     }
 }
 
-void GraphCloner::UpdateCaller(Inst *inst)
-{
-}
+void GraphCloner::UpdateCaller(Inst *inst) {}
 
 bool GraphCloner::IsLoopClonable(Loop *loop, size_t inst_limit)
 {

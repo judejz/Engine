@@ -14,8 +14,8 @@
  */
 #include "core/interfaces/native/node/node_timepicker_modifier.h"
 
-#include "base/utils/utils.h"
 #include "base/i18n/localization.h"
+#include "base/utils/utils.h"
 #include "bridge/common/utils/utils.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/text_style.h"
@@ -263,7 +263,7 @@ ArkUI_CharPtr GetTimepickerSelectedTextStyle(ArkUINodeHandle node)
     if (fontFamilies.size() == 0) {
         fontFamilies.emplace_back("HarmonyOS Sans");
     }
-    //set index start
+    // set index start
     int index = 0;
     for (auto& family : fontFamilies) {
         families += family;
@@ -291,7 +291,7 @@ ArkUI_CharPtr GetTimepickerTextStyle(ArkUINodeHandle node)
     if (fontFamilies.size() == 0) {
         fontFamilies.emplace_back("HarmonyOS Sans");
     }
-    //set index start
+    // set index start
     int index = 0;
     for (auto& family : fontFamilies) {
         families += family;
@@ -319,7 +319,7 @@ ArkUI_CharPtr GetTimepickerDisappearTextStyle(ArkUINodeHandle node)
     if (fontFamilies.size() == 0) {
         fontFamilies.emplace_back("HarmonyOS Sans");
     }
-    //set index start
+    // set index start
     int index = 0;
     for (auto& family : fontFamilies) {
         families += family;

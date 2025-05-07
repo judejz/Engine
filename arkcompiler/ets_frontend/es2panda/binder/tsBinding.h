@@ -21,24 +21,23 @@
 #include <variant>
 
 namespace panda::es2panda::binder {
-// Note: if the bool operand is present, the expression cannot be evaluated during compilation
+// Note: if the bool operand is present, the expression cannot be evaluated
+// during compilation
 using EnumMemberResult = std::variant<double, util::StringView, bool>;
 
 class TSBinding : public util::UString {
 public:
-    explicit TSBinding(ArenaAllocator *allocator, util::StringView name)
-        : util::UString(std::string {TS_PREFIX}, allocator)
-    {
-        Append(name);
-    }
+  explicit TSBinding(ArenaAllocator *allocator, util::StringView name)
+      : util::UString(std::string{TS_PREFIX}, allocator) {
+    Append(name);
+  }
 
-    static std::string ToTSBinding(util::StringView name)
-    {
-        return std::string {TS_PREFIX}.append(name.Utf8());
-    }
+  static std::string ToTSBinding(util::StringView name) {
+    return std::string{TS_PREFIX}.append(name.Utf8());
+  }
 
-    static constexpr std::string_view TS_PREFIX = "#";
+  static constexpr std::string_view TS_PREFIX = "#";
 };
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 #endif

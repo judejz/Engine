@@ -16,9 +16,9 @@
 #ifndef INCLUDE_INTERFACE_TYPE_H
 #define INCLUDE_INTERFACE_TYPE_H
 
+#include <ostream>
 #include <string>
 #include <vector>
-#include <ostream>
 
 namespace OHOS {
 namespace nmd {

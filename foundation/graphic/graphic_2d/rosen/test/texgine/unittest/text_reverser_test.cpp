@@ -35,8 +35,7 @@ public:
     }
 };
 
-class TextReverserTest : public testing::Test {
-};
+class TextReverserTest : public testing::Test {};
 
 /**
  * @tc.name: ReverseRTLText
@@ -58,19 +57,19 @@ HWTEST_F(TextReverserTest, ReverseRTLText, TestSize.Level1)
     TextReverser tr;
 
     // 参数设置：全部都是RTL的span
-    std::vector<VariantSpan> spans1 = {r1, r2, r3, r4};
+    std::vector<VariantSpan> spans1 = { r1, r2, r3, r4 };
     tr.ReverseRTLText(spans1);
-    ASSERT_EQ(spans1, (std::vector<VariantSpan>{r4, r3, r2, r1}));
+    ASSERT_EQ(spans1, (std::vector<VariantSpan> { r4, r3, r2, r1 }));
 
     // 参数设置：全部都是LTR的span
-    std::vector<VariantSpan> spans2 = {l1, l2, l3, l4};
+    std::vector<VariantSpan> spans2 = { l1, l2, l3, l4 };
     tr.ReverseRTLText(spans2);
-    ASSERT_EQ(spans2, (std::vector<VariantSpan>{l1, l2, l3, l4}));
+    ASSERT_EQ(spans2, (std::vector<VariantSpan> { l1, l2, l3, l4 }));
 
     // 参数设置：既包含LTR也包含RTL
-    std::vector<VariantSpan> spans3 = {l1, a1, l2, r1, l3, a2, r2, r3, r4, l4};
+    std::vector<VariantSpan> spans3 = { l1, a1, l2, r1, l3, a2, r2, r3, r4, l4 };
     tr.ReverseRTLText(spans3);
-    ASSERT_EQ(spans3, (std::vector<VariantSpan>{l1, a1, l2, r1, l3, a2, r4, r3, r2, l4}));
+    ASSERT_EQ(spans3, (std::vector<VariantSpan> { l1, a1, l2, r1, l3, a2, r4, r3, r2, l4 }));
 }
 } // namespace TextEngine
 } // namespace Rosen

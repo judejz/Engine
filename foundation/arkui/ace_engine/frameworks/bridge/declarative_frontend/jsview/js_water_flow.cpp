@@ -473,8 +473,7 @@ void JSWaterFlow::SetEdgeEffect(const JSCallbackInfo& info)
     }
     auto alwaysEnabled = WaterFlowModel::GetInstance()->GetAlwaysEnableEdgeEffect();
     if (info.Length() > 1) {
-        alwaysEnabled =
-            JSScrollable::ParseAlwaysEnable(info[1], alwaysEnabled);
+        alwaysEnabled = JSScrollable::ParseAlwaysEnable(info[1], alwaysEnabled);
     }
     WaterFlowModel::GetInstance()->SetEdgeEffect(edgeEffect, alwaysEnabled);
 }

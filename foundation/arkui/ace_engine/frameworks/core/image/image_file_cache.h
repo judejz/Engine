@@ -28,7 +28,8 @@
 namespace OHOS::Ace {
 struct FileInfo {
     FileInfo(std::string name, size_t size, time_t time, size_t cnt)
-        : fileName(std::move(name)), fileSize(size), accessTime(time), accessCount(cnt) {}
+        : fileName(std::move(name)), fileSize(size), accessTime(time), accessCount(cnt)
+    {}
 
     // file information will be sort by access time.
     bool operator<(const FileInfo& otherFile) const
@@ -44,6 +45,7 @@ struct FileInfo {
 class ImageFileCache : public Singleton<ImageFileCache> {
     DECLARE_SINGLETON(ImageFileCache);
     ACE_DISALLOW_MOVE(ImageFileCache);
+
 public:
     void SetImageCacheFilePath(const std::string& cacheFilePath);
     std::string GetImageCacheFilePath();
@@ -64,14 +66,15 @@ public:
     void ClearCacheFile(const std::vector<std::string>& removeFiles);
     std::string ConstructCacheFilePath(const std::string& fileName);
     void DumpCacheInfo();
+
 private:
     void SaveCacheInner(const std::string& cacheKey, const std::string& suffix, size_t cacheSize,
         std::vector<std::string>& removeVector);
     std::string GetCacheFilePathInner(const std::string& url, const std::string& suffix);
-    void ConvertToAstcAndWriteToFile(const std::string& fileCacheKey, const std::string& filePath,
-        const std::string& url);
-    bool WriteFile(const std::string& url, const void* const data, size_t size,
-        const std::string& fileCacheKey, const std::string& suffix);
+    void ConvertToAstcAndWriteToFile(
+        const std::string& fileCacheKey, const std::string& filePath, const std::string& url);
+    bool WriteFile(const std::string& url, const void* const data, size_t size, const std::string& fileCacheKey,
+        const std::string& suffix);
 
     std::shared_mutex cacheFilePathMutex_;
     std::string cacheFilePath_;

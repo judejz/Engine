@@ -18,6 +18,8 @@
 
 #include <mutex>
 
+#include "interfaces/inner_api/ace/ai/image_analyzer.h"
+
 #include "base/geometry/dimension.h"
 #include "base/image/drawing_color_filter.h"
 #include "base/image/drawing_lattice.h"
@@ -30,7 +32,6 @@
 #include "core/components/declaration/image/image_animator_declaration.h"
 #include "core/components/image/image_event.h"
 #include "core/components_ng/event/gesture_event_hub.h"
-#include "interfaces/inner_api/ace/ai/image_analyzer.h"
 
 namespace OHOS::Ace {
 struct ACE_FORCE_EXPORT ImageInfoConfig {
@@ -55,25 +56,25 @@ struct ACE_FORCE_EXPORT ImageInfoConfig {
 };
 class ACE_FORCE_EXPORT ImageModel {
 public:
-    static ImageModel *GetInstance();
+    static ImageModel* GetInstance();
     virtual ~ImageModel() = default;
 
-    virtual void SetAlt(const ImageSourceInfo &src) = 0;
+    virtual void SetAlt(const ImageSourceInfo& src) = 0;
     virtual void SetBlur(double blur) = 0;
-    virtual void SetBorder(const Border &border) = 0;
+    virtual void SetBorder(const Border& border) = 0;
     virtual void SetBackBorder() = 0;
     virtual void SetImageFit(ImageFit value) = 0;
     virtual void SetMatchTextDirection(bool value) = 0;
     virtual void SetFitOriginSize(bool value) = 0;
-    virtual void SetOnComplete(std::function<void(const LoadImageSuccessEvent &info)> &&callback) = 0;
-    virtual void SetOnError(std::function<void(const LoadImageFailEvent &info)> &&callback) = 0;
-    virtual void SetSvgAnimatorFinishEvent(std::function<void()> &&callback) = 0;
+    virtual void SetOnComplete(std::function<void(const LoadImageSuccessEvent& info)>&& callback) = 0;
+    virtual void SetOnError(std::function<void(const LoadImageFailEvent& info)>&& callback) = 0;
+    virtual void SetSvgAnimatorFinishEvent(std::function<void()>&& callback) = 0;
     virtual void Create(const ImageInfoConfig& imageInfoConfig, RefPtr<PixelMap>& pixMap) = 0;
     virtual void ResetImage() = 0;
-    virtual void CreateAnimation(const std::vector<ImageProperties>& imageList,
-        int32_t duration, int32_t iteration) = 0;
-    virtual void SetImageSourceSize(const std::pair<Dimension, Dimension> &size) = 0;
-    virtual void SetImageFill(const Color &color) = 0;
+    virtual void CreateAnimation(
+        const std::vector<ImageProperties>& imageList, int32_t duration, int32_t iteration) = 0;
+    virtual void SetImageSourceSize(const std::pair<Dimension, Dimension>& size) = 0;
+    virtual void SetImageFill(const Color& color) = 0;
     virtual void SetImageInterpolation(ImageInterpolation interpolation) = 0;
     virtual void SetImageRepeat(ImageRepeat imageRepeat) = 0;
     virtual void SetImageRenderMode(ImageRenderMode imageRenderMode) = 0;
@@ -84,15 +85,15 @@ public:
     virtual void ResetResizableLattice() = 0;
     virtual void SetSyncMode(bool syncMode) = 0;
     virtual void SetColorFilterMatrix(const std::vector<float>& matrix) = 0;
-    virtual void SetDrawingColorFilter(RefPtr<DrawingColorFilter> &colorFilter) = 0;
+    virtual void SetDrawingColorFilter(RefPtr<DrawingColorFilter>& colorFilter) = 0;
     virtual void SetDraggable(bool draggable) = 0;
-    virtual void SetOnDragStart(NG::OnDragStartFunc &&onDragStart) = 0;
-    virtual void SetOnDragEnter(NG::OnDragDropFunc &&onDragEnter) = 0;
-    virtual void SetOnDragLeave(NG::OnDragDropFunc &&onDragLeave) = 0;
-    virtual void SetOnDragMove(NG::OnDragDropFunc &&onDragMove) = 0;
-    virtual void SetOnDrop(NG::OnDragDropFunc &&onDrop) = 0;
-    virtual void SetCopyOption(const CopyOptions &copyOption) = 0;
-    virtual bool UpdateDragItemInfo(DragItemInfo &itemInfo) = 0;
+    virtual void SetOnDragStart(NG::OnDragStartFunc&& onDragStart) = 0;
+    virtual void SetOnDragEnter(NG::OnDragDropFunc&& onDragEnter) = 0;
+    virtual void SetOnDragLeave(NG::OnDragDropFunc&& onDragLeave) = 0;
+    virtual void SetOnDragMove(NG::OnDragDropFunc&& onDragMove) = 0;
+    virtual void SetOnDrop(NG::OnDragDropFunc&& onDrop) = 0;
+    virtual void SetCopyOption(const CopyOptions& copyOption) = 0;
+    virtual bool UpdateDragItemInfo(DragItemInfo& itemInfo) = 0;
     virtual void EnableAnalyzer(bool isEnableAnalyzer) = 0;
     virtual void SetImageAnalyzerConfig(const ImageAnalyzerConfig& config) = 0;
     virtual void SetImageAnalyzerConfig(void* config) = 0;
@@ -101,6 +102,7 @@ public:
     virtual void SetDynamicRangeMode(DynamicRangeMode dynamicRangeMode) = 0;
     virtual void SetEnhancedImageQuality(AIImageQuality imageQuality) = 0;
     virtual bool GetIsAnimation() = 0;
+
 private:
     static std::unique_ptr<ImageModel> instance_;
     static std::mutex mutex_;

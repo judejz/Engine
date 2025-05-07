@@ -797,11 +797,9 @@ public:
      * @return Value the return value of the netsys interface call
      */
     int32_t NetDiagSetInterfaceActiveState(const std::string &ifaceName, bool up) override;
-    int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                         const std::string &ifName) override;
+    int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) override;
 
-    int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                         const std::string &ifName) override;
+    int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) override;
 
     /**
      * Register Dns Result Callback Listener.
@@ -811,7 +809,7 @@ public:
      * @return Value the return value of the netsys interface call
      */
     int32_t RegisterDnsResultCallback(const sptr<OHOS::NetManagerStandard::NetsysDnsReportCallback> &callback,
-        uint32_t timeStep) override;
+                                      uint32_t timeStep) override;
 
     /**
      * Unregister Dns Result Callback Listener.
@@ -848,8 +846,8 @@ public:
      */
     int32_t GetCookieStats(uint64_t &stats, uint32_t type, uint64_t cookie) override;
 
-    int32_t GetNetworkSharingType(std::set<uint32_t>& sharingTypeIsOn) override;
-    
+    int32_t GetNetworkSharingType(std::set<uint32_t> &sharingTypeIsOn) override;
+
     int32_t UpdateNetworkSharingType(uint32_t type, bool isOpen) override;
 
 #ifdef FEATURE_NET_FIREWALL_ENABLE
@@ -940,6 +938,7 @@ public:
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
     int32_t SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status) override;
+
 private:
     MockNetsysNativeClient mockNetsysClient_;
     NetsysNativeClient netsysClient_;

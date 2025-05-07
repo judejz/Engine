@@ -353,8 +353,8 @@ protected:
         const RSPen* pen = nullptr, RSSaveLayerOps* slo = nullptr);
     void PaintImageShadow(const RSPath& path, const Shadow& shadow, const RSBrush* brush = nullptr,
         const RSPen* pen = nullptr, RSSaveLayerOps* slo = nullptr);
-    void PaintText(const float width, double x, double y,
-        std::optional<double> maxWidth, bool isStroke, bool hasShadow = false);
+    void PaintText(
+        const float width, double x, double y, std::optional<double> maxWidth, bool isStroke, bool hasShadow = false);
     double GetAlignOffset(TextAlign align, double width);
     double GetBaselineOffset(TextBaseline baseline, std::unique_ptr<RSParagraph>& paragraph);
     RSTextAlign GetEffectiveAlign(RSTextAlign align, RSTextDirection direction) const;

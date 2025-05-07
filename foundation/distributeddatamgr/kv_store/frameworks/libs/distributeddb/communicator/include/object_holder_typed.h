@@ -19,29 +19,22 @@
 #include "object_holder.h"
 
 namespace DistributedDB {
-template<typename T>
-class ObjectHolderTyped : public ObjectHolder {
+template <typename T> class ObjectHolderTyped : public ObjectHolder {
 public:
-    // Accept a heap object
-    explicit ObjectHolderTyped(T *inObject)
-    {
-        objectPtr_ = inObject;
-    }
+  // Accept a heap object
+  explicit ObjectHolderTyped(T *inObject) { objectPtr_ = inObject; }
 
-    ~ObjectHolderTyped() override
-    {
-        if (objectPtr_ != nullptr) {
-            delete objectPtr_;
-            objectPtr_ = nullptr;
-        }
+  ~ObjectHolderTyped() override {
+    if (objectPtr_ != nullptr) {
+      delete objectPtr_;
+      objectPtr_ = nullptr;
     }
+  }
 
-    const T *GetObject() const
-    {
-        return objectPtr_;
-    }
+  const T *GetObject() const { return objectPtr_; }
+
 private:
-    T *objectPtr_ = nullptr;
+  T *objectPtr_ = nullptr;
 };
 } // namespace DistributedDB
 

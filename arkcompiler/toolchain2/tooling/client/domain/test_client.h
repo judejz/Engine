@@ -26,15 +26,15 @@ using Result = panda::ecmascript::tooling::Result;
 namespace OHOS::ArkCompiler::Toolchain {
 class TestClient final {
 public:
-    TestClient(uint32_t sessionId) : sessionId_(sessionId) {}
-    ~TestClient() = default;
+  TestClient(uint32_t sessionId) : sessionId_(sessionId) {}
+  ~TestClient() = default;
 
-    bool DispatcherCmd(const std::string &cmd);
-    int SuccessCommand();
-    int FailCommand();
+  bool DispatcherCmd(const std::string &cmd);
+  int SuccessCommand();
+  int FailCommand();
 
 private:
-    uint32_t sessionId_;
+  uint32_t sessionId_;
 };
-} // OHOS::ArkCompiler::Toolchain
-#endif  // ECMASCRIPT_TOOLING_CLIENT_DOMAIN_TEST_CLIENT_H
+} // namespace OHOS::ArkCompiler::Toolchain
+#endif // ECMASCRIPT_TOOLING_CLIENT_DOMAIN_TEST_CLIENT_H

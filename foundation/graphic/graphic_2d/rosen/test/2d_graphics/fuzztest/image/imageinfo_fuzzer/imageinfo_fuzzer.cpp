@@ -20,8 +20,9 @@
 #include <securec.h>
 
 #include "get_object.h"
-#include "image/image_info.h"
+
 #include "image/image.h"
+#include "image/image_info.h"
 #include "utils/rect.h"
 
 namespace OHOS {

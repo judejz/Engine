@@ -31,91 +31,82 @@ const std::string LOG_TEST2 = " ";
 const std::string LOG_TEST3 = "@#￥#3243adsafdf_中文";
 const std::string LOG_TEST4 = std::to_string(0);
 const std::string LOG_TEST5 = std::to_string(0) + "@#￥#3243adsafdf_中文";
-}  // namespace
+} // namespace
 
 class EmsLoggerSystemTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void EmsLoggerSystemTest::SetUpTestCase(void)
-{}
+void EmsLoggerSystemTest::SetUpTestCase(void) {}
 
-void EmsLoggerSystemTest::TearDownTestCase(void)
-{}
+void EmsLoggerSystemTest::TearDownTestCase(void) {}
 
-void EmsLoggerSystemTest::SetUp(void)
-{}
+void EmsLoggerSystemTest::SetUp(void) {}
 
-void EmsLoggerSystemTest::TearDown(void)
-{}
+void EmsLoggerSystemTest::TearDown(void) {}
 
 class LogTest1 : public Logger {
 public:
-    /**
-     * Processes the content of a specified string.
-     * @param message the content of a specified string.
-     */
-    void Log(const std::string &line)
-    {
-        g_isLog = true;
-        GTEST_LOG_(INFO) << line;
-    }
+  /**
+   * Processes the content of a specified string.
+   * @param message the content of a specified string.
+   */
+  void Log(const std::string &line) {
+    g_isLog = true;
+    GTEST_LOG_(INFO) << line;
+  }
 };
 
 class LogTest2 : public Logger {
 public:
-    /**
-     * Processes the content of a specified string.
-     * @param message the content of a specified string.
-     */
-    void Log(const std::string &line)
-    {
-        g_isLog = true;
-        GTEST_LOG_(INFO) << line;
-    }
+  /**
+   * Processes the content of a specified string.
+   * @param message the content of a specified string.
+   */
+  void Log(const std::string &line) {
+    g_isLog = true;
+    GTEST_LOG_(INFO) << line;
+  }
 };
 
 class LogTest3 : public Logger {
 public:
-    /**
-     * Processes the content of a specified string.
-     * @param message the content of a specified string.
-     */
-    void Log(const std::string &line)
-    {
-        g_isLog = true;
-        GTEST_LOG_(INFO) << line;
-    }
+  /**
+   * Processes the content of a specified string.
+   * @param message the content of a specified string.
+   */
+  void Log(const std::string &line) {
+    g_isLog = true;
+    GTEST_LOG_(INFO) << line;
+  }
 };
 
 class LogTest4 : public Logger {
 public:
-    /**
-     * Processes the content of a specified string.
-     * @param message the content of a specified string.
-     */
-    void Log(const std::string &line)
-    {
-        g_isLog = true;
-        GTEST_LOG_(INFO) << line;
-    }
+  /**
+   * Processes the content of a specified string.
+   * @param message the content of a specified string.
+   */
+  void Log(const std::string &line) {
+    g_isLog = true;
+    GTEST_LOG_(INFO) << line;
+  }
 };
 
 class LogTest5 : public Logger {
 public:
-    /**
-     * Processes the content of a specified string.
-     * @param message the content of a specified string.
-     */
-    void Log(const std::string &line)
-    {
-        g_isLog = true;
-        GTEST_LOG_(INFO) << line;
-    }
+  /**
+   * Processes the content of a specified string.
+   * @param message the content of a specified string.
+   */
+  void Log(const std::string &line) {
+    g_isLog = true;
+    GTEST_LOG_(INFO) << line;
+  }
 };
 
 /*
@@ -123,12 +114,11 @@ public:
  * @tc.desc: Check LogTest1 process Log success
  * @tc.type: FUNC
  */
-HWTEST_F(EmsLoggerSystemTest, Log001, TestSize.Level1)
-{
-    g_isLog = false;
-    LogTest1 logTest;
-    logTest.Log(LOG_TEST1);
-    EXPECT_TRUE(g_isLog);
+HWTEST_F(EmsLoggerSystemTest, Log001, TestSize.Level1) {
+  g_isLog = false;
+  LogTest1 logTest;
+  logTest.Log(LOG_TEST1);
+  EXPECT_TRUE(g_isLog);
 }
 
 /*
@@ -136,12 +126,11 @@ HWTEST_F(EmsLoggerSystemTest, Log001, TestSize.Level1)
  * @tc.desc: Check LogTest2 process Log success
  * @tc.type: FUNC
  */
-HWTEST_F(EmsLoggerSystemTest, Log002, TestSize.Level1)
-{
-    g_isLog = false;
-    LogTest2 logTest;
-    logTest.Log(LOG_TEST2);
-    EXPECT_TRUE(g_isLog);
+HWTEST_F(EmsLoggerSystemTest, Log002, TestSize.Level1) {
+  g_isLog = false;
+  LogTest2 logTest;
+  logTest.Log(LOG_TEST2);
+  EXPECT_TRUE(g_isLog);
 }
 
 /*
@@ -149,12 +138,11 @@ HWTEST_F(EmsLoggerSystemTest, Log002, TestSize.Level1)
  * @tc.desc: Check LogTest3 process Log success
  * @tc.type: FUNC
  */
-HWTEST_F(EmsLoggerSystemTest, Log003, TestSize.Level1)
-{
-    g_isLog = false;
-    LogTest3 logTest;
-    logTest.Log(LOG_TEST3);
-    EXPECT_TRUE(g_isLog);
+HWTEST_F(EmsLoggerSystemTest, Log003, TestSize.Level1) {
+  g_isLog = false;
+  LogTest3 logTest;
+  logTest.Log(LOG_TEST3);
+  EXPECT_TRUE(g_isLog);
 }
 
 /*
@@ -162,12 +150,11 @@ HWTEST_F(EmsLoggerSystemTest, Log003, TestSize.Level1)
  * @tc.desc: Check LogTest4 process Log success
  * @tc.type: FUNC
  */
-HWTEST_F(EmsLoggerSystemTest, Log004, TestSize.Level1)
-{
-    g_isLog = false;
-    LogTest4 logTest;
-    logTest.Log(LOG_TEST4);
-    EXPECT_TRUE(g_isLog);
+HWTEST_F(EmsLoggerSystemTest, Log004, TestSize.Level1) {
+  g_isLog = false;
+  LogTest4 logTest;
+  logTest.Log(LOG_TEST4);
+  EXPECT_TRUE(g_isLog);
 }
 
 /*
@@ -175,10 +162,9 @@ HWTEST_F(EmsLoggerSystemTest, Log004, TestSize.Level1)
  * @tc.desc: Check LogTest5 process Log success
  * @tc.type: FUNC
  */
-HWTEST_F(EmsLoggerSystemTest, Log005, TestSize.Level1)
-{
-    g_isLog = false;
-    LogTest5 logTest;
-    logTest.Log(LOG_TEST5);
-    EXPECT_TRUE(g_isLog);
+HWTEST_F(EmsLoggerSystemTest, Log005, TestSize.Level1) {
+  g_isLog = false;
+  LogTest5 logTest;
+  logTest.Log(LOG_TEST5);
+  EXPECT_TRUE(g_isLog);
 }

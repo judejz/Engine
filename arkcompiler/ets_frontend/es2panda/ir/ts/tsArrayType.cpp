@@ -15,37 +15,32 @@
 
 #include "tsArrayType.h"
 
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void TSArrayType::Iterate(const NodeTraverser &cb) const
-{
-    cb(elementType_);
-}
+void TSArrayType::Iterate(const NodeTraverser &cb) const { cb(elementType_); }
 
-void TSArrayType::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSArrayType"}, {"elementType", elementType_}});
+void TSArrayType::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSArrayType"}, {"elementType", elementType_}});
 }
 
 void TSArrayType::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSArrayType::Check(checker::Checker *checker) const
-{
-    elementType_->Check(checker);
-    return nullptr;
+checker::Type *TSArrayType::Check(checker::Checker *checker) const {
+  elementType_->Check(checker);
+  return nullptr;
 }
 
-checker::Type *TSArrayType::GetType(checker::Checker *checker) const
-{
-    return checker->Allocator()->New<checker::ArrayType>(elementType_->AsTypeNode()->GetType(checker));
+checker::Type *TSArrayType::GetType(checker::Checker *checker) const {
+  return checker->Allocator()->New<checker::ArrayType>(
+      elementType_->AsTypeNode()->GetType(checker));
 }
 
-void TSArrayType::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    elementType_ = std::get<ir::AstNode *>(cb(elementType_))->AsExpression();
+void TSArrayType::UpdateSelf(const NodeUpdater &cb,
+                             [[maybe_unused]] binder::Binder *binder) {
+  elementType_ = std::get<ir::AstNode *>(cb(elementType_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

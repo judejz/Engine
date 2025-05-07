@@ -16,11 +16,10 @@
 #ifndef FRAMEWORKS_FENCE_TEST_UNITTEST_FD_TEST_H
 #define FRAMEWORKS_FENCE_TEST_UNITTEST_FD_TEST_H
 
-#include <iostream>
-
 #include <gtest/gtest.h>
-
+#include <iostream>
 #include <surface.h>
+
 #include "fence.h"
 #include "iconsumer_surface.h"
 

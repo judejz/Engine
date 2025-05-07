@@ -16,170 +16,171 @@
 #ifndef HISTREAMER_FOUNDATION_BLOCKING_QUEUE_H
 #define HISTREAMER_FOUNDATION_BLOCKING_QUEUE_H
 
+#include "common/log.h"
+#include "osal/task/autolock.h"
+#include "osal/task/condition_variable.h"
+#include "osal/task/mutex.h"
 #include <atomic>
 #include <queue>
 #include <string>
 #include <utility>
-#include "common/log.h"
-#include "osal/task/condition_variable.h"
-#include "osal/task/mutex.h"
-#include "osal/task/autolock.h"
 
 namespace OHOS {
 namespace Media {
-template <typename T>
-class BlockingQueue {
+template <typename T> class BlockingQueue {
 public:
-    explicit BlockingQueue(std::string name, size_t capacity = 10) // 10 means default queue size
-        : name_(std::move(name)), capacity_(capacity), isActive(true)
-    {
+  explicit BlockingQueue(std::string name,
+                         size_t capacity = 10) // 10 means default queue size
+      : name_(std::move(name)), capacity_(capacity), isActive(true) {}
+  ~BlockingQueue() = default;
+  size_t Size() {
+    AutoLock lock(mutex_);
+    return que_.size();
+  }
+  size_t __attribute__((no_sanitize("cfi"))) Capacity() {
+    AutoLock lock(mutex_);
+    return capacity_;
+  }
+  bool Empty() {
+    AutoLock lock(mutex_);
+    return que_.empty();
+  }
+  bool Push(const T &value) {
+    AutoLock lock(mutex_);
+    if (!isActive) {
+      MEDIA_LOG_DD("blocking queue " PUBLIC_LOG_S " is inactive for Push.",
+                   name_.c_str());
+      return false;
     }
-    ~BlockingQueue() = default;
-    size_t Size()
-    {
-        AutoLock lock(mutex_);
-        return que_.size();
+    if (que_.size() >= capacity_) {
+      MEDIA_LOG_DD("blocking queue " PUBLIC_LOG_S " is full, waiting for pop.",
+                   name_.c_str());
+      cvFull_.Wait(lock,
+                   [this] { return !isActive || que_.size() < capacity_; });
     }
-    size_t __attribute__((no_sanitize("cfi"))) Capacity()
-    {
-        AutoLock lock(mutex_);
-        return capacity_;
+    if (!isActive) {
+      MEDIA_LOG_D("blocking queue " PUBLIC_LOG_S ": inactive: " PUBLIC_LOG_D32
+                  ", isFull: " PUBLIC_LOG "d",
+                  name_.c_str(), isActive.load(), que_.size() < capacity_);
+      return false;
     }
-    bool Empty()
-    {
-        AutoLock lock(mutex_);
-        return que_.empty();
+    que_.push(value);
+    cvEmpty_.NotifyAll();
+    MEDIA_LOG_DD("blocking queue " PUBLIC_LOG_S " Push succeed.",
+                 name_.c_str());
+    return true;
+  }
+  bool Push(const T &value, int timeoutMs) {
+    AutoLock lock(mutex_);
+    if (!isActive) {
+      MEDIA_LOG_D("blocking queue " PUBLIC_LOG_S " is inactive for Push.",
+                  name_.c_str());
+      return false;
     }
-    bool Push(const T& value)
-    {
-        AutoLock lock(mutex_);
-        if (!isActive) {
-            MEDIA_LOG_DD("blocking queue " PUBLIC_LOG_S " is inactive for Push.", name_.c_str());
-            return false;
-        }
-        if (que_.size() >= capacity_) {
-            MEDIA_LOG_DD("blocking queue " PUBLIC_LOG_S " is full, waiting for pop.", name_.c_str());
-            cvFull_.Wait(lock, [this] { return !isActive || que_.size() < capacity_; });
-        }
-        if (!isActive) {
-            MEDIA_LOG_D("blocking queue " PUBLIC_LOG_S ": inactive: " PUBLIC_LOG_D32 ", isFull: " PUBLIC_LOG
-                        "d", name_.c_str(), isActive.load(), que_.size() < capacity_);
-            return false;
-        }
-        que_.push(value);
-        cvEmpty_.NotifyAll();
-        MEDIA_LOG_DD("blocking queue " PUBLIC_LOG_S " Push succeed.", name_.c_str());
-        return true;
+    if (que_.size() >= capacity_) {
+      MEDIA_LOG_D("blocking queue is full, waiting for pop...");
+      cvFull_.WaitFor(lock, timeoutMs,
+                      [this] { return !isActive || que_.size() < capacity_; });
     }
-    bool Push(const T& value, int timeoutMs)
-    {
-        AutoLock lock(mutex_);
-        if (!isActive) {
-            MEDIA_LOG_D("blocking queue " PUBLIC_LOG_S " is inactive for Push.", name_.c_str());
-            return false;
-        }
-        if (que_.size() >= capacity_) {
-            MEDIA_LOG_D("blocking queue is full, waiting for pop...");
-            cvFull_.WaitFor(lock, timeoutMs, [this] { return !isActive || que_.size() < capacity_; });
-        }
-        if (!isActive || (que_.size() == capacity_)) {
-            MEDIA_LOG_D("blocking queue: inactive: " PUBLIC_LOG_D32 ", isFull: " PUBLIC_LOG_D32,
-                        isActive.load(), que_.size() < capacity_);
-            return false;
-        }
-        que_.push(value);
-        cvEmpty_.NotifyAll();
-        return true;
+    if (!isActive || (que_.size() == capacity_)) {
+      MEDIA_LOG_D("blocking queue: inactive: " PUBLIC_LOG_D32
+                  ", isFull: " PUBLIC_LOG_D32,
+                  isActive.load(), que_.size() < capacity_);
+      return false;
     }
-    T Pop()
-    {
-        MEDIA_LOG_DD("blocking queue " PUBLIC_LOG_S " Pop enter.", name_.c_str());
-        AutoLock lock(mutex_);
-        if (!isActive) {
-            MEDIA_LOG_D("blocking queue " PUBLIC_LOG_S " is inactive.", name_.c_str());
-            return {};
-        }
-        if (que_.empty()) {
-            MEDIA_LOG_DD("blocking queue " PUBLIC_LOG_S " is empty, waiting for push", name_.c_str());
-            cvEmpty_.Wait(lock, [this] { return !isActive || !que_.empty(); });
-        }
-        if (!isActive) {
-            return {};
-        }
-        T el = que_.front();
-        que_.pop();
-        cvFull_.NotifyOne();
-        MEDIA_LOG_DD("blocking queue " PUBLIC_LOG_S " Pop succeed.", name_.c_str());
-        return el;
+    que_.push(value);
+    cvEmpty_.NotifyAll();
+    return true;
+  }
+  T Pop() {
+    MEDIA_LOG_DD("blocking queue " PUBLIC_LOG_S " Pop enter.", name_.c_str());
+    AutoLock lock(mutex_);
+    if (!isActive) {
+      MEDIA_LOG_D("blocking queue " PUBLIC_LOG_S " is inactive.",
+                  name_.c_str());
+      return {};
     }
-    T Pop(int timeoutMs)
-    {
-        AutoLock lock(mutex_);
-        if (!isActive) {
-            MEDIA_LOG_D("blocking queue " PUBLIC_LOG_S " is inactive.", name_.c_str());
-            return {};
-        }
-        if (que_.empty()) {
-            cvEmpty_.WaitFor(lock, timeoutMs, [this] { return !isActive || !que_.empty(); });
-        }
-        if (!isActive || que_.empty()) {
-            return {};
-        }
-        T el = que_.front();
-        que_.pop();
-        cvFull_.NotifyOne();
-        return el;
+    if (que_.empty()) {
+      MEDIA_LOG_DD("blocking queue " PUBLIC_LOG_S " is empty, waiting for push",
+                   name_.c_str());
+      cvEmpty_.Wait(lock, [this] { return !isActive || !que_.empty(); });
     }
-    void Clear()
-    {
-        AutoLock lock(mutex_);
+    if (!isActive) {
+      return {};
+    }
+    T el = que_.front();
+    que_.pop();
+    cvFull_.NotifyOne();
+    MEDIA_LOG_DD("blocking queue " PUBLIC_LOG_S " Pop succeed.", name_.c_str());
+    return el;
+  }
+  T Pop(int timeoutMs) {
+    AutoLock lock(mutex_);
+    if (!isActive) {
+      MEDIA_LOG_D("blocking queue " PUBLIC_LOG_S " is inactive.",
+                  name_.c_str());
+      return {};
+    }
+    if (que_.empty()) {
+      cvEmpty_.WaitFor(lock, timeoutMs,
+                       [this] { return !isActive || !que_.empty(); });
+    }
+    if (!isActive || que_.empty()) {
+      return {};
+    }
+    T el = que_.front();
+    que_.pop();
+    cvFull_.NotifyOne();
+    return el;
+  }
+  void Clear() {
+    AutoLock lock(mutex_);
+    ClearUnprotected();
+  }
+  void SetActive(bool active, bool cleanData = true) {
+    AutoLock lock(mutex_);
+    MEDIA_LOG_D("SetActive for " PUBLIC_LOG_S ": " PUBLIC_LOG_D32 ".",
+                name_.c_str(), active);
+    isActive = active;
+    if (!active) {
+      if (cleanData) {
         ClearUnprotected();
+      }
+      cvEmpty_.NotifyOne();
     }
-    void SetActive(bool active, bool cleanData = true)
-    {
-        AutoLock lock(mutex_);
-        MEDIA_LOG_D("SetActive for " PUBLIC_LOG_S ": " PUBLIC_LOG_D32 ".", name_.c_str(), active);
-        isActive = active;
-        if (!active) {
-            if (cleanData) {
-                ClearUnprotected();
-            }
-            cvEmpty_.NotifyOne();
-        }
-    }
+  }
 
-    void ResetCapacity(size_t capacity)
+  void ResetCapacity(size_t capacity) {
     {
-        {
-            AutoLock lock(mutex_);
-            capacity_ = capacity;
-        }
-        cvEmpty_.NotifyAll();
-        MEDIA_LOG_D("ResetCapacity: capacity_ is " PUBLIC_LOG_ZU, capacity_);
+      AutoLock lock(mutex_);
+      capacity_ = capacity;
     }
-    
+    cvEmpty_.NotifyAll();
+    MEDIA_LOG_D("ResetCapacity: capacity_ is " PUBLIC_LOG_ZU, capacity_);
+  }
+
 private:
-    static constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "BlockingQueue" };
-    void ClearUnprotected()
-    {
-        if (que_.empty()) {
-            return;
-        }
-        bool needNotify = que_.size() == capacity_;
-        std::queue<T>().swap(que_);
-        if (needNotify) {
-            cvFull_.NotifyOne();
-        }
+  static constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {
+      LOG_CORE, LOG_DOMAIN_FOUNDATION, "BlockingQueue"};
+  void ClearUnprotected() {
+    if (que_.empty()) {
+      return;
     }
+    bool needNotify = que_.size() == capacity_;
+    std::queue<T>().swap(que_);
+    if (needNotify) {
+      cvFull_.NotifyOne();
+    }
+  }
 
-    Mutex mutex_;
-    ConditionVariable cvFull_;
-    ConditionVariable cvEmpty_;
+  Mutex mutex_;
+  ConditionVariable cvFull_;
+  ConditionVariable cvEmpty_;
 
-    std::string name_;
-    std::queue<T> que_;
-    size_t capacity_;
-    std::atomic<bool> isActive;
+  std::string name_;
+  std::queue<T> que_;
+  size_t capacity_;
+  std::atomic<bool> isActive;
 };
 } // namespace Media
 } // namespace OHOS

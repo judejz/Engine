@@ -34,11 +34,11 @@ public:
 };
 
 /**
-* @tc.name: verifier_checksum_001
-* @tc.desc: Verify the abc file checksum value function.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: verifier_checksum_001
+ * @tc.desc: Verify the abc file checksum value function.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(VerifierTest, verifier_checksum_001, TestSize.Level1)
 {
     const std::string file_name = GRAPH_TEST_ABC_DIR "test_checksum.abc";
@@ -47,11 +47,11 @@ HWTEST_F(VerifierTest, verifier_checksum_001, TestSize.Level1)
 }
 
 /**
-* @tc.name: verifier_checksum_002
-* @tc.desc: Verify the modified abc file checksum value function.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: verifier_checksum_002
+ * @tc.desc: Verify the modified abc file checksum value function.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(VerifierTest, verifier_checksum_002, TestSize.Level1)
 {
     const std::string base_file_name = GRAPH_TEST_ABC_DIR "test_checksum.abc";
@@ -83,11 +83,11 @@ HWTEST_F(VerifierTest, verifier_checksum_002, TestSize.Level1)
 }
 
 /**
-* @tc.name: verifier_checksum_003
-* @tc.desc: Verify the modified abc file content function.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: verifier_checksum_003
+ * @tc.desc: Verify the modified abc file content function.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(VerifierTest, verifier_checksum_003, TestSize.Level1)
 {
     const std::string base_file_name = GRAPH_TEST_ABC_DIR "test_checksum.abc";
@@ -116,4 +116,4 @@ HWTEST_F(VerifierTest, verifier_checksum_003, TestSize.Level1)
     }
 }
 
-}; // namespace panda::verifier
+};  // namespace panda::verifier

@@ -25,130 +25,104 @@ namespace OHOS {
 namespace HiviewDFX {
 Socket::Socket(int socketType) : socketType(socketType) {}
 
-void Socket::SetType(uint32_t socketOption)
-{
-    socketType = socketOption;
+void Socket::SetType(uint32_t socketOption) { socketType = socketOption; }
+
+void Socket::SetCredential(struct ucred &cred) { socketCred = cred; }
+
+uid_t Socket::GetUid() { return socketCred.uid; }
+
+pid_t Socket::GetPid() { return socketCred.pid; }
+
+int Socket::GenerateFD() {
+  int tmpFd = TEMP_FAILURE_RETRY(socket(AF_UNIX, socketType, 0));
+  int res = tmpFd;
+  if (tmpFd == 0) {
+    res = TEMP_FAILURE_RETRY(socket(AF_UNIX, socketType, 0));
+    close(tmpFd);
+  }
+  return res;
 }
 
-void Socket::SetCredential(struct ucred& cred)
-{
-    socketCred = cred;
-}
-
-uid_t Socket::GetUid()
-{
-    return socketCred.uid;
-}
-
-pid_t Socket::GetPid()
-{
-    return socketCred.pid;
-}
-
-int Socket::GenerateFD()
-{
-    int tmpFd = TEMP_FAILURE_RETRY(socket(AF_UNIX, socketType, 0));
-    int res = tmpFd;
-    if (tmpFd == 0) {
-        res = TEMP_FAILURE_RETRY(socket(AF_UNIX, socketType, 0));
-        close(tmpFd);
-    }
-    return res;
-}
-
-int Socket::Create()
-{
-    if (socketHandler != 0) {
-        return socketHandler;
-    }
-
-    int fd = TEMP_FAILURE_RETRY(socket(AF_UNIX, socketType, 0));
-    if (fd < 0) {
-#ifdef DEBUG
-        std::cout << "Create socket failed: " <<  fd << std::endl;
-#endif
-        return fd;
-    }
-
-    socketHandler = fd;
+int Socket::Create() {
+  if (socketHandler != 0) {
     return socketHandler;
+  }
+
+  int fd = TEMP_FAILURE_RETRY(socket(AF_UNIX, socketType, 0));
+  if (fd < 0) {
+#ifdef DEBUG
+    std::cout << "Create socket failed: " << fd << std::endl;
+#endif
+    return fd;
+  }
+
+  socketHandler = fd;
+  return socketHandler;
 }
 
-int Socket::Poll()
-{
+int Socket::Poll() { return -1; }
+
+int Socket::Write(const char *data, unsigned int len) {
+  if (data == nullptr) {
     return -1;
+  }
+
+  return TEMP_FAILURE_RETRY(write(socketHandler, data, len));
 }
 
-int Socket::Write(const char *data, unsigned int len)
-{
-    if (data == nullptr) {
-        return -1;
+int Socket::WriteAll(const char *data, unsigned int len) {
+  const char *ptr = data;
+  int sizeLeft = static_cast<int>(len);
+  int midRes = 0;
+
+  if (data == nullptr) {
+    return -1;
+  }
+
+  while (sizeLeft > 0) {
+    midRes = Write(ptr, sizeLeft);
+    if (midRes < 0) {
+      break;
     }
+    sizeLeft -= midRes;
+    ptr += midRes;
+  }
 
-    return TEMP_FAILURE_RETRY(write(socketHandler, data, len));
+  return (midRes < 0) ? midRes : static_cast<int>(len);
 }
 
-int Socket::WriteAll(const char *data, unsigned int len)
-{
-    const char *ptr = data;
-    int sizeLeft = static_cast<int>(len);
-    int midRes = 0;
-
-    if (data == nullptr) {
-        return -1;
-    }
-
-    while (sizeLeft > 0) {
-        midRes = Write(ptr, sizeLeft);
-        if (midRes < 0) {
-            break;
-        }
-        sizeLeft -= midRes;
-        ptr += midRes;
-    }
-
-    return (midRes < 0) ? midRes : static_cast<int>(len);
+int Socket::WriteV(const iovec *vec, unsigned int len) {
+  return TEMP_FAILURE_RETRY(writev(socketHandler, vec, len));
 }
 
-
-int Socket::WriteV(const iovec *vec, unsigned int len)
-{
-    return TEMP_FAILURE_RETRY(writev(socketHandler, vec, len));
+int Socket::Read(char *buffer, unsigned int len) {
+  return TEMP_FAILURE_RETRY(read(socketHandler, buffer, len));
 }
 
-int Socket::Read(char *buffer, unsigned int len)
-{
-    return TEMP_FAILURE_RETRY(read(socketHandler, buffer, len));
+int Socket::Recv(void *buffer, unsigned int bufferLen, int flags) {
+  return TEMP_FAILURE_RETRY(recv(socketHandler, buffer, bufferLen, flags));
 }
 
-int Socket::Recv(void *buffer, unsigned int bufferLen, int flags)
-{
-    return TEMP_FAILURE_RETRY(recv(socketHandler, buffer, bufferLen, flags));
-}
-
-bool Socket::SetHandler(int handler)
-{
-    if (socketHandler > 0) {
-        return false;
-    }
-    socketHandler = handler;
-    return true;
-}
-
-bool Socket::CloseHandler()
-{
-    if (socketHandler > 0) {
-        close(socketHandler);
-        socketHandler = -1;
-        return true;
-    }
+bool Socket::SetHandler(int handler) {
+  if (socketHandler > 0) {
     return false;
+  }
+  socketHandler = handler;
+  return true;
 }
 
-Socket::~Socket()
-{
+bool Socket::CloseHandler() {
+  if (socketHandler > 0) {
     close(socketHandler);
     socketHandler = -1;
+    return true;
+  }
+  return false;
+}
+
+Socket::~Socket() {
+  close(socketHandler);
+  socketHandler = -1;
 }
 } // namespace HiviewDFX
 } // namespace OHOS

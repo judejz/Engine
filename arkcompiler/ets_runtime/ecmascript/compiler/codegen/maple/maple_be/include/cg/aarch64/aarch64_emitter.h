@@ -23,40 +23,43 @@ using namespace maple;
 
 class AArch64AsmEmitter : public AsmEmitter {
 public:
-    AArch64AsmEmitter(CG &cg, const std::string &asmFileName) : AsmEmitter(cg, asmFileName) {}
-    ~AArch64AsmEmitter() = default;
+  AArch64AsmEmitter(CG &cg, const std::string &asmFileName)
+      : AsmEmitter(cg, asmFileName) {}
+  ~AArch64AsmEmitter() = default;
 
-    void EmitFastLSDA(FuncEmitInfo &funcEmitInfo) override;
-    void EmitBBHeaderLabel(FuncEmitInfo &funcEmitInfo, const std::string &name, LabelIdx labIdx) override;
-    void RecordRegInfo(FuncEmitInfo &funcEmitInfo) const;
-    void Run(FuncEmitInfo &funcEmitInfo) override;
+  void EmitFastLSDA(FuncEmitInfo &funcEmitInfo) override;
+  void EmitBBHeaderLabel(FuncEmitInfo &funcEmitInfo, const std::string &name,
+                         LabelIdx labIdx) override;
+  void RecordRegInfo(FuncEmitInfo &funcEmitInfo) const;
+  void Run(FuncEmitInfo &funcEmitInfo) override;
 
 private:
-    /* cfi & dbg need target info ? */
-    void EmitAArch64CfiInsn(Emitter &emitter, const Insn &insn) const;
-    void EmitAArch64DbgInsn(Emitter &emitter, const Insn &insn) const;
+  /* cfi & dbg need target info ? */
+  void EmitAArch64CfiInsn(Emitter &emitter, const Insn &insn) const;
+  void EmitAArch64DbgInsn(Emitter &emitter, const Insn &insn) const;
 
-    void EmitAArch64Insn(Emitter &emitter, Insn &insn) const;
-    void EmitAdrpLdr(Emitter &emitter, const Insn &insn) const;
-    void EmitCounter(Emitter &emitter, const Insn &insn) const;
-    void EmitInlineAsm(Emitter &emitter, const Insn &insn) const;
-    void EmitClinitTail(Emitter &emitter, const Insn &insn) const;
-    void EmitLazyLoad(Emitter &emitter, const Insn &insn) const;
-    void EmitAdrpLabel(Emitter &emitter, const Insn &insn) const;
-    void EmitLazyLoadStatic(Emitter &emitter, const Insn &insn) const;
-    void EmitArrayClassCacheLoad(Emitter &emitter, const Insn &insn) const;
-    void EmitGetAndAddInt(Emitter &emitter, const Insn &insn) const;
-    void EmitGetAndSetInt(Emitter &emitter, const Insn &insn) const;
-    void EmitCompareAndSwapInt(Emitter &emitter, const Insn &insn) const;
-    void EmitStringIndexOf(Emitter &emitter, const Insn &insn) const;
-    void EmitLazyBindingRoutine(Emitter &emitter, const Insn &insn) const;
-    void EmitCheckThrowPendingException(Emitter &emitter, Insn &insn) const;
-    void EmitCTlsDescRel(Emitter &emitter, const Insn &insn) const;
-    void EmitCTlsDescCall(Emitter &emitter, const Insn &insn) const;
-    void EmitSyncLockTestSet(Emitter &emitter, const Insn &insn) const;
+  void EmitAArch64Insn(Emitter &emitter, Insn &insn) const;
+  void EmitAdrpLdr(Emitter &emitter, const Insn &insn) const;
+  void EmitCounter(Emitter &emitter, const Insn &insn) const;
+  void EmitInlineAsm(Emitter &emitter, const Insn &insn) const;
+  void EmitClinitTail(Emitter &emitter, const Insn &insn) const;
+  void EmitLazyLoad(Emitter &emitter, const Insn &insn) const;
+  void EmitAdrpLabel(Emitter &emitter, const Insn &insn) const;
+  void EmitLazyLoadStatic(Emitter &emitter, const Insn &insn) const;
+  void EmitArrayClassCacheLoad(Emitter &emitter, const Insn &insn) const;
+  void EmitGetAndAddInt(Emitter &emitter, const Insn &insn) const;
+  void EmitGetAndSetInt(Emitter &emitter, const Insn &insn) const;
+  void EmitCompareAndSwapInt(Emitter &emitter, const Insn &insn) const;
+  void EmitStringIndexOf(Emitter &emitter, const Insn &insn) const;
+  void EmitLazyBindingRoutine(Emitter &emitter, const Insn &insn) const;
+  void EmitCheckThrowPendingException(Emitter &emitter, Insn &insn) const;
+  void EmitCTlsDescRel(Emitter &emitter, const Insn &insn) const;
+  void EmitCTlsDescCall(Emitter &emitter, const Insn &insn) const;
+  void EmitSyncLockTestSet(Emitter &emitter, const Insn &insn) const;
 
-    void PrepareVectorOperand(RegOperand *regOpnd, uint32 &compositeOpnds, Insn &insn) const;
-    bool CheckInsnRefField(const Insn &insn, size_t opndIndex) const;
+  void PrepareVectorOperand(RegOperand *regOpnd, uint32 &compositeOpnds,
+                            Insn &insn) const;
+  bool CheckInsnRefField(const Insn &insn, size_t opndIndex) const;
 };
 } /* namespace maplebe */
 

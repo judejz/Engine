@@ -25,15 +25,15 @@ namespace OHOS {
 namespace MMI {
 class CircleStreamBuffer : public StreamBuffer {
 public:
-    CircleStreamBuffer() = default;
-    virtual ~CircleStreamBuffer() = default;
-    DISALLOW_MOVE(CircleStreamBuffer);
+  CircleStreamBuffer() = default;
+  virtual ~CircleStreamBuffer() = default;
+  DISALLOW_MOVE(CircleStreamBuffer);
 
-    bool CheckWrite(size_t size);
-    virtual bool Write(const char *buf, size_t size) override;
+  bool CheckWrite(size_t size);
+  virtual bool Write(const char *buf, size_t size) override;
 
 protected:
-    void CopyDataToBegin();
+  void CopyDataToBegin();
 };
 } // namespace MMI
 } // namespace OHOS

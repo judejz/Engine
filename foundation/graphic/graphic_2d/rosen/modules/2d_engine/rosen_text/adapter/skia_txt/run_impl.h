@@ -31,7 +31,7 @@ public:
     std::vector<uint16_t> GetGlyphs() const override;
     std::vector<Drawing::Point> GetPositions() override;
     std::vector<Drawing::Point> GetOffsets() override;
-    void Paint(Drawing::Canvas *canvas, double x, double y) override;
+    void Paint(Drawing::Canvas* canvas, double x, double y) override;
 
 private:
     std::unique_ptr<SPText::Run> run_ = nullptr;

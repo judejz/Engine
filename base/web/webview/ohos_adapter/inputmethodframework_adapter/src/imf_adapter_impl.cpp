@@ -393,8 +393,8 @@ bool IMFAdapterImpl::SendPrivateCommand(const std::string& commandKey, const std
     return false;
 }
 
-bool IMFAdapterImpl::ParseFillContentJsonValue(const std::string& commandValue,
-    std::unordered_map<std::string, std::variant<std::string, bool, int32_t>>& map)
+bool IMFAdapterImpl::ParseFillContentJsonValue(
+    const std::string& commandValue, std::unordered_map<std::string, std::variant<std::string, bool, int32_t>>& map)
 {
     cJSON* sourceJson = cJSON_Parse(commandValue.c_str());
     if (sourceJson == nullptr || cJSON_IsNull(sourceJson)) {

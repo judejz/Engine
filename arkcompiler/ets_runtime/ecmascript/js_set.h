@@ -22,26 +22,28 @@
 namespace panda::ecmascript {
 class JSSet : public JSObject {
 public:
-    CAST_CHECK(JSSet, IsJSSet);
+  CAST_CHECK(JSSet, IsJSSet);
 
-    static bool Delete(const JSThread *thread, const JSHandle<JSSet> &set, const JSHandle<JSTaggedValue> &value);
+  static bool Delete(const JSThread *thread, const JSHandle<JSSet> &set,
+                     const JSHandle<JSTaggedValue> &value);
 
-    static void Add(JSThread *thread, const JSHandle<JSSet> &set, const JSHandle<JSTaggedValue> &value);
+  static void Add(JSThread *thread, const JSHandle<JSSet> &set,
+                  const JSHandle<JSTaggedValue> &value);
 
-    static void Clear(const JSThread *thread, const JSHandle<JSSet> &set);
+  static void Clear(const JSThread *thread, const JSHandle<JSSet> &set);
 
-    bool Has(const JSThread *thread, JSTaggedValue value) const;
+  bool Has(const JSThread *thread, JSTaggedValue value) const;
 
-    uint32_t GetSize() const;
+  uint32_t GetSize() const;
 
-    JSTaggedValue GetValue(int entry) const;
+  JSTaggedValue GetValue(int entry) const;
 
-    static constexpr size_t LINKED_SET_OFFSET = JSObject::SIZE;
-    ACCESSORS(LinkedSet, LINKED_SET_OFFSET, SIZE)
+  static constexpr size_t LINKED_SET_OFFSET = JSObject::SIZE;
+  ACCESSORS(LinkedSet, LINKED_SET_OFFSET, SIZE)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LINKED_SET_OFFSET, SIZE)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LINKED_SET_OFFSET, SIZE)
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JSSET_H
+#endif // ECMASCRIPT_JSSET_H

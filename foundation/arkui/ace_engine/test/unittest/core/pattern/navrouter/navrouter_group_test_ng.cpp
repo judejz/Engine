@@ -23,6 +23,9 @@
 #define protected public
 
 #include "test/mock/base/mock_pixel_map.h"
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "core/components_ng/pattern/button/button_pattern.h"
 #include "core/components_ng/pattern/navigation/navigation_content_pattern.h"
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
@@ -31,8 +34,6 @@
 #include "core/components_ng/pattern/navrouter/navrouter_model.h"
 #include "core/components_ng/pattern/navrouter/navrouter_model_ng.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "test/mock/core/common/mock_theme_manager.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -864,8 +865,8 @@ HWTEST_F(NavrouterGroupTestNg, UpdateTitlebarVisibility004, TestSize.Level1)
     opts.edges = SAFE_AREA_EDGE_TOP;
     hostNode->GetLayoutProperty()->safeAreaExpandOpts_ = std::make_unique<SafeAreaExpandOpts>(opts);
     // Make navDestinationContentNode return true
-    auto navigationContentNode = FrameNode::GetOrCreateFrameNode(V2::NAVIGATION_CONTENT_ETS_TAG, 12,
-        []() { return AceType::MakeRefPtr<NavigationContentPattern>(); });
+    auto navigationContentNode = FrameNode::GetOrCreateFrameNode(
+        V2::NAVIGATION_CONTENT_ETS_TAG, 12, []() { return AceType::MakeRefPtr<NavigationContentPattern>(); });
     hostNode->SetContentNode(navigationContentNode);
 
     EXPECT_NE(hostNode->GetLayoutProperty<NavDestinationLayoutProperty>(), nullptr);
@@ -1106,8 +1107,7 @@ HWTEST_F(NavrouterGroupTestNg, GetBackButtonState006, TestSize.Level1)
     navDestinationPattern->name_ = "Page01";
     navDestinationPattern->customNode_ = navDestinationNode;
     auto routeInfo = AceType::MakeRefPtr<RouteInfo>();
-    navigationStack->Add(
-        "Page01", navDestinationNode, NavRouteMode::PUSH, routeInfo);
+    navigationStack->Add("Page01", navDestinationNode, NavRouteMode::PUSH, routeInfo);
     navigationNode->GetPattern<NavigationPattern>()->SetNavigationStack(std::move(navigationStack));
     // Make GetNavigationMode return not SPLIT
     navigationNode->GetPattern<NavigationPattern>()->navigationMode_ = NavigationMode::AUTO;
@@ -1181,8 +1181,7 @@ HWTEST_F(NavrouterGroupTestNg, GetBackButtonState007, TestSize.Level1)
     navDestinationPattern->name_ = "Page01";
     navDestinationPattern->customNode_ = navDestinationNode;
     auto routeInfo = AceType::MakeRefPtr<RouteInfo>();
-    navigationStack->Add(
-        "Page01", navDestinationNode, NavRouteMode::PUSH, routeInfo);
+    navigationStack->Add("Page01", navDestinationNode, NavRouteMode::PUSH, routeInfo);
     navigationNode->GetPattern<NavigationPattern>()->SetNavigationStack(std::move(navigationStack));
     // Make GetNavigationMode return SPLIT
     navigationNode->GetPattern<NavigationPattern>()->navigationMode_ = NavigationMode::SPLIT;

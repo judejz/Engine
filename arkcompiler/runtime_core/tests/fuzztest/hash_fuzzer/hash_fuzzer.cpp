@@ -18,27 +18,26 @@
 #include "utils/hash.h"
 
 namespace OHOS {
-    void HashFuzzTest(const uint8_t* data, size_t size)
-    {
-        panda::GetHash32(data, size);
+void HashFuzzTest(const uint8_t *data, size_t size)
+{
+    panda::GetHash32(data, size);
 
-        std::string str(data, data + size);
-        uint8_t* string_data = reinterpret_cast<uint8_t*>(const_cast<char*>(str.c_str()));
-        panda::GetHash32String(string_data);
+    std::string str(data, data + size);
+    uint8_t *string_data = reinterpret_cast<uint8_t *>(const_cast<char *>(str.c_str()));
+    panda::GetHash32String(string_data);
 
-        panda::merge_hashes(size, size);
+    panda::merge_hashes(size, size);
 
-        uint32_t lhash_uint32_t = static_cast<uint32_t>(size);
-        uint32_t rhash_uint32_t = static_cast<uint32_t>(size);
-        panda::merge_hashes(lhash_uint32_t, rhash_uint32_t);
-    }
+    uint32_t lhash_uint32_t = static_cast<uint32_t>(size);
+    uint32_t rhash_uint32_t = static_cast<uint32_t>(size);
+    panda::merge_hashes(lhash_uint32_t, rhash_uint32_t);
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::HashFuzzTest(data, size);
     return 0;
 }
-

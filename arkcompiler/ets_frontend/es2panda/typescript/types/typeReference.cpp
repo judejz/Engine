@@ -17,44 +17,43 @@
 
 namespace panda::es2panda::checker {
 
-void TypeReference::ToString(std::stringstream &ss) const
-{
-    if (*ref_) {
-        (*ref_)->ToString(ss);
-    }
+void TypeReference::ToString(std::stringstream &ss) const {
+  if (*ref_) {
+    (*ref_)->ToString(ss);
+  }
 }
 
-void TypeReference::Identical(TypeRelation *relation, Type *other)
-{
-    if (*ref_) {
-        (*ref_)->Identical(relation, other);
-    }
+void TypeReference::Identical(TypeRelation *relation, Type *other) {
+  if (*ref_) {
+    (*ref_)->Identical(relation, other);
+  }
 }
 
-void TypeReference::AssignmentTarget(TypeRelation *relation, Type *source)
-{
-    if (*ref_) {
-        (*ref_)->AssignmentTarget(relation, source->IsTypeReference() ? source->AsTypeReference()->Ref() : source);
-    }
+void TypeReference::AssignmentTarget(TypeRelation *relation, Type *source) {
+  if (*ref_) {
+    (*ref_)->AssignmentTarget(relation, source->IsTypeReference()
+                                            ? source->AsTypeReference()->Ref()
+                                            : source);
+  }
 }
 
-TypeFacts TypeReference::GetTypeFacts() const
-{
-    if (*ref_) {
-        return (*ref_)->GetTypeFacts();
-    }
+TypeFacts TypeReference::GetTypeFacts() const {
+  if (*ref_) {
+    return (*ref_)->GetTypeFacts();
+  }
 
-    return TypeFacts::NONE;
+  return TypeFacts::NONE;
 }
 
-Type *TypeReference::Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes)
-{
-    if (*ref_) {
-        return (*ref_)->Instantiate(allocator, relation, globalTypes);
-    }
+Type *TypeReference::Instantiate(ArenaAllocator *allocator,
+                                 TypeRelation *relation,
+                                 GlobalTypesHolder *globalTypes) {
+  if (*ref_) {
+    return (*ref_)->Instantiate(allocator, relation, globalTypes);
+  }
 
-    UNREACHABLE();
-    return nullptr;
+  UNREACHABLE();
+  return nullptr;
 }
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

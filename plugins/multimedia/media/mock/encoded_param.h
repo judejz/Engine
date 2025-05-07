@@ -22,9 +22,9 @@
 #include <string>
 #include <vector>
 
+#include "raw_data.h"
 #include "raw_data_base_def.h"
 #include "raw_data_encoder.h"
-#include "raw_data.h"
 
 namespace OHOS {
 namespace HiviewDFX {
@@ -53,10 +53,10 @@ protected:
 
 template<typename T,
     std::enable_if_t<std::is_same_v<std::decay_t<T>, uint8_t> || std::is_same_v<std::decay_t<T>, uint16_t> ||
-    std::is_same_v<std::decay_t<T>, uint32_t> || std::is_same_v<std::decay_t<T>, uint64_t>>* = nullptr>
+                     std::is_same_v<std::decay_t<T>, uint32_t> || std::is_same_v<std::decay_t<T>, uint64_t>>* = nullptr>
 class UnsignedVarintEncodedParam : public EncodedParam {
 public:
-    UnsignedVarintEncodedParam(const std::string& key, T val): EncodedParam(key)
+    UnsignedVarintEncodedParam(const std::string& key, T val) : EncodedParam(key)
     {
         val_ = val;
     }
@@ -83,10 +83,10 @@ private:
 
 template<typename T,
     std::enable_if_t<std::is_same_v<std::decay_t<T>, uint8_t> || std::is_same_v<std::decay_t<T>, uint16_t> ||
-    std::is_same_v<std::decay_t<T>, uint32_t> || std::is_same_v<std::decay_t<T>, uint64_t>>* = nullptr>
+                     std::is_same_v<std::decay_t<T>, uint32_t> || std::is_same_v<std::decay_t<T>, uint64_t>>* = nullptr>
 class UnsignedVarintEncodedArrayParam : public EncodedParam {
 public:
-    UnsignedVarintEncodedArrayParam(const std::string& key, const std::vector<T>& vals): EncodedParam(key)
+    UnsignedVarintEncodedArrayParam(const std::string& key, const std::vector<T>& vals) : EncodedParam(key)
     {
         unsigned int index = 0;
         for (auto item = vals.begin(); item != vals.end(); item++) {
@@ -124,11 +124,11 @@ private:
 
 template<typename T,
     std::enable_if_t<std::is_same_v<std::decay_t<T>, bool> || std::is_same_v<std::decay_t<T>, int8_t> ||
-    std::is_same_v<std::decay_t<T>, int16_t> || std::is_same_v<std::decay_t<T>, int32_t> ||
-    std::is_same_v<std::decay_t<T>, int64_t>>* = nullptr>
+                     std::is_same_v<std::decay_t<T>, int16_t> || std::is_same_v<std::decay_t<T>, int32_t> ||
+                     std::is_same_v<std::decay_t<T>, int64_t>>* = nullptr>
 class SignedVarintEncodedParam : public EncodedParam {
 public:
-    SignedVarintEncodedParam(const std::string& key, T val): EncodedParam(key)
+    SignedVarintEncodedParam(const std::string& key, T val) : EncodedParam(key)
     {
         val_ = val;
     }
@@ -155,11 +155,11 @@ private:
 
 template<typename T,
     std::enable_if_t<std::is_same_v<std::decay_t<T>, bool> || std::is_same_v<std::decay_t<T>, int8_t> ||
-    std::is_same_v<std::decay_t<T>, int16_t> || std::is_same_v<std::decay_t<T>, int32_t> ||
-    std::is_same_v<std::decay_t<T>, int64_t>>* = nullptr>
+                     std::is_same_v<std::decay_t<T>, int16_t> || std::is_same_v<std::decay_t<T>, int32_t> ||
+                     std::is_same_v<std::decay_t<T>, int64_t>>* = nullptr>
 class SignedVarintEncodedArrayParam : public EncodedParam {
 public:
-    SignedVarintEncodedArrayParam(const std::string& key, const std::vector<T>& vals): EncodedParam(key)
+    SignedVarintEncodedArrayParam(const std::string& key, const std::vector<T>& vals) : EncodedParam(key)
     {
         unsigned int index = 0;
         for (auto item = vals.begin(); item != vals.end(); item++) {
@@ -199,7 +199,7 @@ template<typename T,
     std::enable_if_t<std::is_same_v<std::decay_t<T>, float> || std::is_same_v<std::decay_t<T>, double>>* = nullptr>
 class FloatingNumberEncodedParam : public EncodedParam {
 public:
-    FloatingNumberEncodedParam(const std::string& key, T val): EncodedParam(key)
+    FloatingNumberEncodedParam(const std::string& key, T val) : EncodedParam(key)
     {
         val_ = val;
     }
@@ -235,7 +235,7 @@ template<typename T,
     std::enable_if_t<std::is_same_v<std::decay_t<T>, float> || std::is_same_v<std::decay_t<T>, double>>* = nullptr>
 class FloatingNumberEncodedArrayParam : public EncodedParam {
 public:
-    FloatingNumberEncodedArrayParam(const std::string& key, const std::vector<T>& vals): EncodedParam(key)
+    FloatingNumberEncodedArrayParam(const std::string& key, const std::vector<T>& vals) : EncodedParam(key)
     {
         unsigned int index = 0;
         for (auto item = vals.begin(); item != vals.end(); item++) {
@@ -280,7 +280,7 @@ private:
 
 class StringEncodedParam : public EncodedParam {
 public:
-    StringEncodedParam(const std::string& key, const std::string& val): EncodedParam(key)
+    StringEncodedParam(const std::string& key, const std::string& val) : EncodedParam(key)
     {
         val_ = val;
     }
@@ -307,7 +307,7 @@ private:
 
 class StringEncodedArrayParam : public EncodedParam {
 public:
-    StringEncodedArrayParam(const std::string& key, const std::vector<std::string>& vals): EncodedParam(key)
+    StringEncodedArrayParam(const std::string& key, const std::vector<std::string>& vals) : EncodedParam(key)
     {
         unsigned int index = 0;
         for (auto item = vals.begin(); item != vals.end(); item++) {

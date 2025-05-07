@@ -18,13 +18,14 @@
 #include "ability.h"
 #include "ability_context_impl.h"
 #include "ability_info.h"
-#include "base/log/ace_trace.h"
 #include "bundle_container.h"
 #include "cj_ability_stage.h"
 #include "context.h"
 #include "hilog.h"
 #include "js_ability_stage.h"
 #include "runtime.h"
+
+#include "base/log/ace_trace.h"
 
 using namespace OHOS::AppExecFwk;
 namespace OHOS {

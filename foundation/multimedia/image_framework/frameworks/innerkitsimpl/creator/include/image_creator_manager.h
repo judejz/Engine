@@ -16,34 +16,34 @@
 #ifndef IMAGE_CREATOR_MANAGER_H
 #define IMAGE_CREATOR_MANAGER_H
 
-#include <surface.h>
-#include <cstdint>
-#include <string>
-#include <securec.h>
 #include "display_type.h"
 #include "image_creator.h"
 #include "image_holder_manager.h"
+#include <cstdint>
+#include <securec.h>
+#include <string>
+#include <surface.h>
 
 namespace OHOS {
 namespace Media {
 using namespace std;
 class ImageCreatorManager {
 public:
-    ~ImageCreatorManager() {};
-    ImageCreatorManager(const ImageCreatorManager&) = delete;
-    ImageCreatorManager& operator=(const ImageCreatorManager&) = delete;
-    static ImageCreatorManager& getInstance()
-    {
-        static ImageCreatorManager instance;
-        return instance;
-    }
-    string SaveImageCreator(shared_ptr<ImageCreator> imageCreator);
-    sptr<IConsumerSurface> GetSurfaceByKeyId(string keyId);
-    shared_ptr<ImageCreator> GetImageCreatorByKeyId(string keyId);
-    static void ReleaseCreatorById(string id);
+  ~ImageCreatorManager(){};
+  ImageCreatorManager(const ImageCreatorManager &) = delete;
+  ImageCreatorManager &operator=(const ImageCreatorManager &) = delete;
+  static ImageCreatorManager &getInstance() {
+    static ImageCreatorManager instance;
+    return instance;
+  }
+  string SaveImageCreator(shared_ptr<ImageCreator> imageCreator);
+  sptr<IConsumerSurface> GetSurfaceByKeyId(string keyId);
+  shared_ptr<ImageCreator> GetImageCreatorByKeyId(string keyId);
+  static void ReleaseCreatorById(string id);
+
 private:
-    ImageCreatorManager() {};
-    ImageHolderManager<ImageCreator> creatorManager_;
+  ImageCreatorManager(){};
+  ImageHolderManager<ImageCreator> creatorManager_;
 };
 } // namespace Media
 } // namespace OHOS

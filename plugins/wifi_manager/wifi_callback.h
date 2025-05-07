@@ -19,8 +19,8 @@
 #include <map>
 #include <memory>
 #include <mutex>
-#include <vector>
 #include <string>
+#include <vector>
 
 #include "inner_api/plugin_utils_napi.h"
 #include "wifi_msg.h"
@@ -38,8 +38,8 @@ public:
         return instance;
     }
     void SendCallback(const std::string& key, int code);
-    void RegisterCallback(const napi_env &env, napi_value callback, const std::string& name);
-    void UnRegisterCallback(const napi_env &env, napi_value callback, const std::string& name);
+    void RegisterCallback(const napi_env& env, napi_value callback, const std::string& name);
+    void UnRegisterCallback(const napi_env& env, napi_value callback, const std::string& name);
     bool HasWifiRegister(const std::string& name);
 
 private:

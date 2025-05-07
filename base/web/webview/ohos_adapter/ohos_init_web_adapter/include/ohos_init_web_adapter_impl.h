@@ -31,6 +31,6 @@ public:
 
     static WebRunInitedCallback* webRunInitedCallback_;
 };
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb
 
-#endif  // OHOS_INIT_WEB_ADAPTER_IMPL_H
+#endif // OHOS_INIT_WEB_ADAPTER_IMPL_H

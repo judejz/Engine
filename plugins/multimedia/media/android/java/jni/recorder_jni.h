@@ -17,8 +17,8 @@
 #define PLUGINS_MULTIMEDIA_MEDIA_JNI_RECORDER_JNI_H
 
 #include <jni.h>
-#include <memory>
 #include <map>
+#include <memory>
 
 #include "recorder.h"
 
@@ -27,11 +27,11 @@ class RecorderJni final {
 public:
     RecorderJni() = delete;
     ~RecorderJni() = delete;
-    static bool Register(void *env);
+    static bool Register(void* env);
     // Called by Java
-    static void NativeInit(JNIEnv *env, jobject jobj);
-    static void NativeOnError(JNIEnv *env, jobject jobj, jlong key, jint what, jint extra);
-    static void NativeOnInfo(JNIEnv *env, jobject jobj, jlong key, jint what, jint extra);
+    static void NativeInit(JNIEnv* env, jobject jobj);
+    static void NativeOnError(JNIEnv* env, jobject jobj, jlong key, jint what, jint extra);
+    static void NativeOnInfo(JNIEnv* env, jobject jobj, jlong key, jint what, jint extra);
 
     static void CreateMediaRecorder(long key);
     static void ReleaseMediaRecorder(long key);
@@ -59,7 +59,8 @@ public:
     static int32_t Stop(long key);
     static int32_t Reset(long key);
     static int32_t Release(long key);
-    static int32_t SetRecorderCallback(long key, const std::shared_ptr<Media::RecorderCallback> &callback);
+    static int32_t SetRecorderCallback(long key, const std::shared_ptr<Media::RecorderCallback>& callback);
+
 private:
     static std::map<long, std::shared_ptr<Media::RecorderCallback>> recorderCallbacks_;
 };

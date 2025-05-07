@@ -41,8 +41,8 @@ UIServiceMgrStub::~UIServiceMgrStub()
     requestFuncMap_.clear();
 }
 
-int32_t UIServiceMgrStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply,
-    MessageOption& option)
+int32_t UIServiceMgrStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     std::u16string descriptor = UIServiceMgrStub::GetDescriptor();
     std::u16string remoteDescriptor = data.ReadInterfaceToken();
@@ -156,4 +156,4 @@ int32_t UIServiceMgrStub::ReturnRequestInner(MessageParcel& data, MessageParcel&
     reply.WriteInt32(result);
     return NO_ERROR;
 }
-}
+} // namespace OHOS::Ace

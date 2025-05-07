@@ -21,67 +21,67 @@
 namespace panda::es2panda::parser {
 
 enum class LexicalScopeType : uint8_t {
-    BLOCK,
-    STRICT_BLOCK,
-    CATCH,
-    FUNCTION_PARAM,
-    TS_TYPE_LITERAL,
+  BLOCK,
+  STRICT_BLOCK,
+  CATCH,
+  FUNCTION_PARAM,
+  TS_TYPE_LITERAL,
 };
 
 DEFINE_BITOPS(LexicalScopeType)
 
 enum class VariableParsingFlags : uint32_t {
-    NO_OPTS = 0,
-    NO_SKIP_VAR_KIND = (1 << 0),
-    ACCEPT_CONST_NO_INIT = (1 << 1),
-    DISALLOW_INIT = (1 << 2),
-    VAR = (1 << 3),
-    LET = (1 << 4),
-    CONST = (1 << 5),
-    STOP_AT_IN = (1 << 6),
-    EXPORTED = (1 << 7),
-    IN_FOR = (1 << 8),
-    EXPORTED_IN_TSMODULE = (1 << 9),
+  NO_OPTS = 0,
+  NO_SKIP_VAR_KIND = (1 << 0),
+  ACCEPT_CONST_NO_INIT = (1 << 1),
+  DISALLOW_INIT = (1 << 2),
+  VAR = (1 << 3),
+  LET = (1 << 4),
+  CONST = (1 << 5),
+  STOP_AT_IN = (1 << 6),
+  EXPORTED = (1 << 7),
+  IN_FOR = (1 << 8),
+  EXPORTED_IN_TSMODULE = (1 << 9),
 };
 
 DEFINE_BITOPS(VariableParsingFlags)
 
 enum class ExpressionParseFlags : uint32_t {
-    NO_OPTS = 0,
-    ACCEPT_COMMA = 1 << 0,
-    ACCEPT_REST = 1 << 1,
-    EXP_DISALLOW_AS = 1 << 2,
-    DISALLOW_ASSIGNMENT = 1 << 3,
-    DISALLOW_YIELD = 1 << 4,
-    STOP_AT_IN = 1 << 5,
-    ALLOW_TS_PARAM_TOKEN = 1 << 6,
-    MUST_BE_PATTERN = 1 << 7,
-    POTENTIALLY_IN_PATTERN = 1 << 8,
-    OBJECT_PATTERN = 1 << 9,
-    IN_REST = 1 << 10,
+  NO_OPTS = 0,
+  ACCEPT_COMMA = 1 << 0,
+  ACCEPT_REST = 1 << 1,
+  EXP_DISALLOW_AS = 1 << 2,
+  DISALLOW_ASSIGNMENT = 1 << 3,
+  DISALLOW_YIELD = 1 << 4,
+  STOP_AT_IN = 1 << 5,
+  ALLOW_TS_PARAM_TOKEN = 1 << 6,
+  MUST_BE_PATTERN = 1 << 7,
+  POTENTIALLY_IN_PATTERN = 1 << 8,
+  OBJECT_PATTERN = 1 << 9,
+  IN_REST = 1 << 10,
 };
 
 DEFINE_BITOPS(ExpressionParseFlags)
 
 enum class StatementParsingFlags : uint8_t {
-    NONE = 0,
-    ALLOW_LEXICAL = 1 << 0,
-    GLOBAL = 1 << 1,
-    IF_ELSE = 1 << 2,
-    LABELLED = 1 << 3,
+  NONE = 0,
+  ALLOW_LEXICAL = 1 << 0,
+  GLOBAL = 1 << 1,
+  IF_ELSE = 1 << 2,
+  LABELLED = 1 << 3,
 
-    STMT_LEXICAL_SCOPE_NEEDED = IF_ELSE | LABELLED,
-    STMT_GLOBAL_LEXICAL = GLOBAL | ALLOW_LEXICAL,
+  STMT_LEXICAL_SCOPE_NEEDED = IF_ELSE | LABELLED,
+  STMT_GLOBAL_LEXICAL = GLOBAL | ALLOW_LEXICAL,
 };
 
 DEFINE_BITOPS(StatementParsingFlags)
 
 enum class ForStatementKind : uint8_t {
-    UPDATE,
-    IN,
-    OF,
+  UPDATE,
+  IN,
+  OF,
 };
 
-}  // namespace panda::es2panda::parser
+} // namespace panda::es2panda::parser
 
 #endif

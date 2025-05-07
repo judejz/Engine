@@ -16,9 +16,9 @@
 #ifndef DASH_SEGMENT_TIMELINE_NODE_H
 #define DASH_SEGMENT_TIMELINE_NODE_H
 
-#include <cstdint>
 #include "i_dash_mpd_node.h"
 #include "mpd_parser_def.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace Media {
@@ -26,23 +26,25 @@ namespace Plugins {
 namespace HttpPlugin {
 class DashSegTmlineNode : public IDashMpdNode {
 public:
-    DashSegTmlineNode();
-    ~DashSegTmlineNode() override;
+  DashSegTmlineNode();
+  ~DashSegTmlineNode() override;
 
-    void ParseNode(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement) override;
-    void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
-    void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
-    void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
-    void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
-    void GetAttr(const std::string &attrName, double &dAttrVal) override;
+  void ParseNode(std::shared_ptr<XmlParser> xmlParser,
+                 std::shared_ptr<XmlElement> rootElement) override;
+  void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
+  void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
+  void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
+  void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
+  void GetAttr(const std::string &attrName, double &dAttrVal) override;
 
 private:
-    static constexpr int32_t DASH_SEG_TIMELINE_ATTR_NUM = 3;
-    static constexpr const char *segTmlineAttrs_[DASH_SEG_TIMELINE_ATTR_NUM] = {"t", "d", "r"};
-    NodeAttr segTmlineAttr_[DASH_SEG_TIMELINE_ATTR_NUM];
+  static constexpr int32_t DASH_SEG_TIMELINE_ATTR_NUM = 3;
+  static constexpr const char *segTmlineAttrs_[DASH_SEG_TIMELINE_ATTR_NUM] = {
+      "t", "d", "r"};
+  NodeAttr segTmlineAttr_[DASH_SEG_TIMELINE_ATTR_NUM];
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_SEGMENT_TIMELINE_NODE_H

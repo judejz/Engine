@@ -105,14 +105,10 @@ public:
     int32_t sysCap;
     int errorCode;
 
-    AsyncContext(napi_env e, napi_async_work w = nullptr, napi_deferred d = nullptr) : env(e),
-        work(w),
-        deferred(d),
-        executeFunc(nullptr),
-        completeFunc(nullptr),
-        result(nullptr),
-        sysCap(0),
-        errorCode(ERR_CODE_SUCCESS) {}
+    AsyncContext(napi_env e, napi_async_work w = nullptr, napi_deferred d = nullptr)
+        : env(e), work(w), deferred(d), executeFunc(nullptr), completeFunc(nullptr), result(nullptr), sysCap(0),
+          errorCode(ERR_CODE_SUCCESS)
+    {}
 
     AsyncContext() = delete;
 

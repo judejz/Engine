@@ -21,15 +21,13 @@ std::optional<Metadata::Error> RecordMetadata::Validate(const std::string_view &
 {
     if (attribute == "ecmascript.annotation") {
         if (HasAttribute(attribute)) {
-            return Error("Attribute 'ecmascript.annotation' already defined",
-                         Error::Type::MULTIPLE_ATTRIBUTE);
+            return Error("Attribute 'ecmascript.annotation' already defined", Error::Type::MULTIPLE_ATTRIBUTE);
         }
         return {};
     }
 
     if (attribute == "ecmascript.extends") {
-        return Error("Attribute 'ecmascript.extends' must have a value",
-                     Error::Type::MISSING_VALUE);
+        return Error("Attribute 'ecmascript.extends' must have a value", Error::Type::MISSING_VALUE);
     }
 
     return pandasm::RecordMetadata::Validate(attribute);
@@ -40,15 +38,13 @@ std::optional<Metadata::Error> RecordMetadata::Validate(const std::string_view &
 {
     if (attribute == "ecmascript.extends") {
         if (HasAttribute(attribute)) {
-            return Error("Attribute 'ecmascript.extends' already defined",
-                         Error::Type::MULTIPLE_ATTRIBUTE);
+            return Error("Attribute 'ecmascript.extends' already defined", Error::Type::MULTIPLE_ATTRIBUTE);
         }
         return {};
     }
 
     if (attribute == "ecmascript.annotation") {
-        return Error("Attribute 'ecmascript.annotation' must not have a value",
-                     Error::Type::UNEXPECTED_VALUE);
+        return Error("Attribute 'ecmascript.annotation' must not have a value", Error::Type::UNEXPECTED_VALUE);
     }
 
     return pandasm::RecordMetadata::Validate(attribute, value);

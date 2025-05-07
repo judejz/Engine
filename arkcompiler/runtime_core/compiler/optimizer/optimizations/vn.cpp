@@ -95,9 +95,7 @@ inline void ValNum::SetInstValNum(Inst *inst)
     inst->SetVN(curr_vn_++);
 }
 
-void ValNum::InvalidateAnalyses()
-{
-}
+void ValNum::InvalidateAnalyses() {}
 
 bool ValNum::TryToApplyCse(Inst *inst, InstVector *equiv_insts)
 {

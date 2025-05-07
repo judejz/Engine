@@ -54,45 +54,40 @@ public:
 
     ~OhosResourceAdapterImpl() override = default;
 
-    bool GetRawFileData(const std::string& rawFile, size_t& len,
-        uint8_t** dest, bool isSys = false) override;
+    bool GetRawFileData(const std::string& rawFile, size_t& len, uint8_t** dest, bool isSys = false) override;
 
-    std::shared_ptr<OhosFileMapper> GetRawFileMapper(const std::string& rawFile,
-        bool isSys = false) override;
+    std::shared_ptr<OhosFileMapper> GetRawFileMapper(const std::string& rawFile, bool isSys = false) override;
 
     bool IsRawFileExist(const std::string& rawFile, bool isSys = false) override;
 
-    bool GetRawFileLastModTime(const std::string& rawFile,
-        uint16_t& date, uint16_t& time, bool isSys = false) override;
+    bool GetRawFileLastModTime(const std::string& rawFile, uint16_t& date, uint16_t& time, bool isSys = false) override;
 
     bool GetRawFileLastModTime(const std::string& rawFile, time_t& time, bool isSys = false) override;
 
-    static bool GetResourceString(const std::string& bundleName, const std::string& moduleName,
-        const int32_t resId, std::string& result);
+    static bool GetResourceString(
+        const std::string& bundleName, const std::string& moduleName, const int32_t resId, std::string& result);
 
 private:
     void Init(const std::string& hapPath);
 
-    static std::string GetModuleName(const char *configStr, size_t len);
+    static std::string GetModuleName(const char* configStr, size_t len);
 
-    static std::string ParseModuleName(const std::shared_ptr<OHOS::AbilityBase::Extractor> &manager);
+    static std::string ParseModuleName(const std::shared_ptr<OHOS::AbilityBase::Extractor>& manager);
 
-    static bool GetRawFileData(const std::shared_ptr<OHOS::AbilityBase::Extractor>& manager,
-        const std::string& rawFile, size_t& len, std::unique_ptr<uint8_t[]>& dest);
+    static bool GetRawFileData(const std::shared_ptr<OHOS::AbilityBase::Extractor>& manager, const std::string& rawFile,
+        size_t& len, std::unique_ptr<uint8_t[]>& dest);
 
-    static bool HasEntry(const std::shared_ptr<OHOS::AbilityBase::Extractor>& manager,
-        const std::string& rawFile);
+    static bool HasEntry(const std::shared_ptr<OHOS::AbilityBase::Extractor>& manager, const std::string& rawFile);
 
-    static bool GetFileInfo(const std::shared_ptr<OHOS::AbilityBase::Extractor>& manager,
-        const std::string& rawFile, OHOS::AbilityBase::FileInfo& info);
+    static bool GetFileInfo(const std::shared_ptr<OHOS::AbilityBase::Extractor>& manager, const std::string& rawFile,
+        OHOS::AbilityBase::FileInfo& info);
 
     static std::shared_ptr<OhosFileMapper> GetRawFileMapper(
-        const std::shared_ptr<OHOS::AbilityBase::Extractor>& manager,
-        const std::string& rawFile);
+        const std::shared_ptr<OHOS::AbilityBase::Extractor>& manager, const std::string& rawFile);
 
     std::shared_ptr<OHOS::AbilityBase::Extractor> sysExtractor_;
     std::shared_ptr<OHOS::AbilityBase::Extractor> extractor_;
 };
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb
 
-#endif  // OHOS_RESOURCE_ADAPTER_IMPL_H
+#endif // OHOS_RESOURCE_ADAPTER_IMPL_H

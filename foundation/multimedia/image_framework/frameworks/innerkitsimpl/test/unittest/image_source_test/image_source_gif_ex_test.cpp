@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include "image_log.h"
+#include "image_source.h"
 #include "image_source_util.h"
 #include "media_errors.h"
-#include "image_source.h"
+#include <gtest/gtest.h>
 
 #undef LOG_DOMAIN
 #define LOG_DOMAIN LOG_TAG_DOMAIN_ID_IMAGE
@@ -40,19 +40,23 @@ static const std::string TEST_FILE_MULTI_FRAME_GIF = "moving_test.gif";
 static const size_t TEST_FILE_MULTI_FRAME_GIF_FRAME_COUNT = 3;
 static const std::string TEST_FILE_JPG = "test.jpg";
 static const size_t TEST_FILE_JPG_FRAME_COUNT = 1;
-static const std::string TEST_FILE_MULTI_FRAME_LOOP0_GIF = "moving_test_loop0.gif";
-static const std::string TEST_FILE_MULTI_FRAME_LOOP1_GIF = "moving_test_loop1.gif";
-static const std::string TEST_FILE_MULTI_FRAME_LOOP5_GIF = "moving_test_loop5.gif";
+static const std::string TEST_FILE_MULTI_FRAME_LOOP0_GIF =
+    "moving_test_loop0.gif";
+static const std::string TEST_FILE_MULTI_FRAME_LOOP1_GIF =
+    "moving_test_loop1.gif";
+static const std::string TEST_FILE_MULTI_FRAME_LOOP5_GIF =
+    "moving_test_loop5.gif";
 static const int32_t TEST_FILE_MULTI_FRAME_GIF_LOOP_COUNT_1 = 1;
 static const int32_t TEST_FILE_MULTI_FRAME_GIF_LOOP_COUNT_5 = 5;
 static const int32_t TEST_FILE_MULTI_FRAME_GIF_LOOP_COUNT_INF = 0;
-static const std::string OUTPUT_PATH_REPACK = "/data/local/tmp/image/output_repack.gif";
-}
+static const std::string OUTPUT_PATH_REPACK =
+    "/data/local/tmp/image/output_repack.gif";
+} // namespace
 
 class ImageSourceGifExTest : public testing::Test {
 public:
-    ImageSourceGifExTest() {}
-    ~ImageSourceGifExTest() {}
+  ImageSourceGifExTest() {}
+  ~ImageSourceGifExTest() {}
 };
 
 /**
@@ -60,34 +64,34 @@ public:
  * @tc.desc: test CreatePixelMapList
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, CreatePixelMapList001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList001 start";
+HWTEST_F(ImageSourceGifExTest, CreatePixelMapList001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList001 start";
 
-    const std::string testName = TEST_FILE_SINGLE_FRAME_GIF;
+  const std::string testName = TEST_FILE_SINGLE_FRAME_GIF;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
-    ASSERT_NE(imageSource, nullptr);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  ASSERT_NE(imageSource, nullptr);
 
-    const DecodeOptions decodeOpts;
-    auto pixelMaps = imageSource->CreatePixelMapList(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMaps, nullptr);
-    ASSERT_EQ(pixelMaps->size(), TEST_FILE_SINGLE_FRAME_GIF_FRAME_COUNT);
+  const DecodeOptions decodeOpts;
+  auto pixelMaps = imageSource->CreatePixelMapList(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMaps, nullptr);
+  ASSERT_EQ(pixelMaps->size(), TEST_FILE_SINGLE_FRAME_GIF_FRAME_COUNT);
 
-    int32_t index = 0;
-    for (auto &pixelMap : *pixelMaps) {
-        ASSERT_NE(pixelMap, nullptr);
-        const std::string outputName = OUTPUT_PATH + testName + "." + std::to_string(index) + OUTPUT_EXT;
-        int64_t packSize = PackImage(outputName, std::move(pixelMap));
-        ASSERT_NE(packSize, 0);
-        index++;
-    }
+  int32_t index = 0;
+  for (auto &pixelMap : *pixelMaps) {
+    ASSERT_NE(pixelMap, nullptr);
+    const std::string outputName =
+        OUTPUT_PATH + testName + "." + std::to_string(index) + OUTPUT_EXT;
+    int64_t packSize = PackImage(outputName, std::move(pixelMap));
+    ASSERT_NE(packSize, 0);
+    index++;
+  }
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList001 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList001 end";
 }
 
 /**
@@ -95,34 +99,34 @@ HWTEST_F(ImageSourceGifExTest, CreatePixelMapList001, TestSize.Level3)
  * @tc.desc: test CreatePixelMapList
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, CreatePixelMapList002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList002 start";
+HWTEST_F(ImageSourceGifExTest, CreatePixelMapList002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList002 start";
 
-    const std::string testName = TEST_FILE_MULTI_FRAME_GIF;
+  const std::string testName = TEST_FILE_MULTI_FRAME_GIF;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
-    ASSERT_NE(imageSource, nullptr);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  ASSERT_NE(imageSource, nullptr);
 
-    const DecodeOptions decodeOpts;
-    auto pixelMaps = imageSource->CreatePixelMapList(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMaps, nullptr);
-    ASSERT_EQ(pixelMaps->size(), TEST_FILE_MULTI_FRAME_GIF_FRAME_COUNT);
+  const DecodeOptions decodeOpts;
+  auto pixelMaps = imageSource->CreatePixelMapList(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMaps, nullptr);
+  ASSERT_EQ(pixelMaps->size(), TEST_FILE_MULTI_FRAME_GIF_FRAME_COUNT);
 
-    int32_t index = 0;
-    for (auto &pixelMap : *pixelMaps) {
-        ASSERT_NE(pixelMap, nullptr);
-        const std::string outputName = OUTPUT_PATH + testName + "." + std::to_string(index) + OUTPUT_EXT;
-        int64_t packSize = PackImage(outputName, std::move(pixelMap));
-        ASSERT_NE(packSize, 0);
-        index++;
-    }
+  int32_t index = 0;
+  for (auto &pixelMap : *pixelMaps) {
+    ASSERT_NE(pixelMap, nullptr);
+    const std::string outputName =
+        OUTPUT_PATH + testName + "." + std::to_string(index) + OUTPUT_EXT;
+    int64_t packSize = PackImage(outputName, std::move(pixelMap));
+    ASSERT_NE(packSize, 0);
+    index++;
+  }
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList002 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList002 end";
 }
 
 /**
@@ -130,34 +134,34 @@ HWTEST_F(ImageSourceGifExTest, CreatePixelMapList002, TestSize.Level3)
  * @tc.desc: test CreatePixelMapList
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, CreatePixelMapList003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList003 start";
+HWTEST_F(ImageSourceGifExTest, CreatePixelMapList003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList003 start";
 
-    const std::string testName = TEST_FILE_JPG;
+  const std::string testName = TEST_FILE_JPG;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
-    ASSERT_NE(imageSource, nullptr);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  ASSERT_NE(imageSource, nullptr);
 
-    const DecodeOptions decodeOpts;
-    auto pixelMaps = imageSource->CreatePixelMapList(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMaps, nullptr);
-    ASSERT_EQ(pixelMaps->size(), TEST_FILE_JPG_FRAME_COUNT);
+  const DecodeOptions decodeOpts;
+  auto pixelMaps = imageSource->CreatePixelMapList(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMaps, nullptr);
+  ASSERT_EQ(pixelMaps->size(), TEST_FILE_JPG_FRAME_COUNT);
 
-    int32_t index = 0;
-    for (auto &pixelMap : *pixelMaps) {
-        ASSERT_NE(pixelMap, nullptr);
-        const std::string outputName = OUTPUT_PATH + testName + "." + std::to_string(index) + OUTPUT_EXT;
-        int64_t packSize = PackImage(outputName, std::move(pixelMap));
-        ASSERT_NE(packSize, 0);
-        index++;
-    }
+  int32_t index = 0;
+  for (auto &pixelMap : *pixelMaps) {
+    ASSERT_NE(pixelMap, nullptr);
+    const std::string outputName =
+        OUTPUT_PATH + testName + "." + std::to_string(index) + OUTPUT_EXT;
+    int64_t packSize = PackImage(outputName, std::move(pixelMap));
+    ASSERT_NE(packSize, 0);
+    index++;
+  }
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList003 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList003 end";
 }
 
 /**
@@ -165,28 +169,27 @@ HWTEST_F(ImageSourceGifExTest, CreatePixelMapList003, TestSize.Level3)
  * @tc.desc: test CreatePixelMapList
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, CreatePixelMapList004, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList004 start";
+HWTEST_F(ImageSourceGifExTest, CreatePixelMapList004, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList004 start";
 
-    const std::string testName = TEST_FILE_MULTI_FRAME_GIF;
+  const std::string testName = TEST_FILE_MULTI_FRAME_GIF;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
 
-    const DecodeOptions decodeOpts;
-    auto pixelMaps = imageSource->CreatePixelMapList(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMaps, nullptr);
-    ASSERT_EQ(pixelMaps->size(), TEST_FILE_MULTI_FRAME_GIF_FRAME_COUNT);
+  const DecodeOptions decodeOpts;
+  auto pixelMaps = imageSource->CreatePixelMapList(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMaps, nullptr);
+  ASSERT_EQ(pixelMaps->size(), TEST_FILE_MULTI_FRAME_GIF_FRAME_COUNT);
 
-    const std::string outputName = OUTPUT_PATH_REPACK;
-    int64_t packSize = PackImage(outputName, std::move(pixelMaps));
-    ASSERT_NE(packSize, 0);
+  const std::string outputName = OUTPUT_PATH_REPACK;
+  int64_t packSize = PackImage(outputName, std::move(pixelMaps));
+  ASSERT_NE(packSize, 0);
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList004 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: CreatePixelMapList004 end";
 }
 
 /**
@@ -194,28 +197,27 @@ HWTEST_F(ImageSourceGifExTest, CreatePixelMapList004, TestSize.Level3)
  * @tc.desc: test GetDelayTime
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, GetDelayTime001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDelayTime001 start";
+HWTEST_F(ImageSourceGifExTest, GetDelayTime001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDelayTime001 start";
 
-    const std::string testName = TEST_FILE_SINGLE_FRAME_GIF;
+  const std::string testName = TEST_FILE_SINGLE_FRAME_GIF;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
-    ASSERT_NE(imageSource, nullptr);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  ASSERT_NE(imageSource, nullptr);
 
-    auto delayTimes = imageSource->GetDelayTime(errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(delayTimes, nullptr);
-    ASSERT_EQ(delayTimes->size(), TEST_FILE_SINGLE_FRAME_GIF_FRAME_COUNT);
+  auto delayTimes = imageSource->GetDelayTime(errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(delayTimes, nullptr);
+  ASSERT_EQ(delayTimes->size(), TEST_FILE_SINGLE_FRAME_GIF_FRAME_COUNT);
 
-    for (auto delayTime : *delayTimes) {
-        IMAGE_LOGD("delay time is %{public}u.", delayTime);
-    }
+  for (auto delayTime : *delayTimes) {
+    IMAGE_LOGD("delay time is %{public}u.", delayTime);
+  }
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDelayTime001 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDelayTime001 end";
 }
 
 /**
@@ -223,28 +225,27 @@ HWTEST_F(ImageSourceGifExTest, GetDelayTime001, TestSize.Level3)
  * @tc.desc: test GetDelayTime
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, GetDelayTime002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDelayTime002 start";
+HWTEST_F(ImageSourceGifExTest, GetDelayTime002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDelayTime002 start";
 
-    const std::string testName = TEST_FILE_MULTI_FRAME_GIF;
+  const std::string testName = TEST_FILE_MULTI_FRAME_GIF;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
-    ASSERT_NE(imageSource, nullptr);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  ASSERT_NE(imageSource, nullptr);
 
-    auto delayTimes = imageSource->GetDelayTime(errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(delayTimes, nullptr);
-    ASSERT_EQ(delayTimes->size(), TEST_FILE_MULTI_FRAME_GIF_FRAME_COUNT);
+  auto delayTimes = imageSource->GetDelayTime(errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(delayTimes, nullptr);
+  ASSERT_EQ(delayTimes->size(), TEST_FILE_MULTI_FRAME_GIF_FRAME_COUNT);
 
-    for (auto delayTime : *delayTimes) {
-        IMAGE_LOGD("delay time is %{public}u.", delayTime);
-    }
+  for (auto delayTime : *delayTimes) {
+    IMAGE_LOGD("delay time is %{public}u.", delayTime);
+  }
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDelayTime002 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDelayTime002 end";
 }
 
 /**
@@ -252,23 +253,22 @@ HWTEST_F(ImageSourceGifExTest, GetDelayTime002, TestSize.Level3)
  * @tc.desc: test GetDelayTime
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, GetDelayTime003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDelayTime003 start";
+HWTEST_F(ImageSourceGifExTest, GetDelayTime003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDelayTime003 start";
 
-    const std::string testName = TEST_FILE_JPG;
+  const std::string testName = TEST_FILE_JPG;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
-    ASSERT_NE(imageSource, nullptr);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  ASSERT_NE(imageSource, nullptr);
 
-    auto delayTimes = imageSource->GetDelayTime(errorCode);
-    ASSERT_NE(errorCode, SUCCESS);
-    ASSERT_EQ(delayTimes, nullptr);
+  auto delayTimes = imageSource->GetDelayTime(errorCode);
+  ASSERT_NE(errorCode, SUCCESS);
+  ASSERT_EQ(delayTimes, nullptr);
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDelayTime003 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDelayTime003 end";
 }
 
 /**
@@ -276,27 +276,26 @@ HWTEST_F(ImageSourceGifExTest, GetDelayTime003, TestSize.Level3)
  * @tc.desc: test GetDisposalType
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, GetDisposalType001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDisposalType001 start";
+HWTEST_F(ImageSourceGifExTest, GetDisposalType001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDisposalType001 start";
 
-    const std::string testName = TEST_FILE_SINGLE_FRAME_GIF;
+  const std::string testName = TEST_FILE_SINGLE_FRAME_GIF;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
 
-    auto delayTimes = imageSource->GetDisposalType(errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(delayTimes, nullptr);
-    ASSERT_EQ(delayTimes->size(), TEST_FILE_SINGLE_FRAME_GIF_FRAME_COUNT);
+  auto delayTimes = imageSource->GetDisposalType(errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(delayTimes, nullptr);
+  ASSERT_EQ(delayTimes->size(), TEST_FILE_SINGLE_FRAME_GIF_FRAME_COUNT);
 
-    for (auto delayTime : *delayTimes) {
-        IMAGE_LOGD("delay time is %{public}u.", delayTime);
-    }
+  for (auto delayTime : *delayTimes) {
+    IMAGE_LOGD("delay time is %{public}u.", delayTime);
+  }
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDisposalType001 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDisposalType001 end";
 }
 
 /**
@@ -304,27 +303,26 @@ HWTEST_F(ImageSourceGifExTest, GetDisposalType001, TestSize.Level3)
  * @tc.desc: test GetDisposalType
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, GetDisposalType002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDisposalType002 start";
+HWTEST_F(ImageSourceGifExTest, GetDisposalType002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDisposalType002 start";
 
-    const std::string testName = TEST_FILE_MULTI_FRAME_GIF;
+  const std::string testName = TEST_FILE_MULTI_FRAME_GIF;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
 
-    auto delayTimes = imageSource->GetDisposalType(errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(delayTimes, nullptr);
-    ASSERT_EQ(delayTimes->size(), TEST_FILE_MULTI_FRAME_GIF_FRAME_COUNT);
+  auto delayTimes = imageSource->GetDisposalType(errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(delayTimes, nullptr);
+  ASSERT_EQ(delayTimes->size(), TEST_FILE_MULTI_FRAME_GIF_FRAME_COUNT);
 
-    for (auto delayTime : *delayTimes) {
-        IMAGE_LOGD("delay time is %{public}u.", delayTime);
-    }
+  for (auto delayTime : *delayTimes) {
+    IMAGE_LOGD("delay time is %{public}u.", delayTime);
+  }
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDisposalType002 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDisposalType002 end";
 }
 
 /**
@@ -332,22 +330,21 @@ HWTEST_F(ImageSourceGifExTest, GetDisposalType002, TestSize.Level3)
  * @tc.desc: test GetDisposalType
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, GetDisposalType003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDisposalType003 start";
+HWTEST_F(ImageSourceGifExTest, GetDisposalType003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDisposalType003 start";
 
-    const std::string testName = TEST_FILE_JPG;
+  const std::string testName = TEST_FILE_JPG;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
 
-    auto delayTimes = imageSource->GetDisposalType(errorCode);
-    ASSERT_NE(errorCode, SUCCESS);
-    ASSERT_EQ(delayTimes, nullptr);
+  auto delayTimes = imageSource->GetDisposalType(errorCode);
+  ASSERT_NE(errorCode, SUCCESS);
+  ASSERT_EQ(delayTimes, nullptr);
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDisposalType003 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetDisposalType003 end";
 }
 
 /**
@@ -355,23 +352,22 @@ HWTEST_F(ImageSourceGifExTest, GetDisposalType003, TestSize.Level3)
  * @tc.desc: test GetFrameCount
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, GetFrameCount001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetFrameCount001 start";
+HWTEST_F(ImageSourceGifExTest, GetFrameCount001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetFrameCount001 start";
 
-    const std::string testName = TEST_FILE_SINGLE_FRAME_GIF;
+  const std::string testName = TEST_FILE_SINGLE_FRAME_GIF;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
-    ASSERT_NE(imageSource, nullptr);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  ASSERT_NE(imageSource, nullptr);
 
-    auto frameCount = imageSource->GetFrameCount(errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_EQ(frameCount, TEST_FILE_SINGLE_FRAME_GIF_FRAME_COUNT);
+  auto frameCount = imageSource->GetFrameCount(errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_EQ(frameCount, TEST_FILE_SINGLE_FRAME_GIF_FRAME_COUNT);
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetFrameCount001 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetFrameCount001 end";
 }
 
 /**
@@ -379,22 +375,21 @@ HWTEST_F(ImageSourceGifExTest, GetFrameCount001, TestSize.Level3)
  * @tc.desc: test GetFrameCount
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, GetFrameCount002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetFrameCount002 start";
+HWTEST_F(ImageSourceGifExTest, GetFrameCount002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetFrameCount002 start";
 
-    const std::string testName = TEST_FILE_MULTI_FRAME_GIF;
+  const std::string testName = TEST_FILE_MULTI_FRAME_GIF;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
-    ASSERT_NE(imageSource, nullptr);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  ASSERT_NE(imageSource, nullptr);
 
-    auto frameCount = imageSource->GetFrameCount(errorCode);
-    ASSERT_EQ(frameCount, TEST_FILE_MULTI_FRAME_GIF_FRAME_COUNT);
+  auto frameCount = imageSource->GetFrameCount(errorCode);
+  ASSERT_EQ(frameCount, TEST_FILE_MULTI_FRAME_GIF_FRAME_COUNT);
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetFrameCount002 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetFrameCount002 end";
 }
 
 /**
@@ -402,22 +397,21 @@ HWTEST_F(ImageSourceGifExTest, GetFrameCount002, TestSize.Level3)
  * @tc.desc: test GetFrameCount
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, GetFrameCount003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetFrameCount003 start";
+HWTEST_F(ImageSourceGifExTest, GetFrameCount003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetFrameCount003 start";
 
-    const std::string testName = TEST_FILE_JPG;
+  const std::string testName = TEST_FILE_JPG;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
-    ASSERT_NE(imageSource, nullptr);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  ASSERT_NE(imageSource, nullptr);
 
-    auto frameCount = imageSource->GetFrameCount(errorCode);
-    ASSERT_EQ(frameCount, TEST_FILE_JPG_FRAME_COUNT);
+  auto frameCount = imageSource->GetFrameCount(errorCode);
+  ASSERT_EQ(frameCount, TEST_FILE_JPG_FRAME_COUNT);
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetFrameCount003 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetFrameCount003 end";
 }
 
 /**
@@ -425,36 +419,39 @@ HWTEST_F(ImageSourceGifExTest, GetFrameCount003, TestSize.Level3)
  * @tc.desc: test GetImageInfo encodedFormat
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, GetEncodedFormat001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetEncodedFormat001 start";
-    const std::string testName = TEST_FILE_SINGLE_FRAME_GIF;
+HWTEST_F(ImageSourceGifExTest, GetEncodedFormat001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetEncodedFormat001 start";
+  const std::string testName = TEST_FILE_SINGLE_FRAME_GIF;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    std::string IMAGE_ENCODEDFORMAT = "image/gif";
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  std::string IMAGE_ENCODEDFORMAT = "image/gif";
 
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(imageSource.get(), nullptr);
+  std::unique_ptr<ImageSource> imageSource =
+      ImageSource::CreateImageSource(inputName, opts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(imageSource.get(), nullptr);
 
-    ImageInfo imageInfo1;
-    uint32_t ret1 = imageSource->GetImageInfo(imageInfo1);
-    ASSERT_EQ(ret1, SUCCESS);
-    ASSERT_EQ(imageInfo1.encodedFormat, IMAGE_ENCODEDFORMAT);
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: imageInfo1 encodedFormat " << imageInfo1.encodedFormat;
+  ImageInfo imageInfo1;
+  uint32_t ret1 = imageSource->GetImageInfo(imageInfo1);
+  ASSERT_EQ(ret1, SUCCESS);
+  ASSERT_EQ(imageInfo1.encodedFormat, IMAGE_ENCODEDFORMAT);
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: imageInfo1 encodedFormat "
+                   << imageInfo1.encodedFormat;
 
-    DecodeOptions decodeOpts;
-    std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
-    ASSERT_EQ(errorCode, SUCCESS);
-    ASSERT_NE(pixelMap.get(), nullptr);
+  DecodeOptions decodeOpts;
+  std::unique_ptr<PixelMap> pixelMap =
+      imageSource->CreatePixelMap(decodeOpts, errorCode);
+  ASSERT_EQ(errorCode, SUCCESS);
+  ASSERT_NE(pixelMap.get(), nullptr);
 
-    ImageInfo imageInfo2;
-    pixelMap->GetImageInfo(imageInfo2);
-    ASSERT_EQ(imageInfo2.encodedFormat, IMAGE_ENCODEDFORMAT);
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: imageInfo2 encodedFormat " << imageInfo2.encodedFormat;
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetEncodedFormat001 end";
+  ImageInfo imageInfo2;
+  pixelMap->GetImageInfo(imageInfo2);
+  ASSERT_EQ(imageInfo2.encodedFormat, IMAGE_ENCODEDFORMAT);
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: imageInfo2 encodedFormat "
+                   << imageInfo2.encodedFormat;
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetEncodedFormat001 end";
 }
 
 /**
@@ -462,22 +459,21 @@ HWTEST_F(ImageSourceGifExTest, GetEncodedFormat001, TestSize.Level3)
  * @tc.desc: test GetLoopCount
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, GetLoopCount001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount001 start";
+HWTEST_F(ImageSourceGifExTest, GetLoopCount001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount001 start";
 
-    const std::string testName = TEST_FILE_MULTI_FRAME_LOOP5_GIF;
+  const std::string testName = TEST_FILE_MULTI_FRAME_LOOP5_GIF;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
-    ASSERT_NE(imageSource, nullptr);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  ASSERT_NE(imageSource, nullptr);
 
-    auto loopCount = imageSource->GetLoopCount(errorCode);
-    ASSERT_EQ(loopCount, TEST_FILE_MULTI_FRAME_GIF_LOOP_COUNT_5);
+  auto loopCount = imageSource->GetLoopCount(errorCode);
+  ASSERT_EQ(loopCount, TEST_FILE_MULTI_FRAME_GIF_LOOP_COUNT_5);
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount001 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount001 end";
 }
 
 /**
@@ -485,22 +481,21 @@ HWTEST_F(ImageSourceGifExTest, GetLoopCount001, TestSize.Level3)
  * @tc.desc: test GetLoopCount
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, GetLoopCount002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount002 start";
+HWTEST_F(ImageSourceGifExTest, GetLoopCount002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount002 start";
 
-    const std::string testName = TEST_FILE_MULTI_FRAME_LOOP1_GIF;
+  const std::string testName = TEST_FILE_MULTI_FRAME_LOOP1_GIF;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
-    ASSERT_NE(imageSource, nullptr);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  ASSERT_NE(imageSource, nullptr);
 
-    auto loopCount = imageSource->GetLoopCount(errorCode);
-    ASSERT_EQ(loopCount, TEST_FILE_MULTI_FRAME_GIF_LOOP_COUNT_1);
+  auto loopCount = imageSource->GetLoopCount(errorCode);
+  ASSERT_EQ(loopCount, TEST_FILE_MULTI_FRAME_GIF_LOOP_COUNT_1);
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount002 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount002 end";
 }
 
 /**
@@ -508,22 +503,21 @@ HWTEST_F(ImageSourceGifExTest, GetLoopCount002, TestSize.Level3)
  * @tc.desc: test GetLoopCount
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, GetLoopCount003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount003 start";
+HWTEST_F(ImageSourceGifExTest, GetLoopCount003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount003 start";
 
-    const std::string testName = TEST_FILE_MULTI_FRAME_LOOP0_GIF;
+  const std::string testName = TEST_FILE_MULTI_FRAME_LOOP0_GIF;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
-    ASSERT_NE(imageSource, nullptr);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  ASSERT_NE(imageSource, nullptr);
 
-    auto loopCount = imageSource->GetLoopCount(errorCode);
-    ASSERT_EQ(loopCount, TEST_FILE_MULTI_FRAME_GIF_LOOP_COUNT_INF);
+  auto loopCount = imageSource->GetLoopCount(errorCode);
+  ASSERT_EQ(loopCount, TEST_FILE_MULTI_FRAME_GIF_LOOP_COUNT_INF);
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount003 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount003 end";
 }
 
 /**
@@ -531,22 +525,21 @@ HWTEST_F(ImageSourceGifExTest, GetLoopCount003, TestSize.Level3)
  * @tc.desc: test GetLoopCount
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, GetLoopCount004, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount004 start";
+HWTEST_F(ImageSourceGifExTest, GetLoopCount004, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount004 start";
 
-    const std::string testName = TEST_FILE_MULTI_FRAME_GIF;
+  const std::string testName = TEST_FILE_MULTI_FRAME_GIF;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
-    ASSERT_NE(imageSource, nullptr);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  ASSERT_NE(imageSource, nullptr);
 
-    auto loopCount = imageSource->GetLoopCount(errorCode);
-    ASSERT_EQ(loopCount, TEST_FILE_MULTI_FRAME_GIF_LOOP_COUNT_INF);
+  auto loopCount = imageSource->GetLoopCount(errorCode);
+  ASSERT_EQ(loopCount, TEST_FILE_MULTI_FRAME_GIF_LOOP_COUNT_INF);
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount004 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount004 end";
 }
 
 /**
@@ -554,23 +547,22 @@ HWTEST_F(ImageSourceGifExTest, GetLoopCount004, TestSize.Level3)
  * @tc.desc: test GetLoopCount
  * @tc.type: FUNC
  */
-HWTEST_F(ImageSourceGifExTest, GetLoopCount005, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount005 start";
+HWTEST_F(ImageSourceGifExTest, GetLoopCount005, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount005 start";
 
-    const std::string testName = TEST_FILE_JPG;
+  const std::string testName = TEST_FILE_JPG;
 
-    uint32_t errorCode = 0;
-    const SourceOptions opts;
-    const std::string inputName = INPUT_PATH + testName;
-    auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
-    ASSERT_NE(imageSource, nullptr);
+  uint32_t errorCode = 0;
+  const SourceOptions opts;
+  const std::string inputName = INPUT_PATH + testName;
+  auto imageSource = ImageSource::CreateImageSource(inputName, opts, errorCode);
+  ASSERT_NE(imageSource, nullptr);
 
-    imageSource->GetLoopCount(errorCode);
+  imageSource->GetLoopCount(errorCode);
 
-    ASSERT_EQ(errorCode, ERR_MEDIA_INVALID_PARAM);
+  ASSERT_EQ(errorCode, ERR_MEDIA_INVALID_PARAM);
 
-    GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount005 end";
+  GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount005 end";
 }
-} // namespace Multimedia
+} // namespace Media
 } // namespace OHOS

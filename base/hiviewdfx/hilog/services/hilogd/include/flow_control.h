@@ -16,12 +16,12 @@
 #ifndef FLOW_CONTROL_CONFIG_H
 #define FLOW_CONTROL_CONFIG_H
 
-#include <stdint.h>
 #include "hilog_common.h"
+#include <stdint.h>
 
 namespace OHOS {
 namespace HiviewDFX {
-int FlowCtrlDomain(const HilogMsg& hilogMsg);
+int FlowCtrlDomain(const HilogMsg &hilogMsg);
 }
-}
+} // namespace OHOS
 #endif

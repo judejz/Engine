@@ -16,8 +16,9 @@
 #include <gtest/gtest.h>
 #include <hilog/log.h>
 
-#include "platform/common/rs_system_properties.h"
 #include "render_context.h"
+
+#include "platform/common/rs_system_properties.h"
 
 using namespace testing::ext;
 

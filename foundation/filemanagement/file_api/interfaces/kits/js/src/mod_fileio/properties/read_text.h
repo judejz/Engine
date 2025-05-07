@@ -24,17 +24,17 @@ namespace OHOS {
 namespace DistributedFS {
 namespace ModuleFileIO {
 struct AsyncReadTextArg {
-    NRef _refReadBuf;
-    std::unique_ptr<char[]> buf = nullptr;
-    int64_t len = 0;
-    explicit AsyncReadTextArg(NVal refReadBuf) : _refReadBuf(refReadBuf) {};
-    ~AsyncReadTextArg() = default;
+  NRef _refReadBuf;
+  std::unique_ptr<char[]> buf = nullptr;
+  int64_t len = 0;
+  explicit AsyncReadTextArg(NVal refReadBuf) : _refReadBuf(refReadBuf){};
+  ~AsyncReadTextArg() = default;
 };
 
 class ReadText final {
 public:
-    static napi_value Async(napi_env env, napi_callback_info info);
-    static napi_value Sync(napi_env env, napi_callback_info info);
+  static napi_value Async(napi_env env, napi_callback_info info);
+  static napi_value Sync(napi_env env, napi_callback_info info);
 };
 } // namespace ModuleFileIO
 } // namespace DistributedFS

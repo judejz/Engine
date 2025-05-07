@@ -20,10 +20,12 @@
  * @addtogroup RDB
  * @{
  *
- * @brief The relational database (RDB) store manages data based on relational models.
- * With the underlying SQLite database, the RDB store provides a complete mechanism for managing local databases.
- * To satisfy different needs in complicated scenarios, the RDB store offers a series of APIs for performing operations
- * such as adding, deleting, modifying, and querying data, and supports direct execution of SQL statements.
+ * @brief The relational database (RDB) store manages data based on relational
+ * models. With the underlying SQLite database, the RDB store provides a
+ * complete mechanism for managing local databases. To satisfy different needs
+ * in complicated scenarios, the RDB store offers a series of APIs for
+ * performing operations such as adding, deleting, modifying, and querying data,
+ * and supports direct execution of SQL statements.
  *
  * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
  * @since 10
@@ -37,8 +39,8 @@
  * @since 10
  */
 
-#include <cstdint>
 #include "data_asset.h"
+#include <cstdint>
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -49,99 +51,107 @@ extern "C" {
  * @since 10
  */
 typedef struct OH_VBucket {
-    /**
-     * The id used to uniquely identify the OH_VBucket struct.
-     */
-    int64_t id;
+  /**
+   * The id used to uniquely identify the OH_VBucket struct.
+   */
+  int64_t id;
 
-    /**
-     * Indicates the capability of OH_VBucket.
-     */
-    uint16_t capability;
+  /**
+   * Indicates the capability of OH_VBucket.
+   */
+  uint16_t capability;
 
-    /**
-     * @brief Put the const char * value to this {@link OH_VBucket} object for the given column name.
-     *
-     * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
-     * @param field Indicates the name of the column.
-     * @param value Indicates the const char * value.
-     * @return Returns the status code of the execution.
-     * @see OH_VBucket.
-     * @since 10
-     */
-    int (*putText)(OH_VBucket *bucket, const char *field, const char *value);
+  /**
+   * @brief Put the const char * value to this {@link OH_VBucket} object for the
+   * given column name.
+   *
+   * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
+   * @param field Indicates the name of the column.
+   * @param value Indicates the const char * value.
+   * @return Returns the status code of the execution.
+   * @see OH_VBucket.
+   * @since 10
+   */
+  int (*putText)(OH_VBucket *bucket, const char *field, const char *value);
 
-    /**
-     * @brief Put the int64 value to this {@link OH_VBucket} object for the given column name.
-     *
-     * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
-     * @param field Indicates the name of the column.
-     * @param value Indicates the int64 value.
-     * @return Returns the status code of the execution.
-     * @see OH_VBucket.
-     * @since 10
-     */
-    int (*putInt64)(OH_VBucket *bucket, const char *field, int64_t value);
+  /**
+   * @brief Put the int64 value to this {@link OH_VBucket} object for the given
+   * column name.
+   *
+   * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
+   * @param field Indicates the name of the column.
+   * @param value Indicates the int64 value.
+   * @return Returns the status code of the execution.
+   * @see OH_VBucket.
+   * @since 10
+   */
+  int (*putInt64)(OH_VBucket *bucket, const char *field, int64_t value);
 
-    /**
-     * @brief Put the double value to this {@link OH_VBucket} object for the given column name.
-     *
-     * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
-     * @param field Indicates the name of the column.
-     * @param value Indicates the double value.
-     * @return Returns the status code of the execution.
-     * @see OH_VBucket.
-     * @since 10
-     */
-    int (*putReal)(OH_VBucket *bucket, const char *field, double value);
+  /**
+   * @brief Put the double value to this {@link OH_VBucket} object for the given
+   * column name.
+   *
+   * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
+   * @param field Indicates the name of the column.
+   * @param value Indicates the double value.
+   * @return Returns the status code of the execution.
+   * @see OH_VBucket.
+   * @since 10
+   */
+  int (*putReal)(OH_VBucket *bucket, const char *field, double value);
 
-    /**
-     * @brief Put the const uint8_t * value to this {@link OH_VBucket} object for the given column name.
-     *
-     * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
-     * @param field Indicates the name of the column.
-     * @param value Indicates the const uint8_t * value.
-     * @param size Indicates the size of value.
-     * @return Returns the status code of the execution.
-     * @see OH_VBucket.
-     * @since 10
-     */
-    int (*putBlob)(OH_VBucket *bucket, const char *field, const uint8_t *value, uint32_t size);
+  /**
+   * @brief Put the const uint8_t * value to this {@link OH_VBucket} object for
+   * the given column name.
+   *
+   * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
+   * @param field Indicates the name of the column.
+   * @param value Indicates the const uint8_t * value.
+   * @param size Indicates the size of value.
+   * @return Returns the status code of the execution.
+   * @see OH_VBucket.
+   * @since 10
+   */
+  int (*putBlob)(OH_VBucket *bucket, const char *field, const uint8_t *value,
+                 uint32_t size);
 
-    /**
-     * @brief Put NULL to this {@link OH_VBucket} object for the given column name.
-     *
-     * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
-     * @param field Indicates the name of the column.
-     * @return Returns the status code of the execution.
-     * @see OH_VBucket.
-     * @since 10
-     */
-    int (*putNull)(OH_VBucket *bucket, const char *field);
+  /**
+   * @brief Put NULL to this {@link OH_VBucket} object for the given column
+   * name.
+   *
+   * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
+   * @param field Indicates the name of the column.
+   * @return Returns the status code of the execution.
+   * @see OH_VBucket.
+   * @since 10
+   */
+  int (*putNull)(OH_VBucket *bucket, const char *field);
 
-    /**
-     * @brief Clear the {@link OH_VBucket} object's values.
-     *
-     * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
-     * @return Returns the status code of the execution.
-     * @see OH_VBucket.
-     * @since 10
-     */
-    int (*clear)(OH_VBucket *bucket);
+  /**
+   * @brief Clear the {@link OH_VBucket} object's values.
+   *
+   * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
+   * @return Returns the status code of the execution.
+   * @see OH_VBucket.
+   * @since 10
+   */
+  int (*clear)(OH_VBucket *bucket);
 
-    /**
-     * @brief Destroy the {@link OH_VBucket} object and reclaim the memory occupied by the object.
-     *
-     * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
-     * @return Returns the status code of the execution.
-     * @see OH_VBucket.
-     * @since 10
-     */
-    int (*destroy)(OH_VBucket *bucket);
+  /**
+   * @brief Destroy the {@link OH_VBucket} object and reclaim the memory
+   * occupied by the object.
+   *
+   * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
+   * @return Returns the status code of the execution.
+   * @see OH_VBucket.
+   * @since 10
+   */
+  int (*destroy)(OH_VBucket *bucket);
 } OH_VBucket;
 
 /**
- * @brief Put the {@link Data_Asset} * value to this {@link OH_VBucket} object for the given column name.
+ * @brief Put the {@link Data_Asset} * value to this {@link OH_VBucket} object
+ * for the given column name.
  *
  * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
  * @param field Indicates the name of the column.
@@ -152,10 +162,12 @@ typedef struct OH_VBucket {
  * @see OH_VBucket.
  * @since 11
  */
-int OH_VBucket_PutAsset(OH_VBucket *bucket, const char *field, Data_Asset *value);
+int OH_VBucket_PutAsset(OH_VBucket *bucket, const char *field,
+                        Data_Asset *value);
 
 /**
- * @brief Put the {@link Data_Asset} * value of given count to this {@link OH_VBucket} object for the given column name.
+ * @brief Put the {@link Data_Asset} * value of given count to this {@link
+ * OH_VBucket} object for the given column name.
  *
  * @param bucket Represents a pointer to an {@link OH_VBucket} instance.
  * @param field Indicates the name of the column.
@@ -167,7 +179,8 @@ int OH_VBucket_PutAsset(OH_VBucket *bucket, const char *field, Data_Asset *value
  * @see OH_VBucket.
  * @since 11
  */
-int OH_VBucket_PutAssets(OH_VBucket *bucket, const char *field, Data_Asset **value, uint32_t count);
+int OH_VBucket_PutAssets(OH_VBucket *bucket, const char *field,
+                         Data_Asset **value, uint32_t count);
 #ifdef __cplusplus
 };
 #endif

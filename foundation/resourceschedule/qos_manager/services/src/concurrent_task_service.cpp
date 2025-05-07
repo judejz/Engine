@@ -18,24 +18,23 @@
 
 namespace OHOS {
 namespace ConcurrentTask {
-void ConcurrentTaskService::ReportData(uint32_t resType, int64_t value, const Json::Value& payload)
-{
-    TaskController::GetInstance().ReportData(resType, value, payload);
+void ConcurrentTaskService::ReportData(uint32_t resType, int64_t value,
+                                       const Json::Value &payload) {
+  TaskController::GetInstance().ReportData(resType, value, payload);
 }
 
-void ConcurrentTaskService::QueryInterval(int queryItem, IntervalReply& queryRs)
-{
-    TaskController::GetInstance().QueryInterval(queryItem, queryRs);
+void ConcurrentTaskService::QueryInterval(int queryItem,
+                                          IntervalReply &queryRs) {
+  TaskController::GetInstance().QueryInterval(queryItem, queryRs);
 }
 
-void ConcurrentTaskService::QueryDeadline(int queryItem, DeadlineReply& queryRs, const Json::Value& payload)
-{
-    TaskController::GetInstance().QueryDeadline(queryItem, queryRs, payload);
+void ConcurrentTaskService::QueryDeadline(int queryItem, DeadlineReply &queryRs,
+                                          const Json::Value &payload) {
+  TaskController::GetInstance().QueryDeadline(queryItem, queryRs, payload);
 }
 
-void ConcurrentTaskService::RequestAuth(const Json::Value& payload)
-{
-    TaskController::GetInstance().RequestAuth(payload);
+void ConcurrentTaskService::RequestAuth(const Json::Value &payload) {
+  TaskController::GetInstance().RequestAuth(payload);
 }
 
 } // namespace ConcurrentTask

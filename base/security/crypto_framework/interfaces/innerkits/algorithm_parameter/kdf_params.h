@@ -19,7 +19,7 @@
 typedef struct HcfKdfParamsSpec HcfKdfParamsSpec;
 
 struct HcfKdfParamsSpec {
-    const char *algName;
+  const char *algName;
 };
 
 #endif // HCF_KFD_PARAMS_H

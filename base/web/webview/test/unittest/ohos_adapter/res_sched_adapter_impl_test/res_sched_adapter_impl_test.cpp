@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <cstring>
 #include <cstdint>
+#include <cstring>
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
@@ -25,8 +25,7 @@ using namespace testing::ext;
 
 namespace OHOS {
 namespace NWeb {
-namespace {
-}
+namespace {}
 
 class ResSchedAdapterImplTest : public testing::Test {
 public:
@@ -36,17 +35,13 @@ public:
     void TearDown();
 };
 
-void ResSchedAdapterImplTest::SetUpTestCase(void)
-{}
+void ResSchedAdapterImplTest::SetUpTestCase(void) {}
 
-void ResSchedAdapterImplTest::TearDownTestCase(void)
-{}
+void ResSchedAdapterImplTest::TearDownTestCase(void) {}
 
-void ResSchedAdapterImplTest::SetUp(void)
-{}
+void ResSchedAdapterImplTest::SetUp(void) {}
 
-void ResSchedAdapterImplTest::TearDown(void)
-{}
+void ResSchedAdapterImplTest::TearDown(void) {}
 
 /**
  * @tc.name: ResSchedAdapterImplTest_ReportKeyThread_001
@@ -58,38 +53,38 @@ HWTEST_F(ResSchedAdapterImplTest, ResSchedAdapterImplTest_ReportKeyThread_001, T
 {
     auto resAdapter = std::make_shared<ResSchedClientAdapter>();
     EXPECT_NE(resAdapter, nullptr);
-    bool result = resAdapter->ReportKeyThread(static_cast<ResSchedStatusAdapter>(-1),
-        1, 1, ResSchedRoleAdapter::IMPORTANT_AUDIO);
+    bool result =
+        resAdapter->ReportKeyThread(static_cast<ResSchedStatusAdapter>(-1), 1, 1, ResSchedRoleAdapter::IMPORTANT_AUDIO);
     EXPECT_FALSE(result);
-    result = resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED,
-        1, 1, static_cast<ResSchedRoleAdapter>(-1));
+    result =
+        resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED, 1, 1, static_cast<ResSchedRoleAdapter>(-1));
     EXPECT_FALSE(result);
-    result = resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED,
-        1, 1, ResSchedRoleAdapter::IMPORTANT_AUDIO);
+    result =
+        resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED, 1, 1, ResSchedRoleAdapter::IMPORTANT_AUDIO);
     EXPECT_TRUE(result);
-    result = resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED,
-        1, 0, ResSchedRoleAdapter::IMPORTANT_AUDIO);
+    result =
+        resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED, 1, 0, ResSchedRoleAdapter::IMPORTANT_AUDIO);
     EXPECT_TRUE(result);
     resAdapter->ReportNWebInit(ResSchedStatusAdapter::WEB_SCENE_ENTER, 1);
-    result = resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED,
-        1, 0, ResSchedRoleAdapter::IMPORTANT_AUDIO);
+    result =
+        resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED, 1, 0, ResSchedRoleAdapter::IMPORTANT_AUDIO);
     EXPECT_TRUE(result);
 
     resAdapter->ReportWindowId(1, 1);
-    result = resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED,
-        1, 0, ResSchedRoleAdapter::IMPORTANT_AUDIO);
+    result =
+        resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED, 1, 0, ResSchedRoleAdapter::IMPORTANT_AUDIO);
     EXPECT_TRUE(result);
     resAdapter->ReportWindowId(1, -1);
-    result = resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED,
-        1, 0, ResSchedRoleAdapter::IMPORTANT_AUDIO);
+    result =
+        resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED, 1, 0, ResSchedRoleAdapter::IMPORTANT_AUDIO);
     EXPECT_TRUE(result);
     resAdapter->ReportWindowId(-1, -1);
-    result = resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED,
-        1, 0, ResSchedRoleAdapter::IMPORTANT_AUDIO);
+    result =
+        resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED, 1, 0, ResSchedRoleAdapter::IMPORTANT_AUDIO);
     EXPECT_TRUE(result);
     resAdapter->ReportWindowId(-1, 1);
-    result = resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED,
-        1, 0, ResSchedRoleAdapter::IMPORTANT_AUDIO);
+    result =
+        resAdapter->ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED, 1, 0, ResSchedRoleAdapter::IMPORTANT_AUDIO);
     EXPECT_TRUE(result);
 }
 
@@ -215,5 +210,5 @@ HWTEST_F(ResSchedAdapterImplTest, ResSchedAdapterImplTest_ReportProcessInUse_007
     EXPECT_TRUE(result);
     resAdapter->ReportProcessInUse(1);
 }
-}
 } // namespace NWeb
+} // namespace OHOS

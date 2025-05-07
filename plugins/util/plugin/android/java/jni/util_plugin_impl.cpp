@@ -14,6 +14,7 @@
  */
 
 #include "plugins/util/plugin/android/java/jni/util_plugin_impl.h"
+
 #include "plugins/util/plugin/android/java/jni/util_plugin_jni.h"
 
 namespace OHOS::Plugin {

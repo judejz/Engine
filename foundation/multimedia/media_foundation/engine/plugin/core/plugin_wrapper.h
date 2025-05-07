@@ -26,26 +26,33 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 struct DataSourceWrapper : DataSource {
-    DataSourceWrapper(uint32_t pkgVersion, std::shared_ptr<DataSourceHelper> dataSource);
-    ~DataSourceWrapper() override = default;
+  DataSourceWrapper(uint32_t pkgVersion,
+                    std::shared_ptr<DataSourceHelper> dataSource);
+  ~DataSourceWrapper() override = default;
 
-    Status ReadAt(int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen) override;
-    Status GetSize(uint64_t& size) override;
-    Seekable GetSeekable() override;
+  Status ReadAt(int64_t offset, std::shared_ptr<Buffer> &buffer,
+                size_t expectedLen) override;
+  Status GetSize(uint64_t &size) override;
+  Seekable GetSeekable() override;
+
 private:
-    MEDIA_UNUSED uint32_t version;
-    std::shared_ptr<DataSourceHelper> helper;
+  MEDIA_UNUSED uint32_t version;
+  std::shared_ptr<DataSourceHelper> helper;
 };
 
 struct DataSinkWrapper : DataSink {
-    DataSinkWrapper(uint32_t pkgVersion, std::shared_ptr<DataSinkHelper> dataSink);
-    ~DataSinkWrapper() override = default;
-    Status WriteAt(int64_t offset, const std::shared_ptr<Buffer>& buffer) override;
+  DataSinkWrapper(uint32_t pkgVersion,
+                  std::shared_ptr<DataSinkHelper> dataSink);
+  ~DataSinkWrapper() override = default;
+  Status WriteAt(int64_t offset,
+                 const std::shared_ptr<Buffer> &buffer) override;
+
 private:
-    MEDIA_UNUSED uint32_t version;
-    std::shared_ptr<DataSinkHelper> helper;
+  MEDIA_UNUSED uint32_t version;
+  std::shared_ptr<DataSinkHelper> helper;
 };
-void ConvertToMediaInfoHelper(uint32_t pkgVersion, const MediaInfo& src, MediaInfoHelper& dest);
+void ConvertToMediaInfoHelper(uint32_t pkgVersion, const MediaInfo &src,
+                              MediaInfoHelper &dest);
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS

@@ -16,11 +16,11 @@
 #include <pthread.h>
 #include <thread>
 
+#include "dns_quality_diag.h"
 #include "dns_resolv_listen.h"
 #include "netmanager_base_common_utils.h"
 #include "netnative_log_wrapper.h"
 #include "singleton.h"
-#include "dns_quality_diag.h"
 
 #include "dns_manager.h"
 #include <netdb.h>
@@ -140,10 +140,9 @@ int32_t DnsManager::GetAddrInfo(const std::string &hostName, const std::string &
     hint.ai_flags = hints.aiFlags;
     hint.ai_protocol = hints.aiProtocol;
     hint.ai_socktype = hints.aiSockType;
- 
+
     int32_t ret = getaddrinfo_ext(((hostName.size() == 0) ? NULL : hostName.c_str()),
-                                  ((serverName.size() == 0) ? NULL : serverName.c_str()),
-                                  &hint, &result, &qparam);
+                                  ((serverName.size() == 0) ? NULL : serverName.c_str()), &hint, &result, &qparam);
     if (ret == 0) {
         ret = FillAddrInfo(res, result);
         freeaddrinfo(result);

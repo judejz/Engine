@@ -32,14 +32,14 @@ class RSISurfaceBufferCallback;
 
 class RSSurfaceBufferCallbackManager {
 public:
-    void RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid,
-        sptr<RSISurfaceBufferCallback> callback);
+    void RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid, sptr<RSISurfaceBufferCallback> callback);
     void UnregisterSurfaceBufferCallback(pid_t pid);
     void UnregisterSurfaceBufferCallback(pid_t pid, uint64_t uid);
 
     std::function<void(pid_t, uint64_t, uint32_t)> GetSurfaceBufferOpItemCallback() const;
 
     static RSSurfaceBufferCallbackManager& Instance();
+
 private:
     RSSurfaceBufferCallbackManager() = default;
     ~RSSurfaceBufferCallbackManager() noexcept = default;
@@ -51,13 +51,12 @@ private:
 
     sptr<RSISurfaceBufferCallback> GetSurfaceBufferCallback(pid_t pid, uint64_t uid) const;
     size_t GetSurfaceBufferCallbackSize() const;
-    
+
     void EnqueueSurfaceBufferId(pid_t pid, uint64_t uid, uint32_t surfaceBufferId);
     void OnSurfaceBufferOpItemDestruct(pid_t pid, uint64_t uid, uint32_t surfaceBufferId);
     void RunSurfaceBufferCallback();
 
-    std::map<std::pair<pid_t, uint64_t>, sptr<RSISurfaceBufferCallback>>
-        surfaceBufferCallbacks_;
+    std::map<std::pair<pid_t, uint64_t>, sptr<RSISurfaceBufferCallback>> surfaceBufferCallbacks_;
     std::map<std::pair<pid_t, uint64_t>, std::vector<uint32_t>> stagingSurfaceBufferIds_;
     mutable std::shared_mutex registerSurfaceBufferCallbackMutex_;
     std::mutex surfaceBufferOpItemMutex_;

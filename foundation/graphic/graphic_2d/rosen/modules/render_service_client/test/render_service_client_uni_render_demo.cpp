@@ -21,8 +21,8 @@
 #include "platform/common/rs_system_properties.h"
 #include "render/rs_filter.h"
 #include "transaction/rs_transaction.h"
-#include "ui/rs_root_node.h"
 #include "ui/rs_display_node.h"
+#include "ui/rs_root_node.h"
 #include "ui/rs_surface_node.h"
 #include "ui/rs_ui_director.h"
 

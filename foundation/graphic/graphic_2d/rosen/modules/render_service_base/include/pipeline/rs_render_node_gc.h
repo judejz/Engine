@@ -19,8 +19,8 @@
 #include <cstdint>
 #include <event_handler.h>
 #include <mutex>
-#include <vector>
 #include <queue>
+#include <vector>
 
 #include "common/rs_thread_handler.h"
 #include "drawable/rs_render_node_drawable_adapter.h"
@@ -33,8 +33,7 @@ constexpr const char* DELETE_NODE_TASK = "ReleaseNodeMemory";
 constexpr const char* DELETE_DRAWABLE_TASK = "ReleaseDrawableMemory";
 class RSB_EXPORT RSRenderNodeGC {
 public:
-    typedef void (*gcTask)(RSTaskMessage::RSTask, const std::string&, int64_t,
-        AppExecFwk::EventQueue::Priority);
+    typedef void (*gcTask)(RSTaskMessage::RSTask, const std::string&, int64_t, AppExecFwk::EventQueue::Priority);
 
     static RSRenderNodeGC& Instance();
 
@@ -42,7 +41,8 @@ public:
     void NodeDestructorInner(RSRenderNode* ptr);
     void ReleaseNodeBucket();
     void ReleaseNodeMemory();
-    void SetMainTask(gcTask hook) {
+    void SetMainTask(gcTask hook)
+    {
         mainTask_ = hook;
     }
 
@@ -50,7 +50,8 @@ public:
     void DrawableDestructorInner(DrawableV2::RSRenderNodeDrawableAdapter* ptr);
     void ReleaseDrawableBucket();
     void ReleaseDrawableMemory();
-    void SetRenderTask(gcTask hook) {
+    void SetRenderTask(gcTask hook)
+    {
         renderTask_ = hook;
     }
 

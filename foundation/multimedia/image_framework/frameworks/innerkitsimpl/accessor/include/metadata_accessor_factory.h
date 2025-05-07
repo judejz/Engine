@@ -28,14 +28,16 @@ namespace OHOS {
 namespace Media {
 class MetadataAccessorFactory {
 public:
-    static std::shared_ptr<MetadataAccessor> Create(uint8_t *buffer, const uint32_t size,
-        BufferMetadataStream::MemoryMode mode = BufferMetadataStream::Fix);
-    static std::shared_ptr<MetadataAccessor> Create(const int fd);
-    static std::shared_ptr<MetadataAccessor> Create(const std::string &path);
+  static std::shared_ptr<MetadataAccessor>
+  Create(uint8_t *buffer, const uint32_t size,
+         BufferMetadataStream::MemoryMode mode = BufferMetadataStream::Fix);
+  static std::shared_ptr<MetadataAccessor> Create(const int fd);
+  static std::shared_ptr<MetadataAccessor> Create(const std::string &path);
 
 private:
-    static std::shared_ptr<MetadataAccessor> Create(std::shared_ptr<MetadataStream> &stream);
-    static EncodedFormat GetImageType(std::shared_ptr<MetadataStream> &stream);
+  static std::shared_ptr<MetadataAccessor>
+  Create(std::shared_ptr<MetadataStream> &stream);
+  static EncodedFormat GetImageType(std::shared_ptr<MetadataStream> &stream);
 };
 } // namespace Media
 } // namespace OHOS

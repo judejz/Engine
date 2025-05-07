@@ -20,8 +20,7 @@
 namespace panda::es2panda::compiler {
 
 TryLabelSet::TryLabelSet(PandaGen *pg)
-    : try_(pg->AllocLabel(), pg->AllocLabel()), catch_(pg->AllocLabel(), pg->AllocLabel())
-{
-}
+    : try_(pg->AllocLabel(), pg->AllocLabel()),
+      catch_(pg->AllocLabel(), pg->AllocLabel()) {}
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler

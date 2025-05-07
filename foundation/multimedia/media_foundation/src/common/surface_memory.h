@@ -18,10 +18,10 @@
 
 #if !defined(OHOS_LITE) && defined(VIDEO_SUPPORT)
 
-#include "osal/task/task.h"
-#include "osal/task/mutex.h"
-#include "plugin//plugin_buffer.h"
 #include "common/surface_allocator.h"
+#include "osal/task/mutex.h"
+#include "osal/task/task.h"
+#include "plugin//plugin_buffer.h"
 #include "refbase.h"
 #include "surface/surface.h"
 
@@ -30,43 +30,46 @@ namespace Media {
 namespace Plugins {
 class SurfaceMemory : public Memory {
 public:
-    ~SurfaceMemory();
+  ~SurfaceMemory();
 
-    sptr<SurfaceBuffer> GetSurfaceBuffer();
+  sptr<SurfaceBuffer> GetSurfaceBuffer();
 
-    int32_t GetFlushFence();
+  int32_t GetFlushFence();
 
-    BufferHandle *GetBufferHandle();
+  BufferHandle *GetBufferHandle();
 
-    uint32_t GetSurfaceBufferStride();
+  uint32_t GetSurfaceBufferStride();
 
-    void SetNeedRender(bool needRender);
+  void SetNeedRender(bool needRender);
 
 protected:
-    uint8_t* GetRealAddr() const override;
+  uint8_t *GetRealAddr() const override;
 
 private:
-    explicit SurfaceMemory(size_t capacity, std::shared_ptr<Allocator> allocator = nullptr, size_t align = 1);
-    explicit SurfaceMemory(sptr<SurfaceBuffer> surfaceBuffer, int32_t surfaceCapacity);
+  explicit SurfaceMemory(size_t capacity,
+                         std::shared_ptr<Allocator> allocator = nullptr,
+                         size_t align = 1);
+  explicit SurfaceMemory(sptr<SurfaceBuffer> surfaceBuffer,
+                         int32_t surfaceCapacity);
 
-    void AllocSurfaceBuffer();
-    void ReleaseSurfaceBuffer();
+  void AllocSurfaceBuffer();
+  void ReleaseSurfaceBuffer();
 
-    mutable Mutex memMutex_ {};
+  mutable Mutex memMutex_{};
 
-    /// Surface buffer
-    sptr<SurfaceBuffer> surfaceBuffer_ {nullptr};
+  /// Surface buffer
+  sptr<SurfaceBuffer> surfaceBuffer_{nullptr};
 
-    std::shared_ptr<SurfaceAllocator> surfaceAllocator_ {nullptr};
+  std::shared_ptr<SurfaceAllocator> surfaceAllocator_{nullptr};
 
-    /// the fence fd for Surface
-    int32_t fence_ {-1};
+  /// the fence fd for Surface
+  int32_t fence_{-1};
 
-    uint32_t stride_ {0};
+  uint32_t stride_{0};
 
-    bool needRender_ {false};
+  bool needRender_{false};
 
-    friend class Buffer;
+  friend class Buffer;
 };
 } // namespace Plugins
 } // namespace Media

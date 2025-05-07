@@ -25,10 +25,12 @@ using namespace OHOS::NetManagerStandard;
 } // namespace
 
 NetDnsResultCallbackProxy::NetDnsResultCallbackProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<INetDnsResultCallback>(impl) {}
+    : IRemoteProxy<INetDnsResultCallback>(impl)
+{
+}
 
 int32_t NetDnsResultCallbackProxy::OnDnsResultReport(uint32_t listsize,
-    const std::list<NetDnsResultReport> dnsResultReport)
+                                                     const std::list<NetDnsResultReport> dnsResultReport)
 {
     NETNATIVE_LOG_D("Proxy OnDnsResultReport");
     MessageParcel data;
@@ -41,9 +43,9 @@ int32_t NetDnsResultCallbackProxy::OnDnsResultReport(uint32_t listsize,
     if (!data.WriteUint32(size)) {
         return false;
     }
-   
+
     if (size > 0) {
-        for (NetDnsResultReport report: dnsResultReport) {
+        for (NetDnsResultReport report : dnsResultReport) {
             if (!report.Marshalling(data)) {
                 NETNATIVE_LOGE("NetDnsResultReport Marshalling failed");
                 return NETMANAGER_ERR_WRITE_DATA_FAIL;
@@ -60,9 +62,8 @@ int32_t NetDnsResultCallbackProxy::OnDnsResultReport(uint32_t listsize,
     MessageParcel reply;
     MessageOption option;
     option.SetFlags(MessageOption::TF_ASYNC);
-    int32_t ret =
-        remote->SendRequest(static_cast<uint32_t>(NetDnsResultInterfaceCode::ON_DNS_RESULT_REPORT),
-                            data, reply, option);
+    int32_t ret = remote->SendRequest(static_cast<uint32_t>(NetDnsResultInterfaceCode::ON_DNS_RESULT_REPORT), data,
+                                      reply, option);
     if (ret != ERR_NONE) {
         NETNATIVE_LOGE("proxy SendRequest failed, error: [%{public}d]", ret);
         return NETMANAGER_ERR_OPERATION_FAILED;

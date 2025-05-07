@@ -22,13 +22,13 @@
 namespace panda::ecmascript::kungfu {
 class CGStackMapInfo {
 public:
-    enum CGStackMapKind {
-        kLLVMStackMapInfo,
-        kLiteCGStackMapInfo,
-    };
-    CGStackMapInfo() = default;
-    virtual ~CGStackMapInfo() = default;
-    virtual CGStackMapKind GetStackMapKind() const = 0;
+  enum CGStackMapKind {
+    kLLVMStackMapInfo,
+    kLiteCGStackMapInfo,
+  };
+  CGStackMapInfo() = default;
+  virtual ~CGStackMapInfo() = default;
+  virtual CGStackMapKind GetStackMapKind() const = 0;
 };
 } // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_CG_STACKMAP_TYPE_H
+#endif // ECMASCRIPT_CG_STACKMAP_TYPE_H

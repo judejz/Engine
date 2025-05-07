@@ -92,4 +92,4 @@ std::unique_ptr<NapiRawValue> BridgeJsonCodec::DecodeInner(const DecodeValue& de
 
     return std::move(rawValue);
 }
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge

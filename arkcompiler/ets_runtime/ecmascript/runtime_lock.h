@@ -21,19 +21,16 @@
 namespace panda::ecmascript {
 class RuntimeLockHolder {
 public:
-    RuntimeLockHolder(JSThread *thread, Mutex &mtx);
+  RuntimeLockHolder(JSThread *thread, Mutex &mtx);
 
-    ~RuntimeLockHolder()
-    {
-        mtx_.Unlock();
-    }
+  ~RuntimeLockHolder() { mtx_.Unlock(); }
 
 private:
-    JSThread *thread_;
-    Mutex &mtx_;
+  JSThread *thread_;
+  Mutex &mtx_;
 
-    NO_COPY_SEMANTIC(RuntimeLockHolder);
-    NO_MOVE_SEMANTIC(RuntimeLockHolder);
+  NO_COPY_SEMANTIC(RuntimeLockHolder);
+  NO_MOVE_SEMANTIC(RuntimeLockHolder);
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_RUNTIME_LOCK_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_RUNTIME_LOCK_H

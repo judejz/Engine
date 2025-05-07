@@ -19,36 +19,35 @@
 
 namespace panda::es2panda::checker {
 
-IndexInfo *IndexInfo::Copy(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes)
-{
-    return allocator->New<IndexInfo>(type_->Instantiate(allocator, relation, globalTypes), paramName_, readonly_);
+IndexInfo *IndexInfo::Copy(ArenaAllocator *allocator, TypeRelation *relation,
+                           GlobalTypesHolder *globalTypes) {
+  return allocator->New<IndexInfo>(
+      type_->Instantiate(allocator, relation, globalTypes), paramName_,
+      readonly_);
 }
 
-void IndexInfo::ToString(std::stringstream &ss, bool numIndex) const
-{
-    if (readonly_) {
-        ss << "readonly ";
-    }
+void IndexInfo::ToString(std::stringstream &ss, bool numIndex) const {
+  if (readonly_) {
+    ss << "readonly ";
+  }
 
-    ss << "[" << paramName_ << ": ";
+  ss << "[" << paramName_ << ": ";
 
-    if (numIndex) {
-        ss << "number]: ";
-    } else {
-        ss << "string]: ";
-    }
+  if (numIndex) {
+    ss << "number]: ";
+  } else {
+    ss << "string]: ";
+  }
 
-    type_->ToString(ss);
+  type_->ToString(ss);
 }
 
-void IndexInfo::Identical(TypeRelation *relation, IndexInfo *other)
-{
-    relation->IsIdenticalTo(type_, other->GetType());
+void IndexInfo::Identical(TypeRelation *relation, IndexInfo *other) {
+  relation->IsIdenticalTo(type_, other->GetType());
 }
 
-void IndexInfo::AssignmentTarget(TypeRelation *relation, IndexInfo *source)
-{
-    relation->IsAssignableTo(source->GetType(), type_);
+void IndexInfo::AssignmentTarget(TypeRelation *relation, IndexInfo *source) {
+  relation->IsAssignableTo(source->GetType(), type_);
 }
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

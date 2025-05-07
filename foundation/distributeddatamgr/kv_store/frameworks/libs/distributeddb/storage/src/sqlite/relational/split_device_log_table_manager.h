@@ -20,20 +20,27 @@
 namespace DistributedDB {
 class SplitDeviceLogTableManager : public SqliteLogTableManager {
 public:
-    SplitDeviceLogTableManager() = default;
-    ~SplitDeviceLogTableManager() override = default;
+  SplitDeviceLogTableManager() = default;
+  ~SplitDeviceLogTableManager() override = default;
 
-    // The parameter "references" is "", "NEW." or "OLD.". "identity" is a hash string that identifies a device.
-    std::string CalcPrimaryKeyHash(const std::string &references, const TableInfo &table,
-        const std::string &identity) override;
+  // The parameter "references" is "", "NEW." or "OLD.". "identity" is a hash
+  // string that identifies a device.
+  std::string CalcPrimaryKeyHash(const std::string &references,
+                                 const TableInfo &table,
+                                 const std::string &identity) override;
+
 private:
-    std::string GetPrimaryKeySql(const TableInfo &table) override;
+  std::string GetPrimaryKeySql(const TableInfo &table) override;
 
-    // The parameter "identity" is a hash string that identifies a device. The same for the next two functions.
-    std::string GetInsertTrigger(const TableInfo &table, const std::string &identity) override;
-    std::string GetUpdateTrigger(const TableInfo &table, const std::string &identity) override;
-    std::string GetDeleteTrigger(const TableInfo &table, const std::string &identity) override;
-    std::vector<std::string> GetDropTriggers(const TableInfo &table) override;
+  // The parameter "identity" is a hash string that identifies a device. The
+  // same for the next two functions.
+  std::string GetInsertTrigger(const TableInfo &table,
+                               const std::string &identity) override;
+  std::string GetUpdateTrigger(const TableInfo &table,
+                               const std::string &identity) override;
+  std::string GetDeleteTrigger(const TableInfo &table,
+                               const std::string &identity) override;
+  std::vector<std::string> GetDropTriggers(const TableInfo &table) override;
 };
 } // namespace DistributedDB
 #endif // SPLICT_DEVICE_LOG_TABLE_MANAGER_H

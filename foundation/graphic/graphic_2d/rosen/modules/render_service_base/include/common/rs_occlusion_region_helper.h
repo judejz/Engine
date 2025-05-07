@@ -16,42 +16,44 @@
 #define RENDER_SERVICE_BASE_CORE_COMMON_RS_OCCLUSION_REGION_HELPER_H
 
 #include <limits.h>
+
 #include "common/rs_occlusion_region.h"
 namespace OHOS {
 namespace Rosen {
 namespace Occlusion {
 
 enum RectType {
-    LHS_ONLY = 1,       // 001
-    LHS_RHS_BOTH = 2,   // 010
-    RHS_ONLY = 4        // 100
+    LHS_ONLY = 1,     // 001
+    LHS_RHS_BOTH = 2, // 010
+    RHS_ONLY = 4      // 100
 };
 
 class RectsPtr {
 public:
     std::vector<Rect>::const_iterator rects_;
     size_t count_ = 0;
-    inline RectsPtr(const RectsPtr &rhs) : rects_(rhs.rects_), count_(rhs.count_) {}
-    inline RectsPtr(const std::vector<Rect>::const_iterator &r, size_t c) : rects_(r), count_(c) {}
+    inline RectsPtr(const RectsPtr& rhs) : rects_(rhs.rects_), count_(rhs.count_) {}
+    inline RectsPtr(const std::vector<Rect>::const_iterator& r, size_t c) : rects_(r), count_(c) {}
     ~RectsPtr() {}
 };
 class Assembler {
 public:
-    explicit Assembler(Region &r)
+    explicit Assembler(Region& r)
         : storage_(r.GetRegionRectsRef()), bound_(r.GetBoundRef()), lastRectRowBegin_(), end_(), cur_()
     {
         storage_.clear();
-        bound_ = Rect{INT_MAX, INT_MAX, INT_MIN, INT_MIN, false};
+        bound_ = Rect { INT_MAX, INT_MAX, INT_MIN, INT_MIN, false };
     }
-    void Insert(const Rect &r); // insert a Rect into span
+    void Insert(const Rect& r); // insert a Rect into span
     void FlushVerticalSpan();
     bool CurrentSpanCanMerge() const;
     void MergeSpanVertically();
     ~Assembler();
+
 private:
-    std::vector<Rect> &storage_;            // current all rects storage
-    Rect &bound_;                           // current bound
-    std::vector<Rect> rectsRow_;            // current span rects; will be dumped into storage every otter loop
+    std::vector<Rect>& storage_; // current all rects storage
+    Rect& bound_;                // current bound
+    std::vector<Rect> rectsRow_; // current span rects; will be dumped into storage every otter loop
     std::vector<Rect>::iterator lastRectRowBegin_;
     std::vector<Rect>::iterator end_;
     std::vector<Rect>::iterator cur_;
@@ -65,13 +67,13 @@ public:
 
     Looper() : lhsStart_(INT_MAX), lhsEnd_(INT_MAX), rhsStart_(INT_MAX), rhsEnd_(INT_MAX) {}
     virtual ~Looper() {}
-    inline RectType GetEdgeRelation(int &head, int &tail, bool &more_lhs, bool &more_rhs);
+    inline RectType GetEdgeRelation(int& head, int& tail, bool& more_lhs, bool& more_rhs);
 };
 class OuterLooper : protected Looper {
 public:
     RectsPtr lhs_;
     RectsPtr rhs_;
-    inline OuterLooper(const RectsPtr &lhs, const RectsPtr &rhs) : lhs_(lhs), rhs_(rhs)
+    inline OuterLooper(const RectsPtr& lhs, const RectsPtr& rhs) : lhs_(lhs), rhs_(rhs)
     {
         if (lhs_.count_) {
             Looper::lhsStart_ = lhs_.rects_->top_;
@@ -83,9 +85,9 @@ public:
         }
     }
     ~OuterLooper() {}
-    RectType NextScanline(int &curTop, int &curBottom);
+    RectType NextScanline(int& curTop, int& curBottom);
     inline void MoveScanline(bool moreLhs, bool moreRhs);
-    void MoveScanline(RectsPtr &r, int &top, int &bottom);
+    void MoveScanline(RectsPtr& r, int& top, int& bottom);
     inline bool isDone() const
     {
         return lhs_.count_ == 0 && rhs_.count_ == 0;
@@ -95,20 +97,19 @@ class InnerLooper : protected Looper {
 public:
     RectsPtr lhs_;
     RectsPtr rhs_;
-    inline InnerLooper(const RectsPtr &lhs, const RectsPtr &rhs)
-        : lhs_(lhs), rhs_(rhs) {}
-    InnerLooper(const OuterLooper &outer) : lhs_(outer.lhs_), rhs_(outer.rhs_) {}
+    inline InnerLooper(const RectsPtr& lhs, const RectsPtr& rhs) : lhs_(lhs), rhs_(rhs) {}
+    InnerLooper(const OuterLooper& outer) : lhs_(outer.lhs_), rhs_(outer.rhs_) {}
     ~InnerLooper() {}
     void Init(RectType relationship);
-    RectType NextRect(int &curLeft, int &curRight);
+    RectType NextRect(int& curLeft, int& curRight);
     inline void MoveRect(bool moreLhs, bool moreRhs);
-    void MoveRect(RectsPtr &r, int &left, int &right);
+    void MoveRect(RectsPtr& r, int& left, int& right);
     inline bool IsDone() const
     {
         return lhsStart_ == INT_MAX && rhsStart_ == INT_MAX;
     }
 };
-}
-}
-}
-#endif //RENDER_SERVICE_BASE_CORE_COMMON_RS_OCCLUSION_REGION_HELPER_H
+} // namespace Occlusion
+} // namespace Rosen
+} // namespace OHOS
+#endif // RENDER_SERVICE_BASE_CORE_COMMON_RS_OCCLUSION_REGION_HELPER_H

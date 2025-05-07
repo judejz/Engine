@@ -25,11 +25,15 @@
 extern "C" {
 #endif
 
-CfResult HcfX509CertChainByEncSpiCreate(const CfEncodingBlob *inStream, HcfX509CertChainSpi **spi);
-CfResult HcfX509CertChainByArrSpiCreate(const HcfX509CertificateArray *inCerts, HcfX509CertChainSpi **spi);
-CfResult HcfX509CertChainByParamsSpiCreate(const HcfX509CertChainBuildParameters *inParams, HcfX509CertChainSpi **spi);
+CfResult HcfX509CertChainByEncSpiCreate(const CfEncodingBlob *inStream,
+                                        HcfX509CertChainSpi **spi);
+CfResult HcfX509CertChainByArrSpiCreate(const HcfX509CertificateArray *inCerts,
+                                        HcfX509CertChainSpi **spi);
+CfResult HcfX509CertChainByParamsSpiCreate(
+    const HcfX509CertChainBuildParameters *inParams, HcfX509CertChainSpi **spi);
 CfResult HcfX509CreateTrustAnchorWithKeyStoreFunc(
-    const CfBlob *keyStore, const CfBlob *pwd, HcfX509TrustAnchorArray **trustAnchorArray);
+    const CfBlob *keyStore, const CfBlob *pwd,
+    HcfX509TrustAnchorArray **trustAnchorArray);
 
 #ifdef __cplusplus
 }

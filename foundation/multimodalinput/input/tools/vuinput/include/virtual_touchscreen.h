@@ -22,9 +22,9 @@ namespace OHOS {
 namespace MMI {
 class VirtualTouchScreen : public VirtualDevice {
 public:
-    VirtualTouchScreen();
-    DISALLOW_COPY_AND_MOVE(VirtualTouchScreen);
-    ~VirtualTouchScreen() = default;
+  VirtualTouchScreen();
+  DISALLOW_COPY_AND_MOVE(VirtualTouchScreen);
+  ~VirtualTouchScreen() = default;
 };
 } // namespace MMI
 } // namespace OHOS

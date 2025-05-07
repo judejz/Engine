@@ -16,45 +16,47 @@
 #ifndef FOUNDATION_DM_DISPLAY_H
 #define FOUNDATION_DM_DISPLAY_H
 
-#include <string>
+#include "display_info.h"
 #include "dm_common.h"
 #include "nocopyable.h"
-#include "display_info.h"
+#include <string>
 
 namespace OHOS::Rosen {
 
 class Display : public RefBase {
-friend class DisplayManager;
+  friend class DisplayManager;
+
 public:
-    ~Display();
-    Display(const Display&) = delete;
-    Display(Display&&) = delete;
-    Display& operator=(const Display&) = delete;
-    Display& operator=(Display&&) = delete;
+  ~Display();
+  Display(const Display &) = delete;
+  Display(Display &&) = delete;
+  Display &operator=(const Display &) = delete;
+  Display &operator=(Display &&) = delete;
 
-    /**
-     * @brief Get id of the display.
-     *
-     * @return Display id.
-     */
-    DisplayId GetId() const;
+  /**
+   * @brief Get id of the display.
+   *
+   * @return Display id.
+   */
+  DisplayId GetId() const;
 
-    /**
-     * @brief Get info of the display.
-     *
-     * @return Info of the display.
-     */
-    sptr<DisplayInfo> GetDisplayInfo() const;
+  /**
+   * @brief Get info of the display.
+   *
+   * @return Info of the display.
+   */
+  sptr<DisplayInfo> GetDisplayInfo() const;
 
 protected:
-    // No more methods or variables can be defined here.
-    Display(const std::string& name, sptr<DisplayInfo> info);
+  // No more methods or variables can be defined here.
+  Display(const std::string &name, sptr<DisplayInfo> info);
+
 private:
-    // No more methods or variables can be defined here.
-    void UpdateDisplayInfo(sptr<DisplayInfo>) const;
-    void UpdateDisplayInfo() const;
-    class Impl;
-    sptr<Impl> pImpl_;
+  // No more methods or variables can be defined here.
+  void UpdateDisplayInfo(sptr<DisplayInfo>) const;
+  void UpdateDisplayInfo() const;
+  class Impl;
+  sptr<Impl> pImpl_;
 };
 } // namespace OHOS::Rosen
 

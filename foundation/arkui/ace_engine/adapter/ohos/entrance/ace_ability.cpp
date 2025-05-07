@@ -21,8 +21,8 @@
 #include "ability_process.h"
 #include "dm/display_manager.h"
 #include "form_utils_impl.h"
-#include "ohos/init_data.h"
 #include "ipc_skeleton.h"
+#include "ohos/init_data.h"
 #include "res_config.h"
 #include "resource_manager.h"
 #include "session_info.h"
@@ -422,7 +422,8 @@ void AceAbility::OnStart(const Want& want, sptr<AAFwk::SessionInfo> sessionInfo)
                         ContainerScope scope(id);
                         taskExecutor->PostDelayedTask(
                             task, TaskExecutor::TaskType::UI, delay, "ArkUIRenderServiceTask", PriorityType::HIGH);
-                    }, id);
+                    },
+                    id);
                 if (context != nullptr) {
                     context->SetRSUIDirector(rsUiDirector);
                 }
@@ -473,11 +474,11 @@ void AceAbility::OnStart(const Want& want, sptr<AAFwk::SessionInfo> sessionInfo)
             return rect;
         });
         auto rsConfig = window->GetKeyboardAnimationConfig();
-        KeyboardAnimationCurve curveIn = {
-            rsConfig.curveIn.curveType_, rsConfig.curveIn.curveParams_, rsConfig.curveIn.duration_};
-        KeyboardAnimationCurve curveOut = {
-            rsConfig.curveOut.curveType_, rsConfig.curveOut.curveParams_, rsConfig.curveOut.duration_};
-        KeyboardAnimationConfig config = {curveIn, curveOut};
+        KeyboardAnimationCurve curveIn = { rsConfig.curveIn.curveType_, rsConfig.curveIn.curveParams_,
+            rsConfig.curveIn.duration_ };
+        KeyboardAnimationCurve curveOut = { rsConfig.curveOut.curveType_, rsConfig.curveOut.curveParams_,
+            rsConfig.curveOut.duration_ };
+        KeyboardAnimationConfig config = { curveIn, curveOut };
         context->SetKeyboardAnimationConfig(config);
         context->SetMinPlatformVersion(apiCompatibleVersion);
 
@@ -692,10 +693,11 @@ void AceAbility::OnSizeChange(const OHOS::Rosen::Rect& rect, OHOS::Rosen::Window
             Rect(Offset(rect.posX_, rect.posY_), Size(rect.width_, rect.height_)));
         pipelineContext->SetIsLayoutFullScreen(
             Ability::GetWindow()->GetMode() == Rosen::WindowMode::WINDOW_MODE_FULLSCREEN);
-        auto isNeedAvoidWindowMode = SystemProperties::GetNeedAvoidWindow() &&
+        auto isNeedAvoidWindowMode =
+            SystemProperties::GetNeedAvoidWindow() &&
             (Ability::GetWindow()->GetMode() == Rosen::WindowMode::WINDOW_MODE_FLOATING ||
-            Ability::GetWindow()->GetMode() == Rosen::WindowMode::WINDOW_MODE_SPLIT_PRIMARY ||
-            Ability::GetWindow()->GetMode() == Rosen::WindowMode::WINDOW_MODE_SPLIT_SECONDARY);
+                Ability::GetWindow()->GetMode() == Rosen::WindowMode::WINDOW_MODE_SPLIT_PRIMARY ||
+                Ability::GetWindow()->GetMode() == Rosen::WindowMode::WINDOW_MODE_SPLIT_SECONDARY);
         pipelineContext->SetIsNeedAvoidWindow(isNeedAvoidWindowMode);
     }
     auto taskExecutor = container->GetTaskExecutor();
@@ -760,8 +762,7 @@ void AceAbility::Dump(const std::vector<std::string>& params, std::vector<std::s
     CHECK_NULL_VOID(taskExecutor);
     ContainerScope scope(abilityId_);
     taskExecutor->PostSyncTask(
-        [container, params, &info] { container->Dump(params, info); },
-        TaskExecutor::TaskType::UI, "ArkUIAbilityDump");
+        [container, params, &info] { container->Dump(params, info); }, TaskExecutor::TaskType::UI, "ArkUIAbilityDump");
 }
 
 void AceAbility::OnDrag(int32_t x, int32_t y, OHOS::Rosen::DragEvent event)

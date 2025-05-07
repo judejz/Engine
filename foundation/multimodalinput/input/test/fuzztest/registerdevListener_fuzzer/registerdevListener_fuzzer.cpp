@@ -15,9 +15,9 @@
 
 #include "registerdevListener_fuzzer.h"
 
+#include "i_input_device_listener.h"
 #include "input_manager.h"
 #include "mmi_log.h"
-#include "i_input_device_listener.h"
 
 #undef MMI_LOG_TAG
 #define MMI_LOG_TAG "RegisterDevListenerFuzzTest"
@@ -26,35 +26,31 @@ namespace OHOS {
 namespace MMI {
 class InputDeviceListenerTest : public IInputDeviceListener {
 public:
-    InputDeviceListenerTest() : IInputDeviceListener() {}
-    void OnDeviceAdded(int32_t deviceId, const std::string &type) override
-    {
-        MMI_HILOGD("Add device success");
-    };
-    void OnDeviceRemoved(int32_t deviceId, const std::string &type) override
-    {
-        MMI_HILOGD("Remove device success");
-    };
+  InputDeviceListenerTest() : IInputDeviceListener() {}
+  void OnDeviceAdded(int32_t deviceId, const std::string &type) override {
+    MMI_HILOGD("Add device success");
+  };
+  void OnDeviceRemoved(int32_t deviceId, const std::string &type) override {
+    MMI_HILOGD("Remove device success");
+  };
 };
 
-void RegisterDevListenerFuzzTest(const uint8_t* data, size_t size)
-{
-    if ((data == nullptr) || (size <= 0)) {
-        return;
-    }
-    MMI_HILOGD("RegisterDevListenerFuzzTest");
-    const std::string type(reinterpret_cast<const char*>(data), size);
-    std::shared_ptr<InputDeviceListenerTest> listener = std::make_shared<InputDeviceListenerTest>();
-    InputManager::GetInstance()->RegisterDevListener(type, listener);
+void RegisterDevListenerFuzzTest(const uint8_t *data, size_t size) {
+  if ((data == nullptr) || (size <= 0)) {
+    return;
+  }
+  MMI_HILOGD("RegisterDevListenerFuzzTest");
+  const std::string type(reinterpret_cast<const char *>(data), size);
+  std::shared_ptr<InputDeviceListenerTest> listener =
+      std::make_shared<InputDeviceListenerTest>();
+  InputManager::GetInstance()->RegisterDevListener(type, listener);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::MMI::RegisterDevListenerFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::MMI::RegisterDevListenerFuzzTest(data, size);
+  return 0;
 }
-

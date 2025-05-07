@@ -22,76 +22,67 @@ namespace panda::ecmascript {
 class JSThread;
 
 enum class SharedMarkStatus : uint8_t {
-    READY_TO_CONCURRENT_MARK,
-    CONCURRENT_MARKING_OR_FINISHED,
+  READY_TO_CONCURRENT_MARK,
+  CONCURRENT_MARKING_OR_FINISHED,
 };
 
 enum class DaemonTaskType : uint32_t {
-    TRIGGER_CONCURRENT_MARK,
-    TRIGGER_COLLECT_GARBAGE,
-    TERMINATE_DAEMON,
+  TRIGGER_CONCURRENT_MARK,
+  TRIGGER_COLLECT_GARBAGE,
+  TERMINATE_DAEMON,
 };
 
 /**
  * Tasks in the same TaskGroup do not need to be posted repeatedly,
- * e.g. if a TRIGGER_CONCURRENT_MARK is posted, TRIGGER_COLLECT_GARBAGE is not needed.
-*/
+ * e.g. if a TRIGGER_CONCURRENT_MARK is posted, TRIGGER_COLLECT_GARBAGE is not
+ * needed.
+ */
 enum class DaemonTaskGroup : uint32_t {
-    NONE = 0,
-    GC_GROUP = 1 << 0,
-    TERMINATE_GROUP = 1 << 1,
+  NONE = 0,
+  GC_GROUP = 1 << 0,
+  TERMINATE_GROUP = 1 << 1,
 };
 
-using TaskRunner = void(*)();
+using TaskRunner = void (*)();
 
 class DaemonTask {
 public:
-    explicit DaemonTask(JSThread *thread, DaemonTaskType taskType, DaemonTaskGroup taskGroup, TaskRunner runner)
-        : thread_(thread), taskType_(taskType), taskGroup_(taskGroup), runner_(runner) {}
-    ~DaemonTask() = default;
+  explicit DaemonTask(JSThread *thread, DaemonTaskType taskType,
+                      DaemonTaskGroup taskGroup, TaskRunner runner)
+      : thread_(thread), taskType_(taskType), taskGroup_(taskGroup),
+        runner_(runner) {}
+  ~DaemonTask() = default;
 
-    JSThread *GetJSThread() const
-    {
-        return thread_;
-    }
+  JSThread *GetJSThread() const { return thread_; }
 
-    DaemonTaskType GetTaskType() const
-    {
-        return taskType_;
-    }
+  DaemonTaskType GetTaskType() const { return taskType_; }
 
-    DaemonTaskGroup GetTaskGroup() const
-    {
-        return taskGroup_;
-    }
+  DaemonTaskGroup GetTaskGroup() const { return taskGroup_; }
 
-    void Run()
-    {
-        runner_();
-    }
+  void Run() { runner_(); }
 
 private:
-    JSThread *thread_;
-    DaemonTaskType taskType_;
-    DaemonTaskGroup taskGroup_;
-    TaskRunner runner_;
+  JSThread *thread_;
+  DaemonTaskType taskType_;
+  DaemonTaskGroup taskGroup_;
+  TaskRunner runner_;
 };
 
-template<TriggerGCType gcType, GCReason gcReason>
+template <TriggerGCType gcType, GCReason gcReason>
 class TriggerConcurrentMarkTask : public DaemonTask {
 public:
-    explicit TriggerConcurrentMarkTask(JSThread *thread);
+  explicit TriggerConcurrentMarkTask(JSThread *thread);
 };
 
-template<TriggerGCType gcType, GCReason gcReason>
+template <TriggerGCType gcType, GCReason gcReason>
 class TriggerCollectGarbageTask : public DaemonTask {
 public:
-    explicit TriggerCollectGarbageTask(JSThread *thread);
+  explicit TriggerCollectGarbageTask(JSThread *thread);
 };
 
 class TerminateDaemonTask : public DaemonTask {
 public:
-    explicit TerminateDaemonTask(JSThread *thread);
+  explicit TerminateDaemonTask(JSThread *thread);
 };
-}  // namespace panda::ecmascript
-#endif //ECMASCRIPT_DAEMON_TASK_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_DAEMON_TASK_H

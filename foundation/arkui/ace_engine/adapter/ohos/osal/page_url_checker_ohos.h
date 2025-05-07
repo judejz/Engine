@@ -16,22 +16,21 @@
 #ifndef FOUNDATION_ACE_ADAPTER_OHOS_OSAL_PAGE_URL_CHECKER_OHOS_H
 #define FOUNDATION_ACE_ADAPTER_OHOS_OSAL_PAGE_URL_CHECKER_OHOS_H
 
-#include "frameworks/core/common/page_url_checker.h"
-
 #include "bundlemgr/bundle_mgr_interface.h"
 #include "interfaces/inner_api/ace/ui_content.h"
+
+#include "frameworks/core/common/page_url_checker.h"
 
 namespace OHOS::Ace {
 class PageUrlCheckerOhos : public PageUrlChecker {
     DECLARE_ACE_TYPE(PageUrlCheckerOhos, PageUrlChecker)
 
 public:
-    explicit PageUrlCheckerOhos(
-        const std::shared_ptr<OHOS::AbilityRuntime::Context>& context) : context_(context) {}
-    PageUrlCheckerOhos(
-        const std::shared_ptr<OHOS::AbilityRuntime::Context>& context,
+    explicit PageUrlCheckerOhos(const std::shared_ptr<OHOS::AbilityRuntime::Context>& context) : context_(context) {}
+    PageUrlCheckerOhos(const std::shared_ptr<OHOS::AbilityRuntime::Context>& context,
         const std::shared_ptr<OHOS::AppExecFwk::AbilityInfo>& abilityInfo)
-        : context_(context), abilityInfo_(abilityInfo) {}
+        : context_(context), abilityInfo_(abilityInfo)
+    {}
     ~PageUrlCheckerOhos() = default;
     void LoadPageUrl(const std::string& url, const std::function<void()>& callback,
         const std::function<void(int32_t, const std::string&)>& silentInstallErrorCallBack) override;
@@ -46,8 +45,8 @@ private:
     std::shared_ptr<OHOS::AbilityRuntime::Context> context_;
     std::shared_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo_;
     std::function<std::string(const std::string&)> moduleNameCallback_;
-    void GetTargetPageInfo(const std::string& pageName, std::string& targetBundleName,
-        std::string& targetModuleName) const;
+    void GetTargetPageInfo(
+        const std::string& pageName, std::string& targetBundleName, std::string& targetModuleName) const;
 };
 } // namespace OHOS::Ace
 

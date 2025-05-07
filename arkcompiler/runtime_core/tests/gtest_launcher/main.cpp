@@ -49,11 +49,8 @@ void HandleTimeout(int sig)
         std::stringstream out;
         out << getppid();
         std::string ppid_str = out.str();
-        execlp(GDB_PATH_STR, "-q", "--batch",
-               "-p", ppid_str.c_str(),
-               "-ex", "info threads",
-               "-ex", "thread apply all bt",
-               "-ex", "kill", nullptr);
+        execlp(GDB_PATH_STR, "-q", "--batch", "-p", ppid_str.c_str(), "-ex", "info threads", "-ex",
+               "thread apply all bt", "-ex", "kill", nullptr);
     }
 }
 

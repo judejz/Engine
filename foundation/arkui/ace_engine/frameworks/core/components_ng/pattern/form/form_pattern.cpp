@@ -128,8 +128,7 @@ void FormPattern::OnAttachToFrameNode()
         CHECK_NULL_VOID(context);
         auto subContainer = pattern->GetSubContainer();
         CHECK_NULL_VOID(subContainer);
-        auto uiTaskExecutor =
-            SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+        auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
         auto id = subContainer->GetRunningCardId();
         FormManager::GetInstance().AddSubContainer(id, subContainer);
         uiTaskExecutor.PostDelayedTask(
@@ -313,7 +312,7 @@ void FormPattern::TakeSurfaceCaptureForUI()
         TAG_LOGI(AceLogTag::ACE_FORM, "Frs node is detached, cancel snapshot.");
         return;
     }
-    
+
     if (isDynamic_) {
         formLinkInfos_.clear();
     }
@@ -331,8 +330,7 @@ void FormPattern::TakeSurfaceCaptureForUI()
         return;
     }
 
-    if (formChildrenNodeMap_.find(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE)
-        == formChildrenNodeMap_.end()) {
+    if (formChildrenNodeMap_.find(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE) == formChildrenNodeMap_.end()) {
         SnapshotSurfaceNode();
         return;
     }
@@ -349,7 +347,7 @@ void FormPattern::TakeSurfaceCaptureForUI()
         },
         DELAY_TIME_FOR_FORM_SNAPSHOT_EXTRA, "ArkUIFormDelaySnapshotSurfaceNode");
 }
- 
+
 void FormPattern::SnapshotSurfaceNode()
 {
     auto externalContext = DynamicCast<NG::RosenRenderContext>(GetExternalRenderContext());
@@ -367,13 +365,14 @@ void FormPattern::OnSnapshot(std::shared_ptr<Media::PixelMap> pixelMap)
     CHECK_NULL_VOID(host);
     auto context = host->GetContext();
     CHECK_NULL_VOID(context);
-    auto uiTaskExecutor =
-        SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-    uiTaskExecutor.PostTask([weak = WeakClaim(this), pixelMap] {
-        auto formPattern = weak.Upgrade();
-        CHECK_NULL_VOID(formPattern);
-        formPattern->HandleOnSnapshot(pixelMap);
-        }, "ArkUIFormHandleOnSnapshot");
+    auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+    uiTaskExecutor.PostTask(
+        [weak = WeakClaim(this), pixelMap] {
+            auto formPattern = weak.Upgrade();
+            CHECK_NULL_VOID(formPattern);
+            formPattern->HandleOnSnapshot(pixelMap);
+        },
+        "ArkUIFormHandleOnSnapshot");
 }
 
 void FormPattern::HandleOnSnapshot(std::shared_ptr<Media::PixelMap> pixelMap)
@@ -437,8 +436,7 @@ void FormPattern::SetNonTransparentAfterRecover()
 {
     ACE_FUNCTION_TRACE();
     // set frs node non transparent
-    if (formChildrenNodeMap_.find(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE)
-        == formChildrenNodeMap_.end()) {
+    if (formChildrenNodeMap_.find(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE) == formChildrenNodeMap_.end()) {
         UpdateChildNodeOpacity(FormChildNodeType::FORM_SURFACE_NODE, NON_TRANSPARENT_VAL);
         TAG_LOGI(AceLogTag::ACE_FORM, "setOpacity:1");
     } else {
@@ -477,16 +475,15 @@ RefPtr<FrameNode> FormPattern::CreateImageNode()
     auto formNode = DynamicCast<FormNode>(host);
     CHECK_NULL_RETURN(formNode, nullptr);
     auto imageId = formNode->GetImageId();
-    RefPtr<FrameNode> imageNode = FrameNode::CreateFrameNode(V2::IMAGE_ETS_TAG, imageId,
-        AceType::MakeRefPtr<ImagePattern>());
+    RefPtr<FrameNode> imageNode =
+        FrameNode::CreateFrameNode(V2::IMAGE_ETS_TAG, imageId, AceType::MakeRefPtr<ImagePattern>());
     CHECK_NULL_RETURN(imageNode, nullptr);
     AddFormChildNode(FormChildNodeType::FORM_STATIC_IMAGE_NODE, imageNode);
     auto imagePattern = imageNode->GetPattern<ImagePattern>();
     CHECK_NULL_RETURN(imagePattern, nullptr);
     imagePattern->SetSyncLoad(true);
     RefPtr<FrameNode> disableStyleRootNode = GetFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE);
-    disableStyleRootNode == nullptr ? host->AddChild(imageNode) :
-        host->AddChildBefore(imageNode, disableStyleRootNode);
+    disableStyleRootNode == nullptr ? host->AddChild(imageNode) : host->AddChildBefore(imageNode, disableStyleRootNode);
     auto eventHub = imageNode->GetOrCreateGestureEventHub();
     if (eventHub != nullptr) {
         eventHub->RemoveDragEvent();
@@ -518,8 +515,7 @@ void FormPattern::UpdateImageNode()
     auto externalContext = DynamicCast<NG::RosenRenderContext>(imageNode->GetRenderContext());
     CHECK_NULL_VOID(externalContext);
     externalContext->SetVisible(true);
-    if (formChildrenNodeMap_.find(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE)
-        != formChildrenNodeMap_.end()) {
+    if (formChildrenNodeMap_.find(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE) != formChildrenNodeMap_.end()) {
         externalContext->SetOpacity(TRANSPARENT_VAL);
     }
     imageNode->MarkModifyDone();
@@ -581,7 +577,7 @@ void FormPattern::OnModifyDone()
 
     auto layoutProperty = host->GetLayoutProperty<FormLayoutProperty>();
     CHECK_NULL_VOID(layoutProperty);
-    auto &&layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
+    auto&& layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
     CHECK_NULL_VOID(layoutConstraint);
     auto size = layoutConstraint->selfIdealSize;
     CHECK_NULL_VOID(size);
@@ -603,7 +599,7 @@ void FormPattern::OnModifyDone()
     auto info = layoutProperty->GetRequestFormInfo().value_or(RequestFormInfo());
     info.width = Dimension(width.ConvertToPx());
     info.height = Dimension(height.ConvertToPx());
-    auto &&borderWidthProperty = layoutProperty->GetBorderWidthProperty();
+    auto&& borderWidthProperty = layoutProperty->GetBorderWidthProperty();
     float borderWidth = 0.0f;
     if (borderWidthProperty && borderWidthProperty->topDimen) {
         borderWidth = borderWidthProperty->topDimen->ConvertToPx();
@@ -634,13 +630,13 @@ bool FormPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, c
     auto info = layoutProperty->GetRequestFormInfo().value_or(RequestFormInfo());
     info.width = Dimension(size.Width());
     info.height = Dimension(size.Height());
-    if (std::isinf(info.width.Value()) || std::isnan(info.width.Value()) || std::isinf(info.height.Value())
-        || std::isnan(info.height.Value())) {
-        TAG_LOGE(AceLogTag::ACE_FORM, "size invalid, width:%{public}f height:%{public}f",
-            info.width.Value(), info.height.Value());
+    if (std::isinf(info.width.Value()) || std::isnan(info.width.Value()) || std::isinf(info.height.Value()) ||
+        std::isnan(info.height.Value())) {
+        TAG_LOGE(AceLogTag::ACE_FORM, "size invalid, width:%{public}f height:%{public}f", info.width.Value(),
+            info.height.Value());
         return false;
     }
-    auto &&borderWidthProperty = layoutProperty->GetBorderWidthProperty();
+    auto&& borderWidthProperty = layoutProperty->GetBorderWidthProperty();
     float borderWidth = 0.0f;
     if (borderWidthProperty && borderWidthProperty->topDimen) {
         borderWidth = borderWidthProperty->topDimen->ConvertToPx();
@@ -677,11 +673,11 @@ void FormPattern::AddFormComponent(const RequestFormInfo& info)
         TAG_LOGW(AceLogTag::ACE_FORM, "Invalid form size.");
         return;
     }
-    TAG_LOGI(AceLogTag::ACE_FORM, "width: %{public}f   height: %{public}f  borderWidth: %{public}f",
-        info.width.Value(), info.height.Value(), info.borderWidth);
+    TAG_LOGI(AceLogTag::ACE_FORM, "width: %{public}f   height: %{public}f  borderWidth: %{public}f", info.width.Value(),
+        info.height.Value(), info.borderWidth);
     cardInfo_ = info;
-    if (info.dimension == static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1)
-        || info.shape == FORM_SHAPE_CIRCLE) {
+    if (info.dimension == static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1) ||
+        info.shape == FORM_SHAPE_CIRCLE) {
         BorderRadiusProperty borderRadius;
         Dimension diameter = std::min(info.width, info.height);
         borderRadius.SetRadius(diameter / ARC_RADIUS_TO_DIAMETER);
@@ -753,8 +749,8 @@ void FormPattern::UpdateFormComponent(const RequestFormInfo& info)
             auto renderContext = host->GetRenderContext();
             CHECK_NULL_VOID(renderContext);
             auto opacity = renderContext->GetOpacityValue(NON_TRANSPARENT_VAL);
-            TAG_LOGI(AceLogTag::ACE_FORM, "Static-form, current opacity: %{public}f, visible: %{public}d",
-                opacity, static_cast<int>(visible));
+            TAG_LOGI(AceLogTag::ACE_FORM, "Static-form, current opacity: %{public}f, visible: %{public}d", opacity,
+                static_cast<int>(visible));
             if (visible == VisibleType::VISIBLE && opacity == NON_TRANSPARENT_VAL) {
                 HandleSnapshot(DELAY_TIME_FOR_FORM_SNAPSHOT_3S);
             }
@@ -775,8 +771,8 @@ void FormPattern::UpdateFormComponentSize(const RequestFormInfo& info)
     if (formManagerBridge_) {
         formManagerBridge_->NotifySurfaceChange(info.width.Value(), info.height.Value(), info.borderWidth);
     } else {
-        TAG_LOGE(AceLogTag::ACE_FORM, "form manager delagate is nullptr, card id is %{public}" PRId64 ".",
-            cardInfo_.id);
+        TAG_LOGE(
+            AceLogTag::ACE_FORM, "form manager delagate is nullptr, card id is %{public}" PRId64 ".", cardInfo_.id);
     }
 
     auto imageNode = GetFormChildNode(FormChildNodeType::FORM_STATIC_IMAGE_NODE);
@@ -820,8 +816,9 @@ void FormPattern::UpdateTimeLimitFontCfg()
     CHECK_NULL_VOID(columnNode);
     auto renderContext = columnNode->GetRenderContext();
     CHECK_NULL_VOID(renderContext);
-    renderContext->UpdateBackgroundColor(SystemProperties::GetColorMode() == ColorMode::DARK ?
-        Color(FORBIDDEN_BG_COLOR_DARK) : Color(FORBIDDEN_BG_COLOR_LIGHT));
+    renderContext->UpdateBackgroundColor(SystemProperties::GetColorMode() == ColorMode::DARK
+                                             ? Color(FORBIDDEN_BG_COLOR_DARK)
+                                             : Color(FORBIDDEN_BG_COLOR_LIGHT));
 
     auto textNode = GetFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE);
     CHECK_NULL_VOID(textNode);
@@ -871,8 +868,9 @@ void FormPattern::LoadDisableFormStyle(const RequestFormInfo& info, bool isRefre
     CHECK_NULL_VOID(columnNode);
     auto renderContext = columnNode->GetRenderContext();
     CHECK_NULL_VOID(renderContext);
-    renderContext->UpdateBackgroundColor(SystemProperties::GetColorMode() == ColorMode::DARK ?
-        Color(FORBIDDEN_BG_COLOR_DARK) : Color(FORBIDDEN_BG_COLOR_LIGHT));
+    renderContext->UpdateBackgroundColor(SystemProperties::GetColorMode() == ColorMode::DARK
+                                             ? Color(FORBIDDEN_BG_COLOR_DARK)
+                                             : Color(FORBIDDEN_BG_COLOR_LIGHT));
 
     auto textNode = CreateTimeLimitNode();
     CHECK_NULL_VOID(textNode);
@@ -932,8 +930,8 @@ void FormPattern::LoadFormSkeleton(bool isRefresh)
     double cardHeight = cardInfo_.height.Value();
     auto colorMode = SystemProperties::GetColorMode();
     bool isDarkMode = colorMode == ColorMode::DARK;
-    std::shared_ptr<FormSkeletonParams> params = std::make_shared<FormSkeletonParams>(cardWidth,
-        cardHeight, dimension, dimensionHeight, isDarkMode);
+    std::shared_ptr<FormSkeletonParams> params =
+        std::make_shared<FormSkeletonParams>(cardWidth, cardHeight, dimension, dimensionHeight, isDarkMode);
     CreateSkeletonView(columnNode, params, dimensionHeight);
 
     auto renderContext = columnNode->GetRenderContext();
@@ -941,10 +939,11 @@ void FormPattern::LoadFormSkeleton(bool isRefresh)
         BlurStyleOption styleOption;
         styleOption.blurStyle = static_cast<BlurStyle>(static_cast<int>(BlurStyle::COMPONENT_ULTRA_THICK));
         renderContext->UpdateBackBlurStyle(styleOption);
-        renderContext->UpdateBackgroundColor(isDarkMode ?
-            Color(CONTENT_BG_COLOR_DARK) : Color(CONTENT_BG_COLOR_LIGHT));
-        double opacity = formChildrenNodeMap_.find(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE)
-            != formChildrenNodeMap_.end() ? TRANSPARENT_VAL : CONTENT_BG_OPACITY;
+        renderContext->UpdateBackgroundColor(isDarkMode ? Color(CONTENT_BG_COLOR_DARK) : Color(CONTENT_BG_COLOR_LIGHT));
+        double opacity =
+            formChildrenNodeMap_.find(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE) != formChildrenNodeMap_.end()
+                ? TRANSPARENT_VAL
+                : CONTENT_BG_OPACITY;
         renderContext->SetOpacity(opacity);
     }
     columnNode->MarkModifyDone();
@@ -958,15 +957,14 @@ void FormPattern::LoadFormSkeleton(bool isRefresh)
     layoutProperty->UpdateVisibility(visible);
 }
 
-bool FormPattern::ShouldLoadFormSkeleton(bool isTransparencyEnabled, const RequestFormInfo &info)
+bool FormPattern::ShouldLoadFormSkeleton(bool isTransparencyEnabled, const RequestFormInfo& info)
 {
     auto wantWrap = info.wantWrap;
     if (isUnTrust_) {
         return true;
     }
 
-    if (!wantWrap ||
-        !wantWrap->GetWant().GetBoolParam(OHOS::AppExecFwk::Constants::FORM_ENABLE_SKELETON_KEY, false)) {
+    if (!wantWrap || !wantWrap->GetWant().GetBoolParam(OHOS::AppExecFwk::Constants::FORM_ENABLE_SKELETON_KEY, false)) {
         TAG_LOGD(AceLogTag::ACE_FORM, "LoadFormSkeleton ignored, not enable.");
         return false;
     }
@@ -980,8 +978,7 @@ bool FormPattern::ShouldLoadFormSkeleton(bool isTransparencyEnabled, const Reque
         }
     }
 
-    if (info.renderingMode ==
-        static_cast<int32_t>(OHOS::AppExecFwk::Constants::RenderingMode::SINGLE_COLOR)) {
+    if (info.renderingMode == static_cast<int32_t>(OHOS::AppExecFwk::Constants::RenderingMode::SINGLE_COLOR)) {
         TAG_LOGD(AceLogTag::ACE_FORM, "LoadFormSkeleton ignored, single mode.");
         return false;
     }
@@ -990,11 +987,10 @@ bool FormPattern::ShouldLoadFormSkeleton(bool isTransparencyEnabled, const Reque
 
 int32_t FormPattern::GetFormDimensionHeight(int32_t dimension)
 {
-    auto iter = OHOS::AppExecFwk::Constants::DIMENSION_MAP.
-        find(static_cast<OHOS::AppExecFwk::Constants::Dimension>(dimension));
+    auto iter =
+        OHOS::AppExecFwk::Constants::DIMENSION_MAP.find(static_cast<OHOS::AppExecFwk::Constants::Dimension>(dimension));
     if (iter == OHOS::AppExecFwk::Constants::DIMENSION_MAP.end()) {
-        TAG_LOGE(AceLogTag::ACE_FORM, "GetFormDimensionHeight failed, invalid dimension: %{public}d",
-            dimension);
+        TAG_LOGE(AceLogTag::ACE_FORM, "GetFormDimensionHeight failed, invalid dimension: %{public}d", dimension);
         return 0;
     }
 
@@ -1017,8 +1013,8 @@ RefPtr<FrameNode> FormPattern::CreateTimeLimitNode()
     GetTimeLimitResource(content);
     TAG_LOGI(AceLogTag::ACE_FORM, "GetTimeLimitContent, content = %{public}s", content.c_str());
 
-    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
+    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(
+        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
     CHECK_NULL_RETURN(textNode, nullptr);
     AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE, textNode);
     auto textLayoutProperty = textNode->GetLayoutProperty<TextLayoutProperty>();
@@ -1035,8 +1031,8 @@ RefPtr<FrameNode> FormPattern::CreateTimeLimitNode()
     textLayoutProperty->UpdateFontWeight(FontWeight::BOLDER);
     Dimension fontSize(GetTimeLimitFontSize());
     textLayoutProperty->UpdateFontSize(fontSize);
-    textLayoutProperty->UpdateTextColor(SystemProperties::GetColorMode() == ColorMode::DARK ?
-        Color::WHITE : Color::BLACK);
+    textLayoutProperty->UpdateTextColor(
+        SystemProperties::GetColorMode() == ColorMode::DARK ? Color::WHITE : Color::BLACK);
     textLayoutProperty->UpdateTextAlign(TextAlign::CENTER);
     auto externalContext = DynamicCast<NG::RosenRenderContext>(textNode->GetRenderContext());
     CHECK_NULL_RETURN(externalContext, nullptr);
@@ -1046,8 +1042,8 @@ RefPtr<FrameNode> FormPattern::CreateTimeLimitNode()
     return textNode;
 }
 
-void FormPattern::CreateSkeletonView(const RefPtr<FrameNode>& parent,
-    const std::shared_ptr<FormSkeletonParams>& params, int32_t dimensionHeight)
+void FormPattern::CreateSkeletonView(
+    const RefPtr<FrameNode>& parent, const std::shared_ptr<FormSkeletonParams>& params, int32_t dimensionHeight)
 {
     float lineHeight = params->GetLineHeight();
     uint32_t fillColor = params->GetFillColor();
@@ -1058,30 +1054,28 @@ void FormPattern::CreateSkeletonView(const RefPtr<FrameNode>& parent,
     titleMargin.top = CalcLength(params->GetTitleMarginTop());
     titleMargin.left = CalcLength(lineMarginLeft);
     CalcSize titleIdealSize = { CalcLength(params->GetTitleLineWidth()), CalcLength(lineHeight) };
-    auto titleLineNode = CreateRectNode(parent, titleIdealSize, titleMargin,
-        fillColor, params->GetTitleOpacity());
+    auto titleLineNode = CreateRectNode(parent, titleIdealSize, titleMargin, fillColor, params->GetTitleOpacity());
     CHECK_NULL_VOID(titleLineNode);
 
     // 2. Set content lines
     for (int32_t i = 0; i < params->GetContentLineNum(); i++) {
         MarginProperty contentMargin;
-        contentMargin.top = CalcLength(i == 0 ? params->GetTitleContentMargins() :
-            params->GetContentMargins());
+        contentMargin.top = CalcLength(i == 0 ? params->GetTitleContentMargins() : params->GetContentMargins());
         contentMargin.left = CalcLength(lineMarginLeft);
         CalcSize contentIdealSize = { CalcLength(params->GetLineWidth()), CalcLength(lineHeight) };
-        auto contentLineNode = CreateRectNode(parent, contentIdealSize, contentMargin,
-            fillColor, params->GetContentOpacity());
+        auto contentLineNode =
+            CreateRectNode(parent, contentIdealSize, contentMargin, fillColor, params->GetContentOpacity());
         CHECK_NULL_VOID(contentLineNode);
     }
-    
+
     // 3. Set ending line if form dimension height greater than 1
     if (dimensionHeight > 1) {
         MarginProperty endingMargin;
         endingMargin.top = CalcLength(params->GetEndingLineMarginTop());
         endingMargin.left = CalcLength(lineMarginLeft);
         CalcSize endingIdealSize = { CalcLength(params->GetEndingLineWidth()), CalcLength(lineHeight) };
-        auto endingLineNode = CreateRectNode(parent, endingIdealSize, endingMargin,
-            fillColor, params->GetContentOpacity());
+        auto endingLineNode =
+            CreateRectNode(parent, endingIdealSize, endingMargin, fillColor, params->GetContentOpacity());
         CHECK_NULL_VOID(endingLineNode);
     }
 }
@@ -1113,8 +1107,8 @@ RefPtr<FrameNode> FormPattern::CreateColumnNode(FormChildNodeType formChildNodeT
 RefPtr<FrameNode> FormPattern::CreateRectNode(const RefPtr<FrameNode>& parent, const CalcSize& idealSize,
     const MarginProperty& margin, uint32_t fillColor, double opacity)
 {
-    auto rectNode = FrameNode::CreateFrameNode(V2::RECT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<RectPattern>());
+    auto rectNode = FrameNode::CreateFrameNode(
+        V2::RECT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<RectPattern>());
     MeasureProperty layoutConstraint;
     layoutConstraint.selfIdealSize = idealSize;
     layoutConstraint.maxSize = idealSize;
@@ -1157,32 +1151,32 @@ void FormPattern::InitFormManagerDelegate()
     }
     int32_t instanceID = context->GetInstanceId();
     accessibilitySessionAdapter_ = AceType::MakeRefPtr<AccessibilitySessionAdapterForm>(formManagerBridge_);
-    formManagerBridge_->AddFormAcquireCallback([weak = WeakClaim(this), instanceID](int64_t id, const std::string& path,
-                                                   const std::string& module, const std::string& data,
-                                                   const std::map<std::string, sptr<AppExecFwk::FormAshmem>>&
-                                                       imageDataMap,
-                                                   const AppExecFwk::FormJsInfo& formJsInfo,
-                                                   const FrontendType& frontendType, const FrontendType& uiSyntax) {
-        ContainerScope scope(instanceID);
-        auto form = weak.Upgrade();
-        CHECK_NULL_VOID(form);
-        auto host = form->GetHost();
-        CHECK_NULL_VOID(host);
-        auto context = host->GetContext();
-        CHECK_NULL_VOID(context);
-        auto uiTaskExecutor =
-            SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-        uiTaskExecutor.PostTask([id, path, module, data, imageDataMap, formJsInfo, weak, instanceID, frontendType,
-                                    uiSyntax] {
+    formManagerBridge_->AddFormAcquireCallback(
+        [weak = WeakClaim(this), instanceID](int64_t id, const std::string& path, const std::string& module,
+            const std::string& data, const std::map<std::string, sptr<AppExecFwk::FormAshmem>>& imageDataMap,
+            const AppExecFwk::FormJsInfo& formJsInfo, const FrontendType& frontendType, const FrontendType& uiSyntax) {
             ContainerScope scope(instanceID);
             auto form = weak.Upgrade();
             CHECK_NULL_VOID(form);
-            auto container = form->GetSubContainer();
-            CHECK_NULL_VOID(container);
-            container->SetWindowConfig({ formJsInfo.formWindow.designWidth, formJsInfo.formWindow.autoDesignWidth });
-            container->RunCard(id, path, module, data, imageDataMap, formJsInfo.formSrc, frontendType, uiSyntax);
-            }, "ArkUIFormRunCard");
-    });
+            auto host = form->GetHost();
+            CHECK_NULL_VOID(host);
+            auto context = host->GetContext();
+            CHECK_NULL_VOID(context);
+            auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+            uiTaskExecutor.PostTask(
+                [id, path, module, data, imageDataMap, formJsInfo, weak, instanceID, frontendType, uiSyntax] {
+                    ContainerScope scope(instanceID);
+                    auto form = weak.Upgrade();
+                    CHECK_NULL_VOID(form);
+                    auto container = form->GetSubContainer();
+                    CHECK_NULL_VOID(container);
+                    container->SetWindowConfig(
+                        { formJsInfo.formWindow.designWidth, formJsInfo.formWindow.autoDesignWidth });
+                    container->RunCard(
+                        id, path, module, data, imageDataMap, formJsInfo.formSrc, frontendType, uiSyntax);
+                },
+                "ArkUIFormRunCard");
+        });
 
     formManagerBridge_->AddFormUpdateCallback(
         [weak = WeakClaim(this), instanceID](int64_t id, const std::string& data,
@@ -1194,16 +1188,17 @@ void FormPattern::InitFormManagerDelegate()
             CHECK_NULL_VOID(host);
             auto context = host->GetContext();
             CHECK_NULL_VOID(context);
-            auto uiTaskExecutor =
-                SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-            uiTaskExecutor.PostTask([id, data, imageDataMap, weak, instanceID] {
-                ContainerScope scope(instanceID);
-                auto form = weak.Upgrade();
-                CHECK_NULL_VOID(form);
-                if (form->ISAllowUpdate()) {
-                    form->GetSubContainer()->UpdateCard(data, imageDataMap);
-                }
-                }, "ArkUIFormUpdateCard");
+            auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+            uiTaskExecutor.PostTask(
+                [id, data, imageDataMap, weak, instanceID] {
+                    ContainerScope scope(instanceID);
+                    auto form = weak.Upgrade();
+                    CHECK_NULL_VOID(form);
+                    if (form->ISAllowUpdate()) {
+                        form->GetSubContainer()->UpdateCard(data, imageDataMap);
+                    }
+                },
+                "ArkUIFormUpdateCard");
         });
 
     formManagerBridge_->AddFormErrorCallback(
@@ -1215,14 +1210,15 @@ void FormPattern::InitFormManagerDelegate()
             CHECK_NULL_VOID(host);
             auto context = host->GetContext();
             CHECK_NULL_VOID(context);
-            auto uiTaskExecutor =
-                SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-            uiTaskExecutor.PostTask([code, msg, weak, instanceID] {
-                ContainerScope scope(instanceID);
-                auto form = weak.Upgrade();
-                CHECK_NULL_VOID(form);
-                form->FireOnErrorEvent(code, msg);
-                }, "ArkUIFormFireErrorEvent");
+            auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+            uiTaskExecutor.PostTask(
+                [code, msg, weak, instanceID] {
+                    ContainerScope scope(instanceID);
+                    auto form = weak.Upgrade();
+                    CHECK_NULL_VOID(form);
+                    form->FireOnErrorEvent(code, msg);
+                },
+                "ArkUIFormFireErrorEvent");
         });
 
     formManagerBridge_->AddFormUninstallCallback([weak = WeakClaim(this), instanceID](int64_t formId) {
@@ -1233,14 +1229,15 @@ void FormPattern::InitFormManagerDelegate()
         CHECK_NULL_VOID(host);
         auto context = host->GetContext();
         CHECK_NULL_VOID(context);
-        auto uiTaskExecutor =
-            SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-        uiTaskExecutor.PostTask([formId, weak, instanceID] {
-            ContainerScope scope(instanceID);
-            auto form = weak.Upgrade();
-            CHECK_NULL_VOID(form);
-            form->FireOnUninstallEvent(formId);
-            }, "ArkUIFormFireUninstallEvent");
+        auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+        uiTaskExecutor.PostTask(
+            [formId, weak, instanceID] {
+                ContainerScope scope(instanceID);
+                auto form = weak.Upgrade();
+                CHECK_NULL_VOID(form);
+                form->FireOnUninstallEvent(formId);
+            },
+            "ArkUIFormFireUninstallEvent");
     });
 
     formManagerBridge_->AddFormSurfaceNodeCallback(
@@ -1251,41 +1248,43 @@ void FormPattern::InitFormManagerDelegate()
             CHECK_NULL_VOID(pipeline);
             auto executor = pipeline->GetTaskExecutor();
             CHECK_NULL_VOID(executor);
-            auto uiTaskExecutor =
-                SingleTaskExecutor::Make(executor, TaskExecutor::TaskType::UI);
-            uiTaskExecutor.PostTask([weak, instanceID, node, want] {
-                ContainerScope scope(instanceID);
-                auto form = weak.Upgrade();
-                CHECK_NULL_VOID(form);
-                form->FireFormSurfaceNodeCallback(node, want);
-                }, "ArkUIFormFireSurfaceNodeCallback");
+            auto uiTaskExecutor = SingleTaskExecutor::Make(executor, TaskExecutor::TaskType::UI);
+            uiTaskExecutor.PostTask(
+                [weak, instanceID, node, want] {
+                    ContainerScope scope(instanceID);
+                    auto form = weak.Upgrade();
+                    CHECK_NULL_VOID(form);
+                    form->FireFormSurfaceNodeCallback(node, want);
+                },
+                "ArkUIFormFireSurfaceNodeCallback");
         });
 
-    formManagerBridge_->AddFormSurfaceChangeCallback([weak = WeakClaim(this), instanceID](float width, float height,
-        float borderWidth) {
-        ContainerScope scope(instanceID);
-        auto form = weak.Upgrade();
-        CHECK_NULL_VOID(form);
-        auto host = form->GetHost();
-        CHECK_NULL_VOID(host);
-        auto context = host->GetContext();
-        CHECK_NULL_VOID(context);
-        auto uiTaskExecutor =
-            SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-        uiTaskExecutor.PostTask([weak, instanceID, width, height, borderWidth] {
+    formManagerBridge_->AddFormSurfaceChangeCallback(
+        [weak = WeakClaim(this), instanceID](float width, float height, float borderWidth) {
             ContainerScope scope(instanceID);
             auto form = weak.Upgrade();
             CHECK_NULL_VOID(form);
-            form->FireFormSurfaceChangeCallback(width, height, borderWidth);
-            }, "ArkUIFormFireSurfaceChange");
-    });
+            auto host = form->GetHost();
+            CHECK_NULL_VOID(host);
+            auto context = host->GetContext();
+            CHECK_NULL_VOID(context);
+            auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+            uiTaskExecutor.PostTask(
+                [weak, instanceID, width, height, borderWidth] {
+                    ContainerScope scope(instanceID);
+                    auto form = weak.Upgrade();
+                    CHECK_NULL_VOID(form);
+                    form->FireFormSurfaceChangeCallback(width, height, borderWidth);
+                },
+                "ArkUIFormFireSurfaceChange");
+        });
 
     formManagerBridge_->AddFormSurfaceDetachCallback([weak = WeakClaim(this), instanceID]() {
-            ContainerScope scope(instanceID);
-            auto formPattern = weak.Upgrade();
-            CHECK_NULL_VOID(formPattern);
-            formPattern->FireFormSurfaceDetachCallback();
-        });
+        ContainerScope scope(instanceID);
+        auto formPattern = weak.Upgrade();
+        CHECK_NULL_VOID(formPattern);
+        formPattern->FireFormSurfaceDetachCallback();
+    });
 
     formManagerBridge_->AddActionEventHandle([weak = WeakClaim(this), instanceID](const std::string& action) {
         ContainerScope scope(instanceID);
@@ -1303,14 +1302,15 @@ void FormPattern::InitFormManagerDelegate()
         CHECK_NULL_VOID(host);
         auto context = host->GetContext();
         CHECK_NULL_VOID(context);
-        auto uiTaskExecutor =
-            SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-        uiTaskExecutor.PostTask([weak, instanceID] {
-            ContainerScope scope(instanceID);
-            auto formPattern = weak.Upgrade();
-            CHECK_NULL_VOID(formPattern);
-            formPattern->HandleUnTrustForm();
-            }, "ArkUIFormHandleUnTrust");
+        auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+        uiTaskExecutor.PostTask(
+            [weak, instanceID] {
+                ContainerScope scope(instanceID);
+                auto formPattern = weak.Upgrade();
+                CHECK_NULL_VOID(formPattern);
+                formPattern->HandleUnTrustForm();
+            },
+            "ArkUIFormHandleUnTrust");
     });
 
     formManagerBridge_->AddSnapshotCallback([weak = WeakClaim(this), instanceID](const uint32_t& delayTime) {
@@ -1329,18 +1329,19 @@ void FormPattern::InitFormManagerDelegate()
         });
 
     formManagerBridge_->AddGetRectRelativeToWindowCallback(
-        [weak = WeakClaim(this), instanceID](int32_t &top, int32_t &left) {
+        [weak = WeakClaim(this), instanceID](int32_t& top, int32_t& left) {
             ContainerScope scope(instanceID);
             auto context = PipelineContext::GetCurrentContextSafely();
             CHECK_NULL_VOID(context);
-            auto uiTaskExecutor =
-                SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-            uiTaskExecutor.PostSyncTask([weak, instanceID, &top, &left] {
-                ContainerScope scope(instanceID);
-                auto form = weak.Upgrade();
-                CHECK_NULL_VOID(form);
-                form->GetRectRelativeToWindow(top, left);
-                }, "ArkUIFormGetRectRelativeToWindow");
+            auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+            uiTaskExecutor.PostSyncTask(
+                [weak, instanceID, &top, &left] {
+                    ContainerScope scope(instanceID);
+                    auto form = weak.Upgrade();
+                    CHECK_NULL_VOID(form);
+                    form->GetRectRelativeToWindow(top, left);
+                },
+                "ArkUIFormGetRectRelativeToWindow");
         });
 
     formManagerBridge_->AddEnableFormCallback([weak = WeakClaim(this), instanceID](const bool enable) {
@@ -1351,18 +1352,19 @@ void FormPattern::InitFormManagerDelegate()
         CHECK_NULL_VOID(host);
         auto context = host->GetContext();
         CHECK_NULL_VOID(context);
-        auto uiTaskExecutor =
-            SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-        uiTaskExecutor.PostTask([weak, instanceID, enable] {
-            ContainerScope scope(instanceID);
-            auto formPattern = weak.Upgrade();
-            CHECK_NULL_VOID(formPattern);
-            formPattern->HandleEnableForm(enable);
-            }, "ArkUIFormHandleEnableForm");
-        });
+        auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+        uiTaskExecutor.PostTask(
+            [weak, instanceID, enable] {
+                ContainerScope scope(instanceID);
+                auto formPattern = weak.Upgrade();
+                CHECK_NULL_VOID(formPattern);
+                formPattern->HandleEnableForm(enable);
+            },
+            "ArkUIFormHandleEnableForm");
+    });
 }
 
-void FormPattern::GetRectRelativeToWindow(int32_t &top, int32_t &left)
+void FormPattern::GetRectRelativeToWindow(int32_t& top, int32_t& left)
 {
     auto host = GetHost();
     CHECK_NULL_VOID(host);
@@ -1376,8 +1378,8 @@ void FormPattern::GetRectRelativeToWindow(int32_t &top, int32_t &left)
 void FormPattern::ProcDeleteImageNode(const AAFwk::Want& want)
 {
     if (want.GetBoolParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM, false)) {
-        DelayDeleteImageNode(want.GetBoolParam(
-            OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, false));
+        DelayDeleteImageNode(
+            want.GetBoolParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, false));
     } else {
         RemoveFormChildNode(FormChildNodeType::FORM_STATIC_IMAGE_NODE);
     }
@@ -1399,12 +1401,12 @@ void FormPattern::AttachRSNode(const std::shared_ptr<Rosen::RSSurfaceNode>& node
         boundWidth = size.Width() - cardInfo_.borderWidth * DOUBLE;
         boundHeight = size.Height() - cardInfo_.borderWidth * DOUBLE;
     }
-    externalRenderContext->SetBounds(round(cardInfo_.borderWidth), round(cardInfo_.borderWidth),
-        round(boundWidth), round(boundHeight));
+    externalRenderContext->SetBounds(
+        round(cardInfo_.borderWidth), round(cardInfo_.borderWidth), round(boundWidth), round(boundHeight));
 
     bool isRecover = want.GetBoolParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM, false);
-    if (isRecover || formChildrenNodeMap_.find(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE)
-        != formChildrenNodeMap_.end()) {
+    if (isRecover ||
+        formChildrenNodeMap_.find(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE) != formChildrenNodeMap_.end()) {
         TAG_LOGI(AceLogTag::ACE_FORM, "surfaceNode: %{public}s setOpacity:0", std::to_string(node->GetId()).c_str());
         externalRenderContext->SetOpacity(TRANSPARENT_VAL);
     } else {
@@ -1432,8 +1434,8 @@ void FormPattern::FireFormSurfaceNodeCallback(
     auto layoutProperty = host->GetLayoutProperty<FormLayoutProperty>();
     CHECK_NULL_VOID(layoutProperty);
     auto visible = layoutProperty->GetVisibleType().value_or(VisibleType::VISIBLE);
-    TAG_LOGI(AceLogTag::ACE_FORM, "VisibleType: %{public}d, surfaceNode: %{public}s",
-        static_cast<int32_t>(visible), std::to_string(node->GetId()).c_str());
+    TAG_LOGI(AceLogTag::ACE_FORM, "VisibleType: %{public}d, surfaceNode: %{public}s", static_cast<int32_t>(visible),
+        std::to_string(node->GetId()).c_str());
     layoutProperty->UpdateVisibility(visible);
 
     isLoaded_ = true;
@@ -1541,13 +1543,14 @@ void FormPattern::CreateCardContainer()
         CHECK_NULL_VOID(host);
         auto context = host->GetContext();
         CHECK_NULL_VOID(context);
-        auto uiTaskExecutor =
-            SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-        uiTaskExecutor.PostTask([id, weak] {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            pattern->FireOnAcquiredEvent(id);
-            }, "ArkUIFormFireAcquiredEvent");
+        auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+        uiTaskExecutor.PostTask(
+            [id, weak] {
+                auto pattern = weak.Upgrade();
+                CHECK_NULL_VOID(pattern);
+                pattern->FireOnAcquiredEvent(id);
+            },
+            "ArkUIFormFireAcquiredEvent");
     });
 
     subContainer_->SetFormLoadCallback([weak = WeakClaim(this)]() {
@@ -1573,7 +1576,7 @@ void FormPattern::CreateCardContainer()
     }
 }
 
-void FormPattern::AttachJsRSNode(const std::shared_ptr<Rosen::RSNode> &jsNode)
+void FormPattern::AttachJsRSNode(const std::shared_ptr<Rosen::RSNode>& jsNode)
 {
     auto host = GetHost();
     CHECK_NULL_VOID(host);
@@ -1693,11 +1696,13 @@ void FormPattern::OnLoadEvent()
     auto context = host->GetContext();
     CHECK_NULL_VOID(context);
     auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-    uiTaskExecutor.PostTask([weak = WeakClaim(this)] {
-        auto pattern = weak.Upgrade();
-        CHECK_NULL_VOID(pattern);
-        pattern->FireOnLoadEvent();
-        }, "ArkUIFormFireLoadEvent");
+    uiTaskExecutor.PostTask(
+        [weak = WeakClaim(this)] {
+            auto pattern = weak.Upgrade();
+            CHECK_NULL_VOID(pattern);
+            pattern->FireOnLoadEvent();
+        },
+        "ArkUIFormFireLoadEvent");
 }
 
 void FormPattern::OnActionEvent(const std::string& action)
@@ -1734,18 +1739,19 @@ void FormPattern::OnActionEvent(const std::string& action)
         CHECK_NULL_VOID(host);
         auto context = host->GetContext();
         CHECK_NULL_VOID(context);
-        auto uiTaskExecutor =
-            SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+        auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
         if (uiTaskExecutor.IsRunOnCurrentThread()) {
             FireOnRouterEvent(eventAction);
         } else {
-            uiTaskExecutor.PostTask([weak = WeakClaim(this), action] {
-                auto pattern = weak.Upgrade();
-                CHECK_NULL_VOID(pattern);
-                auto eventAction = JsonUtil::ParseJsonString(action);
-                TAG_LOGI(AceLogTag::ACE_FORM, "UI task execute begin.");
-                pattern->FireOnRouterEvent(eventAction);
-                }, "ArkUIFormFireRouterEvent");
+            uiTaskExecutor.PostTask(
+                [weak = WeakClaim(this), action] {
+                    auto pattern = weak.Upgrade();
+                    CHECK_NULL_VOID(pattern);
+                    auto eventAction = JsonUtil::ParseJsonString(action);
+                    TAG_LOGI(AceLogTag::ACE_FORM, "UI task execute begin.");
+                    pattern->FireOnRouterEvent(eventAction);
+                },
+                "ArkUIFormFireRouterEvent");
         }
     }
 
@@ -1768,8 +1774,8 @@ const RefPtr<SubContainer>& FormPattern::GetSubContainer() const
     return subContainer_;
 }
 
-void FormPattern::DispatchPointerEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-    SerializedGesture& serializedGesture)
+void FormPattern::DispatchPointerEvent(
+    const std::shared_ptr<MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture)
 {
     CHECK_NULL_VOID(pointerEvent);
     CHECK_NULL_VOID(formManagerBridge_);
@@ -1859,7 +1865,7 @@ void FormPattern::OnLanguageConfigurationUpdate()
     }
 }
 
-void FormPattern::GetTimeLimitResource(std::string &content)
+void FormPattern::GetTimeLimitResource(std::string& content)
 {
     std::shared_ptr<Global::Resource::ResourceManager> sysResMgr(Global::Resource::CreateResourceManager());
     if (sysResMgr == nullptr) {
@@ -1888,7 +1894,7 @@ void FormPattern::GetTimeLimitResource(std::string &content)
         return;
     }
     sysResMgr->GetStringByName(TIME_LIMIT_RESOURCE_NAME, content);
-    isTibetanLanguage_ = language == "bo"? true : false;
+    isTibetanLanguage_ = language == "bo" ? true : false;
 }
 
 void FormPattern::AddFormChildNode(FormChildNodeType formChildNodeType, const RefPtr<FrameNode> child)
@@ -1911,14 +1917,12 @@ void FormPattern::RemoveFormChildNode(FormChildNodeType formChildNodeType)
     CHECK_NULL_VOID(host);
     auto renderContext = host->GetRenderContext();
     if (renderContext == nullptr) {
-        TAG_LOGE(AceLogTag::ACE_FORM, "Remove child node: %{public}d failed, null context.",
-            formChildNodeType);
+        TAG_LOGE(AceLogTag::ACE_FORM, "Remove child node: %{public}d failed, null context.", formChildNodeType);
         return;
     }
     renderContext->RemoveChild(childNode->GetRenderContext());
     host->RemoveChild(childNode);
-    TAG_LOGI(AceLogTag::ACE_FORM, "Remove child node: %{public}d sucessfully.",
-        formChildNodeType);
+    TAG_LOGI(AceLogTag::ACE_FORM, "Remove child node: %{public}d sucessfully.", formChildNodeType);
     formChildrenNodeMap_.erase(formChildNodeType);
     host->MarkModifyDone();
     host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
@@ -1941,9 +1945,8 @@ double FormPattern::GetTimeLimitFontSize()
         fontScale = MAX_FONT_SCALE;
     }
     double density = PipelineBase::GetCurrentDensity();
-    TAG_LOGD(AceLogTag::ACE_FORM, "Density is %{public}f, font scale is %{public}f.",
-        density, fontScale);
-   
+    TAG_LOGD(AceLogTag::ACE_FORM, "Density is %{public}f, font scale is %{public}f.", density, fontScale);
+
     int32_t dimensionHeight = GetFormDimensionHeight(cardInfo_.dimension);
     if (dimensionHeight == FORM_DIMENSION_MIN_HEIGHT && isTibetanLanguage_) {
         return TIBETAN_TIME_LIMIT_FONT_SIZE_BASE * density * fontScale;
@@ -1954,9 +1957,9 @@ double FormPattern::GetTimeLimitFontSize()
 
 bool FormPattern::IsMaskEnableForm(const RequestFormInfo& info)
 {
-    return info.shape == FORM_SHAPE_CIRCLE || info.renderingMode ==
-        static_cast<int32_t>(OHOS::AppExecFwk::Constants::RenderingMode::SINGLE_COLOR) ||
-        info.dimension == static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
+    return info.shape == FORM_SHAPE_CIRCLE ||
+           info.renderingMode == static_cast<int32_t>(OHOS::AppExecFwk::Constants::RenderingMode::SINGLE_COLOR) ||
+           info.dimension == static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
 }
 
 void FormPattern::UpdateChildNodeOpacity(FormChildNodeType formChildNodeType, double opacity)
@@ -1968,7 +1971,7 @@ void FormPattern::UpdateChildNodeOpacity(FormChildNodeType formChildNodeType, do
         CHECK_NULL_VOID(externalRenderContext);
         externalRenderContext->OnOpacityUpdate(opacity);
     } else if (formChildNodeType == FormChildNodeType::FORM_STATIC_IMAGE_NODE ||
-        formChildNodeType == FormChildNodeType::FORM_SKELETON_NODE) {
+               formChildNodeType == FormChildNodeType::FORM_SKELETON_NODE) {
         auto childNode = GetFormChildNode(formChildNodeType);
         CHECK_NULL_VOID(childNode);
         auto renderContext = DynamicCast<NG::RosenRenderContext>(childNode->GetRenderContext());
@@ -1986,7 +1989,7 @@ void FormPattern::UnregisterAccessibility()
     formNode->ClearAccessibilityChildTreeRegisterFlag();
 }
 
-bool FormPattern::CheckFormBundleForbidden(const std::string &bundleName)
+bool FormPattern::CheckFormBundleForbidden(const std::string& bundleName)
 {
     CHECK_NULL_RETURN(formManagerBridge_, false);
     return formManagerBridge_->CheckFormBundleForbidden(bundleName);
@@ -2010,7 +2013,7 @@ void FormPattern::DelayResetManuallyClickFlag()
         TaskExecutor::TaskType::UI, DELAY_TIME_FOR_RESET_MANUALLY_CLICK_FLAG,
         std::string("ArkUIFormResetManuallyClickFlag").append(nodeIdStr));
 }
- 
+
 void FormPattern::RemoveDelayResetManuallyClickFlagTask()
 {
     auto host = GetHost();

@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+#include <arpa/inet.h>
 #include <cerrno>
 #include <fcntl.h>
 #include <filesystem>
@@ -20,7 +21,6 @@
 #include <iostream>
 #include <linux/bpf.h>
 #include <linux/if_ether.h>
-#include <arpa/inet.h>
 #include <map>
 #include <memory.h>
 #include <string>
@@ -49,8 +49,8 @@
         progName, progType                   \
     }
 #define DEFINE_ATTACH_TYPE(progName, attachType, needExpectedAttach) \
-    {                                                               \
-        progName, attachType, needExpectedAttach                    \
+    {                                                                \
+        progName, attachType, needExpectedAttach                     \
     }
 
 namespace OHOS::NetManagerStandard {

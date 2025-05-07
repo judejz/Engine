@@ -21,6 +21,7 @@
 namespace OHOS::Ace {
 class JsBackendAssetManager : public AceType {
     DECLARE_ACE_TYPE(JsBackendAssetManager, AceType);
+
 public:
     explicit JsBackendAssetManager(const RefPtr<AssetManager>& assetManager) : assetManager_(assetManager) {}
     ~JsBackendAssetManager() override = default;

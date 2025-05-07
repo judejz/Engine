@@ -17,66 +17,63 @@
 
 #include <securec.h>
 
-#include "cf_param.h"
 #include "cf_memory.h"
+#include "cf_param.h"
 #include "cf_result.h"
 
 namespace OHOS {
 
-    bool CfParamAddandGetFuzzTest(const uint8_t* data, size_t size)
-    {
-        CfParamSet *paramSet = nullptr;
-    
-        int32_t ret = CfInitParamSet(&paramSet);
-        if (ret != CF_SUCCESS) {
-            return false;
-        }
-        if (data == nullptr || size < (sizeof(uint32_t) + 1)) {
-            return false;
-        }
-        uint32_t offset = 0;
-        CfParam params[1] = {};
-        size_t i = 0;
-        params[0].tag = *reinterpret_cast<const uint32_t *>(data + offset);
-        offset += sizeof(uint32_t);
-        
-        params[i].blob.size = size - offset;
-        
-        params[i].blob.data = const_cast<uint8_t *>(data + offset);
+bool CfParamAddandGetFuzzTest(const uint8_t *data, size_t size) {
+  CfParamSet *paramSet = nullptr;
 
-        (void)CfAddParams(paramSet, params, 1);
+  int32_t ret = CfInitParamSet(&paramSet);
+  if (ret != CF_SUCCESS) {
+    return false;
+  }
+  if (data == nullptr || size < (sizeof(uint32_t) + 1)) {
+    return false;
+  }
+  uint32_t offset = 0;
+  CfParam params[1] = {};
+  size_t i = 0;
+  params[0].tag = *reinterpret_cast<const uint32_t *>(data + offset);
+  offset += sizeof(uint32_t);
 
-        CfParam *paramsGet = nullptr;
-        CfGetParam(paramSet, params[0].tag, &paramsGet);
-        CfFreeParamSet(&paramSet);
+  params[i].blob.size = size - offset;
 
-        return true;
-    }
+  params[i].blob.data = const_cast<uint8_t *>(data + offset);
 
-    bool CfBuildParamSetFuzzTest(const uint8_t* data, size_t size)
-    {
-        CfParamSet *paramSet = nullptr;
-        int32_t ret = CfInitParamSet(&paramSet);
-        if (ret != CF_SUCCESS) {
-            return false;
-        }
-        paramSet->paramsCnt = 1;
-        paramSet->paramSetSize += sizeof(CfParam) + size + 1; /* invalid size */
-        paramSet->params[0].tag = CF_TAG_PARAM0_BUFFER;
-        paramSet->params[0].blob.size = size;
-        paramSet->params[0].blob.data = const_cast<uint8_t *>(data);
+  (void)CfAddParams(paramSet, params, 1);
 
-        (void)CfBuildParamSet(&paramSet);
+  CfParam *paramsGet = nullptr;
+  CfGetParam(paramSet, params[0].tag, &paramsGet);
+  CfFreeParamSet(&paramSet);
 
-        CfFreeParamSet(&paramSet);
-        return true;
-    }
+  return true;
 }
+
+bool CfBuildParamSetFuzzTest(const uint8_t *data, size_t size) {
+  CfParamSet *paramSet = nullptr;
+  int32_t ret = CfInitParamSet(&paramSet);
+  if (ret != CF_SUCCESS) {
+    return false;
+  }
+  paramSet->paramsCnt = 1;
+  paramSet->paramSetSize += sizeof(CfParam) + size + 1; /* invalid size */
+  paramSet->params[0].tag = CF_TAG_PARAM0_BUFFER;
+  paramSet->params[0].blob.size = size;
+  paramSet->params[0].blob.data = const_cast<uint8_t *>(data);
+
+  (void)CfBuildParamSet(&paramSet);
+
+  CfFreeParamSet(&paramSet);
+  return true;
+}
+} // namespace OHOS
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::CfParamAddandGetFuzzTest(data, size);
-    OHOS::CfBuildParamSetFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::CfParamAddandGetFuzzTest(data, size);
+  OHOS::CfBuildParamSetFuzzTest(data, size);
+  return 0;
 }

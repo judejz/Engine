@@ -26,89 +26,89 @@
 namespace panda::es2panda::lexer {
 
 enum class SourceLocationFlag {
-    VALID_SOURCE_LOCATION,
-    INVALID_SOURCE_LOCATION
+  VALID_SOURCE_LOCATION,
+  INVALID_SOURCE_LOCATION
 };
 
 class SourcePosition {
 public:
-    explicit SourcePosition() noexcept = default;
-    explicit SourcePosition(size_t i, size_t l) noexcept : index(i), line(l) {}
-    DEFAULT_COPY_SEMANTIC(SourcePosition);
-    DEFAULT_MOVE_SEMANTIC(SourcePosition);
-    ~SourcePosition() = default;
+  explicit SourcePosition() noexcept = default;
+  explicit SourcePosition(size_t i, size_t l) noexcept : index(i), line(l) {}
+  DEFAULT_COPY_SEMANTIC(SourcePosition);
+  DEFAULT_MOVE_SEMANTIC(SourcePosition);
+  ~SourcePosition() = default;
 
-    size_t index {};
-    size_t line {};
+  size_t index{};
+  size_t line{};
 };
 
 class SourceRange {
 public:
-    explicit SourceRange() noexcept = default;
-    SourceRange(SourcePosition s, SourcePosition e) noexcept : start(s), end(e) {}
-    DEFAULT_COPY_SEMANTIC(SourceRange);
-    DEFAULT_MOVE_SEMANTIC(SourceRange);
-    ~SourceRange() = default;
+  explicit SourceRange() noexcept = default;
+  SourceRange(SourcePosition s, SourcePosition e) noexcept : start(s), end(e) {}
+  DEFAULT_COPY_SEMANTIC(SourceRange);
+  DEFAULT_MOVE_SEMANTIC(SourceRange);
+  ~SourceRange() = default;
 
-    SourcePosition start {};
-    SourcePosition end {};
+  SourcePosition start{};
+  SourcePosition end{};
 };
 
 class SourceLocation {
 public:
-    explicit SourceLocation() noexcept = default;
-    explicit SourceLocation(size_t l, size_t c) noexcept : line(l), col(c) {}
-    DEFAULT_COPY_SEMANTIC(SourceLocation);
-    DEFAULT_MOVE_SEMANTIC(SourceLocation);
-    ~SourceLocation() = default;
+  explicit SourceLocation() noexcept = default;
+  explicit SourceLocation(size_t l, size_t c) noexcept : line(l), col(c) {}
+  DEFAULT_COPY_SEMANTIC(SourceLocation);
+  DEFAULT_MOVE_SEMANTIC(SourceLocation);
+  ~SourceLocation() = default;
 
-    size_t line {};
-    size_t col {};
+  size_t line{};
+  size_t col{};
 };
 
 class Range {
 public:
-    explicit Range(size_t bS) noexcept : byteSize(bS) {}
+  explicit Range(size_t bS) noexcept : byteSize(bS) {}
 
-    DEFAULT_COPY_SEMANTIC(Range);
-    DEFAULT_MOVE_SEMANTIC(Range);
-    ~Range() = default;
+  DEFAULT_COPY_SEMANTIC(Range);
+  DEFAULT_MOVE_SEMANTIC(Range);
+  ~Range() = default;
 
-    size_t byteSize {};
-    size_t cnt {1};
+  size_t byteSize{};
+  size_t cnt{1};
 };
 
 class OffsetEntry {
 public:
-    explicit OffsetEntry(size_t l) : lineStart(l), offset_(l) {};
+  explicit OffsetEntry(size_t l) : lineStart(l), offset_(l){};
 
-    DEFAULT_COPY_SEMANTIC(OffsetEntry);
-    DEFAULT_MOVE_SEMANTIC(OffsetEntry);
-    ~OffsetEntry() = default;
+  DEFAULT_COPY_SEMANTIC(OffsetEntry);
+  DEFAULT_MOVE_SEMANTIC(OffsetEntry);
+  ~OffsetEntry() = default;
 
-    void AddCol(size_t offset);
+  void AddCol(size_t offset);
 
-    std::vector<Range> ranges {};
-    size_t lineStart {};
+  std::vector<Range> ranges{};
+  size_t lineStart{};
 
 private:
-    size_t offset_ {};
+  size_t offset_{};
 };
 
 class LineIndex {
 public:
-    explicit LineIndex(const util::StringView &source) noexcept;
-    explicit LineIndex() noexcept = default;
-    DEFAULT_COPY_SEMANTIC(LineIndex);
-    DEFAULT_MOVE_SEMANTIC(LineIndex);
-    ~LineIndex() = default;
+  explicit LineIndex(const util::StringView &source) noexcept;
+  explicit LineIndex() noexcept = default;
+  DEFAULT_COPY_SEMANTIC(LineIndex);
+  DEFAULT_MOVE_SEMANTIC(LineIndex);
+  ~LineIndex() = default;
 
-    SourceLocation GetLocation(SourcePosition pos) noexcept;
+  SourceLocation GetLocation(SourcePosition pos) noexcept;
 
 private:
-    std::vector<OffsetEntry> entrys_;
+  std::vector<OffsetEntry> entrys_;
 };
 
-}  // namespace panda::es2panda::lexer
+} // namespace panda::es2panda::lexer
 
 #endif

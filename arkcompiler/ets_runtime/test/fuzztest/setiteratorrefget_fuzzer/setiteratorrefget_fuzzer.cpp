@@ -31,49 +31,49 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-JSSet *CreateJSSet(JSThread *thread)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
-    JSHandle<JSTaggedValue> constructor = env->GetBuiltinsSetFunction();
-    JSHandle<JSSet> set =
-        JSHandle<JSSet>::Cast(factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor));
-    JSHandle<LinkedHashSet> hashSet = LinkedHashSet::Create(thread);
-    set->SetLinkedSet(thread, hashSet);
-    return JSSet::Cast(set.GetTaggedValue().GetTaggedObject());
+JSSet *CreateJSSet(JSThread *thread) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+  JSHandle<JSTaggedValue> constructor = env->GetBuiltinsSetFunction();
+  JSHandle<JSSet> set = JSHandle<JSSet>::Cast(factory->NewJSObjectByConstructor(
+      JSHandle<JSFunction>(constructor), constructor));
+  JSHandle<LinkedHashSet> hashSet = LinkedHashSet::Create(thread);
+  set->SetLinkedSet(thread, hashSet);
+  return JSSet::Cast(set.GetTaggedValue().GetTaggedObject());
 }
 
-void SetIteratorRefGetFuzztest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    {
-        JsiFastNativeScope scope(vm);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        auto thread = vm->GetAssociatedJSThread();
-        JSHandle<JSSet> jsSet(thread, CreateJSSet(thread));
-        JSHandle<JSTaggedValue> jsTagSetIterator =
-            JSSetIterator::CreateSetIterator(thread, JSHandle<JSTaggedValue>(jsSet), IterationKind::KEY);
-        JSHandle<JSSetIterator> jsSetIterator1(jsTagSetIterator);
-        JSTaggedValue::SameValue(jsSetIterator1->GetIteratedSet(), jsSet->GetLinkedSet());
-        Local<SetIteratorRef> setIterator = JSNApiHelper::ToLocal<SetIteratorRef>(jsTagSetIterator);
-        Local<JSValueRef> setIterator1 = setIterator;
-        setIterator1->IsSetIterator(vm);
-        setIterator->GetIndex();
-        setIterator->GetKind(vm);
+void SetIteratorRefGetFuzztest([[maybe_unused]] const uint8_t *data,
+                               size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (size <= 0) {
+      LOG_ECMA(ERROR) << "illegal input!";
+      return;
     }
-    JSNApi::DestroyJSVM(vm);
+    auto thread = vm->GetAssociatedJSThread();
+    JSHandle<JSSet> jsSet(thread, CreateJSSet(thread));
+    JSHandle<JSTaggedValue> jsTagSetIterator = JSSetIterator::CreateSetIterator(
+        thread, JSHandle<JSTaggedValue>(jsSet), IterationKind::KEY);
+    JSHandle<JSSetIterator> jsSetIterator1(jsTagSetIterator);
+    JSTaggedValue::SameValue(jsSetIterator1->GetIteratedSet(),
+                             jsSet->GetLinkedSet());
+    Local<SetIteratorRef> setIterator =
+        JSNApiHelper::ToLocal<SetIteratorRef>(jsTagSetIterator);
+    Local<JSValueRef> setIterator1 = setIterator;
+    setIterator1->IsSetIterator(vm);
+    setIterator->GetIndex();
+    setIterator->GetKind(vm);
+  }
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::SetIteratorRefGetFuzztest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::SetIteratorRefGetFuzztest(data, size);
+  return 0;
 }

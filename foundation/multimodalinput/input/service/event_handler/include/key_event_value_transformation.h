@@ -23,10 +23,10 @@
 namespace OHOS {
 namespace MMI {
 struct KeyEventValueTransformation {
-    std::string keyEvent;
-    int32_t nativeKeyValue { 0 };
-    int32_t sysKeyValue { 0 };
-    int32_t sysKeyEvent { 0 };
+  std::string keyEvent;
+  int32_t nativeKeyValue{0};
+  int32_t sysKeyValue{0};
+  int32_t sysKeyEvent{0};
 };
 
 KeyEventValueTransformation TransferKeyValue(int32_t keyValueOfInput);

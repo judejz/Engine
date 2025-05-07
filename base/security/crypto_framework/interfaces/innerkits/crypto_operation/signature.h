@@ -16,65 +16,76 @@
 #ifndef HCF_SIGNATURE_H
 #define HCF_SIGNATURE_H
 
-#include <stdint.h>
-#include <stdbool.h>
 #include "algorithm_parameter.h"
-#include "result.h"
 #include "key_pair.h"
+#include "result.h"
+#include <stdbool.h>
+#include <stdint.h>
 
 typedef enum {
-    PSS_MD_NAME_STR = 100,
-    PSS_MGF_NAME_STR = 101,
-    PSS_MGF1_MD_STR = 102,
-    PSS_SALT_LEN_INT = 103,  // warning: PSS_SALT_LEN_NUM in JS
-    PSS_TRAILER_FIELD_INT = 104,  // warning: PSS_TRAILER_FIELD_NUM in JS
-    SM2_USER_ID_UINT8ARR = 105
+  PSS_MD_NAME_STR = 100,
+  PSS_MGF_NAME_STR = 101,
+  PSS_MGF1_MD_STR = 102,
+  PSS_SALT_LEN_INT = 103,      // warning: PSS_SALT_LEN_NUM in JS
+  PSS_TRAILER_FIELD_INT = 104, // warning: PSS_TRAILER_FIELD_NUM in JS
+  SM2_USER_ID_UINT8ARR = 105
 } SignSpecItem;
 
 typedef struct HcfSign HcfSign;
 
 struct HcfSign {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    HcfResult (*init)(HcfSign *self, HcfParamsSpec *params, HcfPriKey *privateKey);
+  HcfResult (*init)(HcfSign *self, HcfParamsSpec *params,
+                    HcfPriKey *privateKey);
 
-    HcfResult (*update)(HcfSign *self, HcfBlob *data);
+  HcfResult (*update)(HcfSign *self, HcfBlob *data);
 
-    HcfResult (*sign)(HcfSign *self, HcfBlob *data, HcfBlob *returnSignatureData);
+  HcfResult (*sign)(HcfSign *self, HcfBlob *data, HcfBlob *returnSignatureData);
 
-    const char *(*getAlgoName)(HcfSign *self);
+  const char *(*getAlgoName)(HcfSign *self);
 
-    HcfResult (*setSignSpecInt)(HcfSign *self, SignSpecItem item, int32_t saltLen);
+  HcfResult (*setSignSpecInt)(HcfSign *self, SignSpecItem item,
+                              int32_t saltLen);
 
-    HcfResult (*getSignSpecString)(HcfSign *self, SignSpecItem item, char **returnString);
+  HcfResult (*getSignSpecString)(HcfSign *self, SignSpecItem item,
+                                 char **returnString);
 
-    HcfResult (*getSignSpecInt)(HcfSign *self, SignSpecItem item, int32_t *returnInt);
+  HcfResult (*getSignSpecInt)(HcfSign *self, SignSpecItem item,
+                              int32_t *returnInt);
 
-    HcfResult (*setSignSpecUint8Array)(HcfSign *self, SignSpecItem item, HcfBlob blob);
+  HcfResult (*setSignSpecUint8Array)(HcfSign *self, SignSpecItem item,
+                                     HcfBlob blob);
 };
 
 typedef struct HcfVerify HcfVerify;
 
 struct HcfVerify {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    HcfResult (*init)(HcfVerify *self, HcfParamsSpec *params, HcfPubKey *publicKey);
+  HcfResult (*init)(HcfVerify *self, HcfParamsSpec *params,
+                    HcfPubKey *publicKey);
 
-    HcfResult (*update)(HcfVerify *self, HcfBlob *data);
+  HcfResult (*update)(HcfVerify *self, HcfBlob *data);
 
-    bool (*verify)(HcfVerify *self, HcfBlob *data, HcfBlob *signatureData);
+  bool (*verify)(HcfVerify *self, HcfBlob *data, HcfBlob *signatureData);
 
-    HcfResult (*recover)(HcfVerify *self, HcfBlob *signatureData, HcfBlob *rawSignatureData);
+  HcfResult (*recover)(HcfVerify *self, HcfBlob *signatureData,
+                       HcfBlob *rawSignatureData);
 
-    const char *(*getAlgoName)(HcfVerify *self);
+  const char *(*getAlgoName)(HcfVerify *self);
 
-    HcfResult (*setVerifySpecInt)(HcfVerify *self, SignSpecItem item, int32_t saltLen);
+  HcfResult (*setVerifySpecInt)(HcfVerify *self, SignSpecItem item,
+                                int32_t saltLen);
 
-    HcfResult (*getVerifySpecString)(HcfVerify *self, SignSpecItem item, char **returnString);
+  HcfResult (*getVerifySpecString)(HcfVerify *self, SignSpecItem item,
+                                   char **returnString);
 
-    HcfResult (*getVerifySpecInt)(HcfVerify *self, SignSpecItem item, int32_t *returnInt);
+  HcfResult (*getVerifySpecInt)(HcfVerify *self, SignSpecItem item,
+                                int32_t *returnInt);
 
-    HcfResult (*setVerifySpecUint8Array)(HcfVerify *self, SignSpecItem item, HcfBlob blob);
+  HcfResult (*setVerifySpecUint8Array)(HcfVerify *self, SignSpecItem item,
+                                       HcfBlob blob);
 };
 
 #ifdef __cplusplus

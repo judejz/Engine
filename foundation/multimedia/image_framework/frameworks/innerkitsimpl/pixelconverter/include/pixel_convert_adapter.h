@@ -22,10 +22,10 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#include "libswscale/swscale.h"
-#include "libavutil/opt.h"
-#include "libavutil/imgutils.h"
 #include "libavcodec/avcodec.h"
+#include "libavutil/imgutils.h"
+#include "libavutil/opt.h"
+#include "libswscale/swscale.h"
 #ifdef __cplusplus
 }
 #endif
@@ -36,15 +36,19 @@ struct YuvImageInfo;
 
 class PixelConvertAdapter {
 public:
-    static bool WritePixelsConvert(const void *srcPixels, uint32_t srcRowBytes, const ImageInfo &srcInfo,
-                                   void *dstPixels, const Position &dstPos, uint32_t dstRowBytes,
-                                   const ImageInfo &dstInfo);
-    static bool ReadPixelsConvert(const void *srcPixels, const Position &srcPos, uint32_t srcRowBytes,
-                                  const ImageInfo &srcInfo, void *dstPixels, uint32_t dstRowBytes,
-                                  const ImageInfo &dstInfo);
-    static bool EraseBitmap(const void *srcPixels, uint32_t srcRowBytes, const ImageInfo &srcInfo, uint32_t color);
-    static bool YUV420ToRGB888(const uint8_t *in, YuvImageInfo &srcInfo, uint8_t *out, YuvImageInfo &dstInfo);
-    static const std::map<PixelFormat, AVPixelFormat> FFMPEG_PIXEL_FORMAT_MAP;
+  static bool WritePixelsConvert(const void *srcPixels, uint32_t srcRowBytes,
+                                 const ImageInfo &srcInfo, void *dstPixels,
+                                 const Position &dstPos, uint32_t dstRowBytes,
+                                 const ImageInfo &dstInfo);
+  static bool ReadPixelsConvert(const void *srcPixels, const Position &srcPos,
+                                uint32_t srcRowBytes, const ImageInfo &srcInfo,
+                                void *dstPixels, uint32_t dstRowBytes,
+                                const ImageInfo &dstInfo);
+  static bool EraseBitmap(const void *srcPixels, uint32_t srcRowBytes,
+                          const ImageInfo &srcInfo, uint32_t color);
+  static bool YUV420ToRGB888(const uint8_t *in, YuvImageInfo &srcInfo,
+                             uint8_t *out, YuvImageInfo &dstInfo);
+  static const std::map<PixelFormat, AVPixelFormat> FFMPEG_PIXEL_FORMAT_MAP;
 };
 } // namespace Media
 } // namespace OHOS

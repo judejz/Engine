@@ -19,33 +19,35 @@
 namespace maplebe {
 class AArch64PhiEliminate : public PhiEliminate {
 public:
-    AArch64PhiEliminate(CGFunc &f, CGSSAInfo &ssaAnalysisResult, MemPool &mp) : PhiEliminate(f, ssaAnalysisResult, mp)
-    {
-    }
-    ~AArch64PhiEliminate() override = default;
-    RegOperand &GetCGVirtualOpearnd(RegOperand &ssaOpnd, const Insn &curInsn /* for remat */);
+  AArch64PhiEliminate(CGFunc &f, CGSSAInfo &ssaAnalysisResult, MemPool &mp)
+      : PhiEliminate(f, ssaAnalysisResult, mp) {}
+  ~AArch64PhiEliminate() override = default;
+  RegOperand &GetCGVirtualOpearnd(RegOperand &ssaOpnd,
+                                  const Insn &curInsn /* for remat */);
 
 private:
-    void ReCreateRegOperand(Insn &insn) override;
-    Insn &CreateMov(RegOperand &destOpnd, RegOperand &fromOpnd) override;
-    void MaintainRematInfo(RegOperand &destOpnd, RegOperand &fromOpnd, bool isCopy) override;
-    RegOperand &CreateTempRegForCSSA(RegOperand &oriOpnd) override;
-    void AppendMovAfterLastVregDef(BB &bb, Insn &movInsn) const override;
+  void ReCreateRegOperand(Insn &insn) override;
+  Insn &CreateMov(RegOperand &destOpnd, RegOperand &fromOpnd) override;
+  void MaintainRematInfo(RegOperand &destOpnd, RegOperand &fromOpnd,
+                         bool isCopy) override;
+  RegOperand &CreateTempRegForCSSA(RegOperand &oriOpnd) override;
+  void AppendMovAfterLastVregDef(BB &bb, Insn &movInsn) const override;
 };
 
 class A64OperandPhiElmVisitor : public OperandPhiElmVisitor {
 public:
-    A64OperandPhiElmVisitor(AArch64PhiEliminate *a64PhiElm, Insn &cInsn, uint32 idx)
-        : a64PhiEliminator(a64PhiElm), insn(&cInsn), idx(idx) {};
-    ~A64OperandPhiElmVisitor() override = default;
-    void Visit(RegOperand *v) final;
-    void Visit(ListOperand *v) final;
-    void Visit(MemOperand *v) final;
+  A64OperandPhiElmVisitor(AArch64PhiEliminate *a64PhiElm, Insn &cInsn,
+                          uint32 idx)
+      : a64PhiEliminator(a64PhiElm), insn(&cInsn), idx(idx){};
+  ~A64OperandPhiElmVisitor() override = default;
+  void Visit(RegOperand *v) final;
+  void Visit(ListOperand *v) final;
+  void Visit(MemOperand *v) final;
 
 private:
-    AArch64PhiEliminate *a64PhiEliminator;
-    Insn *insn;
-    uint32 idx;
+  AArch64PhiEliminate *a64PhiEliminator;
+  Insn *insn;
+  uint32 idx;
 };
-}  // namespace maplebe
-#endif  // MAPLEBE_CG_INCLUDE_AARCH64_PHI_ELIMINATION_H
+} // namespace maplebe
+#endif // MAPLEBE_CG_INCLUDE_AARCH64_PHI_ELIMINATION_H

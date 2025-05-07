@@ -27,106 +27,119 @@ namespace Plugin {
 namespace HttpPlugin {
 class Attribute {
 public:
-    Attribute(std::string name, std::string value);
-    std::string GetName() const;
-    Attribute UnescapeQuotes() const;
-    uint64_t Decimal() const;
-    std::string QuotedString() const;
-    double FloatingPoint() const;
-    std::vector<uint8_t> HexSequence() const;
-    std::pair<std::size_t, std::size_t> GetByteRange() const;
-    std::pair<int, int> GetResolution() const;
+  Attribute(std::string name, std::string value);
+  std::string GetName() const;
+  Attribute UnescapeQuotes() const;
+  uint64_t Decimal() const;
+  std::string QuotedString() const;
+  double FloatingPoint() const;
+  std::vector<uint8_t> HexSequence() const;
+  std::pair<std::size_t, std::size_t> GetByteRange() const;
+  std::pair<int, int> GetResolution() const;
+
 private:
-    std::string name_;
-    std::string value_;
+  std::string name_;
+  std::string value_;
 };
 
 enum struct HlsTagSection : uint8_t {
-    REGULAR,
-    SINGLE_VALUE,
-    ATTRIBUTES,
-    VALUES_LIST,
+  REGULAR,
+  SINGLE_VALUE,
+  ATTRIBUTES,
+  VALUES_LIST,
 };
 
 enum struct HlsTag : uint32_t {
-    SECTION_REGULAR_START = static_cast<uint8_t>(HlsTagSection::REGULAR) << 16U,  // regular tag
-    SECTION_SINGLE_VALUE_START = static_cast<uint8_t>(HlsTagSection::SINGLE_VALUE) << 16U,  // single value tag
-    SECTION_ATTRIBUTES_START = static_cast<uint8_t>(HlsTagSection::ATTRIBUTES) << 16U,  // attributes tag
-    SECTION_VALUES_LIST_START = static_cast<uint8_t>(HlsTagSection::VALUES_LIST) << 16U,  // values list tag
+  SECTION_REGULAR_START = static_cast<uint8_t>(HlsTagSection::REGULAR)
+                          << 16U, // regular tag
+  SECTION_SINGLE_VALUE_START = static_cast<uint8_t>(HlsTagSection::SINGLE_VALUE)
+                               << 16U, // single value tag
+  SECTION_ATTRIBUTES_START = static_cast<uint8_t>(HlsTagSection::ATTRIBUTES)
+                             << 16U, // attributes tag
+  SECTION_VALUES_LIST_START = static_cast<uint8_t>(HlsTagSection::VALUES_LIST)
+                              << 16U, // values list tag
 
-    EXTXDISCONTINUITY = SECTION_REGULAR_START,
-    EXTXENDLIST,
-    EXTXIFRAMESONLY,
+  EXTXDISCONTINUITY = SECTION_REGULAR_START,
+  EXTXENDLIST,
+  EXTXIFRAMESONLY,
 
-    URI = SECTION_SINGLE_VALUE_START,
-    EXTXVERSION,
-    EXTXBYTERANGE,
-    EXTXPROGRAMDATETIME,
-    EXTXTARGETDURATION,
-    EXTXMEDIASEQUENCE,
-    EXTXDISCONTINUITYSEQUENCE,
-    EXTXPLAYLISTTYPE,
+  URI = SECTION_SINGLE_VALUE_START,
+  EXTXVERSION,
+  EXTXBYTERANGE,
+  EXTXPROGRAMDATETIME,
+  EXTXTARGETDURATION,
+  EXTXMEDIASEQUENCE,
+  EXTXDISCONTINUITYSEQUENCE,
+  EXTXPLAYLISTTYPE,
 
-    EXTXKEY = SECTION_ATTRIBUTES_START,
-    EXTXMAP,
-    EXTXMEDIA,
-    EXTXSTART,
-    EXTXSTREAMINF,
-    EXTXIFRAMESTREAMINF,
-    EXTXSESSIONKEY,
+  EXTXKEY = SECTION_ATTRIBUTES_START,
+  EXTXMAP,
+  EXTXMEDIA,
+  EXTXSTART,
+  EXTXSTREAMINF,
+  EXTXIFRAMESTREAMINF,
+  EXTXSESSIONKEY,
 
-    EXTINF = SECTION_VALUES_LIST_START,
+  EXTINF = SECTION_VALUES_LIST_START,
 };
 
 class Tag {
 public:
-    explicit Tag(HlsTag type);
-    virtual ~Tag() = default;
-    HlsTag GetType() const;
+  explicit Tag(HlsTag type);
+  virtual ~Tag() = default;
+  HlsTag GetType() const;
+
 private:
-    HlsTag type_;
+  HlsTag type_;
 };
 
 class SingleValueTag : public Tag {
 public:
-    SingleValueTag(HlsTag type, const std::string& v);
-    ~SingleValueTag() override = default;
-    const Attribute& GetValue() const;
+  SingleValueTag(HlsTag type, const std::string &v);
+  ~SingleValueTag() override = default;
+  const Attribute &GetValue() const;
+
 private:
-    Attribute attr_;
+  Attribute attr_;
 };
 
 class AttributesTag : public Tag {
 public:
-    AttributesTag(HlsTag type, const std::string& v);
-    ~AttributesTag() override = default;
-    std::shared_ptr<Attribute> GetAttributeByName(const char* name) const;
-    void AddAttribute(std::shared_ptr<Attribute>& attr);
+  AttributesTag(HlsTag type, const std::string &v);
+  ~AttributesTag() override = default;
+  std::shared_ptr<Attribute> GetAttributeByName(const char *name) const;
+  void AddAttribute(std::shared_ptr<Attribute> &attr);
+
 protected:
-    virtual void ParseAttributes(const std::string& field);
-    std::list<std::shared_ptr<Attribute>> attributes;
+  virtual void ParseAttributes(const std::string &field);
+  std::list<std::shared_ptr<Attribute>> attributes;
+
 private:
-    static std::string ParseAttributeName(std::istringstream& iss, std::ostringstream& oss);
-    static std::string ParseAttributeValue(std::istringstream& iss, std::ostringstream& oss);
+  static std::string ParseAttributeName(std::istringstream &iss,
+                                        std::ostringstream &oss);
+  static std::string ParseAttributeValue(std::istringstream &iss,
+                                         std::ostringstream &oss);
 };
 
 class ValuesListTag : public AttributesTag {
 public:
-    ValuesListTag(HlsTag type, const std::string& v);
-    ~ValuesListTag() override = default;
+  ValuesListTag(HlsTag type, const std::string &v);
+  ~ValuesListTag() override = default;
+
 protected:
-    void ParseAttributes(const std::string& field) override;
+  void ParseAttributes(const std::string &field) override;
 };
 
 class TagFactory {
 public:
-    static std::shared_ptr<Tag> CreateTagByName(const std::string& name, const std::string& value);
+  static std::shared_ptr<Tag> CreateTagByName(const std::string &name,
+                                              const std::string &value);
 };
 
-std::list<std::shared_ptr<Tag>> ParseEntries(std::string& s);
-}
-}
-}
-}
+std::list<std::shared_ptr<Tag>> ParseEntries(std::string &s);
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 
 #endif // HISTREAMER_HLS_TAGS_H

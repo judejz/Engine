@@ -42,8 +42,7 @@ std::string GetTagFromRootNodeType(RootNodeType rootNodeType)
 }
 
 #ifdef WINDOW_SCENE_SUPPORTED
-RefPtr<OverlayManager> FindTargetNodeOverlay(RefPtr<UINode>& parent,
-    const RefPtr<FrameNode>& targetNode, bool isShow)
+RefPtr<OverlayManager> FindTargetNodeOverlay(RefPtr<UINode>& parent, const RefPtr<FrameNode>& targetNode, bool isShow)
 {
     auto node = AceType::DynamicCast<FrameNode>(parent);
     CHECK_NULL_RETURN(node, nullptr);
@@ -79,22 +78,22 @@ int32_t GetOverlayAndTargetNode(int32_t targetId, const SheetStyle& sheetStyle, 
         CHECK_NULL_RETURN(overlayManager, ERROR_CODE_TARGET_NOT_PAGE_CHILD);
     }
     // delete Sheet when target node destroy
-    auto destructor =
-        [id = targetNode->GetId(), rootNodeId = targetNode->GetRootNodeId(),
-            rootNodeType = targetNode->GetRootNodeType(), showInPage = sheetStyle.showInPage.value_or(false),
-            instanceId = sheetStyle.instanceId.value_or(Container::CurrentId()), sheetContentNodeId]() {
-            ContainerScope scope(instanceId);
-            SheetManager::GetInstance().CleanBindSheetMap(instanceId, sheetContentNodeId);
-            auto pipelineContext = NG::PipelineContext::GetCurrentContext();
-            CHECK_NULL_VOID(pipelineContext);
-            auto overlayManager = pipelineContext->GetOverlayManager();
-            if (showInPage) {
-                TAG_LOGD(AceLogTag::ACE_SHEET, "To showInPage, get overlayManager from GetOverlayFromPage");
-                overlayManager = SheetManager::GetOverlayFromPage(rootNodeId, rootNodeType);
-            }
-            CHECK_NULL_VOID(overlayManager);
-            overlayManager->DeleteModal(id);
-        };
+    auto destructor = [id = targetNode->GetId(), rootNodeId = targetNode->GetRootNodeId(),
+                          rootNodeType = targetNode->GetRootNodeType(),
+                          showInPage = sheetStyle.showInPage.value_or(false),
+                          instanceId = sheetStyle.instanceId.value_or(Container::CurrentId()), sheetContentNodeId]() {
+        ContainerScope scope(instanceId);
+        SheetManager::GetInstance().CleanBindSheetMap(instanceId, sheetContentNodeId);
+        auto pipelineContext = NG::PipelineContext::GetCurrentContext();
+        CHECK_NULL_VOID(pipelineContext);
+        auto overlayManager = pipelineContext->GetOverlayManager();
+        if (showInPage) {
+            TAG_LOGD(AceLogTag::ACE_SHEET, "To showInPage, get overlayManager from GetOverlayFromPage");
+            overlayManager = SheetManager::GetOverlayFromPage(rootNodeId, rootNodeType);
+        }
+        CHECK_NULL_VOID(overlayManager);
+        overlayManager->DeleteModal(id);
+    };
     targetNode->PushDestroyCallback(destructor);
     return ERROR_CODE_NO_ERROR;
 }
@@ -104,9 +103,9 @@ SheetManager::SheetManager() = default;
 
 SheetManager::~SheetManager() = default;
 
-int32_t SheetManager::OpenBindSheetByUIContext(
-    const RefPtr<NG::FrameNode>& sheetContentNode, std::function<void()>&& titleBuildFunc, NG::SheetStyle& sheetStyle,
-    std::function<void()>&& onAppear, std::function<void()>&& onDisappear, std::function<void()>&& shouldDismiss,
+int32_t SheetManager::OpenBindSheetByUIContext(const RefPtr<NG::FrameNode>& sheetContentNode,
+    std::function<void()>&& titleBuildFunc, NG::SheetStyle& sheetStyle, std::function<void()>&& onAppear,
+    std::function<void()>&& onDisappear, std::function<void()>&& shouldDismiss,
     std::function<void(const int32_t info)>&& onWillDismiss, std::function<void()>&& onWillAppear,
     std::function<void()>&& onWillDisappear, std::function<void(const float)>&& onHeightDidChange,
     std::function<void(const float)>&& onDetentsDidChange, std::function<void(const float)>&& onWidthDidChange,
@@ -149,8 +148,8 @@ int32_t SheetManager::OpenBindSheetByUIContext(
         SheetManager::GetInstance().CleanBindSheetMap(instanceId, sheetContentNodeId);
     };
 
-    overlayManager->OpenBindSheetByUIContext(sheetContentNode, std::move(buildTitleNodeFunc),
-        sheetStyle, std::move(onAppear), std::move(onDisappear), std::move(shouldDismiss), std::move(onWillDismiss),
+    overlayManager->OpenBindSheetByUIContext(sheetContentNode, std::move(buildTitleNodeFunc), sheetStyle,
+        std::move(onAppear), std::move(onDisappear), std::move(shouldDismiss), std::move(onWillDismiss),
         std::move(onWillAppear), std::move(onWillDisappear), std::move(onHeightDidChange),
         std::move(onDetentsDidChange), std::move(onWidthDidChange), std::move(onTypeDidChange),
         std::move(sheetSpringBack), std::move(cleanMapFunc), targetNode);
@@ -242,7 +241,7 @@ RefPtr<OverlayManager> SheetManager::GetOverlayFromPage(int32_t rootNodeId, Root
     if (rootNodeId <= 0) {
         return nullptr;
     }
-    std::string tag  = GetTagFromRootNodeType(rootNodeType);
+    std::string tag = GetTagFromRootNodeType(rootNodeType);
     auto frameNode = FrameNode::GetFrameNode(tag, rootNodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
     if (tag == V2::PAGE_ETS_TAG) {

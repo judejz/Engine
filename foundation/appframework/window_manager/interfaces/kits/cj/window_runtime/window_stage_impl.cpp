@@ -14,8 +14,8 @@
  */
 
 #include "window_stage_impl.h"
-#include "window_hilog.h"
 #include "virtual_rs_window.h"
+#include "window_hilog.h"
 // #include "permission.h"
 // #include "window_impl.h"
 // #include "window_manager_hilog.h"
@@ -24,11 +24,13 @@
 
 namespace OHOS {
 namespace Rosen {
-// void CreateCjSubWindowArrayObject(std::vector<sptr<Window>> &vec, RetStruct &ret)
+// void CreateCjSubWindowArrayObject(std::vector<sptr<Window>> &vec, RetStruct
+// &ret)
 // {
-//     int64_t *windowList = static_cast<int64_t *>(malloc(sizeof(int64_t) * vec.size()));
-//     if (windowList == nullptr) {
-//         ret.code = static_cast<int32_t>(WmErrorCode::WM_ERROR_SYSTEM_ABNORMALLY);
+//     int64_t *windowList = static_cast<int64_t *>(malloc(sizeof(int64_t) *
+//     vec.size())); if (windowList == nullptr) {
+//         ret.code =
+//         static_cast<int32_t>(WmErrorCode::WM_ERROR_SYSTEM_ABNORMALLY);
 //         return;
 //     }
 //     ret.data = windowList;
@@ -39,8 +41,8 @@ namespace Rosen {
 //         }
 //         sptr<CJWindowImpl> windowImpl = CreateCjWindowObject(window);
 //         if (windowImpl == nullptr) {
-//             TLOGE(WmsLogTag::WMS_DIALOG, "[createCjSubWindowArrayObject] windowImpl is nullptr");
-//             continue;
+//             TLOGE(WmsLogTag::WMS_DIALOG, "[createCjSubWindowArrayObject]
+//             windowImpl is nullptr"); continue;
 //         }
 //         windowList[ret.len] = windowImpl->GetID();
 //         ret.len += 1;
@@ -52,8 +54,9 @@ namespace Rosen {
 // {
 //     auto weakScene = windowScene_.lock();
 //     if (weakScene == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[getMainWindow] Window scene is nullptr");
-//         return static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[getMainWindow] Window scene is
+//         nullptr"); return
+//         static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
 //     }
 //     auto window = weakScene->GetMainWindow();
 //     if (window == nullptr) {
@@ -69,24 +72,28 @@ namespace Rosen {
 //     return static_cast<int32_t>(WmErrorCode::WM_OK);
 // }
 
-// int32_t CJWindowStageImpl::CreateSubWindow(std::string name, int64_t &windowId)
+// int32_t CJWindowStageImpl::CreateSubWindow(std::string name, int64_t
+// &windowId)
 // {
 //     auto weakScene = windowScene_.lock();
 //     if (weakScene == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[createSubWindow] Window scene is nullptr");
-//         return static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[createSubWindow] Window scene is
+//         nullptr"); return
+//         static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
 //     }
-//     sptr<Rosen::WindowOption> windowOption = new(std::nothrow) Rosen::WindowOption();
-//     if (windowOption == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[createSubWindow] Create option failed");
-//         return static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
+//     sptr<Rosen::WindowOption> windowOption = new(std::nothrow)
+//     Rosen::WindowOption(); if (windowOption == nullptr) {
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[createSubWindow] Create option
+//         failed"); return
+//         static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
 //     }
 //     windowOption->SetWindowType(Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW);
 //     windowOption->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
 //     auto window = weakScene->CreateWindow(name, windowOption);
 //     if (window == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[createSubWindow] Create window failed");
-//         return static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[createSubWindow] Create window
+//         failed"); return
+//         static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
 //     }
 //     sptr<CJWindowImpl> windowImpl = CreateCjWindowObject(window);
 //     if (windowImpl == nullptr) {
@@ -94,18 +101,21 @@ namespace Rosen {
 //         return static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
 //     }
 //     windowId = windowImpl->GetID();
-//     TLOGI(WmsLogTag::WMS_DIALOG, "[createSubWindow] Create sub window %{public}s end", name.c_str());
-//     return static_cast<int32_t>(WmErrorCode::WM_OK);
+//     TLOGI(WmsLogTag::WMS_DIALOG, "[createSubWindow] Create sub window
+//     %{public}s end", name.c_str()); return
+//     static_cast<int32_t>(WmErrorCode::WM_OK);
 // }
 
 // RetStruct CJWindowStageImpl::GetSubWindow()
 // {
-//     RetStruct ret = {.code = static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY), .len = 0, .data = nullptr};
-//     auto weakScene = windowScene_.lock();
-//     if (weakScene == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[getSubWindow] Window scene is nullptr");
-//         ret.code = static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
-//         return ret;
+//     RetStruct ret = {.code =
+//     static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY), .len = 0,
+//     .data = nullptr}; auto weakScene = windowScene_.lock(); if (weakScene ==
+//     nullptr) {
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[getSubWindow] Window scene is
+//         nullptr"); ret.code =
+//         static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY); return
+//         ret;
 //     }
 //     auto subWindowVec = weakScene->GetSubWindow();
 //     CreateCjSubWindowArrayObject(subWindowVec, ret);
@@ -113,27 +123,29 @@ namespace Rosen {
 // }
 
 int32_t CJWindowStageImpl::OnLoadContent(const std::string &contextUrl,
-    const std::string &storageJson, bool isLoadedByName)
-{
-    auto weakStage = windowStage_.lock();
-    if (weakStage == nullptr) {
-        WLOGE("[CJWindowStageImpl::OnLoadContent] WindowStage is null");
-        return static_cast<int32_t>(WmErrorCode::WM_ERROR_STAGE_ABNORMALLY);
-    }
-    auto window = weakStage->GetMainWindow();
-    if (window == nullptr) {
-        WLOGE("[CJWindowStageImpl::OnLoadContent] Window is null");
-        return static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
-    }
-    WMError ret = window->SetUIContent(contextUrl, nullptr, nullptr, false, nullptr, isLoadedByName);
-    // if (isLoadedByName) {
-    //     ret = window->SetUIContentByName(contextUrl, nullptr, nullptr);
-    // } else {
-    //     ret = window->NapiSetUIContent(contextUrl, nullptr, nullptr);
-    // }
-    WLOGI("[CJWindowStageImpl::OnLoadContent] [%{public}u, %{public}s] load content end, ret = %{public}d",
+                                         const std::string &storageJson,
+                                         bool isLoadedByName) {
+  auto weakStage = windowStage_.lock();
+  if (weakStage == nullptr) {
+    WLOGE("[CJWindowStageImpl::OnLoadContent] WindowStage is null");
+    return static_cast<int32_t>(WmErrorCode::WM_ERROR_STAGE_ABNORMALLY);
+  }
+  auto window = weakStage->GetMainWindow();
+  if (window == nullptr) {
+    WLOGE("[CJWindowStageImpl::OnLoadContent] Window is null");
+    return static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
+  }
+  WMError ret = window->SetUIContent(contextUrl, nullptr, nullptr, false,
+                                     nullptr, isLoadedByName);
+  // if (isLoadedByName) {
+  //     ret = window->SetUIContentByName(contextUrl, nullptr, nullptr);
+  // } else {
+  //     ret = window->NapiSetUIContent(contextUrl, nullptr, nullptr);
+  // }
+  WLOGI("[CJWindowStageImpl::OnLoadContent] [%{public}u, %{public}s] load "
+        "content end, ret = %{public}d",
         window->GetWindowId(), window->GetWindowName().c_str(), ret);
-    return static_cast<int32_t>(ret);
+  return static_cast<int32_t>(ret);
 }
 
 // int32_t CJWindowStageImpl::DisableWindowDecor()
@@ -148,9 +160,11 @@ int32_t CJWindowStageImpl::OnLoadContent(const std::string &contextUrl,
 //         TLOGE(WmsLogTag::WMS_DIALOG, "[WindowStage] Window is null");
 //         return static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
 //     }
-//     WmErrorCode ret = WM_JS_TO_ERROR_CODE_MAP.at(naWindow->DisableAppWindowDecor());
-//     if (ret != WmErrorCode::WM_OK) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[WindowStage] Window [%{public}u, %{public}s] disable app window decor end",
+//     WmErrorCode ret =
+//     WM_JS_TO_ERROR_CODE_MAP.at(naWindow->DisableAppWindowDecor()); if (ret !=
+//     WmErrorCode::WM_OK) {
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[WindowStage] Window [%{public}u,
+//         %{public}s] disable app window decor end",
 //             naWindow->GetWindowId(), naWindow->GetWindowName().c_str());
 //         return static_cast<int32_t>(ret);
 //     }
@@ -160,13 +174,15 @@ int32_t CJWindowStageImpl::OnLoadContent(const std::string &contextUrl,
 // int32_t CJWindowStageImpl::SetShowOnLockScreen(bool showOnLockScreen)
 // {
 //     if (!Permission::IsSystemCalling() && !Permission::IsStartByHdcd()) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "Set show on lock screen permission denied!");
-//         return static_cast<int32_t>(WmErrorCode::WM_ERROR_NOT_SYSTEM_APP);
+//         TLOGE(WmsLogTag::WMS_DIALOG, "Set show on lock screen permission
+//         denied!"); return
+//         static_cast<int32_t>(WmErrorCode::WM_ERROR_NOT_SYSTEM_APP);
 //     }
 //     auto weakScene = windowScene_.lock();
 //     if (weakScene == nullptr || weakScene->GetMainWindow() == nullptr) {
-//         TLOGE(WmsLogTag::WMS_DIALOG, "[WindowStage] WindowScene is null or window is null");
-//         return static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
+//         TLOGE(WmsLogTag::WMS_DIALOG, "[WindowStage] WindowScene is null or
+//         window is null"); return
+//         static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
 //     }
 //     auto window = weakScene->GetMainWindow();
 //     WmErrorCode ret;
@@ -178,8 +194,9 @@ int32_t CJWindowStageImpl::OnLoadContent(const std::string &contextUrl,
 //             window->RemoveWindowFlag(WindowFlag::WINDOW_FLAG_SHOW_WHEN_LOCKED));
 //     }
 //     TLOGI(WmsLogTag::WMS_DIALOG,
-//         "[WindowStage] Window [%{public}u, %{public}s] SetShowOnLockScreen %{public}u, ret = %{public}u",
-//         window->GetWindowId(), window->GetWindowName().c_str(), showOnLockScreen, ret);
+//         "[WindowStage] Window [%{public}u, %{public}s] SetShowOnLockScreen
+//         %{public}u, ret = %{public}u", window->GetWindowId(),
+//         window->GetWindowName().c_str(), showOnLockScreen, ret);
 //     return static_cast<int32_t>(ret);
 // }
 
@@ -190,17 +207,19 @@ int32_t CJWindowStageImpl::OnLoadContent(const std::string &contextUrl,
 //     if (ptr == nullptr) {
 //         return nullptr;
 //     }
-//     auto windowStagePtr = std::shared_ptr<CJWindowStageImpl>(ptr.GetRefPtr());
-//     return windowStagePtr;
+//     auto windowStagePtr =
+//     std::shared_ptr<CJWindowStageImpl>(ptr.GetRefPtr()); return
+//     windowStagePtr;
 // }
 
-int64_t OHOS_CreateCJWindowStage(const std::shared_ptr<WindowStage>& windowStage)
-{
-    auto ptr = OHOS::FFI::FFIData::Create<OHOS::Rosen::CJWindowStageImpl>(windowStage);
-    if (ptr == nullptr) {
-        return 0;
-    }
-    return ptr->GetID();
+int64_t
+OHOS_CreateCJWindowStage(const std::shared_ptr<WindowStage> &windowStage) {
+  auto ptr =
+      OHOS::FFI::FFIData::Create<OHOS::Rosen::CJWindowStageImpl>(windowStage);
+  if (ptr == nullptr) {
+    return 0;
+  }
+  return ptr->GetID();
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

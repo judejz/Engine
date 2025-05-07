@@ -17,36 +17,34 @@
 
 namespace panda::proto {
 void SourceLocation::Serialize(const panda::pandasm::SourceLocation &location,
-                               protoPanda::SourceLocation &protoLocation)
-{
-    auto *protoBegin = protoLocation.mutable_begin();
-    SourcePosition::Serialize(location.begin, *protoBegin);
-    auto *protoEnd = protoLocation.mutable_end();
-    SourcePosition::Serialize(location.end, *protoEnd);
+                               protoPanda::SourceLocation &protoLocation) {
+  auto *protoBegin = protoLocation.mutable_begin();
+  SourcePosition::Serialize(location.begin, *protoBegin);
+  auto *protoEnd = protoLocation.mutable_end();
+  SourcePosition::Serialize(location.end, *protoEnd);
 }
 
-void SourceLocation::Deserialize(const protoPanda::SourceLocation &protoLocation,
-                                 panda::pandasm::SourceLocation &location)
-{
-    if (protoLocation.has_begin()) {
-        SourcePosition::Deserialize(protoLocation.begin(), location.begin);
-    }
-    if (protoLocation.has_end()) {
-        SourcePosition::Deserialize(protoLocation.end(), location.end);
-    }
+void SourceLocation::Deserialize(
+    const protoPanda::SourceLocation &protoLocation,
+    panda::pandasm::SourceLocation &location) {
+  if (protoLocation.has_begin()) {
+    SourcePosition::Deserialize(protoLocation.begin(), location.begin);
+  }
+  if (protoLocation.has_end()) {
+    SourcePosition::Deserialize(protoLocation.end(), location.end);
+  }
 }
 
 void SourcePosition::Serialize(const panda::pandasm::SourcePosition &position,
-                               protoPanda::SourcePosition &protoPosition)
-{
-    protoPosition.set_line(position.line);
-    protoPosition.set_column(position.column);
+                               protoPanda::SourcePosition &protoPosition) {
+  protoPosition.set_line(position.line);
+  protoPosition.set_column(position.column);
 }
 
-void SourcePosition::Deserialize(const protoPanda::SourcePosition &protoPosition,
-                                 panda::pandasm::SourcePosition &position)
-{
-    position.line = protoPosition.line();
-    position.column = protoPosition.column();
+void SourcePosition::Deserialize(
+    const protoPanda::SourcePosition &protoPosition,
+    panda::pandasm::SourcePosition &position) {
+  position.line = protoPosition.line();
+  position.column = protoPosition.column();
 }
-} // panda::proto
+} // namespace panda::proto

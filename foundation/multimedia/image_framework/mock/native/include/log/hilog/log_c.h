@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef MOCK_NATIVE_INCLUDE_HILOG_LOG_C_H
 #define MOCK_NATIVE_INCLUDE_HILOG_LOG_C_H
 
@@ -36,37 +35,43 @@ extern "C" {
 
 // Log type
 typedef enum {
-    LOG_TYPE_MIN = 0,
-    // Log to kmsg, only used by init phase.
-    LOG_INIT = 1,
-    // Used by core service, framework.
-    LOG_CORE = 3,
-    LOG_TYPE_MAX
+  LOG_TYPE_MIN = 0,
+  // Log to kmsg, only used by init phase.
+  LOG_INIT = 1,
+  // Used by core service, framework.
+  LOG_CORE = 3,
+  LOG_TYPE_MAX
 } LogType;
 
 // Log level
 typedef enum {
-    LOG_LEVEL_MIN = 0,
-    LOG_DEBUG = 3,
-    LOG_INFO = 4,
-    LOG_WARN = 5,
-    LOG_ERROR = 6,
-    LOG_FATAL = 7,
-    LOG_LEVEL_MAX,
+  LOG_LEVEL_MIN = 0,
+  LOG_DEBUG = 3,
+  LOG_INFO = 4,
+  LOG_WARN = 5,
+  LOG_ERROR = 6,
+  LOG_FATAL = 7,
+  LOG_LEVEL_MAX,
 } LogLevel;
 
-int HiLogPrint(LogType type, LogLevel level, unsigned int domain, const char *tag, const char *fmt, ...)
+int HiLogPrint(LogType type, LogLevel level, unsigned int domain,
+               const char *tag, const char *fmt, ...)
     __attribute__((__format__(os_log, 5, 6)));
 
-#define HILOG_DEBUG(type, ...) ((void)HiLogPrint((type), LOG_DEBUG, LOG_DOMAIN, LOG_TAG, __VA_ARGS__))
+#define HILOG_DEBUG(type, ...)                                                 \
+  ((void)HiLogPrint((type), LOG_DEBUG, LOG_DOMAIN, LOG_TAG, __VA_ARGS__))
 
-#define HILOG_INFO(type, ...) ((void)HiLogPrint((type), LOG_INFO, LOG_DOMAIN, LOG_TAG, __VA_ARGS__))
+#define HILOG_INFO(type, ...)                                                  \
+  ((void)HiLogPrint((type), LOG_INFO, LOG_DOMAIN, LOG_TAG, __VA_ARGS__))
 
-#define HILOG_WARN(type, ...) ((void)HiLogPrint((type), LOG_WARN, LOG_DOMAIN, LOG_TAG, __VA_ARGS__))
+#define HILOG_WARN(type, ...)                                                  \
+  ((void)HiLogPrint((type), LOG_WARN, LOG_DOMAIN, LOG_TAG, __VA_ARGS__))
 
-#define HILOG_ERROR(type, ...) ((void)HiLogPrint((type), LOG_ERROR, LOG_DOMAIN, LOG_TAG, __VA_ARGS__))
+#define HILOG_ERROR(type, ...)                                                 \
+  ((void)HiLogPrint((type), LOG_ERROR, LOG_DOMAIN, LOG_TAG, __VA_ARGS__))
 
-#define HILOG_FATAL(type, ...) ((void)HiLogPrint((type), LOG_FATAL, LOG_DOMAIN, LOG_TAG, __VA_ARGS__))
+#define HILOG_FATAL(type, ...)                                                 \
+  ((void)HiLogPrint((type), LOG_FATAL, LOG_DOMAIN, LOG_TAG, __VA_ARGS__))
 
 bool HiLogIsLoggable(unsigned int domain, const char *tag, LogLevel level);
 

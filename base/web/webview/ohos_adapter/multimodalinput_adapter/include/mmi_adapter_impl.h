@@ -16,10 +16,9 @@
 #ifndef MMI_ADAPTER_IMPL_H
 #define MMI_ADAPTER_IMPL_H
 
-#include "mmi_adapter.h"
-
 #include "input_manager.h"
 #include "key_event.h"
+#include "mmi_adapter.h"
 
 namespace OHOS::NWeb {
 class MMIListenerAdapterImpl : public MMI::IInputDeviceListener {
@@ -28,9 +27,9 @@ public:
 
     ~MMIListenerAdapterImpl() override;
 
-    void OnDeviceAdded(int32_t deviceId, const std::string &type) override;
+    void OnDeviceAdded(int32_t deviceId, const std::string& type) override;
 
-    void OnDeviceRemoved(int32_t deviceId, const std::string &type) override;
+    void OnDeviceRemoved(int32_t deviceId, const std::string& type) override;
 
 private:
     std::shared_ptr<MMIListenerAdapter> listener_ = nullptr;
@@ -78,6 +77,6 @@ private:
     std::shared_ptr<MMI::IInputDeviceListener> devListener_ = nullptr;
     std::shared_ptr<MMI::IInputEventConsumer> inputListener_ = nullptr;
 };
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb
 
 #endif // MMI_ADAPTER_IMPL_H

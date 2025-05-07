@@ -73,8 +73,7 @@ void RosenScrollFadePainter::Paint(RSCanvas* canvas, const Size& size, const Off
 
     canvas->Save();
     canvas->Scale(1.0, scaleH);
-    canvas->ClipRect(RSRect(clipRect.Left(), clipRect.Top(), clipRect.Right(), clipRect.Bottom()),
-        RSClipOp::INTERSECT);
+    canvas->ClipRect(RSRect(clipRect.Left(), clipRect.Top(), clipRect.Right(), clipRect.Bottom()), RSClipOp::INTERSECT);
     canvas->AttachBrush(brush);
     RSPoint point(center.GetX(), center.GetY());
     canvas->DrawCircle(point, radius);

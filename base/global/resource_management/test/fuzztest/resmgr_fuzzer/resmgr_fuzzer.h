@@ -19,4 +19,3 @@
 #define FUZZ_PROJECT_NAME "resmgr_fuzzer"
 
 #endif // TEST_FUZZTEST_RESOURCE_MANAGER_FUZZER_H
-

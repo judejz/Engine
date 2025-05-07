@@ -25,31 +25,34 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-class AudioBaseCodec : public AVCodecBaseFactory<AudioBaseCodec, std::string>, public NoCopyable {
+class AudioBaseCodec : public AVCodecBaseFactory<AudioBaseCodec, std::string>,
+                       public NoCopyable {
 public:
-    AudioBaseCodec() = default;
+  AudioBaseCodec() = default;
 
-    virtual ~AudioBaseCodec() = default;
+  virtual ~AudioBaseCodec() = default;
 
-    virtual int32_t Init(const Media::Format &format) = 0;
+  virtual int32_t Init(const Media::Format &format) = 0;
 
-    virtual int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) = 0;
+  virtual int32_t
+  ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) = 0;
 
-    virtual int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) = 0;
+  virtual int32_t
+  ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) = 0;
 
-    virtual int32_t Reset() = 0;
+  virtual int32_t Reset() = 0;
 
-    virtual int32_t Release() = 0;
+  virtual int32_t Release() = 0;
 
-    virtual int32_t Flush() = 0;
+  virtual int32_t Flush() = 0;
 
-    virtual int32_t GetInputBufferSize() const = 0;
+  virtual int32_t GetInputBufferSize() const = 0;
 
-    virtual int32_t GetOutputBufferSize() const = 0;
+  virtual int32_t GetOutputBufferSize() const = 0;
 
-    virtual Media::Format GetFormat() const noexcept = 0;
+  virtual Media::Format GetFormat() const noexcept = 0;
 
-    virtual std::string_view GetCodecType() const noexcept = 0;
+  virtual std::string_view GetCodecType() const noexcept = 0;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

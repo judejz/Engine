@@ -16,10 +16,10 @@
 #ifndef FONT_CONFIG_H
 #define FONT_CONFIG_H
 
-#include <string>
-#include <vector>
 #include <include/core/SkString.h>
 #include <map>
+#include <string>
+#include <vector>
 
 struct cJSON;
 namespace OHOS {
@@ -102,19 +102,19 @@ private:
     int ParseConfigList(const char* fname);
     int ParseConfigListPath(const char* fname);
     int ParseGeneric(const cJSON* root, const char* key);
-    int ParseAlias(const cJSON* root, FontGenericInfo &genericInfo);
-    int ParseAdjust(const cJSON* root, FontGenericInfo &genericInfo);
+    int ParseAlias(const cJSON* root, FontGenericInfo& genericInfo);
+    int ParseAdjust(const cJSON* root, FontGenericInfo& genericInfo);
     int ParseFallback(const cJSON* root, const char* key);
     int ParseFontMap(const cJSON* root, const char* key);
     int ParseDir(const cJSON* root);
     void AnalyseFontDir(const cJSON* root);
-    int ParseAdjustArr(const cJSON* arr, FontGenericInfo &genericInfo);
-    int ParseAliasArr(const cJSON* arr, FontGenericInfo &genericInfo);
+    int ParseAdjustArr(const cJSON* arr, FontGenericInfo& genericInfo);
+    int ParseAliasArr(const cJSON* arr, FontGenericInfo& genericInfo);
     void DumpFontDir() const;
     void DumpGeneric() const;
     void DumpForbak() const;
-    void DumpAlias(const AliasSet &aliasSet) const;
-    void DumpAjdust(const AdjustSet &adjustSet) const;
+    void DumpAlias(const AliasSet& aliasSet) const;
+    void DumpAjdust(const AdjustSet& adjustSet) const;
     void DumpFontFileMap() const;
 
     std::shared_ptr<FontConfigJsonInfo> fontPtr = nullptr;

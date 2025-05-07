@@ -25,10 +25,10 @@ using namespace testing::ext;
 namespace {
 class CryptoDsaExceptionTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void CryptoDsaExceptionTest::SetUpTestCase() {}
@@ -36,15 +36,9 @@ void CryptoDsaExceptionTest::TearDownTestCase() {}
 void CryptoDsaExceptionTest::SetUp() {}
 void CryptoDsaExceptionTest::TearDown() {}
 
-static const char *GetMockClass(void)
-{
-    return "HcfAsyKeyGenerator";
-}
+static const char *GetMockClass(void) { return "HcfAsyKeyGenerator"; }
 
-HcfObjectBase g_obj = {
-    .getClass = GetMockClass,
-    .destroy = nullptr
-};
+HcfObjectBase g_obj = {.getClass = GetMockClass, .destroy = nullptr};
 
 static const char *g_algNameDSA = "DSA";
 
@@ -106,13 +100,13 @@ static unsigned char g_dsa2048PLittleE[] = {
 };
 
 static unsigned char g_dsa2048QBigE[] = {
-    0x00, 0xE7, 0x33, 0x4D, 0xD3, 0x94, 0x3E, 0x0B, 0xDB, 0x62, 0x74, 0xC6,
-    0xA1, 0x08, 0xDD, 0x19, 0xA3, 0x75, 0x17, 0x00,
+    0x00, 0xE7, 0x33, 0x4D, 0xD3, 0x94, 0x3E, 0x0B, 0xDB, 0x62,
+    0x74, 0xC6, 0xA1, 0x08, 0xDD, 0x19, 0xA3, 0x75, 0x17, 0x00,
 };
 
 static unsigned char g_dsa2048QLittleE[] = {
-    0x00, 0x17, 0x75, 0xa3, 0x19, 0xdd, 0x08, 0xa1, 0xc6, 0x74, 0x62, 0xdb,
-    0x0b, 0x3e, 0x94, 0xd3, 0x4d, 0x33, 0xe7, 0x00,
+    0x00, 0x17, 0x75, 0xa3, 0x19, 0xdd, 0x08, 0xa1, 0xc6, 0x74,
+    0x62, 0xdb, 0x0b, 0x3e, 0x94, 0xd3, 0x4d, 0x33, 0xe7, 0x00,
 };
 
 static unsigned char g_dsa2048GBigE[] = {
@@ -165,356 +159,350 @@ static unsigned char g_dsa2048GLittleE[] = {
     0x59, 0x16, 0x78, 0x00,
 };
 
-static HcfBigInteger p_BN = { .data = IS_BIG_ENDIAN ? g_dsa2048PBigE : g_dsa2048PLittleE, .len = DSA2048_P_SIZE };
-static HcfBigInteger q_BN = { .data = IS_BIG_ENDIAN ? g_dsa2048QBigE : g_dsa2048QLittleE, .len = DSA2048_Q_SIZE };
-static HcfBigInteger g_BN = { .data = IS_BIG_ENDIAN ? g_dsa2048GBigE : g_dsa2048GLittleE, .len = DSA2048_G_SIZE };
+static HcfBigInteger p_BN = {.data = IS_BIG_ENDIAN ? g_dsa2048PBigE
+                                                   : g_dsa2048PLittleE,
+                             .len = DSA2048_P_SIZE};
+static HcfBigInteger q_BN = {.data = IS_BIG_ENDIAN ? g_dsa2048QBigE
+                                                   : g_dsa2048QLittleE,
+                             .len = DSA2048_Q_SIZE};
+static HcfBigInteger g_BN = {.data = IS_BIG_ENDIAN ? g_dsa2048GBigE
+                                                   : g_dsa2048GLittleE,
+                             .len = DSA2048_G_SIZE};
 
-static HcfBigInteger p_EXBN = { .data = IS_BIG_ENDIAN ? g_dsa2048PBigE : g_dsa2048PLittleE, .len = DSA2048_P_SIZE + 1 };
+static HcfBigInteger p_EXBN = {.data = IS_BIG_ENDIAN ? g_dsa2048PBigE
+                                                     : g_dsa2048PLittleE,
+                               .len = DSA2048_P_SIZE + 1};
 
-static HcfAsyKeyParamsSpec asySpecComm = {
-    .algName = const_cast<char *>(g_algNameDSA),
-    .specType = HCF_COMMON_PARAMS_SPEC
-};
-static HcfAsyKeyParamsSpec asySpecPk = {
-    .algName = const_cast<char *>(g_algNameDSA),
-    .specType = HCF_PUBLIC_KEY_SPEC
-};
+static HcfAsyKeyParamsSpec asySpecComm = {.algName =
+                                              const_cast<char *>(g_algNameDSA),
+                                          .specType = HCF_COMMON_PARAMS_SPEC};
+static HcfAsyKeyParamsSpec asySpecPk = {.algName =
+                                            const_cast<char *>(g_algNameDSA),
+                                        .specType = HCF_PUBLIC_KEY_SPEC};
 static HcfAsyKeyParamsSpec asySpecKeyPair = {
-    .algName = const_cast<char *>(g_algNameDSA),
-    .specType = HCF_KEY_PAIR_SPEC
-};
+    .algName = const_cast<char *>(g_algNameDSA), .specType = HCF_KEY_PAIR_SPEC};
 
-static HcfDsaCommParamsSpec dsaCommonSpec = { .base = asySpecComm, .p = p_BN, .q = q_BN, .g = g_BN };
-static HcfDsaCommParamsSpec dsaCommonSpecException = { .base = asySpecComm, .p = p_EXBN, .q = q_BN, .g = g_BN };
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest001, TestSize.Level0)
-{
-    BIGNUM *p = nullptr;
-    BIGNUM *q = nullptr;
-    BIGNUM *g = nullptr;
+static HcfDsaCommParamsSpec dsaCommonSpec = {
+    .base = asySpecComm, .p = p_BN, .q = q_BN, .g = g_BN};
+static HcfDsaCommParamsSpec dsaCommonSpecException = {
+    .base = asySpecComm, .p = p_EXBN, .q = q_BN, .g = g_BN};
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest001, TestSize.Level0) {
+  BIGNUM *p = nullptr;
+  BIGNUM *q = nullptr;
+  BIGNUM *g = nullptr;
 
-    HcfResult ret = BigIntegerToBigNum(&p_BN, &p);
-    ASSERT_EQ(ret, HCF_SUCCESS);
+  HcfResult ret = BigIntegerToBigNum(&p_BN, &p);
+  ASSERT_EQ(ret, HCF_SUCCESS);
 
-    ret = BigIntegerToBigNum(&q_BN, &q);
-    ASSERT_EQ(ret, HCF_SUCCESS);
+  ret = BigIntegerToBigNum(&q_BN, &q);
+  ASSERT_EQ(ret, HCF_SUCCESS);
 
-    ret = BigIntegerToBigNum(&g_BN, &g);
-    ASSERT_EQ(ret, HCF_SUCCESS);
+  ret = BigIntegerToBigNum(&g_BN, &g);
+  ASSERT_EQ(ret, HCF_SUCCESS);
 
-    FreeCommSpecBn(p, q, g);
+  FreeCommSpecBn(p, q, g);
 
-    FreeCtx(nullptr, nullptr, nullptr);
-    FreeCommSpecBn(nullptr, nullptr, nullptr);
+  FreeCtx(nullptr, nullptr, nullptr);
+  FreeCommSpecBn(nullptr, nullptr, nullptr);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest002, TestSize.Level0)
-{
-    DestroyDsaKeyGeneratorSpiImpl(&g_obj);
-    DestroyDsaKeyGeneratorSpiImpl(nullptr);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest002, TestSize.Level0) {
+  DestroyDsaKeyGeneratorSpiImpl(&g_obj);
+  DestroyDsaKeyGeneratorSpiImpl(nullptr);
 
-    DestroyDsaPriKey(&g_obj);
+  DestroyDsaPriKey(&g_obj);
 
-    GetDsaPriKeyAlgorithm(nullptr);
-    GetDsaPriKeyAlgorithm((HcfKey *)&g_obj);
+  GetDsaPriKeyAlgorithm(nullptr);
+  GetDsaPriKeyAlgorithm((HcfKey *)&g_obj);
 
-    HcfResult ret = GetDsaPriKeyEncoded(nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  HcfResult ret = GetDsaPriKeyEncoded(nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = GetDsaPriKeyEncoded((HcfKey *)&g_obj, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = GetDsaPriKeyEncoded((HcfKey *)&g_obj, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    ret = GetDsaPriKeyEncoded((HcfKey *)&g_obj, &blob);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  ret = GetDsaPriKeyEncoded((HcfKey *)&g_obj, &blob);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    (void)GetDsaPubKeyFormat((HcfKey *)&g_obj);
-    (void)GetDsaPriKeyFormat(nullptr);
-    (void)GetDsaPriKeyFormat((HcfKey *)&g_obj);
+  (void)GetDsaPubKeyFormat((HcfKey *)&g_obj);
+  (void)GetDsaPriKeyFormat(nullptr);
+  (void)GetDsaPriKeyFormat((HcfKey *)&g_obj);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest003, TestSize.Level0)
-{
-    HcfResult ret = GetBigIntegerSpecFromDsaPubKey(nullptr, DSA_P_BN, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest003, TestSize.Level0) {
+  HcfResult ret = GetBigIntegerSpecFromDsaPubKey(nullptr, DSA_P_BN, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = GetBigIntegerSpecFromDsaPubKey((const HcfPubKey *)&g_obj, DSA_P_BN, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = GetBigIntegerSpecFromDsaPubKey((const HcfPubKey *)&g_obj, DSA_P_BN,
+                                       nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    HcfBigInteger p = { .data = nullptr, .len = 0 };
-    GetBigIntegerSpecFromDsaPubKey((const HcfPubKey *)&g_obj, DSA_P_BN, &p);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  HcfBigInteger p = {.data = nullptr, .len = 0};
+  GetBigIntegerSpecFromDsaPubKey((const HcfPubKey *)&g_obj, DSA_P_BN, &p);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest004, TestSize.Level0)
-{
-    HcfResult ret = GetBigIntegerSpecFromDsaPriKey(nullptr, DSA_P_BN, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest004, TestSize.Level0) {
+  HcfResult ret = GetBigIntegerSpecFromDsaPriKey(nullptr, DSA_P_BN, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = GetBigIntegerSpecFromDsaPriKey((const HcfPriKey *)&g_obj, DSA_P_BN, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = GetBigIntegerSpecFromDsaPriKey((const HcfPriKey *)&g_obj, DSA_P_BN,
+                                       nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    HcfBigInteger p = { .data = nullptr, .len = 0 };
-    GetBigIntegerSpecFromDsaPriKey((const HcfPriKey *)&g_obj, DSA_P_BN, &p);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  HcfBigInteger p = {.data = nullptr, .len = 0};
+  GetBigIntegerSpecFromDsaPriKey((const HcfPriKey *)&g_obj, DSA_P_BN, &p);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest005, TestSize.Level0)
-{
-    ClearDsaPriKeyMem(nullptr);
-    ClearDsaPriKeyMem((HcfPriKey *)&g_obj);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest005, TestSize.Level0) {
+  ClearDsaPriKeyMem(nullptr);
+  ClearDsaPriKeyMem((HcfPriKey *)&g_obj);
 
-    HcfOpensslDsaPubKey *pubKey = nullptr;
-    HcfOpensslDsaPriKey *priKey = nullptr;
-    HcfResult ret = GenerateDsaPubAndPriKey(DSA2048_PUB_SIZE + 1, &pubKey, &priKey);
-    ASSERT_EQ(ret, HCF_ERR_CRYPTO_OPERATION);
+  HcfOpensslDsaPubKey *pubKey = nullptr;
+  HcfOpensslDsaPriKey *priKey = nullptr;
+  HcfResult ret =
+      GenerateDsaPubAndPriKey(DSA2048_PUB_SIZE + 1, &pubKey, &priKey);
+  ASSERT_EQ(ret, HCF_ERR_CRYPTO_OPERATION);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest006, TestSize.Level0)
-{
-    BIGNUM *p = nullptr;
-    BIGNUM *q = nullptr;
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest006, TestSize.Level0) {
+  BIGNUM *p = nullptr;
+  BIGNUM *q = nullptr;
 
-    HcfResult ret = ConvertCommSpec2Bn(&dsaCommonSpec, nullptr, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_ERR_CRYPTO_OPERATION);
+  HcfResult ret = ConvertCommSpec2Bn(&dsaCommonSpec, nullptr, nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_ERR_CRYPTO_OPERATION);
 
-    ret = ConvertCommSpec2Bn(&dsaCommonSpec, &p, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_ERR_CRYPTO_OPERATION);
+  ret = ConvertCommSpec2Bn(&dsaCommonSpec, &p, nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_ERR_CRYPTO_OPERATION);
 
-    ret = ConvertCommSpec2Bn(&dsaCommonSpec, &p, &q, nullptr);
-    ASSERT_EQ(ret, HCF_ERR_CRYPTO_OPERATION);
+  ret = ConvertCommSpec2Bn(&dsaCommonSpec, &p, &q, nullptr);
+  ASSERT_EQ(ret, HCF_ERR_CRYPTO_OPERATION);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest007, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult ret = CreateDsaKeyPairByCommSpec(&dsaCommonSpecException, &keyPair);
-    ASSERT_EQ(ret, HCF_ERR_CRYPTO_OPERATION);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest007, TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult ret = CreateDsaKeyPairByCommSpec(&dsaCommonSpecException, &keyPair);
+  ASSERT_EQ(ret, HCF_ERR_CRYPTO_OPERATION);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest008, TestSize.Level0)
-{
-    HcfOpensslDsaPubKey *pubKey = nullptr;
-    HcfOpensslDsaPriKey *priKey = nullptr;
-    HcfResult ret = ConvertDsaPubAndPriKey(nullptr, nullptr, &pubKey, &priKey);
-    ASSERT_EQ(ret, HCF_SUCCESS);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest008, TestSize.Level0) {
+  HcfOpensslDsaPubKey *pubKey = nullptr;
+  HcfOpensslDsaPriKey *priKey = nullptr;
+  HcfResult ret = ConvertDsaPubAndPriKey(nullptr, nullptr, &pubKey, &priKey);
+  ASSERT_EQ(ret, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest009, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult ret = EngineGenerateDsaKeyPair((HcfAsyKeyGeneratorSpi *)&g_obj, &keyPair);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest009, TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult ret =
+      EngineGenerateDsaKeyPair((HcfAsyKeyGeneratorSpi *)&g_obj, &keyPair);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = EngineGenerateDsaKeyPair((HcfAsyKeyGeneratorSpi *)&g_obj, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = EngineGenerateDsaKeyPair((HcfAsyKeyGeneratorSpi *)&g_obj, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest010, TestSize.Level0)
-{
-    HcfResult ret = EngineConvertDsaKey(nullptr, nullptr, nullptr, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest010, TestSize.Level0) {
+  HcfResult ret =
+      EngineConvertDsaKey(nullptr, nullptr, nullptr, nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = EngineConvertDsaKey((HcfAsyKeyGeneratorSpi *)&g_obj, nullptr, nullptr, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = EngineConvertDsaKey((HcfAsyKeyGeneratorSpi *)&g_obj, nullptr, nullptr,
+                            nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    HcfKeyPair *keyPair = nullptr;
-    ret = EngineConvertDsaKey((HcfAsyKeyGeneratorSpi *)&g_obj, nullptr, nullptr, nullptr, &keyPair);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  HcfKeyPair *keyPair = nullptr;
+  ret = EngineConvertDsaKey((HcfAsyKeyGeneratorSpi *)&g_obj, nullptr, nullptr,
+                            nullptr, &keyPair);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest011, TestSize.Level0)
-{
-    HcfResult ret = EngineGenerateDsaKeyPairBySpec(nullptr, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest011, TestSize.Level0) {
+  HcfResult ret = EngineGenerateDsaKeyPairBySpec(nullptr, nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = EngineGenerateDsaKeyPairBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = EngineGenerateDsaKeyPairBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj,
+                                       nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = EngineGenerateDsaKeyPairBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj, &asySpecKeyPair, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = EngineGenerateDsaKeyPairBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj,
+                                       &asySpecKeyPair, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    HcfKeyPair *keyPair = nullptr;
-    ret = EngineGenerateDsaKeyPairBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj, &asySpecKeyPair, &keyPair);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  HcfKeyPair *keyPair = nullptr;
+  ret = EngineGenerateDsaKeyPairBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj,
+                                       &asySpecKeyPair, &keyPair);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest012, TestSize.Level0)
-{
-    HcfResult ret = EngineGenerateDsaPubKeyBySpec(nullptr, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest012, TestSize.Level0) {
+  HcfResult ret = EngineGenerateDsaPubKeyBySpec(nullptr, nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = EngineGenerateDsaPubKeyBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = EngineGenerateDsaPubKeyBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj,
+                                      nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = EngineGenerateDsaPubKeyBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj, &asySpecPk, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = EngineGenerateDsaPubKeyBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj,
+                                      &asySpecPk, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    HcfPubKey *pk = nullptr;
-    ret = EngineGenerateDsaPubKeyBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj, &asySpecPk, &pk);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  HcfPubKey *pk = nullptr;
+  ret = EngineGenerateDsaPubKeyBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj,
+                                      &asySpecPk, &pk);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest013, TestSize.Level0)
-{
-    HcfResult ret = EngineGenerateDsaPriKeyBySpec(nullptr, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest013, TestSize.Level0) {
+  HcfResult ret = EngineGenerateDsaPriKeyBySpec(nullptr, nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = EngineGenerateDsaPriKeyBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = EngineGenerateDsaPriKeyBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj,
+                                      nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = EngineGenerateDsaPriKeyBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj, &asySpecKeyPair, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = EngineGenerateDsaPriKeyBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj,
+                                      &asySpecKeyPair, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    HcfPriKey *sk = nullptr;
-    ret = EngineGenerateDsaPriKeyBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj, &asySpecKeyPair, &sk);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  HcfPriKey *sk = nullptr;
+  ret = EngineGenerateDsaPriKeyBySpec((const HcfAsyKeyGeneratorSpi *)&g_obj,
+                                      &asySpecKeyPair, &sk);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest014, TestSize.Level0)
-{
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_DSA,
-        .bits = 0,
-        .primes = HCF_OPENSSL_PRIMES_2
-    };
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest014, TestSize.Level0) {
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_DSA, .bits = 0, .primes = HCF_OPENSSL_PRIMES_2};
 
-    HcfResult ret = HcfAsyKeyGeneratorSpiDsaCreate(nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  HcfResult ret = HcfAsyKeyGeneratorSpiDsaCreate(nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = HcfAsyKeyGeneratorSpiDsaCreate(&params, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = HcfAsyKeyGeneratorSpiDsaCreate(&params, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest100, TestSize.Level0)
-{
-    bool ret = IsSignInitInputValid(nullptr, nullptr);
-    ASSERT_EQ(ret, false);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest100, TestSize.Level0) {
+  bool ret = IsSignInitInputValid(nullptr, nullptr);
+  ASSERT_EQ(ret, false);
 
-    ret = IsSignInitInputValid((HcfSignSpi *)&g_obj, nullptr);
-    ASSERT_EQ(ret, false);
+  ret = IsSignInitInputValid((HcfSignSpi *)&g_obj, nullptr);
+  ASSERT_EQ(ret, false);
 
-    HcfPriKey *sk = nullptr;
-    ret = IsSignInitInputValid((HcfSignSpi *)&g_obj, sk);
-    ASSERT_EQ(ret, false);
+  HcfPriKey *sk = nullptr;
+  ret = IsSignInitInputValid((HcfSignSpi *)&g_obj, sk);
+  ASSERT_EQ(ret, false);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest101, TestSize.Level0)
-{
-    bool ret = IsVerifyInitInputValid(nullptr, nullptr);
-    ASSERT_EQ(ret, false);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest101, TestSize.Level0) {
+  bool ret = IsVerifyInitInputValid(nullptr, nullptr);
+  ASSERT_EQ(ret, false);
 
-    ret = IsVerifyInitInputValid((HcfVerifySpi *)&g_obj, nullptr);
-    ASSERT_EQ(ret, false);
+  ret = IsVerifyInitInputValid((HcfVerifySpi *)&g_obj, nullptr);
+  ASSERT_EQ(ret, false);
 
-    HcfPubKey *pk = nullptr;
-    ret = IsVerifyInitInputValid((HcfVerifySpi *)&g_obj, pk);
-    ASSERT_EQ(ret, false);
+  HcfPubKey *pk = nullptr;
+  ret = IsVerifyInitInputValid((HcfVerifySpi *)&g_obj, pk);
+  ASSERT_EQ(ret, false);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest102, TestSize.Level0)
-{
-    bool ret = IsSignDoFinalInputValid(nullptr, nullptr);
-    ASSERT_EQ(ret, false);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest102, TestSize.Level0) {
+  bool ret = IsSignDoFinalInputValid(nullptr, nullptr);
+  ASSERT_EQ(ret, false);
 
-    ret = IsSignDoFinalInputValid((HcfSignSpi *)&g_obj, nullptr);
-    ASSERT_EQ(ret, false);
+  ret = IsSignDoFinalInputValid((HcfSignSpi *)&g_obj, nullptr);
+  ASSERT_EQ(ret, false);
 
-    HcfBlob signatureData = { .data = nullptr, .len = 0 };
-    ret = IsSignDoFinalInputValid((HcfSignSpi *)&g_obj, &signatureData);
-    ASSERT_EQ(ret, false);
+  HcfBlob signatureData = {.data = nullptr, .len = 0};
+  ret = IsSignDoFinalInputValid((HcfSignSpi *)&g_obj, &signatureData);
+  ASSERT_EQ(ret, false);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest103, TestSize.Level0)
-{
-    bool ret = IsVerifyDoFinalInputValid(nullptr, nullptr);
-    ASSERT_EQ(ret, false);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest103, TestSize.Level0) {
+  bool ret = IsVerifyDoFinalInputValid(nullptr, nullptr);
+  ASSERT_EQ(ret, false);
 
-    ret = IsVerifyDoFinalInputValid((HcfVerifySpi *)&g_obj, nullptr);
-    ASSERT_EQ(ret, false);
+  ret = IsVerifyDoFinalInputValid((HcfVerifySpi *)&g_obj, nullptr);
+  ASSERT_EQ(ret, false);
 
-    HcfBlob signatureData = { .data = nullptr, .len = 0 };
-    ret = IsVerifyDoFinalInputValid((HcfVerifySpi *)&g_obj, &signatureData);
-    ASSERT_EQ(ret, false);
+  HcfBlob signatureData = {.data = nullptr, .len = 0};
+  ret = IsVerifyDoFinalInputValid((HcfVerifySpi *)&g_obj, &signatureData);
+  ASSERT_EQ(ret, false);
 
-    DestroyDsaSign(nullptr);
-    DestroyDsaSign((HcfObjectBase *)&g_obj);
+  DestroyDsaSign(nullptr);
+  DestroyDsaSign((HcfObjectBase *)&g_obj);
 
-    DestroyDsaVerify(nullptr);
-    DestroyDsaVerify((HcfObjectBase *)&g_obj);
+  DestroyDsaVerify(nullptr);
+  DestroyDsaVerify((HcfObjectBase *)&g_obj);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest104, TestSize.Level0)
-{
-    HcfResult ret = EngineDsaSignInit(nullptr, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest104, TestSize.Level0) {
+  HcfResult ret = EngineDsaSignInit(nullptr, nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = EngineDsaSignWithoutDigestInit(nullptr, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = EngineDsaSignWithoutDigestInit(nullptr, nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = EngineDsaVerifyInit(nullptr, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = EngineDsaVerifyInit(nullptr, nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = EngineDsaVerifyWithoutDigestInit(nullptr, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = EngineDsaVerifyWithoutDigestInit(nullptr, nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest105, TestSize.Level0)
-{
-    HcfResult ret = EngineDsaSignUpdate(nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest105, TestSize.Level0) {
+  HcfResult ret = EngineDsaSignUpdate(nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = EngineDsaSignUpdate((HcfSignSpi *)&g_obj, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = EngineDsaSignUpdate((HcfSignSpi *)&g_obj, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    HcfBlob data = { .data = nullptr, .len = 0 };
-    ret = EngineDsaSignUpdate((HcfSignSpi *)&g_obj, &data);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  HcfBlob data = {.data = nullptr, .len = 0};
+  ret = EngineDsaSignUpdate((HcfSignSpi *)&g_obj, &data);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest106, TestSize.Level0)
-{
-    HcfResult ret = EngineDsaVerifyUpdate(nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest106, TestSize.Level0) {
+  HcfResult ret = EngineDsaVerifyUpdate(nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = EngineDsaVerifyUpdate((HcfVerifySpi *)&g_obj, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = EngineDsaVerifyUpdate((HcfVerifySpi *)&g_obj, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    HcfBlob data = { .data = nullptr, .len = 0 };
-    ret = EngineDsaVerifyUpdate((HcfVerifySpi *)&g_obj, &data);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  HcfBlob data = {.data = nullptr, .len = 0};
+  ret = EngineDsaVerifyUpdate((HcfVerifySpi *)&g_obj, &data);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest107, TestSize.Level0)
-{
-    HcfResult ret = EngineDsaSignDoFinal(nullptr, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest107, TestSize.Level0) {
+  HcfResult ret = EngineDsaSignDoFinal(nullptr, nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = EngineDsaSignWithoutDigestDoFinal(nullptr, nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = EngineDsaSignWithoutDigestDoFinal(nullptr, nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    (void)EngineDsaVerifyDoFinal(nullptr, nullptr, nullptr);
+  (void)EngineDsaVerifyDoFinal(nullptr, nullptr, nullptr);
 
-    (void)EngineDsaVerifyWithoutDigestDoFinal(nullptr, nullptr, nullptr);
+  (void)EngineDsaVerifyWithoutDigestDoFinal(nullptr, nullptr, nullptr);
 }
 
-HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest108, TestSize.Level0)
-{
-    HcfResult ret = HcfSignSpiDsaCreate(nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest108, TestSize.Level0) {
+  HcfResult ret = HcfSignSpiDsaCreate(nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    HcfSignatureParams params = {
-        .algo = HCF_ALG_DSA,
-        .padding = HCF_ALG_NOPADDING,
-        .md = HCF_OPENSSL_DIGEST_SHA256,
-        .mgf1md = HCF_OPENSSL_DIGEST_SHA256
-    };
-    ret = HcfSignSpiDsaCreate(&params, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  HcfSignatureParams params = {.algo = HCF_ALG_DSA,
+                               .padding = HCF_ALG_NOPADDING,
+                               .md = HCF_OPENSSL_DIGEST_SHA256,
+                               .mgf1md = HCF_OPENSSL_DIGEST_SHA256};
+  ret = HcfSignSpiDsaCreate(&params, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = HcfVerifySpiDsaCreate(nullptr, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = HcfVerifySpiDsaCreate(nullptr, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = HcfVerifySpiDsaCreate(&params, nullptr);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ret = HcfVerifySpiDsaCreate(&params, nullptr);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 }
-}
+} // namespace

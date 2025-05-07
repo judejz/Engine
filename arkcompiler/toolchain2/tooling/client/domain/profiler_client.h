@@ -27,57 +27,48 @@ namespace OHOS::ArkCompiler::Toolchain {
 using PtJson = panda::ecmascript::tooling::PtJson;
 class ProfilerSingleton {
 public:
-    ProfilerSingleton() = default;
+  ProfilerSingleton() = default;
 
-    void AddCpuName(const std::string &data)
-    {
-        cpulist_.emplace_back(data);
-    }
+  void AddCpuName(const std::string &data) { cpulist_.emplace_back(data); }
 
-    void ShowCpuFile()
-    {
-        size_t size = cpulist_.size();
-        for (size_t i = 0; i < size; i++) {
-            std::cout << cpulist_[i] << std::endl;
-        }
+  void ShowCpuFile() {
+    size_t size = cpulist_.size();
+    for (size_t i = 0; i < size; i++) {
+      std::cout << cpulist_[i] << std::endl;
     }
+  }
 
-    void SetAddress(std::string address)
-    {
-        address_ = address;
-    }
+  void SetAddress(std::string address) { address_ = address; }
 
-    const std::string& GetAddress() const
-    {
-        return address_;
-    }
+  const std::string &GetAddress() const { return address_; }
 
 private:
-    std::vector<std::string> cpulist_;
-    std::string address_ = "/data/";
-    ProfilerSingleton(const ProfilerSingleton&) = delete;
-    ProfilerSingleton& operator=(const ProfilerSingleton&) = delete;
+  std::vector<std::string> cpulist_;
+  std::string address_ = "/data/";
+  ProfilerSingleton(const ProfilerSingleton &) = delete;
+  ProfilerSingleton &operator=(const ProfilerSingleton &) = delete;
 };
 
 class ProfilerClient final {
 public:
-    ProfilerClient(uint32_t sessionId) : sessionId_(sessionId) {}
-    ~ProfilerClient() = default;
+  ProfilerClient(uint32_t sessionId) : sessionId_(sessionId) {}
+  ~ProfilerClient() = default;
 
-    bool DispatcherCmd(const std::string &cmd);
-    int CpuprofileCommand();
-    int CpuprofileStopCommand();
-    int SetSamplingIntervalCommand();
-    int CpuprofileEnableCommand();
-    int CpuprofileDisableCommand();
-    bool WriteCpuProfileForFile(const std::string &fileName, const std::string &data);
-    void RecvProfilerResult(std::unique_ptr<PtJson> json);
-    void SetSamplingInterval(int interval);
+  bool DispatcherCmd(const std::string &cmd);
+  int CpuprofileCommand();
+  int CpuprofileStopCommand();
+  int SetSamplingIntervalCommand();
+  int CpuprofileEnableCommand();
+  int CpuprofileDisableCommand();
+  bool WriteCpuProfileForFile(const std::string &fileName,
+                              const std::string &data);
+  void RecvProfilerResult(std::unique_ptr<PtJson> json);
+  void SetSamplingInterval(int interval);
 
 private:
-    int32_t interval_ = 0;
-    int32_t sessionId_;
-    std::map<uint32_t, std::string> idEventMap_ {};
+  int32_t interval_ = 0;
+  int32_t sessionId_;
+  std::map<uint32_t, std::string> idEventMap_{};
 };
-} // OHOS::ArkCompiler::Toolchain
+} // namespace OHOS::ArkCompiler::Toolchain
 #endif

@@ -23,27 +23,28 @@ extern "C" {
 #endif
 
 void *CfMalloc(uint32_t size, char val);
-void CfFree(void* addr);
+void CfFree(void *addr);
 
 #define MAX_MEMORY_SIZE (5 * 1024 * 1024)
 
-#define SELF_FREE_PTR(PTR, FREE_FUNC) \
-{ \
-    if ((PTR) != NULL) { \
-        FREE_FUNC(PTR); \
-        (PTR) = NULL; \
-    } \
-}
+#define SELF_FREE_PTR(PTR, FREE_FUNC)                                          \
+  {                                                                            \
+    if ((PTR) != NULL) {                                                       \
+      FREE_FUNC(PTR);                                                          \
+      (PTR) = NULL;                                                            \
+    }                                                                          \
+  }
 
 #define CF_FREE_PTR(p) SELF_FREE_PTR(p, CfFree)
 
-#define CF_FREE_BLOB(blob) do { \
-    if ((blob).data != NULL) { \
-        CfFree((blob).data); \
-        (blob).data = NULL; \
-    } \
-    (blob).size = 0; \
-} while (0)
+#define CF_FREE_BLOB(blob)                                                     \
+  do {                                                                         \
+    if ((blob).data != NULL) {                                                 \
+      CfFree((blob).data);                                                     \
+      (blob).data = NULL;                                                      \
+    }                                                                          \
+    (blob).size = 0;                                                           \
+  } while (0)
 
 #ifdef __cplusplus
 }

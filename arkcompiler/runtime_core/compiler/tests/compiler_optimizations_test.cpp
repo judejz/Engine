@@ -76,46 +76,46 @@ HWTEST_F(OptimizationsTest, optimizations_test_002, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
     bool status1 = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status, &status1](Graph* graph,
-        std::string &method_name) {
-        if (test_method_name != method_name) {
-            return;
-        }
-        EXPECT_NE(graph, nullptr);
-        Inst *inst1 = nullptr;
-        Inst *inst2 = nullptr;
-        for (const auto &block : graph->GetVectorBlocks()) {
-            if (block == nullptr) {
-                continue;
-            }
-            for (auto inst : block->AllInsts()) {
-                if (inst->GetOpcode() == Opcode::SaveState) {
-                    inst->SetType(DataType::UINT64);
-                    EXPECT_EQ(inst->GetType(), DataType::UINT64);
-                    inst1 = inst;
-                    status = true;
-                }
+    graph_test_.TestBuildGraphFromFile(pfile,
+                                       [&test_method_name, &status, &status1](Graph *graph, std::string &method_name) {
+                                           if (test_method_name != method_name) {
+                                               return;
+                                           }
+                                           EXPECT_NE(graph, nullptr);
+                                           Inst *inst1 = nullptr;
+                                           Inst *inst2 = nullptr;
+                                           for (const auto &block : graph->GetVectorBlocks()) {
+                                               if (block == nullptr) {
+                                                   continue;
+                                               }
+                                               for (auto inst : block->AllInsts()) {
+                                                   if (inst->GetOpcode() == Opcode::SaveState) {
+                                                       inst->SetType(DataType::UINT64);
+                                                       EXPECT_EQ(inst->GetType(), DataType::UINT64);
+                                                       inst1 = inst;
+                                                       status = true;
+                                                   }
 
-                if (inst->GetOpcode() == Opcode::Intrinsic) {
-                    inst->SetType(DataType::UINT64);
-                    EXPECT_EQ(inst->GetType(), DataType::UINT64);
-                    inst->SetFlag(inst_flags::Flags::NONE);
-                    EXPECT_FALSE(inst->GetFlag(inst_flags::Flags::NONE));
-                    inst2 = inst;
-                    status1 = true;
-                }
-            }
-        }
-        panda::compiler::VnObject vn_obj;
-        inst1->SetVN(0);
-        EXPECT_EQ(inst1->GetVN(), 0);
-        vn_obj.Add(inst1);
-        inst2->SetVN(1);
-        EXPECT_EQ(inst2->GetVN(), 1);
-        vn_obj.Add(inst2);
-        auto size = vn_obj.GetSize();
-        EXPECT_EQ(size, 5);
-    });
+                                                   if (inst->GetOpcode() == Opcode::Intrinsic) {
+                                                       inst->SetType(DataType::UINT64);
+                                                       EXPECT_EQ(inst->GetType(), DataType::UINT64);
+                                                       inst->SetFlag(inst_flags::Flags::NONE);
+                                                       EXPECT_FALSE(inst->GetFlag(inst_flags::Flags::NONE));
+                                                       inst2 = inst;
+                                                       status1 = true;
+                                                   }
+                                               }
+                                           }
+                                           panda::compiler::VnObject vn_obj;
+                                           inst1->SetVN(0);
+                                           EXPECT_EQ(inst1->GetVN(), 0);
+                                           vn_obj.Add(inst1);
+                                           inst2->SetVN(1);
+                                           EXPECT_EQ(inst2->GetVN(), 1);
+                                           vn_obj.Add(inst2);
+                                           auto size = vn_obj.GetSize();
+                                           EXPECT_EQ(size, 5);
+                                       });
     EXPECT_TRUE(status);
     EXPECT_TRUE(status1);
 }
@@ -162,7 +162,7 @@ HWTEST_F(OptimizationsTest, optimizations_test_004, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTryTest.abc";
     const char *test_method_name = "func2";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -198,7 +198,7 @@ HWTEST_F(OptimizationsTest, optimizations_test_005, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTest.abc";
     const char *test_method_name = "func1";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -220,7 +220,7 @@ HWTEST_F(OptimizationsTest, optimizations_test_006, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTryTest.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -243,7 +243,7 @@ HWTEST_F(OptimizationsTest, optimizations_test_007, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "regallocTryTest.abc";
     const char *test_method_name = "func1";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -254,4 +254,4 @@ HWTEST_F(OptimizationsTest, optimizations_test_007, TestSize.Level1)
     });
     EXPECT_TRUE(status);
 }
-}
+}  // namespace panda::compiler

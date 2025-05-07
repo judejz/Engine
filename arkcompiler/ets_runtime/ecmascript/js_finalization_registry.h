@@ -23,76 +23,77 @@
 namespace panda::ecmascript {
 class CheckAndCallScope {
 public:
-    explicit CheckAndCallScope(JSThread *thread) : thread_(thread)
-    {
-        thread_->SetCheckAndCallEnterState(true);
-    }
-    ~CheckAndCallScope()
-    {
-        thread_->SetCheckAndCallEnterState(false);
-    }
+  explicit CheckAndCallScope(JSThread *thread) : thread_(thread) {
+    thread_->SetCheckAndCallEnterState(true);
+  }
+  ~CheckAndCallScope() { thread_->SetCheckAndCallEnterState(false); }
+
 private:
-    JSThread *thread_;
+  JSThread *thread_;
 };
 
 class CellRecord final : public Record {
 public:
-    CAST_CHECK(CellRecord, IsCellRecord);
-    void SetToWeakRefTarget(JSThread *thread, JSTaggedValue value)
-    {
-        ALLOW_LOCAL_TO_SHARE_WEAK_REF_HANDLE;
-        JSTaggedValue weakObj = JSTaggedValue(value.CreateAndGetWeakRef());
-        ASSERT(weakObj.IsWeak());
-        SetWeakRefTarget(thread, weakObj);
-    }
+  CAST_CHECK(CellRecord, IsCellRecord);
+  void SetToWeakRefTarget(JSThread *thread, JSTaggedValue value) {
+    ALLOW_LOCAL_TO_SHARE_WEAK_REF_HANDLE;
+    JSTaggedValue weakObj = JSTaggedValue(value.CreateAndGetWeakRef());
+    ASSERT(weakObj.IsWeak());
+    SetWeakRefTarget(thread, weakObj);
+  }
 
-    JSTaggedValue GetFromWeakRefTarget() const
-    {
-        JSTaggedValue weakObj = GetWeakRefTarget();
-        if (!weakObj.IsUndefined()) {
-            return JSTaggedValue(weakObj.GetWeakReferent());
-        }
-        return weakObj;
+  JSTaggedValue GetFromWeakRefTarget() const {
+    JSTaggedValue weakObj = GetWeakRefTarget();
+    if (!weakObj.IsUndefined()) {
+      return JSTaggedValue(weakObj.GetWeakReferent());
     }
-    static constexpr size_t WEAKREF_TARGET_OFFSET = Record::SIZE;
-    ACCESSORS(WeakRefTarget, WEAKREF_TARGET_OFFSET, HELD_VALUE_OFFSET)
-    ACCESSORS(HeldValue, HELD_VALUE_OFFSET, SIZE)
+    return weakObj;
+  }
+  static constexpr size_t WEAKREF_TARGET_OFFSET = Record::SIZE;
+  ACCESSORS(WeakRefTarget, WEAKREF_TARGET_OFFSET, HELD_VALUE_OFFSET)
+  ACCESSORS(HeldValue, HELD_VALUE_OFFSET, SIZE)
 
-    DECL_VISIT_OBJECT(WEAKREF_TARGET_OFFSET, SIZE)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT(WEAKREF_TARGET_OFFSET, SIZE)
+  DECL_DUMP()
 };
 
 class CellRecordVector : public WeakVector {
 public:
-    static CellRecordVector *Cast(TaggedObject *object)
-    {
-        return static_cast<CellRecordVector *>(object);
-    }
-    static JSHandle<CellRecordVector> Append(const JSThread *thread, const JSHandle<CellRecordVector> &vector,
-                                             const JSHandle<JSTaggedValue> &value);
-    bool IsEmpty();
+  static CellRecordVector *Cast(TaggedObject *object) {
+    return static_cast<CellRecordVector *>(object);
+  }
+  static JSHandle<CellRecordVector>
+  Append(const JSThread *thread, const JSHandle<CellRecordVector> &vector,
+         const JSHandle<JSTaggedValue> &value);
+  bool IsEmpty();
 };
 
 class JSFinalizationRegistry : public JSObject {
 public:
-    CAST_CHECK(JSFinalizationRegistry, IsJSFinalizationRegistry);
+  CAST_CHECK(JSFinalizationRegistry, IsJSFinalizationRegistry);
 
-    static void Register(JSThread *thread, JSHandle<JSTaggedValue> target, JSHandle<JSTaggedValue> heldValue,
-                         JSHandle<JSTaggedValue> unregisterToken, JSHandle<JSFinalizationRegistry> obj);
-    static bool Unregister(JSThread *thread, JSHandle<JSTaggedValue> UnregisterToken,
-                           JSHandle<JSFinalizationRegistry> obj);
-    static void CheckAndCall(JSThread *thread);
-    static bool CleanupFinalizationRegistry(JSThread *thread, JSHandle<JSFinalizationRegistry> obj);
-    static void AddFinRegLists(JSThread *thread, JSHandle<JSFinalizationRegistry> next);
-    static void CleanFinRegLists(JSThread *thread, JSHandle<JSFinalizationRegistry> obj);
-    static constexpr size_t CLEANUP_CALLBACK_OFFSET = JSObject::SIZE;
-    ACCESSORS(CleanupCallback, CLEANUP_CALLBACK_OFFSET, NO_UNREGISTER_OFFSET)
-    ACCESSORS(NoUnregister, NO_UNREGISTER_OFFSET, MAYBE_UNREGISTER_OFFSET)
-    ACCESSORS(MaybeUnregister, MAYBE_UNREGISTER_OFFSET, NEXT_OFFSET)
-    ACCESSORS(Next, NEXT_OFFSET, PREV_OFFSET)
-    ACCESSORS(Prev, PREV_OFFSET, SIZE)
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, CLEANUP_CALLBACK_OFFSET, SIZE)
-    DECL_DUMP()
+  static void Register(JSThread *thread, JSHandle<JSTaggedValue> target,
+                       JSHandle<JSTaggedValue> heldValue,
+                       JSHandle<JSTaggedValue> unregisterToken,
+                       JSHandle<JSFinalizationRegistry> obj);
+  static bool Unregister(JSThread *thread,
+                         JSHandle<JSTaggedValue> UnregisterToken,
+                         JSHandle<JSFinalizationRegistry> obj);
+  static void CheckAndCall(JSThread *thread);
+  static bool CleanupFinalizationRegistry(JSThread *thread,
+                                          JSHandle<JSFinalizationRegistry> obj);
+  static void AddFinRegLists(JSThread *thread,
+                             JSHandle<JSFinalizationRegistry> next);
+  static void CleanFinRegLists(JSThread *thread,
+                               JSHandle<JSFinalizationRegistry> obj);
+  static constexpr size_t CLEANUP_CALLBACK_OFFSET = JSObject::SIZE;
+  ACCESSORS(CleanupCallback, CLEANUP_CALLBACK_OFFSET, NO_UNREGISTER_OFFSET)
+  ACCESSORS(NoUnregister, NO_UNREGISTER_OFFSET, MAYBE_UNREGISTER_OFFSET)
+  ACCESSORS(MaybeUnregister, MAYBE_UNREGISTER_OFFSET, NEXT_OFFSET)
+  ACCESSORS(Next, NEXT_OFFSET, PREV_OFFSET)
+  ACCESSORS(Prev, PREV_OFFSET, SIZE)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, CLEANUP_CALLBACK_OFFSET, SIZE)
+  DECL_DUMP()
 };
-} // namespace
+} // namespace panda::ecmascript
 #endif // ECMASCRIPT_JS_FINALIZATION_REGISTRY_H

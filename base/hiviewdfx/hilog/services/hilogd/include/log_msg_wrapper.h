@@ -27,24 +27,19 @@ namespace HiviewDFX {
 
 class HilogMsgWrapper {
 public:
-    explicit HilogMsgWrapper(const std::vector<char> & _msgBuffer) : msgBuffer(_msgBuffer)
-    {}
-    explicit HilogMsgWrapper(std::vector<char> && _msgBuffer)
-    {
-        std::swap(msgBuffer, _msgBuffer);
-    }
-    HilogMsg& GetHilogMsg()
-    {
-        return *reinterpret_cast<HilogMsg*>(msgBuffer.data());
-    }
+  explicit HilogMsgWrapper(const std::vector<char> &_msgBuffer)
+      : msgBuffer(_msgBuffer) {}
+  explicit HilogMsgWrapper(std::vector<char> &&_msgBuffer) {
+    std::swap(msgBuffer, _msgBuffer);
+  }
+  HilogMsg &GetHilogMsg() {
+    return *reinterpret_cast<HilogMsg *>(msgBuffer.data());
+  }
 
-    const std::vector<char>& GetRawData() const
-    {
-        return msgBuffer;
-    }
+  const std::vector<char> &GetRawData() const { return msgBuffer; }
 
 private:
-    std::vector<char> msgBuffer;
+  std::vector<char> msgBuffer;
 };
 } // namespace HiviewDFX
 } // namespace OHOS

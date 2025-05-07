@@ -25,42 +25,39 @@
 
 namespace OHOS {
 namespace MMI {
-template<class T>
-size_t GetObject(const uint8_t *data, size_t size, T &object)
-{
-    size_t objectSize = sizeof(object);
-    if (objectSize > size) {
-        return 0;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
-    if (ret != EOK) {
-        return 0;
-    }
-    return objectSize;
+template <class T>
+size_t GetObject(const uint8_t *data, size_t size, T &object) {
+  size_t objectSize = sizeof(object);
+  if (objectSize > size) {
+    return 0;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
+  if (ret != EOK) {
+    return 0;
+  }
+  return objectSize;
 }
 
-void PointerSpeedFuzzTest(const uint8_t* data, size_t size)
-{
-    int32_t speed;
-    size_t startPos = 0;
-    startPos += GetObject<int32_t>(data + startPos, size - startPos, speed);
-    InputManager::GetInstance()->SetPointerSpeed(speed);
-    if (InputManager::GetInstance()->SetPointerSpeed(speed) == RET_OK) {
-        MMI_HILOGD("Set pointer speed success");
-    }
+void PointerSpeedFuzzTest(const uint8_t *data, size_t size) {
+  int32_t speed;
+  size_t startPos = 0;
+  startPos += GetObject<int32_t>(data + startPos, size - startPos, speed);
+  InputManager::GetInstance()->SetPointerSpeed(speed);
+  if (InputManager::GetInstance()->SetPointerSpeed(speed) == RET_OK) {
+    MMI_HILOGD("Set pointer speed success");
+  }
 
-    GetObject<int32_t>(data + startPos, size - startPos, speed);
-    if (InputManager::GetInstance()->GetPointerSpeed(speed) == RET_OK) {
-        MMI_HILOGD("Get pointer speed success");
-    }
+  GetObject<int32_t>(data + startPos, size - startPos, speed);
+  if (InputManager::GetInstance()->GetPointerSpeed(speed) == RET_OK) {
+    MMI_HILOGD("Get pointer speed success");
+  }
 }
 } // namespace MMI
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::MMI::PointerSpeedFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::MMI::PointerSpeedFuzzTest(data, size);
+  return 0;
 }

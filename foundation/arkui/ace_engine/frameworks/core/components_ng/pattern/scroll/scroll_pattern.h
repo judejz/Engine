@@ -112,9 +112,9 @@ public:
     Offset GetCurrentOffset() const
     {
         if (GetAxis() == Axis::HORIZONTAL) {
-            return Offset{currentOffset_, 0};
+            return Offset { currentOffset_, 0 };
         }
-        return Offset{0, currentOffset_};
+        return Offset { 0, currentOffset_ };
     }
 
     float GetScrollableDistance() const
@@ -129,7 +129,7 @@ public:
 
     bool IsColReverse() const
     {
-        return  direction_ == FlexDirection::COLUMN_REVERSE;
+        return direction_ == FlexDirection::COLUMN_REVERSE;
     }
 
     RefPtr<ScrollableController> GetScrollPositionController() const
@@ -303,7 +303,7 @@ public:
 
     void SetEnablePaging(ScrollPagingStatus status)
     {
-        enablePagingStatus_ =  status;
+        enablePagingStatus_ = status;
     }
 
     ScrollPagingStatus GetEnablePaging()
@@ -418,13 +418,13 @@ private:
     // enablePaging
     ScrollPagingStatus enablePagingStatus_ = ScrollPagingStatus::NONE;
     float lastPageLength_ = 0.0f;
-    float GetPagingOffset(float delta, float dragDistance, float velocity)  const;
+    float GetPagingOffset(float delta, float dragDistance, float velocity) const;
     float GetPagingDelta(float dragDistance, float velocity, float pageLength) const;
 
-    //initialOffset
+    // initialOffset
     std::optional<OffsetT<CalcDimension>> initialOffset_;
 
-    //scrollToEdge
+    // scrollToEdge
     ScrollEdgeType scrollEdgeType_ = ScrollEdgeType::SCROLL_NONE;
 
     // dump info

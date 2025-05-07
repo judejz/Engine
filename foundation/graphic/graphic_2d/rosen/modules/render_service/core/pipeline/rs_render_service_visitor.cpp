@@ -19,14 +19,14 @@
 #include "rs_trace.h"
 
 #include "common/rs_obj_abs_geometry.h"
-#include "pipeline/rs_main_thread.h"
 #include "pipeline/rs_base_render_node.h"
 #include "pipeline/rs_display_render_node.h"
+#include "pipeline/rs_main_thread.h"
 #include "pipeline/rs_processor.h"
 #include "pipeline/rs_processor_factory.h"
 #include "pipeline/rs_surface_render_node.h"
-#include "platform/common/rs_log.h"
 #include "platform/common/rs_innovation.h"
+#include "platform/common/rs_log.h"
 #ifdef NEW_RENDER_CONTEXT
 #include "rs_render_surface.h"
 #else
@@ -70,7 +70,7 @@ void RSRenderServiceVisitor::PrepareDisplayRenderNode(RSDisplayRenderNode& node)
     offsetY_ = node.GetDisplayOffsetY();
     ScreenInfo curScreenInfo = screenManager->QueryScreenInfo(node.GetScreenId());
     UpdateDisplayNodeCompositeType(node, curScreenInfo);
-   
+
     ResetSurfaceNodeAttrsInDisplayNode(node);
 
     curDisplayNode_ = node.shared_from_this()->ReinterpretCastTo<RSDisplayRenderNode>();
@@ -78,7 +78,7 @@ void RSRenderServiceVisitor::PrepareDisplayRenderNode(RSDisplayRenderNode& node)
     int32_t logicalScreenWidth = 0;
     int32_t logicalScreenHeight = 0;
     GetLogicalScreenSize(node, curScreenInfo, logicalScreenWidth, logicalScreenHeight);
-    
+
     if (node.IsMirrorDisplay()) {
         auto mirrorSource = node.GetMirrorSource();
         auto existingSource = mirrorSource.lock();
@@ -106,7 +106,7 @@ void RSRenderServiceVisitor::ProcessDisplayRenderNode(RSDisplayRenderNode& node)
     /* need reset isSecurityDisplay_ on ProcessDisplayRenderNode */
     isSecurityDisplay_ = node.GetSecurityDisplay();
     RS_LOGD("RsDebug RSRenderServiceVisitor::ProcessDisplayRenderNode: nodeid:[%{public}" PRIu64 "]"
-        " screenid:[%{public}" PRIu64 "] \
+            " screenid:[%{public}" PRIu64 "] \
         isSecurityDisplay:[%{public}s] child size:[%{public}d]",
         node.GetId(), node.GetScreenId(), isSecurityDisplay_ ? "true" : "false", node.GetChildrenCount());
     globalZOrder_ = 0.0f;
@@ -173,13 +173,15 @@ void RSRenderServiceVisitor::PrepareSurfaceRenderNode(RSSurfaceRenderNode& node)
     if (isSecurityDisplay_ && node.GetSecurityLayer()) {
         displayHasSecSurface_[currentVisitDisplay_] = true;
         RS_LOGI("RSRenderServiceVisitor::PrepareSurfaceRenderNode node : [%{public}" PRIu64 "] prepare paused \
-            because of security SurfaceNode.", node.GetId());
+            because of security SurfaceNode.",
+            node.GetId());
         return;
     }
-    
+
     if (isSecurityDisplay_ && node.GetSkipLayer()) {
         RS_LOGD("RSRenderServiceVisitor::PrepareSurfaceRenderNode node : [%{public}" PRIu64 "] prepare paused \
-            because of skip SurfaceNode.", node.GetId());
+            because of skip SurfaceNode.",
+            node.GetId());
         return;
     }
     if (!canvas_) {
@@ -188,8 +190,8 @@ void RSRenderServiceVisitor::PrepareSurfaceRenderNode(RSSurfaceRenderNode& node)
         return;
     }
     if (!node.ShouldPaint()) {
-        RS_LOGD("RSRenderServiceVisitor::PrepareSurfaceRenderNode node : %{public}" PRIu64 " is invisible",
-            node.GetId());
+        RS_LOGD(
+            "RSRenderServiceVisitor::PrepareSurfaceRenderNode node : %{public}" PRIu64 " is invisible", node.GetId());
         return;
     }
 
@@ -198,7 +200,7 @@ void RSRenderServiceVisitor::PrepareSurfaceRenderNode(RSSurfaceRenderNode& node)
     node.PrepareRenderBeforeChildren(*canvas_);
     PrepareChildren(node);
     node.PrepareRenderAfterChildren(*canvas_);
-    
+
     if (curDisplayNode_) {
         StoreSurfaceNodeAttrsToDisplayNode(*curDisplayNode_, node);
     }
@@ -210,15 +212,15 @@ void RSRenderServiceVisitor::ProcessSurfaceRenderNode(RSSurfaceRenderNode& node)
         RS_LOGE("RSRenderServiceVisitor::ProcessSurfaceRenderNode processor is nullptr");
         return;
     }
-   
+
     if (curDisplayNode_) {
         RestoreSurfaceNodeAttrsFromDisplayNode(*curDisplayNode_, node);
         node.SetOffset(curDisplayNode_->GetDisplayOffsetX(), curDisplayNode_->GetDisplayOffsetY());
     }
 
     if (!node.ShouldPaint()) {
-        RS_LOGD("RSRenderServiceVisitor::ProcessSurfaceRenderNode node : %{public}" PRIu64 " is invisible",
-            node.GetId());
+        RS_LOGD(
+            "RSRenderServiceVisitor::ProcessSurfaceRenderNode node : %{public}" PRIu64 " is invisible", node.GetId());
         return;
     }
     if (!node.GetOcclusionVisible() && !doAnimate_ && RSSystemProperties::GetOcclusionEnabled()) {
@@ -226,7 +228,8 @@ void RSRenderServiceVisitor::ProcessSurfaceRenderNode(RSSurfaceRenderNode& node)
     }
     if (isSecurityDisplay_ && node.GetSkipLayer()) {
         RS_LOGD("RSRenderServiceVisitor::ProcessSurfaceRenderNode node[%{public}" PRIu64 "] process paused \
-            because of skip SurfaceNode.", node.GetId());
+            because of skip SurfaceNode.",
+            node.GetId());
         return;
     }
     if (mParallelEnable) {
@@ -302,7 +305,7 @@ bool RSRenderServiceVisitor::CreateProcessor(RSDisplayRenderNode& node)
     }
 
     if (!processor_->Init(node, node.GetDisplayOffsetX(), node.GetDisplayOffsetY(),
-        mirrorNode ? mirrorNode->GetScreenId() : INVALID_SCREEN_ID, processorRenderEngine_)) {
+            mirrorNode ? mirrorNode->GetScreenId() : INVALID_SCREEN_ID, processorRenderEngine_)) {
         RS_LOGE("RSRenderServiceVisitor::ProcessDisplayRenderNode: processor init failed!");
         return false;
     }
@@ -318,9 +321,8 @@ void RSRenderServiceVisitor::UpdateDisplayNodeCompositeType(RSDisplayRenderNode&
             node.SetCompositeType(RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
             break;
         case ScreenState::HDI_OUTPUT_ENABLE:
-            node.SetCompositeType(node.IsForceSoftComposite() ?
-                RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE:
-                RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+            node.SetCompositeType(node.IsForceSoftComposite() ? RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE
+                                                              : RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
             break;
         default:
             RS_LOGE("RSRenderServiceVisitor::PrepareDisplayRenderNode State is unusual");

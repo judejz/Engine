@@ -25,42 +25,47 @@
 namespace panda::ecmascript {
 using BuiltinsBase = base::BuiltinsBase;
 // BitVectorIteratorPrototype%.next ( )
-JSTaggedValue JSAPIBitVectorIterator::Next(EcmaRuntimeCallInfo* argv)
-{
-    ASSERT(argv);
-    JSThread* thread = argv->GetThread();
-    [[maybe_unused]] EcmaHandleScope handleScope(thread);
-    JSHandle<JSTaggedValue> input(BuiltinsBase::GetThis(argv));
+JSTaggedValue JSAPIBitVectorIterator::Next(EcmaRuntimeCallInfo *argv) {
+  ASSERT(argv);
+  JSThread *thread = argv->GetThread();
+  [[maybe_unused]] EcmaHandleScope handleScope(thread);
+  JSHandle<JSTaggedValue> input(BuiltinsBase::GetThis(argv));
 
-    if (!input->IsJSAPIBitVectorIterator()) {
-        THROW_TYPE_ERROR_AND_RETURN(thread, "this value is not an bit vector iterator", JSTaggedValue::Exception());
-    }
-    JSHandle<JSAPIBitVectorIterator> iter(input);
-    // Let a be O.[[IteratedBitVectorLike]].
-    JSHandle<JSTaggedValue> bitVector(thread, iter->GetIteratedBitVector());
-    // If a is undefined, return an undefinedIteratorResult.
-    if (bitVector->IsUndefined()) {
-        return thread->GlobalConstants()->GetUndefinedIterResult();
-    }
-    // Let index be O.[[BitVectorLikeNextIndex]].
-    uint32_t index = iter->GetNextIndex();
-    // If a has a [[TypedBitVectorName]] internal slot, then
-    // Let len be the value of O’s [[BitVectorLength]] internal slot.
-    ASSERT(bitVector->IsJSAPIBitVector());
-    [[maybe_unused]] ConcurrentApiScope<JSAPIBitVector> scope(thread, bitVector);
-    const uint32_t length = static_cast<uint32_t>(JSHandle<JSAPIBitVector>::Cast(bitVector)->GetSize());
-    // If index >= len, then
-    if (index >= length) {
-        // Set O.[[IteratedVectorLike]] to undefined.
-        // Return undefinedIteratorResult.
-        JSHandle<JSTaggedValue> undefinedHandle = thread->GlobalConstants()->GetHandledUndefined();
-        iter->SetIteratedBitVector(thread, undefinedHandle);
-        return thread->GlobalConstants()->GetUndefinedIterResult();
-    }
-    // Set O.[[VectorLikeNextIndex]] to index + 1.
-    iter->SetNextIndex(index + 1);
-    JSHandle<JSTaggedValue> value(thread, JSHandle<JSAPIBitVector>::Cast(bitVector)->Get(thread, index));
+  if (!input->IsJSAPIBitVectorIterator()) {
+    THROW_TYPE_ERROR_AND_RETURN(thread,
+                                "this value is not an bit vector iterator",
+                                JSTaggedValue::Exception());
+  }
+  JSHandle<JSAPIBitVectorIterator> iter(input);
+  // Let a be O.[[IteratedBitVectorLike]].
+  JSHandle<JSTaggedValue> bitVector(thread, iter->GetIteratedBitVector());
+  // If a is undefined, return an undefinedIteratorResult.
+  if (bitVector->IsUndefined()) {
+    return thread->GlobalConstants()->GetUndefinedIterResult();
+  }
+  // Let index be O.[[BitVectorLikeNextIndex]].
+  uint32_t index = iter->GetNextIndex();
+  // If a has a [[TypedBitVectorName]] internal slot, then
+  // Let len be the value of O’s [[BitVectorLength]] internal slot.
+  ASSERT(bitVector->IsJSAPIBitVector());
+  [[maybe_unused]] ConcurrentApiScope<JSAPIBitVector> scope(thread, bitVector);
+  const uint32_t length = static_cast<uint32_t>(
+      JSHandle<JSAPIBitVector>::Cast(bitVector)->GetSize());
+  // If index >= len, then
+  if (index >= length) {
+    // Set O.[[IteratedVectorLike]] to undefined.
+    // Return undefinedIteratorResult.
+    JSHandle<JSTaggedValue> undefinedHandle =
+        thread->GlobalConstants()->GetHandledUndefined();
+    iter->SetIteratedBitVector(thread, undefinedHandle);
+    return thread->GlobalConstants()->GetUndefinedIterResult();
+  }
+  // Set O.[[VectorLikeNextIndex]] to index + 1.
+  iter->SetNextIndex(index + 1);
+  JSHandle<JSTaggedValue> value(
+      thread, JSHandle<JSAPIBitVector>::Cast(bitVector)->Get(thread, index));
 
-    return JSIterator::CreateIterResultObject(thread, value, false).GetTaggedValue();
+  return JSIterator::CreateIterResultObject(thread, value, false)
+      .GetTaggedValue();
 }
 } // namespace panda::ecmascript

@@ -20,52 +20,43 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class TSTypePredicate : public TypeNode {
 public:
-    explicit TSTypePredicate(Expression *parameterName, Expression *typeAnnotation, bool asserts)
-        : TypeNode(AstNodeType::TS_TYPE_PREDICATE),
-          parameterName_(parameterName),
-          typeAnnotation_(typeAnnotation),
-          asserts_(asserts)
-    {
-    }
+  explicit TSTypePredicate(Expression *parameterName,
+                           Expression *typeAnnotation, bool asserts)
+      : TypeNode(AstNodeType::TS_TYPE_PREDICATE), parameterName_(parameterName),
+        typeAnnotation_(typeAnnotation), asserts_(asserts) {}
 
-    Expression *ParameterName() const
-    {
-        return parameterName_;
-    }
+  Expression *ParameterName() const { return parameterName_; }
 
-    Expression *TypeAnnotation() const
-    {
-        return typeAnnotation_;
-    }
+  Expression *TypeAnnotation() const { return typeAnnotation_; }
 
-    bool Asserts() const
-    {
-        return asserts_;
-    }
+  bool Asserts() const { return asserts_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    checker::Type *GetType([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  checker::Type *
+  GetType([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Expression *parameterName_;
-    Expression *typeAnnotation_;
-    bool asserts_;
+  Expression *parameterName_;
+  Expression *typeAnnotation_;
+  bool asserts_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

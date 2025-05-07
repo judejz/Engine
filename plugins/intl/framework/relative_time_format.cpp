@@ -12,24 +12,20 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#include "relative_time_format.h"
+
 #include "locale_config.h"
 #include "ohos/init_data.h"
-#include "relative_time_format.h"
 
 namespace OHOS {
 namespace Global {
 namespace I18n {
 std::unordered_map<std::string, UDateRelativeDateTimeFormatterStyle> RelativeTimeFormat::relativeFormatStyle = {
-    { "long", UDAT_STYLE_LONG },
-    { "short", UDAT_STYLE_SHORT },
-    { "narrow", UDAT_STYLE_NARROW }
+    { "long", UDAT_STYLE_LONG }, { "short", UDAT_STYLE_SHORT }, { "narrow", UDAT_STYLE_NARROW }
 };
 
-std::unordered_map<std::string, std::string> RelativeTimeFormat::defaultFormatStyle = {
-    { "wearable", "narrow" },
-    { "liteWearable", "narrow" },
-    { "watch", "narrow" }
-};
+std::unordered_map<std::string, std::string> RelativeTimeFormat::defaultFormatStyle = { { "wearable", "narrow" },
+    { "liteWearable", "narrow" }, { "watch", "narrow" } };
 
 std::unordered_map<std::string, URelativeDateTimeUnit> RelativeTimeFormat::relativeUnits = {
     { "second", UDAT_REL_UNIT_SECOND },
@@ -50,8 +46,8 @@ std::unordered_map<std::string, URelativeDateTimeUnit> RelativeTimeFormat::relat
     { "years", UDAT_REL_UNIT_YEAR },
 };
 
-RelativeTimeFormat::RelativeTimeFormat(const std::vector<std::string> &localeTags,
-    std::map<std::string, std::string> &configs)
+RelativeTimeFormat::RelativeTimeFormat(
+    const std::vector<std::string>& localeTags, std::map<std::string, std::string>& configs)
 {
     SetDefaultStyle();
     UErrorCode status = U_ZERO_ERROR;
@@ -70,8 +66,8 @@ RelativeTimeFormat::RelativeTimeFormat(const std::vector<std::string> &localeTag
             }
             locale = localeInfo->GetLocale();
             localeBaseName = localeInfo->GetBaseName();
-            relativeTimeFormat = std::make_unique<icu::RelativeDateTimeFormatter>(locale, nullptr, style,
-                UDISPCTX_CAPITALIZATION_NONE, status);
+            relativeTimeFormat = std::make_unique<icu::RelativeDateTimeFormatter>(
+                locale, nullptr, style, UDISPCTX_CAPITALIZATION_NONE, status);
             if (!U_SUCCESS(status)) {
                 status = U_ZERO_ERROR;
                 continue;
@@ -85,8 +81,8 @@ RelativeTimeFormat::RelativeTimeFormat(const std::vector<std::string> &localeTag
         if (localeInfo->InitSuccess()) {
             locale = localeInfo->GetLocale();
             localeBaseName = localeInfo->GetBaseName();
-            relativeTimeFormat = std::make_unique<icu::RelativeDateTimeFormatter>(locale, nullptr, style,
-                UDISPCTX_CAPITALIZATION_NONE, status);
+            relativeTimeFormat = std::make_unique<icu::RelativeDateTimeFormatter>(
+                locale, nullptr, style, UDISPCTX_CAPITALIZATION_NONE, status);
             if (U_SUCCESS(status)) {
                 createSuccess = true;
             }
@@ -98,11 +94,9 @@ RelativeTimeFormat::RelativeTimeFormat(const std::vector<std::string> &localeTag
     }
 }
 
-RelativeTimeFormat::~RelativeTimeFormat()
-{
-}
+RelativeTimeFormat::~RelativeTimeFormat() {}
 
-void RelativeTimeFormat::ParseConfigs(std::map<std::string, std::string> &configs)
+void RelativeTimeFormat::ParseConfigs(std::map<std::string, std::string>& configs)
 {
     if (configs.count("style") > 0) {
         styleString = configs["style"];
@@ -115,7 +109,7 @@ void RelativeTimeFormat::ParseConfigs(std::map<std::string, std::string> &config
     }
 }
 
-std::string RelativeTimeFormat::Format(double number, const std::string &unit)
+std::string RelativeTimeFormat::Format(double number, const std::string& unit)
 {
     if (!createSuccess || !relativeUnits.count(unit)) {
         return "";
@@ -132,8 +126,8 @@ std::string RelativeTimeFormat::Format(double number, const std::string &unit)
     return result;
 }
 
-void RelativeTimeFormat::InsertInfo(std::vector<std::vector<std::string>> &timeVector,
-    const std::string &unit, bool isInteger, const std::string &value)
+void RelativeTimeFormat::InsertInfo(std::vector<std::vector<std::string>>& timeVector, const std::string& unit,
+    bool isInteger, const std::string& value)
 {
     std::vector<std::string> info;
     if (isInteger) {
@@ -147,9 +141,9 @@ void RelativeTimeFormat::InsertInfo(std::vector<std::vector<std::string>> &timeV
     timeVector.push_back(info);
 }
 
-void RelativeTimeFormat::ProcessIntegerField(const std::map<size_t, size_t> &indexMap,
-    std::vector<std::vector<std::string>> &timeVector, size_t &startIndex, const std::string &unit,
-    const std::string &result)
+void RelativeTimeFormat::ProcessIntegerField(const std::map<size_t, size_t>& indexMap,
+    std::vector<std::vector<std::string>>& timeVector, size_t& startIndex, const std::string& unit,
+    const std::string& result)
 {
     for (auto iter = indexMap.begin(); iter != indexMap.end(); iter++) {
         if (iter->first > startIndex) {
@@ -160,8 +154,8 @@ void RelativeTimeFormat::ProcessIntegerField(const std::map<size_t, size_t> &ind
     }
 }
 
-void RelativeTimeFormat::FormatToParts(double number, const std::string &unit,
-    std::vector<std::vector<std::string>> &timeVector)
+void RelativeTimeFormat::FormatToParts(
+    double number, const std::string& unit, std::vector<std::vector<std::string>>& timeVector)
 {
     if (!createSuccess || !relativeUnits.count(unit)) {
         return;
@@ -193,8 +187,8 @@ void RelativeTimeFormat::FormatToParts(double number, const std::string &unit,
             if (constrainedPos.getField() == UNUM_INTEGER_FIELD) {
                 ProcessIntegerField(indexMap, timeVector, startIndex, unit, result);
             }
-            InsertInfo(timeVector, unit, true, result.substr(startIndex,
-                (size_t)constrainedPos.getLimit() - startIndex));
+            InsertInfo(
+                timeVector, unit, true, result.substr(startIndex, (size_t)constrainedPos.getLimit() - startIndex));
             prevIndex = (size_t)constrainedPos.getLimit();
         }
     }
@@ -203,7 +197,7 @@ void RelativeTimeFormat::FormatToParts(double number, const std::string &unit,
     }
 }
 
-void RelativeTimeFormat::GetResolvedOptions(std::map<std::string, std::string> &map)
+void RelativeTimeFormat::GetResolvedOptions(std::map<std::string, std::string>& map)
 {
     map.insert(std::make_pair("locale", localeBaseName));
     if (!styleString.empty()) {

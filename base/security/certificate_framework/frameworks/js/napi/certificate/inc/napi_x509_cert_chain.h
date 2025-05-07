@@ -26,44 +26,42 @@ namespace OHOS {
 namespace CertFramework {
 class NapiX509CertChain {
 public:
-    explicit NapiX509CertChain(HcfCertChain *certChain);
-    ~NapiX509CertChain();
+  explicit NapiX509CertChain(HcfCertChain *certChain);
+  ~NapiX509CertChain();
 
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void DefineX509CertChainJsClass(napi_env env, napi_value exports);
-    napi_value Validate(napi_env env, napi_callback_info info);
-    napi_value ToString(napi_env env, napi_callback_info info);
-    napi_value HashCode(napi_env env, napi_callback_info info);
-    napi_value ConvertToJsCertChain(napi_env env);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void DefineX509CertChainJsClass(napi_env env, napi_value exports);
+  napi_value Validate(napi_env env, napi_callback_info info);
+  napi_value ToString(napi_env env, napi_callback_info info);
+  napi_value HashCode(napi_env env, napi_callback_info info);
+  napi_value ConvertToJsCertChain(napi_env env);
 
-    HcfCertChain *GetCertChain()
-    {
-        return certChain_;
-    }
+  HcfCertChain *GetCertChain() { return certChain_; }
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 
 private:
-    HcfCertChain *certChain_ = nullptr;
+  HcfCertChain *certChain_ = nullptr;
 };
 
 class NapiX509CertChainBulidResult {
 public:
-    explicit NapiX509CertChainBulidResult(HcfX509CertChainBuildResult *buildResult);
-    ~NapiX509CertChainBulidResult();
+  explicit NapiX509CertChainBulidResult(
+      HcfX509CertChainBuildResult *buildResult);
+  ~NapiX509CertChainBulidResult();
 
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void DefineX509CertChainBuildResultJsClass(napi_env env, napi_value exports);
-    napi_value ConvertToJsBuildResult(napi_env env);
-    HcfX509CertChainBuildResult *GetCertChainBuildResult()
-    {
-        return buildResult_;
-    }
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void DefineX509CertChainBuildResultJsClass(napi_env env,
+                                                    napi_value exports);
+  napi_value ConvertToJsBuildResult(napi_env env);
+  HcfX509CertChainBuildResult *GetCertChainBuildResult() {
+    return buildResult_;
+  }
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 
 private:
-    HcfX509CertChainBuildResult *buildResult_ = nullptr;
+  HcfX509CertChainBuildResult *buildResult_ = nullptr;
 };
 } // namespace CertFramework
 } // namespace OHOS

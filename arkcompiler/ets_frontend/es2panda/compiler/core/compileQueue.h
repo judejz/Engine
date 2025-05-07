@@ -29,7 +29,7 @@
 
 namespace panda::es2panda::binder {
 class FunctionScope;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::compiler {
 
@@ -37,209 +37,213 @@ class CompilerContext;
 
 class CompileFunctionJob : public util::WorkerJob {
 public:
-    explicit CompileFunctionJob(CompilerContext *context) : context_(context) {};
-    NO_COPY_SEMANTIC(CompileFunctionJob);
-    NO_MOVE_SEMANTIC(CompileFunctionJob);
-    ~CompileFunctionJob() override = default;
+  explicit CompileFunctionJob(CompilerContext *context) : context_(context){};
+  NO_COPY_SEMANTIC(CompileFunctionJob);
+  NO_MOVE_SEMANTIC(CompileFunctionJob);
+  ~CompileFunctionJob() override = default;
 
-    binder::FunctionScope *Scope() const
-    {
-        return scope_;
-    }
+  binder::FunctionScope *Scope() const { return scope_; }
 
-    void SetFunctionScope(binder::FunctionScope *scope)
-    {
-        scope_ = scope;
-    }
+  void SetFunctionScope(binder::FunctionScope *scope) { scope_ = scope; }
 
-    void Run() override;
+  void Run() override;
 
 private:
-    CompilerContext *context_ {};
-    binder::FunctionScope *scope_ {};
+  CompilerContext *context_{};
+  binder::FunctionScope *scope_{};
 };
 
 class CompileModuleRecordJob : public util::WorkerJob {
 public:
-    explicit CompileModuleRecordJob(CompilerContext *context) : context_(context) {};
-    NO_COPY_SEMANTIC(CompileModuleRecordJob);
-    NO_MOVE_SEMANTIC(CompileModuleRecordJob);
-    ~CompileModuleRecordJob() override = default;
+  explicit CompileModuleRecordJob(CompilerContext *context)
+      : context_(context){};
+  NO_COPY_SEMANTIC(CompileModuleRecordJob);
+  NO_MOVE_SEMANTIC(CompileModuleRecordJob);
+  ~CompileModuleRecordJob() override = default;
 
-    void Run() override;
+  void Run() override;
 
 private:
-    CompilerContext *context_ {};
+  CompilerContext *context_{};
 };
 
 class CompileFileJob : public util::WorkerJob {
 public:
-    explicit CompileFileJob(es2panda::SourceFile *src, es2panda::CompilerOptions *options,
-                            std::map<std::string, panda::es2panda::util::ProgramCache*> &progsInfo,
-                            std::unordered_set<std::string> &optimizationPendingProgs,
-                            util::SymbolTable *symbolTable, panda::ArenaAllocator *allocator)
-        : src_(src), options_(options), progsInfo_(progsInfo), optimizationPendingProgs_(optimizationPendingProgs),
-          symbolTable_(symbolTable), allocator_(allocator) {};
-    NO_COPY_SEMANTIC(CompileFileJob);
-    NO_MOVE_SEMANTIC(CompileFileJob);
-    ~CompileFileJob() override = default;
+  explicit CompileFileJob(
+      es2panda::SourceFile *src, es2panda::CompilerOptions *options,
+      std::map<std::string, panda::es2panda::util::ProgramCache *> &progsInfo,
+      std::unordered_set<std::string> &optimizationPendingProgs,
+      util::SymbolTable *symbolTable, panda::ArenaAllocator *allocator)
+      : src_(src), options_(options), progsInfo_(progsInfo),
+        optimizationPendingProgs_(optimizationPendingProgs),
+        symbolTable_(symbolTable), allocator_(allocator){};
+  NO_COPY_SEMANTIC(CompileFileJob);
+  NO_MOVE_SEMANTIC(CompileFileJob);
+  ~CompileFileJob() override = default;
 
-    void Run() override;
+  void Run() override;
 
 private:
-    friend class CompileAbcClassJob;
-    bool RetrieveProgramFromCacheFiles(const std::string &buffer);
+  friend class CompileAbcClassJob;
+  bool RetrieveProgramFromCacheFiles(const std::string &buffer);
 
-    static std::mutex globalMutex_;
-    es2panda::SourceFile *src_;
-    es2panda::CompilerOptions *options_;
-    std::map<std::string, panda::es2panda::util::ProgramCache*> &progsInfo_;
-    std::unordered_set<std::string> &optimizationPendingProgs_;
-    util::SymbolTable *symbolTable_;
-    panda::ArenaAllocator *allocator_;
+  static std::mutex globalMutex_;
+  es2panda::SourceFile *src_;
+  es2panda::CompilerOptions *options_;
+  std::map<std::string, panda::es2panda::util::ProgramCache *> &progsInfo_;
+  std::unordered_set<std::string> &optimizationPendingProgs_;
+  util::SymbolTable *symbolTable_;
+  panda::ArenaAllocator *allocator_;
 };
 
 class CompileAbcClassJob : public util::WorkerJob {
 public:
-    explicit CompileAbcClassJob(const uint32_t classId,
-                                const es2panda::CompilerOptions &options,
-                                abc2program::Abc2ProgramCompiler &compiler,
-                                std::map<std::string, panda::es2panda::util::ProgramCache*> &progsInfo,
-                                panda::ArenaAllocator *allocator,
-                                std::string abcPkgName,
-                                bool pkgVersionUpdateRequiredInAbc = true)
-        : classId_(classId), options_(options), compiler_(compiler), progsInfo_(progsInfo),
-          allocator_(allocator), abcPkgName_(abcPkgName),
-          pkgVersionUpdateRequiredInAbc_(pkgVersionUpdateRequiredInAbc) {};
+  explicit CompileAbcClassJob(
+      const uint32_t classId, const es2panda::CompilerOptions &options,
+      abc2program::Abc2ProgramCompiler &compiler,
+      std::map<std::string, panda::es2panda::util::ProgramCache *> &progsInfo,
+      panda::ArenaAllocator *allocator, std::string abcPkgName,
+      bool pkgVersionUpdateRequiredInAbc = true)
+      : classId_(classId), options_(options), compiler_(compiler),
+        progsInfo_(progsInfo), allocator_(allocator), abcPkgName_(abcPkgName),
+        pkgVersionUpdateRequiredInAbc_(pkgVersionUpdateRequiredInAbc){};
 
-    void SetHasUpdatedVersion(bool hasUpdatedVersion)
-    {
-        hasUpdatedVersion_ = hasUpdatedVersion;
-    }
+  void SetHasUpdatedVersion(bool hasUpdatedVersion) {
+    hasUpdatedVersion_ = hasUpdatedVersion;
+  }
 
-    NO_COPY_SEMANTIC(CompileAbcClassJob);
-    NO_MOVE_SEMANTIC(CompileAbcClassJob);
-    ~CompileAbcClassJob() override = default;
+  NO_COPY_SEMANTIC(CompileAbcClassJob);
+  NO_MOVE_SEMANTIC(CompileAbcClassJob);
+  ~CompileAbcClassJob() override = default;
 
-    void Run() override;
+  void Run() override;
 
 private:
-    void UpdatePackageVersion(panda::pandasm::Program *prog, const CompilerOptions &options);
-    void UpdateDynamicImportPackageVersion(panda::pandasm::Program *prog,
-        const std::unordered_map<std::string, panda::es2panda::PkgInfo> &pkgContextInfo);
-    void UpdateStaticImportPackageVersion(panda::pandasm::Program *prog,
-        const std::unordered_map<std::string, panda::es2panda::PkgInfo> &pkgContextInfo);
+  void UpdatePackageVersion(panda::pandasm::Program *prog,
+                            const CompilerOptions &options);
+  void UpdateDynamicImportPackageVersion(
+      panda::pandasm::Program *prog,
+      const std::unordered_map<std::string, panda::es2panda::PkgInfo>
+          &pkgContextInfo);
+  void UpdateStaticImportPackageVersion(
+      panda::pandasm::Program *prog,
+      const std::unordered_map<std::string, panda::es2panda::PkgInfo>
+          &pkgContextInfo);
 
-    const uint32_t classId_;
-    const es2panda::CompilerOptions &options_;
-    abc2program::Abc2ProgramCompiler &compiler_;
-    std::map<std::string, panda::es2panda::util::ProgramCache*> &progsInfo_;
-    panda::ArenaAllocator *allocator_;
-    std::string abcPkgName_;
-    bool pkgVersionUpdateRequiredInAbc_;
-    bool hasUpdatedVersion_ {false};
+  const uint32_t classId_;
+  const es2panda::CompilerOptions &options_;
+  abc2program::Abc2ProgramCompiler &compiler_;
+  std::map<std::string, panda::es2panda::util::ProgramCache *> &progsInfo_;
+  panda::ArenaAllocator *allocator_;
+  std::string abcPkgName_;
+  bool pkgVersionUpdateRequiredInAbc_;
+  bool hasUpdatedVersion_{false};
 };
 
 class PostAnalysisOptimizeFileJob : public util::WorkerJob {
 public:
-    explicit PostAnalysisOptimizeFileJob(const std::string &fileName, pandasm::Program *program)
-        : fileName_(std::move(fileName)), program_(program) {}
-    NO_COPY_SEMANTIC(PostAnalysisOptimizeFileJob);
-    NO_MOVE_SEMANTIC(PostAnalysisOptimizeFileJob);
-    ~PostAnalysisOptimizeFileJob() override = default;
+  explicit PostAnalysisOptimizeFileJob(const std::string &fileName,
+                                       pandasm::Program *program)
+      : fileName_(std::move(fileName)), program_(program) {}
+  NO_COPY_SEMANTIC(PostAnalysisOptimizeFileJob);
+  NO_MOVE_SEMANTIC(PostAnalysisOptimizeFileJob);
+  ~PostAnalysisOptimizeFileJob() override = default;
 
-    void Run() override;
+  void Run() override;
 
 private:
-    std::string fileName_;
-    pandasm::Program *program_;
+  std::string fileName_;
+  pandasm::Program *program_;
 };
 
 class CompileFuncQueue : public util::WorkerQueue {
 public:
-    explicit CompileFuncQueue(size_t threadCount, CompilerContext *context)
-        : util::WorkerQueue(threadCount), context_(context) {}
+  explicit CompileFuncQueue(size_t threadCount, CompilerContext *context)
+      : util::WorkerQueue(threadCount), context_(context) {}
 
-    NO_COPY_SEMANTIC(CompileFuncQueue);
-    NO_MOVE_SEMANTIC(CompileFuncQueue);
-    ~CompileFuncQueue() override = default;
+  NO_COPY_SEMANTIC(CompileFuncQueue);
+  NO_MOVE_SEMANTIC(CompileFuncQueue);
+  ~CompileFuncQueue() override = default;
 
-    void Schedule() override;
+  void Schedule() override;
 
 private:
-    CompilerContext *context_;
+  CompilerContext *context_;
 };
 
 class CompileFileQueue : public util::WorkerQueue {
 public:
-    explicit CompileFileQueue(size_t threadCount, es2panda::CompilerOptions *options,
-                              std::map<std::string, panda::es2panda::util::ProgramCache*> &progsInfo,
-                              std::unordered_set<std::string> &optimizationPendingProgs,
-                              util::SymbolTable *symbolTable, panda::ArenaAllocator *allocator)
-        : util::WorkerQueue(threadCount), options_(options), progsInfo_(progsInfo),
-        optimizationPendingProgs_(optimizationPendingProgs), symbolTable_(symbolTable),
-        allocator_(allocator) {}
+  explicit CompileFileQueue(
+      size_t threadCount, es2panda::CompilerOptions *options,
+      std::map<std::string, panda::es2panda::util::ProgramCache *> &progsInfo,
+      std::unordered_set<std::string> &optimizationPendingProgs,
+      util::SymbolTable *symbolTable, panda::ArenaAllocator *allocator)
+      : util::WorkerQueue(threadCount), options_(options),
+        progsInfo_(progsInfo),
+        optimizationPendingProgs_(optimizationPendingProgs),
+        symbolTable_(symbolTable), allocator_(allocator) {}
 
-    NO_COPY_SEMANTIC(CompileFileQueue);
-    NO_MOVE_SEMANTIC(CompileFileQueue);
-    ~CompileFileQueue() override = default;
+  NO_COPY_SEMANTIC(CompileFileQueue);
+  NO_MOVE_SEMANTIC(CompileFileQueue);
+  ~CompileFileQueue() override = default;
 
-    void Schedule() override;
+  void Schedule() override;
 
 private:
-    es2panda::CompilerOptions *options_;
-    std::map<std::string, panda::es2panda::util::ProgramCache*> &progsInfo_;
-    std::unordered_set<std::string> &optimizationPendingProgs_;
-    util::SymbolTable *symbolTable_;
-    panda::ArenaAllocator *allocator_;
+  es2panda::CompilerOptions *options_;
+  std::map<std::string, panda::es2panda::util::ProgramCache *> &progsInfo_;
+  std::unordered_set<std::string> &optimizationPendingProgs_;
+  util::SymbolTable *symbolTable_;
+  panda::ArenaAllocator *allocator_;
 };
 
 class CompileAbcClassQueue : public util::WorkerQueue {
 public:
-    explicit CompileAbcClassQueue(size_t threadCount,
-                                  const es2panda::CompilerOptions &options,
-                                  abc2program::Abc2ProgramCompiler &compiler,
-                                  std::map<std::string, panda::es2panda::util::ProgramCache*> &progsInfo,
-                                  panda::ArenaAllocator *allocator,
-                                  es2panda::SourceFile *src)
-        : util::WorkerQueue(threadCount), options_(options), compiler_(compiler), progsInfo_(progsInfo),
-          allocator_(allocator), src_(src) {}
+  explicit CompileAbcClassQueue(
+      size_t threadCount, const es2panda::CompilerOptions &options,
+      abc2program::Abc2ProgramCompiler &compiler,
+      std::map<std::string, panda::es2panda::util::ProgramCache *> &progsInfo,
+      panda::ArenaAllocator *allocator, es2panda::SourceFile *src)
+      : util::WorkerQueue(threadCount), options_(options), compiler_(compiler),
+        progsInfo_(progsInfo), allocator_(allocator), src_(src) {}
 
-    NO_COPY_SEMANTIC(CompileAbcClassQueue);
-    NO_MOVE_SEMANTIC(CompileAbcClassQueue);
-    ~CompileAbcClassQueue() override = default;
+  NO_COPY_SEMANTIC(CompileAbcClassQueue);
+  NO_MOVE_SEMANTIC(CompileAbcClassQueue);
+  ~CompileAbcClassQueue() override = default;
 
-    void Schedule() override;
+  void Schedule() override;
 
 private:
-    bool NeedUpdateVersion();
+  bool NeedUpdateVersion();
 
-    static std::mutex globalMutex_;
-    const es2panda::CompilerOptions &options_;
-    abc2program::Abc2ProgramCompiler &compiler_;
-    std::map<std::string, panda::es2panda::util::ProgramCache*> &progsInfo_;
-    panda::ArenaAllocator *allocator_;
-    es2panda::SourceFile *src_;
+  static std::mutex globalMutex_;
+  const es2panda::CompilerOptions &options_;
+  abc2program::Abc2ProgramCompiler &compiler_;
+  std::map<std::string, panda::es2panda::util::ProgramCache *> &progsInfo_;
+  panda::ArenaAllocator *allocator_;
+  es2panda::SourceFile *src_;
 };
 
 class PostAnalysisOptimizeFileQueue : public util::WorkerQueue {
 public:
-    explicit PostAnalysisOptimizeFileQueue(size_t threadCount,
-                                           std::map<std::string, panda::es2panda::util::ProgramCache*> &progsInfo,
-                                           std::unordered_set<std::string> &optimizationPendingProgs)
-        : util::WorkerQueue(threadCount), progsInfo_(progsInfo), optimizationPendingProgs_(optimizationPendingProgs) {}
+  explicit PostAnalysisOptimizeFileQueue(
+      size_t threadCount,
+      std::map<std::string, panda::es2panda::util::ProgramCache *> &progsInfo,
+      std::unordered_set<std::string> &optimizationPendingProgs)
+      : util::WorkerQueue(threadCount), progsInfo_(progsInfo),
+        optimizationPendingProgs_(optimizationPendingProgs) {}
 
-    NO_COPY_SEMANTIC(PostAnalysisOptimizeFileQueue);
-    NO_MOVE_SEMANTIC(PostAnalysisOptimizeFileQueue);
-    ~PostAnalysisOptimizeFileQueue() override = default;
+  NO_COPY_SEMANTIC(PostAnalysisOptimizeFileQueue);
+  NO_MOVE_SEMANTIC(PostAnalysisOptimizeFileQueue);
+  ~PostAnalysisOptimizeFileQueue() override = default;
 
-    void Schedule() override;
+  void Schedule() override;
 
 private:
-    std::map<std::string, panda::es2panda::util::ProgramCache*> &progsInfo_;
-    std::unordered_set<std::string> &optimizationPendingProgs_;
+  std::map<std::string, panda::es2panda::util::ProgramCache *> &progsInfo_;
+  std::unordered_set<std::string> &optimizationPendingProgs_;
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

@@ -16,12 +16,12 @@
 #include "text_shaper.h"
 
 #include "measurer.h"
-#include "texgine_font_manager.h"
-#include "texgine_exception.h"
-#include "texgine_font.h"
-#include "texgine_text_blob_builder.h"
 #include "texgine/typography_types.h"
 #include "texgine/utils/exlog.h"
+#include "texgine_exception.h"
+#include "texgine_font.h"
+#include "texgine_font_manager.h"
+#include "texgine_text_blob_builder.h"
 #ifdef LOGGER_ENABLE_SCOPE
 #include "texgine/utils/trace.h"
 #endif
@@ -31,7 +31,7 @@ namespace Rosen {
 namespace TextEngine {
 #define DOUBLE 2
 
-void TextShaper::PartFontPropertySet(TexgineFont& font, const CharGroup &cg) const
+void TextShaper::PartFontPropertySet(TexgineFont& font, const CharGroup& cg) const
 {
     font.SetEdging(TexgineFont::FontEdging::ANTIALIAS);
     font.SetSubpixel(true);
@@ -65,8 +65,8 @@ int TextShaper::FilterTextSpan(std::shared_ptr<TextSpan> ts)
     return 0; // Shape successed
 }
 
-int TextShaper::Shape(const VariantSpan &span, const TypographyStyle &ys,
-    const std::shared_ptr<FontProviders> &fontProviders)
+int TextShaper::Shape(
+    const VariantSpan& span, const TypographyStyle& ys, const std::shared_ptr<FontProviders>& fontProviders)
 {
 #ifdef LOGGER_ENABLE_SCOPE
     ScopedTrace scope("TextShaper::ShapeLineSpans");
@@ -111,8 +111,8 @@ int TextShaper::Shape(const VariantSpan &span, const TypographyStyle &ys,
     return 0;
 }
 
-int TextShaper::DoShape(std::shared_ptr<TextSpan> &span, const TextStyle &xs,
-    const TypographyStyle &ys, const std::shared_ptr<FontProviders> &fontProviders)
+int TextShaper::DoShape(std::shared_ptr<TextSpan>& span, const TextStyle& xs, const TypographyStyle& ys,
+    const std::shared_ptr<FontProviders>& fontProviders)
 {
     if (fontProviders == nullptr || span == nullptr) {
         LOGEX_FUNC_LINE(ERROR) << "providers or span is nullptr";
@@ -152,12 +152,12 @@ int TextShaper::DoShape(std::shared_ptr<TextSpan> &span, const TextStyle &xs,
     return 0;
 }
 
-std::shared_ptr<TexgineTextBlob> TextShaper::GenerateTextBlob(TexgineFont &font, const CharGroups &cgs,
-    double &spanWidth, std::vector<double> &glyphWidths) const
+std::shared_ptr<TexgineTextBlob> TextShaper::GenerateTextBlob(
+    TexgineFont& font, const CharGroups& cgs, double& spanWidth, std::vector<double>& glyphWidths) const
 {
     TexgineTextBlobBuilder builder;
     auto offset = 0.0;
-    for (const auto &cg : cgs) {
+    for (const auto& cg : cgs) {
         PartFontPropertySet(font, cg);
 
         glyphWidths.push_back(cg.GetWidth());
@@ -166,7 +166,7 @@ std::shared_ptr<TexgineTextBlob> TextShaper::GenerateTextBlob(TexgineFont &font,
 
         const auto& runBuffer = builder.AllocRunPos(font, cg.glyphs.size());
         auto index = 0;
-        for (const auto &[cp, ax, ay, ox, oy] : cg.glyphs) {
+        for (const auto& [cp, ax, ay, ox, oy] : cg.glyphs) {
             runBuffer.glyphs[index] = cp;
             runBuffer.pos[index * DOUBLE] = drawingOffset + ox;
             runBuffer.pos[index * DOUBLE + 1] = ay - oy;

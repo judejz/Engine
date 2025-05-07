@@ -30,8 +30,8 @@ public:
 
 private:
     void UpdateChildStyle();
-    void UpdateChildStyle(const RefPtr<ShapeContainerComponent>& shapeContainerComponent,
-        const RefPtr<Component>& component);
+    void UpdateChildStyle(
+        const RefPtr<ShapeContainerComponent>& shapeContainerComponent, const RefPtr<Component>& component);
 };
 
 } // namespace OHOS::Ace

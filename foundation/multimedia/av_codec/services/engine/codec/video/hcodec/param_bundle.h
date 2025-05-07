@@ -18,50 +18,46 @@
 #ifndef PARAM_BUNDLE_H
 #define PARAM_BUNDLE_H
 
-#include <string>
-#include <unordered_map>
 #include <any>
 #include <memory>
 #include <mutex>
+#include <string>
+#include <unordered_map>
 
 class ParamBundle;
 using ParamSP = std::shared_ptr<ParamBundle>;
 
 class ParamBundle {
 public:
-    ParamBundle() = default;
-    ~ParamBundle() = default;
-    template<typename T>
-    void SetValue(const std::string &key, const T &value)
-    {
-        std::lock_guard<std::mutex> lock(m_mtx);
-        m_items[key] = value;
-    }
+  ParamBundle() = default;
+  ~ParamBundle() = default;
+  template <typename T> void SetValue(const std::string &key, const T &value) {
+    std::lock_guard<std::mutex> lock(m_mtx);
+    m_items[key] = value;
+  }
 
-    template<typename T>
-    bool GetValue(const std::string &key, T &value) const
-    {
-        std::lock_guard<std::mutex> lock(m_mtx);
-        const auto it = m_items.find(key);
-        if (it == m_items.end()) {
-            return false;
-        }
-        try {
-            value = std::any_cast<T>(it->second);
-            return true;
-        } catch (const std::bad_any_cast&) {
-            return false;
-        }
+  template <typename T> bool GetValue(const std::string &key, T &value) const {
+    std::lock_guard<std::mutex> lock(m_mtx);
+    const auto it = m_items.find(key);
+    if (it == m_items.end()) {
+      return false;
     }
+    try {
+      value = std::any_cast<T>(it->second);
+      return true;
+    } catch (const std::bad_any_cast &) {
+      return false;
+    }
+  }
 
-    ParamBundle(const ParamBundle &) = delete;
-    ParamBundle &operator=(const ParamBundle &) = delete;
-    ParamBundle(ParamBundle &&) = delete;
-    ParamBundle &operator=(ParamBundle &&) = delete;
+  ParamBundle(const ParamBundle &) = delete;
+  ParamBundle &operator=(const ParamBundle &) = delete;
+  ParamBundle(ParamBundle &&) = delete;
+  ParamBundle &operator=(ParamBundle &&) = delete;
 
 private:
-    mutable std::mutex m_mtx;
-    std::unordered_map<std::string, std::any> m_items;
+  mutable std::mutex m_mtx;
+  std::unordered_map<std::string, std::any> m_items;
 };
 
 #endif

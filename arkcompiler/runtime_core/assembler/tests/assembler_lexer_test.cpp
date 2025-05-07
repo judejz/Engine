@@ -24,8 +24,7 @@ using namespace panda::pandasm;
 using namespace testing::ext;
 
 namespace panda::pandasm {
-class LexerTest : public testing::Test {
-};
+class LexerTest : public testing::Test {};
 
 /**
  * @tc.name: lexer_test_001
@@ -295,4 +294,4 @@ HWTEST_F(LexerTest, lexer_test_013, TestSize.Level1)
     EXPECT_EQ(tok.first[1].type, Token::Type::DEL_SQUARE_BRACKET_L);
     EXPECT_EQ(tok.first[2].type, Token::Type::DEL_SQUARE_BRACKET_R);
 }
-}
+}  // namespace panda::pandasm

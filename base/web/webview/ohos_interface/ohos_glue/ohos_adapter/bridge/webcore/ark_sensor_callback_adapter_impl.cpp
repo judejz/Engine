@@ -17,13 +17,12 @@
 
 namespace OHOS::ArkWeb {
 
-ArkSensorCallbackAdapterImpl::ArkSensorCallbackAdapterImpl(
-    std::shared_ptr<OHOS::NWeb::SensorCallbackAdapter> ref)
+ArkSensorCallbackAdapterImpl::ArkSensorCallbackAdapterImpl(std::shared_ptr<OHOS::NWeb::SensorCallbackAdapter> ref)
     : real_(ref)
 {}
 
-void ArkSensorCallbackAdapterImpl::UpdateOhosSensorData(double timestamp,
-    double value1, double value2, double value3, double value4)
+void ArkSensorCallbackAdapterImpl::UpdateOhosSensorData(
+    double timestamp, double value1, double value2, double value3, double value4)
 {
     real_->UpdateOhosSensorData(timestamp, value1, value2, value3, value4);
 }

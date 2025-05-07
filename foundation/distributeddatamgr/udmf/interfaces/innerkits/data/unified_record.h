@@ -16,38 +16,39 @@
 #ifndef UDMF_UNIFIED_RECORD_H
 #define UDMF_UNIFIED_RECORD_H
 
+#include "unified_types.h"
+#include "visibility.h"
 #include <memory>
 #include <string>
 #include <vector>
-#include "visibility.h"
-#include "unified_types.h"
 
 namespace OHOS {
 namespace UDMF {
 class API_EXPORT UnifiedRecord {
 public:
-    UnifiedRecord();
-    explicit UnifiedRecord(UDType type);
-    UnifiedRecord(UDType type, ValueType value);
-    virtual ~UnifiedRecord() = default;
+  UnifiedRecord();
+  explicit UnifiedRecord(UDType type);
+  UnifiedRecord(UDType type, ValueType value);
+  virtual ~UnifiedRecord() = default;
 
-    UDType GetType() const;
-    void SetType(const UDType &type);
-    virtual int64_t GetSize();
+  UDType GetType() const;
+  void SetType(const UDType &type);
+  virtual int64_t GetSize();
 
-    std::string GetUid() const;
-    void SetUid(const std::string &id);
-    virtual ValueType GetValue();
-    void SetValue(const ValueType &value);
-    ValueType GetOriginValue();
+  std::string GetUid() const;
+  void SetUid(const std::string &id);
+  virtual ValueType GetValue();
+  void SetValue(const ValueType &value);
+  ValueType GetOriginValue();
 
 protected:
-    static constexpr const char *UNIFORM_DATA_TYPE = "uniformDataType";
-    static constexpr const char *DETAILS = "details";
-    UDType dataType_;
-    ValueType value_;
+  static constexpr const char *UNIFORM_DATA_TYPE = "uniformDataType";
+  static constexpr const char *DETAILS = "details";
+  UDType dataType_;
+  ValueType value_;
+
 private:
-    std::string uid_; // unique identifier
+  std::string uid_; // unique identifier
 };
 } // namespace UDMF
 } // namespace OHOS

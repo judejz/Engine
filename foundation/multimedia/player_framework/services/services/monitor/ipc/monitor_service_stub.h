@@ -16,35 +16,38 @@
 #ifndef MONITOR_SERVICE_STUB_H
 #define MONITOR_SERVICE_STUB_H
 
-#include <map>
 #include "i_standard_monitor_service.h"
 #include "nocopyable.h"
+#include <map>
 
 namespace OHOS {
 namespace Media {
-using MonitorStubFunc = std::function<int32_t(MessageParcel &data, MessageParcel &reply)>;
-class MonitorServiceStub : public IRemoteStub<IStandardMonitorService>, public NoCopyable {
+using MonitorStubFunc =
+    std::function<int32_t(MessageParcel &data, MessageParcel &reply)>;
+class MonitorServiceStub : public IRemoteStub<IStandardMonitorService>,
+                           public NoCopyable {
 public:
-    virtual ~MonitorServiceStub();
+  virtual ~MonitorServiceStub();
 
-    static sptr<MonitorServiceStub> GetInstance();
+  static sptr<MonitorServiceStub> GetInstance();
 
-    int32_t DumpInfo(int32_t fd, bool needDetail);
-    int32_t OnClientDie(int32_t pid);
+  int32_t DumpInfo(int32_t fd, bool needDetail);
+  int32_t OnClientDie(int32_t pid);
 
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-    int32_t Click() override;
-    int32_t EnableMonitor() override;
-    int32_t DisableMonitor() override;
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
+  int32_t Click() override;
+  int32_t EnableMonitor() override;
+  int32_t DisableMonitor() override;
 
 private:
-    MonitorServiceStub();
-    int32_t Init();
-    int32_t Click(MessageParcel &data, MessageParcel &reply);
-    int32_t EnableMonitor(MessageParcel &data, MessageParcel &reply);
-    int32_t DisableMonitor(MessageParcel &data, MessageParcel &reply);
+  MonitorServiceStub();
+  int32_t Init();
+  int32_t Click(MessageParcel &data, MessageParcel &reply);
+  int32_t EnableMonitor(MessageParcel &data, MessageParcel &reply);
+  int32_t DisableMonitor(MessageParcel &data, MessageParcel &reply);
 
-    std::map<uint32_t, MonitorStubFunc> monitorFuncs_;
+  std::map<uint32_t, MonitorStubFunc> monitorFuncs_;
 };
 } // namespace Media
 } // namespace OHOS

@@ -19,49 +19,35 @@
 
 namespace OHOS {
 namespace Media {
-ConditionVariable::ConditionVariable() noexcept : condInited_(true)
-{
+ConditionVariable::ConditionVariable() noexcept : condInited_(true) {}
+
+ConditionVariable::~ConditionVariable() noexcept {}
+
+void ConditionVariable::NotifyOne() noexcept { cond_.notify_one(); }
+
+void ConditionVariable::NotifyAll() noexcept { cond_.notify_all(); }
+
+void ConditionVariable::Wait(AutoLock &lock) noexcept { cond_.wait(lock); }
+
+void ConditionVariable::Wait(AutoLock &lock,
+                             std::function<bool()> pred) noexcept {
+  while (!pred()) {
+    Wait(lock);
+  }
 }
 
-ConditionVariable::~ConditionVariable() noexcept
-{
+bool ConditionVariable::WaitFor(AutoLock &lock, int timeoutMs) {
+  auto status = cond_.wait_for(lock, std::chrono::milliseconds(timeoutMs));
+  if (status == ffrt::cv_status::no_timeout) {
+    return true;
+  } else {
+    return false;
+  }
 }
 
-void ConditionVariable::NotifyOne() noexcept
-{
-    cond_.notify_one();
-}
-
-void ConditionVariable::NotifyAll() noexcept
-{
-    cond_.notify_all();
-}
-
-void ConditionVariable::Wait(AutoLock& lock) noexcept
-{
-    cond_.wait(lock);
-}
-
-void ConditionVariable::Wait(AutoLock& lock, std::function<bool()> pred) noexcept
-{
-    while (!pred()) {
-        Wait(lock);
-    }
-}
-
-bool ConditionVariable::WaitFor(AutoLock& lock, int timeoutMs)
-{
-    auto status = cond_.wait_for(lock, std::chrono::milliseconds(timeoutMs));
-    if (status == ffrt::cv_status::no_timeout) {
-        return true;
-    } else {
-        return false;
-    }
-}
-
-bool ConditionVariable::WaitFor(AutoLock& lock, int timeoutMs, std::function<bool()> pred)
-{
-    return cond_.wait_for(lock, std::chrono::milliseconds(timeoutMs), pred);
+bool ConditionVariable::WaitFor(AutoLock &lock, int timeoutMs,
+                                std::function<bool()> pred) {
+  return cond_.wait_for(lock, std::chrono::milliseconds(timeoutMs), pred);
 }
 } // namespace Media
 } // namespace OHOS

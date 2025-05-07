@@ -13,23 +13,24 @@
  * limitations under the License.
  */
 #include "core/interfaces/native/node/row_split_modifier.h"
+
 #include "core/components/common/layout/constants.h"
-#include "core/pipeline/base/element_register.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/linear_split/linear_split_model_ng.h"
+#include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
 constexpr bool DEFAULT_ROW_SPLIT_RESIZABLE = false;
 void SetRowSplitResizable(ArkUINodeHandle node, ArkUI_Bool resizable)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     LinearSplitModelNG::SetResizable(frameNode, NG::SplitType::ROW_SPLIT, resizable);
 }
 
 void ResetRowSplitResizable(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     LinearSplitModelNG::SetResizable(frameNode, NG::SplitType::ROW_SPLIT, DEFAULT_ROW_SPLIT_RESIZABLE);
 }
@@ -46,5 +47,5 @@ const CJUIRowSplitModifier* GetCJUIRowSplitModifier()
     static const CJUIRowSplitModifier modifier = { SetRowSplitResizable, ResetRowSplitResizable };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

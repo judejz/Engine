@@ -17,60 +17,52 @@
 
 #include <securec.h>
 
-#include "napi_web_scheme_handler_request.h"
-#include "napi_parse_utils.h"
-#include "nweb_log.h"
 #include "business_error.h"
+#include "napi_parse_utils.h"
+#include "napi_web_scheme_handler_request.h"
+#include "nweb_log.h"
 #include "web_errors.h"
 
 namespace OHOS::NWeb {
 namespace {
-void OnRequestStart(const ArkWeb_SchemeHandler* schemeHandler,
-                    ArkWeb_ResourceRequest* resourceRequest,
-                    const ArkWeb_ResourceHandler* resourceHandler,
-                    bool* intercept)
+void OnRequestStart(const ArkWeb_SchemeHandler* schemeHandler, ArkWeb_ResourceRequest* resourceRequest,
+    const ArkWeb_ResourceHandler* resourceHandler, bool* intercept)
 {
     WVLOG_D("SchemeHandler OnRequestStart");
     if (!schemeHandler) {
         WVLOG_E("OnRequestStart schemeHandler is nullptr");
         return;
     }
-    WebSchemeHandler* handler =
-        WebSchemeHandler::GetWebSchemeHandler(schemeHandler);
+    WebSchemeHandler* handler = WebSchemeHandler::GetWebSchemeHandler(schemeHandler);
     if (!handler) {
         WVLOG_E("GetWebSchemeHandler failed");
         return;
     }
-    handler->RequestStart(resourceRequest, resourceHandler,
-        intercept);
+    handler->RequestStart(resourceRequest, resourceHandler, intercept);
 }
 
-void OnRequestStop(const ArkWeb_SchemeHandler* schemeHandler,
-                   const ArkWeb_ResourceRequest* resourceRequest)
+void OnRequestStop(const ArkWeb_SchemeHandler* schemeHandler, const ArkWeb_ResourceRequest* resourceRequest)
 {
     WVLOG_D("SchemeHandler OnRequestStop");
     if (!schemeHandler) {
         WVLOG_E("OnRequestStop schemeHandler is nullptr");
         return;
     }
-    WebSchemeHandler* handler =
-        WebSchemeHandler::GetWebSchemeHandler(schemeHandler);
+    WebSchemeHandler* handler = WebSchemeHandler::GetWebSchemeHandler(schemeHandler);
     if (!handler) {
         WVLOG_E("GetWebSchemeHandler failed");
         return;
     }
     handler->RequestStop(resourceRequest);
 }
-}
+} // namespace
 
-WebSchemeHandlerRequest::WebSchemeHandlerRequest(napi_env env)
-    : env_(env)
+WebSchemeHandlerRequest::WebSchemeHandlerRequest(napi_env env) : env_(env)
 {
     WVLOG_D("WebSchemeHandlerRequest::WebSchemeHandlerRequest");
 }
 
-WebSchemeHandlerRequest::WebSchemeHandlerRequest(napi_env env,
-    const ArkWeb_ResourceRequest* request)
+WebSchemeHandlerRequest::WebSchemeHandlerRequest(napi_env env, const ArkWeb_ResourceRequest* request)
 {
     env_ = env;
     OH_ArkWebResourceRequest_GetUrl(request, &url_);
@@ -168,15 +160,13 @@ char* WebSchemeHandlerRequest::GetFrameUrl()
     return frameUrl_;
 }
 
-WebSchemeHandlerResponse::WebSchemeHandlerResponse(napi_env env)
-    : env_(env)
+WebSchemeHandlerResponse::WebSchemeHandlerResponse(napi_env env) : env_(env)
 {
     WVLOG_D("WebSchemeHandlerResponse::WebSchemeHandlerResponse");
     OH_ArkWeb_CreateResponse(&response_);
 }
 
-WebSchemeHandlerResponse::WebSchemeHandlerResponse(napi_env env,
-    ArkWeb_Response* response)
+WebSchemeHandlerResponse::WebSchemeHandlerResponse(napi_env env, ArkWeb_Response* response)
     : env_(env), response_(response)
 {
     WVLOG_D("WebSchemeHandlerResponse::WebSchemeHandlerResponse");
@@ -222,7 +212,7 @@ char* WebSchemeHandlerResponse::GetStatusText()
         WVLOG_E("WebSchemeHandlerResponse is nullptr");
         return nullptr;
     }
-    char *statusText;
+    char* statusText;
     OH_ArkWebResponse_GetStatusText(response_, &statusText);
     return statusText;
 }
@@ -238,7 +228,7 @@ char* WebSchemeHandlerResponse::GetMimeType()
         WVLOG_E("WebSchemeHandlerResponse is nullptr");
         return nullptr;
     }
-    char *mimeType;
+    char* mimeType;
     OH_ArkWebResponse_GetMimeType(response_, &mimeType);
     return mimeType;
 }
@@ -254,7 +244,7 @@ char* WebSchemeHandlerResponse::GetEncoding()
         WVLOG_E("WebSchemeHandlerResponse is nullptr");
         return nullptr;
     }
-    char *encoding;
+    char* encoding;
     OH_ArkWebResponse_GetCharset(response_, &encoding);
     return encoding;
 }
@@ -270,13 +260,12 @@ char* WebSchemeHandlerResponse::GetHeaderByName(const char* name)
         WVLOG_E("WebSchemeHandlerResponse is nullptr");
         return nullptr;
     }
-    char *value;
+    char* value;
     OH_ArkWebResponse_GetHeaderByName(response_, name, &value);
     return value;
 }
 
-int32_t WebSchemeHandlerResponse::SetHeaderByName(
-    const char* name, const char* value, bool overwrite)
+int32_t WebSchemeHandlerResponse::SetHeaderByName(const char* name, const char* value, bool overwrite)
 {
     return OH_ArkWebResponse_SetHeaderByName(response_, name, value, overwrite);
 }
@@ -291,28 +280,24 @@ int32_t WebSchemeHandlerResponse::SetErrorCode(int32_t code)
     return OH_ArkWebResponse_SetError(response_, static_cast<ArkWeb_NetError>(code));
 }
 
-std::unordered_map<WebSchemeHandler*, const ArkWeb_SchemeHandler*>
-    WebSchemeHandler::webSchemeHandlerMap_;
-std::unordered_map<const ArkWeb_SchemeHandler*, WebSchemeHandler*>
-    WebSchemeHandler::arkWebSchemeHandlerMap_;
+std::unordered_map<WebSchemeHandler*, const ArkWeb_SchemeHandler*> WebSchemeHandler::webSchemeHandlerMap_;
+std::unordered_map<const ArkWeb_SchemeHandler*, WebSchemeHandler*> WebSchemeHandler::arkWebSchemeHandlerMap_;
 
-const ArkWeb_SchemeHandler* WebSchemeHandler::GetArkWebSchemeHandler(
-    WebSchemeHandler* handler)
+const ArkWeb_SchemeHandler* WebSchemeHandler::GetArkWebSchemeHandler(WebSchemeHandler* handler)
 {
-    return WebSchemeHandler::webSchemeHandlerMap_.find(handler) !=
-        WebSchemeHandler::webSchemeHandlerMap_.end() ?
-        WebSchemeHandler::webSchemeHandlerMap_[handler] : nullptr;
+    return WebSchemeHandler::webSchemeHandlerMap_.find(handler) != WebSchemeHandler::webSchemeHandlerMap_.end()
+               ? WebSchemeHandler::webSchemeHandlerMap_[handler]
+               : nullptr;
 }
 
 WebSchemeHandler* WebSchemeHandler::GetWebSchemeHandler(const ArkWeb_SchemeHandler* handler)
 {
-    return WebSchemeHandler::arkWebSchemeHandlerMap_.find(handler) !=
-        WebSchemeHandler::arkWebSchemeHandlerMap_.end() ?
-        WebSchemeHandler::arkWebSchemeHandlerMap_[handler] : nullptr;
+    return WebSchemeHandler::arkWebSchemeHandlerMap_.find(handler) != WebSchemeHandler::arkWebSchemeHandlerMap_.end()
+               ? WebSchemeHandler::arkWebSchemeHandlerMap_[handler]
+               : nullptr;
 }
 
-WebSchemeHandler::WebSchemeHandler(napi_env env)
-    : env_(env)
+WebSchemeHandler::WebSchemeHandler(napi_env env) : env_(env)
 {
     ArkWeb_SchemeHandler* handler;
     OH_ArkWeb_CreateSchemeHandler(&handler);
@@ -334,8 +319,7 @@ WebSchemeHandler::~WebSchemeHandler()
     WVLOG_D("WebSchemeHandler::~WebSchemeHandler");
     napi_delete_reference(env_, request_start_callback_);
     napi_delete_reference(env_, request_stop_callback_);
-    ArkWeb_SchemeHandler* handler =
-        const_cast<ArkWeb_SchemeHandler*>(GetArkWebSchemeHandler(this));
+    ArkWeb_SchemeHandler* handler = const_cast<ArkWeb_SchemeHandler*>(GetArkWebSchemeHandler(this));
     if (!handler) {
         WVLOG_E("~WebSchemeHandler not found ArkWeb_SchemeHandler");
         return;
@@ -345,9 +329,8 @@ WebSchemeHandler::~WebSchemeHandler()
     OH_ArkWeb_DestroySchemeHandler(handler);
 }
 
-void WebSchemeHandler::RequestStart(ArkWeb_ResourceRequest* request,
-                                    const ArkWeb_ResourceHandler* ArkWeb_ResourceHandler,
-                                    bool* intercept)
+void WebSchemeHandler::RequestStart(
+    ArkWeb_ResourceRequest* request, const ArkWeb_ResourceHandler* ArkWeb_ResourceHandler, bool* intercept)
 {
     napi_handle_scope scope = nullptr;
     napi_open_handle_scope(env_, &scope);
@@ -355,7 +338,7 @@ void WebSchemeHandler::RequestStart(ArkWeb_ResourceRequest* request,
         WVLOG_E("scheme handler RequestStart scope is nullptr");
         return;
     }
-    
+
     WVLOG_D("WebSchemeHandler::RequestStart");
     size_t paramCount = 2;
     napi_value callbackFunc = nullptr;
@@ -370,7 +353,7 @@ void WebSchemeHandler::RequestStart(ArkWeb_ResourceRequest* request,
         return;
     }
 
-    napi_value requestValue[2] = {0};
+    napi_value requestValue[2] = { 0 };
     napi_create_object(env_, &requestValue[0]);
     napi_create_object(env_, &requestValue[1]);
     WebSchemeHandlerRequest* schemeHandlerRequest = new (std::nothrow) WebSchemeHandlerRequest(env_, request);
@@ -391,21 +374,22 @@ void WebSchemeHandler::RequestStart(ArkWeb_ResourceRequest* request,
     }
     napi_wrap(
         env_, requestValue[0], schemeHandlerRequest,
-        [](napi_env /* env */, void *data, void * /* hint */) {
-            WebSchemeHandlerRequest *request = (WebSchemeHandlerRequest *)data;
+        [](napi_env /* env */, void* data, void* /* hint */) {
+            WebSchemeHandlerRequest* request = (WebSchemeHandlerRequest*)data;
             delete request;
-        }, nullptr, nullptr);
+        },
+        nullptr, nullptr);
     NapiWebSchemeHandlerRequest::DefineProperties(env_, &requestValue[0]);
     napi_wrap(
         env_, requestValue[1], resourceHandler.GetRefPtr(),
-        [](napi_env /* env */, void *data, void * /* hint */) {
+        [](napi_env /* env */, void* data, void* /* hint */) {
             static_cast<WebResourceHandler*>(data)->DecStrongRef(data);
-        }, nullptr, nullptr);
+        },
+        nullptr, nullptr);
     NapiWebResourceHandler::DefineProperties(env_, &requestValue[1]);
     resourceHandler->IncStrongRef(nullptr);
     napi_value result = nullptr;
-    status = napi_call_function(
-        env_, nullptr, callbackFunc, paramCount, requestValue, &result);
+    status = napi_call_function(env_, nullptr, callbackFunc, paramCount, requestValue, &result);
     if (status != napi_status::napi_ok) {
         WVLOG_W("scheme handler call onRequestStart failed.");
     }
@@ -426,8 +410,7 @@ void WebSchemeHandler::RequestStopAfterWorkCb(uv_work_t* work, int status)
     if (!work) {
         return;
     }
-    RequestStopParam *param =
-        reinterpret_cast<struct RequestStopParam*>(work->data);
+    RequestStopParam* param = reinterpret_cast<struct RequestStopParam*>(work->data);
     if (!param) {
         delete work;
         work = nullptr;
@@ -461,21 +444,19 @@ void WebSchemeHandler::RequestStopAfterWorkCb(uv_work_t* work, int status)
     napi_create_object(param->env_, &requestValue);
     napi_wrap(
         param->env_, requestValue, param->request_,
-        [](napi_env /* env */, void *data, void * /* hint */) {
-            WebSchemeHandlerRequest *request = (WebSchemeHandlerRequest *)data;
+        [](napi_env /* env */, void* data, void* /* hint */) {
+            WebSchemeHandlerRequest* request = (WebSchemeHandlerRequest*)data;
             delete request;
         },
         nullptr, nullptr);
     NapiWebSchemeHandlerRequest::DefineProperties(param->env_, &requestValue);
     napi_value result = nullptr;
-    napiStatus = napi_call_function(
-        param->env_, nullptr, callbackFunc, 1, &requestValue, &result);
+    napiStatus = napi_call_function(param->env_, nullptr, callbackFunc, 1, &requestValue, &result);
     if (napiStatus != napi_status::napi_ok) {
         WVLOG_E("scheme handler call onRequestStop failed.");
     }
     WebResourceHandler* resourceHandler =
-        reinterpret_cast<WebResourceHandler*>(
-            OH_ArkWebResourceRequest_GetUserData(param->arkWebRequest_));
+        reinterpret_cast<WebResourceHandler*>(OH_ArkWebResourceRequest_GetUserData(param->arkWebRequest_));
     if (resourceHandler) {
         resourceHandler->SetFinishFlag();
         resourceHandler->DecStrongRef(resourceHandler);
@@ -490,8 +471,8 @@ void WebSchemeHandler::RequestStopAfterWorkCb(uv_work_t* work, int status)
 void WebSchemeHandler::RequestStop(const ArkWeb_ResourceRequest* resourceRequest)
 {
     WVLOG_D("WebSchemeHandler::RequestStop");
-    uv_loop_s *loop = nullptr;
-    uv_work_t *work = nullptr;
+    uv_loop_s* loop = nullptr;
+    uv_work_t* work = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     if (loop == nullptr) {
         return;
@@ -500,7 +481,7 @@ void WebSchemeHandler::RequestStop(const ArkWeb_ResourceRequest* resourceRequest
     if (work == nullptr) {
         return;
     }
-    RequestStopParam *param = new (std::nothrow) RequestStopParam();
+    RequestStopParam* param = new (std::nothrow) RequestStopParam();
     if (param == nullptr) {
         delete work;
         return;
@@ -515,8 +496,8 @@ void WebSchemeHandler::RequestStop(const ArkWeb_ResourceRequest* resourceRequest
     }
     param->arkWebRequest_ = resourceRequest;
     work->data = reinterpret_cast<void*>(param);
-    int ret = uv_queue_work_with_qos(loop, work, [](uv_work_t *work) {},
-        RequestStopAfterWorkCb, uv_qos_user_initiated);
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, RequestStopAfterWorkCb, uv_qos_user_initiated);
     if (ret != 0) {
         if (param != nullptr) {
             delete param;
@@ -546,8 +527,7 @@ void WebSchemeHandler::PutRequestStop(napi_env, napi_value callback)
     }
 }
 
-WebResourceHandler::WebResourceHandler(napi_env env)
-    : env_(env)
+WebResourceHandler::WebResourceHandler(napi_env env) : env_(env)
 {
     WVLOG_D("create WebResourceHandler");
 }
@@ -618,8 +598,7 @@ WebHttpBodyStream::WebHttpBodyStream(napi_env env)
     env_ = env;
 }
 
-WebHttpBodyStream::WebHttpBodyStream(napi_env env,
-    ArkWeb_HttpBodyStream* stream)
+WebHttpBodyStream::WebHttpBodyStream(napi_env env, ArkWeb_HttpBodyStream* stream)
 {
     WVLOG_D("WebHttpBodyStream::WebHttpBodyStream");
     env_ = env;
@@ -628,8 +607,7 @@ WebHttpBodyStream::WebHttpBodyStream(napi_env env,
         WVLOG_E("OH_ArkWebHttpBodyStream_SetUserData failed");
         return;
     }
-    if (OH_ArkWebHttpBodyStream_SetReadCallback(stream_,
-        &WebHttpBodyStream::HttpBodyStreamReadCallback) != 0) {
+    if (OH_ArkWebHttpBodyStream_SetReadCallback(stream_, &WebHttpBodyStream::HttpBodyStreamReadCallback) != 0) {
         WVLOG_E("OH_ArkWebHttpBodyStream_SetReadCallback failed");
         return;
     }
@@ -648,8 +626,8 @@ void WebHttpBodyStream::HttpBodyStreamReadCallback(
     const ArkWeb_HttpBodyStream* httpBodyStream, uint8_t* buffer, int bytesRead)
 {
     WVLOG_D("WebHttpBodyStream::HttpBodyStreamReadCallback");
-    WebHttpBodyStream* stream = reinterpret_cast<WebHttpBodyStream*>(
-        OH_ArkWebHttpBodyStream_GetUserData(httpBodyStream));
+    WebHttpBodyStream* stream =
+        reinterpret_cast<WebHttpBodyStream*>(OH_ArkWebHttpBodyStream_GetUserData(httpBodyStream));
     if (!stream) {
         WVLOG_E("OH_ArkWebHttpBodyStream_GetUserData is nullptr");
         return;
@@ -657,12 +635,11 @@ void WebHttpBodyStream::HttpBodyStreamReadCallback(
     stream->ExecuteRead(buffer, bytesRead);
 }
 
-void WebHttpBodyStream::HttpBodyStreamInitCallback(
-    const ArkWeb_HttpBodyStream* httpBodyStream, ArkWeb_NetError result)
+void WebHttpBodyStream::HttpBodyStreamInitCallback(const ArkWeb_HttpBodyStream* httpBodyStream, ArkWeb_NetError result)
 {
     WVLOG_D("WebHttpBodyStream::HttpBodyStreamInitCallback");
-    WebHttpBodyStream* stream = reinterpret_cast<WebHttpBodyStream*>(
-        OH_ArkWebHttpBodyStream_GetUserData(httpBodyStream));
+    WebHttpBodyStream* stream =
+        reinterpret_cast<WebHttpBodyStream*>(OH_ArkWebHttpBodyStream_GetUserData(httpBodyStream));
     if (!stream) {
         WVLOG_E("OH_ArkWebHttpBodyStream_GetUserData is nullptr");
         return;
@@ -682,8 +659,7 @@ void WebHttpBodyStream::Init(napi_ref jsCallback, napi_deferred deferred)
     if (deferred) {
         initDeferred_ = std::move(deferred);
     }
-    int ret = OH_ArkWebHttpBodyStream_Init(stream_,
-        &WebHttpBodyStream::HttpBodyStreamInitCallback);
+    int ret = OH_ArkWebHttpBodyStream_Init(stream_, &WebHttpBodyStream::HttpBodyStreamInitCallback);
     if (ret != 0) {
         WVLOG_E("OH_ArkWebHttpBodyStream_Init failed");
         return;
@@ -717,9 +693,9 @@ void WebHttpBodyStream::ExecuteInit(ArkWeb_NetError result)
 {
     WVLOG_D("WebHttpBodyStream::ExecuteInit");
     if (!env_) {
-        return ;
+        return;
     }
-    InitParam *param = new (std::nothrow) InitParam {
+    InitParam* param = new (std::nothrow) InitParam {
         .env = env_,
         .asyncWork = nullptr,
         .deferred = initDeferred_,
@@ -731,9 +707,9 @@ void WebHttpBodyStream::ExecuteInit(ArkWeb_NetError result)
     }
     napi_value resourceName = nullptr;
     NAPI_CALL_RETURN_VOID(env_, napi_create_string_utf8(env_, __func__, NAPI_AUTO_LENGTH, &resourceName));
-    NAPI_CALL_RETURN_VOID(env_, napi_create_async_work(env_, nullptr, resourceName,
-        [](napi_env env, void *data) {},
-        ExecuteInitComplete, static_cast<void *>(param), &param->asyncWork));
+    NAPI_CALL_RETURN_VOID(env_, napi_create_async_work(
+                                    env_, nullptr, resourceName, [](napi_env env, void* data) {}, ExecuteInitComplete,
+                                    static_cast<void*>(param), &param->asyncWork));
     NAPI_CALL_RETURN_VOID(env_, napi_queue_async_work_with_qos(env_, param->asyncWork, napi_qos_user_initiated));
 }
 
@@ -750,10 +726,9 @@ void WebHttpBodyStream::ExecuteInitComplete(napi_env env, napi_status status, vo
         delete param;
         return;
     }
-    napi_value result[INTEGER_ONE] = {0};
+    napi_value result[INTEGER_ONE] = { 0 };
     if (param->result != 0) {
-        result[INTEGER_ZERO] = NWebError::BusinessError::CreateError(
-            env, NWebError::HTTP_BODY_STREAN_INIT_FAILED);
+        result[INTEGER_ZERO] = NWebError::BusinessError::CreateError(env, NWebError::HTTP_BODY_STREAN_INIT_FAILED);
     } else {
         napi_get_null(env, &result[INTEGER_ZERO]);
     }
@@ -780,18 +755,17 @@ void WebHttpBodyStream::ExecuteReadComplete(napi_env env, napi_status status, vo
     ReadParam* param = static_cast<ReadParam*>(data);
     if (!param) {
         return;
-    } 
+    }
     napi_handle_scope scope = nullptr;
     napi_open_handle_scope(env, &scope);
     if (!scope) {
         delete param;
         return;
     }
-    napi_value result[INTEGER_ONE] = {0};
-    void *bufferData = nullptr;
+    napi_value result[INTEGER_ONE] = { 0 };
+    void* bufferData = nullptr;
     napi_create_arraybuffer(env, param->bytesRead, &bufferData, &result[INTEGER_ZERO]);
-    if (memcpy_s(bufferData, param->bytesRead, param->buffer, param->bytesRead) != 0 &&
-        param->bytesRead > 0) {
+    if (memcpy_s(bufferData, param->bytesRead, param->buffer, param->bytesRead) != 0 && param->bytesRead > 0) {
         WVLOG_W("WebHttpBodyStream::ExecuteRead memcpy failed");
     }
     if (param->buffer) {
@@ -815,7 +789,7 @@ void WebHttpBodyStream::ExecuteRead(uint8_t* buffer, int bytesRead)
     if (!env_) {
         return;
     }
-    ReadParam *param = new (std::nothrow) ReadParam {
+    ReadParam* param = new (std::nothrow) ReadParam {
         .env = env_,
         .asyncWork = nullptr,
         .deferred = readDeferred_,
@@ -828,11 +802,10 @@ void WebHttpBodyStream::ExecuteRead(uint8_t* buffer, int bytesRead)
     }
     napi_value resourceName = nullptr;
     NAPI_CALL_RETURN_VOID(env_, napi_create_string_utf8(env_, __func__, NAPI_AUTO_LENGTH, &resourceName));
-    NAPI_CALL_RETURN_VOID(env_, napi_create_async_work(env_, nullptr, resourceName,
-        [](napi_env env, void *data) {},
-        ExecuteReadComplete, static_cast<void *>(param), &param->asyncWork));
-    NAPI_CALL_RETURN_VOID(env_, 
-        napi_queue_async_work_with_qos(env_, param->asyncWork, napi_qos_user_initiated));
+    NAPI_CALL_RETURN_VOID(env_, napi_create_async_work(
+                                    env_, nullptr, resourceName, [](napi_env env, void* data) {}, ExecuteReadComplete,
+                                    static_cast<void*>(param), &param->asyncWork));
+    NAPI_CALL_RETURN_VOID(env_, napi_queue_async_work_with_qos(env_, param->asyncWork, napi_qos_user_initiated));
 }
 
 uint64_t WebHttpBodyStream::GetPostion()
@@ -859,4 +832,4 @@ bool WebHttpBodyStream::IsInMemory()
 {
     return OH_ArkWebHttpBodyStream_IsInMemory(stream_);
 }
-}
+} // namespace OHOS::NWeb

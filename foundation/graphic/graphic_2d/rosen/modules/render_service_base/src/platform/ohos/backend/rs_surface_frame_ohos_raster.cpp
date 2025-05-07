@@ -14,6 +14,7 @@
  */
 
 #include "rs_surface_frame_ohos_raster.h"
+
 #include <cstdint>
 
 #include "platform/common/rs_log.h"
@@ -37,7 +38,7 @@ void RSSurfaceFrameOhosRaster::SetDamageRegion(int32_t left, int32_t top, int32_
     flushConfig_.damage.h = height;
 }
 
-void RSSurfaceFrameOhosRaster::SetDamageRegion(const std::vector<RectI> &rects)
+void RSSurfaceFrameOhosRaster::SetDamageRegion(const std::vector<RectI>& rects)
 {
     // currently not support SetDamageRegion
     ROSEN_LOGE("currently not support SetDamageRegion");
@@ -83,7 +84,7 @@ void RSSurfaceFrameOhosRaster::CreateSurface()
         return;
     }
     Drawing::Bitmap bitmap;
-    Drawing::BitmapFormat format { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL};
+    Drawing::BitmapFormat format { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
     bitmap.Build(buffer_->GetWidth(), buffer_->GetHeight(), format);
     bitmap.SetPixels(addr);
     surface_ = std::make_shared<Drawing::Surface>();

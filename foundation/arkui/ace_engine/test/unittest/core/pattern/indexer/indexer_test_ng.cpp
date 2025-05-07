@@ -49,8 +49,8 @@ namespace {
 const InspectorFilter filter;
 std::vector<std::string> CREATE_ARRAY = { "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O",
     "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z" };
-std::vector<std::string> CREATE_ARRAY_1 = { "A", "B", "C", "D", "E", "F", "G", "H", "I"};
-std::vector<std::string> CREATE_ARRAY_2 = { "#", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"};
+std::vector<std::string> CREATE_ARRAY_1 = { "A", "B", "C", "D", "E", "F", "G", "H", "I" };
+std::vector<std::string> CREATE_ARRAY_2 = { "#", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L" };
 const float INDEXERWIDTH = 40.0f;
 std::vector<std::string> GetPopupData(int32_t)
 {
@@ -1099,9 +1099,7 @@ HWTEST_F(IndexerTestNg, IndexerModelNGTest004, TestSize.Level1)
  */
 HWTEST_F(IndexerTestNg, IndexerModelNGTest005, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetPopupTitleBackground(std::nullopt);
-    });
+    Create([](IndexerModelNG model) { model.SetPopupTitleBackground(std::nullopt); });
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1225,9 +1223,7 @@ HWTEST_F(IndexerTestNg, IndexerModelNGTest007, TestSize.Level1)
  */
 HWTEST_F(IndexerTestNg, IndexerModelNGTest008, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAdaptiveWidth(true);
-    });
+    Create([](IndexerModelNG model) { model.SetAdaptiveWidth(true); });
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1280,10 +1276,12 @@ HWTEST_F(IndexerTestNg, OnModifyDone002, TestSize.Level1)
  */
 HWTEST_F(IndexerTestNg, OnModifyDone003, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::VP));
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::VP));
+        },
+        CREATE_ARRAY, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -1329,10 +1327,12 @@ HWTEST_F(IndexerTestNg, OnModifyDone003, TestSize.Level1)
  */
 HWTEST_F(IndexerTestNg, OnModifyDone004, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(16, DimensionUnit::VP));
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(16, DimensionUnit::VP));
+        },
+        CREATE_ARRAY, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -1378,10 +1378,12 @@ HWTEST_F(IndexerTestNg, OnModifyDone004, TestSize.Level1)
  */
 HWTEST_F(IndexerTestNg, OnModifyDone005, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(2000, DimensionUnit::VP));
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(2000, DimensionUnit::VP));
+        },
+        CREATE_ARRAY, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -1427,10 +1429,12 @@ HWTEST_F(IndexerTestNg, OnModifyDone005, TestSize.Level1)
  */
 HWTEST_F(IndexerTestNg, OnModifyDone006, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::VP));
-    }, CREATE_ARRAY_1, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::VP));
+        },
+        CREATE_ARRAY_1, 0);
 
     EXPECT_EQ(pattern_->autoCollapse_, false);
     EXPECT_EQ(pattern_->fullArrayValue_.size(), CREATE_ARRAY_1.size());
@@ -1449,10 +1453,12 @@ HWTEST_F(IndexerTestNg, OnModifyDone006, TestSize.Level1)
  */
 HWTEST_F(IndexerTestNg, OnModifyDone007, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::VP));
-    }, CREATE_ARRAY_1, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::VP));
+        },
+        CREATE_ARRAY_1, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -1486,10 +1492,12 @@ HWTEST_F(IndexerTestNg, OnModifyDone007, TestSize.Level1)
  */
 HWTEST_F(IndexerTestNg, OnModifyDone008, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::VP));
-    }, CREATE_ARRAY_2, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::VP));
+        },
+        CREATE_ARRAY_2, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -1673,7 +1681,7 @@ HWTEST_F(IndexerTestNg, IndexerLayoutAlgorithm003, TestSize.Level1)
     auto userDefinePositionRightX = userDefinePositionX + INDEXERWIDTH / 2;
     auto bubbleSize = Dimension(BUBBLE_BOX_SIZE, DimensionUnit::VP).ConvertToPx();
     auto userDefinePositionLeftX = -userDefinePositionX + INDEXERWIDTH / 2 - bubbleSize;
-    
+
     /**
      * case: case1: popup position is default(END) and layoutDirection is RTL
      */
@@ -1853,7 +1861,7 @@ HWTEST_F(IndexerTestNg, IndexerEnableHapticFeedback001, TestSize.Level1)
      * @tc.steps: step1. Test with empty array.
      * @tc.expected: Selected unchanged.
      */
-    Create([](IndexerModelNG model) { }, std::vector<std::string>());
+    Create([](IndexerModelNG model) {}, std::vector<std::string>());
     EXPECT_TRUE(pattern_->enableHapticFeedback_);
 }
 
@@ -1866,9 +1874,7 @@ HWTEST_F(IndexerTestNg, IndexerEnableHapticFeedback002, TestSize.Level1)
 {
     std::vector<bool> testValues = { false, true, true, false, false };
     for (auto testValue : testValues) {
-        Create([&](IndexerModelNG model) {
-            model.SetEnableHapticFeedback(testValue);
-        }, CREATE_ARRAY, 2);
+        Create([&](IndexerModelNG model) { model.SetEnableHapticFeedback(testValue); }, CREATE_ARRAY, 2);
         ASSERT_NE(pattern_, nullptr);
         EXPECT_EQ(pattern_->enableHapticFeedback_, testValue);
     }
@@ -1883,9 +1889,7 @@ HWTEST_F(IndexerTestNg, IndexerEnableHapticFeedback003, TestSize.Level1)
 {
     std::vector<bool> testValues = { false, true, true, false, false };
     for (auto testValue : testValues) {
-        Create([&](IndexerModelNG model) {
-            model.SetEnableHapticFeedback(testValue);
-        }, CREATE_ARRAY, 2);
+        Create([&](IndexerModelNG model) { model.SetEnableHapticFeedback(testValue); }, CREATE_ARRAY, 2);
         ASSERT_NE(pattern_, nullptr);
         auto indexerLayoutProperty = pattern_->GetLayoutProperty<IndexerLayoutProperty>();
         ASSERT_NE(indexerLayoutProperty, nullptr);

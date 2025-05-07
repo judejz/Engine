@@ -136,8 +136,7 @@ bool FrontendDelegate::RequestFocus(const std::string& value, bool isSyncRequest
     return pipeline->RequestFocus(value, isSyncRequest);
 }
 
-void FrontendDelegate::SetRequestFocusCallback(
-    std::function<void(NG::RequestFocusResult result)> callback)
+void FrontendDelegate::SetRequestFocusCallback(std::function<void(NG::RequestFocusResult result)> callback)
 {
     auto pipeline = NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);

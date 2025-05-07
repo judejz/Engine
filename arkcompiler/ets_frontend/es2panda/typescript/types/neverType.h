@@ -22,16 +22,17 @@ namespace panda::es2panda::checker {
 
 class NeverType : public Type {
 public:
-    NeverType() : Type(TypeFlag::NEVER) {}
+  NeverType() : Type(TypeFlag::NEVER) {}
 
-    void ToString(std::stringstream &ss) const override;
-    TypeFacts GetTypeFacts() const override;
-    void Identical(TypeRelation *relation, Type *other) override;
-    void AssignmentTarget(TypeRelation *relation, Type *source) override;
-    bool AssignmentSource(TypeRelation *relation, Type *target) override;
-    Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes) override;
+  void ToString(std::stringstream &ss) const override;
+  TypeFacts GetTypeFacts() const override;
+  void Identical(TypeRelation *relation, Type *other) override;
+  void AssignmentTarget(TypeRelation *relation, Type *source) override;
+  bool AssignmentSource(TypeRelation *relation, Type *target) override;
+  Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation,
+                    GlobalTypesHolder *globalTypes) override;
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_NEVER_TYPE_H */

@@ -23,50 +23,39 @@
 namespace maplebe {
 class BaseSchedule {
 public:
-    BaseSchedule(MemPool &mp, CGFunc &f, ControlDepAnalysis &cdAna, bool doDelay = false)
-        : schedMP(mp), schedAlloc(&mp), cgFunc(f), cda(cdAna), doDelayHeu(doDelay)
-    {
-    }
-    virtual ~BaseSchedule()
-    {
-        listScheduler = nullptr;
-    }
+  BaseSchedule(MemPool &mp, CGFunc &f, ControlDepAnalysis &cdAna,
+               bool doDelay = false)
+      : schedMP(mp), schedAlloc(&mp), cgFunc(f), cda(cdAna),
+        doDelayHeu(doDelay) {}
+  virtual ~BaseSchedule() { listScheduler = nullptr; }
 
-    virtual void Run() = 0;
-    void InitInRegion(CDGRegion &region) const;
-    void DoLocalSchedule(CDGRegion &region);
-    bool DoDelayHeu() const
-    {
-        return doDelayHeu;
-    }
-    void SetDelayHeu()
-    {
-        doDelayHeu = true;
-    }
-    void SetUnitTest(bool flag)
-    {
-        isUnitTest = flag;
-    }
+  virtual void Run() = 0;
+  void InitInRegion(CDGRegion &region) const;
+  void DoLocalSchedule(CDGRegion &region);
+  bool DoDelayHeu() const { return doDelayHeu; }
+  void SetDelayHeu() { doDelayHeu = true; }
+  void SetUnitTest(bool flag) { isUnitTest = flag; }
 
 protected:
-    void InitInsnIdAndLocInsn();
-    // Using total number of machine instructions to control the end of the scheduling process
-    void InitMachineInsnNum(CDGNode &cdgNode) const;
-    uint32 CaculateOriginalCyclesOfBB(CDGNode &cdgNode) const;
-    void DumpRegionInfoBeforeSchedule(CDGRegion &region) const;
-    void DumpCDGNodeInfoBeforeSchedule(CDGNode &cdgNode) const;
-    void DumpCDGNodeInfoAfterSchedule(CDGNode &cdgNode) const;
-    void DumpInsnInfoByScheduledOrder(CDGNode &cdgNode) const;
+  void InitInsnIdAndLocInsn();
+  // Using total number of machine instructions to control the end of the
+  // scheduling process
+  void InitMachineInsnNum(CDGNode &cdgNode) const;
+  uint32 CaculateOriginalCyclesOfBB(CDGNode &cdgNode) const;
+  void DumpRegionInfoBeforeSchedule(CDGRegion &region) const;
+  void DumpCDGNodeInfoBeforeSchedule(CDGNode &cdgNode) const;
+  void DumpCDGNodeInfoAfterSchedule(CDGNode &cdgNode) const;
+  void DumpInsnInfoByScheduledOrder(CDGNode &cdgNode) const;
 
-    MemPool &schedMP;
-    MapleAllocator schedAlloc;
-    CGFunc &cgFunc;
-    ControlDepAnalysis &cda;
-    CommonScheduleInfo *commonSchedInfo = nullptr;
-    ListScheduler *listScheduler = nullptr;
-    bool doDelayHeu = false;
-    bool isUnitTest = false;
+  MemPool &schedMP;
+  MapleAllocator schedAlloc;
+  CGFunc &cgFunc;
+  ControlDepAnalysis &cda;
+  CommonScheduleInfo *commonSchedInfo = nullptr;
+  ListScheduler *listScheduler = nullptr;
+  bool doDelayHeu = false;
+  bool isUnitTest = false;
 };
-}  // namespace maplebe
+} // namespace maplebe
 
-#endif  // MAPLEBE_INCLUDE_CG_BASE_SCHEDULE_H
+#endif // MAPLEBE_INCLUDE_CG_BASE_SCHEDULE_H

@@ -23,18 +23,20 @@ namespace CencInfoUT {
 class MockStreamOperator;
 class CencInfoCapiUnitTest : public testing::Test {
 public:
-    /* SetUpTestCase:The preset action of the test suite is executed before the first TestCase */
-    static void SetUpTestCase(void);
+  /* SetUpTestCase:The preset action of the test suite is executed before the
+   * first TestCase */
+  static void SetUpTestCase(void);
 
-    /* TearDownTestCase:The test suite cleanup action is executed after the last TestCase */
-    static void TearDownTestCase(void);
+  /* TearDownTestCase:The test suite cleanup action is executed after the last
+   * TestCase */
+  static void TearDownTestCase(void);
 
-    /* SetUp:Execute before each test case */
-    void SetUp();
+  /* SetUp:Execute before each test case */
+  void SetUp();
 
-    /* TearDown:Execute after each test case */
-    void TearDown();
+  /* TearDown:Execute after each test case */
+  void TearDown();
 };
-} // CencInfoUT
-} // OHOS
+} // namespace CencInfoUT
+} // namespace OHOS
 #endif // CENC_INFO_CAPI_UNITTEST_H

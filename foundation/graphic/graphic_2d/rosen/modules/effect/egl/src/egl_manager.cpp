@@ -25,15 +25,8 @@ using namespace std;
 
 EGLConfig EglManager::GetConfig(int version, EGLDisplay eglDisplay)
 {
-    int attribList[] = {
-        EGL_SURFACE_TYPE, EGL_WINDOW_BIT,
-        EGL_RED_SIZE, 8,
-        EGL_GREEN_SIZE, 8,
-        EGL_BLUE_SIZE, 8,
-        EGL_ALPHA_SIZE, 8,
-        EGL_RENDERABLE_TYPE, EGL_OPENGL_ES2_BIT,
-        EGL_NONE
-    };
+    int attribList[] = { EGL_SURFACE_TYPE, EGL_WINDOW_BIT, EGL_RED_SIZE, 8, EGL_GREEN_SIZE, 8, EGL_BLUE_SIZE, 8,
+        EGL_ALPHA_SIZE, 8, EGL_RENDERABLE_TYPE, EGL_OPENGL_ES2_BIT, EGL_NONE };
     EGLConfig configs = NULL;
     int numConfigs;
     if (!eglChooseConfig(eglDisplay, attribList, &configs, 1, &numConfigs)) {
@@ -96,13 +89,8 @@ EGLBoolean EglManager::Init()
             return EGL_FALSE;
         }
     } else {
-        LOGI("EglManager Init eglSurface from PBuffer width = %{public}d, height = %{public}d",
-            EGLWidth_, EGLHeight_);
-        int surfaceAttributes[] = {
-            EGL_WIDTH, EGLWidth_,
-            EGL_HEIGHT, EGLHeight_,
-            EGL_NONE
-        };
+        LOGI("EglManager Init eglSurface from PBuffer width = %{public}d, height = %{public}d", EGLWidth_, EGLHeight_);
+        int surfaceAttributes[] = { EGL_WIDTH, EGLWidth_, EGL_HEIGHT, EGLHeight_, EGL_NONE };
         currentSurface_ = eglCreatePbufferSurface(EGLDisplay_, EGLConfig_, surfaceAttributes);
         if (currentSurface_ == NULL) {
             LOGE("EglManager Init eglCreateContext eglSurface = null");
@@ -110,10 +98,7 @@ EGLBoolean EglManager::Init()
         }
     }
 
-    int attrib3List[] = {
-        EGL_CONTEXT_CLIENT_VERSION, version,
-        EGL_NONE
-    };
+    int attrib3List[] = { EGL_CONTEXT_CLIENT_VERSION, version, EGL_NONE };
     EGLContext_ = eglCreateContext(EGLDisplay_, EGLConfig_, nullptr, attrib3List);
     int error = eglGetError();
     if (error == EGL_SUCCESS) {
@@ -131,7 +116,7 @@ void EglManager::Deinit()
     if (EGLDisplay_ == EGL_NO_DISPLAY) {
         return;
     }
- 
+
     eglDestroyContext(EGLDisplay_, EGLContext_);
     if (currentSurface_ != EGL_NO_SURFACE) {
         eglDestroySurface(EGLDisplay_, currentSurface_);
@@ -139,7 +124,7 @@ void EglManager::Deinit()
     eglMakeCurrent(EGLDisplay_, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
     eglTerminate(EGLDisplay_);
     eglReleaseThread();
- 
+
     EGLDisplay_ = EGL_NO_DISPLAY;
     EGLContext_ = EGL_NO_CONTEXT;
     currentSurface_ = EGL_NO_SURFACE;
@@ -156,7 +141,7 @@ EGLBoolean EglManager::IsEGLContextInCurrentThread(EGLDisplay display, EGLContex
     if (!isContextLost && eglGetCurrentContext() == context) {
         isContextInCurrent = EGL_TRUE;
     }
- 
+
     return isContextInCurrent;
 }
 } // namespace Rosen

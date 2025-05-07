@@ -17,8 +17,8 @@
 
 namespace OHOS::Ace::NG {
 
-void SvgUtils::CalculateSvgConentSize(Size& svgContentSize, const Size& svgContainerSize,
-    const Size& svgSize, const Rect& viewBox)
+void SvgUtils::CalculateSvgConentSize(
+    Size& svgContentSize, const Size& svgContainerSize, const Size& svgSize, const Rect& viewBox)
 {
     if (LessOrEqual(viewBox.Width(), 0.0) || LessOrEqual(viewBox.Height(), 0.0)) {
         svgContentSize.SetWidth(LessNotEqual(svgSize.Width(), 0.0) ? svgContainerSize.Width() : svgSize.Width());
@@ -43,4 +43,4 @@ void SvgUtils::CalculateSvgConentSize(Size& svgContentSize, const Size& svgConta
     svgContentSize.SetWidth(svgSize.Width());
     svgContentSize.SetHeight(svgSize.Height());
 }
-}
+} // namespace OHOS::Ace::NG

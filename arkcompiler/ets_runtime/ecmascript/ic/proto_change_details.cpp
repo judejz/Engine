@@ -17,60 +17,60 @@
 #include "ecmascript/weak_vector.h"
 
 namespace panda::ecmascript {
-JSHandle<ChangeListener> ChangeListener::Add(const JSThread *thread, const JSHandle<ChangeListener> &array,
-                                             const JSHandle<JSHClass> &value, uint32_t *index)
-{
-    JSTaggedValue weakValue;
-    if (!array->Full()) {
-        weakValue = JSTaggedValue(value.GetTaggedValue().CreateAndGetWeakRef());
-        uint32_t arrayIndex = array->PushBack(thread, weakValue);
-        if (arrayIndex != TaggedArray::MAX_ARRAY_INDEX) {
-            if (index != nullptr) {
-                *index = arrayIndex;
-            }
-            return array;
-        }
-        LOG_ECMA(FATAL) << "this branch is unreachable";
-        UNREACHABLE();
-    }
-    // if exist hole, use it.
-    uint32_t holeIndex = CheckHole(array);
-    if (holeIndex != TaggedArray::MAX_ARRAY_INDEX) {
-        weakValue = JSTaggedValue(value.GetTaggedValue().CreateAndGetWeakRef());
-        array->Set(thread, holeIndex, weakValue);
-        if (index != nullptr) {
-            *index = holeIndex;
-        }
-        return array;
-    }
-    // the vector is full and no hole exists.
-    JSHandle<WeakVector> newArray = WeakVector::Grow(thread, JSHandle<WeakVector>(array), array->GetCapacity() + 1);
+JSHandle<ChangeListener>
+ChangeListener::Add(const JSThread *thread,
+                    const JSHandle<ChangeListener> &array,
+                    const JSHandle<JSHClass> &value, uint32_t *index) {
+  JSTaggedValue weakValue;
+  if (!array->Full()) {
     weakValue = JSTaggedValue(value.GetTaggedValue().CreateAndGetWeakRef());
-    uint32_t arrayIndex = newArray->PushBack(thread, weakValue);
-    ASSERT(arrayIndex != TaggedArray::MAX_ARRAY_INDEX);
-    if (index != nullptr) {
+    uint32_t arrayIndex = array->PushBack(thread, weakValue);
+    if (arrayIndex != TaggedArray::MAX_ARRAY_INDEX) {
+      if (index != nullptr) {
         *index = arrayIndex;
+      }
+      return array;
     }
-    return JSHandle<ChangeListener>(newArray);
+    LOG_ECMA(FATAL) << "this branch is unreachable";
+    UNREACHABLE();
+  }
+  // if exist hole, use it.
+  uint32_t holeIndex = CheckHole(array);
+  if (holeIndex != TaggedArray::MAX_ARRAY_INDEX) {
+    weakValue = JSTaggedValue(value.GetTaggedValue().CreateAndGetWeakRef());
+    array->Set(thread, holeIndex, weakValue);
+    if (index != nullptr) {
+      *index = holeIndex;
+    }
+    return array;
+  }
+  // the vector is full and no hole exists.
+  JSHandle<WeakVector> newArray = WeakVector::Grow(
+      thread, JSHandle<WeakVector>(array), array->GetCapacity() + 1);
+  weakValue = JSTaggedValue(value.GetTaggedValue().CreateAndGetWeakRef());
+  uint32_t arrayIndex = newArray->PushBack(thread, weakValue);
+  ASSERT(arrayIndex != TaggedArray::MAX_ARRAY_INDEX);
+  if (index != nullptr) {
+    *index = arrayIndex;
+  }
+  return JSHandle<ChangeListener>(newArray);
 }
 
-uint32_t ChangeListener::CheckHole(const JSHandle<ChangeListener> &array)
-{
-    for (uint32_t i = 0; i < array->GetEnd(); i++) {
-        JSTaggedValue value = array->Get(i);
-        if (value.IsHole() || value.IsUndefined()) {
-            return i;
-        }
+uint32_t ChangeListener::CheckHole(const JSHandle<ChangeListener> &array) {
+  for (uint32_t i = 0; i < array->GetEnd(); i++) {
+    JSTaggedValue value = array->Get(i);
+    if (value.IsHole() || value.IsUndefined()) {
+      return i;
     }
-    return TaggedArray::MAX_ARRAY_INDEX;
+  }
+  return TaggedArray::MAX_ARRAY_INDEX;
 }
 
-JSTaggedValue ChangeListener::Get(uint32_t index)
-{
-    JSTaggedValue value = WeakVector::Get(index);
-    if (!value.IsHeapObject()) {
-        return value;
-    }
-    return JSTaggedValue(value.GetTaggedWeakRef());
+JSTaggedValue ChangeListener::Get(uint32_t index) {
+  JSTaggedValue value = WeakVector::Get(index);
+  if (!value.IsHeapObject()) {
+    return value;
+  }
+  return JSTaggedValue(value.GetTaggedWeakRef());
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

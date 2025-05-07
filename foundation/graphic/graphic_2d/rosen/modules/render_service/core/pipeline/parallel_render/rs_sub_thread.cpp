@@ -19,11 +19,12 @@
 
 #include <string>
 
-#include "drawable/rs_render_node_drawable.h"
-#include "drawable/rs_surface_render_node_drawable.h"
 #include "GLES3/gl3.h"
 #include "include/core/SkCanvas.h"
+#include "rs_trace.h"
 
+#include "drawable/rs_render_node_drawable.h"
+#include "drawable/rs_surface_render_node_drawable.h"
 #include "memory/rs_memory_graphic.h"
 #include "memory/rs_memory_manager.h"
 #include "memory/rs_tag_tracker.h"
@@ -34,7 +35,6 @@
 #include "pipeline/rs_uni_render_thread.h"
 #include "pipeline/rs_uni_render_util.h"
 #include "pipeline/rs_uni_render_visitor.h"
-#include "rs_trace.h"
 
 #ifdef RES_SCHED_ENABLE
 #include "qos.h"
@@ -44,9 +44,7 @@ namespace OHOS::Rosen {
 RSSubThread::~RSSubThread()
 {
     RS_LOGI("~RSSubThread():%{public}d", threadIndex_);
-    PostSyncTask([this]() {
-        DestroyShareEglContext();
-    });
+    PostSyncTask([this]() { DestroyShareEglContext(); });
 }
 
 pid_t RSSubThread::Start()
@@ -56,9 +54,7 @@ pid_t RSSubThread::Start()
     runner_ = AppExecFwk::EventRunner::Create(name);
     handler_ = std::make_shared<AppExecFwk::EventHandler>(runner_);
     pid_t tid;
-    PostSyncTask([&tid]() {
-        tid = gettid();
-    });
+    PostSyncTask([&tid]() { tid = gettid(); });
     PostTask([this]() {
 #ifdef RES_SCHED_ENABLE
         auto ret = OHOS::QOS::SetThreadQos(OHOS::QOS::QosLevel::QOS_USER_INTERACTIVE);
@@ -68,9 +64,7 @@ pid_t RSSubThread::Start()
         if (grContext_ == nullptr) {
             return;
         }
-        grContext_->RegisterPostFunc([this](const std::function<void()>& task) {
-            PostTask(task);
-        });
+        grContext_->RegisterPostFunc([this](const std::function<void()>& task) { PostTask(task); });
     });
     return tid;
 }
@@ -105,19 +99,15 @@ void RSSubThread::DumpMem(DfxString& log)
             return;
         }
         std::string name = node->GetName() + " " + std::to_string(node->GetId());
-        nodeTags.push_back({node->GetId(), name});
+        nodeTags.push_back({ node->GetId(), name });
     });
-    PostSyncTask([&log, &nodeTags, this]() {
-        MemoryManager::DumpDrawingGpuMemory(log, grContext_.get(), nodeTags);
-    });
+    PostSyncTask([&log, &nodeTags, this]() { MemoryManager::DumpDrawingGpuMemory(log, grContext_.get(), nodeTags); });
 }
 
 float RSSubThread::GetAppGpuMemoryInMB()
 {
     float total = 0.f;
-    PostSyncTask([&total, this]() {
-        total = MemoryManager::GetAppGpuMemoryInMB(grContext_.get());
-    });
+    PostSyncTask([&total, this]() { total = MemoryManager::GetAppGpuMemoryInMB(grContext_.get()); });
     return total;
 }
 
@@ -176,8 +166,8 @@ void RSSubThread::RenderCache(const std::shared_ptr<RSSuperRenderTask>& threadTa
     }
     auto visitor = std::make_shared<RSUniRenderVisitor>();
     visitor->SetSubThreadConfig(threadIndex_);
-    visitor->SetFocusedNodeId(RSMainThread::Instance()->GetFocusNodeId(),
-        RSMainThread::Instance()->GetFocusLeashWindowId());
+    visitor->SetFocusedNodeId(
+        RSMainThread::Instance()->GetFocusNodeId(), RSMainThread::Instance()->GetFocusLeashWindowId());
     auto screenManager = CreateOrGetScreenManager();
     if (!screenManager) {
         RS_LOGE("RSSubThread::RenderCache screenManager is nullptr");
@@ -206,8 +196,8 @@ void RSSubThread::RenderCache(const std::shared_ptr<RSSuperRenderTask>& threadTa
             continue;
         }
 
-        RS_TRACE_NAME_FMT("draw cache render nodeDrawable: [%s, %llu]", surfaceNodePtr->GetName().c_str(),
-            surfaceNodePtr->GetId());
+        RS_TRACE_NAME_FMT(
+            "draw cache render nodeDrawable: [%s, %llu]", surfaceNodePtr->GetName().c_str(), surfaceNodePtr->GetId());
         if (surfaceNodePtr->GetCacheSurface(threadIndex_, true) == nullptr || surfaceNodePtr->NeedInitCacheSurface()) {
             RSRenderNode::ClearCacheSurfaceFunc func = &RSUniRenderUtil::ClearNodeCacheSurface;
             surfaceNodePtr->InitCacheSurface(grContext_.get(), func, threadIndex_);
@@ -227,9 +217,7 @@ void RSSubThread::RenderCache(const std::shared_ptr<RSSuperRenderTask>& threadTa
             nodeFlushTracker.SetTagEnd();
         }
         surfaceNodePtr->UpdateBackendTexture();
-        RSMainThread::Instance()->PostTask([]() {
-            RSMainThread::Instance()->SetIsCachedSurfaceUpdated(true);
-        });
+        RSMainThread::Instance()->PostTask([]() { RSMainThread::Instance()->SetIsCachedSurfaceUpdated(true); });
         surfaceNodePtr->SetCacheSurfaceProcessedStatus(CacheProcessStatus::DONE);
         surfaceNodePtr->SetCacheSurfaceNeedUpdated(true);
         needRequestVsync = true;
@@ -285,9 +273,7 @@ void RSSubThread::DrawableCache(std::shared_ptr<DrawableV2::RSSurfaceRenderNodeD
         DrawableCacheWithSkImage(nodeDrawable);
     }
 
-    RSMainThread::Instance()->PostTask([]() {
-        RSMainThread::Instance()->SetIsCachedSurfaceUpdated(true);
-    });
+    RSMainThread::Instance()->PostTask([]() { RSMainThread::Instance()->SetIsCachedSurfaceUpdated(true); });
 
     nodeDrawable->SetCacheSurfaceProcessedStatus(CacheProcessStatus::DONE);
     nodeDrawable->SetCacheSurfaceNeedUpdated(true);
@@ -335,8 +321,8 @@ std::shared_ptr<Drawing::GPUContext> RSSubThread::CreateShareGrContext()
         if (RSSystemProperties::GetVkQueueDividedEnable()) {
             useHBackendContext = RSMainThread::Instance()->GetDeviceType() == DeviceType::PC;
         }
-        if (!gpuContext->BuildFromVK(RsVulkanContext::GetSingleton().GetGrVkBackendContext(useHBackendContext),
-            options)) {
+        if (!gpuContext->BuildFromVK(
+                RsVulkanContext::GetSingleton().GetGrVkBackendContext(useHBackendContext), options)) {
             RS_LOGE("nullptr gpuContext is null");
             return nullptr;
         }
@@ -474,9 +460,8 @@ void RSSubThread::AddToReleaseQueue(std::shared_ptr<Drawing::Surface>&& surface)
 MemoryGraphic RSSubThread::CountSubMem(int pid)
 {
     MemoryGraphic memoryGraphic;
-    PostSyncTask([&pid, &memoryGraphic, this]() {
-        memoryGraphic = MemoryManager::CountPidMemory(pid, grContext_.get());
-    });
+    PostSyncTask(
+        [&pid, &memoryGraphic, this]() { memoryGraphic = MemoryManager::CountPidMemory(pid, grContext_.get()); });
     return memoryGraphic;
 }
 
@@ -499,4 +484,4 @@ void RSSubThread::SetHighContrastIfEnabled(RSPaintFilterCanvas& canvas)
         canvas.SetHighContrast(renderEngine->IsHighContrastEnabled());
     }
 }
-}
+} // namespace OHOS::Rosen

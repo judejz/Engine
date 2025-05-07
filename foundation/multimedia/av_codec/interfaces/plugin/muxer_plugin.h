@@ -16,25 +16,29 @@
 #ifndef AVCODEC_MUXER_PLUGIN_H
 #define AVCODEC_MUXER_PLUGIN_H
 
-#include "plugin/plugin_definition.h"
+#include "buffer/avbuffer.h"
 #include "data_sink.h"
 #include "meta/meta.h"
-#include "buffer/avbuffer.h"
+#include "plugin/plugin_definition.h"
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
 class MuxerPlugin : public PluginBase {
 public:
-    explicit MuxerPlugin(std::string &&name) : PluginBase(std::move(name)) {}
-    virtual Status SetDataSink(const std::shared_ptr<DataSink> &dataSink) = 0;
-    virtual Status SetParameter(const std::shared_ptr<Meta> &param) = 0;
-    virtual Status SetUserMeta(const std::shared_ptr<Meta> &userMeta) { return Status::ERROR_INVALID_PARAMETER; }
-    virtual Status AddTrack(int32_t &trackIndex, const std::shared_ptr<Meta> &trackDesc) = 0;
-    virtual Status Start() = 0;
-    virtual Status WriteSample(uint32_t trackIndex, const std::shared_ptr<AVBuffer> &sample) = 0;
-    virtual Status Stop() = 0;
-    virtual Status Reset() = 0;
+  explicit MuxerPlugin(std::string &&name) : PluginBase(std::move(name)) {}
+  virtual Status SetDataSink(const std::shared_ptr<DataSink> &dataSink) = 0;
+  virtual Status SetParameter(const std::shared_ptr<Meta> &param) = 0;
+  virtual Status SetUserMeta(const std::shared_ptr<Meta> &userMeta) {
+    return Status::ERROR_INVALID_PARAMETER;
+  }
+  virtual Status AddTrack(int32_t &trackIndex,
+                          const std::shared_ptr<Meta> &trackDesc) = 0;
+  virtual Status Start() = 0;
+  virtual Status WriteSample(uint32_t trackIndex,
+                             const std::shared_ptr<AVBuffer> &sample) = 0;
+  virtual Status Stop() = 0;
+  virtual Status Reset() = 0;
 };
 
 /// Muxer plugin api major number.
@@ -44,15 +48,14 @@ public:
 #define MUXER_API_VERSION_MINOR (0)
 
 /// Muxer plugin version
-#define MUXER_API_VERSION MAKE_VERSION(MUXER_API_VERSION_MAJOR, MUXER_API_VERSION_MINOR)
-
+#define MUXER_API_VERSION                                                      \
+  MAKE_VERSION(MUXER_API_VERSION_MAJOR, MUXER_API_VERSION_MINOR)
 
 struct MuxerPluginDef : public PluginDefBase {
-    MuxerPluginDef() : PluginDefBase()
-    {
-        apiVersion = MUXER_API_VERSION; ///< Muxer plugin version.
-        pluginType = PluginType::MUXER; ///< Plugin type, MUST be MUXER.
-    }
+  MuxerPluginDef() : PluginDefBase() {
+    apiVersion = MUXER_API_VERSION; ///< Muxer plugin version.
+    pluginType = PluginType::MUXER; ///< Plugin type, MUST be MUXER.
+  }
 };
 } // namespace Plugins
 } // namespace Media

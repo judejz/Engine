@@ -23,85 +23,81 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::base::utf_helper;
 
 namespace OHOS {
-void JSValueRefIsFalseFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        return;
-    }
-    Local<JSValueRef> object = JSValueRef::False(vm);
-    object->IsFalse();
-    JSNApi::DestroyJSVM(vm);
+void JSValueRefIsFalseFuzzTest([[maybe_unused]] const uint8_t *data,
+                               size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
     return;
+  }
+  Local<JSValueRef> object = JSValueRef::False(vm);
+  object->IsFalse();
+  JSNApi::DestroyJSVM(vm);
+  return;
 }
 
-void JSValueRefIsTrueFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    int value;
-    size = size > sizeof(int) ? sizeof(int) : size;
-    if (memcpy_s(&value, sizeof(int), data, size) != EOK) {
-        LOG_ECMA(ERROR) << "memcpy_s failed !";
-        UNREACHABLE();
-    }
-    Local<JSValueRef> object = IntegerRef::New(vm, value);
-    object->IsTrue();
-    JSNApi::DestroyJSVM(vm);
+void JSValueRefIsTrueFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
     return;
+  }
+  int value;
+  size = size > sizeof(int) ? sizeof(int) : size;
+  if (memcpy_s(&value, sizeof(int), data, size) != EOK) {
+    LOG_ECMA(ERROR) << "memcpy_s failed !";
+    UNREACHABLE();
+  }
+  Local<JSValueRef> object = IntegerRef::New(vm, value);
+  object->IsTrue();
+  JSNApi::DestroyJSVM(vm);
+  return;
 }
 
-void JSValueRefIsHoleFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    int value;
-    size = size > sizeof(int) ? sizeof(int) : size;
-    if (memcpy_s(&value, sizeof(int), data, size) != EOK) {
-        LOG_ECMA(ERROR) << "memcpy_s failed!";
-        UNREACHABLE();
-    }
-    Local<JSValueRef> object = IntegerRef::New(vm, value);
-    object->IsHole();
-    JSNApi::DestroyJSVM(vm);
+void JSValueRefIsHoleFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
     return;
+  }
+  int value;
+  size = size > sizeof(int) ? sizeof(int) : size;
+  if (memcpy_s(&value, sizeof(int), data, size) != EOK) {
+    LOG_ECMA(ERROR) << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  Local<JSValueRef> object = IntegerRef::New(vm, value);
+  object->IsHole();
+  JSNApi::DestroyJSVM(vm);
+  return;
 }
 
-void JSValueRefIsUndefinedFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    Local<JSValueRef> tag = StringRef::NewFromUtf8(vm, (char *)data, (int)size);
-    tag->IsUndefined();
-    JSNApi::DestroyJSVM(vm);
+void JSValueRefIsUndefinedFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
     return;
+  }
+  Local<JSValueRef> tag = StringRef::NewFromUtf8(vm, (char *)data, (int)size);
+  tag->IsUndefined();
+  JSNApi::DestroyJSVM(vm);
+  return;
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSValueRefIsFalseFuzzTest(data, size);
-    OHOS::JSValueRefIsTrueFuzzTest(data, size);
-    OHOS::JSValueRefIsHoleFuzzTest(data, size);
-    OHOS::JSValueRefIsUndefinedFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSValueRefIsFalseFuzzTest(data, size);
+  OHOS::JSValueRefIsTrueFuzzTest(data, size);
+  OHOS::JSValueRefIsHoleFuzzTest(data, size);
+  OHOS::JSValueRefIsUndefinedFuzzTest(data, size);
+  return 0;
 }

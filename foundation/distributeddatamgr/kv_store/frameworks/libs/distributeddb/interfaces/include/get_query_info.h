@@ -21,10 +21,9 @@
 namespace DistributedDB {
 class GetQueryInfo {
 public:
-    static QueryExpression GetQueryExpression(const Query &query)
-    {
-        return query.queryExpression_;
-    }
+  static QueryExpression GetQueryExpression(const Query &query) {
+    return query.queryExpression_;
+  }
 };
-}
+} // namespace DistributedDB
 #endif // DISTRIBUTEDDB_GET_QUERY_INFO_H

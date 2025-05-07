@@ -25,13 +25,13 @@ namespace OHOS::ArkWeb {
 class ArkWebCustomKeyboardHandlerImpl : public ArkWebCustomKeyboardHandler {
     IMPLEMENT_REFCOUNTING(ArkWebCustomKeyboardHandlerImpl);
 
- public:
-    ArkWebCustomKeyboardHandlerImpl(
-        std::shared_ptr<OHOS::NWeb::NWebCustomKeyboardHandler> nweb_custom_keyboard_handler)
-        : nweb_custom_keyboard_handler_(nweb_custom_keyboard_handler) {}
+public:
+    ArkWebCustomKeyboardHandlerImpl(std::shared_ptr<OHOS::NWeb::NWebCustomKeyboardHandler> nweb_custom_keyboard_handler)
+        : nweb_custom_keyboard_handler_(nweb_custom_keyboard_handler)
+    {}
     ~ArkWebCustomKeyboardHandlerImpl() = default;
 
-    void InsertText(const ArkWebString &text) override;
+    void InsertText(const ArkWebString& text) override;
 
     void DeleteForward(int32_t length) override;
 
@@ -41,10 +41,10 @@ class ArkWebCustomKeyboardHandlerImpl : public ArkWebCustomKeyboardHandler {
 
     void Close() override;
 
- private:
-  std::shared_ptr<OHOS::NWeb::NWebCustomKeyboardHandler> nweb_custom_keyboard_handler_;
+private:
+    std::shared_ptr<OHOS::NWeb::NWebCustomKeyboardHandler> nweb_custom_keyboard_handler_;
 };
 
-}  // namespace OHOS::ArkWeb
+} // namespace OHOS::ArkWeb
 
-#endif  // ARK_WEB_CUSTOM_KEYBOARD_HANDLER_IMPL_H_
+#endif // ARK_WEB_CUSTOM_KEYBOARD_HANDLER_IMPL_H_

@@ -19,9 +19,10 @@
 #include <string>
 
 #include "buffer_mapping.h"
-#include "base/utils/macros.h"
 #include "napi/native_api.h"
 #include "nlohmann/json.hpp"
+
+#include "base/utils/macros.h"
 
 namespace OHOS::Plugin::Bridge {
 using Json = nlohmann::json;
@@ -48,8 +49,8 @@ public:
     void CreateErrorObject(napi_env env);
     void CreateDefaultJsonString(void);
 
-    void ParsePlatformMethodResultBinary(napi_env env, int errorCode,
-        const std::string& errorMessage, std::unique_ptr<Ace::Platform::BufferMapping> result);
+    void ParsePlatformMethodResultBinary(napi_env env, int errorCode, const std::string& errorMessage,
+        std::unique_ptr<Ace::Platform::BufferMapping> result);
     void ParseJSMethodResultBinary(napi_env env, napi_value result);
     std::vector<uint8_t>* GetResultBinary(void);
     std::string GetErrorMessage() const;

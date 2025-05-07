@@ -13,33 +13,32 @@
  * limitations under the License.
  */
 
+#include "jsvaluerefisbuffer_fuzzer.h"
 #include "ecmascript/ecma_string-inl.h"
 #include "ecmascript/log_wrapper.h"
 #include "ecmascript/napi/include/jsnapi.h"
-#include "jsvaluerefisbuffer_fuzzer.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 namespace OHOS {
-void JSValueRefIsBufferFuzzerTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    Local<BufferRef> bufferRef = BufferRef::New(vm, (int32_t)size);
-    bufferRef->IsBuffer(vm);
-    JSNApi::DestroyJSVM(vm);
+void JSValueRefIsBufferFuzzerTest([[maybe_unused]] const uint8_t *data,
+                                  size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<BufferRef> bufferRef = BufferRef::New(vm, (int32_t)size);
+  bufferRef->IsBuffer(vm);
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSValueRefIsBufferFuzzerTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSValueRefIsBufferFuzzerTest(data, size);
+  return 0;
 }

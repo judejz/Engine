@@ -85,6 +85,7 @@ public:
     {
         return arrowOffsetX_;
     }
+
 private:
     int32_t targetNodeId_ = -1;
     std::string targetTag_;

@@ -25,255 +25,245 @@
 #include "ecmascript/compiler/compiler_log.h"
 #include "ecmascript/compiler/ir_module.h"
 #include "ecmascript/compiler/jit_compilation_env.h"
-#include "ecmascript/stackmap/cg_stackmap.h"
 #include "ecmascript/mem/machine_code.h"
+#include "ecmascript/stackmap/cg_stackmap.h"
 
 namespace panda::ecmascript::kungfu {
 class Module {
 public:
-    Module() = default;
-    Module(IRModule *module, Assembler *assembler)
-        : irModule_(module), assembler_(assembler)
-    {
-    }
+  Module() = default;
+  Module(IRModule *module, Assembler *assembler)
+      : irModule_(module), assembler_(assembler) {}
 
-    void CollectFuncEntryInfo(std::map<uintptr_t, std::string> &addr2name, StubFileInfo &stubInfo,
-                              uint32_t moduleIndex, const CompilerLog &log);
+  void CollectFuncEntryInfo(std::map<uintptr_t, std::string> &addr2name,
+                            StubFileInfo &stubInfo, uint32_t moduleIndex,
+                            const CompilerLog &log);
 
-    void CollectFuncEntryInfo(std::map<uintptr_t, std::string> &addr2name, AnFileInfo &aotInfo, uint32_t fileIndex,
-                              uint32_t moduleIndex, const CompilerLog &log);
+  void CollectFuncEntryInfo(std::map<uintptr_t, std::string> &addr2name,
+                            AnFileInfo &aotInfo, uint32_t fileIndex,
+                            uint32_t moduleIndex, const CompilerLog &log);
 
 #ifdef COMPILE_MAPLE
-    void CollectFuncEntryInfoByLiteCG(std::map<uintptr_t, std::string> &addr2name, AnFileInfo &aotInfo,
-                                      uint32_t fileIndex, uint32_t moduleIndex);
+  void CollectFuncEntryInfoByLiteCG(std::map<uintptr_t, std::string> &addr2name,
+                                    AnFileInfo &aotInfo, uint32_t fileIndex,
+                                    uint32_t moduleIndex);
 #endif
 
-    bool IsRelaSection(ElfSecName sec) const
-    {
-        return sec == ElfSecName::RELATEXT;
+  bool IsRelaSection(ElfSecName sec) const {
+    return sec == ElfSecName::RELATEXT;
+  }
+
+  void CollectModuleSectionDes(ModuleSectionDes &moduleDes) const;
+
+  void CollectAnModuleSectionDes(ModuleSectionDes &moduleDes,
+                                 uint64_t textOffset,
+                                 CGStackMapInfo &stackMapInfo) const;
+
+  void CollectStackMapDes(ModuleSectionDes &moduleDes) const;
+
+  void CollectAnStackMapDes(ModuleSectionDes &des, uint64_t textOffset,
+                            CGStackMapInfo &stackMapInfo) const;
+
+  uint32_t GetSectionSize(ElfSecName sec) const;
+
+  uintptr_t GetSectionAddr(ElfSecName sec) const;
+
+  std::tuple<uint64_t, uint32_t, uint64_t, uint32_t>
+  GetMergedRODataAddrAndSize(uint64_t textAddr) const {
+    uint64_t addrBeforeText = base::MAX_UINT64_VALUE;
+    uint32_t sizeBeforeText = 0;
+    uint64_t addrAfterText = base::MAX_UINT64_VALUE;
+    uint32_t sizeAfterText = 0;
+    for (uint8_t i = static_cast<uint8_t>(ElfSecName::RODATA);
+         i <= static_cast<uint8_t>(ElfSecName::RODATA_CST32); i++) {
+      UpdateRODataInfo(textAddr, addrBeforeText, sizeBeforeText, addrAfterText,
+                       sizeAfterText, static_cast<ElfSecName>(i));
     }
+    return std::make_tuple(addrBeforeText, sizeBeforeText, addrAfterText,
+                           sizeAfterText);
+  }
 
-    void CollectModuleSectionDes(ModuleSectionDes &moduleDes) const;
+  void RunAssembler(const CompilerLog &log, bool fastCompileMode,
+                    bool isJit = false);
 
-    void CollectAnModuleSectionDes(ModuleSectionDes &moduleDes, uint64_t textOffset,
-                                   CGStackMapInfo &stackMapInfo) const;
+  void DisassemblerFunc(std::map<uintptr_t, std::string> &addr2name,
+                        uint64_t textOffset, const CompilerLog &log,
+                        const MethodLogList &logList,
+                        std::ostringstream &codeStream);
 
-    void CollectStackMapDes(ModuleSectionDes &moduleDes) const;
+  void DestroyModule();
 
-    void CollectAnStackMapDes(ModuleSectionDes& des, uint64_t textOffset,
-                              CGStackMapInfo &stackMapInfo) const;
+  IRModule *GetModule() const { return irModule_; }
 
-    uint32_t GetSectionSize(ElfSecName sec) const;
-
-    uintptr_t GetSectionAddr(ElfSecName sec) const;
-
-    std::tuple<uint64_t, uint32_t, uint64_t, uint32_t> GetMergedRODataAddrAndSize(uint64_t textAddr) const
-    {
-        uint64_t addrBeforeText = base::MAX_UINT64_VALUE;
-        uint32_t sizeBeforeText = 0;
-        uint64_t addrAfterText = base::MAX_UINT64_VALUE;
-        uint32_t sizeAfterText = 0;
-        for (uint8_t i = static_cast<uint8_t>(ElfSecName::RODATA); i <= static_cast<uint8_t>(ElfSecName::RODATA_CST32);
-             i++) {
-            UpdateRODataInfo(textAddr, addrBeforeText, sizeBeforeText, addrAfterText, sizeAfterText,
-                static_cast<ElfSecName>(i));
-        }
-        return std::make_tuple(addrBeforeText, sizeBeforeText, addrAfterText, sizeAfterText);
-    }
-
-    void RunAssembler(const CompilerLog &log, bool fastCompileMode, bool isJit = false);
-
-    void DisassemblerFunc(std::map<uintptr_t, std::string> &addr2name, uint64_t textOffset, const CompilerLog &log,
-                          const MethodLogList &logList, std::ostringstream &codeStream);
-
-    void DestroyModule();
-
-    IRModule* GetModule() const
-    {
-        return irModule_;
-    }
-
-    bool IsLLVM() const
-    {
-        return irModule_->GetModuleKind() == MODULE_LLVM;
-    }
+  bool IsLLVM() const { return irModule_->GetModuleKind() == MODULE_LLVM; }
 
 private:
-    uintptr_t GetTextAddr() const
-    {
-        return assembler_->GetSectionAddr(ElfSecName::TEXT);
-    }
+  uintptr_t GetTextAddr() const {
+    return assembler_->GetSectionAddr(ElfSecName::TEXT);
+  }
 
-    uint32_t GetTextSize() const
-    {
-        return assembler_->GetSectionSize(ElfSecName::TEXT);
-    }
+  uint32_t GetTextSize() const {
+    return assembler_->GetSectionSize(ElfSecName::TEXT);
+  }
 
-    void UpdateRODataInfo(uint64_t textAddr, uint64_t &addrBeforeText, uint32_t &sizeBeforeText,
-                          uint64_t &addrAfterText, uint32_t &sizeAfterText, ElfSecName sec) const
-    {
-        uint64_t curSectionAddr = GetSectionAddr(sec);
-        if (curSectionAddr == 0) {
-            ASSERT(GetSectionSize(sec) == 0);
-            return;
-        }
-        ASSERT(curSectionAddr != textAddr);
-        if (curSectionAddr < textAddr) {
-            addrBeforeText = (curSectionAddr < addrBeforeText) ? curSectionAddr : addrBeforeText;
-            sizeBeforeText += GetSectionSize(sec);
-        } else {
-            addrAfterText = (curSectionAddr < addrAfterText) ? curSectionAddr : addrAfterText;
-            sizeAfterText += GetSectionSize(sec);
-        }
+  void UpdateRODataInfo(uint64_t textAddr, uint64_t &addrBeforeText,
+                        uint32_t &sizeBeforeText, uint64_t &addrAfterText,
+                        uint32_t &sizeAfterText, ElfSecName sec) const {
+    uint64_t curSectionAddr = GetSectionAddr(sec);
+    if (curSectionAddr == 0) {
+      ASSERT(GetSectionSize(sec) == 0);
+      return;
     }
+    ASSERT(curSectionAddr != textAddr);
+    if (curSectionAddr < textAddr) {
+      addrBeforeText =
+          (curSectionAddr < addrBeforeText) ? curSectionAddr : addrBeforeText;
+      sizeBeforeText += GetSectionSize(sec);
+    } else {
+      addrAfterText =
+          (curSectionAddr < addrAfterText) ? curSectionAddr : addrAfterText;
+      sizeAfterText += GetSectionSize(sec);
+    }
+  }
 
-    IRModule *irModule_ {nullptr};
-    Assembler *assembler_ {nullptr};
-    // record current module first function index in StubFileInfo/AnFileInfo
-    uint32_t startIndex_ {static_cast<uint32_t>(-1)};
-    uint32_t funcCount_ {0};
+  IRModule *irModule_{nullptr};
+  Assembler *assembler_{nullptr};
+  // record current module first function index in StubFileInfo/AnFileInfo
+  uint32_t startIndex_{static_cast<uint32_t>(-1)};
+  uint32_t funcCount_{0};
 };
 
 class FileGenerator {
 public:
-    FileGenerator(const CompilerLog *log, const MethodLogList *logList) : log_(log), logList_(logList) {};
-    virtual ~FileGenerator()
-    {
-        codeStream_.clear();
-        codeStream_.str("");
-    }
+  FileGenerator(const CompilerLog *log, const MethodLogList *logList)
+      : log_(log), logList_(logList){};
+  virtual ~FileGenerator() {
+    codeStream_.clear();
+    codeStream_.str("");
+  }
 
-    const CompilerLog GetLog() const
-    {
-        return *log_;
-    }
+  const CompilerLog GetLog() const { return *log_; }
 
-    void PrintMergedCodeComment()
-    {
-        LOG_COMPILER(INFO) << "\n" << codeStream_.str();
-    }
+  void PrintMergedCodeComment() {
+    LOG_COMPILER(INFO) << "\n" << codeStream_.str();
+  }
 
 protected:
-    std::vector<Module> modulePackage_ {};
-    const CompilerLog *log_ {nullptr};
-    const MethodLogList *logList_ {nullptr};
-    std::ostringstream codeStream_;
+  std::vector<Module> modulePackage_{};
+  const CompilerLog *log_{nullptr};
+  const MethodLogList *logList_{nullptr};
+  std::ostringstream codeStream_;
 
-    void RunLLVMAssembler()
-    {
-        for (auto m : modulePackage_) {
-            m.RunAssembler(*(log_), false);
-        }
+  void RunLLVMAssembler() {
+    for (auto m : modulePackage_) {
+      m.RunAssembler(*(log_), false);
     }
+  }
 
-    void DestroyModule()
-    {
-        for (auto m : modulePackage_) {
-            m.DestroyModule();
-        }
+  void DestroyModule() {
+    for (auto m : modulePackage_) {
+      m.DestroyModule();
     }
+  }
 
-    void CollectStackMapDes(ModuleSectionDes& des);
+  void CollectStackMapDes(ModuleSectionDes &des);
 };
 
 class AOTFileGenerator : public FileGenerator {
 public:
-    AOTFileGenerator(const CompilerLog *log, const MethodLogList *logList, CompilationEnv *env,
-                     const std::string &triple, bool useLiteCG = false)
-        : FileGenerator(log, logList), compilationEnv_(env), cfg_(triple), useLiteCG_(useLiteCG) {}
+  AOTFileGenerator(const CompilerLog *log, const MethodLogList *logList,
+                   CompilationEnv *env, const std::string &triple,
+                   bool useLiteCG = false)
+      : FileGenerator(log, logList), compilationEnv_(env), cfg_(triple),
+        useLiteCG_(useLiteCG) {}
 
-    ~AOTFileGenerator() override = default;
+  ~AOTFileGenerator() override = default;
 
-    Module* GetLatestModule();
+  Module *GetLatestModule();
 
-    uint32_t GetModuleVecSize() const;
+  uint32_t GetModuleVecSize() const;
 
-    Module* AddModule(const std::string &name, const std::string &triple, LOptions option, bool logDebug,
-        bool isJit = false);
+  Module *AddModule(const std::string &name, const std::string &triple,
+                    LOptions option, bool logDebug, bool isJit = false);
 
-    void CompileLatestModuleThenDestroy(bool isJit = false);
+  void CompileLatestModuleThenDestroy(bool isJit = false);
 
-    void DestroyCollectedStackMapInfo();
+  void DestroyCollectedStackMapInfo();
 
-    void GenerateMergedStackmapSection();
+  void GenerateMergedStackmapSection();
 
-    static bool CreateDirIfNotExist(const std::string& filename);
+  static bool CreateDirIfNotExist(const std::string &filename);
 
-    bool SetFileModeAsDefault(const std::string &filename);
+  bool SetFileModeAsDefault(const std::string &filename);
 
-    // save function for aot files containing normal func translated from JS/TS
-    bool SaveAOTFile(const std::string &filename, const std::string &appSignature);
+  // save function for aot files containing normal func translated from JS/TS
+  bool SaveAOTFile(const std::string &filename,
+                   const std::string &appSignature);
 
-    static void SaveEmptyAOTFile(const std::string& filename, const std::string& appSignature, bool isAnFile);
+  static void SaveEmptyAOTFile(const std::string &filename,
+                               const std::string &appSignature, bool isAnFile);
 
-    bool SaveSnapshotFile();
+  bool SaveSnapshotFile();
 
-    void SetCurrentCompileFileName(CString fileName)
-    {
-        curCompileFileName_ = fileName.c_str();
-    }
+  void SetCurrentCompileFileName(CString fileName) {
+    curCompileFileName_ = fileName.c_str();
+  }
 
-    void GetMemoryCodeInfos(MachineCodeDesc &machineCodeDesc);
-    void JitCreateLitecgModule();
-    bool IsAArch64() const;
+  void GetMemoryCodeInfos(MachineCodeDesc &machineCodeDesc);
+  void JitCreateLitecgModule();
+  bool IsAArch64() const;
 
 private:
-    // collect aot component info
-    void CollectCodeInfo(Module *module, uint32_t moduleIdx);
+  // collect aot component info
+  void CollectCodeInfo(Module *module, uint32_t moduleIdx);
 
-    uint64_t RollbackTextSize(Module *module);
+  uint64_t RollbackTextSize(Module *module);
 
-    AnFileInfo aotInfo_;
-    CGStackMapInfo *stackMapInfo_ = nullptr;
-    CompilationEnv *compilationEnv_ {nullptr};
-    CompilationConfig cfg_;
-    std::string curCompileFileName_;
-    // MethodID->EntryIndex
-    std::map<uint32_t, uint32_t> methodToEntryIndexMap_ {};
-    const bool useLiteCG_;
-    CodeInfo::CodeSpaceOnDemand jitCodeSpace_ {};
+  AnFileInfo aotInfo_;
+  CGStackMapInfo *stackMapInfo_ = nullptr;
+  CompilationEnv *compilationEnv_{nullptr};
+  CompilationConfig cfg_;
+  std::string curCompileFileName_;
+  // MethodID->EntryIndex
+  std::map<uint32_t, uint32_t> methodToEntryIndexMap_{};
+  const bool useLiteCG_;
+  CodeInfo::CodeSpaceOnDemand jitCodeSpace_{};
 };
 
-enum class StubFileKind {
-    BC,
-    COM,
-    BUILTIN,
-    BASELINE
-};
+enum class StubFileKind { BC, COM, BUILTIN, BASELINE };
 
 class StubFileGenerator : public FileGenerator {
 public:
-    StubFileGenerator(const CompilerLog *log, const MethodLogList *logList, const std::string &triple)
-        : FileGenerator(log, logList),
-          cfg_(triple)
-    {
+  StubFileGenerator(const CompilerLog *log, const MethodLogList *logList,
+                    const std::string &triple)
+      : FileGenerator(log, logList), cfg_(triple) {}
+  ~StubFileGenerator() override = default;
+
+  Module *AddModule(NativeAreaAllocator *allocator, const std::string &name,
+                    const std::string &triple, LOptions option, bool logDebug,
+                    StubFileKind k);
+
+  void DisassembleEachFunc(std::map<uintptr_t, std::string> &addr2name) {
+    for (auto m : modulePackage_) {
+      m.DisassemblerFunc(addr2name, 0, *(log_), *(logList_), codeStream_);
     }
-    ~StubFileGenerator() override = default;
+    PrintMergedCodeComment();
+  }
 
-    Module* AddModule(NativeAreaAllocator *allocator, const std::string &name, const std::string &triple,
-                      LOptions option, bool logDebug, StubFileKind k);
-
-    void DisassembleEachFunc(std::map<uintptr_t, std::string> &addr2name)
-    {
-        for (auto m : modulePackage_) {
-            m.DisassemblerFunc(addr2name, 0, *(log_), *(logList_), codeStream_);
-        }
-        PrintMergedCodeComment();
-    }
-
-    void DisassembleAsmStubs(std::map<uintptr_t, std::string> &addr2name);
-    // save function funcs for aot files containing stubs
-    void SaveStubFile(const std::string &filename);
+  void DisassembleAsmStubs(std::map<uintptr_t, std::string> &addr2name);
+  // save function funcs for aot files containing stubs
+  void SaveStubFile(const std::string &filename);
 
 private:
-    void RunAsmAssembler();
-    void CollectAsmStubCodeInfo(std::map<uintptr_t, std::string> &addr2name, uint32_t bridgeModuleIdx);
-    void CollectCodeInfo();
+  void RunAsmAssembler();
+  void CollectAsmStubCodeInfo(std::map<uintptr_t, std::string> &addr2name,
+                              uint32_t bridgeModuleIdx);
+  void CollectCodeInfo();
 
-    StubFileInfo stubInfo_;
-    AssemblerModule asmModule_;
-    CompilationConfig cfg_;
-    CodeInfo::CodeSpaceOnDemand jitCodeSpace_ {};
+  StubFileInfo stubInfo_;
+  AssemblerModule asmModule_;
+  CompilationConfig cfg_;
+  CodeInfo::CodeSpaceOnDemand jitCodeSpace_{};
 };
-}  // namespace panda::ecmascript::kungfu
+} // namespace panda::ecmascript::kungfu
 #endif // ECMASCRIPT_COMPILER_FILE_GENERATORS_H

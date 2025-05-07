@@ -23,63 +23,56 @@
 
 namespace panda::es2panda::ir {
 
-bool Literal::GetBoolean() const
-{
-    ASSERT(IsBooleanLiteral());
-    return AsBooleanLiteral()->Value();
+bool Literal::GetBoolean() const {
+  ASSERT(IsBooleanLiteral());
+  return AsBooleanLiteral()->Value();
 }
 
-uint32_t Literal::GetInt() const
-{
-    ASSERT(IsNumberLiteral() && AsNumberLiteral()->IsInteger());
-    return AsNumberLiteral()->Number<uint32_t>();
+uint32_t Literal::GetInt() const {
+  ASSERT(IsNumberLiteral() && AsNumberLiteral()->IsInteger());
+  return AsNumberLiteral()->Number<uint32_t>();
 }
 
-double Literal::GetDouble() const
-{
-    ASSERT(IsNumberLiteral());
-    return AsNumberLiteral()->Number<double>();
+double Literal::GetDouble() const {
+  ASSERT(IsNumberLiteral());
+  return AsNumberLiteral()->Number<double>();
 }
 
-const util::StringView &Literal::GetString() const
-{
-    if (IsStringLiteral()) {
-        return AsStringLiteral()->Str();
-    }
-    if (IsNumberLiteral()) {
-        return AsNumberLiteral()->Str();
-    }
-    ASSERT(IsTaggedLiteral());
+const util::StringView &Literal::GetString() const {
+  if (IsStringLiteral()) {
+    return AsStringLiteral()->Str();
+  }
+  if (IsNumberLiteral()) {
+    return AsNumberLiteral()->Str();
+  }
+  ASSERT(IsTaggedLiteral());
+  return AsTaggedLiteral()->Str();
+}
+
+const util::StringView &Literal::GetMethod() const {
+  ASSERT(IsTaggedLiteral());
+  return AsTaggedLiteral()->Method();
+}
+
+uint16_t Literal::GetMethodAffiliate() const {
+  ASSERT(IsTaggedLiteral());
+  return AsTaggedLiteral()->MethodAffiliate();
+}
+
+std::optional<util::StringView> Literal::GetName() const {
+  if (IsStringLiteral()) {
+    return AsStringLiteral()->Str();
+  }
+  if (IsNumberLiteral()) {
+    return AsNumberLiteral()->Str();
+  }
+  if (IsBigIntLiteral()) {
+    return AsBigIntLiteral()->Str();
+  }
+  if (IsTaggedLiteral()) {
     return AsTaggedLiteral()->Str();
+  }
+  return std::nullopt;
 }
 
-const util::StringView &Literal::GetMethod() const
-{
-    ASSERT(IsTaggedLiteral());
-    return AsTaggedLiteral()->Method();
-}
-
-uint16_t Literal::GetMethodAffiliate() const
-{
-    ASSERT(IsTaggedLiteral());
-    return AsTaggedLiteral()->MethodAffiliate();
-}
-
-std::optional<util::StringView> Literal::GetName() const
-{
-    if (IsStringLiteral()) {
-        return AsStringLiteral()->Str();
-    }
-    if (IsNumberLiteral()) {
-        return AsNumberLiteral()->Str();
-    }
-    if (IsBigIntLiteral()) {
-        return AsBigIntLiteral()->Str();
-    }
-    if (IsTaggedLiteral()) {
-        return AsTaggedLiteral()->Str();
-    }
-    return std::nullopt;
-}
-
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

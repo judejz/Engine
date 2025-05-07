@@ -16,8 +16,8 @@
 
 #include <dlfcn.h>
 
-#include "localebuilder.h"
 #include "locale_config.h"
+#include "localebuilder.h"
 #include "locid.h"
 #include "map"
 #include "new"
@@ -25,15 +25,13 @@
 #include "string"
 #include "utility"
 
-
 namespace OHOS {
 namespace Global {
 namespace I18n {
 const int RECV_CHAR_LEN = 128;
 using i18n::phonenumbers::PhoneNumberUtil;
 
-PhoneNumberFormat::PhoneNumberFormat(const std::string &countryTag,
-                                     const std::map<std::string, std::string> &options)
+PhoneNumberFormat::PhoneNumberFormat(const std::string& countryTag, const std::map<std::string, std::string>& options)
 {
     util = PhoneNumberUtil::GetInstance();
     if (LocaleConfig::IsValidRegion(countryTag)) {
@@ -49,13 +47,13 @@ PhoneNumberFormat::PhoneNumberFormat(const std::string &countryTag,
     }
 
     std::map<std::string, PhoneNumberUtil::PhoneNumberFormat> type2PhoneNumberFormat = {
-        {"E164", PhoneNumberUtil::PhoneNumberFormat::E164},
-        {"RFC3966", PhoneNumberUtil::PhoneNumberFormat::RFC3966},
-        {"INTERNATIONAL", PhoneNumberUtil::PhoneNumberFormat::INTERNATIONAL},
-        {"NATIONAL", PhoneNumberUtil::PhoneNumberFormat::NATIONAL}
+        { "E164", PhoneNumberUtil::PhoneNumberFormat::E164 },
+        { "RFC3966", PhoneNumberUtil::PhoneNumberFormat::RFC3966 },
+        { "INTERNATIONAL", PhoneNumberUtil::PhoneNumberFormat::INTERNATIONAL },
+        { "NATIONAL", PhoneNumberUtil::PhoneNumberFormat::NATIONAL }
     };
 
-    std::set<std::string> validType = {"E164", "RFC3966", "INTERNATIONAL", "NATIONAL"};
+    std::set<std::string> validType = { "E164", "RFC3966", "INTERNATIONAL", "NATIONAL" };
     if (validType.find(type) != validType.end()) {
         phoneNumberFormat = type2PhoneNumberFormat[type];
     } else {
@@ -72,8 +70,8 @@ PhoneNumberFormat::~PhoneNumberFormat()
     }
 }
 
-std::unique_ptr<PhoneNumberFormat> PhoneNumberFormat::CreateInstance(const std::string &countryTag,
-    const std::map<std::string, std::string> &options)
+std::unique_ptr<PhoneNumberFormat> PhoneNumberFormat::CreateInstance(
+    const std::string& countryTag, const std::map<std::string, std::string>& options)
 {
     std::unique_ptr<PhoneNumberFormat> phoneNumberFormat = std::make_unique<PhoneNumberFormat>(countryTag, options);
     if (phoneNumberFormat->GetPhoneNumberUtil() == nullptr) {
@@ -87,7 +85,7 @@ PhoneNumberUtil* PhoneNumberFormat::GetPhoneNumberUtil()
     return util;
 }
 
-bool PhoneNumberFormat::isValidPhoneNumber(const std::string &number) const
+bool PhoneNumberFormat::isValidPhoneNumber(const std::string& number) const
 {
     i18n::phonenumbers::PhoneNumber phoneNumber;
     PhoneNumberUtil::ErrorType type = util->Parse(number, country, &phoneNumber);
@@ -97,7 +95,7 @@ bool PhoneNumberFormat::isValidPhoneNumber(const std::string &number) const
     return util->IsValidNumber(phoneNumber);
 }
 
-std::string PhoneNumberFormat::format(const std::string &number) const
+std::string PhoneNumberFormat::format(const std::string& number) const
 {
     i18n::phonenumbers::PhoneNumber phoneNumber;
     PhoneNumberUtil::ErrorType type = util->Parse(number, country, &phoneNumber);

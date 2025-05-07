@@ -215,4 +215,4 @@ HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, ClearBufferQueueTest, TestSiz
     ASSERT_FALSE(surfaceDrawable_->surfaceHandlerUiFirst_->GetConsumer());
     ASSERT_FALSE(surfaceDrawable_->surface_);
 }
-}
+} // namespace OHOS::Rosen

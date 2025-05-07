@@ -26,8 +26,7 @@ class RSB_EXPORT RSRenderCurveAnimation : public RSRenderPropertyAnimation {
 public:
     RSRenderCurveAnimation(AnimationId id, const PropertyId& propertyId,
         const std::shared_ptr<RSRenderPropertyBase>& originValue,
-        const std::shared_ptr<RSRenderPropertyBase>& startValue,
-        const std::shared_ptr<RSRenderPropertyBase>& endValue);
+        const std::shared_ptr<RSRenderPropertyBase>& startValue, const std::shared_ptr<RSRenderPropertyBase>& endValue);
 
     virtual ~RSRenderCurveAnimation() = default;
 

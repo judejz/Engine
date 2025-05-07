@@ -246,6 +246,7 @@ public:
     {
         return isSendFunctionKey_;
     }
+
 private:
     bool isInsertText_ = false;
     bool isDeleteForward_ = false;

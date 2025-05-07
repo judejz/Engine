@@ -23,7 +23,7 @@
 #include "userfile_manager_types.h"
 
 namespace OHOS::Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 
 const std::string COVER_URI = "cover_uri";
 const std::string COUNT = "count";
@@ -48,7 +48,7 @@ const std::string IS_LOCAL = "is_local";
 
 const std::string SMARTALBUM_DB_ID = "album_id";
 
-const std::string FORM_MAP_TABLE  = "FormMap";
+const std::string FORM_MAP_TABLE = "FormMap";
 const std::string FORMMAP_FORM_ID = "form_id";
 const std::string FORMMAP_URI = "uri";
 
@@ -114,7 +114,7 @@ public:
     static const std::string DEFAULT_HIDDEN_ALBUM_URI EXPORT;
     static const std::string ANALYSIS_ALBUM_URI_PREFIX EXPORT;
 
-    EXPORT static bool IsPhotoAlbumColumn(const std::string &columnName);
+    EXPORT static bool IsPhotoAlbumColumn(const std::string& columnName);
 };
 } // namespace OHOS::Media
 #endif // INTERFACES_INNERKITS_NATIVE_INCLUDE_PHOTO_ALBUM_COLUMN_H

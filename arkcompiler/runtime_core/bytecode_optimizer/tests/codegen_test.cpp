@@ -98,7 +98,7 @@ HWTEST_F(CodegenTest, codegen_test_003, TestSize.Level1)
     const char *test_method_name = "func1";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -135,7 +135,7 @@ HWTEST_F(CodegenTest, codegen_test_004, TestSize.Level1)
     const char *test_method_name = "func2";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -172,7 +172,7 @@ HWTEST_F(CodegenTest, codegen_test_005, TestSize.Level1)
     const char *test_method_name = "func5";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -235,7 +235,7 @@ HWTEST_F(CodegenTest, codegen_test_006, TestSize.Level1)
     const char *test_method_name = "func1";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -271,7 +271,7 @@ HWTEST_F(CodegenTest, codegen_test_007, TestSize.Level1)
     const char *test_method_name = "func6";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -295,8 +295,8 @@ HWTEST_F(CodegenTest, codegen_test_007, TestSize.Level1)
                 auto inst = inst1->CastToLoadString();
                 inst->SetTypeId(2);
 
-                unsigned index = 5; // 5: It's a random number
-                unsigned size = 6; // 6: It's a random number
+                unsigned index = 5;  // 5: It's a random number
+                unsigned size = 6;   // 6: It's a random number
                 User user(true, index, size);
                 inst->AddUser(&user);
 
@@ -328,8 +328,8 @@ HWTEST_F(CodegenTest, codegen_test_008, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "codegenTryCatch.abc";
     const char *test_method_name = "func1";
     bool status = false;
-        
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -408,7 +408,6 @@ HWTEST_F(CodegenTest, codegen_test_011, TestSize.Level1)
     EXPECT_TRUE(interface.IsMapsSet());
 }
 
-
 /**
  * @tc.name: codegen_test_012
  * @tc.desc: Verify the GetMethodArgumentsCount function.
@@ -452,7 +451,7 @@ HWTEST_F(CodegenTest, codegen_test_013, TestSize.Level1)
 
     int f = 178;  // foo method_id
     RuntimeInterface::MethodPtr method;
-    method=(void*)(long)f;
+    method = (void *)(long)f;
 
     EXPECT_EQ(runtime_adapter.GetMethodFullName(method, false), "L_GLOBAL;::foo");
 }
@@ -469,7 +468,7 @@ HWTEST_F(CodegenTest, codegen_test_014, TestSize.Level1)
     const char *test_method_name = "func1";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -526,32 +525,31 @@ HWTEST_F(CodegenTest, codegen_test_015, TestSize.Level1)
     auto ir_interface = panda::bytecodeopt::BytecodeOptIrInterface(&maps, &prog);
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFunc(prog, "func_main_0:(any,any,any)", maps, ir_interface, [&function,
-        &ir_interface, &prog, &status](Graph* graph) {
+    graph_test_.TestBuildGraphFromFunc(prog, "func_main_0:(any,any,any)", maps, ir_interface,
+                                       [&function, &ir_interface, &prog, &status](Graph *graph) {
+                                           EXPECT_NE(graph, nullptr);
 
-        EXPECT_NE(graph, nullptr);
+                                           for (auto bb : graph->GetBlocksRPO()) {
+                                               EXPECT_NE(bb, nullptr);
+                                               if (bb->IsTryBegin()) {
+                                                   status = true;
+                                                   graph->AppendTryBeginBlock(bb);
+                                               }
+                                           }
+                                           EXPECT_TRUE(graph->RunPass<compiler::Cleanup>());
+                                           EXPECT_FALSE(graph->RunPass<compiler::Cleanup>());
+                                           EXPECT_FALSE(graph->RunPass<panda::compiler::ValNum>());
+                                           EXPECT_TRUE(graph->RunPass<panda::compiler::Lowering>());
+                                           EXPECT_TRUE(graph->RunPass<panda::compiler::MoveConstants>());
+                                           EXPECT_FALSE(graph->RunPass<compiler::Cleanup>());
+                                           EXPECT_TRUE(graph->RunPass<RegAccAlloc>());
+                                           EXPECT_FALSE(graph->RunPass<compiler::Cleanup>());
+                                           EXPECT_TRUE(RegAlloc(graph));
+                                           EXPECT_FALSE(graph->RunPass<compiler::Cleanup>());
+                                           EXPECT_TRUE(graph->RunPass<RegEncoder>());
 
-        for (auto bb : graph->GetBlocksRPO()) {
-            EXPECT_NE(bb, nullptr);
-            if (bb->IsTryBegin()) {
-                status = true;
-                graph->AppendTryBeginBlock(bb);
-            }
-        }
-        EXPECT_TRUE(graph->RunPass<compiler::Cleanup>());
-        EXPECT_FALSE(graph->RunPass<compiler::Cleanup>());
-        EXPECT_FALSE(graph->RunPass<panda::compiler::ValNum>());
-        EXPECT_TRUE(graph->RunPass<panda::compiler::Lowering>());
-        EXPECT_TRUE(graph->RunPass<panda::compiler::MoveConstants>());
-        EXPECT_FALSE(graph->RunPass<compiler::Cleanup>());
-        EXPECT_TRUE(graph->RunPass<RegAccAlloc>());
-        EXPECT_FALSE(graph->RunPass<compiler::Cleanup>());
-        EXPECT_TRUE(RegAlloc(graph));
-        EXPECT_FALSE(graph->RunPass<compiler::Cleanup>());
-        EXPECT_TRUE(graph->RunPass<RegEncoder>());
-
-        EXPECT_TRUE(graph->RunPass<BytecodeGen>(&function, &ir_interface, &prog));
-    });
+                                           EXPECT_TRUE(graph->RunPass<BytecodeGen>(&function, &ir_interface, &prog));
+                                       });
     EXPECT_TRUE(status);
 }
 }  // namespace panda::bytecodeopt

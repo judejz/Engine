@@ -13,17 +13,17 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
-#include "dns_quality_event_handler.h"
 #include "dns_quality_diag.h"
+#include "dns_quality_event_handler.h"
 
 namespace OHOS::nmd {
 namespace {
 using namespace testing::ext;
 const char *DNS_DIAG_WORK_THREAD = "DNS_DIAG_WORK_THREAD";
-}  // namespace
+} // namespace
 
 class DnsQualityEventHandlerMock : public DnsQualityEventHandler {
 public:
@@ -60,4 +60,4 @@ HWTEST_F(DnsQualityEventHandlerTest, ProcessEvent_ShouldCallHandleEvent_WhenEven
         pMockHandler->ProcessEvent(event);
     }
 }
-}  // namespace OHOS::nmd
+} // namespace OHOS::nmd

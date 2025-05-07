@@ -23,8 +23,8 @@ namespace MediaAVCodec {
 namespace Sample {
 void ThreadSleep(bool isValid, int32_t interval);
 int32_t ToGraphicPixelFormat(int32_t avPixelFormat, int32_t profile);
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 
 #endif // AVCODEC_SAMPLE_SAMPLE_UTILS_H

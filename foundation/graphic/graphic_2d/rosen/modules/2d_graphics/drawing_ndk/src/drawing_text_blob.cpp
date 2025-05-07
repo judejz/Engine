@@ -57,7 +57,7 @@ static const Rect* CastToRect(const OH_Drawing_Rect* cRect)
 
 static const Point CastToPoint(const OH_Drawing_Point2D& cPoint)
 {
-    return {cPoint.x, cPoint.y};
+    return { cPoint.x, cPoint.y };
 }
 
 OH_Drawing_TextBlobBuilder* OH_Drawing_TextBlobBuilderCreate()
@@ -65,8 +65,8 @@ OH_Drawing_TextBlobBuilder* OH_Drawing_TextBlobBuilderCreate()
     return (OH_Drawing_TextBlobBuilder*)new TextBlobBuilder;
 }
 
-OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromText(const void* text, size_t byteLength,
-    const OH_Drawing_Font* cFont, OH_Drawing_TextEncoding cTextEncoding)
+OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromText(
+    const void* text, size_t byteLength, const OH_Drawing_Font* cFont, OH_Drawing_TextEncoding cTextEncoding)
 {
     if (text == nullptr || cFont == nullptr) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
@@ -77,13 +77,13 @@ OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromText(const void* text, size_t 
         return nullptr;
     }
     const Font& font = CastToFont(*cFont);
-    std::shared_ptr<TextBlob> textBlob = TextBlob::MakeFromText(text,
-        byteLength, font, static_cast<TextEncoding>(cTextEncoding));
+    std::shared_ptr<TextBlob> textBlob =
+        TextBlob::MakeFromText(text, byteLength, font, static_cast<TextEncoding>(cTextEncoding));
     if (textBlob == nullptr) {
         return nullptr;
     }
     std::lock_guard<std::mutex> lock(g_textBlobLockMutex);
-    g_textBlobMap.insert({textBlob.get(), textBlob});
+    g_textBlobMap.insert({ textBlob.get(), textBlob });
     return (OH_Drawing_TextBlob*)textBlob.get();
 }
 
@@ -110,20 +110,20 @@ OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromPosText(const void* text, size
     for (int i = 0; i < count; ++i) {
         pts[i] = CastToPoint(cPoints[i]);
     }
-    std::shared_ptr<TextBlob> textBlob = TextBlob::MakeFromPosText(text, byteLength,
-        pts, font, static_cast<TextEncoding>(cTextEncoding));
+    std::shared_ptr<TextBlob> textBlob =
+        TextBlob::MakeFromPosText(text, byteLength, pts, font, static_cast<TextEncoding>(cTextEncoding));
     if (textBlob == nullptr) {
-        delete [] pts;
+        delete[] pts;
         return nullptr;
     }
     std::lock_guard<std::mutex> lock(g_textBlobLockMutex);
-    g_textBlobMap.insert({textBlob.get(), textBlob});
-    delete [] pts;
+    g_textBlobMap.insert({ textBlob.get(), textBlob });
+    delete[] pts;
     return (OH_Drawing_TextBlob*)textBlob.get();
 }
 
-OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromString(const char* str,
-    const OH_Drawing_Font* cFont, OH_Drawing_TextEncoding cTextEncoding)
+OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromString(
+    const char* str, const OH_Drawing_Font* cFont, OH_Drawing_TextEncoding cTextEncoding)
 {
     if (str == nullptr || cFont == nullptr) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
@@ -134,13 +134,12 @@ OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromString(const char* str,
         return nullptr;
     }
     const Font& font = CastToFont(*cFont);
-    std::shared_ptr<TextBlob> textBlob = TextBlob::MakeFromString(str,
-        font, static_cast<TextEncoding>(cTextEncoding));
+    std::shared_ptr<TextBlob> textBlob = TextBlob::MakeFromString(str, font, static_cast<TextEncoding>(cTextEncoding));
     if (textBlob == nullptr) {
         return nullptr;
     }
     std::lock_guard<std::mutex> lock(g_textBlobLockMutex);
-    g_textBlobMap.insert({textBlob.get(), textBlob});
+    g_textBlobMap.insert({ textBlob.get(), textBlob });
     return (OH_Drawing_TextBlob*)textBlob.get();
 }
 
@@ -201,7 +200,7 @@ OH_Drawing_TextBlob* OH_Drawing_TextBlobBuilderMake(OH_Drawing_TextBlobBuilder* 
         return nullptr;
     }
     std::lock_guard<std::mutex> lock(g_textBlobLockMutex);
-    g_textBlobMap.insert({textBlob.get(), textBlob});
+    g_textBlobMap.insert({ textBlob.get(), textBlob });
     return (OH_Drawing_TextBlob*)textBlob.get();
 }
 

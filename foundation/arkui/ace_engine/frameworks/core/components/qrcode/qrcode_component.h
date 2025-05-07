@@ -18,8 +18,8 @@
 
 #include "base/geometry/dimension.h"
 #include "core/components/common/layout/constants.h"
-#include "core/pipeline/base/sole_child_component.h"
 #include "core/components/declaration/qrcode/qrcode_declaration.h"
+#include "core/pipeline/base/sole_child_component.h"
 
 namespace OHOS::Ace {
 

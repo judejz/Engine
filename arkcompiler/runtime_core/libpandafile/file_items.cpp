@@ -204,7 +204,7 @@ StringItem::StringItem(std::string str, ItemContainer *container) : IndexedItem(
 }
 
 StringItem::StringItem(File::StringData data, ItemContainer *container)
-    : IndexedItem(container),  str_(reinterpret_cast<const char *>(data.data)), utf16_length_(data.utf16_length)
+    : IndexedItem(container), str_(reinterpret_cast<const char *>(data.data)), utf16_length_(data.utf16_length)
 {
 }
 
@@ -552,7 +552,7 @@ bool ProtoItem::Write(Writer *writer)
 }
 
 BaseMethodItem::BaseMethodItem(BaseClassItem *cls, StringItem *name, ProtoItem *proto, uint32_t access_flags,
-    ItemContainer *container)
+                               ItemContainer *container)
     : IndexedItem(container), class_(cls), name_(name), proto_(proto), access_flags_(access_flags)
 {
     AddIndexDependency(cls);

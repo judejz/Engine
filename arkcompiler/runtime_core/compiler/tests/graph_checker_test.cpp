@@ -55,7 +55,7 @@ HWTEST_F(GraphCheckerTest, graph_checker_test_001, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func6";
     bool status = false;
-    graphTest_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graphTest_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -69,4 +69,4 @@ HWTEST_F(GraphCheckerTest, graph_checker_test_001, TestSize.Level1)
     });
     EXPECT_TRUE(status);
 }
-}
+}  // namespace panda::compiler

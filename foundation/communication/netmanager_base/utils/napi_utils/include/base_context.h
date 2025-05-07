@@ -23,8 +23,8 @@
 
 #include "errorcode_convertor.h"
 #include "event_manager.h"
-#include "node_api_types.h"
 #include "nocopyable.h"
+#include "node_api_types.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

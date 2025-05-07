@@ -28,4 +28,4 @@ void Unimplemented(const std::string &func_name);
 
 }  // namespace panda::abc2program
 
-#endif // ABC2PROGRAM_ABC2PROGRAM_LOG_H
+#endif  // ABC2PROGRAM_ABC2PROGRAM_LOG_H

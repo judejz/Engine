@@ -16,11 +16,11 @@
 #ifndef MAPLEBE_INCLUDE_CG_CFI_H
 #define MAPLEBE_INCLUDE_CG_CFI_H
 
+#include "common_utils.h"
 #include "insn.h"
 #include "mempool_allocator.h"
 #include "mir_symbol.h"
 #include "operand.h"
-#include "common_utils.h"
 
 /*
  * Reference:
@@ -54,276 +54,231 @@ enum CfiOpcode : uint8 {
 #include "cfi.def"
 #undef CFI_DEFINE
 #undef ARM_DIRECTIVES_DEFINE
-    kOpCfiLast
+  kOpCfiLast
 };
 
 class CfiInsn : public maplebe::Insn {
 public:
-    CfiInsn(MemPool &memPool, maplebe::MOperator op) : Insn(memPool, op) {}
+  CfiInsn(MemPool &memPool, maplebe::MOperator op) : Insn(memPool, op) {}
 
-    CfiInsn(const CfiInsn &other) : maplebe::Insn(other) {}
+  CfiInsn(const CfiInsn &other) : maplebe::Insn(other) {}
 
-    CfiInsn(MemPool &memPool, maplebe::MOperator op, maplebe::Operand &opnd0) : Insn(memPool, op, opnd0) {}
+  CfiInsn(MemPool &memPool, maplebe::MOperator op, maplebe::Operand &opnd0)
+      : Insn(memPool, op, opnd0) {}
 
-    CfiInsn(MemPool &memPool, maplebe::MOperator op, maplebe::Operand &opnd0, maplebe::Operand &opnd1)
-        : Insn(memPool, op, opnd0, opnd1)
-    {
-    }
+  CfiInsn(MemPool &memPool, maplebe::MOperator op, maplebe::Operand &opnd0,
+          maplebe::Operand &opnd1)
+      : Insn(memPool, op, opnd0, opnd1) {}
 
-    CfiInsn(MemPool &memPool, maplebe::MOperator op, maplebe::Operand &opnd0, maplebe::Operand &opnd1,
-            maplebe::Operand &opnd2)
-        : Insn(memPool, op, opnd0, opnd1, opnd2)
-    {
-    }
+  CfiInsn(MemPool &memPool, maplebe::MOperator op, maplebe::Operand &opnd0,
+          maplebe::Operand &opnd1, maplebe::Operand &opnd2)
+      : Insn(memPool, op, opnd0, opnd1, opnd2) {}
 
-    ~CfiInsn() = default;
+  ~CfiInsn() = default;
 
-    CfiInsn *CloneTree(MapleAllocator &allocator) const override
-    {
-        auto *insn = allocator.GetMemPool()->New<CfiInsn>(*this);
-        insn->DeepClone(*this, allocator);
-        return insn;
-    }
+  CfiInsn *CloneTree(MapleAllocator &allocator) const override {
+    auto *insn = allocator.GetMemPool()->New<CfiInsn>(*this);
+    insn->DeepClone(*this, allocator);
+    return insn;
+  }
 
-    bool IsMachineInstruction() const override
-    {
-        return false;
-    }
+  bool IsMachineInstruction() const override { return false; }
 
-    void Dump() const override;
+  void Dump() const override;
 
-    bool CheckMD() const override;
+  bool CheckMD() const override;
 
-    bool IsCfiInsn() const override
-    {
-        return true;
-    }
+  bool IsCfiInsn() const override { return true; }
 
-    bool IsTargetInsn() const override
-    {
-        return false;
-    }
+  bool IsTargetInsn() const override { return false; }
 
-    bool IsRegDefined(maplebe::regno_t regNO) const override
-    {
-        CHECK_FATAL(false, "cfi do not def regs");
-        return false;
-    }
+  bool IsRegDefined(maplebe::regno_t regNO) const override {
+    CHECK_FATAL(false, "cfi do not def regs");
+    return false;
+  }
 
-    std::set<uint32> GetDefRegs() const override
-    {
-        CHECK_FATAL(false, "cfi do not def regs");
-        return std::set<uint32>();
-    }
+  std::set<uint32> GetDefRegs() const override {
+    CHECK_FATAL(false, "cfi do not def regs");
+    return std::set<uint32>();
+  }
 
-    uint32 GetBothDefUseOpnd() const override
-    {
-        return maplebe::kInsnMaxOpnd;
-    }
+  uint32 GetBothDefUseOpnd() const override { return maplebe::kInsnMaxOpnd; }
 
 private:
-    CfiInsn &operator=(const CfiInsn &);
+  CfiInsn &operator=(const CfiInsn &);
 };
 
 class RegOperand : public maplebe::OperandVisitable<RegOperand> {
 public:
-    RegOperand(uint32 no, uint32 size) : OperandVisitable(kOpdRegister, size), regNO(no) {}
+  RegOperand(uint32 no, uint32 size)
+      : OperandVisitable(kOpdRegister, size), regNO(no) {}
 
-    ~RegOperand() = default;
-    using OperandVisitable<RegOperand>::OperandVisitable;
+  ~RegOperand() = default;
+  using OperandVisitable<RegOperand>::OperandVisitable;
 
-    uint32 GetRegisterNO() const
-    {
-        return regNO;
-    }
+  uint32 GetRegisterNO() const { return regNO; }
 
-    RegOperand *CloneTree(MapleAllocator &allocator) const override
-    {
-        return allocator.GetMemPool()->New<RegOperand>(*this);
-    }
+  RegOperand *CloneTree(MapleAllocator &allocator) const override {
+    return allocator.GetMemPool()->New<RegOperand>(*this);
+  }
 
-    Operand *Clone(MemPool &memPool) const override
-    {
-        Operand *opnd = memPool.Clone<RegOperand>(*this);
-        return opnd;
-    }
+  Operand *Clone(MemPool &memPool) const override {
+    Operand *opnd = memPool.Clone<RegOperand>(*this);
+    return opnd;
+  }
 
-    void Dump() const override;
+  void Dump() const override;
 
-    bool Less(const Operand &right) const override
-    {
-        (void)right;
-        return false;
-    }
+  bool Less(const Operand &right) const override {
+    (void)right;
+    return false;
+  }
 
 private:
-    uint32 regNO;
+  uint32 regNO;
 };
 
 class ImmOperand : public maplebe::OperandVisitable<ImmOperand> {
 public:
-    ImmOperand(int64 val, uint32 size) : OperandVisitable(kOpdImmediate, size), val(val) {}
+  ImmOperand(int64 val, uint32 size)
+      : OperandVisitable(kOpdImmediate, size), val(val) {}
 
-    ~ImmOperand() = default;
-    using OperandVisitable<ImmOperand>::OperandVisitable;
+  ~ImmOperand() = default;
+  using OperandVisitable<ImmOperand>::OperandVisitable;
 
-    ImmOperand *CloneTree(MapleAllocator &allocator) const override
-    {
-        // const MIRSymbol is not changed in cg, so we can do shallow copy
-        return allocator.GetMemPool()->New<ImmOperand>(*this);
-    }
+  ImmOperand *CloneTree(MapleAllocator &allocator) const override {
+    // const MIRSymbol is not changed in cg, so we can do shallow copy
+    return allocator.GetMemPool()->New<ImmOperand>(*this);
+  }
 
-    Operand *Clone(MemPool &memPool) const override
-    {
-        Operand *opnd = memPool.Clone<ImmOperand>(*this);
-        return opnd;
-    }
-    int64 GetValue() const
-    {
-        return val;
-    }
+  Operand *Clone(MemPool &memPool) const override {
+    Operand *opnd = memPool.Clone<ImmOperand>(*this);
+    return opnd;
+  }
+  int64 GetValue() const { return val; }
 
-    void Dump() const override;
+  void Dump() const override;
 
-    bool Less(const Operand &right) const override
-    {
-        (void)right;
-        return false;
-    }
+  bool Less(const Operand &right) const override {
+    (void)right;
+    return false;
+  }
 
 private:
-    int64 val;
+  int64 val;
 };
 
 class SymbolOperand : public maplebe::OperandVisitable<SymbolOperand> {
 public:
-    SymbolOperand(maple::MIRSymbol &mirSymbol, uint8 size) : OperandVisitable(kOpdStImmediate, size), symbol(&mirSymbol)
-    {
-    }
-    ~SymbolOperand() = default;
-    using OperandVisitable<SymbolOperand>::OperandVisitable;
+  SymbolOperand(maple::MIRSymbol &mirSymbol, uint8 size)
+      : OperandVisitable(kOpdStImmediate, size), symbol(&mirSymbol) {}
+  ~SymbolOperand() = default;
+  using OperandVisitable<SymbolOperand>::OperandVisitable;
 
-    SymbolOperand *CloneTree(MapleAllocator &allocator) const override
-    {
-        // const MIRSymbol is not changed in cg, so we can do shallow copy
-        return allocator.GetMemPool()->New<SymbolOperand>(*this);
-    }
+  SymbolOperand *CloneTree(MapleAllocator &allocator) const override {
+    // const MIRSymbol is not changed in cg, so we can do shallow copy
+    return allocator.GetMemPool()->New<SymbolOperand>(*this);
+  }
 
-    Operand *Clone(MemPool &memPool) const override
-    {
-        Operand *opnd = memPool.Clone<SymbolOperand>(*this);
-        return opnd;
-    }
+  Operand *Clone(MemPool &memPool) const override {
+    Operand *opnd = memPool.Clone<SymbolOperand>(*this);
+    return opnd;
+  }
 
-    bool Less(const Operand &right) const override
-    {
-        (void)right;
-        return false;
-    }
+  bool Less(const Operand &right) const override {
+    (void)right;
+    return false;
+  }
 
-    void Dump() const override
-    {
-        LogInfo::MapleLogger() << "symbol is  : " << symbol->GetName();
-    }
+  void Dump() const override {
+    LogInfo::MapleLogger() << "symbol is  : " << symbol->GetName();
+  }
 
 private:
-    maple::MIRSymbol *symbol;
+  maple::MIRSymbol *symbol;
 };
 
 class StrOperand : public maplebe::OperandVisitable<StrOperand> {
 public:
-    StrOperand(const std::string &str, MemPool &memPool) : OperandVisitable(kOpdString, 0), str(str, &memPool) {}
+  StrOperand(const std::string &str, MemPool &memPool)
+      : OperandVisitable(kOpdString, 0), str(str, &memPool) {}
 
-    ~StrOperand() = default;
-    using OperandVisitable<StrOperand>::OperandVisitable;
+  ~StrOperand() = default;
+  using OperandVisitable<StrOperand>::OperandVisitable;
 
-    StrOperand *CloneTree(MapleAllocator &allocator) const override
-    {
-        return allocator.GetMemPool()->New<StrOperand>(*this);
-    }
+  StrOperand *CloneTree(MapleAllocator &allocator) const override {
+    return allocator.GetMemPool()->New<StrOperand>(*this);
+  }
 
-    Operand *Clone(MemPool &memPool) const override
-    {
-        Operand *opnd = memPool.Clone<StrOperand>(*this);
-        return opnd;
-    }
+  Operand *Clone(MemPool &memPool) const override {
+    Operand *opnd = memPool.Clone<StrOperand>(*this);
+    return opnd;
+  }
 
-    bool Less(const Operand &right) const override
-    {
-        (void)right;
-        return false;
-    }
+  bool Less(const Operand &right) const override {
+    (void)right;
+    return false;
+  }
 
-    const MapleString &GetStr() const
-    {
-        return str;
-    }
+  const MapleString &GetStr() const { return str; }
 
-    void Dump() const override;
+  void Dump() const override;
 
 private:
-    const MapleString str;
+  const MapleString str;
 };
 
 class LabelOperand : public maplebe::OperandVisitable<LabelOperand> {
 public:
-    LabelOperand(const std::string &parent, LabelIdx labIdx, MemPool &memPool)
-        : OperandVisitable(kOpdBBAddress, 0), parentFunc(parent, &memPool), labelIndex(labIdx)
-    {
-    }
+  LabelOperand(const std::string &parent, LabelIdx labIdx, MemPool &memPool)
+      : OperandVisitable(kOpdBBAddress, 0), parentFunc(parent, &memPool),
+        labelIndex(labIdx) {}
 
-    ~LabelOperand() = default;
-    using OperandVisitable<LabelOperand>::OperandVisitable;
+  ~LabelOperand() = default;
+  using OperandVisitable<LabelOperand>::OperandVisitable;
 
-    LabelOperand *CloneTree(MapleAllocator &allocator) const override
-    {
-        return allocator.GetMemPool()->New<LabelOperand>(*this);
-    }
+  LabelOperand *CloneTree(MapleAllocator &allocator) const override {
+    return allocator.GetMemPool()->New<LabelOperand>(*this);
+  }
 
-    Operand *Clone(MemPool &memPool) const override
-    {
-        Operand *opnd = memPool.Clone<LabelOperand>(*this);
-        return opnd;
-    }
+  Operand *Clone(MemPool &memPool) const override {
+    Operand *opnd = memPool.Clone<LabelOperand>(*this);
+    return opnd;
+  }
 
-    bool Less(const Operand &right) const override
-    {
-        (void)right;
-        return false;
-    }
+  bool Less(const Operand &right) const override {
+    (void)right;
+    return false;
+  }
 
-    void Dump() const override;
+  void Dump() const override;
 
-    const MapleString &GetParentFunc() const
-    {
-        return parentFunc;
-    }
-    LabelIdx GetIabelIdx() const
-    {
-        return labelIndex;
-    };
+  const MapleString &GetParentFunc() const { return parentFunc; }
+  LabelIdx GetIabelIdx() const { return labelIndex; };
 
 private:
-    const MapleString parentFunc;
-    LabelIdx labelIndex;
+  const MapleString parentFunc;
+  LabelIdx labelIndex;
 };
 
 class CFIOpndEmitVisitor
     : public maplebe::OperandVisitorBase,
-      public maplebe::OperandVisitors<RegOperand, ImmOperand, SymbolOperand, StrOperand, LabelOperand> {
+      public maplebe::OperandVisitors<RegOperand, ImmOperand, SymbolOperand,
+                                      StrOperand, LabelOperand> {
 public:
-    explicit CFIOpndEmitVisitor(maplebe::Emitter &asmEmitter) : emitter(asmEmitter) {}
-    virtual ~CFIOpndEmitVisitor() = default;
+  explicit CFIOpndEmitVisitor(maplebe::Emitter &asmEmitter)
+      : emitter(asmEmitter) {}
+  virtual ~CFIOpndEmitVisitor() = default;
 
 protected:
-    maplebe::Emitter &emitter;
+  maplebe::Emitter &emitter;
 
 private:
-    void Visit(RegOperand *v) final;
-    void Visit(ImmOperand *v) final;
-    void Visit(SymbolOperand *v) final;
-    void Visit(StrOperand *v) final;
-    void Visit(LabelOperand *v) final;
+  void Visit(RegOperand *v) final;
+  void Visit(ImmOperand *v) final;
+  void Visit(SymbolOperand *v) final;
+  void Visit(StrOperand *v) final;
+  void Visit(LabelOperand *v) final;
 };
 } /* namespace cfi */
 

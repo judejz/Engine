@@ -19,8 +19,8 @@
 #endif
 #include "directory_ex.h"
 #include "image_log.h"
-#include "string"
 #include "plugin_errors.h"
+#include "string"
 #include "type_traits"
 
 #undef LOG_DOMAIN
@@ -37,58 +37,48 @@ const string PlatformAdp::DIR_SEPARATOR = "/";
 const string PlatformAdp::LIBRARY_FILE_SUFFIX = "so";
 
 #ifdef _WIN32
-HMODULE PlatformAdp::AdpLoadLibrary(const string &packageName)
-{
-    return LoadLibrary(packageName.c_str());
+HMODULE PlatformAdp::AdpLoadLibrary(const string &packageName) {
+  return LoadLibrary(packageName.c_str());
 }
 
-void PlatformAdp::AdpFreeLibrary(HMODULE handle)
-{
-    FreeLibrary(handle);
-}
+void PlatformAdp::AdpFreeLibrary(HMODULE handle) { FreeLibrary(handle); }
 
-FARPROC PlatformAdp::AdpGetSymAddress(HMODULE handle, const string &symbol)
-{
-    return GetProcAddress(handle, symbol.c_str());
+FARPROC PlatformAdp::AdpGetSymAddress(HMODULE handle, const string &symbol) {
+  return GetProcAddress(handle, symbol.c_str());
 }
 #else
-void *PlatformAdp::LoadLibrary(const std::string &packageName)
-{
-    return dlopen(packageName.c_str(), RTLD_LAZY);
+void *PlatformAdp::LoadLibrary(const std::string &packageName) {
+  return dlopen(packageName.c_str(), RTLD_LAZY);
 }
 
-void PlatformAdp::FreeLibrary(void *handle)
-{
-    dlclose(handle);
-}
+void PlatformAdp::FreeLibrary(void *handle) { dlclose(handle); }
 
-void *PlatformAdp::GetSymAddress(void *handle, const std::string &symbol)
-{
-    return dlsym(handle, symbol.c_str());
+void *PlatformAdp::GetSymAddress(void *handle, const std::string &symbol) {
+  return dlsym(handle, symbol.c_str());
 }
 #endif
 
-uint32_t PlatformAdp::CheckAndNormalizePath(string &path)
-{
+uint32_t PlatformAdp::CheckAndNormalizePath(string &path) {
 #if !defined(_WIN32) && !defined(_APPLE)
-    if (path.empty()) {
-        IMAGE_LOGE("check path empty.");
-        return ERR_GENERAL;
-    }
+  if (path.empty()) {
+    IMAGE_LOGE("check path empty.");
+    return ERR_GENERAL;
+  }
 #endif
 
-    string realPath;
-    if (!PathToRealPath(path, realPath)) {
-        IMAGE_LOGE("path to real path error.");
-        return ERR_GENERAL;
-    }
+  string realPath;
+  if (!PathToRealPath(path, realPath)) {
+    IMAGE_LOGE("path to real path error.");
+    return ERR_GENERAL;
+  }
 
-    path = std::move(realPath);
+  path = std::move(realPath);
 
-    return SUCCESS;
+  return SUCCESS;
 }
 
-// ------------------------------- private method -------------------------------
+// ------------------------------- private method
+// -------------------------------
 PlatformAdp::PlatformAdp() {}
 
 PlatformAdp::~PlatformAdp() {}

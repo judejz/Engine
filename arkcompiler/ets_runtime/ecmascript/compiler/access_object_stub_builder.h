@@ -22,59 +22,72 @@
 namespace panda::ecmascript::kungfu {
 class AccessObjectStubBuilder : public StubBuilder {
 public:
-    explicit AccessObjectStubBuilder(StubBuilder *parent) : StubBuilder(parent)
-    {
-        jsFunc_ = Circuit::NullGate();
-    }
-    explicit AccessObjectStubBuilder(StubBuilder *parent, GateRef jsFunc)
-        : StubBuilder(parent), jsFunc_(jsFunc) {}
-    ~AccessObjectStubBuilder() override = default;
-    NO_MOVE_SEMANTIC(AccessObjectStubBuilder);
-    NO_COPY_SEMANTIC(AccessObjectStubBuilder);
-    void GenerateCircuit() override {}
+  explicit AccessObjectStubBuilder(StubBuilder *parent) : StubBuilder(parent) {
+    jsFunc_ = Circuit::NullGate();
+  }
+  explicit AccessObjectStubBuilder(StubBuilder *parent, GateRef jsFunc)
+      : StubBuilder(parent), jsFunc_(jsFunc) {}
+  ~AccessObjectStubBuilder() override = default;
+  NO_MOVE_SEMANTIC(AccessObjectStubBuilder);
+  NO_COPY_SEMANTIC(AccessObjectStubBuilder);
+  void GenerateCircuit() override {}
 
-    GateRef LoadObjByName(GateRef glue, GateRef receiver, GateRef prop, const StringIdInfo &info,
-                          GateRef profileTypeInfo, GateRef slotId, ProfileOperation callback = ProfileOperation());
-    GateRef DeprecatedLoadObjByName(GateRef glue, GateRef receiver, GateRef propKey);
-    GateRef StoreObjByName(GateRef glue, GateRef receiver, GateRef prop, const StringIdInfo &info, GateRef value,
-        GateRef profileTypeInfo, GateRef slotId, ProfileOperation callback = ProfileOperation());
-    GateRef LoadPrivatePropertyByName(GateRef glue,
-                                      GateRef receiver,
-                                      GateRef key,
-                                      GateRef profileTypeInfo,
-                                      GateRef slotId,
-                                      ProfileOperation callback);
-    GateRef StorePrivatePropertyByName(GateRef glue,
-                                       GateRef receiver,
-                                       GateRef key,
-                                       GateRef value,
-                                       GateRef profileTypeInfo,
-                                       GateRef slotId,
-                                       ProfileOperation callback = ProfileOperation());
-    GateRef LoadObjByValue(GateRef glue, GateRef receiver, GateRef key, GateRef profileTypeInfo, GateRef slotId,
-        ProfileOperation callback = ProfileOperation());
-    GateRef StoreObjByValue(GateRef glue, GateRef receiver, GateRef key, GateRef value, GateRef profileTypeInfo,
-                            GateRef slotId, ProfileOperation callback = ProfileOperation());
-    GateRef DeprecatedLoadObjByValue(GateRef glue, GateRef receiver, GateRef key);
-    GateRef TryLoadGlobalByName(GateRef glue, GateRef prop, const StringIdInfo &info,
-                                GateRef profileTypeInfo, GateRef slotId, ProfileOperation callback);
-    GateRef TryStoreGlobalByName(GateRef glue, GateRef prop, const StringIdInfo &info,
-                                 GateRef value, GateRef profileTypeInfo, GateRef slotId, ProfileOperation callback);
-    GateRef LoadGlobalVar(GateRef glue, GateRef prop, const StringIdInfo &info,
-                          GateRef profileTypeInfo, GateRef slotId, ProfileOperation callback);
-    GateRef StoreGlobalVar(GateRef glue, GateRef prop, const StringIdInfo &info,
-                           GateRef value, GateRef profileTypeInfo, GateRef slotId);
-    GateRef StOwnByIndex(GateRef glue, GateRef receiver, GateRef index, GateRef value);
-    GateRef StOwnByValue(GateRef glue, GateRef receiver, GateRef key, GateRef value);
-    GateRef StOwnByName(GateRef glue, GateRef receiver, GateRef key, GateRef value);
-    GateRef StOwnByValueWithNameSet(GateRef glue, GateRef receiver, GateRef key, GateRef value);
-    GateRef StOwnByNameWithNameSet(GateRef glue, GateRef receiver, GateRef key, GateRef value);
-    GateRef StObjByIndex(GateRef glue, GateRef receiver, GateRef index, GateRef value);
-    GateRef LdObjByIndex(GateRef glue, GateRef receiver, GateRef index);
+  GateRef LoadObjByName(GateRef glue, GateRef receiver, GateRef prop,
+                        const StringIdInfo &info, GateRef profileTypeInfo,
+                        GateRef slotId,
+                        ProfileOperation callback = ProfileOperation());
+  GateRef DeprecatedLoadObjByName(GateRef glue, GateRef receiver,
+                                  GateRef propKey);
+  GateRef StoreObjByName(GateRef glue, GateRef receiver, GateRef prop,
+                         const StringIdInfo &info, GateRef value,
+                         GateRef profileTypeInfo, GateRef slotId,
+                         ProfileOperation callback = ProfileOperation());
+  GateRef LoadPrivatePropertyByName(GateRef glue, GateRef receiver, GateRef key,
+                                    GateRef profileTypeInfo, GateRef slotId,
+                                    ProfileOperation callback);
+  GateRef
+  StorePrivatePropertyByName(GateRef glue, GateRef receiver, GateRef key,
+                             GateRef value, GateRef profileTypeInfo,
+                             GateRef slotId,
+                             ProfileOperation callback = ProfileOperation());
+  GateRef LoadObjByValue(GateRef glue, GateRef receiver, GateRef key,
+                         GateRef profileTypeInfo, GateRef slotId,
+                         ProfileOperation callback = ProfileOperation());
+  GateRef StoreObjByValue(GateRef glue, GateRef receiver, GateRef key,
+                          GateRef value, GateRef profileTypeInfo,
+                          GateRef slotId,
+                          ProfileOperation callback = ProfileOperation());
+  GateRef DeprecatedLoadObjByValue(GateRef glue, GateRef receiver, GateRef key);
+  GateRef TryLoadGlobalByName(GateRef glue, GateRef prop,
+                              const StringIdInfo &info, GateRef profileTypeInfo,
+                              GateRef slotId, ProfileOperation callback);
+  GateRef TryStoreGlobalByName(GateRef glue, GateRef prop,
+                               const StringIdInfo &info, GateRef value,
+                               GateRef profileTypeInfo, GateRef slotId,
+                               ProfileOperation callback);
+  GateRef LoadGlobalVar(GateRef glue, GateRef prop, const StringIdInfo &info,
+                        GateRef profileTypeInfo, GateRef slotId,
+                        ProfileOperation callback);
+  GateRef StoreGlobalVar(GateRef glue, GateRef prop, const StringIdInfo &info,
+                         GateRef value, GateRef profileTypeInfo,
+                         GateRef slotId);
+  GateRef StOwnByIndex(GateRef glue, GateRef receiver, GateRef index,
+                       GateRef value);
+  GateRef StOwnByValue(GateRef glue, GateRef receiver, GateRef key,
+                       GateRef value);
+  GateRef StOwnByName(GateRef glue, GateRef receiver, GateRef key,
+                      GateRef value);
+  GateRef StOwnByValueWithNameSet(GateRef glue, GateRef receiver, GateRef key,
+                                  GateRef value);
+  GateRef StOwnByNameWithNameSet(GateRef glue, GateRef receiver, GateRef key,
+                                 GateRef value);
+  GateRef StObjByIndex(GateRef glue, GateRef receiver, GateRef index,
+                       GateRef value);
+  GateRef LdObjByIndex(GateRef glue, GateRef receiver, GateRef index);
 
 private:
-    GateRef ResolvePropKey(GateRef glue, GateRef prop, const StringIdInfo &info);
-    GateRef jsFunc_ { Circuit::NullGate() };
+  GateRef ResolvePropKey(GateRef glue, GateRef prop, const StringIdInfo &info);
+  GateRef jsFunc_{Circuit::NullGate()};
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_ACCESS_OBJECT_STUB_BUILDER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_ACCESS_OBJECT_STUB_BUILDER_H

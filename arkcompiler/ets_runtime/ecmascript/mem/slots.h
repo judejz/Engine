@@ -21,111 +21,94 @@
 
 namespace panda::ecmascript {
 enum class SlotStatus : bool {
-    KEEP_SLOT,
-    CLEAR_SLOT,
+  KEEP_SLOT,
+  CLEAR_SLOT,
 };
 
 class ObjectSlot {
 public:
-    explicit ObjectSlot(uintptr_t slotAddr) : slotAddress_(slotAddr) {}
-    ~ObjectSlot() = default;
+  explicit ObjectSlot(uintptr_t slotAddr) : slotAddress_(slotAddr) {}
+  ~ObjectSlot() = default;
 
-    DEFAULT_COPY_SEMANTIC(ObjectSlot);
-    DEFAULT_MOVE_SEMANTIC(ObjectSlot);
+  DEFAULT_COPY_SEMANTIC(ObjectSlot);
+  DEFAULT_MOVE_SEMANTIC(ObjectSlot);
 
-    void Update(TaggedObject *header)
-    {
-        Update(static_cast<JSTaggedType>(ToUintPtr(header)));
-    }
+  void Update(TaggedObject *header) {
+    Update(static_cast<JSTaggedType>(ToUintPtr(header)));
+  }
 
-    void Update(JSTaggedType value)
-    {
-        // NOLINTNEXTLINE(clang-analyzer-core.NullDereference)
-        *reinterpret_cast<JSTaggedType *>(slotAddress_) = value;
-    }
+  void Update(JSTaggedType value) {
+    // NOLINTNEXTLINE(clang-analyzer-core.NullDereference)
+    *reinterpret_cast<JSTaggedType *>(slotAddress_) = value;
+  }
 
-    void UpdateWeak(uintptr_t value)
-    {
-        // NOLINTNEXTLINE(clang-analyzer-core.NullDereference)
-        *reinterpret_cast<JSTaggedType *>(slotAddress_) = value | JSTaggedValue::TAG_WEAK;
-    }
+  void UpdateWeak(uintptr_t value) {
+    // NOLINTNEXTLINE(clang-analyzer-core.NullDereference)
+    *reinterpret_cast<JSTaggedType *>(slotAddress_) =
+        value | JSTaggedValue::TAG_WEAK;
+  }
 
-    void Clear()
-    {
-        *reinterpret_cast<JSTaggedType *>(slotAddress_) = JSTaggedValue::VALUE_UNDEFINED;
-    }
+  void Clear() {
+    *reinterpret_cast<JSTaggedType *>(slotAddress_) =
+        JSTaggedValue::VALUE_UNDEFINED;
+  }
 
-    TaggedObject *GetTaggedObject() const
-    {
-        return reinterpret_cast<TaggedObject *>(GetTaggedType());
-    }
+  TaggedObject *GetTaggedObject() const {
+    return reinterpret_cast<TaggedObject *>(GetTaggedType());
+  }
 
-    JSTaggedType GetTaggedType() const
-    {
-        // NOLINTNEXTLINE(clang-analyzer-core.NullDereference)
-        return *reinterpret_cast<JSTaggedType *>(slotAddress_);
-    }
+  JSTaggedType GetTaggedType() const {
+    // NOLINTNEXTLINE(clang-analyzer-core.NullDereference)
+    return *reinterpret_cast<JSTaggedType *>(slotAddress_);
+  }
 
-    JSTaggedValue GetTaggedValue() const
-    {
-        // NOLINTNEXTLINE(clang-analyzer-core.NullDereference)
-        return *reinterpret_cast<JSTaggedValue *>(slotAddress_);
-    }
+  JSTaggedValue GetTaggedValue() const {
+    // NOLINTNEXTLINE(clang-analyzer-core.NullDereference)
+    return *reinterpret_cast<JSTaggedValue *>(slotAddress_);
+  }
 
-    ObjectSlot &operator++()
-    {
-        slotAddress_ += sizeof(JSTaggedType);
-        return *this;
-    }
+  ObjectSlot &operator++() {
+    slotAddress_ += sizeof(JSTaggedType);
+    return *this;
+  }
 
-    // NOLINTNEXTLINE(cert-dcl21-cpp)
-    ObjectSlot operator++(int)
-    {
-        ObjectSlot ret = *this;
-        slotAddress_ += sizeof(JSTaggedType);
-        return ret;
-    }
+  // NOLINTNEXTLINE(cert-dcl21-cpp)
+  ObjectSlot operator++(int) {
+    ObjectSlot ret = *this;
+    slotAddress_ += sizeof(JSTaggedType);
+    return ret;
+  }
 
-    ObjectSlot operator+=(size_t length)
-    {
-        ObjectSlot ret = *this;
-        slotAddress_ += sizeof(JSTaggedType) * length;
-        return ret;
-    }
+  ObjectSlot operator+=(size_t length) {
+    ObjectSlot ret = *this;
+    slotAddress_ += sizeof(JSTaggedType) * length;
+    return ret;
+  }
 
-    uintptr_t SlotAddress() const
-    {
-        return slotAddress_;
-    }
+  uintptr_t SlotAddress() const { return slotAddress_; }
 
-    bool operator<(const ObjectSlot &other) const
-    {
-        return slotAddress_ < other.slotAddress_;
-    }
-    bool operator<=(const ObjectSlot &other) const
-    {
-        return slotAddress_ <= other.slotAddress_;
-    }
-    bool operator>(const ObjectSlot &other) const
-    {
-        return slotAddress_ > other.slotAddress_;
-    }
-    bool operator>=(const ObjectSlot &other) const
-    {
-        return slotAddress_ >= other.slotAddress_;
-    }
-    bool operator==(const ObjectSlot &other) const
-    {
-        return slotAddress_ == other.slotAddress_;
-    }
-    bool operator!=(const ObjectSlot &other) const
-    {
-        return slotAddress_ != other.slotAddress_;
-    }
+  bool operator<(const ObjectSlot &other) const {
+    return slotAddress_ < other.slotAddress_;
+  }
+  bool operator<=(const ObjectSlot &other) const {
+    return slotAddress_ <= other.slotAddress_;
+  }
+  bool operator>(const ObjectSlot &other) const {
+    return slotAddress_ > other.slotAddress_;
+  }
+  bool operator>=(const ObjectSlot &other) const {
+    return slotAddress_ >= other.slotAddress_;
+  }
+  bool operator==(const ObjectSlot &other) const {
+    return slotAddress_ == other.slotAddress_;
+  }
+  bool operator!=(const ObjectSlot &other) const {
+    return slotAddress_ != other.slotAddress_;
+  }
 
 private:
-    uintptr_t slotAddress_;
+  uintptr_t slotAddress_;
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_MEM_SLOTS_H
+#endif // ECMASCRIPT_MEM_SLOTS_H

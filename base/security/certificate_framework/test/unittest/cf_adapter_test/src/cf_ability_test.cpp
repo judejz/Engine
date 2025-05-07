@@ -30,30 +30,22 @@ using namespace CertframeworkTestData;
 namespace {
 class CfAbilityTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp();
+  void SetUp();
 
-    void TearDown();
+  void TearDown();
 };
 
-void CfAbilityTest::SetUpTestCase(void)
-{
-}
+void CfAbilityTest::SetUpTestCase(void) {}
 
-void CfAbilityTest::TearDownTestCase(void)
-{
-}
+void CfAbilityTest::TearDownTestCase(void) {}
 
-void CfAbilityTest::SetUp()
-{
-}
+void CfAbilityTest::SetUp() {}
 
-void CfAbilityTest::TearDown()
-{
-}
+void CfAbilityTest::TearDown() {}
 
 /**
  * @tc.name: RegisterAbilityTest001
@@ -61,10 +53,11 @@ void CfAbilityTest::TearDown()
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfAbilityTest, RegisterAbilityTest001, TestSize.Level0)
-{
-    int32_t ret = RegisterAbility(CF_ABILITY(CF_ABILITY_TYPE_ADAPTER, CF_OBJ_TYPE_CERT), nullptr);
-    EXPECT_EQ(ret, CF_NOT_SUPPORT) << "register extension adapter func again, recode:" << ret;
+HWTEST_F(CfAbilityTest, RegisterAbilityTest001, TestSize.Level0) {
+  int32_t ret = RegisterAbility(
+      CF_ABILITY(CF_ABILITY_TYPE_ADAPTER, CF_OBJ_TYPE_CERT), nullptr);
+  EXPECT_EQ(ret, CF_NOT_SUPPORT)
+      << "register extension adapter func again, recode:" << ret;
 }
 
 /**
@@ -73,11 +66,10 @@ HWTEST_F(CfAbilityTest, RegisterAbilityTest001, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfAbilityTest, RegisterAbilityTest002, TestSize.Level0)
-{
-    for (uint32_t i = 0; i <= CF_ABILITY_MAX_SIZE; ++i) {
-        (void)RegisterAbility(i, nullptr); /* coverage test */
-    }
+HWTEST_F(CfAbilityTest, RegisterAbilityTest002, TestSize.Level0) {
+  for (uint32_t i = 0; i <= CF_ABILITY_MAX_SIZE; ++i) {
+    (void)RegisterAbility(i, nullptr); /* coverage test */
+  }
 }
 
 /**
@@ -86,51 +78,56 @@ HWTEST_F(CfAbilityTest, RegisterAbilityTest002, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfAbilityTest, GetAbilityTest001, TestSize.Level0)
-{
-    int32_t ret = CF_SUCCESS;
-    CfBase *func = GetAbility(CF_ABILITY(CF_ABILITY_TYPE_ADAPTER, CF_OBJ_TYPE_CERT));
-    if (func == nullptr) {
-        printf("get ability failed\n");
-        ret = CF_ERR_CRYPTO_OPERATION;
-        ASSERT_EQ(ret, CF_SUCCESS);
-    }
+HWTEST_F(CfAbilityTest, GetAbilityTest001, TestSize.Level0) {
+  int32_t ret = CF_SUCCESS;
+  CfBase *func =
+      GetAbility(CF_ABILITY(CF_ABILITY_TYPE_ADAPTER, CF_OBJ_TYPE_CERT));
+  if (func == nullptr) {
+    printf("get ability failed\n");
+    ret = CF_ERR_CRYPTO_OPERATION;
+    ASSERT_EQ(ret, CF_SUCCESS);
+  }
 
-    CfCertAdapterAbilityFunc *adapterFunc = (CfCertAdapterAbilityFunc *)func;
-    if (adapterFunc->base.type != CF_MAGIC(CF_MAGIC_TYPE_ADAPTER_FUNC, CF_OBJ_TYPE_CERT)) {
-        printf("func magic id is %lu\n", adapterFunc->base.type);
-        ret = CF_INVALID_PARAMS;
-    } else {
-        CfBase *obj001 = nullptr;
-        CfEncodingBlob cert = { const_cast<uint8_t *>(g_certData01), sizeof(g_certData01), CF_FORMAT_DER };
-        ret = adapterFunc->adapterCreate(&cert, &obj001);
-        EXPECT_EQ(ret, CF_SUCCESS) << "create cert object failed, recode:" << ret;
+  CfCertAdapterAbilityFunc *adapterFunc = (CfCertAdapterAbilityFunc *)func;
+  if (adapterFunc->base.type !=
+      CF_MAGIC(CF_MAGIC_TYPE_ADAPTER_FUNC, CF_OBJ_TYPE_CERT)) {
+    printf("func magic id is %lu\n", adapterFunc->base.type);
+    ret = CF_INVALID_PARAMS;
+  } else {
+    CfBase *obj001 = nullptr;
+    CfEncodingBlob cert = {const_cast<uint8_t *>(g_certData01),
+                           sizeof(g_certData01), CF_FORMAT_DER};
+    ret = adapterFunc->adapterCreate(&cert, &obj001);
+    EXPECT_EQ(ret, CF_SUCCESS) << "create cert object failed, recode:" << ret;
 
-        ret = adapterFunc->adapterVerify(nullptr, nullptr);
-        EXPECT_EQ(ret, CF_SUCCESS) << "verify cert object failed, recode:" << ret;
+    ret = adapterFunc->adapterVerify(nullptr, nullptr);
+    EXPECT_EQ(ret, CF_SUCCESS) << "verify cert object failed, recode:" << ret;
 
-        CfBlob tbsBlob = { 0, nullptr };
-        ret = adapterFunc->adapterGetItem(obj001, CF_ITEM_TBS, &tbsBlob);
-        EXPECT_EQ(ret, CF_SUCCESS) << "get tbs failed, recode:" << ret;
-        CF_FREE_BLOB(tbsBlob);
+    CfBlob tbsBlob = {0, nullptr};
+    ret = adapterFunc->adapterGetItem(obj001, CF_ITEM_TBS, &tbsBlob);
+    EXPECT_EQ(ret, CF_SUCCESS) << "get tbs failed, recode:" << ret;
+    CF_FREE_BLOB(tbsBlob);
 
-        CfBlob issuerUidBlob = { 0, nullptr };
-        ret = adapterFunc->adapterGetItem(obj001, CF_ITEM_ISSUER_UNIQUE_ID, &issuerUidBlob);
-        EXPECT_EQ(ret, CF_SUCCESS) << "get issuerUid failed, recode:" << ret;
-        CF_FREE_BLOB(issuerUidBlob);
+    CfBlob issuerUidBlob = {0, nullptr};
+    ret = adapterFunc->adapterGetItem(obj001, CF_ITEM_ISSUER_UNIQUE_ID,
+                                      &issuerUidBlob);
+    EXPECT_EQ(ret, CF_SUCCESS) << "get issuerUid failed, recode:" << ret;
+    CF_FREE_BLOB(issuerUidBlob);
 
-        CfBlob subjectUidBlob = { 0, nullptr };
-        ret = adapterFunc->adapterGetItem(obj001, CF_ITEM_SUBJECT_UNIQUE_ID, &subjectUidBlob);
-        EXPECT_EQ(ret, CF_SUCCESS) << "get subjectUid failed, recode:" << ret;
-        CF_FREE_BLOB(subjectUidBlob);
+    CfBlob subjectUidBlob = {0, nullptr};
+    ret = adapterFunc->adapterGetItem(obj001, CF_ITEM_SUBJECT_UNIQUE_ID,
+                                      &subjectUidBlob);
+    EXPECT_EQ(ret, CF_SUCCESS) << "get subjectUid failed, recode:" << ret;
+    CF_FREE_BLOB(subjectUidBlob);
 
-        CfBlob extsBlob = { 0, nullptr };
-        ret = adapterFunc->adapterGetItem(obj001, CF_ITEM_EXTENSIONS, &extsBlob);
-        EXPECT_EQ(ret, CF_SUCCESS) << "get extension failed, recode:" << ret;
-        CF_FREE_BLOB(extsBlob);
+    CfBlob extsBlob = {0, nullptr};
+    ret = adapterFunc->adapterGetItem(obj001, CF_ITEM_EXTENSIONS, &extsBlob);
+    EXPECT_EQ(ret, CF_SUCCESS) << "get extension failed, recode:" << ret;
+    CF_FREE_BLOB(extsBlob);
 
-        adapterFunc->adapterDestory(&obj001);
-    }
-    EXPECT_EQ(ret, CF_SUCCESS) << "adapter function magic id is err, retcode:" << ret;
+    adapterFunc->adapterDestory(&obj001);
+  }
+  EXPECT_EQ(ret, CF_SUCCESS)
+      << "adapter function magic id is err, retcode:" << ret;
 }
-}
+} // namespace

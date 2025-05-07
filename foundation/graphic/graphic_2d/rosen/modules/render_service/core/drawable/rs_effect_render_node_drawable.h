@@ -35,8 +35,8 @@ private:
     explicit RSEffectRenderNodeDrawable(std::shared_ptr<const RSRenderNode>&& node);
     using Registrar = RenderNodeDrawableRegistrar<RSRenderNodeType::EFFECT_NODE, OnGenerate>;
     static Registrar instance_;
-    bool GenerateEffectDataOnDemand(RSEffectRenderParams* effectParams,
-        Drawing::Canvas& canvas, const Drawing::Rect& bounds, RSPaintFilterCanvas* paintFilterCanvas);
+    bool GenerateEffectDataOnDemand(RSEffectRenderParams* effectParams, Drawing::Canvas& canvas,
+        const Drawing::Rect& bounds, RSPaintFilterCanvas* paintFilterCanvas);
 };
 } // namespace DrawableV2
 } // namespace OHOS::Rosen

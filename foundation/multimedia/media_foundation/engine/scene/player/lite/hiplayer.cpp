@@ -17,15 +17,15 @@
 
 #include "scene/lite/hiplayer.h"
 
-#include "hiplayer_impl.h"
 #include "foundation/log.h"
+#include "hiplayer_impl.h"
 
 namespace OHOS {
 namespace Media {
-std::shared_ptr<Media::PlayerInterface> CreateHiPlayer()
-{
-    MEDIA_LOG_W("Histreamer compile time: " PUBLIC_LOG_S " " PUBLIC_LOG_S, __DATE__, __TIME__);
-    return HiPlayerImpl::CreateHiPlayerImpl();
+std::shared_ptr<Media::PlayerInterface> CreateHiPlayer() {
+  MEDIA_LOG_W("Histreamer compile time: " PUBLIC_LOG_S " " PUBLIC_LOG_S,
+              __DATE__, __TIME__);
+  return HiPlayerImpl::CreateHiPlayerImpl();
 }
 } // namespace Media
 } // namespace OHOS

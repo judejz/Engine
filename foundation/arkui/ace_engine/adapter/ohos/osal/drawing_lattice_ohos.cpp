@@ -15,9 +15,10 @@
 
 #include "drawing_lattice_ohos.h"
 
-#include "base/utils/utils.h"
 #include "draw/core_canvas.h"
 #include "lattice_napi/js_lattice.h"
+
+#include "base/utils/utils.h"
 
 namespace OHOS::Ace {
 RefPtr<DrawingLattice> DrawingLattice::CreateDrawingLattice(void* sptrAddr)

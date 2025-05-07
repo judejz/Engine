@@ -22,47 +22,55 @@
 namespace OHOS {
 namespace Media {
 struct AudioHapticPlayerInfo {
-    std::string audioUri_;
-    HapticSource hapticSource_;
-    AudioLatencyMode latencyMode_;
-    AudioStandard::StreamUsage streamUsage_;
+  std::string audioUri_;
+  HapticSource hapticSource_;
+  AudioLatencyMode latencyMode_;
+  AudioStandard::StreamUsage streamUsage_;
 
-    AudioHapticPlayerInfo() {};
-    AudioHapticPlayerInfo(const std::string &audioUri, const HapticSource &hapticSource,
-        const AudioLatencyMode &latencyMode, const AudioStandard::StreamUsage &streamUsage)
-        : audioUri_(audioUri),
-          hapticSource_(hapticSource),
-          latencyMode_(latencyMode),
-          streamUsage_(streamUsage) {};
+  AudioHapticPlayerInfo(){};
+  AudioHapticPlayerInfo(const std::string &audioUri,
+                        const HapticSource &hapticSource,
+                        const AudioLatencyMode &latencyMode,
+                        const AudioStandard::StreamUsage &streamUsage)
+      : audioUri_(audioUri), hapticSource_(hapticSource),
+        latencyMode_(latencyMode), streamUsage_(streamUsage){};
 };
 
 class AudioHapticManagerImpl : public AudioHapticManager {
 public:
-    AudioHapticManagerImpl();
-    ~AudioHapticManagerImpl();
+  AudioHapticManagerImpl();
+  ~AudioHapticManagerImpl();
 
-    int32_t RegisterSource(const std::string &audioUri, const std::string &hapticUri) override;
+  int32_t RegisterSource(const std::string &audioUri,
+                         const std::string &hapticUri) override;
 
-    int32_t RegisterSourceWithEffectId(const std::string &audioUri, const std::string &effectId) override;
+  int32_t RegisterSourceWithEffectId(const std::string &audioUri,
+                                     const std::string &effectId) override;
 
-    int32_t UnregisterSource(const int32_t &sourceID) override;
+  int32_t UnregisterSource(const int32_t &sourceID) override;
 
-    int32_t SetAudioLatencyMode(const int32_t &sourceId, const AudioLatencyMode &latencyMode) override;
+  int32_t SetAudioLatencyMode(const int32_t &sourceId,
+                              const AudioLatencyMode &latencyMode) override;
 
-    int32_t SetStreamUsage(const int32_t &sourceID, const AudioStandard::StreamUsage &streamUsage) override;
+  int32_t
+  SetStreamUsage(const int32_t &sourceID,
+                 const AudioStandard::StreamUsage &streamUsage) override;
 
-    std::shared_ptr<AudioHapticPlayer> CreatePlayer(const int32_t &sourceID,
-        const AudioHapticPlayerOptions &audioHapticPlayerOptions) override;
+  std::shared_ptr<AudioHapticPlayer> CreatePlayer(
+      const int32_t &sourceID,
+      const AudioHapticPlayerOptions &audioHapticPlayerOptions) override;
 
 private:
-    bool CheckAudioLatencyMode(const int32_t &sourceId, const AudioLatencyMode &latencyMode);
-    bool CheckAudioStreamUsage(const AudioStandard::StreamUsage &streamUsage);
+  bool CheckAudioLatencyMode(const int32_t &sourceId,
+                             const AudioLatencyMode &latencyMode);
+  bool CheckAudioStreamUsage(const AudioStandard::StreamUsage &streamUsage);
 
-    std::unordered_map<int32_t, std::shared_ptr<AudioHapticPlayerInfo>> audioHapticPlayerMap_;
-    int32_t curPlayerIndex_;
-    int32_t curPlayerCount_;
+  std::unordered_map<int32_t, std::shared_ptr<AudioHapticPlayerInfo>>
+      audioHapticPlayerMap_;
+  int32_t curPlayerIndex_;
+  int32_t curPlayerCount_;
 
-    std::mutex audioHapticManagerMutex_;
+  std::mutex audioHapticManagerMutex_;
 };
 } // namespace Media
 } // namespace OHOS

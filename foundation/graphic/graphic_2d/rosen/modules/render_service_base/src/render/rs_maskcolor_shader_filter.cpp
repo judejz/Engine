@@ -41,16 +41,16 @@ Drawing::ColorQuad RSMaskColorShaderFilter::CalcAverageColor(std::shared_ptr<Dra
 {
     // create a 1x1 SkPixmap
     uint32_t pixel[1] = { 0 };
-    Drawing::ImageInfo single_pixel_info(1, 1, Drawing::ColorType::COLORTYPE_RGBA_8888,
-        Drawing::AlphaType::ALPHATYPE_PREMUL);
+    Drawing::ImageInfo single_pixel_info(
+        1, 1, Drawing::ColorType::COLORTYPE_RGBA_8888, Drawing::AlphaType::ALPHATYPE_PREMUL);
     Drawing::Bitmap single_pixel;
     single_pixel.Build(single_pixel_info, single_pixel_info.GetBytesPerPixel());
     single_pixel.SetPixels(pixel);
 
     // resize snapshot to 1x1 to calculate average color
     // kMedium_SkFilterQuality will do bilerp + mipmaps for down-scaling, we can easily get average color
-    image->ScalePixels(single_pixel,
-        Drawing::SamplingOptions(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::LINEAR));
+    image->ScalePixels(
+        single_pixel, Drawing::SamplingOptions(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::LINEAR));
     // convert color format and return average color
     return SkColor4f::FromBytes_RGBA(pixel[0]).toSkColor();
 }

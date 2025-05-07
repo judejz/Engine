@@ -38,8 +38,8 @@ void DoSta(compiler::Register reg, std::vector<pandasm::Ins> &result);
 
 class BytecodeGen : public compiler::Optimization, public compiler::GraphVisitor {
 public:
-    explicit BytecodeGen(compiler::Graph *graph, pandasm::Function *function,
-        const BytecodeOptIrInterface *iface, pandasm::Program *prog)
+    explicit BytecodeGen(compiler::Graph *graph, pandasm::Function *function, const BytecodeOptIrInterface *iface,
+                         pandasm::Program *prog)
         : compiler::Optimization(graph), function_(function), ir_interface_(iface), program_(prog)
     {
     }

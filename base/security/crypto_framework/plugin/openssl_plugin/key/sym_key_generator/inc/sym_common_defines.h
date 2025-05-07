@@ -16,26 +16,27 @@
 #ifndef HCF_SYM_COMMON_DEFINES_H
 #define HCF_SYM_COMMON_DEFINES_H
 
-#include "sym_key_factory_spi.h"
-#include "sym_key.h"
 #include "params_parser.h"
+#include "sym_key.h"
+#include "sym_key_factory_spi.h"
 
 typedef struct {
-    HcfAlgValue algo;
-    int keySize;
+  HcfAlgValue algo;
+  int keySize;
 } SymKeyAttr;
 
 typedef struct {
-    HcfSymKey key;
-    char *algoName;
-    HcfBlob keyMaterial;
+  HcfSymKey key;
+  char *algoName;
+  HcfBlob keyMaterial;
 } SymKeyImpl;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-HcfResult HcfSymKeyGeneratorSpiCreate(SymKeyAttr *attr, HcfSymKeyGeneratorSpi **generator);
+HcfResult HcfSymKeyGeneratorSpiCreate(SymKeyAttr *attr,
+                                      HcfSymKeyGeneratorSpi **generator);
 
 #ifdef __cplusplus
 }

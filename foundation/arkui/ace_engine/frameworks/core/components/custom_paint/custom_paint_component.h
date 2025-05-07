@@ -24,9 +24,9 @@
 #include "base/utils/macros.h"
 #include "core/components/common/properties/paint_state.h"
 #include "core/components/custom_paint/canvas_render_context_base.h"
+#include "core/components/custom_paint/offscreen_canvas.h"
 #include "core/pipeline/base/render_component.h"
 #include "core/pipeline/base/render_context.h"
-#include "core/components/custom_paint/offscreen_canvas.h"
 
 namespace OHOS::Ace {
 
@@ -149,8 +149,8 @@ public:
     void UpdateSmoothingEnabled(bool enabled);
     void UpdateSmoothingQuality(const std::string& quality);
     void TransferFromImageBitmap(const RefPtr<OffscreenCanvas>& offscreenCanvas);
-    void DrawBitmapMesh(const RefPtr<OffscreenCanvas>& offscreenCanvas,
-        const std::vector<double>& mesh, int32_t column, int32_t row);
+    void DrawBitmapMesh(
+        const RefPtr<OffscreenCanvas>& offscreenCanvas, const std::vector<double>& mesh, int32_t column, int32_t row);
 
 private:
     PushTaskFunc pushToRenderNodeFunc_;

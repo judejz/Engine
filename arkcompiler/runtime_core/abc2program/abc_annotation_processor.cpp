@@ -54,7 +54,7 @@ void AbcAnnotationProcessor::FillAnnotationElements(std::vector<pandasm::Annotat
             case pandasm::Value::Type::U32: {
                 pandasm::AnnotationElement annotation_element(
                     annotation_elem_name, std::make_unique<pandasm::ScalarValue>(
-                    pandasm::ScalarValue::Create<pandasm::Value::Type::U32>(value)));
+                                              pandasm::ScalarValue::Create<pandasm::Value::Type::U32>(value)));
                 elements.emplace_back(annotation_element);
                 break;
             }

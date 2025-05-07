@@ -49,8 +49,7 @@ enum class AccessibilityVersion {
 
 class AccessibilityChildTreeCallback {
 public:
-    explicit AccessibilityChildTreeCallback(int64_t accessibilityId) : accessibilityId_(accessibilityId)
-    {}
+    explicit AccessibilityChildTreeCallback(int64_t accessibilityId) : accessibilityId_(accessibilityId) {}
     virtual ~AccessibilityChildTreeCallback() = default;
     virtual bool OnRegister(uint32_t windowId, int32_t treeId) = 0;
     virtual bool OnDeregister() = 0;
@@ -134,11 +133,12 @@ public:
         return false;
     }
     virtual void SendExtensionAccessibilityEvent(
-        const Accessibility::AccessibilityEventInfo& eventInfo, int64_t uiExtensionOffset) {}
+        const Accessibility::AccessibilityEventInfo& eventInfo, int64_t uiExtensionOffset)
+    {}
 #endif
 #ifdef WEB_SUPPORTED
-    virtual void UpdateAccessibilityFocusId(const RefPtr<PipelineBase>& context, int64_t accessibilityId,
-        bool isFocus) {}
+    virtual void UpdateAccessibilityFocusId(const RefPtr<PipelineBase>& context, int64_t accessibilityId, bool isFocus)
+    {}
     virtual int64_t GetAccessibilityFocusId() const
     {
         return -1;
@@ -154,13 +154,13 @@ public:
     }
 
     virtual void RegisterAccessibilityChildTreeCallback(
-        int64_t elementId, const std::shared_ptr<AccessibilityChildTreeCallback> &callback) {};
+        int64_t elementId, const std::shared_ptr<AccessibilityChildTreeCallback>& callback) {};
 
     virtual void DeregisterAccessibilityChildTreeCallback(int64_t elementId) {};
 
     virtual void RegisterInteractionOperationAsChildTree(
         uint32_t parentWindowId, int32_t parentTreeId, int64_t parentElementId) {};
-    virtual void SetAccessibilityGetParentRectHandler(std::function<void(int32_t &, int32_t &)> &&callback) {};
+    virtual void SetAccessibilityGetParentRectHandler(std::function<void(int32_t&, int32_t&)>&& callback) {};
     virtual void DeregisterInteractionOperationAsChildTree() {};
     virtual void SendEventToAccessibilityWithNode(const AccessibilityEvent& accessibilityEvent,
         const RefPtr<AceType>& node, const RefPtr<PipelineBase>& context) {};

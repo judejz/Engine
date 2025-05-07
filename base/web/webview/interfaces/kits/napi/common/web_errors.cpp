@@ -14,9 +14,11 @@
  */
 
 #include "web_errors.h"
+
+#include <cstdarg>
 #include <string>
 #include <unordered_map>
-#include <cstdarg>
+
 #include "securec.h"
 
 namespace {
@@ -42,54 +44,53 @@ const std::string DOWNLOAD_NOT_START_MSG = "The download task is not started yet
 const std::string REGISTER_CUSTOM_SCHEME_FAILED_MSG = "Failed to register custom schemes.";
 const std::string HTTP_BODY_STREAN_INIT_FAILED_MSG = "Failed to initialize the HTTP body stream.";
 const std::string RESOURCE_HANDLER_INVALID_MSG = "The resource handler is invalid.";
-}
+} // namespace
 
 namespace OHOS {
 namespace ParamCheckErrorMsgTemplate {
-    const char* TYPE_ERROR = "BusinessError 401: Parameter error. The type of '%s' must be %s.";
-    const char* TYPE_ALL_STRING = "BusinessError 401: Parameter error. The type of params must be string.";
-    const char* TYPE_ALL_INT = "BusinessError 401: Parameter error. The type of params must be int.";
-    const char* PARAM_TYEPS_ERROR = "BusinessError 401: Parameter error. The type of params is error.";
-    const char* PARAM_NUMBERS_ERROR_ONE = "BusinessError 401: Parameter error. The number of params must be %s.";
-    const char* PARAM_NUMBERS_ERROR_TWO = "BusinessError 401: Parameter error. The number of params must be %s or %s.";
-    const char* PARAM_NUMBERS_ERROR_THREE =
-        "BusinessError 401: Parameter error. The number of params must be %s or %s or %s.";
-    const char* PARAM_NOT_NULL = "BusinessError 401: Parameter error. The type of '%s' can not be ignored.";
-    const char* PARAM_NOT_NULL_TWO =
-        "BusinessError 401: Parameter error. The type of '%s' and '%s' can not be ignored.";
-    const char* PARAM_TYPE_INVALID = "BusinessError 401: Parameter error. The type of '%s' is invalid.";
-    const char* PARAM_DETAIL_ERROR_MSG = "BusinessError 401: Parameter error. detail: %s.";
-}
+const char* TYPE_ERROR = "BusinessError 401: Parameter error. The type of '%s' must be %s.";
+const char* TYPE_ALL_STRING = "BusinessError 401: Parameter error. The type of params must be string.";
+const char* TYPE_ALL_INT = "BusinessError 401: Parameter error. The type of params must be int.";
+const char* PARAM_TYEPS_ERROR = "BusinessError 401: Parameter error. The type of params is error.";
+const char* PARAM_NUMBERS_ERROR_ONE = "BusinessError 401: Parameter error. The number of params must be %s.";
+const char* PARAM_NUMBERS_ERROR_TWO = "BusinessError 401: Parameter error. The number of params must be %s or %s.";
+const char* PARAM_NUMBERS_ERROR_THREE =
+    "BusinessError 401: Parameter error. The number of params must be %s or %s or %s.";
+const char* PARAM_NOT_NULL = "BusinessError 401: Parameter error. The type of '%s' can not be ignored.";
+const char* PARAM_NOT_NULL_TWO = "BusinessError 401: Parameter error. The type of '%s' and '%s' can not be ignored.";
+const char* PARAM_TYPE_INVALID = "BusinessError 401: Parameter error. The type of '%s' is invalid.";
+const char* PARAM_DETAIL_ERROR_MSG = "BusinessError 401: Parameter error. detail: %s.";
+} // namespace ParamCheckErrorMsgTemplate
 namespace NWebError {
 std::unordered_map<ErrCode, std::string> g_errCodeMsgMap = {
-    {PARAM_CHECK_ERROR, PARAM_CHECK_ERROR_MSG},
-    {INIT_ERROR, INIT_ERROR_MSG},
-    {INVALID_URL, INVALID_URL_MSG},
-    {INVALID_RESOURCE, INVALID_RESOURCE_MSG},
-    {FUNCTION_NOT_ENABLE, FUNCTION_NOT_ENABLE_MSG},
-    {INVALID_COOKIE_VALUE, INVALID_COOKIE_VALUE_MSG},
-    {CAN_NOT_REGISTER_MESSAGE_EVENT, CAN_NOT_REGISTER_MESSAGE_EVENT_MSG},
-    {CANNOT_DEL_JAVA_SCRIPT_PROXY, CANNOT_DEL_JAVA_SCRIPT_PROXY_MSG},
-    {CAN_NOT_POST_MESSAGE, CAN_NOT_POST_MESSAGE_MSG},
-    {INVALID_ORIGIN, INVALID_ORIGIN_MSG},
-    {NO_WEBSTORAGE_ORIGIN, NO_WEBSTORAGE_ORIGIN_MSG},
-    {INVALID_SOCKET_NUMBER, INVALID_SOCKET_NUMBER_MSG},
-    {TYPE_NOT_MATCH_WITCH_VALUE, TYPE_NOT_MATCH_WITCH_VALUE_MSG},
-    {NEW_OOM, NEW_OOM_MSG},
-    {DOWNLOAD_NOT_PAUSED, DOWNLOAD_NOT_PAUSED_MSG},
-    {NO_VALID_CONTROLLER_FOR_DOWNLOAD, NO_VALID_CONTROLLER_FOR_DOWNLOAD_MSG},
-    {NO_DOWNLOAD_DELEGATE_SET, NO_DOWNLOAD_DELEGATE_SET_MSG},
-    {DOWNLOAD_NOT_START, DOWNLOAD_NOT_START_MSG},
-    {REGISTER_CUSTOM_SCHEME_FAILED, REGISTER_CUSTOM_SCHEME_FAILED_MSG},
-    {HTTP_BODY_STREAN_INIT_FAILED, HTTP_BODY_STREAN_INIT_FAILED_MSG},
-    {RESOURCE_HANDLER_INVALID, RESOURCE_HANDLER_INVALID_MSG},
+    { PARAM_CHECK_ERROR, PARAM_CHECK_ERROR_MSG },
+    { INIT_ERROR, INIT_ERROR_MSG },
+    { INVALID_URL, INVALID_URL_MSG },
+    { INVALID_RESOURCE, INVALID_RESOURCE_MSG },
+    { FUNCTION_NOT_ENABLE, FUNCTION_NOT_ENABLE_MSG },
+    { INVALID_COOKIE_VALUE, INVALID_COOKIE_VALUE_MSG },
+    { CAN_NOT_REGISTER_MESSAGE_EVENT, CAN_NOT_REGISTER_MESSAGE_EVENT_MSG },
+    { CANNOT_DEL_JAVA_SCRIPT_PROXY, CANNOT_DEL_JAVA_SCRIPT_PROXY_MSG },
+    { CAN_NOT_POST_MESSAGE, CAN_NOT_POST_MESSAGE_MSG },
+    { INVALID_ORIGIN, INVALID_ORIGIN_MSG },
+    { NO_WEBSTORAGE_ORIGIN, NO_WEBSTORAGE_ORIGIN_MSG },
+    { INVALID_SOCKET_NUMBER, INVALID_SOCKET_NUMBER_MSG },
+    { TYPE_NOT_MATCH_WITCH_VALUE, TYPE_NOT_MATCH_WITCH_VALUE_MSG },
+    { NEW_OOM, NEW_OOM_MSG },
+    { DOWNLOAD_NOT_PAUSED, DOWNLOAD_NOT_PAUSED_MSG },
+    { NO_VALID_CONTROLLER_FOR_DOWNLOAD, NO_VALID_CONTROLLER_FOR_DOWNLOAD_MSG },
+    { NO_DOWNLOAD_DELEGATE_SET, NO_DOWNLOAD_DELEGATE_SET_MSG },
+    { DOWNLOAD_NOT_START, DOWNLOAD_NOT_START_MSG },
+    { REGISTER_CUSTOM_SCHEME_FAILED, REGISTER_CUSTOM_SCHEME_FAILED_MSG },
+    { HTTP_BODY_STREAN_INIT_FAILED, HTTP_BODY_STREAN_INIT_FAILED_MSG },
+    { RESOURCE_HANDLER_INVALID, RESOURCE_HANDLER_INVALID_MSG },
 };
 
 std::string GetErrMsgByErrCode(ErrCode code)
 {
     return g_errCodeMsgMap[code];
 }
-std::string FormatString(const char *errorMsgTemplate, ...)
+std::string FormatString(const char* errorMsgTemplate, ...)
 {
     char sbuf[256];
     va_list args;

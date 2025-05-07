@@ -19,11 +19,11 @@
 namespace OHOS::Ace::NG {
 struct ConstraintFlags {
     /**
-    * @brief Compare previous layout constraint and current layout constraint to update flags.
-    *
-    * @param preConstraint previous layout constraint
-    * @param constraint current layout constraint
-    */
+     * @brief Compare previous layout constraint and current layout constraint to update flags.
+     *
+     * @param preConstraint previous layout constraint
+     * @param constraint current layout constraint
+     */
     void UpdateFlags(
         const std::optional<LayoutConstraintF>& preConstraint, const std::optional<LayoutConstraintF>& constraint);
 

@@ -21,10 +21,10 @@
 namespace OHOS {
 class EglData : public RefBase {
 public:
-    virtual ~EglData() = default;
+  virtual ~EglData() = default;
 
-    virtual uint32_t GetFrameBufferObj() const = 0;
-    virtual uint32_t GetTexture() const = 0;
+  virtual uint32_t GetFrameBufferObj() const = 0;
+  virtual uint32_t GetTexture() const = 0;
 };
 } // namespace OHOS
 

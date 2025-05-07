@@ -27,24 +27,28 @@
 namespace OHOS {
 namespace MMI {
 class SwitchEventInputSubscribeManager final {
-    DECLARE_SINGLETON(SwitchEventInputSubscribeManager);
+  DECLARE_SINGLETON(SwitchEventInputSubscribeManager);
 
 public:
-    DISALLOW_MOVE(SwitchEventInputSubscribeManager);
+  DISALLOW_MOVE(SwitchEventInputSubscribeManager);
 
-    int32_t SubscribeSwitchEvent(std::function<void(std::shared_ptr<SwitchEvent>)> callback);
-    int32_t UnsubscribeSwitchEvent(int32_t subscribeId);
+  int32_t SubscribeSwitchEvent(
+      std::function<void(std::shared_ptr<SwitchEvent>)> callback);
+  int32_t UnsubscribeSwitchEvent(int32_t subscribeId);
 
-    int32_t OnSubscribeSwitchEventCallback(std::shared_ptr<SwitchEvent> event, int32_t subscribeId);
-    void OnConnected();
+  int32_t OnSubscribeSwitchEventCallback(std::shared_ptr<SwitchEvent> event,
+                                         int32_t subscribeId);
+  void OnConnected();
 
 private:
-    std::map<int32_t, std::function<void(std::shared_ptr<SwitchEvent>)>> subscribeInfos_;
-    static int32_t subscribeManagerId_;
-    std::mutex mtx_;
+  std::map<int32_t, std::function<void(std::shared_ptr<SwitchEvent>)>>
+      subscribeInfos_;
+  static int32_t subscribeManagerId_;
+  std::mutex mtx_;
 };
 
-#define SWITCH_EVENT_INPUT_SUBSCRIBE_MGR ::OHOS::Singleton<SwitchEventInputSubscribeManager>::GetInstance()
+#define SWITCH_EVENT_INPUT_SUBSCRIBE_MGR                                       \
+  ::OHOS::Singleton<SwitchEventInputSubscribeManager>::GetInstance()
 } // namespace MMI
 } // namespace OHOS
 #endif // SWITCH_EVENT_INPUT_SUBSCRIBE_MANAGER_H

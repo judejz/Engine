@@ -22,6 +22,6 @@ namespace panda::es2panda::debuginfo {
 
 const char *pandaInsToString(const panda::pandasm::Ins &ins);
 
-}  // namespace panda::es2panda::debuginfo
+} // namespace panda::es2panda::debuginfo
 
-#endif  // GEN_OPCODE_MAP_H
+#endif // GEN_OPCODE_MAP_H

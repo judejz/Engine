@@ -26,52 +26,46 @@ using namespace testing::ext;
 }
 class MouseEventNormalizeTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 
 private:
-    int32_t prePointerSpeed_ { 5 };
-    int32_t prePrimaryButton_ { 0 };
-    int32_t preScrollRows_ { 3 };
-    int32_t preTouchpadPointerSpeed_ { 9 };
-    int32_t preRightClickType_ { 1 };
-    bool preScrollSwitch_ { true };
-    bool preScrollDirection_ { true };
-    bool preTapSwitch_ { true };
+  int32_t prePointerSpeed_{5};
+  int32_t prePrimaryButton_{0};
+  int32_t preScrollRows_{3};
+  int32_t preTouchpadPointerSpeed_{9};
+  int32_t preRightClickType_{1};
+  bool preScrollSwitch_{true};
+  bool preScrollDirection_{true};
+  bool preTapSwitch_{true};
 };
 
-void MouseEventNormalizeTest::SetUpTestCase(void)
-{
+void MouseEventNormalizeTest::SetUpTestCase(void) {}
+
+void MouseEventNormalizeTest::TearDownTestCase(void) {}
+
+void MouseEventNormalizeTest::SetUp() {
+  prePointerSpeed_ = MouseEventHdr->GetPointerSpeed();
+  prePrimaryButton_ = MouseEventHdr->GetMousePrimaryButton();
+  preScrollRows_ = MouseEventHdr->GetMouseScrollRows();
+  MouseEventHdr->GetTouchpadPointerSpeed(preTouchpadPointerSpeed_);
+  MouseEventHdr->GetTouchpadRightClickType(preRightClickType_);
+  MouseEventHdr->GetTouchpadScrollSwitch(preScrollSwitch_);
+  MouseEventHdr->GetTouchpadScrollDirection(preScrollDirection_);
+  MouseEventHdr->GetTouchpadTapSwitch(preTapSwitch_);
 }
 
-void MouseEventNormalizeTest::TearDownTestCase(void)
-{
-}
-
-void MouseEventNormalizeTest::SetUp()
-{
-    prePointerSpeed_ = MouseEventHdr->GetPointerSpeed();
-    prePrimaryButton_ = MouseEventHdr->GetMousePrimaryButton();
-    preScrollRows_ = MouseEventHdr->GetMouseScrollRows();
-    MouseEventHdr->GetTouchpadPointerSpeed(preTouchpadPointerSpeed_);
-    MouseEventHdr->GetTouchpadRightClickType(preRightClickType_);
-    MouseEventHdr->GetTouchpadScrollSwitch(preScrollSwitch_);
-    MouseEventHdr->GetTouchpadScrollDirection(preScrollDirection_);
-    MouseEventHdr->GetTouchpadTapSwitch(preTapSwitch_);
-}
-
-void MouseEventNormalizeTest::TearDown()
-{
-    MouseEventHdr->SetPointerSpeed(prePointerSpeed_);
-    MouseEventHdr->SetMousePrimaryButton(prePrimaryButton_);
-    MouseEventHdr->SetMouseScrollRows(preScrollRows_);
-    MouseEventHdr->SetTouchpadPointerSpeed(preTouchpadPointerSpeed_);
-    MouseEventHdr->SetTouchpadRightClickType(preRightClickType_);
-    MouseEventHdr->SetTouchpadScrollSwitch(preScrollSwitch_);
-    MouseEventHdr->SetTouchpadScrollDirection(preScrollDirection_);
-    MouseEventHdr->SetTouchpadTapSwitch(preTapSwitch_);
+void MouseEventNormalizeTest::TearDown() {
+  MouseEventHdr->SetPointerSpeed(prePointerSpeed_);
+  MouseEventHdr->SetMousePrimaryButton(prePrimaryButton_);
+  MouseEventHdr->SetMouseScrollRows(preScrollRows_);
+  MouseEventHdr->SetTouchpadPointerSpeed(preTouchpadPointerSpeed_);
+  MouseEventHdr->SetTouchpadRightClickType(preRightClickType_);
+  MouseEventHdr->SetTouchpadScrollSwitch(preScrollSwitch_);
+  MouseEventHdr->SetTouchpadScrollDirection(preScrollDirection_);
+  MouseEventHdr->SetTouchpadTapSwitch(preTapSwitch_);
 }
 
 /**
@@ -80,10 +74,10 @@ void MouseEventNormalizeTest::TearDown()
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetDisplayId_001, TestSize.Level1)
-{
-    int32_t idNames = -1;
-    ASSERT_EQ(MouseEventHdr->GetDisplayId(), idNames);
+HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetDisplayId_001,
+         TestSize.Level1) {
+  int32_t idNames = -1;
+  ASSERT_EQ(MouseEventHdr->GetDisplayId(), idNames);
 }
 
 /**
@@ -92,9 +86,9 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetDisplayId_001, Test
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetPointerEvent_002, TestSize.Level1)
-{
-    ASSERT_EQ(MouseEventHdr->GetPointerEvent(), nullptr);
+HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetPointerEvent_002,
+         TestSize.Level1) {
+  ASSERT_EQ(MouseEventHdr->GetPointerEvent(), nullptr);
 }
 
 /**
@@ -103,11 +97,11 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetPointerEvent_002, T
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_OnEvent_003, TestSize.Level1)
-{
-    libinput_event *event = nullptr;
-    int idNames = -1;
-    ASSERT_EQ(MouseEventHdr->OnEvent(event), idNames);
+HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_OnEvent_003,
+         TestSize.Level1) {
+  libinput_event *event = nullptr;
+  int idNames = -1;
+  ASSERT_EQ(MouseEventHdr->OnEvent(event), idNames);
 }
 
 /**
@@ -116,12 +110,12 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_OnEvent_003, TestSize.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_NormalizeMoveMouse_004, TestSize.Level1)
-{
-    bool isNormalize = false;
-    int32_t offsetX = 0;
-    int32_t offsetY = 0;
-    ASSERT_EQ(MouseEventHdr->NormalizeMoveMouse(offsetX, offsetY), isNormalize);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_NormalizeMoveMouse_004, TestSize.Level1) {
+  bool isNormalize = false;
+  int32_t offsetX = 0;
+  int32_t offsetY = 0;
+  ASSERT_EQ(MouseEventHdr->NormalizeMoveMouse(offsetX, offsetY), isNormalize);
 }
 
 /**
@@ -130,13 +124,13 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_NormalizeMoveMouse_004
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_Dump_005, TestSize.Level1)
-{
-    std::vector<std::string> args;
-    std::vector<std::string> idNames;
-    int32_t fd = 0;
-    MouseEventHdr->Dump(fd, args);
-    ASSERT_EQ(args, idNames);
+HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_Dump_005,
+         TestSize.Level1) {
+  std::vector<std::string> args;
+  std::vector<std::string> idNames;
+  int32_t fd = 0;
+  MouseEventHdr->Dump(fd, args);
+  ASSERT_EQ(args, idNames);
 }
 
 /**
@@ -145,11 +139,11 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_Dump_005, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetPointerSpeed_006, TestSize.Level1)
-{
-    int32_t idNames = 0;
-    int32_t speed = 2;
-    ASSERT_EQ(MouseEventHdr->SetPointerSpeed(speed), idNames);
+HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetPointerSpeed_006,
+         TestSize.Level1) {
+  int32_t idNames = 0;
+  int32_t speed = 2;
+  ASSERT_EQ(MouseEventHdr->SetPointerSpeed(speed), idNames);
 }
 
 /**
@@ -158,12 +152,12 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetPointerSpeed_006, T
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetPointerSpeed_007, TestSize.Level1)
-{
-    int32_t speed = 2;
-    MouseEventHdr->SetPointerSpeed(speed);
-    int32_t idNames = 2;
-    ASSERT_EQ(MouseEventHdr->GetPointerSpeed(), idNames);
+HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetPointerSpeed_007,
+         TestSize.Level1) {
+  int32_t speed = 2;
+  MouseEventHdr->SetPointerSpeed(speed);
+  int32_t idNames = 2;
+  ASSERT_EQ(MouseEventHdr->GetPointerSpeed(), idNames);
 }
 
 /**
@@ -172,12 +166,12 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetPointerSpeed_007, T
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetPointerLocation_008, TestSize.Level1)
-{
-    int32_t idNames = -1;
-    int32_t x = 0;
-    int32_t y = 0;
-    ASSERT_EQ(MouseEventHdr->SetPointerLocation(x, y), idNames);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_SetPointerLocation_008, TestSize.Level1) {
+  int32_t idNames = -1;
+  int32_t x = 0;
+  int32_t y = 0;
+  ASSERT_EQ(MouseEventHdr->SetPointerLocation(x, y), idNames);
 }
 
 /**
@@ -186,10 +180,10 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetPointerLocation_008
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetMousePrimaryButton_009, TestSize.Level1)
-{
-    int32_t primaryButton = 1;
-    ASSERT_TRUE(MouseEventHdr->SetMousePrimaryButton(primaryButton) == RET_OK);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_SetMousePrimaryButton_009, TestSize.Level1) {
+  int32_t primaryButton = 1;
+  ASSERT_TRUE(MouseEventHdr->SetMousePrimaryButton(primaryButton) == RET_OK);
 }
 
 /**
@@ -198,12 +192,12 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetMousePrimaryButton_
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetMousePrimaryButton_010, TestSize.Level1)
-{
-    int32_t primaryButton = 1;
-    MouseEventHdr->SetMousePrimaryButton(primaryButton);
-    int32_t primaryButtonRes = 1;
-    ASSERT_TRUE(MouseEventHdr->GetMousePrimaryButton() == primaryButtonRes);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_GetMousePrimaryButton_010, TestSize.Level1) {
+  int32_t primaryButton = 1;
+  MouseEventHdr->SetMousePrimaryButton(primaryButton);
+  int32_t primaryButtonRes = 1;
+  ASSERT_TRUE(MouseEventHdr->GetMousePrimaryButton() == primaryButtonRes);
 }
 
 /**
@@ -212,10 +206,10 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetMousePrimaryButton_
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetMouseScrollRows_011, TestSize.Level1)
-{
-    int32_t rows = 1;
-    ASSERT_TRUE(MouseEventHdr->SetMouseScrollRows(rows) == RET_OK);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_SetMouseScrollRows_011, TestSize.Level1) {
+  int32_t rows = 1;
+  ASSERT_TRUE(MouseEventHdr->SetMouseScrollRows(rows) == RET_OK);
 }
 
 /**
@@ -224,12 +218,12 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetMouseScrollRows_011
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetMouseScrollRows_012, TestSize.Level1)
-{
-    int32_t rows = 50;
-    MouseEventHdr->SetMouseScrollRows(rows);
-    int32_t newRows = 50;
-    ASSERT_TRUE(MouseEventHdr->GetMouseScrollRows() == newRows);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_GetMouseScrollRows_012, TestSize.Level1) {
+  int32_t rows = 50;
+  MouseEventHdr->SetMouseScrollRows(rows);
+  int32_t newRows = 50;
+  ASSERT_TRUE(MouseEventHdr->GetMouseScrollRows() == newRows);
 }
 
 /**
@@ -238,10 +232,10 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetMouseScrollRows_012
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetTouchpadScrollSwitch_013, TestSize.Level1)
-{
-    bool flag = false;
-    ASSERT_TRUE(MouseEventHdr->SetTouchpadScrollSwitch(flag) == RET_OK);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_SetTouchpadScrollSwitch_013, TestSize.Level1) {
+  bool flag = false;
+  ASSERT_TRUE(MouseEventHdr->SetTouchpadScrollSwitch(flag) == RET_OK);
 }
 
 /**
@@ -250,13 +244,13 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetTouchpadScrollSwitc
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetTouchpadScrollSwitch_014, TestSize.Level1)
-{
-    bool flag = true;
-    MouseEventHdr->SetTouchpadScrollSwitch(flag);
-    bool newFlag = true;
-    ASSERT_TRUE(MouseEventHdr->GetTouchpadScrollSwitch(flag) == RET_OK);
-    ASSERT_TRUE(flag == newFlag);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_GetTouchpadScrollSwitch_014, TestSize.Level1) {
+  bool flag = true;
+  MouseEventHdr->SetTouchpadScrollSwitch(flag);
+  bool newFlag = true;
+  ASSERT_TRUE(MouseEventHdr->GetTouchpadScrollSwitch(flag) == RET_OK);
+  ASSERT_TRUE(flag == newFlag);
 }
 
 /**
@@ -265,10 +259,11 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetTouchpadScrollSwitc
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetTouchpadScrollDirection_015, TestSize.Level1)
-{
-    bool state = false;
-    ASSERT_TRUE(MouseEventHdr->SetTouchpadScrollDirection(state) == RET_OK);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_SetTouchpadScrollDirection_015,
+         TestSize.Level1) {
+  bool state = false;
+  ASSERT_TRUE(MouseEventHdr->SetTouchpadScrollDirection(state) == RET_OK);
 }
 
 /**
@@ -277,13 +272,14 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetTouchpadScrollDirec
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetTouchpadScrollDirection_016, TestSize.Level1)
-{
-    bool state = true;
-    MouseEventHdr->SetTouchpadScrollDirection(state);
-    bool newState = true;
-    ASSERT_TRUE(MouseEventHdr->GetTouchpadScrollDirection(state) == RET_OK);
-    ASSERT_TRUE(state == newState);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_GetTouchpadScrollDirection_016,
+         TestSize.Level1) {
+  bool state = true;
+  MouseEventHdr->SetTouchpadScrollDirection(state);
+  bool newState = true;
+  ASSERT_TRUE(MouseEventHdr->GetTouchpadScrollDirection(state) == RET_OK);
+  ASSERT_TRUE(state == newState);
 }
 
 /**
@@ -292,10 +288,10 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetTouchpadScrollDirec
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetTouchpadTapSwitch_017, TestSize.Level1)
-{
-    bool flag = false;
-    ASSERT_TRUE(MouseEventHdr->SetTouchpadTapSwitch(flag) == RET_OK);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_SetTouchpadTapSwitch_017, TestSize.Level1) {
+  bool flag = false;
+  ASSERT_TRUE(MouseEventHdr->SetTouchpadTapSwitch(flag) == RET_OK);
 }
 
 /**
@@ -304,13 +300,13 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetTouchpadTapSwitch_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetTouchpadTapSwitch_018, TestSize.Level1)
-{
-    bool flag = true;
-    MouseEventHdr->SetTouchpadTapSwitch(flag);
-    bool newFlag = true;
-    ASSERT_TRUE(MouseEventHdr->GetTouchpadTapSwitch(flag) == RET_OK);
-    ASSERT_TRUE(flag == newFlag);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_GetTouchpadTapSwitch_018, TestSize.Level1) {
+  bool flag = true;
+  MouseEventHdr->SetTouchpadTapSwitch(flag);
+  bool newFlag = true;
+  ASSERT_TRUE(MouseEventHdr->GetTouchpadTapSwitch(flag) == RET_OK);
+  ASSERT_TRUE(flag == newFlag);
 }
 
 /**
@@ -319,10 +315,10 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetTouchpadTapSwitch_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetTouchpadPointerSpeed_019, TestSize.Level1)
-{
-    int32_t speed = 3;
-    ASSERT_TRUE(MouseEventHdr->SetTouchpadPointerSpeed(speed) == RET_OK);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_SetTouchpadPointerSpeed_019, TestSize.Level1) {
+  int32_t speed = 3;
+  ASSERT_TRUE(MouseEventHdr->SetTouchpadPointerSpeed(speed) == RET_OK);
 }
 
 /**
@@ -331,13 +327,13 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetTouchpadPointerSpee
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetTouchpadPointerSpeed_020, TestSize.Level1)
-{
-    int32_t speed = 8;
-    MouseEventHdr->SetTouchpadPointerSpeed(speed);
-    int32_t newSpeed = 4;
-    ASSERT_TRUE(MouseEventHdr->GetTouchpadPointerSpeed(newSpeed) == RET_OK);
-    ASSERT_TRUE(speed == newSpeed);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_GetTouchpadPointerSpeed_020, TestSize.Level1) {
+  int32_t speed = 8;
+  MouseEventHdr->SetTouchpadPointerSpeed(speed);
+  int32_t newSpeed = 4;
+  ASSERT_TRUE(MouseEventHdr->GetTouchpadPointerSpeed(newSpeed) == RET_OK);
+  ASSERT_TRUE(speed == newSpeed);
 }
 
 /**
@@ -346,10 +342,10 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetTouchpadPointerSpee
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetTouchpadPointerSpeed_021, TestSize.Level1)
-{
-    int32_t speed = 3;
-    ASSERT_TRUE(MouseEventHdr->SetTouchpadPointerSpeed(speed) == RET_OK);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_SetTouchpadPointerSpeed_021, TestSize.Level1) {
+  int32_t speed = 3;
+  ASSERT_TRUE(MouseEventHdr->SetTouchpadPointerSpeed(speed) == RET_OK);
 }
 
 /**
@@ -358,13 +354,13 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetTouchpadPointerSpee
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetTouchpadPointerSpeed_022, TestSize.Level1)
-{
-    int32_t speed = 8;
-    MouseEventHdr->SetTouchpadPointerSpeed(speed);
-    int32_t newSpeed = 4;
-    ASSERT_TRUE(MouseEventHdr->GetTouchpadPointerSpeed(newSpeed) == RET_OK);
-    ASSERT_TRUE(speed == newSpeed);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_GetTouchpadPointerSpeed_022, TestSize.Level1) {
+  int32_t speed = 8;
+  MouseEventHdr->SetTouchpadPointerSpeed(speed);
+  int32_t newSpeed = 4;
+  ASSERT_TRUE(MouseEventHdr->GetTouchpadPointerSpeed(newSpeed) == RET_OK);
+  ASSERT_TRUE(speed == newSpeed);
 }
 
 /**
@@ -373,10 +369,11 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetTouchpadPointerSpee
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetTouchpadRightClickType_023, TestSize.Level1)
-{
-    int32_t type = 3;
-    ASSERT_TRUE(MouseEventHdr->SetTouchpadRightClickType(type) == RET_OK);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_SetTouchpadRightClickType_023,
+         TestSize.Level1) {
+  int32_t type = 3;
+  ASSERT_TRUE(MouseEventHdr->SetTouchpadRightClickType(type) == RET_OK);
 }
 
 /**
@@ -385,13 +382,14 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_SetTouchpadRightClickT
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetTouchpadRightClickType_024, TestSize.Level1)
-{
-    int32_t type = 1;
-    MouseEventHdr->SetTouchpadRightClickType(type);
-    int32_t newType = 2;
-    ASSERT_TRUE(MouseEventHdr->GetTouchpadRightClickType(newType) == RET_OK);
-    ASSERT_TRUE(type == newType);
+HWTEST_F(MouseEventNormalizeTest,
+         MouseEventNormalizeTest_GetTouchpadRightClickType_024,
+         TestSize.Level1) {
+  int32_t type = 1;
+  MouseEventHdr->SetTouchpadRightClickType(type);
+  int32_t newType = 2;
+  ASSERT_TRUE(MouseEventHdr->GetTouchpadRightClickType(newType) == RET_OK);
+  ASSERT_TRUE(type == newType);
 }
-}
-}
+} // namespace MMI
+} // namespace OHOS

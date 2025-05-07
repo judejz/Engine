@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "ui/rs_root_node.h"
 #include "ui/rs_surface_node.h"
 

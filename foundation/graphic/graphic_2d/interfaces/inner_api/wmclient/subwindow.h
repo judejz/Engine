@@ -22,7 +22,7 @@
 #include "window_manager_type.h"
 
 namespace OHOS {
-using FrameAvailableFunc = std::function<int32_t(sptr<SurfaceBuffer> &buffer)>;
+using FrameAvailableFunc = std::function<int32_t(sptr<SurfaceBuffer>& buffer)>;
 class Subwindow : public RefBase {
 public:
     virtual sptr<Surface> GetSurface() const = 0;

@@ -30,57 +30,60 @@ using namespace panda::ecmascript;
 #define MAXBYTELEN sizeof(uint16_t)
 
 namespace OHOS {
-    EcmaRuntimeCallInfo *CreateEcmaRuntimeCallInfo(JSThread *thread, JSTaggedValue newTgt, uint32_t numArgs)
-    {
-        auto factory = thread->GetEcmaVM()->GetFactory();
-        JSHandle<JSTaggedValue> hclass(thread, newTgt);
-        JSHandle<JSTaggedValue> callee(factory->NewJSObjectByConstructor(JSHandle<JSFunction>::Cast(hclass), hclass));
-        JSHandle<JSTaggedValue> undefined = thread->GlobalConstants()->GetHandledUndefined();
-        EcmaRuntimeCallInfo *objCallInfo =
-            EcmaInterpreter::NewRuntimeCallInfo(thread, undefined, callee, undefined, numArgs);
-        return objCallInfo;
-    }
-
-    void BuiltinsArrayBufferIsViewFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        {
-            JsiFastNativeScope scope(vm);
-            JSThread *thread = vm->GetJSThread();
-            JSHandle<GlobalEnv> env = vm->GetGlobalEnv();
-
-            int32_t input;
-            if (size <= 0) {
-                return;
-            }
-            if (size > MAXBYTELEN) {
-                size = MAXBYTELEN;
-            }
-            if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-                std::cout << "memcpy_s failed!";
-                UNREACHABLE();
-            }
-
-            JSHandle<JSFunction> arrayBuffer(thread, env->GetArrayBufferFunction().GetTaggedValue());
-            JSHandle<JSObject> globalObject(thread, env->GetGlobalObject());
-
-            auto ecmaRuntimeCallInfo = CreateEcmaRuntimeCallInfo(thread, arrayBuffer.GetTaggedValue(), 6);
-            ecmaRuntimeCallInfo->SetFunction(arrayBuffer.GetTaggedValue());
-            ecmaRuntimeCallInfo->SetThis(globalObject.GetTaggedValue());
-            ecmaRuntimeCallInfo->SetCallArg(0, JSTaggedValue(input));
-
-            builtins::BuiltinsArrayBuffer::IsView(ecmaRuntimeCallInfo);
-        }
-        JSNApi::DestroyJSVM(vm);
-    }
+EcmaRuntimeCallInfo *CreateEcmaRuntimeCallInfo(JSThread *thread,
+                                               JSTaggedValue newTgt,
+                                               uint32_t numArgs) {
+  auto factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSTaggedValue> hclass(thread, newTgt);
+  JSHandle<JSTaggedValue> callee(factory->NewJSObjectByConstructor(
+      JSHandle<JSFunction>::Cast(hclass), hclass));
+  JSHandle<JSTaggedValue> undefined =
+      thread->GlobalConstants()->GetHandledUndefined();
+  EcmaRuntimeCallInfo *objCallInfo = EcmaInterpreter::NewRuntimeCallInfo(
+      thread, undefined, callee, undefined, numArgs);
+  return objCallInfo;
 }
 
+void BuiltinsArrayBufferIsViewFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    JSThread *thread = vm->GetJSThread();
+    JSHandle<GlobalEnv> env = vm->GetGlobalEnv();
+
+    int32_t input;
+    if (size <= 0) {
+      return;
+    }
+    if (size > MAXBYTELEN) {
+      size = MAXBYTELEN;
+    }
+    if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+      std::cout << "memcpy_s failed!";
+      UNREACHABLE();
+    }
+
+    JSHandle<JSFunction> arrayBuffer(
+        thread, env->GetArrayBufferFunction().GetTaggedValue());
+    JSHandle<JSObject> globalObject(thread, env->GetGlobalObject());
+
+    auto ecmaRuntimeCallInfo =
+        CreateEcmaRuntimeCallInfo(thread, arrayBuffer.GetTaggedValue(), 6);
+    ecmaRuntimeCallInfo->SetFunction(arrayBuffer.GetTaggedValue());
+    ecmaRuntimeCallInfo->SetThis(globalObject.GetTaggedValue());
+    ecmaRuntimeCallInfo->SetCallArg(0, JSTaggedValue(input));
+
+    builtins::BuiltinsArrayBuffer::IsView(ecmaRuntimeCallInfo);
+  }
+  JSNApi::DestroyJSVM(vm);
+}
+} // namespace OHOS
+
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::BuiltinsArrayBufferIsViewFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::BuiltinsArrayBufferIsViewFuzzTest(data, size);
+  return 0;
 }

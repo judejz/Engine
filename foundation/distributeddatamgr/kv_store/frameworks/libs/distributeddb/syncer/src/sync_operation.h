@@ -33,158 +33,163 @@
 namespace DistributedDB {
 class SyncOperation : public RefObject {
 public:
-    enum Status {
-        OP_WAITING = 0,
-        OP_SYNCING,
-        OP_SEND_FINISHED,
-        OP_RECV_FINISHED,
-        OP_FINISHED_ALL, // status >= OP_FINISHED_ALL is final status.
-        OP_FAILED,
-        OP_TIMEOUT,
-        OP_PERMISSION_CHECK_FAILED,
-        OP_COMM_ABNORMAL,
-        OP_SECURITY_OPTION_CHECK_FAILURE, // remote device's SecurityOption not equal to local
-        OP_EKEYREVOKED_FAILURE, // EKEYREVOKED error
-        OP_BUSY_FAILURE,
-        OP_SCHEMA_INCOMPATIBLE,
-        OP_QUERY_FORMAT_FAILURE,
-        OP_QUERY_FIELD_FAILURE,
-        OP_NOT_SUPPORT,
-        OP_INTERCEPT_DATA_FAIL,
-        OP_MAX_LIMITS,
-        OP_SCHEMA_CHANGED,
-        OP_INVALID_ARGS,
-        OP_USER_CHANGED,
-        OP_DENIED_SQL,
-        OP_NOTADB_OR_CORRUPTED,
-    };
+  enum Status {
+    OP_WAITING = 0,
+    OP_SYNCING,
+    OP_SEND_FINISHED,
+    OP_RECV_FINISHED,
+    OP_FINISHED_ALL, // status >= OP_FINISHED_ALL is final status.
+    OP_FAILED,
+    OP_TIMEOUT,
+    OP_PERMISSION_CHECK_FAILED,
+    OP_COMM_ABNORMAL,
+    OP_SECURITY_OPTION_CHECK_FAILURE, // remote device's SecurityOption not
+                                      // equal to local
+    OP_EKEYREVOKED_FAILURE,           // EKEYREVOKED error
+    OP_BUSY_FAILURE,
+    OP_SCHEMA_INCOMPATIBLE,
+    OP_QUERY_FORMAT_FAILURE,
+    OP_QUERY_FIELD_FAILURE,
+    OP_NOT_SUPPORT,
+    OP_INTERCEPT_DATA_FAIL,
+    OP_MAX_LIMITS,
+    OP_SCHEMA_CHANGED,
+    OP_INVALID_ARGS,
+    OP_USER_CHANGED,
+    OP_DENIED_SQL,
+    OP_NOTADB_OR_CORRUPTED,
+  };
 
-    using UserCallback = std::function<void(std::map<std::string, int>)>;
-    using OnSyncFinished = std::function<void(int)>;
-    using OnSyncFinalize = std::function<void(void)>;
+  using UserCallback = std::function<void(std::map<std::string, int>)>;
+  using OnSyncFinished = std::function<void(int)>;
+  using OnSyncFinalize = std::function<void(void)>;
 
-    SyncOperation(uint32_t syncId, const std::vector<std::string> &devices, int mode,
-        const UserCallback &userCallback, bool isBlockSync);
+  SyncOperation(uint32_t syncId, const std::vector<std::string> &devices,
+                int mode, const UserCallback &userCallback, bool isBlockSync);
 
-    DISABLE_COPY_ASSIGN_MOVE(SyncOperation);
+  DISABLE_COPY_ASSIGN_MOVE(SyncOperation);
 
-    // Init the status for callback
-    int Initialize();
+  // Init the status for callback
+  int Initialize();
 
-    // Set the OnSyncFinalize callback
-    void SetOnSyncFinalize(const OnSyncFinalize &callback);
+  // Set the OnSyncFinalize callback
+  void SetOnSyncFinalize(const OnSyncFinalize &callback);
 
-    // Set the OnSyncFinished callback, it will be called either success or failed.
-    void SetOnSyncFinished(const OnSyncFinished &callback);
+  // Set the OnSyncFinished callback, it will be called either success or
+  // failed.
+  void SetOnSyncFinished(const OnSyncFinished &callback);
 
-    // Set the sync status, running or finished
-    void SetStatus(const std::string &deviceId, int status);
+  // Set the sync status, running or finished
+  void SetStatus(const std::string &deviceId, int status);
 
-    // Set the unfinished devices sync status, running or finished
-    void SetUnfinishedDevStatus(int status);
+  // Set the unfinished devices sync status, running or finished
+  void SetUnfinishedDevStatus(int status);
 
-    // Set the identifier, used in SyncOperation::Finished
-    void SetIdentifier(const std::vector<uint8_t> &identifier);
+  // Set the identifier, used in SyncOperation::Finished
+  void SetIdentifier(const std::vector<uint8_t> &identifier);
 
-    // Get the sync status, running or finished
-    int GetStatus(const std::string &deviceId) const;
+  // Get the sync status, running or finished
+  int GetStatus(const std::string &deviceId) const;
 
-    // Get the sync id.
-    uint32_t GetSyncId() const;
+  // Get the sync id.
+  uint32_t GetSyncId() const;
 
-    // Get the sync mode
-    int GetMode() const;
+  // Get the sync mode
+  int GetMode() const;
 
-    // Used to call the onFinished and caller's on complete
-    void Finished();
+  // Used to call the onFinished and caller's on complete
+  void Finished();
 
-    // Get the deviceId of this sync status
-    const std::vector<std::string> &GetDevices() const;
+  // Get the deviceId of this sync status
+  const std::vector<std::string> &GetDevices() const;
 
-    // Wait if it's a block sync
-    void WaitIfNeed();
+  // Wait if it's a block sync
+  void WaitIfNeed();
 
-    // Notify if it's a block sync
-    void NotifyIfNeed();
+  // Notify if it's a block sync
+  void NotifyIfNeed();
 
-    // Return if this sync is auto sync
-    bool IsAutoSync() const;
+  // Return if this sync is auto sync
+  bool IsAutoSync() const;
 
-    // Return if this sync is block sync
-    bool IsBlockSync() const;
+  // Return if this sync is block sync
+  bool IsBlockSync() const;
 
-    // Return if this sync is AUTO_SUBSCRIBE_QUERY
-    bool IsAutoControlCmd() const;
+  // Return if this sync is AUTO_SUBSCRIBE_QUERY
+  bool IsAutoControlCmd() const;
 
-    // Check if All devices sync finished.
-    bool CheckIsAllFinished() const;
+  // Check if All devices sync finished.
+  bool CheckIsAllFinished() const;
 
-    // For query sync
-    void SetQuery(const QuerySyncObject &query);
-    void GetQuery(QuerySyncObject &targetObject) const;
-    bool IsQuerySync() const;
-    std::string GetQueryId() const;
-    static SyncType GetSyncType(int mode);
-    static int TransferSyncMode(int mode);
+  // For query sync
+  void SetQuery(const QuerySyncObject &query);
+  void GetQuery(QuerySyncObject &targetObject) const;
+  bool IsQuerySync() const;
+  std::string GetQueryId() const;
+  static SyncType GetSyncType(int mode);
+  static int TransferSyncMode(int mode);
 
-    static DBStatus DBStatusTrans(int operationStatus);
+  static DBStatus DBStatusTrans(int operationStatus);
 
-    void SetSyncContext(RefObject *context);
+  void SetSyncContext(RefObject *context);
 
 protected:
-    virtual ~SyncOperation();
+  virtual ~SyncOperation();
 
-    RefObject *context_ = nullptr;
+  RefObject *context_ = nullptr;
+
 private:
-    DECLARE_OBJECT_TAG(SyncOperation);
+  DECLARE_OBJECT_TAG(SyncOperation);
 
-    // called by destruction
-    void Finalize();
+  // called by destruction
+  void Finalize();
 
-    static std::string GetFinishDetailMsg(const std::map<std::string, int> &finishStatus);
+  static std::string
+  GetFinishDetailMsg(const std::map<std::string, int> &finishStatus);
 
-    // The device list
-    const std::vector<std::string> devices_;
+  // The device list
+  const std::vector<std::string> devices_;
 
-    // The Syncid
-    uint32_t syncId_;
+  // The Syncid
+  uint32_t syncId_;
 
-    // The sync mode_ see SyncMode
-    int mode_;
+  // The sync mode_ see SyncMode
+  int mode_;
 
-    // The callback caller registered
-    UserCallback userCallback_;
+  // The callback caller registered
+  UserCallback userCallback_;
 
-    // The callback caller registered, when sync timeout, call
-    OnSyncFinished onFinished_;
+  // The callback caller registered, when sync timeout, call
+  OnSyncFinished onFinished_;
 
-    // The callback caller registered, will be called when destruction.
-    OnSyncFinalize onFinalize_;
+  // The callback caller registered, will be called when destruction.
+  OnSyncFinalize onFinalize_;
 
-    // The device id we sync with
-    std::map<std::string, int> statuses_;
+  // The device id we sync with
+  std::map<std::string, int> statuses_;
 
-    // Is this operation is a block sync
-    volatile bool isBlockSync_;
+  // Is this operation is a block sync
+  volatile bool isBlockSync_;
 
-    // Is this operation is an auto sync
-    volatile bool isAutoSync_;
+  // Is this operation is an auto sync
+  volatile bool isAutoSync_;
 
-    // Is this operation has finished
-    volatile bool isFinished_;
+  // Is this operation has finished
+  volatile bool isFinished_;
 
-    // Used for block sync
-    std::unique_ptr<SemaphoreUtils> semaphore_;
+  // Used for block sync
+  std::unique_ptr<SemaphoreUtils> semaphore_;
 
-    mutable std::mutex queryMutex_;
-    QuerySyncObject query_;
-    volatile bool isQuerySync_;
+  mutable std::mutex queryMutex_;
+  QuerySyncObject query_;
+  volatile bool isQuerySync_;
 
-    volatile bool isAutoSubscribe_;
+  volatile bool isAutoSubscribe_;
 
-    // record identifier used to call ScheduleQueuedTask in SyncOperation::Finished
-    std::string identifier_;
+  // record identifier used to call ScheduleQueuedTask in
+  // SyncOperation::Finished
+  std::string identifier_;
 };
 } // namespace DistributedDB
 
-#endif  // SYNC_OPERATION_H
+#endif // SYNC_OPERATION_H

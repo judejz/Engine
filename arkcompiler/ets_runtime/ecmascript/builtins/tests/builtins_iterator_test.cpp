@@ -27,6 +27,5 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::builtins;
 
 namespace panda::test {
-class BuiltinsIteratorTest : public BaseTestWithScope<false> {
-};
-}  // namespace panda::test
+class BuiltinsIteratorTest : public BaseTestWithScope<false> {};
+} // namespace panda::test

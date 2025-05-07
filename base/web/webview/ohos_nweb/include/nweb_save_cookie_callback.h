@@ -30,7 +30,7 @@ public:
             callback_(result);
         }
     }
-    void SetCallBack(const std::function<void(bool)> &&callback)
+    void SetCallBack(const std::function<void(bool)>&& callback)
     {
         callback_ = callback;
     }

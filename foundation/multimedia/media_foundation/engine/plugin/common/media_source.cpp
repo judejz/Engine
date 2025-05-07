@@ -20,40 +20,27 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 MediaSource::MediaSource(std::string uri)
-    : uri_(std::move(uri)), type_(SourceType::SOURCE_TYPE_URI)
-{
-}
+    : uri_(std::move(uri)), type_(SourceType::SOURCE_TYPE_URI) {}
 
 MediaSource::MediaSource(std::shared_ptr<DataConsumer> dataStream)
-    : type_(SourceType::SOURCE_TYPE_STREAM), dataConsumer_(std::move(dataStream))
-{
+    : type_(SourceType::SOURCE_TYPE_STREAM),
+      dataConsumer_(std::move(dataStream)) {}
+
+MediaSource::MediaSource(std::string uri,
+                         std::map<std::string, std::string> header)
+    : uri_(std::move(uri)), header_(std::move(header)) {}
+
+SourceType MediaSource::GetSourceType() const { return type_; }
+
+const std::string &MediaSource::GetSourceUri() const { return uri_; }
+
+const std::map<std::string, std::string> &MediaSource::GetSourceHeader() const {
+  return header_;
 }
 
-MediaSource::MediaSource(std::string uri, std::map<std::string, std::string> header)
-    : uri_(std::move(uri)), header_(std::move(header))
-{
-}
-
-SourceType MediaSource::GetSourceType() const
-{
-    return type_;
-}
-
-const std::string &MediaSource::GetSourceUri() const
-{
-    return uri_;
-}
-
-const std::map<std::string, std::string> &MediaSource::GetSourceHeader() const
-{
-    return header_;
-}
-
-std::shared_ptr<DataConsumer> MediaSource::GetDataConsumer() const
-{
-    return dataConsumer_;
+std::shared_ptr<DataConsumer> MediaSource::GetDataConsumer() const {
+  return dataConsumer_;
 }
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS
-

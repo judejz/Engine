@@ -39,24 +39,25 @@ public:
 
     int32_t GetAppCert(uint8_t* uriData, uint8_t* certData, uint32_t* len) override;
 
-    int32_t Sign(const uint8_t* uri, const uint8_t* certData, uint32_t certDataLen,
-        uint8_t* signData, uint32_t signDataLen) override;
+    int32_t Sign(const uint8_t* uri, const uint8_t* certData, uint32_t certDataLen, uint8_t* signData,
+        uint32_t signDataLen) override;
 
-    int32_t GetCertDataBySubject(const char *subjectName, uint8_t* certData, int32_t certType) override;
+    int32_t GetCertDataBySubject(const char* subjectName, uint8_t* certData, int32_t certType) override;
 
     bool GetTrustAnchorsForHostName(const std::string& hostname, std::vector<std::string>& certs) override;
 
     bool GetPinSetForHostName(const std::string& hostname, std::vector<std::string>& pins) override;
+
 private:
-    int32_t InitCertList(struct CertList **cList);
+    int32_t InitCertList(struct CertList** cList);
 
-    int32_t InitCertInfo(struct CertInfo *certInfo);
+    int32_t InitCertInfo(struct CertInfo* certInfo);
 
-    int32_t GetCertInfo(char *uri, struct CertInfo *certInfo, int32_t certType);
+    int32_t GetCertInfo(char* uri, struct CertInfo* certInfo, int32_t certType);
 
-    void FreeCMBlobData(struct CmBlob *blob);
+    void FreeCMBlobData(struct CmBlob* blob);
 
-    void FreeCertList(CertList *certList);
+    void FreeCertList(CertList* certList);
 };
 
 } // namespace OHOS::NWeb

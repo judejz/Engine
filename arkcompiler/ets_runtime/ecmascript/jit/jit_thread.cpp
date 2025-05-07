@@ -19,61 +19,48 @@
 #include "ecmascript/runtime.h"
 
 namespace panda::ecmascript {
-JitThread::JitThread(JitVM *jitVM) : JSThread(jitVM, ThreadType::JIT_THREAD) {};
+JitThread::JitThread(JitVM *jitVM) : JSThread(jitVM, ThreadType::JIT_THREAD){};
 
-JSThread *JitThread::GetHostThread() const
-{
-    return hostThread_;
+JSThread *JitThread::GetHostThread() const { return hostThread_; }
+
+void JitThread::SetHostThread(JSThread *thread) { hostThread_ = thread; }
+
+JitVM *JitThread::GetJitVM() const {
+  return static_cast<JitVM *>(JSThread::GetEcmaVM());
 }
 
-void JitThread::SetHostThread(JSThread *thread)
-{
-    hostThread_ = thread;
+JitVM *JitVM::Create() {
+  auto vm = new JitVM();
+  JitThread *thread = new JitThread(vm);
+  vm->jitThread_ = thread;
+
+  // super ecmavm
+  vm->InitializeForJit(thread);
+  return vm;
 }
 
-JitVM *JitThread::GetJitVM() const
-{
-    return static_cast<JitVM*>(JSThread::GetEcmaVM());
+JitVM::~JitVM() {}
+
+void JitVM::Destroy(EcmaVM *compilerVm) {
+  JitVM *jitVM = static_cast<JitVM *>(compilerVm);
+  delete jitVM->jitThread_;
+  jitVM->jitThread_ = nullptr;
+
+  delete jitVM;
 }
 
-JitVM *JitVM::Create()
-{
-    auto vm = new JitVM();
-    JitThread *thread = new JitThread(vm);
-    vm->jitThread_ = thread;
+void JitVM::SetHostVM(JSThread *hostThread) {
+  hostVm_ = hostThread->GetEcmaVM();
+  jitThread_->SetHostThread(hostThread);
 
-    // super ecmavm
-    vm->InitializeForJit(thread);
-    return vm;
+  const GlobalEnvConstants *constants = hostThread->GlobalConstants();
+  jitThread_->SetGlobalConstants(constants);
 }
 
-JitVM::~JitVM()
-{
+void JitVM::ReSetHostVM() {
+  hostVm_ = nullptr;
+  jitThread_->SetHostThread(nullptr);
+  jitThread_->SetGlobalConstants(nullptr);
 }
 
-void JitVM::Destroy(EcmaVM *compilerVm)
-{
-    JitVM *jitVM = static_cast<JitVM*>(compilerVm);
-    delete jitVM->jitThread_;
-    jitVM->jitThread_ = nullptr;
-
-    delete jitVM;
-}
-
-void JitVM::SetHostVM(JSThread *hostThread)
-{
-    hostVm_ = hostThread->GetEcmaVM();
-    jitThread_->SetHostThread(hostThread);
-
-    const GlobalEnvConstants *constants = hostThread->GlobalConstants();
-    jitThread_->SetGlobalConstants(constants);
-}
-
-void JitVM::ReSetHostVM()
-{
-    hostVm_ = nullptr;
-    jitThread_->SetHostThread(nullptr);
-    jitThread_->SetGlobalConstants(nullptr);
-}
-
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

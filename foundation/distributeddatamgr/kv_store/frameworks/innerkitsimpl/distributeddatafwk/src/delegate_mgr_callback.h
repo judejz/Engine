@@ -22,32 +22,28 @@ namespace OHOS {
 namespace AppDistributedKv {
 class DelegateMgrCallback : public DistributedKv::DbMetaCallbackDelegate {
 public:
-    virtual ~DelegateMgrCallback() {}
+  virtual ~DelegateMgrCallback() {}
 
-    explicit DelegateMgrCallback(DistributedDB::KvStoreDelegateManager *delegate)
-        : delegate_(delegate) {}
+  explicit DelegateMgrCallback(DistributedDB::KvStoreDelegateManager *delegate)
+      : delegate_(delegate) {}
 
-    bool GetKvStoreDiskSize(const std::string &storeId, uint64_t &size) override
-    {
-        if (IsDestruct()) {
-            return false;
-        }
-        return delegate_->GetKvStoreDiskSize(storeId, size) == DistributedDB::DBStatus::OK;
+  bool GetKvStoreDiskSize(const std::string &storeId, uint64_t &size) override {
+    if (IsDestruct()) {
+      return false;
     }
+    return delegate_->GetKvStoreDiskSize(storeId, size) ==
+           DistributedDB::DBStatus::OK;
+  }
 
-    void GetKvStoreKeys(std::vector<DistributedKv::StoreInfo> &entries) override
-    {
-        (void) entries;
-    }
+  void GetKvStoreKeys(std::vector<DistributedKv::StoreInfo> &entries) override {
+    (void)entries;
+  }
 
-    bool IsDestruct()
-    {
-        return delegate_ == nullptr;
-    }
+  bool IsDestruct() { return delegate_ == nullptr; }
 
 private:
-    DistributedDB::KvStoreDelegateManager *delegate_ {};
+  DistributedDB::KvStoreDelegateManager *delegate_{};
 };
-}  // namespace AppDistributedKv
-}  // namespace OHOS
+} // namespace AppDistributedKv
+} // namespace OHOS
 #endif // DISTRIBUTEDDATAMGR_DELEGATE_MGR_CALLBACK_H

@@ -46,8 +46,8 @@ public:
  */
 HWTEST_F(WebAccessibilityPropertyTestNg, WebAccessibilityPropertyIsScrollable001, TestSize.Level1)
 {
-    auto frameNode = FrameNode::GetOrCreateFrameNode(V2::WEB_ETS_TAG,
-        ViewStackProcessor::GetInstance()->ClaimNodeId(), []() { return AceType::MakeRefPtr<WebPattern>(); });
+    auto frameNode = FrameNode::GetOrCreateFrameNode(V2::WEB_ETS_TAG, ViewStackProcessor::GetInstance()->ClaimNodeId(),
+        []() { return AceType::MakeRefPtr<WebPattern>(); });
     ASSERT_NE(frameNode, nullptr);
     auto webPattern = frameNode->GetPattern<WebPattern>();
     ASSERT_NE(webPattern, nullptr);

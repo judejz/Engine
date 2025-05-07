@@ -15,8 +15,8 @@
 #ifndef NET_FIREWALL_EVENT_H
 #define NET_FIREWALL_EVENT_H
 
-#include "netfirewall_types.h"
 #include "netfirewall_event_map.h"
+#include "netfirewall_types.h"
 
 /**
  * @brief output event to ring buffer for user polling
@@ -153,7 +153,7 @@ static __always_inline void log_dbg3(enum debug_type type, enum stream_dir dir, 
 }
 
 static __always_inline void log_dbg4(enum debug_type type, enum stream_dir dir, __u32 arg1, __u32 arg2, __u32 arg3,
-    __u32 arg4)
+                                     __u32 arg4)
 {
     struct debug_event ev = {
         .type = type,
@@ -168,7 +168,7 @@ static __always_inline void log_dbg4(enum debug_type type, enum stream_dir dir, 
 }
 
 static __always_inline void log_dbg5(enum debug_type type, enum stream_dir dir, __u32 arg1, __u32 arg2, __u32 arg3,
-    __u32 arg4, __u32 arg5)
+                                     __u32 arg4, __u32 arg5)
 {
     struct debug_event ev = {
         .type = type,

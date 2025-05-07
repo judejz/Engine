@@ -41,9 +41,9 @@ public:
      * @param outType Indicates a NotificationContent object
      * @return Returns true if success, returns false otherwise
      */
-    static bool ContentTypeJSToC(const ContentType &inType, NotificationContent::Type &outType);
+    static bool ContentTypeJSToC(const ContentType& inType, NotificationContent::Type& outType);
 };
-}
-}
+} // namespace NotificationNapi
+} // namespace OHOS
 
 #endif

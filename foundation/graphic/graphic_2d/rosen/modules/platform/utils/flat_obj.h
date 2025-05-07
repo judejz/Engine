@@ -29,11 +29,11 @@
 #include <sys/types.h>
 
 #ifdef BINDER_IPC_32BIT
-    typedef uint32_t binder_size_t;
-    typedef uint32_t binder_uintptr_t;
+typedef uint32_t binder_size_t;
+typedef uint32_t binder_uintptr_t;
 #else
-    typedef uint64_t binder_size_t;
-    typedef uint64_t binder_uintptr_t;
+typedef uint64_t binder_size_t;
+typedef uint64_t binder_uintptr_t;
 #endif
 
 struct parcel_binder_object_header {
@@ -49,15 +49,15 @@ struct parcel_flat_binder_object {
     binder_uintptr_t cookie;
 };
 #else // !_WIN32
-#include <sys/types.h>
 #include <linux/types.h>
+#include <sys/types.h>
 
 #ifdef BINDER_IPC_32BIT
-    typedef __u32 binder_size_t;
-    typedef __u32 binder_uintptr_t;
+typedef __u32 binder_size_t;
+typedef __u32 binder_uintptr_t;
 #else
-    typedef __u64 binder_size_t;
-    typedef __u64 binder_uintptr_t;
+typedef __u64 binder_size_t;
+typedef __u64 binder_uintptr_t;
 #endif
 
 struct parcel_binder_object_header {

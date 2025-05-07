@@ -50,7 +50,7 @@ bool UnwrapStringByPropertyName(napi_env env, napi_value jsObject, const char* p
 napi_value GetPropertyValueByPropertyName(
     napi_env env, napi_value jsObject, const char* propertyName, napi_valuetype expectType);
 
-bool SetPropertyValueByPropertyName(napi_env env, napi_value jsObject, const char *propertyName, napi_value value);
+bool SetPropertyValueByPropertyName(napi_env env, napi_value jsObject, const char* propertyName, napi_value value);
 
 /**
  * @brief Indicates the specified attribute exists in the object passed by JS.

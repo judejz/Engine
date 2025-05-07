@@ -31,8 +31,8 @@ public:
     void SetSelectedChangeEvent(std::function<void(const std::string&)>&& selectedChangeEvent) override;
     void SetOnRequestDataEvent(std::function<void(const std::string&)>&& requestData) override;
     void SetDirection(const int32_t dir) override;
-    void SetCurrentDayStyle(const CurrentDayStyleData& currentDayStyleData,
-        const CurrentDayStyleData& CurrentDayStyleDataImpl) override;
+    void SetCurrentDayStyle(
+        const CurrentDayStyleData& currentDayStyleData, const CurrentDayStyleData& CurrentDayStyleDataImpl) override;
     void SetNonCurrentDayStyle(const NonCurrentDayStyleData& nonCurrentDayStyleData) override;
     void SetTodayStyle(const TodayStyleData& style) override;
     void SetWeekStyle(const WeekStyleData& style) override;
