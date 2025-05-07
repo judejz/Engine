@@ -25,10 +25,9 @@
 #include "core/common/form_manager.h"
 #include "frameworks/base/json/json_util.h"
 
-
 namespace OHOS::Ace {
 namespace {
-    constexpr int32_t ERR_OK = 0;
+constexpr int32_t ERR_OK = 0;
 }
 int32_t FormUtilsImpl::RouterEvent(
     const int64_t formId, const std::string& action, const int32_t containerId, const std::string& defaultBundleName)
@@ -79,8 +78,8 @@ int32_t FormUtilsImpl::RouterEvent(
     return AppExecFwk::FormMgr::GetInstance().RouterEvent(formId, want, token_);
 }
 
-int32_t FormUtilsImpl::RequestPublishFormEvent(const AAFwk::Want& want,
-    const std::string& formBindingDataStr, std::function<void(int32_t, int64_t&, std::string&)> numCallBack)
+int32_t FormUtilsImpl::RequestPublishFormEvent(const AAFwk::Want& want, const std::string& formBindingDataStr,
+    std::function<void(int32_t, int64_t&, std::string&)> numCallBack)
 {
     std::unique_ptr<AppExecFwk::FormProviderData> formBindingData = std::make_unique<AppExecFwk::FormProviderData>();
     bool withFormBindingData = false;
@@ -93,8 +92,8 @@ int32_t FormUtilsImpl::RequestPublishFormEvent(const AAFwk::Want& want,
     int64_t formId = 0;
     std::string errMsg;
     formBindingData->ParseProxies(formDataProxies);
-    int32_t ret = AppExecFwk::FormMgr::GetInstance().RequestPublishFormWithSnapshot(const_cast<Want&>(want),
-        withFormBindingData, formBindingData, formId, formDataProxies);
+    int32_t ret = AppExecFwk::FormMgr::GetInstance().RequestPublishFormWithSnapshot(
+        const_cast<Want&>(want), withFormBindingData, formBindingData, formId, formDataProxies);
     if (ret != ERR_OK) {
         errMsg = OHOS::AppExecFwk::FormMgr::GetInstance().GetErrorMessage(ret);
         numCallBack(ret, formId, errMsg);

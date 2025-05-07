@@ -18,14 +18,14 @@
 
 #include <array>
 #include <stdint.h>
-#include <vector>
 #include <unordered_map>
+#include <vector>
 
 #include "graphic_error.h"
-#include "surface_type.h"
-#include "hdi_layer.h"
 #include "hdi_framebuffer_surface.h"
+#include "hdi_layer.h"
 #include "hdi_screen.h"
+#include "surface_type.h"
 #include "vsync_sampler.h"
 
 namespace OHOS {
@@ -49,8 +49,8 @@ public:
     static constexpr uint32_t COMPOSITION_RECORDS_NUM = HdiLayer::FRAME_RECORDS_NUM;
 
     /* for RS begin */
-    void SetLayerInfo(const std::vector<LayerInfoPtr> &layerInfos);
-    void SetOutputDamages(const std::vector<GraphicIRect> &outputDamages);
+    void SetLayerInfo(const std::vector<LayerInfoPtr>& layerInfos);
+    void SetOutputDamages(const std::vector<GraphicIRect>& outputDamages);
     uint32_t GetScreenId() const;
     void SetLayerCompCapacity(uint32_t layerCompositionCapacity);
     uint32_t GetLayerCompCapacity() const;
@@ -72,10 +72,10 @@ public:
     const std::vector<GraphicIRect>& GetOutputDamages();
     sptr<Surface> GetFrameBufferSurface();
     std::unique_ptr<FrameBufferEntry> GetFramebuffer();
-    void Dump(std::string &result) const;
-    void DumpFps(std::string &result, const std::string &arg) const;
-    void DumpHitchs(std::string &result, const std::string &arg) const;
-    void ClearFpsDump(std::string &result, const std::string &arg);
+    void Dump(std::string& result) const;
+    void DumpFps(std::string& result, const std::string& arg) const;
+    void DumpHitchs(std::string& result, const std::string& arg) const;
+    void ClearFpsDump(std::string& result, const std::string& arg);
     void SetDirectClientCompEnableStatus(bool enableStatus);
     bool GetDirectClientCompEnableStatus() const;
     GSError ClearFrameBuffer();
@@ -85,10 +85,10 @@ public:
     RosenError SetHdiOutputDevice(HdiDevice* device);
     int32_t PreProcessLayersComp();
     int32_t UpdateLayerCompType();
-    int32_t FlushScreen(std::vector<LayerPtr> &compClientLayers);
-    int32_t SetScreenClientInfo(const FrameBufferEntry &fbEntry);
-    int32_t Commit(sptr<SyncFence> &fbFence);
-    int32_t CommitAndGetReleaseFence(sptr<SyncFence> &fbFence, int32_t &skipState, bool &needFlush, bool isValidated);
+    int32_t FlushScreen(std::vector<LayerPtr>& compClientLayers);
+    int32_t SetScreenClientInfo(const FrameBufferEntry& fbEntry);
+    int32_t Commit(sptr<SyncFence>& fbFence);
+    int32_t CommitAndGetReleaseFence(sptr<SyncFence>& fbFence, int32_t& skipState, bool& needFlush, bool isValidated);
     int32_t UpdateInfosAfterCommit(sptr<SyncFence> fbFence);
     int32_t ReleaseFramebuffer(const sptr<SyncFence>& releaseFence);
     std::map<LayerInfoPtr, sptr<SyncFence>> GetLayersReleaseFence();
@@ -98,7 +98,7 @@ public:
     int32_t GetBufferCacheSize();
 
 private:
-    HdiDevice *device_ = nullptr;
+    HdiDevice* device_ = nullptr;
     sptr<VSyncSampler> sampler_ = nullptr;
 
     std::vector<sptr<SyncFence>> historicalPresentfences_;
@@ -120,7 +120,7 @@ private:
     std::vector<GraphicIRect> outputDamages_;
     bool directClientCompositionEnabled_ = true;
 
-    std::vector<sptr<SurfaceBuffer> > bufferCache_;
+    std::vector<sptr<SurfaceBuffer>> bufferCache_;
     uint32_t bufferCacheCountMax_ = 0;
     mutable std::mutex mutex_;
 
@@ -130,10 +130,10 @@ private:
     // DISPLAYENGINE
     bool arsrPreEnabled_ = false;
 
-    int32_t CreateLayerLocked(uint64_t surfaceId, const LayerInfoPtr &layerInfo);
+    int32_t CreateLayerLocked(uint64_t surfaceId, const LayerInfoPtr& layerInfo);
     void DeletePrevLayersLocked();
     void ResetLayerStatusLocked();
-    void ReorderLayerInfoLocked(std::vector<LayerDumpInfo> &dumpLayerInfos) const;
+    void ReorderLayerInfoLocked(std::vector<LayerDumpInfo>& dumpLayerInfos) const;
     void UpdatePrevLayerInfoLocked();
     void ReleaseSurfaceBuffer(sptr<SyncFence>& releaseFence);
     void RecordCompositionTime(int64_t timeStamp);
@@ -141,7 +141,7 @@ private:
     bool CheckAndUpdateClientBufferCahce(sptr<SurfaceBuffer> buffer, uint32_t& index);
 
     // DISPLAY ENGINE
-    bool CheckIfDoArsrPre(const LayerInfoPtr &layerInfo);
+    bool CheckIfDoArsrPre(const LayerInfoPtr& layerInfo);
 
     void ClearBufferCache();
     std::map<LayerInfoPtr, sptr<SyncFence>> GetLayersReleaseFenceLocked();

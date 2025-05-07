@@ -16,8 +16,6 @@
 #ifndef MEDIA_PIPELINE_DEMUXER_FILTER_H
 #define MEDIA_PIPELINE_DEMUXER_FILTER_H
 
-#include <atomic>
-#include <string>
 #include "foundation/osal/thread/mutex.h"
 #include "foundation/osal/thread/task.h"
 #include "pipeline/core/filter_base.h"
@@ -26,137 +24,147 @@
 #include "pipeline/filters/demux/type_finder.h"
 #include "plugin/common/plugin_types.h"
 #include "plugin/core/demuxer.h"
+#include <atomic>
+#include <string>
 
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
 class DemuxerFilter : public FilterBase {
 public:
-    explicit DemuxerFilter(std::string name);
+  explicit DemuxerFilter(std::string name);
 
-    ~DemuxerFilter() override;
+  ~DemuxerFilter() override;
 
-    void Init(EventReceiver* receiver, FilterCallback* callback) override;
+  void Init(EventReceiver *receiver, FilterCallback *callback) override;
 
-    ErrorCode Prepare() override;
+  ErrorCode Prepare() override;
 
-    ErrorCode Start() override;
+  ErrorCode Start() override;
 
-    ErrorCode Stop() override;
+  ErrorCode Stop() override;
 
-    ErrorCode Pause() override;
+  ErrorCode Pause() override;
 
-    void FlushStart() override;
+  void FlushStart() override;
 
-    void FlushEnd() override;
+  void FlushEnd() override;
 
-    ErrorCode SetParameter(int32_t key, const Plugin::Any& value) override;
+  ErrorCode SetParameter(int32_t key, const Plugin::Any &value) override;
 
-    ErrorCode GetParameter(int32_t key, Plugin::Any& value) override;
+  ErrorCode GetParameter(int32_t key, Plugin::Any &value) override;
 
-    /**
-     *
-     * @param inPort
-     * @param buffer
-     * @param offset always ignore this parameter
-     * @return
-     */
-    ErrorCode PushData(const std::string& inPort, const AVBufferPtr& buffer, int64_t offset) override;
+  /**
+   *
+   * @param inPort
+   * @param buffer
+   * @param offset always ignore this parameter
+   * @return
+   */
+  ErrorCode PushData(const std::string &inPort, const AVBufferPtr &buffer,
+                     int64_t offset) override;
 
-    bool Negotiate(const std::string& inPort,
-                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                   Plugin::Capability& negotiatedCap,
-                   const Plugin::Meta& upstreamParams,
-                   Plugin::Meta& downstreamParams) override;
+  bool Negotiate(const std::string &inPort,
+                 const std::shared_ptr<const Plugin::Capability> &upstreamCap,
+                 Plugin::Capability &negotiatedCap,
+                 const Plugin::Meta &upstreamParams,
+                 Plugin::Meta &downstreamParams) override;
 
-    bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
+  bool Configure(const std::string &inPort,
+                 const std::shared_ptr<const Plugin::Meta> &upstreamMeta,
+                 Plugin::Meta &upstreamParams,
+                 Plugin::Meta &downstreamParams) override;
 
-    ErrorCode SeekTo(int64_t seekTime, Plugin::SeekMode mode, int64_t& realSeekTime);
+  ErrorCode SeekTo(int64_t seekTime, Plugin::SeekMode mode,
+                   int64_t &realSeekTime);
 
-    std::vector<std::shared_ptr<Plugin::Meta>> GetStreamMetaInfo() const;
+  std::vector<std::shared_ptr<Plugin::Meta>> GetStreamMetaInfo() const;
 
-    std::shared_ptr<Plugin::Meta> GetGlobalMetaInfo() const;
+  std::shared_ptr<Plugin::Meta> GetGlobalMetaInfo() const;
 
-    void StopTask(bool force);
+  void StopTask(bool force);
 
 private:
-    class DataSourceImpl;
+  class DataSourceImpl;
 
-    enum class DemuxerState { DEMUXER_STATE_NULL, DEMUXER_STATE_PARSE_HEADER, DEMUXER_STATE_PARSE_FRAME };
+  enum class DemuxerState {
+    DEMUXER_STATE_NULL,
+    DEMUXER_STATE_PARSE_HEADER,
+    DEMUXER_STATE_PARSE_FRAME
+  };
 
-    struct StreamTrackInfo {
-        uint32_t trackId = 0;
-        std::shared_ptr<OutPort> port = nullptr;
-        bool needNegoCaps = false;
+  struct StreamTrackInfo {
+    uint32_t trackId = 0;
+    std::shared_ptr<OutPort> port = nullptr;
+    bool needNegoCaps = false;
 
-        StreamTrackInfo(uint32_t trackId, std::shared_ptr<OutPort> port, bool needNegoCaps)
-            : trackId(trackId), port(std::move(port)), needNegoCaps(needNegoCaps)
-        {
-        }
-    };
+    StreamTrackInfo(uint32_t trackId, std::shared_ptr<OutPort> port,
+                    bool needNegoCaps)
+        : trackId(trackId), port(std::move(port)), needNegoCaps(needNegoCaps) {}
+  };
 
-    struct MediaMetaData {
-        std::vector<StreamTrackInfo> trackInfos;
-        std::vector<std::shared_ptr<Plugin::Meta>> trackMetas;
-        std::shared_ptr<Plugin::Meta> globalMeta;
-    };
+  struct MediaMetaData {
+    std::vector<StreamTrackInfo> trackInfos;
+    std::vector<std::shared_ptr<Plugin::Meta>> trackMetas;
+    std::shared_ptr<Plugin::Meta> globalMeta;
+  };
 
-    void Reset();
+  void Reset();
 
-    void InitTypeFinder();
+  void InitTypeFinder();
 
-    bool CreatePlugin(std::string pluginName);
+  bool CreatePlugin(std::string pluginName);
 
-    bool InitPlugin(std::string pluginName);
+  bool InitPlugin(std::string pluginName);
 
-    void ActivatePullMode();
+  void ActivatePullMode();
 
-    void ActivatePushMode();
+  void ActivatePushMode();
 
-    void MediaTypeFound(std::string pluginName);
+  void MediaTypeFound(std::string pluginName);
 
-    void InitMediaMetaData(const Plugin::MediaInfoHelper& mediaInfo);
+  void InitMediaMetaData(const Plugin::MediaInfoHelper &mediaInfo);
 
-    bool IsOffsetValid(int64_t offset) const;
+  bool IsOffsetValid(int64_t offset) const;
 
-    bool PrepareStreams(const Plugin::MediaInfoHelper& mediaInfo);
+  bool PrepareStreams(const Plugin::MediaInfoHelper &mediaInfo);
 
-    ErrorCode ReadFrame(AVBuffer& buffer, uint32_t& trackId);
+  ErrorCode ReadFrame(AVBuffer &buffer, uint32_t &trackId);
 
-    std::shared_ptr<Plugin::Meta> GetTrackMeta(uint32_t trackId);
+  std::shared_ptr<Plugin::Meta> GetTrackMeta(uint32_t trackId);
 
-    void SendEventEos();
+  void SendEventEos();
 
-    void HandleFrame(const AVBufferPtr& bufferPtr, uint32_t trackId);
+  void HandleFrame(const AVBufferPtr &bufferPtr, uint32_t trackId);
 
-    void NegotiateDownstream();
+  void NegotiateDownstream();
 
-    void UpdateStreamMeta(std::shared_ptr<Plugin::Meta>& streamMeta,
-        Plugin::Capability& negotiatedCap, Plugin::Meta& downstreamParams);
+  void UpdateStreamMeta(std::shared_ptr<Plugin::Meta> &streamMeta,
+                        Plugin::Capability &negotiatedCap,
+                        Plugin::Meta &downstreamParams);
 
-    void DemuxerLoop();
+  void DemuxerLoop();
 
-    void ReportVideoSize(const Plugin::MediaInfoHelper& mediaInfo);
+  void ReportVideoSize(const Plugin::MediaInfoHelper &mediaInfo);
 
-    Plugin::Seekable seekable_;
-    std::string uri_;
-    uint64_t mediaDataSize_;
-    int64_t duration_;
-    std::shared_ptr<OSAL::Task> task_;
-    std::shared_ptr<TypeFinder> typeFinder_;
-    std::shared_ptr<DataPacker> dataPacker_;
+  Plugin::Seekable seekable_;
+  std::string uri_;
+  uint64_t mediaDataSize_;
+  int64_t duration_;
+  std::shared_ptr<OSAL::Task> task_;
+  std::shared_ptr<TypeFinder> typeFinder_;
+  std::shared_ptr<DataPacker> dataPacker_;
 
-    std::string pluginName_;
-    std::shared_ptr<Plugin::Demuxer> plugin_;
-    std::atomic<DemuxerState> pluginState_;
-    std::shared_ptr<Plugin::Allocator> pluginAllocator_;
-    std::shared_ptr<DataSourceImpl> dataSource_;
-    MediaMetaData mediaMetaData_;
+  std::string pluginName_;
+  std::shared_ptr<Plugin::Demuxer> plugin_;
+  std::atomic<DemuxerState> pluginState_;
+  std::shared_ptr<Plugin::Allocator> pluginAllocator_;
+  std::shared_ptr<DataSourceImpl> dataSource_;
+  MediaMetaData mediaMetaData_;
 
-    std::function<bool(uint64_t, size_t)> checkRange_;
-    std::function<bool(uint64_t, size_t, AVBufferPtr&)> peekRange_;
-    std::function<bool(uint64_t, size_t, AVBufferPtr&)> getRange_;
+  std::function<bool(uint64_t, size_t)> checkRange_;
+  std::function<bool(uint64_t, size_t, AVBufferPtr &)> peekRange_;
+  std::function<bool(uint64_t, size_t, AVBufferPtr &)> getRange_;
 };
 } // namespace Pipeline
 } // namespace Media

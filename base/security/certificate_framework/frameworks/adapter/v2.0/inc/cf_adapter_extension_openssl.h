@@ -21,8 +21,8 @@
 #include "cf_type.h"
 
 typedef struct {
-    CfBase base;
-    X509_EXTENSIONS *exts;
+  CfBase base;
+  X509_EXTENSIONS *exts;
 } CfOpensslExtensionObj;
 
 #ifdef __cplusplus
@@ -33,15 +33,19 @@ int32_t CfOpensslCreateExtension(const CfEncodingBlob *inData, CfBase **object);
 
 void CfOpensslDestoryExtension(CfBase **object);
 
-int32_t CfOpensslGetOids(const CfBase *object, CfExtensionOidType type, CfBlobArray *out);
+int32_t CfOpensslGetOids(const CfBase *object, CfExtensionOidType type,
+                         CfBlobArray *out);
 
-int32_t CfOpensslGetEntry(const CfBase *object, CfExtensionEntryType type, const CfBlob *oid, CfBlob *out);
+int32_t CfOpensslGetEntry(const CfBase *object, CfExtensionEntryType type,
+                          const CfBlob *oid, CfBlob *out);
 
 int32_t CfOpensslCheckCA(const CfBase *object, int32_t *pathLen);
 
-int32_t CfOpensslGetExtensionItem(const CfBase *object, CfItemId id, CfBlob *out);
+int32_t CfOpensslGetExtensionItem(const CfBase *object, CfItemId id,
+                                  CfBlob *out);
 
-int32_t CfOpensslHasUnsupportedCriticalExtension(const CfBase *object, bool *out);
+int32_t CfOpensslHasUnsupportedCriticalExtension(const CfBase *object,
+                                                 bool *out);
 
 #ifdef __cplusplus
 }

@@ -16,43 +16,34 @@
 #ifndef ECMASCRIPT_COMPILER_STUB_H
 #define ECMASCRIPT_COMPILER_STUB_H
 
+#include "ecmascript/compiler/call_signature.h"
 #include "ecmascript/compiler/circuit_builder-inl.h"
 #include "ecmascript/compiler/variable_type.h"
-#include "ecmascript/compiler/call_signature.h"
 
 namespace panda::ecmascript::kungfu {
 class StubBuilder;
 class Stub {
 public:
-    Stub(const CallSignature *callSignature, Circuit *circuit);
-    ~Stub();
-    NO_MOVE_SEMANTIC(Stub);
-    NO_COPY_SEMANTIC(Stub);
+  Stub(const CallSignature *callSignature, Circuit *circuit);
+  ~Stub();
+  NO_MOVE_SEMANTIC(Stub);
+  NO_COPY_SEMANTIC(Stub);
 
-    const CallSignature *GetCallSignature() const
-    {
-        return callSignature_;
-    }
+  const CallSignature *GetCallSignature() const { return callSignature_; }
 
-    const std::string &GetMethodName() const
-    {
-        return callSignature_->GetName();
-    }
+  const std::string &GetMethodName() const { return callSignature_->GetName(); }
 
-    Circuit *GetCircuit()
-    {
-        return env_.GetCircuit();
-    }
+  Circuit *GetCircuit() { return env_.GetCircuit(); }
 
-    void GenerateCircuit(const CompilationConfig *cfg);
+  void GenerateCircuit(const CompilationConfig *cfg);
 
 private:
-    void InitializeArguments();
-    const CallSignature *callSignature_;
-    CircuitBuilder builder_;
-    GateAccessor acc_;
-    Environment env_;
-    StubBuilder *stubBuilder_ {nullptr};
+  void InitializeArguments();
+  const CallSignature *callSignature_;
+  CircuitBuilder builder_;
+  GateAccessor acc_;
+  Environment env_;
+  StubBuilder *stubBuilder_{nullptr};
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_STUB_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_STUB_H

@@ -75,9 +75,9 @@ void DOMCheckboxUtil::SetChildAttr(
     }
     static const LinearMapNode<void (*)(const RefPtr<CheckboxComponent>&, const std::string&)> attrOperators[] = {
         { DOM_INPUT_CHECKED, [](const RefPtr<CheckboxComponent>& component,
-                             const std::string& value) { component->SetValue(StringToBool(value)); } },
+                                 const std::string& value) { component->SetValue(StringToBool(value)); } },
         { DOM_DISABLED, [](const RefPtr<CheckboxComponent>& component,
-                        const std::string& value) { component->SetDisabled(StringToBool(value)); } },
+                            const std::string& value) { component->SetDisabled(StringToBool(value)); } },
     };
     for (const auto& [key, value] : attrs) {
         auto operatorIter = BinarySearchFindIndex(attrOperators, ArraySize(attrOperators), key.c_str());

@@ -20,34 +20,34 @@
 
 namespace panda::es2panda::ir {
 
-void TSEnumMember::Iterate(const NodeTraverser &cb) const
-{
-    cb(key_);
+void TSEnumMember::Iterate(const NodeTraverser &cb) const {
+  cb(key_);
 
-    if (init_) {
-        cb(init_);
-    }
+  if (init_) {
+    cb(init_);
+  }
 }
 
-void TSEnumMember::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSEnumMember"}, {"id", key_}, {"initializer", AstDumper::Optional(init_)}});
+void TSEnumMember::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSEnumMember"},
+               {"id", key_},
+               {"initializer", AstDumper::Optional(init_)}});
 }
 
 void TSEnumMember::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSEnumMember::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSEnumMember::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSEnumMember::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    key_ = std::get<ir::AstNode *>(cb(key_))->AsExpression();
+void TSEnumMember::UpdateSelf(const NodeUpdater &cb,
+                              [[maybe_unused]] binder::Binder *binder) {
+  key_ = std::get<ir::AstNode *>(cb(key_))->AsExpression();
 
-    if (init_) {
-        init_ = std::get<ir::AstNode *>(cb(init_))->AsExpression();
-    }
+  if (init_) {
+    init_ = std::get<ir::AstNode *>(cb(init_))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

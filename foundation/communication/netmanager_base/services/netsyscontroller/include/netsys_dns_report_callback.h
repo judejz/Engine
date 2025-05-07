@@ -16,15 +16,15 @@
 #ifndef NETSYS_DNS_REPORT_CALLBACK_H
 #define NETSYS_DNS_REPORT_CALLBACK_H
 
-#include "refbase.h"
 #include "netsys_net_dns_result_data.h"
+#include "refbase.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 class NetsysDnsReportCallback : public RefBase {
 
 public:
-    virtual ~NetsysDnsReportCallback() {};
+    virtual ~NetsysDnsReportCallback(){};
     virtual int32_t OnDnsResultReport(uint32_t size, const std::list<OHOS::NetsysNative::NetDnsResultReport>) = 0;
 };
 } // namespace NetManagerStandard

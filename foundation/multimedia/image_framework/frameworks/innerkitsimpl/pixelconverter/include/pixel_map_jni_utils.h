@@ -23,8 +23,9 @@ namespace OHOS {
 namespace Media {
 class PixelMapJniUtilsAdapter {
 public:
-    static jarray GetBufferBaseArray(JNIEnv *env, jobject jbuffer);
-    static bool GetBufferBaseArrayOffset(JNIEnv *env, jobject jbuffer, jint &offset);
+  static jarray GetBufferBaseArray(JNIEnv *env, jobject jbuffer);
+  static bool GetBufferBaseArrayOffset(JNIEnv *env, jobject jbuffer,
+                                       jint &offset);
 };
 } // namespace Media
 } // namespace OHOS

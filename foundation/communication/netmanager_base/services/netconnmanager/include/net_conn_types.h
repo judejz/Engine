@@ -38,8 +38,8 @@ enum NetDetectionStatus {
     QUALITY_NORMAL_STATE,
     QUALITY_GOOD_STATE
 };
-using NetDetectionStateHandler = std::function<void(NetDetectionStatus netDetectionState,
-    const std::string &urlRedirect)>;
+using NetDetectionStateHandler =
+    std::function<void(NetDetectionStatus netDetectionState, const std::string &urlRedirect)>;
 } // namespace NetManagerStandard
 } // namespace OHOS
 #endif // NET_CONN_TYPES_H

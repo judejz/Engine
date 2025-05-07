@@ -26,52 +26,60 @@ namespace panda::ecmascript {
 using PathHelper = base::PathHelper;
 using BuiltinsPromiseJob = builtins::BuiltinsPromiseJob;
 
-JSTaggedValue DynamicImport::ExecuteNativeOrJsonModule(JSThread *thread, const CString &specifierString,
-                                                       ModuleTypes moduleType,
-                                                       JSHandle<JSPromiseReactionsFunction> resolve,
-                                                       JSHandle<JSPromiseReactionsFunction> reject,
-                                                       const JSPandaFile *jsPandaFile)
-{
-    ModuleManager *moduleManager = thread->GetCurrentEcmaContext()->GetModuleManager();
-    JSMutableHandle<JSTaggedValue> requiredModule(thread, thread->GlobalConstants()->GetUndefined());
-    if (moduleManager->IsLocalModuleLoaded(specifierString)) {
-        ModuleDeregister::ReviseLoadedModuleCount(thread, specifierString);
-        JSHandle<SourceTextModule> moduleRecord =
-            moduleManager->HostGetImportedModule(specifierString);
-        requiredModule.Update(moduleRecord);
+JSTaggedValue DynamicImport::ExecuteNativeOrJsonModule(
+    JSThread *thread, const CString &specifierString, ModuleTypes moduleType,
+    JSHandle<JSPromiseReactionsFunction> resolve,
+    JSHandle<JSPromiseReactionsFunction> reject,
+    const JSPandaFile *jsPandaFile) {
+  ModuleManager *moduleManager =
+      thread->GetCurrentEcmaContext()->GetModuleManager();
+  JSMutableHandle<JSTaggedValue> requiredModule(
+      thread, thread->GlobalConstants()->GetUndefined());
+  if (moduleManager->IsLocalModuleLoaded(specifierString)) {
+    ModuleDeregister::ReviseLoadedModuleCount(thread, specifierString);
+    JSHandle<SourceTextModule> moduleRecord =
+        moduleManager->HostGetImportedModule(specifierString);
+    requiredModule.Update(moduleRecord);
+  } else {
+    JSHandle<SourceTextModule> moduleRecord(
+        thread, thread->GlobalConstants()->GetUndefined());
+    if (moduleType != ModuleTypes::JSON_MODULE) {
+      // nativeModule
+      JSHandle<JSTaggedValue> nativeModuleHld =
+          moduleManager->ResolveNativeModule(specifierString, "", moduleType);
+      moduleRecord = JSHandle<SourceTextModule>::Cast(nativeModuleHld);
+      if (!SourceTextModule::LoadNativeModule(thread, moduleRecord,
+                                              moduleType)) {
+        LOG_FULL(ERROR) << " dynamically loading native module"
+                        << specifierString << " failed";
+      }
     } else {
-        JSHandle<SourceTextModule> moduleRecord(thread, thread->GlobalConstants()->GetUndefined());
-        if (moduleType != ModuleTypes::JSON_MODULE) {
-            // nativeModule
-            JSHandle<JSTaggedValue> nativeModuleHld =
-                moduleManager->ResolveNativeModule(specifierString, "", moduleType);
-            moduleRecord = JSHandle<SourceTextModule>::Cast(nativeModuleHld);
-            if (!SourceTextModule::LoadNativeModule(thread, moduleRecord, moduleType)) {
-                LOG_FULL(ERROR) << " dynamically loading native module" << specifierString << " failed";
-            }
-        } else {
-            // json
-            moduleRecord = JSHandle<SourceTextModule>::Cast(ModuleDataExtractor::ParseJsonModule(
-                thread, jsPandaFile, jsPandaFile->GetJSPandaFileDesc(), specifierString));
-        }
-        moduleRecord->SetStatus(ModuleStatus::EVALUATED);
-        moduleRecord->SetLoadingTypes(LoadingTypes::DYNAMITC_MODULE);
-        moduleRecord->SetRegisterCounts(1);
-        thread->GetEcmaVM()->PushToDeregisterModuleList(specifierString);
-        requiredModule.Update(moduleRecord);
+      // json
+      moduleRecord =
+          JSHandle<SourceTextModule>::Cast(ModuleDataExtractor::ParseJsonModule(
+              thread, jsPandaFile, jsPandaFile->GetJSPandaFileDesc(),
+              specifierString));
     }
+    moduleRecord->SetStatus(ModuleStatus::EVALUATED);
+    moduleRecord->SetLoadingTypes(LoadingTypes::DYNAMITC_MODULE);
+    moduleRecord->SetRegisterCounts(1);
+    thread->GetEcmaVM()->PushToDeregisterModuleList(specifierString);
+    requiredModule.Update(moduleRecord);
+  }
 
-    JSHandle<JSTaggedValue> moduleNamespace = SourceTextModule::GetModuleNamespace(thread,
-        JSHandle<SourceTextModule>(requiredModule));
-    RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, BuiltinsPromiseJob::CatchException(thread, reject));
-    JSHandle<JSTaggedValue> undefined = thread->GlobalConstants()->GetHandledUndefined();
-    EcmaRuntimeCallInfo *info =
-        EcmaInterpreter::NewRuntimeCallInfo(thread,
-                                            JSHandle<JSTaggedValue>(resolve),
-                                            undefined, undefined, 1);
-    RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, BuiltinsPromiseJob::CatchException(thread, reject));
-    info->SetCallArg(moduleNamespace.GetTaggedValue());
-    RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
-    return JSFunction::Call(info);
+  JSHandle<JSTaggedValue> moduleNamespace =
+      SourceTextModule::GetModuleNamespace(
+          thread, JSHandle<SourceTextModule>(requiredModule));
+  RETURN_VALUE_IF_ABRUPT_COMPLETION(
+      thread, BuiltinsPromiseJob::CatchException(thread, reject));
+  JSHandle<JSTaggedValue> undefined =
+      thread->GlobalConstants()->GetHandledUndefined();
+  EcmaRuntimeCallInfo *info = EcmaInterpreter::NewRuntimeCallInfo(
+      thread, JSHandle<JSTaggedValue>(resolve), undefined, undefined, 1);
+  RETURN_VALUE_IF_ABRUPT_COMPLETION(
+      thread, BuiltinsPromiseJob::CatchException(thread, reject));
+  info->SetCallArg(moduleNamespace.GetTaggedValue());
+  RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
+  return JSFunction::Call(info);
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

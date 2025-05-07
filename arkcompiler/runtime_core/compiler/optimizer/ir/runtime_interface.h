@@ -147,7 +147,7 @@ public:
         return 0;
     }
 
-    #include <ecma_intrinsics_enum.inl>
+#include <ecma_intrinsics_enum.inl>
 
     NO_COPY_SEMANTIC(RuntimeInterface);
     NO_MOVE_SEMANTIC(RuntimeInterface);

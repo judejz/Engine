@@ -26,30 +26,30 @@ namespace panda::ecmascript::containers {
  * */
 class ContainersTreeSet : public base::BuiltinsBase {
 public:
-    static JSTaggedValue TreeSetConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue TreeSetConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue Add(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Add(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue Remove(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Clear(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Remove(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Clear(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue Has(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Has(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue GetFirstValue(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetLastValue(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetFirstValue(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetLastValue(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue GetLowerValue(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetHigherValue(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetLowerValue(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetHigherValue(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue PopFirst(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue PopLast(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue PopFirst(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue PopLast(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue IsEmpty(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetLength(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue IsEmpty(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetLength(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue Values(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Entries(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Values(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Entries(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::containers
-#endif  // ECMASCRIPT_CONTAINERS_CONTAINERS_TREESET_H_
+} // namespace panda::ecmascript::containers
+#endif // ECMASCRIPT_CONTAINERS_CONTAINERS_TREESET_H_

@@ -21,12 +21,7 @@
 
 namespace OHOS::Ace {
 constexpr float PERCISION { 1E-6 };
-enum class DragCursorStyleCore {
-    DEFAULT = 0,
-    FORBIDDEN,
-    COPY,
-    MOVE
-};
+enum class DragCursorStyleCore { DEFAULT = 0, FORBIDDEN, COPY, MOVE };
 
 struct ShadowInfoCore {
     RefPtr<PixelMap> pixelMap;
@@ -74,20 +69,9 @@ struct DragDropRet {
     DragBehavior dragBehavior { DragBehavior::UNKNOWN };
 };
 
-enum class DragState {
-    ERROR = 0,
-    START,
-    STOP,
-    CANCEL,
-    MOTION_DRAGGING
-};
+enum class DragState { ERROR = 0, START, STOP, CANCEL, MOTION_DRAGGING };
 
-enum class PreviewType {
-    FOREGROUND_COLOR = 0,
-    OPACITY = 1,
-    RADIUS = 2,
-    SCALE = 3
-};
+enum class PreviewType { FOREGROUND_COLOR = 0, OPACITY = 1, RADIUS = 2, SCALE = 3 };
 
 struct PreviewStyle {
     std::vector<PreviewType> types;
@@ -96,13 +80,13 @@ struct PreviewStyle {
     int32_t radius = -1;
     float scale = -1;
 
-    bool operator == (const PreviewStyle &other) const
+    bool operator==(const PreviewStyle& other) const
     {
         return types == other.types && foregroundColor == other.foregroundColor && opacity == other.opacity &&
                radius == other.radius && fabsf(scale - other.scale) < PERCISION;
     }
 
-    bool operator!=(const PreviewStyle &other) const
+    bool operator!=(const PreviewStyle& other) const
     {
         return !(*this == other);
     }

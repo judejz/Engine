@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "drawable/dfx/rs_dirty_rects_dfx.h"
 #include "drawable/rs_display_render_node_drawable.h"
 #include "params/rs_render_thread_params.h"
@@ -322,4 +323,4 @@ HWTEST_F(RSDirtyRectsDFXTest, DrawDetailedTypesOfDirtyRegionForDFX, TestSize.Lev
     ASSERT_TRUE(res);
     RSUniRenderThread::Instance().GetRSRenderThreadParams()->dirtyRegionDebugType_ = DirtyRegionDebugType::DISABLED;
 }
-}
+} // namespace OHOS::Rosen

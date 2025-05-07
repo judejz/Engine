@@ -19,8 +19,8 @@
 typedef struct CfObjectBase CfObjectBase;
 
 struct CfObjectBase {
-    const char *(*getClass)(void);
-    void (*destroy)(CfObjectBase *self);
+  const char *(*getClass)(void);
+  void (*destroy)(CfObjectBase *self);
 };
 
 #ifdef __cplusplus

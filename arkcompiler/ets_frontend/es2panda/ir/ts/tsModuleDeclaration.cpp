@@ -22,39 +22,39 @@
 
 namespace panda::es2panda::ir {
 
-void TSModuleDeclaration::Iterate(const NodeTraverser &cb) const
-{
-    cb(name_);
+void TSModuleDeclaration::Iterate(const NodeTraverser &cb) const {
+  cb(name_);
 
-    if (body_) {
-        cb(body_);
-    }
+  if (body_) {
+    cb(body_);
+  }
 }
 
-void TSModuleDeclaration::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSModuleDeclaration"},
-                 {"id", name_},
-                 {"body", AstDumper::Optional(body_)},
-                 {"declare", declare_},
-                 {"global", global_}});
+void TSModuleDeclaration::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSModuleDeclaration"},
+               {"id", name_},
+               {"body", AstDumper::Optional(body_)},
+               {"declare", declare_},
+               {"global", global_}});
 }
 
-void TSModuleDeclaration::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void TSModuleDeclaration::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSModuleDeclaration::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSModuleDeclaration::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSModuleDeclaration::UpdateSelf(const NodeUpdater &cb, binder::Binder *binder)
-{
-    name_ = std::get<ir::AstNode *>(cb(name_))->AsExpression();
+void TSModuleDeclaration::UpdateSelf(const NodeUpdater &cb,
+                                     binder::Binder *binder) {
+  name_ = std::get<ir::AstNode *>(cb(name_))->AsExpression();
 
-    if (body_) {
-        auto scopeCtx = binder::LexicalScope<binder::TSModuleScope>::Enter(binder, scope_);
-        body_ = std::get<ir::AstNode *>(cb(body_))->AsStatement();
-    }
+  if (body_) {
+    auto scopeCtx =
+        binder::LexicalScope<binder::TSModuleScope>::Enter(binder, scope_);
+    body_ = std::get<ir::AstNode *>(cb(body_))->AsStatement();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

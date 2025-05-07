@@ -85,6 +85,6 @@ void RSContext::Initialize()
 
 void RSContext::AddSyncFinishAnimationList(NodeId nodeId, AnimationId animationId)
 {
-    needSyncFinishAnimationList_.push_back({nodeId, animationId});
+    needSyncFinishAnimationList_.push_back({ nodeId, animationId });
 }
 } // namespace OHOS::Rosen

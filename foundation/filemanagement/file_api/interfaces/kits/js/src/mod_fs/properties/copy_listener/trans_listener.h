@@ -31,37 +31,39 @@ namespace OHOS {
 namespace FileManagement {
 namespace ModuleFileIO {
 struct CopyEvent {
-    int copyResult = NONE;
-    int32_t errorCode = 0;
+  int copyResult = NONE;
+  int32_t errorCode = 0;
 };
 class TransListener : public Storage::DistributedFile::FileTransListenerStub {
 public:
-    int32_t OnFileReceive(uint64_t totalBytes, uint64_t processedBytes) override;
-    int32_t OnFinished(const std::string &sessionName) override;
-    int32_t OnFailed(const std::string &sessionName, int32_t errorCode) override;
-    static NError CopyFileFromSoftBus(const std::string &srcUri,
-                                      const std::string &destUri,
-                                      std::shared_ptr<FileInfos> fileInfos,
-                                      std::shared_ptr<JsCallbackObject> callback);
-private:
-    static std::string GetNetworkIdFromUri(const std::string &uri);
-    static void CallbackComplete(uv_work_t *work, int stat);
-    static void RmDir(const std::string &path);
-    static std::string CreateDfsCopyPath();
-    static std::string GetFileName(const std::string &path);
-    static int32_t CopyToSandBox(const std::string &srcUri, const std::string &disSandboxPath,
-        const std::string &sandboxPath);
-    static int32_t PrepareCopySession(const std::string &srcUri,
-                                      const std::string &destUri,
-                                      TransListener* transListener,
-                                      Storage::DistributedFile::HmdfsInfo &info,
-                                      std::string &disSandboxPath);
+  int32_t OnFileReceive(uint64_t totalBytes, uint64_t processedBytes) override;
+  int32_t OnFinished(const std::string &sessionName) override;
+  int32_t OnFailed(const std::string &sessionName, int32_t errorCode) override;
+  static NError CopyFileFromSoftBus(const std::string &srcUri,
+                                    const std::string &destUri,
+                                    std::shared_ptr<FileInfos> fileInfos,
+                                    std::shared_ptr<JsCallbackObject> callback);
 
-    std::mutex cvMutex_;
-    std::condition_variable cv_;
-    CopyEvent copyEvent_;
-    std::mutex callbackMutex_;
-    std::shared_ptr<JsCallbackObject> callback_;
+private:
+  static std::string GetNetworkIdFromUri(const std::string &uri);
+  static void CallbackComplete(uv_work_t *work, int stat);
+  static void RmDir(const std::string &path);
+  static std::string CreateDfsCopyPath();
+  static std::string GetFileName(const std::string &path);
+  static int32_t CopyToSandBox(const std::string &srcUri,
+                               const std::string &disSandboxPath,
+                               const std::string &sandboxPath);
+  static int32_t PrepareCopySession(const std::string &srcUri,
+                                    const std::string &destUri,
+                                    TransListener *transListener,
+                                    Storage::DistributedFile::HmdfsInfo &info,
+                                    std::string &disSandboxPath);
+
+  std::mutex cvMutex_;
+  std::condition_variable cv_;
+  CopyEvent copyEvent_;
+  std::mutex callbackMutex_;
+  std::shared_ptr<JsCallbackObject> callback_;
 };
 } // namespace ModuleFileIO
 } // namespace FileManagement

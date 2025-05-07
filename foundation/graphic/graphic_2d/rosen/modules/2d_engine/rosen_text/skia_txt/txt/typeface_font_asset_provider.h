@@ -16,10 +16,10 @@
 #ifndef ROSEN_MODULES_SPTEXT_TYPEFACE_FONT_ASSET_PROVIDER_H
 #define ROSEN_MODULES_SPTEXT_TYPEFACE_FONT_ASSET_PROVIDER_H
 
+#include <mutex>
 #include <string>
 #include <unordered_map>
 #include <vector>
-#include <mutex>
 
 #include "include/core/SkFontMgr.h"
 #include "txt/font_asset_provider.h"

@@ -30,7 +30,7 @@ public:
         std::shared_ptr<OHOS::NWeb::NWebSpanstringConvertHtmlCallback> nweb_spanstring_convert_html_callback);
     ~ArkWebSpanstringConvertHtmlCallbackImpl() = default;
 
-    ArkWebString SpanstringConvertHtml(const ArkWebUint8Vector &content) override;
+    ArkWebString SpanstringConvertHtml(const ArkWebUint8Vector& content) override;
 
 private:
     std::shared_ptr<OHOS::NWeb::NWebSpanstringConvertHtmlCallback> nweb_spanstring_convert_html_callback_;

@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-#include "gif_decoder.h"
 #include "buffer_source_stream.h"
+#include "gif_decoder.h"
 #include "image_packer.h"
 #include "mock_data_stream.h"
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 using namespace OHOS::Media;
@@ -25,8 +25,8 @@ namespace OHOS {
 namespace ImagePlugin {
 class GifDecoderTest : public testing::Test {
 public:
-    GifDecoderTest() {}
-    ~GifDecoderTest() {}
+  GifDecoderTest() {}
+  ~GifDecoderTest() {}
 };
 
 /**
@@ -34,19 +34,18 @@ public:
  * @tc.desc: Test of GetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(GifDecoderTest, GetImageSizeTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest001 start";
-    auto gifDecoder = std::make_shared<GifDecoder>();
-    int size = 1000;
-    std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
-    auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
-    ImagePlugin::Size plSize;
-    gifDecoder->SetSource(*streamPtr.release());
-    gifDecoder->GetImageSize(2, plSize);
-    bool result = (gifDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest001 end";
+HWTEST_F(GifDecoderTest, GetImageSizeTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest001 start";
+  auto gifDecoder = std::make_shared<GifDecoder>();
+  int size = 1000;
+  std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
+  auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
+  ImagePlugin::Size plSize;
+  gifDecoder->SetSource(*streamPtr.release());
+  gifDecoder->GetImageSize(2, plSize);
+  bool result = (gifDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest001 end";
 }
 
 /**
@@ -54,17 +53,16 @@ HWTEST_F(GifDecoderTest, GetImageSizeTest001, TestSize.Level3)
  * @tc.desc: Test of GetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(GifDecoderTest, GetImageSizeTest003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest003 start";
-    auto gifDecoder = std::make_shared<GifDecoder>();
-    auto mock = std::make_shared<MockInputDataStream>();
-    gifDecoder->SetSource(*mock.get());
-    ImagePlugin::Size plSize;
-    gifDecoder->GetImageSize(0, plSize);
-    bool result = (gifDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest003 end";
+HWTEST_F(GifDecoderTest, GetImageSizeTest003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest003 start";
+  auto gifDecoder = std::make_shared<GifDecoder>();
+  auto mock = std::make_shared<MockInputDataStream>();
+  gifDecoder->SetSource(*mock.get());
+  ImagePlugin::Size plSize;
+  gifDecoder->GetImageSize(0, plSize);
+  bool result = (gifDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest003 end";
 }
 
 /**
@@ -72,18 +70,17 @@ HWTEST_F(GifDecoderTest, GetImageSizeTest003, TestSize.Level3)
  * @tc.desc: Test of GetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(GifDecoderTest, GetImageSizeTest004, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest004 start";
-    auto gifDecoder = std::make_shared<GifDecoder>();
-    auto mock = std::make_shared<MockInputDataStream>();
-    mock->SetReturn(true);
-    gifDecoder->SetSource(*mock.get());
-    ImagePlugin::Size plSize;
-    gifDecoder->GetImageSize(0, plSize);
-    bool result = (gifDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest004 end";
+HWTEST_F(GifDecoderTest, GetImageSizeTest004, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest004 start";
+  auto gifDecoder = std::make_shared<GifDecoder>();
+  auto mock = std::make_shared<MockInputDataStream>();
+  mock->SetReturn(true);
+  gifDecoder->SetSource(*mock.get());
+  ImagePlugin::Size plSize;
+  gifDecoder->GetImageSize(0, plSize);
+  bool result = (gifDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest004 end";
 }
 
 /**
@@ -91,19 +88,18 @@ HWTEST_F(GifDecoderTest, GetImageSizeTest004, TestSize.Level3)
  * @tc.desc: Test of GetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(GifDecoderTest, GetImageSizeTest005, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest005 start";
-    auto gifDecoder = std::make_shared<GifDecoder>();
-    auto mock = std::make_shared<MockInputDataStream>();
-    mock->SetStreamSize(1);
-    mock->SetReturn(true);
-    gifDecoder->SetSource(*mock.get());
-    ImagePlugin::Size plSize;
-    gifDecoder->GetImageSize(0, plSize);
-    bool result = (gifDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest005 end";
+HWTEST_F(GifDecoderTest, GetImageSizeTest005, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest005 start";
+  auto gifDecoder = std::make_shared<GifDecoder>();
+  auto mock = std::make_shared<MockInputDataStream>();
+  mock->SetStreamSize(1);
+  mock->SetReturn(true);
+  gifDecoder->SetSource(*mock.get());
+  ImagePlugin::Size plSize;
+  gifDecoder->GetImageSize(0, plSize);
+  bool result = (gifDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest005 end";
 }
 
 /**
@@ -111,19 +107,18 @@ HWTEST_F(GifDecoderTest, GetImageSizeTest005, TestSize.Level3)
  * @tc.desc: Test of GetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(GifDecoderTest, GetImageSizeTest006, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest006 start";
-    auto gifDecoder = std::make_shared<GifDecoder>();
-    auto mock = std::make_shared<MockInputDataStream>();
-    mock->SetStreamSize(2);
-    mock->SetReturn(true);
-    gifDecoder->SetSource(*mock.get());
-    ImagePlugin::Size plSize;
-    gifDecoder->GetImageSize(0, plSize);
-    bool result = (gifDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest006 end";
+HWTEST_F(GifDecoderTest, GetImageSizeTest006, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest006 start";
+  auto gifDecoder = std::make_shared<GifDecoder>();
+  auto mock = std::make_shared<MockInputDataStream>();
+  mock->SetStreamSize(2);
+  mock->SetReturn(true);
+  gifDecoder->SetSource(*mock.get());
+  ImagePlugin::Size plSize;
+  gifDecoder->GetImageSize(0, plSize);
+  bool result = (gifDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "GifDecoderTest: GetImageSizeTest006 end";
 }
 
 /**
@@ -131,20 +126,19 @@ HWTEST_F(GifDecoderTest, GetImageSizeTest006, TestSize.Level3)
  * @tc.desc: Test of SetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(GifDecoderTest, SetDecodeOptionsTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "GifDecoderTest: SetDecodeOptionsTest001 start";
-    auto gifDecoder = std::make_shared<GifDecoder>();
-    int size = 1000;
-    std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
-    auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
-    gifDecoder->SetSource(*streamPtr.release());
-    PixelDecodeOptions opts;
-    PlImageInfo info;
-    gifDecoder->SetDecodeOptions(2, opts, info);
-    bool result = (gifDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "GifDecoderTest: SetDecodeOptionsTest001 end";
+HWTEST_F(GifDecoderTest, SetDecodeOptionsTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "GifDecoderTest: SetDecodeOptionsTest001 start";
+  auto gifDecoder = std::make_shared<GifDecoder>();
+  int size = 1000;
+  std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
+  auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
+  gifDecoder->SetSource(*streamPtr.release());
+  PixelDecodeOptions opts;
+  PlImageInfo info;
+  gifDecoder->SetDecodeOptions(2, opts, info);
+  bool result = (gifDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "GifDecoderTest: SetDecodeOptionsTest001 end";
 }
 
 /**
@@ -152,21 +146,20 @@ HWTEST_F(GifDecoderTest, SetDecodeOptionsTest001, TestSize.Level3)
  * @tc.desc: Test of SetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(GifDecoderTest, SetDecodeOptionsTest003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "GifDecoderTest: SetDecodeOptionsTest003 start";
-    auto gifDecoder = std::make_shared<GifDecoder>();
-    int size = 1000;
-    std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
-    auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
-    gifDecoder->SetSource(*streamPtr.release());
-    PixelDecodeOptions opts;
-    opts.desiredPixelFormat = PixelFormat::RGB_565;
-    PlImageInfo info;
-    gifDecoder->SetDecodeOptions(0, opts, info);
-    bool result = (gifDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "GifDecoderTest: SetDecodeOptionsTest003 end";
+HWTEST_F(GifDecoderTest, SetDecodeOptionsTest003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "GifDecoderTest: SetDecodeOptionsTest003 start";
+  auto gifDecoder = std::make_shared<GifDecoder>();
+  int size = 1000;
+  std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
+  auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
+  gifDecoder->SetSource(*streamPtr.release());
+  PixelDecodeOptions opts;
+  opts.desiredPixelFormat = PixelFormat::RGB_565;
+  PlImageInfo info;
+  gifDecoder->SetDecodeOptions(0, opts, info);
+  bool result = (gifDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "GifDecoderTest: SetDecodeOptionsTest003 end";
 }
 
 /**
@@ -174,19 +167,18 @@ HWTEST_F(GifDecoderTest, SetDecodeOptionsTest003, TestSize.Level3)
  * @tc.desc: Test of SetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(GifDecoderTest, SetDecodeOptionsTest004, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "GifDecoderTest: SetDecodeOptionsTest004 start";
-    auto gifDecoder = std::make_shared<GifDecoder>();
-    auto mock = std::make_shared<MockInputDataStream>();
-    mock->SetReturn(false);
-    gifDecoder->SetSource(*mock.get());
-    PixelDecodeOptions opts;
-    PlImageInfo info;
-    gifDecoder->SetDecodeOptions(0, opts, info);
-    bool result = (gifDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "GifDecoderTest: SetDecodeOptionsTest004 end";
+HWTEST_F(GifDecoderTest, SetDecodeOptionsTest004, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "GifDecoderTest: SetDecodeOptionsTest004 start";
+  auto gifDecoder = std::make_shared<GifDecoder>();
+  auto mock = std::make_shared<MockInputDataStream>();
+  mock->SetReturn(false);
+  gifDecoder->SetSource(*mock.get());
+  PixelDecodeOptions opts;
+  PlImageInfo info;
+  gifDecoder->SetDecodeOptions(0, opts, info);
+  bool result = (gifDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "GifDecoderTest: SetDecodeOptionsTest004 end";
 }
 
 /**
@@ -194,19 +186,18 @@ HWTEST_F(GifDecoderTest, SetDecodeOptionsTest004, TestSize.Level3)
  * @tc.desc: Test of Decode
  * @tc.type: FUNC
  */
-HWTEST_F(GifDecoderTest, DecodeTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "GifDecoderTest: DecodeTest001 start";
-    auto gifDecoder = std::make_shared<GifDecoder>();
-    int size = 1000;
-    std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
-    auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
-    gifDecoder->SetSource(*streamPtr.release());
-    DecodeContext context;
-    gifDecoder->Decode(2, context);
-    bool result = (gifDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "GifDecoderTest: DecodeTest001 end";
+HWTEST_F(GifDecoderTest, DecodeTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "GifDecoderTest: DecodeTest001 start";
+  auto gifDecoder = std::make_shared<GifDecoder>();
+  int size = 1000;
+  std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
+  auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
+  gifDecoder->SetSource(*streamPtr.release());
+  DecodeContext context;
+  gifDecoder->Decode(2, context);
+  bool result = (gifDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "GifDecoderTest: DecodeTest001 end";
 }
 
 /**
@@ -214,19 +205,18 @@ HWTEST_F(GifDecoderTest, DecodeTest001, TestSize.Level3)
  * @tc.desc: Test of Decode
  * @tc.type: FUNC
  */
-HWTEST_F(GifDecoderTest, PromoteIncrementalDecodeTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "GifDecoderTest: PromoteIncrementalDecodeTest001 start";
-    auto gifDecoder = std::make_shared<GifDecoder>();
-    int size = 1000;
-    std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
-    auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
-    gifDecoder->SetSource(*streamPtr.release());
-    ProgDecodeContext context;
-    gifDecoder->PromoteIncrementalDecode(2, context);
-    bool result = (gifDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "GifDecoderTest: PromoteIncrementalDecodeTest001 end";
+HWTEST_F(GifDecoderTest, PromoteIncrementalDecodeTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "GifDecoderTest: PromoteIncrementalDecodeTest001 start";
+  auto gifDecoder = std::make_shared<GifDecoder>();
+  int size = 1000;
+  std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
+  auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
+  gifDecoder->SetSource(*streamPtr.release());
+  ProgDecodeContext context;
+  gifDecoder->PromoteIncrementalDecode(2, context);
+  bool result = (gifDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "GifDecoderTest: PromoteIncrementalDecodeTest001 end";
 }
 
 /**
@@ -234,18 +224,17 @@ HWTEST_F(GifDecoderTest, PromoteIncrementalDecodeTest001, TestSize.Level3)
  * @tc.desc: Test of Decode
  * @tc.type: FUNC
  */
-HWTEST_F(GifDecoderTest, PromoteIncrementalDecodeTest003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "GifDecoderTest: PromoteIncrementalDecodeTest003 start";
-    auto gifDecoder = std::make_shared<GifDecoder>();
-    auto mock = std::make_shared<MockInputDataStream>();
-    mock->SetReturn(false);
-    gifDecoder->SetSource(*mock.get());
-    ProgDecodeContext context;
-    gifDecoder->PromoteIncrementalDecode(0, context);
-    bool result = (gifDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "GifDecoderTest: PromoteIncrementalDecodeTest003 end";
+HWTEST_F(GifDecoderTest, PromoteIncrementalDecodeTest003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "GifDecoderTest: PromoteIncrementalDecodeTest003 start";
+  auto gifDecoder = std::make_shared<GifDecoder>();
+  auto mock = std::make_shared<MockInputDataStream>();
+  mock->SetReturn(false);
+  gifDecoder->SetSource(*mock.get());
+  ProgDecodeContext context;
+  gifDecoder->PromoteIncrementalDecode(0, context);
+  bool result = (gifDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "GifDecoderTest: PromoteIncrementalDecodeTest003 end";
 }
 
 /**
@@ -253,18 +242,17 @@ HWTEST_F(GifDecoderTest, PromoteIncrementalDecodeTest003, TestSize.Level3)
  * @tc.desc: Test of GetTopLevelImageNum
  * @tc.type: FUNC
  */
-HWTEST_F(GifDecoderTest, GetTopLevelImageNum001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "GifDecoderTest: GetTopLevelImageNum001 start";
-    auto gifDecoder = std::make_shared<GifDecoder>();
-    int size = 1000;
-    std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
-    auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
-    uint32_t num = 0;
-    gifDecoder->SetSource(*streamPtr.release());
-    uint32_t res = gifDecoder->GetTopLevelImageNum(num);
-    ASSERT_EQ(res, ERR_IMAGE_DECODE_ABNORMAL);
-    GTEST_LOG_(INFO) << "GifDecoderTest: GetTopLevelImageNum001 end";
+HWTEST_F(GifDecoderTest, GetTopLevelImageNum001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "GifDecoderTest: GetTopLevelImageNum001 start";
+  auto gifDecoder = std::make_shared<GifDecoder>();
+  int size = 1000;
+  std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
+  auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
+  uint32_t num = 0;
+  gifDecoder->SetSource(*streamPtr.release());
+  uint32_t res = gifDecoder->GetTopLevelImageNum(num);
+  ASSERT_EQ(res, ERR_IMAGE_DECODE_ABNORMAL);
+  GTEST_LOG_(INFO) << "GifDecoderTest: GetTopLevelImageNum001 end";
 }
 
 /**
@@ -272,16 +260,15 @@ HWTEST_F(GifDecoderTest, GetTopLevelImageNum001, TestSize.Level3)
  * @tc.desc: Test of GetTopLevelImageNum
  * @tc.type: FUNC
  */
-HWTEST_F(GifDecoderTest, GetTopLevelImageNum002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "GifDecoderTest: GetTopLevelImageNum002 start";
-    auto gifDecoder = std::make_shared<GifDecoder>();
-    auto mock = std::make_shared<MockInputDataStream>();
-    gifDecoder->SetSource(*mock.get());
-    uint32_t num = 0;
-    uint32_t res = gifDecoder->GetTopLevelImageNum(num);
-    ASSERT_EQ(res, ERR_IMAGE_SOURCE_DATA_INCOMPLETE);
-    GTEST_LOG_(INFO) << "GifDecoderTest: GetTopLevelImageNum002 end";
+HWTEST_F(GifDecoderTest, GetTopLevelImageNum002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "GifDecoderTest: GetTopLevelImageNum002 start";
+  auto gifDecoder = std::make_shared<GifDecoder>();
+  auto mock = std::make_shared<MockInputDataStream>();
+  gifDecoder->SetSource(*mock.get());
+  uint32_t num = 0;
+  uint32_t res = gifDecoder->GetTopLevelImageNum(num);
+  ASSERT_EQ(res, ERR_IMAGE_SOURCE_DATA_INCOMPLETE);
+  GTEST_LOG_(INFO) << "GifDecoderTest: GetTopLevelImageNum002 end";
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

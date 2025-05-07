@@ -18,63 +18,52 @@
 
 #include <cstdint>
 
-#include "libpandabase/macros.h"
 #include "ecmascript/mem/jit_fort_memdesc.h"
+#include "libpandabase/macros.h"
 
 namespace panda::ecmascript {
 using SetType = int32_t;
 
 class FreeObject;
 
-template <typename T>
-class FreeObjectList;
+template <typename T> class FreeObjectList;
 
-template <typename T>
-class FreeObjectSet {
+template <typename T> class FreeObjectSet {
 public:
-    explicit FreeObjectSet(SetType type) : setType_(type)
-    {
-        Rebuild();
-    }
-    explicit FreeObjectSet(SetType type, MemDescPool *pool) : setType_(type), memDescPool_(pool)
-    {
-        Rebuild();
-    }
-    ~FreeObjectSet() = default;
+  explicit FreeObjectSet(SetType type) : setType_(type) { Rebuild(); }
+  explicit FreeObjectSet(SetType type, MemDescPool *pool)
+      : setType_(type), memDescPool_(pool) {
+    Rebuild();
+  }
+  ~FreeObjectSet() = default;
 
-    inline bool Empty() const
-    {
-        return available_ == 0;
-    }
+  inline bool Empty() const { return available_ == 0; }
 
-    inline size_t Available() const
-    {
-        return available_;
-    }
+  inline size_t Available() const { return available_; }
 
-    void Free(uintptr_t begin, size_t size);
+  void Free(uintptr_t begin, size_t size);
 
-    void Rebuild();
+  void Rebuild();
 
-    T *LookupSmallFreeObject(size_t size);
-    T *LookupLargeFreeObject(size_t size);
-    T *ObtainSmallFreeObject(size_t size);
-    T *ObtainLargeFreeObject(size_t size);
+  T *LookupSmallFreeObject(size_t size);
+  T *LookupLargeFreeObject(size_t size);
+  T *ObtainSmallFreeObject(size_t size);
+  T *ObtainLargeFreeObject(size_t size);
 
-    NO_COPY_SEMANTIC(FreeObjectSet);
-    NO_MOVE_SEMANTIC(FreeObjectSet);
+  NO_COPY_SEMANTIC(FreeObjectSet);
+  NO_MOVE_SEMANTIC(FreeObjectSet);
 
-    static constexpr SetType INVALID_SET_TYPE = -1;
+  static constexpr SetType INVALID_SET_TYPE = -1;
 
 private:
-    FreeObjectSet *next_ = nullptr;
-    FreeObjectSet *prev_ = nullptr;
-    SetType setType_ = INVALID_SET_TYPE;
-    size_t available_ = 0;
-    bool isAdded_ = false;
-    T *freeObject_ = nullptr;
-    MemDescPool *memDescPool_ {nullptr};
-    friend class FreeObjectList<T>;
+  FreeObjectSet *next_ = nullptr;
+  FreeObjectSet *prev_ = nullptr;
+  SetType setType_ = INVALID_SET_TYPE;
+  size_t available_ = 0;
+  bool isAdded_ = false;
+  T *freeObject_ = nullptr;
+  MemDescPool *memDescPool_{nullptr};
+  friend class FreeObjectList<T>;
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_MEM_FREE_OBJECT_SET_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_MEM_FREE_OBJECT_SET_H

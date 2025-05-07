@@ -21,94 +21,105 @@
 namespace panda::ecmascript::tooling::test {
 class JsBreakpointCannotHitTest : public TestActions {
 public:
-    JsBreakpointCannotHitTest()
-    {
-        testAction = {
-            {SocketAction::SEND, "enable"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "runtime-enable"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "run"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            // load branch.js
-            {SocketAction::RECV, "Debugger.scriptParsed", ActionRule::STRING_CONTAIN},
-            // break on start
-            {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
-            // set breakpoint
-            {SocketAction::SEND, "b " DEBUGGER_JS_DIR "branch.js 19"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "b " DEBUGGER_JS_DIR "branch.js 22"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "b " DEBUGGER_JS_DIR "branch.js 24"},
-            // hit breakpoint after resume first time
-            {SocketAction::SEND, "resume"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::RECV, "Debugger.paused", ActionRule::CUSTOM_RULE,
-                [this](auto recv, auto, auto) -> bool { return RecvHitBreakInfo(recv, 18); }},
+  JsBreakpointCannotHitTest() {
+    testAction = {
+        {SocketAction::SEND, "enable"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "runtime-enable"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "run"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        // load branch.js
+        {SocketAction::RECV, "Debugger.scriptParsed",
+         ActionRule::STRING_CONTAIN},
+        // break on start
+        {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
+        // set breakpoint
+        {SocketAction::SEND, "b " DEBUGGER_JS_DIR "branch.js 19"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "b " DEBUGGER_JS_DIR "branch.js 22"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "b " DEBUGGER_JS_DIR "branch.js 24"},
+        // hit breakpoint after resume first time
+        {SocketAction::SEND, "resume"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::RECV, "Debugger.paused", ActionRule::CUSTOM_RULE,
+         [this](auto recv, auto, auto) -> bool {
+           return RecvHitBreakInfo(recv, 18);
+         }},
 
-            // hit breakpoint after resume second time
-            {SocketAction::SEND, "resume"},
-            {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::RECV, "Debugger.paused", ActionRule::CUSTOM_RULE,
-                [this](auto recv, auto, auto) -> bool { return RecvHitBreakInfo(recv, 23); }},
+        // hit breakpoint after resume second time
+        {SocketAction::SEND, "resume"},
+        {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::RECV, "Debugger.paused", ActionRule::CUSTOM_RULE,
+         [this](auto recv, auto, auto) -> bool {
+           return RecvHitBreakInfo(recv, 23);
+         }},
 
-            // reply success and run
-            {SocketAction::SEND, "success"},
-            {SocketAction::SEND, "resume"},
-            {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-        };
+        // reply success and run
+        {SocketAction::SEND, "success"},
+        {SocketAction::SEND, "resume"},
+        {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+    };
+  }
+
+  bool RecvHitBreakInfo(std::string recv, int line) {
+    std::unique_ptr<PtJson> json = PtJson::Parse(recv);
+    Result ret;
+    std::string method = "";
+    ret = json->GetString("method", &method);
+    if (ret != Result::SUCCESS || method != "Debugger.paused") {
+      return false;
     }
 
-    bool RecvHitBreakInfo(std::string recv, int line)
-    {
-        std::unique_ptr<PtJson> json = PtJson::Parse(recv);
-        Result ret;
-        std::string method = "";
-        ret = json->GetString("method", &method);
-        if (ret != Result::SUCCESS || method != "Debugger.paused") {
-            return false;
-        }
-
-        std::unique_ptr<PtJson> params = nullptr;
-        ret = json->GetObject("params", &params);
-        if (ret != Result::SUCCESS) {
-            return false;
-        }
-
-        std::unique_ptr<PtJson> hitBreakpoints = nullptr;
-        ret = params->GetArray("hitBreakpoints", &hitBreakpoints);
-        if (ret != Result::SUCCESS) {
-            return false;
-        }
-
-        std::string breakpoint = "";
-        breakpoint = hitBreakpoints->Get(0)->GetString();
-        if (ret != Result::SUCCESS || breakpoint.find(sourceFile_) == std::string::npos ||
-            breakpoint.find(std::to_string(line)) == std::string::npos) {
-            return false;
-        }
-        return true;
+    std::unique_ptr<PtJson> params = nullptr;
+    ret = json->GetObject("params", &params);
+    if (ret != Result::SUCCESS) {
+      return false;
     }
 
-    std::pair<std::string, std::string> GetEntryPoint() override
-    {
-        return {pandaFile_, entryPoint_};
+    std::unique_ptr<PtJson> hitBreakpoints = nullptr;
+    ret = params->GetArray("hitBreakpoints", &hitBreakpoints);
+    if (ret != Result::SUCCESS) {
+      return false;
     }
-    ~JsBreakpointCannotHitTest() = default;
+
+    std::string breakpoint = "";
+    breakpoint = hitBreakpoints->Get(0)->GetString();
+    if (ret != Result::SUCCESS ||
+        breakpoint.find(sourceFile_) == std::string::npos ||
+        breakpoint.find(std::to_string(line)) == std::string::npos) {
+      return false;
+    }
+    return true;
+  }
+
+  std::pair<std::string, std::string> GetEntryPoint() override {
+    return {pandaFile_, entryPoint_};
+  }
+  ~JsBreakpointCannotHitTest() = default;
 
 private:
-    std::string pandaFile_ = DEBUGGER_ABC_DIR "branch.abc";
-    std::string sourceFile_ = DEBUGGER_JS_DIR "branch.js";
-    std::string entryPoint_ = "_GLOBAL::func_main_0";
+  std::string pandaFile_ = DEBUGGER_ABC_DIR "branch.abc";
+  std::string sourceFile_ = DEBUGGER_JS_DIR "branch.js";
+  std::string entryPoint_ = "_GLOBAL::func_main_0";
 };
 
-std::unique_ptr<TestActions> GetJsBreakpointCannotHitTest()
-{
-    return std::make_unique<JsBreakpointCannotHitTest>();
+std::unique_ptr<TestActions> GetJsBreakpointCannotHitTest() {
+  return std::make_unique<JsBreakpointCannotHitTest>();
 }
 } // namespace panda::ecmascript::tooling::test
 

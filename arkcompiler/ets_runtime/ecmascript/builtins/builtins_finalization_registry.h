@@ -22,12 +22,13 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsFinalizationRegistry : public base::BuiltinsBase {
 public:
-    // 26.2.1.1
-    static JSTaggedValue FinalizationRegistryConstructor(EcmaRuntimeCallInfo *argv);
-    // 26.2.3.2
-    static JSTaggedValue Register(EcmaRuntimeCallInfo *argv);
-    // 26.2.3.3
-    static JSTaggedValue Unregister(EcmaRuntimeCallInfo *argv);
+  // 26.2.1.1
+  static JSTaggedValue
+  FinalizationRegistryConstructor(EcmaRuntimeCallInfo *argv);
+  // 26.2.3.2
+  static JSTaggedValue Register(EcmaRuntimeCallInfo *argv);
+  // 26.2.3.3
+  static JSTaggedValue Unregister(EcmaRuntimeCallInfo *argv);
 };
 } // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_FINALIZATION_REGISTRY_H
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_FINALIZATION_REGISTRY_H

@@ -129,10 +129,9 @@ HWTEST_F(ClipboardControllerTest, RebuildHtmlTest_005, TestSize.Level1)
     std::shared_ptr<std::string> html(
         new std::string("<img data-ohos='clipboard' src='file:///file1.jpg'><img data-ohos='clipboard' "
                         "src='https://data/storage/el2/distributedfiles/202305301.png'>"));
-    const char* execptHtml =
-        "<img data-ohos='clipboard' src='file:///data/storage/el2/distributedfiles/temp.png'><img "
-        "data-ohos='clipboard' "
-        "src='https://data/storage/el2/distributedfiles/202305301.png'>";
+    const char* execptHtml = "<img data-ohos='clipboard' src='file:///data/storage/el2/distributedfiles/temp.png'><img "
+                             "data-ohos='clipboard' "
+                             "src='https://data/storage/el2/distributedfiles/202305301.png'>";
     auto pasteData = webClipboardController.SplitHtml(html);
     EXPECT_NE(pasteData, nullptr);
     EXPECT_EQ(pasteData->GetRecordCount(), splitRecordCount);
@@ -171,11 +170,10 @@ HWTEST_F(ClipboardControllerTest, RebuildHtmlTest_006, TestSize.Level1)
         new std::string("<img data-ohos='clipboard' src='file:///file1.jpg'><img data-ohos='clipboard' "
                         "src=\"file2.jpg\"><img data-ohos='clipboard' "
                         "src='https://data/storage/el2/distributedfiles/202305301.png'>"));
-    const char* execptHtml =
-        "<img data-ohos='clipboard' src='file:///data/storage/el2/distributedfiles/temp.png'><img "
-        "data-ohos='clipboard' "
-        "src=\"file:///data/storage/el2/distributedfiles/temp.png\"><img data-ohos='clipboard' "
-        "src='https://data/storage/el2/distributedfiles/202305301.png'>";
+    const char* execptHtml = "<img data-ohos='clipboard' src='file:///data/storage/el2/distributedfiles/temp.png'><img "
+                             "data-ohos='clipboard' "
+                             "src=\"file:///data/storage/el2/distributedfiles/temp.png\"><img data-ohos='clipboard' "
+                             "src='https://data/storage/el2/distributedfiles/202305301.png'>";
     auto pasteData = webClipboardController.SplitHtml(html);
     EXPECT_NE(pasteData, nullptr);
     EXPECT_EQ(pasteData->GetRecordCount(), splitRecordCount);

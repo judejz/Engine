@@ -18,9 +18,9 @@
 
 #include <map>
 
+#include "event_manager.h"
 #include "net_conn_callback_observer.h"
 #include "net_specifier.h"
-#include "event_manager.h"
 
 namespace OHOS::NetManagerStandard {
 class NetConnection final {

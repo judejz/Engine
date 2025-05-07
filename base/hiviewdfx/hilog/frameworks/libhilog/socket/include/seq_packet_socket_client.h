@@ -26,23 +26,25 @@
 namespace OHOS {
 namespace HiviewDFX {
 enum SeqPacketSocketResult {
-    CREATE_AND_CONNECTED = 0,
-    CREATE_SOCKET_FAILED,
-    CONNECT_FAILED,
+  CREATE_AND_CONNECTED = 0,
+  CREATE_SOCKET_FAILED,
+  CONNECT_FAILED,
 };
 
 class SeqPacketSocketClient : public SocketClient {
 public:
-    SeqPacketSocketClient(std::string serverPath, int socketOption) : SocketClient(serverPath, SOCK_SEQPACKET)
-    {
-        int socketType = SOCK_SEQPACKET | ((uint32_t)socketOption & (uint32_t)allowOption);
-        SetType(socketType);
-    }
-    ~SeqPacketSocketClient() = default;
-    SeqPacketSocketResult Init();
-    int RecvMsg(char *buffer, unsigned int len);
+  SeqPacketSocketClient(std::string serverPath, int socketOption)
+      : SocketClient(serverPath, SOCK_SEQPACKET) {
+    int socketType =
+        SOCK_SEQPACKET | ((uint32_t)socketOption & (uint32_t)allowOption);
+    SetType(socketType);
+  }
+  ~SeqPacketSocketClient() = default;
+  SeqPacketSocketResult Init();
+  int RecvMsg(char *buffer, unsigned int len);
+
 private:
-    int allowOption = SOCK_NONBLOCK | SOCK_CLOEXEC;
+  int allowOption = SOCK_NONBLOCK | SOCK_CLOEXEC;
 };
 } // namespace HiviewDFX
 } // namespace OHOS

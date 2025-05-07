@@ -19,6 +19,7 @@
 #include <cstdlib>
 
 #include "platform_view_impl.h"
+
 #include "base/geometry/ng/point_t.h"
 #include "base/geometry/ng/size_t.h"
 #include "base/log/dump_log.h"

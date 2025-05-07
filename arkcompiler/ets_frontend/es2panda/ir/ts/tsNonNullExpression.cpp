@@ -19,29 +19,24 @@
 
 namespace panda::es2panda::ir {
 
-void TSNonNullExpression::Iterate(const NodeTraverser &cb) const
-{
-    cb(expr_);
+void TSNonNullExpression::Iterate(const NodeTraverser &cb) const { cb(expr_); }
+
+void TSNonNullExpression::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSNonNullExpression"}, {"expression", expr_}});
 }
 
-void TSNonNullExpression::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSNonNullExpression"}, {"expression", expr_}});
+void TSNonNullExpression::Compile(compiler::PandaGen *pg) const {
+  expr_->Compile(pg);
 }
 
-void TSNonNullExpression::Compile(compiler::PandaGen *pg) const
-{
-    expr_->Compile(pg);
+checker::Type *
+TSNonNullExpression::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-checker::Type *TSNonNullExpression::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+void TSNonNullExpression::UpdateSelf(const NodeUpdater &cb,
+                                     [[maybe_unused]] binder::Binder *binder) {
+  expr_ = std::get<ir::AstNode *>(cb(expr_))->AsExpression();
 }
 
-void TSNonNullExpression::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    expr_ = std::get<ir::AstNode *>(cb(expr_))->AsExpression();
-}
-
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

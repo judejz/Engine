@@ -24,8 +24,7 @@ namespace OHOS {
 namespace Rosen {
 RSBufferAvailableCallbackProxy::RSBufferAvailableCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<RSIBufferAvailableCallback>(impl)
-{
-}
+{}
 
 void RSBufferAvailableCallbackProxy::OnBufferAvailable()
 {

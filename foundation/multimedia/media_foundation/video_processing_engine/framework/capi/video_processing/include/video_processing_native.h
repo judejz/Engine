@@ -36,116 +36,131 @@ namespace VideoProcessingEngine {
 /**
  * Native implementation for video processing.
  */
-class VideoProcessingNative : public std::enable_shared_from_this<VideoProcessingNative> {
+class VideoProcessingNative
+    : public std::enable_shared_from_this<VideoProcessingNative> {
 public:
-    VideoProcessing_ErrorCode Initialize();
-    VideoProcessing_ErrorCode Deinitialize();
-    VideoProcessing_ErrorCode RegisterCallback(const VideoProcessing_Callback* callback, void* userData);
-    VideoProcessing_ErrorCode SetSurface(const OHNativeWindow* window);
-    VideoProcessing_ErrorCode GetSurface(OHNativeWindow** window);
-    VideoProcessing_ErrorCode SetParameter(const OH_AVFormat* parameter);
-    VideoProcessing_ErrorCode GetParameter(OH_AVFormat* parameter);
-    VideoProcessing_ErrorCode Start();
-    VideoProcessing_ErrorCode Stop();
-    VideoProcessing_ErrorCode RenderOutputBuffer(uint32_t index);
+  VideoProcessing_ErrorCode Initialize();
+  VideoProcessing_ErrorCode Deinitialize();
+  VideoProcessing_ErrorCode
+  RegisterCallback(const VideoProcessing_Callback *callback, void *userData);
+  VideoProcessing_ErrorCode SetSurface(const OHNativeWindow *window);
+  VideoProcessing_ErrorCode GetSurface(OHNativeWindow **window);
+  VideoProcessing_ErrorCode SetParameter(const OH_AVFormat *parameter);
+  VideoProcessing_ErrorCode GetParameter(OH_AVFormat *parameter);
+  VideoProcessing_ErrorCode Start();
+  VideoProcessing_ErrorCode Stop();
+  VideoProcessing_ErrorCode RenderOutputBuffer(uint32_t index);
 
 protected:
-    explicit VideoProcessingNative(OH_VideoProcessing* context) : context_(context) {}
-    virtual ~VideoProcessingNative() = default;
-    VideoProcessingNative(const VideoProcessingNative&) = delete;
-    VideoProcessingNative& operator=(const VideoProcessingNative&) = delete;
-    VideoProcessingNative(VideoProcessingNative&&) = delete;
-    VideoProcessingNative& operator=(VideoProcessingNative&&) = delete;
+  explicit VideoProcessingNative(OH_VideoProcessing *context)
+      : context_(context) {}
+  virtual ~VideoProcessingNative() = default;
+  VideoProcessingNative(const VideoProcessingNative &) = delete;
+  VideoProcessingNative &operator=(const VideoProcessingNative &) = delete;
+  VideoProcessingNative(VideoProcessingNative &&) = delete;
+  VideoProcessingNative &operator=(VideoProcessingNative &&) = delete;
 
-    static VideoProcessing_ErrorCode AlgoErrorToNdk(AlgoErrorCode errorCode);
+  static VideoProcessing_ErrorCode AlgoErrorToNdk(AlgoErrorCode errorCode);
 
-    virtual VideoProcessing_ErrorCode InitializeInner();
-    virtual VideoProcessing_ErrorCode DeinitializeInner();
-    virtual VideoProcessing_ErrorCode SetParameter(const OHOS::Media::Format& parameter);
-    virtual VideoProcessing_ErrorCode GetParameter(OHOS::Media::Format& parameter);
-    virtual bool IsProducerSurfaceValid(const OHNativeWindow& window);
-    virtual VideoProcessing_ErrorCode SetProducerSurface(const OHNativeWindow& window, BufferRequestConfig& requestCfg);
-    virtual VideoProcessing_ErrorCode Process(const sptr<SurfaceBuffer>& sourceImage,
-        sptr<SurfaceBuffer>& destinationImage);
-    virtual void UpdateRequestCfg(const sptr<SurfaceBuffer>& consumerBuffer, BufferRequestConfig& requestCfg);
+  virtual VideoProcessing_ErrorCode InitializeInner();
+  virtual VideoProcessing_ErrorCode DeinitializeInner();
+  virtual VideoProcessing_ErrorCode
+  SetParameter(const OHOS::Media::Format &parameter);
+  virtual VideoProcessing_ErrorCode
+  GetParameter(OHOS::Media::Format &parameter);
+  virtual bool IsProducerSurfaceValid(const OHNativeWindow &window);
+  virtual VideoProcessing_ErrorCode
+  SetProducerSurface(const OHNativeWindow &window,
+                     BufferRequestConfig &requestCfg);
+  virtual VideoProcessing_ErrorCode
+  Process(const sptr<SurfaceBuffer> &sourceImage,
+          sptr<SurfaceBuffer> &destinationImage);
+  virtual void UpdateRequestCfg(const sptr<SurfaceBuffer> &consumerBuffer,
+                                BufferRequestConfig &requestCfg);
 
 private:
-    enum class VPEState : int {
-        IDLE = 0,
-        RUNNING,
-        STOPPING
-    };
+  enum class VPEState : int { IDLE = 0, RUNNING, STOPPING };
 
-    struct SurfaceBufferInfo {
-        sptr<SurfaceBuffer> buffer{};
-        int64_t timestamp{};
-    };
+  struct SurfaceBufferInfo {
+    sptr<SurfaceBuffer> buffer{};
+    int64_t timestamp{};
+  };
 
-    class ConsumerListener : public IBufferConsumerListener {
-    public:
-        explicit ConsumerListener(const std::shared_ptr<VideoProcessingNative>& owner) : owner_(owner) {}
-        virtual ~ConsumerListener() = default;
-        ConsumerListener(const ConsumerListener&) = delete;
-        ConsumerListener& operator=(const ConsumerListener&) = delete;
-        ConsumerListener(ConsumerListener&&) = delete;
-        ConsumerListener& operator=(ConsumerListener&&) = delete;
+  class ConsumerListener : public IBufferConsumerListener {
+  public:
+    explicit ConsumerListener(
+        const std::shared_ptr<VideoProcessingNative> &owner)
+        : owner_(owner) {}
+    virtual ~ConsumerListener() = default;
+    ConsumerListener(const ConsumerListener &) = delete;
+    ConsumerListener &operator=(const ConsumerListener &) = delete;
+    ConsumerListener(ConsumerListener &&) = delete;
+    ConsumerListener &operator=(ConsumerListener &&) = delete;
 
-        void OnBufferAvailable() final;
+    void OnBufferAvailable() final;
 
-    private:
-        std::shared_ptr<VideoProcessingNative> owner_{};
-    };
+  private:
+    std::shared_ptr<VideoProcessingNative> owner_{};
+  };
 
-    void OnError(VideoProcessing_ErrorCode errorCode);
-    void OnState(VideoProcessing_State state);
-    void OnNewOutputBuffer(uint32_t index);
+  void OnError(VideoProcessing_ErrorCode errorCode);
+  void OnState(VideoProcessing_State state);
+  void OnNewOutputBuffer(uint32_t index);
 
-    GSError OnConsumerBufferAvailable();
-    GSError OnProducerBufferReleased();
+  GSError OnConsumerBufferAvailable();
+  GSError OnProducerBufferReleased();
 
-    VideoProcessing_ErrorCode RenderOutputBufferInner(uint32_t index);
-    sptr<Surface> CreateConsumerSurface(OHNativeWindow*& window);
-    bool RequestBuffer(GSError& errorCode);
-    void PrepareBuffers();
-    void ProcessBuffers();
-    bool WaitCV(std::function<bool(void)>&& checker, std::unique_lock<std::mutex>& lock);
-    void CheckStopping();
+  VideoProcessing_ErrorCode RenderOutputBufferInner(uint32_t index);
+  sptr<Surface> CreateConsumerSurface(OHNativeWindow *&window);
+  bool RequestBuffer(GSError &errorCode);
+  void PrepareBuffers();
+  void ProcessBuffers();
+  bool WaitCV(std::function<bool(void)> &&checker,
+              std::unique_lock<std::mutex> &lock);
+  void CheckStopping();
 
-    VideoProcessing_ErrorCode ExecuteWhenIdle(std::function<VideoProcessing_ErrorCode(void)>&& operation,
-        const std::string& errorMessage);
-    VideoProcessing_ErrorCode ExecuteWhenNotIdle(std::function<VideoProcessing_ErrorCode(void)>&& operation,
-        const std::string& errorMessage);
-    VideoProcessing_ErrorCode ExecuteWhenRunning(std::function<VideoProcessing_ErrorCode(void)>&& operation,
-        const std::string& errorMessage);
-    VideoProcessing_ErrorCode ExecuteWithCheck(std::function<bool(void)>&& checker,
-        std::function<VideoProcessing_ErrorCode(void)>&& operation, const std::string& errorMessage);
-    void OnCallback(std::function<void(std::shared_ptr<VideoProcessingCallbackNative>&, void*)>&& task);
+  VideoProcessing_ErrorCode
+  ExecuteWhenIdle(std::function<VideoProcessing_ErrorCode(void)> &&operation,
+                  const std::string &errorMessage);
+  VideoProcessing_ErrorCode
+  ExecuteWhenNotIdle(std::function<VideoProcessing_ErrorCode(void)> &&operation,
+                     const std::string &errorMessage);
+  VideoProcessing_ErrorCode
+  ExecuteWhenRunning(std::function<VideoProcessing_ErrorCode(void)> &&operation,
+                     const std::string &errorMessage);
+  VideoProcessing_ErrorCode
+  ExecuteWithCheck(std::function<bool(void)> &&checker,
+                   std::function<VideoProcessing_ErrorCode(void)> &&operation,
+                   const std::string &errorMessage);
+  void OnCallback(
+      std::function<void(std::shared_ptr<VideoProcessingCallbackNative> &,
+                         void *)> &&task);
 
-    OH_VideoProcessing* context_{};
+  OH_VideoProcessing *context_{};
 
-    mutable std::mutex lock_{};
-    // Guarded by lock_ begin
-    bool isInitialized_{false};
-    std::atomic<VPEState> state_{VPEState::IDLE};
-    std::atomic<bool> isExit_{false};
-    sptr<Surface> consumer_{};
-    sptr<Surface> producer_{};
-    std::shared_ptr<VideoProcessingCallbackNative> callback_{};
-    void* userData_{};
-    std::thread worker_{};
-    // Guarded by lock_ end
+  mutable std::mutex lock_{};
+  // Guarded by lock_ begin
+  bool isInitialized_{false};
+  std::atomic<VPEState> state_{VPEState::IDLE};
+  std::atomic<bool> isExit_{false};
+  sptr<Surface> consumer_{};
+  sptr<Surface> producer_{};
+  std::shared_ptr<VideoProcessingCallbackNative> callback_{};
+  void *userData_{};
+  std::thread worker_{};
+  // Guarded by lock_ end
 
-    std::condition_variable cv_{};
-    std::atomic<bool> isOnNewOutputBuffer_{};
+  std::condition_variable cv_{};
+  std::atomic<bool> isOnNewOutputBuffer_{};
 
-    mutable std::mutex bufferLock_{};
-    // Guarded by bufferLock_ begin
-    bool isBufferQueueReady_{};
-    BufferRequestConfig requestCfg_{};
-    std::queue<SurfaceBufferInfo> producerBufferQueue_;
-    std::queue<SurfaceBufferInfo> consumerBufferQueue_;
-    std::queue<SurfaceBufferInfo> RenderBufferQueue_;
-    // Guarded by bufferLock_ end
+  mutable std::mutex bufferLock_{};
+  // Guarded by bufferLock_ begin
+  bool isBufferQueueReady_{};
+  BufferRequestConfig requestCfg_{};
+  std::queue<SurfaceBufferInfo> producerBufferQueue_;
+  std::queue<SurfaceBufferInfo> consumerBufferQueue_;
+  std::queue<SurfaceBufferInfo> RenderBufferQueue_;
+  // Guarded by bufferLock_ end
 };
 } // namespace VideoProcessingEngine
 } // namespace Media

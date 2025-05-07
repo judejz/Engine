@@ -20,12 +20,12 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -33,23 +33,24 @@ class TSTypeParameter;
 
 class TSInferType : public TypeNode {
 public:
-    explicit TSInferType(TSTypeParameter *typeParam) : TypeNode(AstNodeType::TS_INFER_TYPE), typeParam_(typeParam) {}
+  explicit TSInferType(TSTypeParameter *typeParam)
+      : TypeNode(AstNodeType::TS_INFER_TYPE), typeParam_(typeParam) {}
 
-    const TSTypeParameter *TypeParam() const
-    {
-        return typeParam_;
-    }
+  const TSTypeParameter *TypeParam() const { return typeParam_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    checker::Type *GetType([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  checker::Type *
+  GetType([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    TSTypeParameter *typeParam_;
+  TSTypeParameter *typeParam_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

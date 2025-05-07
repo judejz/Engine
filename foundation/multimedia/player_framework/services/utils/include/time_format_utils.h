@@ -22,17 +22,20 @@ namespace OHOS {
 namespace Media {
 class TimeFormatUtils {
 public:
-    TimeFormatUtils();
-    ~TimeFormatUtils();
+  TimeFormatUtils();
+  ~TimeFormatUtils();
 
-    static constexpr int maxDateTimeSize = 20;
-    static constexpr size_t standardDateStrSize = 10;
-    static constexpr size_t standardTimeStrSize = 8;
+  static constexpr int maxDateTimeSize = 20;
+  static constexpr size_t standardDateStrSize = 10;
+  static constexpr size_t standardTimeStrSize = 8;
 
-    static std::string __attribute__((visibility("default"))) FormatDateTimeByTimeZone(const std::string &iso8601Str);
-    static std::string __attribute__((visibility("default"))) FormatDataTimeByString(const std::string &dataTime);
-    static std::string __attribute__((visibility("default"))) ConvertTimestampToDatetime(const std::string &timestamp);
+  static std::string __attribute__((visibility("default")))
+  FormatDateTimeByTimeZone(const std::string &iso8601Str);
+  static std::string __attribute__((visibility("default")))
+  FormatDataTimeByString(const std::string &dataTime);
+  static std::string __attribute__((visibility("default")))
+  ConvertTimestampToDatetime(const std::string &timestamp);
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // TIME_FORMAT_UTILS
+} // namespace Media
+} // namespace OHOS
+#endif // TIME_FORMAT_UTILS

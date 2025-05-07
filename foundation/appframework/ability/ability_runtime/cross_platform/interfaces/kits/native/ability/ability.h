@@ -129,7 +129,7 @@ public:
     }
 
     virtual void OnConfigurationUpdate(const Configuration& configuration);
-    void DispatchLifecycleOnForeground(const Want &want);
+    void DispatchLifecycleOnForeground(const Want& want);
 
     const LaunchParam& GetLaunchParam() const;
     virtual void OnAbilityResult(int32_t requestCode, int32_t resultCode, const AAFwk::Want& resultWant);

@@ -21,54 +21,55 @@ namespace panda::proto {
 // Options
 Options::Options() : argparser_(new panda::PandArgParser()) {}
 
-Options::~Options()
-{
-    delete argparser_;
+Options::~Options() { delete argparser_; }
+
+bool Options::Parse(int argc, const char **argv) {
+  panda::PandArg<bool> opHelp("help", false, "Print this message and exit");
+
+  panda::PandArg<std::string> protoPathInput(
+      "input", "",
+      "Path of Proto bin file or directory. If input path starts with '@', "
+      "it considered as a text file with list of files or directories.");
+  panda::PandArg<std::string> protoBinSuffix("suffix", "",
+                                             "suffix of proto bin file");
+  panda::PandArg<std::string> outputFileName("output", "",
+                                             "name of merged panda file");
+  panda::PandArg<std::string> outputFilePath(
+      "outputFilePath", "", "output path for merged panda file");
+
+  argparser_->Add(&opHelp);
+  argparser_->Add(&protoPathInput);
+  argparser_->Add(&protoBinSuffix);
+  argparser_->Add(&outputFileName);
+  argparser_->Add(&outputFilePath);
+
+  if (!argparser_->Parse(argc, argv) || opHelp.GetValue() ||
+      protoPathInput.GetValue().empty()) {
+    std::stringstream ss;
+
+    ss << argparser_->GetErrorString() << std::endl;
+    ss << "Usage: "
+       << "merge_abc"
+       << " [OPTIONS] --input" << std::endl;
+    ss << std::endl;
+    ss << "optional arguments:" << std::endl;
+    ss << argparser_->GetHelpString() << std::endl;
+
+    errorMsg_ = ss.str();
+    return false;
+  }
+
+  protoPathInput_ = protoPathInput.GetValue();
+  if (!protoBinSuffix.GetValue().empty()) {
+    protoBinSuffix_ = protoBinSuffix.GetValue();
+  }
+  if (!outputFileName.GetValue().empty()) {
+    outputFileName_ = outputFileName.GetValue();
+  }
+  if (!outputFilePath.GetValue().empty()) {
+    outputFilePath_ = outputFilePath.GetValue();
+  }
+
+  return true;
 }
-
-bool Options::Parse(int argc, const char **argv)
-{
-    panda::PandArg<bool> opHelp("help", false, "Print this message and exit");
-
-    panda::PandArg<std::string> protoPathInput("input", "",
-                                               "Path of Proto bin file or directory. If input path starts with '@', "
-                                               "it considered as a text file with list of files or directories.");
-    panda::PandArg<std::string> protoBinSuffix("suffix", "", "suffix of proto bin file");
-    panda::PandArg<std::string> outputFileName("output", "", "name of merged panda file");
-    panda::PandArg<std::string> outputFilePath("outputFilePath", "", "output path for merged panda file");
-
-    argparser_->Add(&opHelp);
-    argparser_->Add(&protoPathInput);
-    argparser_->Add(&protoBinSuffix);
-    argparser_->Add(&outputFileName);
-    argparser_->Add(&outputFilePath);
-
-    if (!argparser_->Parse(argc, argv) || opHelp.GetValue() || protoPathInput.GetValue().empty()) {
-        std::stringstream ss;
-
-        ss << argparser_->GetErrorString() << std::endl;
-        ss << "Usage: "
-           << "merge_abc"
-           << " [OPTIONS] --input" << std::endl;
-        ss << std::endl;
-        ss << "optional arguments:" << std::endl;
-        ss << argparser_->GetHelpString() << std::endl;
-
-        errorMsg_ = ss.str();
-        return false;
-    }
-
-    protoPathInput_ = protoPathInput.GetValue();
-    if (!protoBinSuffix.GetValue().empty()) {
-        protoBinSuffix_ = protoBinSuffix.GetValue();
-    }
-    if (!outputFileName.GetValue().empty()) {
-        outputFileName_ = outputFileName.GetValue();
-    }
-    if (!outputFilePath.GetValue().empty()) {
-        outputFilePath_ = outputFilePath.GetValue();
-    }
-
-    return true;
-}
-}
+} // namespace panda::proto

@@ -19,49 +19,53 @@
 #include <napi/native_api.h>
 
 #include "common_context.h"
-#include "tls_send_context.h"
 #include "tls_bind_context.h"
-#include "tls_extra_context.h"
-#include "tls_napi_context.h"
 #include "tls_connect_context.h"
+#include "tls_extra_context.h"
 #include "tls_init_context.h"
+#include "tls_napi_context.h"
+#include "tls_send_context.h"
 
 namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
 class TLSSocketExec final {
 public:
-    TLSSocketExec() = delete;
-    ~TLSSocketExec() = delete;
+  TLSSocketExec() = delete;
+  ~TLSSocketExec() = delete;
 
-    static bool ExecInit(TLSInitContext *context);
-    static bool ExecGetCertificate(GetCertificateContext *context);
-    static bool ExecConnect(TLSConnectContext *context);
-    static bool ExecGetCipherSuites(GetCipherSuitesContext *context);
-    static bool ExecGetRemoteCertificate(GetRemoteCertificateContext *context);
-    static bool ExecGetProtocol(GetProtocolContext *context);
-    static bool ExecGetSignatureAlgorithms(GetSignatureAlgorithmsContext *context);
-    static bool ExecSend(TLSSendContext *context);
-    static bool ExecClose(TLSNapiContext *context);
-    static bool ExecBind(TLSBindContext *context);
-    static bool ExecGetState(TLSGetStateContext *context);
-    static bool ExecGetRemoteAddress(TLSGetRemoteAddressContext *context);
-    static bool ExecGetLocalAddress(TLSGetLocalAddressContext *context);
-    static bool ExecSetExtraOptions(TLSSetExtraOptionsContext *context);
+  static bool ExecInit(TLSInitContext *context);
+  static bool ExecGetCertificate(GetCertificateContext *context);
+  static bool ExecConnect(TLSConnectContext *context);
+  static bool ExecGetCipherSuites(GetCipherSuitesContext *context);
+  static bool ExecGetRemoteCertificate(GetRemoteCertificateContext *context);
+  static bool ExecGetProtocol(GetProtocolContext *context);
+  static bool
+  ExecGetSignatureAlgorithms(GetSignatureAlgorithmsContext *context);
+  static bool ExecSend(TLSSendContext *context);
+  static bool ExecClose(TLSNapiContext *context);
+  static bool ExecBind(TLSBindContext *context);
+  static bool ExecGetState(TLSGetStateContext *context);
+  static bool ExecGetRemoteAddress(TLSGetRemoteAddressContext *context);
+  static bool ExecGetLocalAddress(TLSGetLocalAddressContext *context);
+  static bool ExecSetExtraOptions(TLSSetExtraOptionsContext *context);
 
-    static napi_value GetCertificateCallback(GetCertificateContext *context);
-    static napi_value ConnectCallback(TLSConnectContext *context);
-    static napi_value GetCipherSuitesCallback(GetCipherSuitesContext *context);
-    static napi_value GetRemoteCertificateCallback(GetRemoteCertificateContext *context);
-    static napi_value GetProtocolCallback(GetProtocolContext *context);
-    static napi_value GetSignatureAlgorithmsCallback(GetSignatureAlgorithmsContext *context);
-    static napi_value SendCallback(TLSSendContext *context);
-    static napi_value CloseCallback(TLSNapiContext *context);
-    static napi_value BindCallback(TLSBindContext *context);
-    static napi_value GetStateCallback(TLSGetStateContext *context);
-    static napi_value GetRemoteAddressCallback(TLSGetRemoteAddressContext *context);
-    static napi_value GetLocalAddressCallback(TLSGetLocalAddressContext *context);
-    static napi_value SetExtraOptionsCallback(TLSSetExtraOptionsContext *context);
+  static napi_value GetCertificateCallback(GetCertificateContext *context);
+  static napi_value ConnectCallback(TLSConnectContext *context);
+  static napi_value GetCipherSuitesCallback(GetCipherSuitesContext *context);
+  static napi_value
+  GetRemoteCertificateCallback(GetRemoteCertificateContext *context);
+  static napi_value GetProtocolCallback(GetProtocolContext *context);
+  static napi_value
+  GetSignatureAlgorithmsCallback(GetSignatureAlgorithmsContext *context);
+  static napi_value SendCallback(TLSSendContext *context);
+  static napi_value CloseCallback(TLSNapiContext *context);
+  static napi_value BindCallback(TLSBindContext *context);
+  static napi_value GetStateCallback(TLSGetStateContext *context);
+  static napi_value
+  GetRemoteAddressCallback(TLSGetRemoteAddressContext *context);
+  static napi_value GetLocalAddressCallback(TLSGetLocalAddressContext *context);
+  static napi_value SetExtraOptionsCallback(TLSSetExtraOptionsContext *context);
 };
 } // namespace TlsSocket
 } // namespace NetStack

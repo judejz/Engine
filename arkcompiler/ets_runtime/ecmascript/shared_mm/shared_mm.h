@@ -24,26 +24,26 @@ class EcmaVm;
 namespace ecmascript {
 class JSSharedMemoryManager {
 public:
-    PUBLIC_API ~JSSharedMemoryManager();
+  PUBLIC_API ~JSSharedMemoryManager();
 
-    static JSSharedMemoryManager *GetInstance()
-    {
-        static JSSharedMemoryManager jsSharedMemoryManager;
-        return &jsSharedMemoryManager;
-    }
-    bool CreateOrLoad(void **pointer, size_t size);
-    static void RemoveSharedMemory(void *env, void *pointer, void *data);
+  static JSSharedMemoryManager *GetInstance() {
+    static JSSharedMemoryManager jsSharedMemoryManager;
+    return &jsSharedMemoryManager;
+  }
+  bool CreateOrLoad(void **pointer, size_t size);
+  static void RemoveSharedMemory(void *env, void *pointer, void *data);
+
 private:
-    JSSharedMemoryManager() = default;
+  JSSharedMemoryManager() = default;
 
-    void InsertSharedMemory(const void *pointer);
-    void IncreaseRefSharedMemory(const void *pointer);
-    void DecreaseRefSharedMemory(const void *pointer);
-    void FreeBuffer(void *mem);
-    void *AllocateBuffer(size_t size);
-    RecursiveMutex jsSharedMemoryLock_;
-    CMap<const uint64_t, int32_t> loadedJSSharedMemory_;
+  void InsertSharedMemory(const void *pointer);
+  void IncreaseRefSharedMemory(const void *pointer);
+  void DecreaseRefSharedMemory(const void *pointer);
+  void FreeBuffer(void *mem);
+  void *AllocateBuffer(size_t size);
+  RecursiveMutex jsSharedMemoryLock_;
+  CMap<const uint64_t, int32_t> loadedJSSharedMemory_;
 };
-}  // namespace ecmascript
-}  // namespace panda
+} // namespace ecmascript
+} // namespace panda
 #endif // ECMASCRIPT_SHARED_MEMORY_MANAGER_MANAGER_H

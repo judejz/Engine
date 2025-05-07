@@ -22,11 +22,9 @@
 namespace OHOS::Ace::NG {
 
 class ToggleConfiguration : public CommonConfiguration {
-    public:
-        ToggleConfiguration(bool enabled, bool isOn)
-            : CommonConfiguration(enabled), isOn_(isOn)
-        {}
-        bool isOn_;
+public:
+    ToggleConfiguration(bool enabled, bool isOn) : CommonConfiguration(enabled), isOn_(isOn) {}
+    bool isOn_;
 };
 using SwitchMakeCallback = std::function<RefPtr<FrameNode>(const ToggleConfiguration& toggleConfiguration)>;
 class ACE_EXPORT ToggleModelNG : public OHOS::Ace::ToggleModel {

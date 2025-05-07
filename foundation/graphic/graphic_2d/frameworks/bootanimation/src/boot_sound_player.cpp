@@ -14,9 +14,10 @@
  */
 #include "boot_sound_player.h"
 
+#include <media_errors.h>
+
 #include "boot_animation_utils.h"
 #include "log.h"
-#include <media_errors.h>
 
 using namespace OHOS;
 BootSoundPlayer::BootSoundPlayer(const PlayerParams& params)

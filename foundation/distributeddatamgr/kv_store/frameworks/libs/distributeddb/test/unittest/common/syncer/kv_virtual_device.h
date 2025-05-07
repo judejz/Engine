@@ -22,30 +22,33 @@
 namespace DistributedDB {
 class KvVirtualDevice final : public GenericVirtualDevice {
 public:
-    explicit KvVirtualDevice(const std::string &deviceId);
-    ~KvVirtualDevice() override;
+  explicit KvVirtualDevice(const std::string &deviceId);
+  ~KvVirtualDevice() override;
 
-    int GetData(const Key &key, VirtualDataItem &item);
-    int GetData(const Key &key, Value &value);
-    int PutData(const Key &key, const Value &value, const Timestamp &time, int flag);
-    int PutData(const Key &key, const Value &value);
-    int DeleteData(const Key &key);
-    int StartTransaction();
-    int Commit();
-    void SetSaveDataDelayTime(uint64_t milliDelayTime);
-    void DelayGetSyncData(uint64_t milliDelayTime);
-    void SetGetDataErrCode(int whichTime, int errCode, bool isGetDataControl);
-    void ResetDataControl();
+  int GetData(const Key &key, VirtualDataItem &item);
+  int GetData(const Key &key, Value &value);
+  int PutData(const Key &key, const Value &value, const Timestamp &time,
+              int flag);
+  int PutData(const Key &key, const Value &value);
+  int DeleteData(const Key &key);
+  int StartTransaction();
+  int Commit();
+  void SetSaveDataDelayTime(uint64_t milliDelayTime);
+  void DelayGetSyncData(uint64_t milliDelayTime);
+  void SetGetDataErrCode(int whichTime, int errCode, bool isGetDataControl);
+  void ResetDataControl();
 
-    int Subscribe(QuerySyncObject query, bool wait, int id);
-    int UnSubscribe(QuerySyncObject query, bool wait, int id);
-    int UnSubscribe(const QuerySyncObject &query, bool wait, int id, const SyncOperation::UserCallback &callback);
+  int Subscribe(QuerySyncObject query, bool wait, int id);
+  int UnSubscribe(QuerySyncObject query, bool wait, int id);
+  int UnSubscribe(const QuerySyncObject &query, bool wait, int id,
+                  const SyncOperation::UserCallback &callback);
 
-    void SetSaveDataCallback(const std::function<void()> &callback);
-    void EraseWaterMark(const std::string &dev);
+  void SetSaveDataCallback(const std::function<void()> &callback);
+  void EraseWaterMark(const std::string &dev);
 
-    void SetPushNotifier(const std::function<void(const std::string &)> &pushNotifier);
+  void
+  SetPushNotifier(const std::function<void(const std::string &)> &pushNotifier);
 };
 } // namespace DistributedDB
 
-#endif  // KV_VIRTUAL_DEVICE_H
+#endif // KV_VIRTUAL_DEVICE_H

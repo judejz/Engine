@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "bridge/declarative_frontend/jsview/js_mock.h"
+
 #include "bridge/declarative_frontend/engine/jsi/jsi_bindings.h"
 #include "bridge/declarative_frontend/engine/jsi/modules/jsi_curves_module.h"
 #include "bridge/js_frontend/engine/jsi/ark_js_value.h"

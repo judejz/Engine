@@ -122,8 +122,7 @@ ConstantValue *ModuleConstantAnalyzer::GetIntrinsicInstConstValue(compiler::Intr
 
 ConstantValue *ModuleConstantAnalyzer::GetLoadStringInstConstValue(compiler::LoadFromPool *inst)
 {
-    return GetGraph()->GetAllocator()->New<ConstantValue>(
-        ir_interface_->GetStringIdByOffset(inst->GetTypeId()));
+    return GetGraph()->GetAllocator()->New<ConstantValue>(ir_interface_->GetStringIdByOffset(inst->GetTypeId()));
 }
 
 bool ModuleConstantAnalyzer::IsConstModuleVar(uint32_t slot)

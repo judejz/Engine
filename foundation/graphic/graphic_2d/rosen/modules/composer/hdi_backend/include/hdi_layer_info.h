@@ -16,63 +16,64 @@
 #ifndef HDI_BACKEND_HDI_LAYER_INFO_H
 #define HDI_BACKEND_HDI_LAYER_INFO_H
 
-#include <string>
 #include <set>
-#include "iconsumer_surface.h"
+#include <string>
 #include <surface.h>
 #include <sync_fence.h>
+
 #include "graphic_error.h"
-#include "hdi_log.h"
 #include "hdi_display_type.h"
+#include "hdi_log.h"
+#include "iconsumer_surface.h"
 
 namespace OHOS {
 namespace Rosen {
 static const std::map<GraphicTransformType, std::string> TransformTypeStrs = {
-    {GRAPHIC_ROTATE_NONE,                    "0 <no rotation>"},
-    {GRAPHIC_ROTATE_90,                      "1 <rotation by 90 degrees>"},
-    {GRAPHIC_ROTATE_180,                     "2 <rotation by 180 degrees>"},
-    {GRAPHIC_ROTATE_270,                     "3 <rotation by 270 degrees>"},
-    {GRAPHIC_FLIP_H,                         "4 <flip horizontally>"},
-    {GRAPHIC_FLIP_V,                         "5 <flip vertically>"},
-    {GRAPHIC_FLIP_H_ROT90,                   "6 <flip horizontally and rotate 90 degrees>"},
-    {GRAPHIC_FLIP_V_ROT90,                   "7 <flip vertically and rotate 90 degrees>"},
-    {GRAPHIC_FLIP_H_ROT180,                  "8 <flip horizontally and rotate 180 degrees>"},
-    {GRAPHIC_FLIP_V_ROT180,                  "9 <flip vertically and rotate 180 degrees>"},
-    {GRAPHIC_FLIP_H_ROT270,                  "10 <flip horizontally and rotate 270 degrees>"},
-    {GRAPHIC_FLIP_V_ROT270,                  "11 <flip vertically and rotate 270 degrees>"},
-    {GRAPHIC_ROTATE_BUTT,                    "12 <uninitialized>"},
+    { GRAPHIC_ROTATE_NONE, "0 <no rotation>" },
+    { GRAPHIC_ROTATE_90, "1 <rotation by 90 degrees>" },
+    { GRAPHIC_ROTATE_180, "2 <rotation by 180 degrees>" },
+    { GRAPHIC_ROTATE_270, "3 <rotation by 270 degrees>" },
+    { GRAPHIC_FLIP_H, "4 <flip horizontally>" },
+    { GRAPHIC_FLIP_V, "5 <flip vertically>" },
+    { GRAPHIC_FLIP_H_ROT90, "6 <flip horizontally and rotate 90 degrees>" },
+    { GRAPHIC_FLIP_V_ROT90, "7 <flip vertically and rotate 90 degrees>" },
+    { GRAPHIC_FLIP_H_ROT180, "8 <flip horizontally and rotate 180 degrees>" },
+    { GRAPHIC_FLIP_V_ROT180, "9 <flip vertically and rotate 180 degrees>" },
+    { GRAPHIC_FLIP_H_ROT270, "10 <flip horizontally and rotate 270 degrees>" },
+    { GRAPHIC_FLIP_V_ROT270, "11 <flip vertically and rotate 270 degrees>" },
+    { GRAPHIC_ROTATE_BUTT, "12 <uninitialized>" },
 };
 
 static const std::map<GraphicCompositionType, std::string> CompositionTypeStrs = {
-    {GRAPHIC_COMPOSITION_CLIENT,             "0 <client composistion>"},
-    {GRAPHIC_COMPOSITION_DEVICE,             "1 <device composistion>"},
-    {GRAPHIC_COMPOSITION_CURSOR,             "2 <cursor composistion>"},
-    {GRAPHIC_COMPOSITION_VIDEO,              "3 <video composistion>"},
-    {GRAPHIC_COMPOSITION_DEVICE_CLEAR,       "4 <device clear composistion>"},
-    {GRAPHIC_COMPOSITION_CLIENT_CLEAR,       "5 <client clear composistion>"},
-    {GRAPHIC_COMPOSITION_TUNNEL,             "6 <tunnel composistion>"},
-    {GRAPHIC_COMPOSITION_SOLID_COLOR,        "7 <layercolor composition>"},
-    {GRAPHIC_COMPOSITION_BUTT,               "8 <uninitialized>"},
+    { GRAPHIC_COMPOSITION_CLIENT, "0 <client composistion>" },
+    { GRAPHIC_COMPOSITION_DEVICE, "1 <device composistion>" },
+    { GRAPHIC_COMPOSITION_CURSOR, "2 <cursor composistion>" },
+    { GRAPHIC_COMPOSITION_VIDEO, "3 <video composistion>" },
+    { GRAPHIC_COMPOSITION_DEVICE_CLEAR, "4 <device clear composistion>" },
+    { GRAPHIC_COMPOSITION_CLIENT_CLEAR, "5 <client clear composistion>" },
+    { GRAPHIC_COMPOSITION_TUNNEL, "6 <tunnel composistion>" },
+    { GRAPHIC_COMPOSITION_SOLID_COLOR, "7 <layercolor composition>" },
+    { GRAPHIC_COMPOSITION_BUTT, "8 <uninitialized>" },
 };
 
 static const std::map<GraphicBlendType, std::string> BlendTypeStrs = {
-    {GRAPHIC_BLEND_NONE,                     "0 <No blending>"},
-    {GRAPHIC_BLEND_CLEAR,                    "1 <CLEAR blending>"},
-    {GRAPHIC_BLEND_SRC,                      "2 <SRC blending>"},
-    {GRAPHIC_BLEND_SRCOVER,                  "3 <SRC_OVER blending>"},
-    {GRAPHIC_BLEND_DSTOVER,                  "4 <DST_OVER blending>"},
-    {GRAPHIC_BLEND_SRCIN,                    "5 <SRC_IN blending>"},
-    {GRAPHIC_BLEND_DSTIN,                    "6 <DST_IN blending>"},
-    {GRAPHIC_BLEND_SRCOUT,                   "7 <SRC_OUT blending>"},
-    {GRAPHIC_BLEND_DSTOUT,                   "8 <DST_OUT blending>"},
-    {GRAPHIC_BLEND_SRCATOP,                  "9 <SRC_ATOP blending>"},
-    {GRAPHIC_BLEND_DSTATOP,                  "10 <DST_ATOP blending>"},
-    {GRAPHIC_BLEND_ADD,                      "11 <ADD blending>"},
-    {GRAPHIC_BLEND_XOR,                      "12 <XOR blending>"},
-    {GRAPHIC_BLEND_DST,                      "13 <DST blending>"},
-    {GRAPHIC_BLEND_AKS,                      "14 <AKS blending>"},
-    {GRAPHIC_BLEND_AKD,                      "15 <AKD blending>"},
-    {GRAPHIC_BLEND_BUTT,                     "16 <Uninitialized>"},
+    { GRAPHIC_BLEND_NONE, "0 <No blending>" },
+    { GRAPHIC_BLEND_CLEAR, "1 <CLEAR blending>" },
+    { GRAPHIC_BLEND_SRC, "2 <SRC blending>" },
+    { GRAPHIC_BLEND_SRCOVER, "3 <SRC_OVER blending>" },
+    { GRAPHIC_BLEND_DSTOVER, "4 <DST_OVER blending>" },
+    { GRAPHIC_BLEND_SRCIN, "5 <SRC_IN blending>" },
+    { GRAPHIC_BLEND_DSTIN, "6 <DST_IN blending>" },
+    { GRAPHIC_BLEND_SRCOUT, "7 <SRC_OUT blending>" },
+    { GRAPHIC_BLEND_DSTOUT, "8 <DST_OUT blending>" },
+    { GRAPHIC_BLEND_SRCATOP, "9 <SRC_ATOP blending>" },
+    { GRAPHIC_BLEND_DSTATOP, "10 <DST_ATOP blending>" },
+    { GRAPHIC_BLEND_ADD, "11 <ADD blending>" },
+    { GRAPHIC_BLEND_XOR, "12 <XOR blending>" },
+    { GRAPHIC_BLEND_DST, "13 <DST blending>" },
+    { GRAPHIC_BLEND_AKS, "14 <AKS blending>" },
+    { GRAPHIC_BLEND_AKD, "15 <AKD blending>" },
+    { GRAPHIC_BLEND_BUTT, "16 <Uninitialized>" },
 };
 
 class HdiLayerInfo {
@@ -82,7 +83,7 @@ public:
 
     enum class LayerMask {
         LAYER_MASK_NORMAL = 0,
-        LAYER_MASK_HBM_SYNC = 1,   // enable fingerprint
+        LAYER_MASK_HBM_SYNC = 1, // enable fingerprint
     };
 
     /* rs create and set/get layer info begin */
@@ -91,18 +92,18 @@ public:
         return std::make_shared<HdiLayerInfo>();
     }
 
-    void SetSurface(const sptr<IConsumerSurface> &surface)
+    void SetSurface(const sptr<IConsumerSurface>& surface)
     {
         cSurface_ = surface;
     }
 
-    void SetBuffer(const sptr<SurfaceBuffer> &sbuffer, const sptr<SyncFence> &acquireFence)
+    void SetBuffer(const sptr<SurfaceBuffer>& sbuffer, const sptr<SyncFence>& acquireFence)
     {
         sbuffer_ = sbuffer;
         acquireFence_ = acquireFence;
     }
 
-    void SetPreBuffer(const sptr<SurfaceBuffer> &buffer)
+    void SetPreBuffer(const sptr<SurfaceBuffer>& buffer)
     {
         pbuffer_ = buffer;
     }
@@ -122,7 +123,7 @@ public:
         return layerType_;
     }
 
-    void SetAlpha(const GraphicLayerAlpha &alpha)
+    void SetAlpha(const GraphicLayerAlpha& alpha)
     {
         layerAlpha_ = alpha;
     }
@@ -137,13 +138,13 @@ public:
         compositionType_ = type;
     }
 
-    void SetVisibleRegions(const std::vector<GraphicIRect> &visibleRegions)
+    void SetVisibleRegions(const std::vector<GraphicIRect>& visibleRegions)
     {
         std::lock_guard<std::mutex> lock(mutex_);
         visibleRegions_ = visibleRegions;
     }
 
-    void SetDirtyRegions(const std::vector<GraphicIRect> &dirtyRegions)
+    void SetDirtyRegions(const std::vector<GraphicIRect>& dirtyRegions)
     {
         std::lock_guard<std::mutex> lock(mutex_);
         dirtyRegions_ = dirtyRegions;
@@ -154,7 +155,7 @@ public:
         blendType_ = type;
     }
 
-    void SetCropRect(const GraphicIRect &crop)
+    void SetCropRect(const GraphicIRect& crop)
     {
         cropRect_ = crop;
     }
@@ -164,17 +165,17 @@ public:
         preMulti_ = preMulti;
     }
 
-    void SetLayerSize(const GraphicIRect &layerRect)
+    void SetLayerSize(const GraphicIRect& layerRect)
     {
         layerRect_ = layerRect;
     }
 
-    void SetBoundSize(const GraphicIRect &boundRect)
+    void SetBoundSize(const GraphicIRect& boundRect)
     {
         boundRect_ = boundRect;
     }
 
-    void SetLayerAdditionalInfo(void *info)
+    void SetLayerAdditionalInfo(void* info)
     {
         additionalInfo_ = info;
     }
@@ -189,7 +190,7 @@ public:
         layerColor_ = layerColor;
     }
 
-    void SetColorTransform(const std::vector<float> &matrix)
+    void SetColorTransform(const std::vector<float>& matrix)
     {
         colorTransformMatrix_ = matrix;
     }
@@ -199,12 +200,12 @@ public:
         colorSpace_ = colorSpace;
     }
 
-    void SetMetaData(const std::vector<GraphicHDRMetaData> &metaData)
+    void SetMetaData(const std::vector<GraphicHDRMetaData>& metaData)
     {
         metaData_ = metaData;
     }
 
-    void SetMetaDataSet(const GraphicHDRMetaDataSet &metaDataSet)
+    void SetMetaDataSet(const GraphicHDRMetaDataSet& metaDataSet)
     {
         metaDataSet_ = metaDataSet;
     }
@@ -229,7 +230,7 @@ public:
         tunnelHandleChange_ = change;
     }
 
-    void SetTunnelHandle(const sptr<SurfaceTunnelHandle> &handle)
+    void SetTunnelHandle(const sptr<SurfaceTunnelHandle>& handle)
     {
         tunnelHandle_ = handle;
     }
@@ -239,7 +240,7 @@ public:
         return IsSupportedPresentTimestamp_;
     }
 
-    const GraphicPresentTimestamp &GetPresentTimestamp()
+    const GraphicPresentTimestamp& GetPresentTimestamp()
     {
         return presentTimestamp_;
     }
@@ -272,7 +273,7 @@ public:
         return acquireFence_;
     }
 
-    const GraphicLayerAlpha &GetAlpha()
+    const GraphicLayerAlpha& GetAlpha()
     {
         return layerAlpha_;
     }
@@ -287,13 +288,13 @@ public:
         return compositionType_;
     }
 
-    const std::vector<GraphicIRect> &GetVisibleRegions()
+    const std::vector<GraphicIRect>& GetVisibleRegions()
     {
         std::lock_guard<std::mutex> lock(mutex_);
         return visibleRegions_;
     }
 
-    const std::vector<GraphicIRect> &GetDirtyRegions()
+    const std::vector<GraphicIRect>& GetDirtyRegions()
     {
         std::lock_guard<std::mutex> lock(mutex_);
         return dirtyRegions_;
@@ -304,12 +305,12 @@ public:
         return blendType_;
     }
 
-    const GraphicIRect &GetCropRect()
+    const GraphicIRect& GetCropRect()
     {
         return cropRect_;
     }
 
-    const GraphicIRect &GetLayerSize()
+    const GraphicIRect& GetLayerSize()
     {
         return layerRect_;
     }
@@ -349,7 +350,7 @@ public:
         return windowsName_;
     }
 
-    const std::vector<float> &GetColorTransform()
+    const std::vector<float>& GetColorTransform()
     {
         return colorTransformMatrix_;
     }
@@ -364,12 +365,12 @@ public:
         return layerColor_;
     }
 
-    std::vector<GraphicHDRMetaData> &GetMetaData()
+    std::vector<GraphicHDRMetaData>& GetMetaData()
     {
         return metaData_;
     }
 
-    GraphicHDRMetaDataSet &GetMetaDataSet()
+    GraphicHDRMetaDataSet& GetMetaDataSet()
     {
         return metaDataSet_;
     }
@@ -389,7 +390,7 @@ public:
         IsSupportedPresentTimestamp_ = isSupported;
     }
 
-    void SetPresentTimestamp(const GraphicPresentTimestamp &timestamp)
+    void SetPresentTimestamp(const GraphicPresentTimestamp& timestamp)
     {
         presentTimestamp_ = timestamp;
     }
@@ -464,7 +465,7 @@ public:
         return arsrTag_;
     }
 
-    void CopyLayerInfo(const std::shared_ptr<HdiLayerInfo> &layerInfo)
+    void CopyLayerInfo(const std::shared_ptr<HdiLayerInfo>& layerInfo)
     {
         std::lock_guard<std::mutex> lock(mutex_);
         zOrder_ = layerInfo->GetZorder();
@@ -487,7 +488,7 @@ public:
         tunnelHandle_ = layerInfo->GetTunnelHandle();
         tunnelHandleChange_ = layerInfo->GetTunnelHandleChange();
         sbuffer_ = layerInfo->GetBuffer();
-        pbuffer_= layerInfo->GetPreBuffer();
+        pbuffer_ = layerInfo->GetPreBuffer();
         acquireFence_ = layerInfo->GetAcquireFence();
         preMulti_ = layerInfo->IsPreMulti();
         displayNit_ = layerInfo->GetDisplayNit();
@@ -499,50 +500,41 @@ public:
         arsrTag_ = layerInfo->GetLayerArsr();
     }
 
-    void Dump(std::string &result) const
+    void Dump(std::string& result) const
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (TransformTypeStrs.find(transformType_) != TransformTypeStrs.end() &&
             CompositionTypeStrs.find(compositionType_) != CompositionTypeStrs.end() &&
             BlendTypeStrs.find(blendType_) != BlendTypeStrs.end()) {
             result += " zOrder = " + std::to_string(zOrder_) +
-                ", visibleNum = " + std::to_string(visibleRegions_.size()) +
-                ", transformType = " + TransformTypeStrs.at(transformType_) +
-                ", compositionType = " + CompositionTypeStrs.at(compositionType_) +
-                ", blendType = " + BlendTypeStrs.at(blendType_) +
-                ", layerAlpha = [enGlobalAlpha(" + std::to_string(layerAlpha_.enGlobalAlpha) + "), enPixelAlpha(" +
-                std::to_string(layerAlpha_.enPixelAlpha) + "), alpha0(" +
-                std::to_string(layerAlpha_.alpha0) + "), alpha1(" +
-                std::to_string(layerAlpha_.alpha1) + "), gAlpha(" +
-                std::to_string(layerAlpha_.gAlpha) + ")].\n";
+                      ", visibleNum = " + std::to_string(visibleRegions_.size()) +
+                      ", transformType = " + TransformTypeStrs.at(transformType_) +
+                      ", compositionType = " + CompositionTypeStrs.at(compositionType_) +
+                      ", blendType = " + BlendTypeStrs.at(blendType_) + ", layerAlpha = [enGlobalAlpha(" +
+                      std::to_string(layerAlpha_.enGlobalAlpha) + "), enPixelAlpha(" +
+                      std::to_string(layerAlpha_.enPixelAlpha) + "), alpha0(" + std::to_string(layerAlpha_.alpha0) +
+                      "), alpha1(" + std::to_string(layerAlpha_.alpha1) + "), gAlpha(" +
+                      std::to_string(layerAlpha_.gAlpha) + ")].\n";
         }
-        result += " layerRect = [" + std::to_string(layerRect_.x) + ", " +
-            std::to_string(layerRect_.y) + ", " +
-            std::to_string(layerRect_.w) + ", " +
-            std::to_string(layerRect_.h) + "], ";
-        result += "cropRect = [" + std::to_string(cropRect_.x) + ", " +
-            std::to_string(cropRect_.y) + ", " +
-            std::to_string(cropRect_.w) + ", " +
-            std::to_string(cropRect_.h) + "],";
+        result += " layerRect = [" + std::to_string(layerRect_.x) + ", " + std::to_string(layerRect_.y) + ", " +
+                  std::to_string(layerRect_.w) + ", " + std::to_string(layerRect_.h) + "], ";
+        result += "cropRect = [" + std::to_string(cropRect_.x) + ", " + std::to_string(cropRect_.y) + ", " +
+                  std::to_string(cropRect_.w) + ", " + std::to_string(cropRect_.h) + "],";
         for (decltype(visibleRegions_.size()) i = 0; i < visibleRegions_.size(); i++) {
-            result += "visibleRegions[" + std::to_string(i) + "] = [" +
-                std::to_string(visibleRegions_[i].x) + ", " +
-                std::to_string(visibleRegions_[i].y) + ", " +
-                std::to_string(visibleRegions_[i].w) + ", " +
-                std::to_string(visibleRegions_[i].h) + "], ";
+            result += "visibleRegions[" + std::to_string(i) + "] = [" + std::to_string(visibleRegions_[i].x) + ", " +
+                      std::to_string(visibleRegions_[i].y) + ", " + std::to_string(visibleRegions_[i].w) + ", " +
+                      std::to_string(visibleRegions_[i].h) + "], ";
         }
         for (decltype(dirtyRegions_.size()) i = 0; i < dirtyRegions_.size(); i++) {
-            result += "dirtyRegions[" + std::to_string(i) + "] = [" +
-                std::to_string(dirtyRegions_[i].x) + ", " +
-                std::to_string(dirtyRegions_[i].y) + ", " +
-                std::to_string(dirtyRegions_[i].w) + ", " +
-                std::to_string(dirtyRegions_[i].h) + "], ";
+            result += "dirtyRegions[" + std::to_string(i) + "] = [" + std::to_string(dirtyRegions_[i].x) + ", " +
+                      std::to_string(dirtyRegions_[i].y) + ", " + std::to_string(dirtyRegions_[i].w) + ", " +
+                      std::to_string(dirtyRegions_[i].h) + "], ";
         }
         if (cSurface_ != nullptr) {
             cSurface_->Dump(result);
         }
         result += " displayNit = " + std::to_string(displayNit_) +
-            ", brightnessRatio = " + std::to_string(brightnessRatio_) + ", ";
+                  ", brightnessRatio = " + std::to_string(brightnessRatio_) + ", ";
     }
 
     RosenError SetLayerMaskInfo(LayerMask mask)
@@ -584,8 +576,8 @@ private:
     std::vector<GraphicIRect> visibleRegions_;
     std::vector<GraphicIRect> dirtyRegions_;
     GraphicIRect cropRect_;
-    GraphicMatrix matrix_; // matrix used for uni render redraw
-    int32_t gravity_; // used for uni render redraw
+    GraphicMatrix matrix_;     // matrix used for uni render redraw
+    int32_t gravity_;          // used for uni render redraw
     bool isUniRender_ = false; // true for uni render layer (DisplayNode)
     GraphicLayerAlpha layerAlpha_;
     GraphicTransformType transformType_ = GraphicTransformType::GRAPHIC_ROTATE_BUTT;
@@ -600,9 +592,9 @@ private:
     std::vector<std::string> windowsName_;
     bool tunnelHandleChange_ = false;
     bool IsSupportedPresentTimestamp_ = false;
-    GraphicPresentTimestamp presentTimestamp_ = {GRAPHIC_DISPLAY_PTS_UNSUPPORTED, 0};
+    GraphicPresentTimestamp presentTimestamp_ = { GRAPHIC_DISPLAY_PTS_UNSUPPORTED, 0 };
 
-    void *additionalInfo_ = nullptr;
+    void* additionalInfo_ = nullptr;
     sptr<IConsumerSurface> cSurface_ = nullptr;
     sptr<SyncFence> acquireFence_ = SyncFence::INVALID_FENCE;
     sptr<SurfaceBuffer> sbuffer_ = nullptr;
@@ -610,7 +602,7 @@ private:
     bool preMulti_ = false;
     LayerMask layerMask_ = LayerMask::LAYER_MASK_NORMAL;
     mutable std::mutex mutex_;
-    int32_t displayNit_ = 500; // default luminance for sdr
+    int32_t displayNit_ = 500;     // default luminance for sdr
     float brightnessRatio_ = 1.0f; // default ratio for sdr
     uint64_t nodeId_ = 0;
     ScalingMode scalingMode_;

@@ -25,45 +25,52 @@ namespace OHOS {
 namespace MMI {
 
 enum class ActionType : int32_t {
-    CANCEL = 0,
-    BEGIN = 1,
-    UPDATE = 2,
-    END = 3,
+  CANCEL = 0,
+  BEGIN = 1,
+  UPDATE = 2,
+  END = 3,
 };
 
-napi_value JsGestureEvent::GetNapiInt32(napi_env env, int32_t code)
-{
-    CALL_DEBUG_ENTER;
-    napi_value ret = nullptr;
-    CHKRP(napi_create_int32(env, code, &ret), CREATE_INT32);
-    return ret;
+napi_value JsGestureEvent::GetNapiInt32(napi_env env, int32_t code) {
+  CALL_DEBUG_ENTER;
+  napi_value ret = nullptr;
+  CHKRP(napi_create_int32(env, code, &ret), CREATE_INT32);
+  return ret;
 }
 
-napi_value JsGestureEvent::EnumClassConstructor(napi_env env, napi_callback_info info)
-{
-    CALL_DEBUG_ENTER;
-    size_t argc = 0;
-    napi_value args[1] = { 0 };
-    napi_value ret = nullptr;
-    void *data = nullptr;
-    CHKRP(napi_get_cb_info(env, info, &argc, args, &ret, &data), GET_CB_INFO);
-    return ret;
+napi_value JsGestureEvent::EnumClassConstructor(napi_env env,
+                                                napi_callback_info info) {
+  CALL_DEBUG_ENTER;
+  size_t argc = 0;
+  napi_value args[1] = {0};
+  napi_value ret = nullptr;
+  void *data = nullptr;
+  CHKRP(napi_get_cb_info(env, info, &argc, args, &ret, &data), GET_CB_INFO);
+  return ret;
 }
 
-napi_value JsGestureEvent::Export(napi_env env, napi_value exports)
-{
-    CALL_DEBUG_ENTER;
-    napi_property_descriptor actionArr[] = {
-        DECLARE_NAPI_STATIC_PROPERTY("CANCEL", GetNapiInt32(env, static_cast<int32_t>(ActionType::CANCEL))),
-        DECLARE_NAPI_STATIC_PROPERTY("BEGIN", GetNapiInt32(env, static_cast<int32_t>(ActionType::BEGIN))),
-        DECLARE_NAPI_STATIC_PROPERTY("UPDATE", GetNapiInt32(env, static_cast<int32_t>(ActionType::UPDATE))),
-        DECLARE_NAPI_STATIC_PROPERTY("END", GetNapiInt32(env, static_cast<int32_t>(ActionType::END))),
-    };
-    napi_value actionType = nullptr;
-    CHKRP(napi_define_class(env, "ActionType", NAPI_AUTO_LENGTH, EnumClassConstructor, nullptr,
-        sizeof(actionArr) / sizeof(*actionArr), actionArr, &actionType), DEFINE_CLASS);
-    CHKRP(napi_set_named_property(env, exports, "ActionType", actionType), SET_NAMED_PROPERTY);
-    return exports;
+napi_value JsGestureEvent::Export(napi_env env, napi_value exports) {
+  CALL_DEBUG_ENTER;
+  napi_property_descriptor actionArr[] = {
+      DECLARE_NAPI_STATIC_PROPERTY(
+          "CANCEL",
+          GetNapiInt32(env, static_cast<int32_t>(ActionType::CANCEL))),
+      DECLARE_NAPI_STATIC_PROPERTY(
+          "BEGIN", GetNapiInt32(env, static_cast<int32_t>(ActionType::BEGIN))),
+      DECLARE_NAPI_STATIC_PROPERTY(
+          "UPDATE",
+          GetNapiInt32(env, static_cast<int32_t>(ActionType::UPDATE))),
+      DECLARE_NAPI_STATIC_PROPERTY(
+          "END", GetNapiInt32(env, static_cast<int32_t>(ActionType::END))),
+  };
+  napi_value actionType = nullptr;
+  CHKRP(napi_define_class(
+            env, "ActionType", NAPI_AUTO_LENGTH, EnumClassConstructor, nullptr,
+            sizeof(actionArr) / sizeof(*actionArr), actionArr, &actionType),
+        DEFINE_CLASS);
+  CHKRP(napi_set_named_property(env, exports, "ActionType", actionType),
+        SET_NAMED_PROPERTY);
+  return exports;
 }
 } // namespace MMI
 } // namespace OHOS

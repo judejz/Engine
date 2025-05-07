@@ -20,11 +20,14 @@
 namespace panda::ecmascript {
 class NapiModuleLoader {
 public:
-    static JSHandle<JSTaggedValue> LoadModuleNameSpaceWithModuleInfo(EcmaVM *vm, CString &requestPath,
-                                                                     CString &modulePath);
-    static JSHandle<JSTaggedValue> LoadModuleNameSpaceWithPath(JSThread *thread, CString &abcFilePath,
-        CString &requestPath, CString &modulePath, const JSPandaFile *pandaFile);
+  static JSHandle<JSTaggedValue>
+  LoadModuleNameSpaceWithModuleInfo(EcmaVM *vm, CString &requestPath,
+                                    CString &modulePath);
+  static JSHandle<JSTaggedValue>
+  LoadModuleNameSpaceWithPath(JSThread *thread, CString &abcFilePath,
+                              CString &requestPath, CString &modulePath,
+                              const JSPandaFile *pandaFile);
 };
-}
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_MODULE_NAPI_MODULE_LOADER_H
+#endif // ECMASCRIPT_MODULE_NAPI_MODULE_LOADER_H

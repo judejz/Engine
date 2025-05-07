@@ -43,7 +43,6 @@ public:
     void SetLineHeight(const Dimension& value) override;
     void SetOnClick(std::function<void(BaseEventInfo* info)>&& click) override;
     void ClearOnClick() override;
-    
 
     static RefPtr<SpanNode> CreateSpanNode(int32_t nodeId, const std::string& content);
     static void InitSpan(UINode* uiNode, const std::string& content);

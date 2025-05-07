@@ -21,19 +21,15 @@
 
 namespace OHOS {
 namespace AppExecFwk {
-napi_value CreateJsWant(napi_env env, const Want &want)
+napi_value CreateJsWant(napi_env env, const Want& want)
 {
     napi_value object = nullptr;
     napi_create_object(env, &object);
 
-    napi_set_named_property(env, object, "bundleName",
-        AbilityRuntime::CreateJsValue(env, want.GetBundleName()));
-    napi_set_named_property(env, object, "abilityName",
-        AbilityRuntime::CreateJsValue(env, want.GetAbilityName()));
-    napi_set_named_property(env, object, "moduleName",
-        AbilityRuntime::CreateJsValue(env, want.GetModuleName()));
-    napi_set_named_property(env, object, "parameters",
-        CreateJsWantParams(env, want));
+    napi_set_named_property(env, object, "bundleName", AbilityRuntime::CreateJsValue(env, want.GetBundleName()));
+    napi_set_named_property(env, object, "abilityName", AbilityRuntime::CreateJsValue(env, want.GetAbilityName()));
+    napi_set_named_property(env, object, "moduleName", AbilityRuntime::CreateJsValue(env, want.GetModuleName()));
+    napi_set_named_property(env, object, "parameters", CreateJsWantParams(env, want));
     return object;
 }
 
@@ -46,27 +42,26 @@ napi_value CreateJsWantParams(napi_env env, const Want& want)
     for (auto iter = types.begin(); iter != types.end(); iter++) {
         if (iter->second == AAFwk::VALUE_TYPE_BOOLEAN) {
             auto natValue = want.GetBoolParam(iter->first, false);
-            napi_set_named_property(env, object, iter->first.c_str(),
-                OHOS::AbilityRuntime::CreateJsValue(env, natValue));
+            napi_set_named_property(
+                env, object, iter->first.c_str(), OHOS::AbilityRuntime::CreateJsValue(env, natValue));
         } else if (iter->second == AAFwk::VALUE_TYPE_INT) {
             auto natValue = want.GetIntParam(iter->first, 0);
-            napi_set_named_property(env, object, iter->first.c_str(),
-                OHOS::AbilityRuntime::CreateJsValue(env, natValue));
+            napi_set_named_property(
+                env, object, iter->first.c_str(), OHOS::AbilityRuntime::CreateJsValue(env, natValue));
         } else if (iter->second == AAFwk::VALUE_TYPE_DOUBLE) {
             auto natValue = want.GetDoubleParam(iter->first, 0);
-            napi_set_named_property(env, object, iter->first.c_str(),
-                OHOS::AbilityRuntime::CreateJsValue(env, natValue));
+            napi_set_named_property(
+                env, object, iter->first.c_str(), OHOS::AbilityRuntime::CreateJsValue(env, natValue));
         } else if (iter->second == AAFwk::VALUE_TYPE_STRING) {
             auto natValue = want.GetStringParam(iter->first);
-            napi_set_named_property(env, object, iter->first.c_str(),
-                OHOS::AbilityRuntime::CreateJsValue(env, natValue));
+            napi_set_named_property(
+                env, object, iter->first.c_str(), OHOS::AbilityRuntime::CreateJsValue(env, natValue));
         }
     }
     return object;
 }
 
-bool InnerWrapWantParamsStringByWant(
-    napi_env env, napi_value jsObject, const std::string &key, const Want &want)
+bool InnerWrapWantParamsStringByWant(napi_env env, napi_value jsObject, const std::string& key, const Want& want)
 {
     auto natValue = want.GetStringParam(key);
     napi_value jsValue = WantStringToJSValue(env, natValue);
@@ -78,8 +73,7 @@ bool InnerWrapWantParamsStringByWant(
     return true;
 }
 
-bool InnerWrapWantParamsBoolByWant(
-    napi_env env, napi_value jsObject, const std::string &key, const Want &want)
+bool InnerWrapWantParamsBoolByWant(napi_env env, napi_value jsObject, const std::string& key, const Want& want)
 {
     auto natValue = want.GetBoolParam(key, false);
     napi_value jsValue = WantBoolToJSValue(env, natValue);
@@ -91,8 +85,7 @@ bool InnerWrapWantParamsBoolByWant(
     return true;
 }
 
-bool InnerWrapWantParamsDoubleByWant(
-    napi_env env, napi_value jsObject, const std::string &key, const Want &want)
+bool InnerWrapWantParamsDoubleByWant(napi_env env, napi_value jsObject, const std::string& key, const Want& want)
 {
     auto natValue = want.GetDoubleParam(key, 0);
     napi_value jsValue = WantDoubleToJSValue(env, natValue);
@@ -104,8 +97,7 @@ bool InnerWrapWantParamsDoubleByWant(
     return true;
 }
 
-bool InnerWrapWantParamsInt32ByWant(
-    napi_env env, napi_value jsObject, const std::string &key, const Want &want)
+bool InnerWrapWantParamsInt32ByWant(napi_env env, napi_value jsObject, const std::string& key, const Want& want)
 {
     auto natValue = want.GetIntParam(key, 0);
     napi_value jsValue = WantInt32ToJSValue(env, natValue);
@@ -117,7 +109,7 @@ bool InnerWrapWantParamsInt32ByWant(
     return true;
 }
 
-napi_value WrapWantParamsByWant(napi_env env, const Want &want)
+napi_value WrapWantParamsByWant(napi_env env, const Want& want)
 {
     napi_value jsObject = nullptr;
     NAPI_CALL(env, napi_create_object(env, &jsObject));
@@ -135,7 +127,7 @@ napi_value WrapWantParamsByWant(napi_env env, const Want &want)
                 InnerWrapWantParamsInt32ByWant(env, jsObject, iter->first, want);
             } else if (it->second == AAFwk::VALUE_TYPE_DOUBLE) {
                 InnerWrapWantParamsDoubleByWant(env, jsObject, iter->first, want);
-            }  else if (it->second == AAFwk::VALUE_TYPE_STRING) {
+            } else if (it->second == AAFwk::VALUE_TYPE_STRING) {
                 InnerWrapWantParamsStringByWant(env, jsObject, iter->first, want);
             }
         }
@@ -144,7 +136,7 @@ napi_value WrapWantParamsByWant(napi_env env, const Want &want)
     return jsObject;
 }
 
-napi_value WrapWant(napi_env env, const Want &want)
+napi_value WrapWant(napi_env env, const Want& want)
 {
     napi_value jsObject = nullptr;
     napi_value jsValue = nullptr;
@@ -273,7 +265,7 @@ void InnerUnwrapWantParamsNumber(napi_env env, const std::string& key, napi_valu
     }
 }
 
-napi_value WantStringToJSValue(napi_env env, const std::string &value)
+napi_value WantStringToJSValue(napi_env env, const std::string& value)
 {
     napi_value result = nullptr;
     NAPI_CALL(env, napi_create_string_utf8(env, value.c_str(), NAPI_AUTO_LENGTH, &result));

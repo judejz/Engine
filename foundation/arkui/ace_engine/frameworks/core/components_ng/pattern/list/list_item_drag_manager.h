@@ -44,6 +44,7 @@ public:
 
     void InitDragDropEvent();
     void DeInitDragDropEvent();
+
 private:
     void HandleOnItemLongPress(const GestureEvent& info);
     void HandleOnItemDragStart(const GestureEvent& info);
@@ -80,7 +81,7 @@ private:
 
     int32_t fromIndex_ = -1;
 
-    VectorF prevScale_{ 1.f, 1.f };
+    VectorF prevScale_ { 1.f, 1.f };
     Shadow prevShadow_;
     int32_t prevZIndex_ = 0;
 };

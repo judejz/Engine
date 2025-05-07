@@ -15,55 +15,43 @@
 
 #ifndef MAPLE_IR_INCLUDE_BIN_MPLT_H
 #define MAPLE_IR_INCLUDE_BIN_MPLT_H
+#include "bin_mpl_export.h"
+#include "bin_mpl_import.h"
 #include "mir_module.h"
 #include "mir_nodes.h"
 #include "mir_preg.h"
 #include "parser_opt.h"
-#include "bin_mpl_export.h"
-#include "bin_mpl_import.h"
 
 namespace maple {
 class BinaryMplt {
 public:
-    explicit BinaryMplt(MIRModule &md) : mirModule(md), binImport(md), binExport(md) {}
+  explicit BinaryMplt(MIRModule &md)
+      : mirModule(md), binImport(md), binExport(md) {}
 
-    virtual ~BinaryMplt() = default;
+  virtual ~BinaryMplt() = default;
 
-    void Export(const std::string &suffix, std::unordered_set<std::string> *dumpFuncSet = nullptr)
-    {
-        binExport.Export(suffix, dumpFuncSet);
-    }
+  void Export(const std::string &suffix,
+              std::unordered_set<std::string> *dumpFuncSet = nullptr) {
+    binExport.Export(suffix, dumpFuncSet);
+  }
 
-    const MIRModule &GetMod() const
-    {
-        return mirModule;
-    }
+  const MIRModule &GetMod() const { return mirModule; }
 
-    BinaryMplImport &GetBinImport()
-    {
-        return binImport;
-    }
+  BinaryMplImport &GetBinImport() { return binImport; }
 
-    BinaryMplExport &GetBinExport()
-    {
-        return binExport;
-    }
+  BinaryMplExport &GetBinExport() { return binExport; }
 
-    std::string &GetImportFileName()
-    {
-        return importFileName;
-    }
+  std::string &GetImportFileName() { return importFileName; }
 
-    void SetImportFileName(const std::string &fileName)
-    {
-        importFileName = fileName;
-    }
+  void SetImportFileName(const std::string &fileName) {
+    importFileName = fileName;
+  }
 
 private:
-    MIRModule &mirModule;
-    BinaryMplImport binImport;
-    BinaryMplExport binExport;
-    std::string importFileName;
+  MIRModule &mirModule;
+  BinaryMplImport binImport;
+  BinaryMplExport binExport;
+  std::string importFileName;
 };
-}  // namespace maple
-#endif  // MAPLE_IR_INCLUDE_BIN_MPLT_H
+} // namespace maple
+#endif // MAPLE_IR_INCLUDE_BIN_MPLT_H

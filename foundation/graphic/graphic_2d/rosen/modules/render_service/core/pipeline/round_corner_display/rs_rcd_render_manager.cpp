@@ -14,14 +14,15 @@
  */
 
 #include "rs_rcd_render_manager.h"
+
+#include "rs_rcd_render_visitor.h"
+
 #include "common/rs_optional_trace.h"
 #include "platform/common/rs_log.h"
-#include "rs_rcd_render_visitor.h"
 
 namespace OHOS {
 namespace Rosen {
-static std::unique_ptr<RSRcdRenderManager> g_rcdRenderManagerInstance =
-    std::make_unique<RSRcdRenderManager>();
+static std::unique_ptr<RSRcdRenderManager> g_rcdRenderManagerInstance = std::make_unique<RSRcdRenderManager>();
 
 RSRcdRenderManager& RSRcdRenderManager::GetInstance()
 {

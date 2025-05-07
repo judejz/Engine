@@ -16,23 +16,24 @@
 #ifndef DRM_DECRYPTOR_COVERAGE_UNIT_TEST_H
 #define DRM_DECRYPTOR_COVERAGE_UNIT_TEST_H
 
-#include <gtest/gtest.h>
 #include "codec_drm_decrypt_mock.h"
+#include <gtest/gtest.h>
 
 namespace OHOS {
 namespace Media {
 class CodecDrmDecryptorUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
+
 protected:
-    std::shared_ptr<MediaAVCodec::CodecDrmDecryptorMock> decryptorMock_ = nullptr;
+  std::shared_ptr<MediaAVCodec::CodecDrmDecryptorMock> decryptorMock_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

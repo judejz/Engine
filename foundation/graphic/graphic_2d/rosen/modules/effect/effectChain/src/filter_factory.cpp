@@ -13,15 +13,16 @@
  * limitations under the License.
  */
 
-#include "ec_log.h"
-#include "saturation_filter.h"
+#include "filter_factory.h"
+
 #include "brightness_filter.h"
 #include "contrast_filter.h"
-#include "scale_filter.h"
+#include "ec_log.h"
 #include "gaussian_blur_filter.h"
 #include "input.h"
 #include "output.h"
-#include "filter_factory.h"
+#include "saturation_filter.h"
+#include "scale_filter.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -71,5 +72,5 @@ std::shared_ptr<Filter> FilterFactory::GetFilter(std::string filterType)
     }
     return nullptr;
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

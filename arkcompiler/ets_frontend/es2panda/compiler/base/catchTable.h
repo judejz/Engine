@@ -16,8 +16,8 @@
 #ifndef ES2PANDA_COMPILER_BASE_CATCH_TABLE_H
 #define ES2PANDA_COMPILER_BASE_CATCH_TABLE_H
 
-#include <ir/irnode.h>
 #include <compiler/core/labelPair.h>
+#include <ir/irnode.h>
 
 namespace panda::es2panda::compiler {
 
@@ -25,70 +25,46 @@ class PandaGen;
 
 class TryLabelSet {
 public:
-    explicit TryLabelSet(PandaGen *pg);
+  explicit TryLabelSet(PandaGen *pg);
 
-    ~TryLabelSet() = default;
-    DEFAULT_COPY_SEMANTIC(TryLabelSet);
-    DEFAULT_MOVE_SEMANTIC(TryLabelSet);
+  ~TryLabelSet() = default;
+  DEFAULT_COPY_SEMANTIC(TryLabelSet);
+  DEFAULT_MOVE_SEMANTIC(TryLabelSet);
 
-    const LabelPair &TryLabelPair() const
-    {
-        return try_;
-    }
+  const LabelPair &TryLabelPair() const { return try_; }
 
-    const LabelPair &CatchLabelPair() const
-    {
-        return catch_;
-    }
+  const LabelPair &CatchLabelPair() const { return catch_; }
 
-    Label *TryBegin() const
-    {
-        return try_.Begin();
-    }
+  Label *TryBegin() const { return try_.Begin(); }
 
-    Label *TryEnd() const
-    {
-        return try_.End();
-    }
+  Label *TryEnd() const { return try_.End(); }
 
-    Label *CatchBegin() const
-    {
-        return catch_.Begin();
-    }
+  Label *CatchBegin() const { return catch_.Begin(); }
 
-    Label *CatchEnd() const
-    {
-        return catch_.End();
-    }
+  Label *CatchEnd() const { return catch_.End(); }
 
 private:
-    LabelPair try_;
-    LabelPair catch_;
+  LabelPair try_;
+  LabelPair catch_;
 };
 
 class CatchTable {
 public:
-    CatchTable(PandaGen *pg, uint32_t depth) : labelSet_(pg), depth_(depth) {}
+  CatchTable(PandaGen *pg, uint32_t depth) : labelSet_(pg), depth_(depth) {}
 
-    ~CatchTable() = default;
-    NO_COPY_SEMANTIC(CatchTable);
-    NO_MOVE_SEMANTIC(CatchTable);
+  ~CatchTable() = default;
+  NO_COPY_SEMANTIC(CatchTable);
+  NO_MOVE_SEMANTIC(CatchTable);
 
-    const TryLabelSet &LabelSet() const
-    {
-        return labelSet_;
-    }
+  const TryLabelSet &LabelSet() const { return labelSet_; }
 
-    uint32_t Depth() const
-    {
-        return depth_;
-    }
+  uint32_t Depth() const { return depth_; }
 
 private:
-    TryLabelSet labelSet_;
-    uint32_t depth_;
+  TryLabelSet labelSet_;
+  uint32_t depth_;
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

@@ -15,8 +15,8 @@
 #include <parameter.h>
 #include <parameters.h>
 
-#include "inner_event.h"
 #include "gtest/gtest.h"
+#include "inner_event.h"
 
 #include "render/rs_maskcolor_shader_filter.h"
 using namespace testing;

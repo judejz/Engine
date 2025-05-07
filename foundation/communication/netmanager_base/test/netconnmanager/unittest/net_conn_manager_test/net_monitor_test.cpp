@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <netdb.h>
 #include <gtest/gtest.h>
+#include <netdb.h>
 #include <sys/socket.h>
 
 #include "i_net_monitor_callback.h"

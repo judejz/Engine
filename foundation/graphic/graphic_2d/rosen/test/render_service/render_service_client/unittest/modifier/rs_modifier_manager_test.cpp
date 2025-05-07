@@ -15,10 +15,10 @@
 
 #include "gtest/gtest.h"
 
-#include "modifier/rs_modifier_manager.h"
 #include "animation/rs_render_animation.h"
 #include "command/rs_animation_command.h"
 #include "command/rs_message_processor.h"
+#include "modifier/rs_modifier_manager.h"
 #include "modifier/rs_property_modifier.h"
 
 using namespace testing;
@@ -84,7 +84,7 @@ HWTEST_F(RSModifierManagerTest, RemoveAnimationTest, TestSize.Level1)
 
     RSModifierManager rsModifierManager;
     rsModifierManager.SetFrameRateGetFunc(
-        [PREFERRED](const RSPropertyUnit unit, float velocity) -> int32_t {return PREFERRED;});
+        [PREFERRED](const RSPropertyUnit unit, float velocity) -> int32_t { return PREFERRED; });
     rsModifierManager.AddAnimation(renderCurveAnimation);
     renderCurveAnimation->Start();
     ASSERT_EQ(rsModifierManager.HasUIRunningAnimation(), true);

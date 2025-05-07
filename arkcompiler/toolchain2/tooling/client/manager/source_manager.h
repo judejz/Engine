@@ -29,27 +29,28 @@ using PtJson = panda::ecmascript::tooling::PtJson;
 using Result = panda::ecmascript::tooling::Result;
 class SourceManager {
 public:
-    SourceManager(int32_t sessionId) : sessionId_(sessionId) {}
+  SourceManager(int32_t sessionId) : sessionId_(sessionId) {}
 
-    void SendRequeSource(int scriptId);
-    void EnableReply(const std::unique_ptr<PtJson> json);
-    void GetFileName();
-    void SetFileName(int scriptId, const std::string& fileName);
-    void SetFileSource(int scriptIdIndex, const std::string& fileSource);
-    std::vector<std::string> GetFileSource(int scriptId);
-    void GetDebugSources(const std::unique_ptr<PtJson> json);
-    void ListSourceCodeWithParameters(int startLine, int endLine);
-    void ListSource(int startLine, int endLine);
-    void GetListSource(std::string startLine, std::string endLine);
+  void SendRequeSource(int scriptId);
+  void EnableReply(const std::unique_ptr<PtJson> json);
+  void GetFileName();
+  void SetFileName(int scriptId, const std::string &fileName);
+  void SetFileSource(int scriptIdIndex, const std::string &fileSource);
+  std::vector<std::string> GetFileSource(int scriptId);
+  void GetDebugSources(const std::unique_ptr<PtJson> json);
+  void ListSourceCodeWithParameters(int startLine, int endLine);
+  void ListSource(int startLine, int endLine);
+  void GetListSource(std::string startLine, std::string endLine);
 
 private:
-    [[maybe_unused]] int32_t sessionId_;
-    int32_t scriptId_ = 0;
-    int32_t debugLineNum_ = 0;
-    std::unordered_map<int, int> scriptIdMap_ {};
-    std::unordered_map<int, std::pair<std::string, std::vector<std::string>>> fileSource_ {};
-    SourceManager(const SourceManager&) = delete;
-    SourceManager& operator=(const SourceManager&) = delete;
+  [[maybe_unused]] int32_t sessionId_;
+  int32_t scriptId_ = 0;
+  int32_t debugLineNum_ = 0;
+  std::unordered_map<int, int> scriptIdMap_{};
+  std::unordered_map<int, std::pair<std::string, std::vector<std::string>>>
+      fileSource_{};
+  SourceManager(const SourceManager &) = delete;
+  SourceManager &operator=(const SourceManager &) = delete;
 };
-} // OHOS::ArkCompiler::Toolchain
+} // namespace OHOS::ArkCompiler::Toolchain
 #endif

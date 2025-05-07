@@ -20,7 +20,7 @@ namespace AudioStandard {
 // define interfaces for handler to call
 class IAudioConcurrencyEventDispatcher {
 public:
-    virtual void DispatchConcurrencyEventWithSessionId(uint32_t sessionId) = 0;
+  virtual void DispatchConcurrencyEventWithSessionId(uint32_t sessionId) = 0;
 };
 } // namespace AudioStandard
 } // namespace OHOS

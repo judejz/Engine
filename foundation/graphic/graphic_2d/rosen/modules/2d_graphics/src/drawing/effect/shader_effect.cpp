@@ -58,7 +58,7 @@ ShaderEffect::ShaderEffect(ShaderEffectType t, const Picture& picture, TileMode 
 
 /* LinearGradient */
 ShaderEffect::ShaderEffect(ShaderEffectType t, const Point& startPt, const Point& endPt,
-    const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode, const Matrix *matrix) noexcept
+    const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode, const Matrix* matrix) noexcept
     : ShaderEffect(t)
 {
     impl_->InitWithLinearGradient(startPt, endPt, colors, pos, mode, matrix);
@@ -66,7 +66,7 @@ ShaderEffect::ShaderEffect(ShaderEffectType t, const Point& startPt, const Point
 
 /* RadialGradient */
 ShaderEffect::ShaderEffect(ShaderEffectType t, const Point& centerPt, scalar radius,
-    const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode, const Matrix *matrix) noexcept
+    const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode, const Matrix* matrix) noexcept
     : ShaderEffect(t)
 {
     impl_->InitWithRadialGradient(centerPt, radius, colors, pos, mode, matrix);
@@ -75,7 +75,7 @@ ShaderEffect::ShaderEffect(ShaderEffectType t, const Point& centerPt, scalar rad
 /* TwoPointConicalGradient */
 ShaderEffect::ShaderEffect(ShaderEffectType t, const Point& startPt, scalar startRadius, const Point& endPt,
     scalar endRadius, const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode,
-    const Matrix *matrix) noexcept
+    const Matrix* matrix) noexcept
     : ShaderEffect(t)
 {
     impl_->InitWithTwoPointConical(startPt, startRadius, endPt, endRadius, colors, pos, mode, matrix);
@@ -83,7 +83,7 @@ ShaderEffect::ShaderEffect(ShaderEffectType t, const Point& startPt, scalar star
 
 /* SweepGradient */
 ShaderEffect::ShaderEffect(ShaderEffectType t, const Point& centerPt, const std::vector<ColorQuad>& colors,
-    const std::vector<scalar>& pos, TileMode mode, scalar startAngle, scalar endAngle, const Matrix *matrix) noexcept
+    const std::vector<scalar>& pos, TileMode mode, scalar startAngle, scalar endAngle, const Matrix* matrix) noexcept
     : ShaderEffect(t)
 {
     impl_->InitWithSweepGradient(centerPt, colors, pos, mode, startAngle, endAngle, matrix);
@@ -98,7 +98,8 @@ ShaderEffect::ShaderEffect(ShaderEffectType t, const float& lightUpDeg, ShaderEf
 
 /* ExtendShader */
 ShaderEffect::ShaderEffect(ShaderEffectType t, std::shared_ptr<ExtendObject> object) noexcept
-    : type_(t), object_(object) {}
+    : type_(t), object_(object)
+{}
 
 ShaderEffect::ShaderEffect() noexcept
     : type_(ShaderEffect::ShaderEffectType::NO_TYPE), impl_(ImplFactory::CreateShaderEffectImpl())
@@ -116,8 +117,8 @@ std::shared_ptr<ShaderEffect> ShaderEffect::CreateColorShader(ColorQuad color)
     return std::make_shared<ShaderEffect>(ShaderEffect::ShaderEffectType::COLOR_SHADER, color);
 }
 
-std::shared_ptr<ShaderEffect> ShaderEffect::CreateColorSpaceShader(const Color4f& color,
-    std::shared_ptr<ColorSpace> colorSpace)
+std::shared_ptr<ShaderEffect> ShaderEffect::CreateColorSpaceShader(
+    const Color4f& color, std::shared_ptr<ColorSpace> colorSpace)
 {
     return std::make_shared<ShaderEffect>(ShaderEffect::ShaderEffectType::COLOR_SHADER, color, colorSpace);
 }
@@ -141,14 +142,14 @@ std::shared_ptr<ShaderEffect> ShaderEffect::CreatePictureShader(
 }
 
 std::shared_ptr<ShaderEffect> ShaderEffect::CreateLinearGradient(const Point& startPt, const Point& endPt,
-    const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode, const Matrix *matrix)
+    const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode, const Matrix* matrix)
 {
     return std::make_shared<ShaderEffect>(
         ShaderEffect::ShaderEffectType::LINEAR_GRADIENT, startPt, endPt, colors, pos, mode, matrix);
 }
 
 std::shared_ptr<ShaderEffect> ShaderEffect::CreateRadialGradient(const Point& centerPt, scalar radius,
-    const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode, const Matrix *matrix)
+    const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode, const Matrix* matrix)
 {
     return std::make_shared<ShaderEffect>(
         ShaderEffect::ShaderEffectType::RADIAL_GRADIENT, centerPt, radius, colors, pos, mode, matrix);
@@ -156,16 +157,15 @@ std::shared_ptr<ShaderEffect> ShaderEffect::CreateRadialGradient(const Point& ce
 
 std::shared_ptr<ShaderEffect> ShaderEffect::CreateTwoPointConical(const Point& startPt, scalar startRadius,
     const Point& endPt, scalar endRadius, const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos,
-    TileMode mode, const Matrix *matrix)
+    TileMode mode, const Matrix* matrix)
 {
-    return std::make_shared<ShaderEffect>(
-        ShaderEffect::ShaderEffectType::CONICAL_GRADIENT, startPt, startRadius, endPt, endRadius, colors, pos, mode,
-        matrix);
+    return std::make_shared<ShaderEffect>(ShaderEffect::ShaderEffectType::CONICAL_GRADIENT, startPt, startRadius, endPt,
+        endRadius, colors, pos, mode, matrix);
 }
 
 std::shared_ptr<ShaderEffect> ShaderEffect::CreateSweepGradient(const Point& centerPt,
     const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode, scalar startAngle,
-    scalar endAngle, const Matrix *matrix)
+    scalar endAngle, const Matrix* matrix)
 {
     return std::make_shared<ShaderEffect>(
         ShaderEffect::ShaderEffectType::SWEEP_GRADIENT, centerPt, colors, pos, mode, startAngle, endAngle, matrix);

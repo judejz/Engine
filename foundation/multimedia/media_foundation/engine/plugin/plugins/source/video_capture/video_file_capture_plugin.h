@@ -18,55 +18,56 @@
 
 #if !defined(OHOS_LITE) && defined(RECORDER_SUPPORT) && defined(VIDEO_SUPPORT)
 
-#include <atomic>
 #include "foundation/osal/thread/condition_variable.h"
 #include "foundation/osal/thread/mutex.h"
 #include "plugin/common/plugin_types.h"
 #include "plugin/interface/source_plugin.h"
+#include <atomic>
 namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace VideoCapture {
 class VideoFileCapturePlugin : public SourcePlugin {
 public:
-    explicit VideoFileCapturePlugin(std::string name);
-    ~VideoFileCapturePlugin() override;
+  explicit VideoFileCapturePlugin(std::string name);
+  ~VideoFileCapturePlugin() override;
 
-    Status Init() override;
-    Status Deinit() override;
-    Status Prepare() override;
-    Status Reset() override;
-    Status Start() override;
-    Status Stop() override;
-    Status GetParameter(Tag tag, ValueType& value) override;
-    Status SetParameter(Tag tag, const ValueType& value) override;
-    std::shared_ptr<Allocator> GetAllocator() override;
-    Status SetCallback(Callback* cb) override;
-    Status SetSource(std::shared_ptr<MediaSource> source) override;
-    Status Read(std::shared_ptr<Buffer>& buffer, size_t expectedLen) override;
-    Status GetSize(uint64_t& size) override;
-    Seekable GetSeekable() override;
-    Status SeekToPos(int64_t offset) override;
+  Status Init() override;
+  Status Deinit() override;
+  Status Prepare() override;
+  Status Reset() override;
+  Status Start() override;
+  Status Stop() override;
+  Status GetParameter(Tag tag, ValueType &value) override;
+  Status SetParameter(Tag tag, const ValueType &value) override;
+  std::shared_ptr<Allocator> GetAllocator() override;
+  Status SetCallback(Callback *cb) override;
+  Status SetSource(std::shared_ptr<MediaSource> source) override;
+  Status Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen) override;
+  Status GetSize(uint64_t &size) override;
+  Seekable GetSeekable() override;
+  Status SeekToPos(int64_t offset) override;
 
 protected:
-    void SetVideoBufferMeta(std::shared_ptr<BufferMeta>& bufferMeta);
-private:
-    OSAL::Mutex mutex_ {};
-    OSAL::ConditionVariable readCond_;
-    std::atomic<bool> isStop_ {false};
-    uint32_t width_ {0};
-    uint32_t height_ {0};
-    double captureRate_ {0.0};
-    VideoPixelFormat pixelFormat_;
-    uint64_t curTimestampNs_ {0};
-    uint64_t stopTimestampNs_ {0};
-    uint64_t totalPauseTimeNs_ {0};
-    uint8_t* cacheFrame_ {nullptr};
-    bool isFirstFrame_ {true};
+  void SetVideoBufferMeta(std::shared_ptr<BufferMeta> &bufferMeta);
 
-    int64_t timestamp_ {0};
-    std::FILE* fp_ {nullptr};
-    int32_t bufferSize_ {0};
+private:
+  OSAL::Mutex mutex_{};
+  OSAL::ConditionVariable readCond_;
+  std::atomic<bool> isStop_{false};
+  uint32_t width_{0};
+  uint32_t height_{0};
+  double captureRate_{0.0};
+  VideoPixelFormat pixelFormat_;
+  uint64_t curTimestampNs_{0};
+  uint64_t stopTimestampNs_{0};
+  uint64_t totalPauseTimeNs_{0};
+  uint8_t *cacheFrame_{nullptr};
+  bool isFirstFrame_{true};
+
+  int64_t timestamp_{0};
+  std::FILE *fp_{nullptr};
+  int32_t bufferSize_{0};
 };
 } // namespace VideoCapture
 } // namespace Plugin

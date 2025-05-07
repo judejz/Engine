@@ -16,8 +16,8 @@
 #ifndef ES2PANDA_COMPILER_FUNCTION_ASYNC_FUNCTION_BUILDER_H
 #define ES2PANDA_COMPILER_FUNCTION_ASYNC_FUNCTION_BUILDER_H
 
-#include <ir/irnode.h>
 #include <compiler/function/functionBuilder.h>
+#include <ir/irnode.h>
 
 namespace panda::es2panda::compiler {
 
@@ -25,25 +25,23 @@ class PandaGen;
 
 class AsyncFunctionBuilder : public FunctionBuilder {
 public:
-    explicit AsyncFunctionBuilder(PandaGen *pg, CatchTable *catchTable) : FunctionBuilder(pg, catchTable) {}
-    ~AsyncFunctionBuilder() override = default;
-    NO_COPY_SEMANTIC(AsyncFunctionBuilder);
-    NO_MOVE_SEMANTIC(AsyncFunctionBuilder);
+  explicit AsyncFunctionBuilder(PandaGen *pg, CatchTable *catchTable)
+      : FunctionBuilder(pg, catchTable) {}
+  ~AsyncFunctionBuilder() override = default;
+  NO_COPY_SEMANTIC(AsyncFunctionBuilder);
+  NO_MOVE_SEMANTIC(AsyncFunctionBuilder);
 
-    void Prepare(const ir::ScriptFunction *node) override;
-    void CleanUp(const ir::ScriptFunction *node) const override;
+  void Prepare(const ir::ScriptFunction *node) override;
+  void CleanUp(const ir::ScriptFunction *node) const override;
 
-    void DirectReturn(const ir::AstNode *node) const override;
-    void ImplicitReturn(const ir::AstNode *node) const override;
-    void ExplicitReturn(const ir::AstNode *node) const override;
+  void DirectReturn(const ir::AstNode *node) const override;
+  void ImplicitReturn(const ir::AstNode *node) const override;
+  void ExplicitReturn(const ir::AstNode *node) const override;
 
 protected:
-    BuilderType BuilderKind() const override
-    {
-        return BuilderType::ASYNC;
-    }
+  BuilderType BuilderKind() const override { return BuilderType::ASYNC; }
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

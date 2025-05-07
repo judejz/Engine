@@ -17,7 +17,6 @@
 #define INTERFACES_INNERKITS_WMSERVICE_WINDOW_MANAGER_SERVICE_TYPE_H
 
 #include <functional>
-
 #include <promise.h>
 #include <window_manager_type.h>
 

@@ -19,21 +19,20 @@
 #include "utils/murmur3_hash.h"
 
 namespace OHOS {
-    void HashBaseFuzzTest(const uint8_t* data, size_t size)
-    {
-        const uint32_t seed = 0xCC9E2D51U;
-        std::string str(data, data + size);
-        uint8_t* string_data = reinterpret_cast<uint8_t*>(const_cast<char*>(str.c_str()));
-        panda::HashBase<panda::MurmurHash32<seed>>::GetHash32(data, size);
-        panda::HashBase<panda::MurmurHash32<seed>>::GetHash32String(string_data);
-    }
+void HashBaseFuzzTest(const uint8_t *data, size_t size)
+{
+    const uint32_t seed = 0xCC9E2D51U;
+    std::string str(data, data + size);
+    uint8_t *string_data = reinterpret_cast<uint8_t *>(const_cast<char *>(str.c_str()));
+    panda::HashBase<panda::MurmurHash32<seed>>::GetHash32(data, size);
+    panda::HashBase<panda::MurmurHash32<seed>>::GetHash32String(string_data);
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::HashBaseFuzzTest(data, size);
     return 0;
 }
-

@@ -43,8 +43,7 @@ bool Abc2ProgramOptions::Parse(int argc, const char **argv)
     if (debug.GetValue()) {
         if (debug_file.GetValue().empty()) {
             panda::Logger::InitializeStdLogging(
-                panda::Logger::Level::DEBUG,
-                panda::Logger::ComponentMask().set(panda::Logger::Component::ABC2PROGRAM));
+                panda::Logger::Level::DEBUG, panda::Logger::ComponentMask().set(panda::Logger::Component::ABC2PROGRAM));
         } else {
             panda::Logger::InitializeFileLogging(
                 debug_file.GetValue(), panda::Logger::Level::DEBUG,

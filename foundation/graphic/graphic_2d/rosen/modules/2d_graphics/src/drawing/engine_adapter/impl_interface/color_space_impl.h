@@ -16,9 +16,8 @@
 #ifndef COLOR_SPACE_IMPL_H
 #define COLOR_SPACE_IMPL_H
 
-#include "include/core/SkColorSpace.h"
-
 #include "base_impl.h"
+#include "include/core/SkColorSpace.h"
 
 namespace OHOS {
 namespace Rosen {

@@ -20,16 +20,14 @@ IKvDBFactory *IKvDBFactory::factory_ = nullptr;
 std::mutex IKvDBFactory::instanceLock_;
 
 // Get current factory object.
-IKvDBFactory *IKvDBFactory::GetCurrent()
-{
-    std::lock_guard<std::mutex> lockGuard(IKvDBFactory::instanceLock_);
-    return IKvDBFactory::factory_;
+IKvDBFactory *IKvDBFactory::GetCurrent() {
+  std::lock_guard<std::mutex> lockGuard(IKvDBFactory::instanceLock_);
+  return IKvDBFactory::factory_;
 }
 
 // Set the factory object to 'current'
-void IKvDBFactory::Register(IKvDBFactory *factory)
-{
-    std::lock_guard<std::mutex> lockGuard(IKvDBFactory::instanceLock_);
-    IKvDBFactory::factory_ = factory;
+void IKvDBFactory::Register(IKvDBFactory *factory) {
+  std::lock_guard<std::mutex> lockGuard(IKvDBFactory::instanceLock_);
+  IKvDBFactory::factory_ = factory;
 }
 } // namespace DistributedDB

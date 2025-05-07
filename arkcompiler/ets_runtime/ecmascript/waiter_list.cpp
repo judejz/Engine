@@ -19,53 +19,51 @@
 
 namespace panda::ecmascript {
 // --------------------------WaiterList------------------------------
-void WaiterList::AddNode(WaiterListNode *node)
-{
-    ASSERT(node->prev_ == nullptr);
-    ASSERT(node->next_ == nullptr);
-    auto iter = locationListMap_.find(node->waitPointer_);
-    if (iter != locationListMap_.end()) {
-        iter->second.pTail->next_ = node;
-        node->prev_ = iter->second.pTail;
-        iter->second.pTail = node;
-    } else {
-        locationListMap_.emplace(node->waitPointer_, HeadAndTail {node, node});
-    }
+void WaiterList::AddNode(WaiterListNode *node) {
+  ASSERT(node->prev_ == nullptr);
+  ASSERT(node->next_ == nullptr);
+  auto iter = locationListMap_.find(node->waitPointer_);
+  if (iter != locationListMap_.end()) {
+    iter->second.pTail->next_ = node;
+    node->prev_ = iter->second.pTail;
+    iter->second.pTail = node;
+  } else {
+    locationListMap_.emplace(node->waitPointer_, HeadAndTail{node, node});
+  }
 }
 
-void WaiterList::DeleteNode(WaiterListNode *node)
-{
-    auto iter = locationListMap_.find(node->waitPointer_);
-    ASSERT(iter != locationListMap_.end());
-    WaiterListNode *temp = iter->second.pHead;
-    [[maybe_unused]] bool flag = false;
-    while (temp != nullptr) {
-        if (temp == node) {
-            flag = true;
-            break;
-        }
-        temp = temp->next_;
+void WaiterList::DeleteNode(WaiterListNode *node) {
+  auto iter = locationListMap_.find(node->waitPointer_);
+  ASSERT(iter != locationListMap_.end());
+  WaiterListNode *temp = iter->second.pHead;
+  [[maybe_unused]] bool flag = false;
+  while (temp != nullptr) {
+    if (temp == node) {
+      flag = true;
+      break;
     }
-    ASSERT(flag);
-    if (node == iter->second.pHead && node == iter->second.pTail) {
-        locationListMap_.erase(iter);
-        return;
-    }
+    temp = temp->next_;
+  }
+  ASSERT(flag);
+  if (node == iter->second.pHead && node == iter->second.pTail) {
+    locationListMap_.erase(iter);
+    return;
+  }
 
-    if (node == iter->second.pHead) {
-        iter->second.pHead = node->next_;
-    } else {
-        ASSERT(node->prev_);
-        node->prev_->next_ = node->next_;
-    }
+  if (node == iter->second.pHead) {
+    iter->second.pHead = node->next_;
+  } else {
+    ASSERT(node->prev_);
+    node->prev_->next_ = node->next_;
+  }
 
-    if (node == iter->second.pTail) {
-        iter->second.pTail = node->prev_;
-    } else {
-        ASSERT(node->next_);
-        node->next_->prev_ = node->prev_;
-    }
+  if (node == iter->second.pTail) {
+    iter->second.pTail = node->prev_;
+  } else {
+    ASSERT(node->next_);
+    node->next_->prev_ = node->prev_;
+  }
 
-    node->prev_ = node->next_ = nullptr;
+  node->prev_ = node->next_ = nullptr;
 }
-}  // namespace
+} // namespace panda::ecmascript

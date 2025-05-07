@@ -14,8 +14,10 @@
  */
 
 #include "ui/rs_ui_display_soloist.h"
-#include "platform/common/rs_log.h"
+
 #include "rs_trace.h"
+
+#include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -46,8 +48,7 @@ SoloistId::~SoloistId() {}
 
 // class RSC_EXPORT RSDisplaySoloist
 
-RSDisplaySoloist::RSDisplaySoloist(SoloistIdType instanceId)
-    : instanceId_(instanceId)
+RSDisplaySoloist::RSDisplaySoloist(SoloistIdType instanceId) : instanceId_(instanceId)
 {
     vsyncTimeoutTaskName_ = TIME_OUT_TASK + std::to_string(instanceId_);
 }
@@ -75,14 +76,14 @@ void RSDisplaySoloist::VsyncCallbackInner(TimestampType timestamp)
     if (JudgeWhetherSkip(timestamp)) {
         if (callback_.first) {
             RS_TRACE_NAME_FMT("SubDisplaySoloistId: %d, RefreshRate: %d, FrameRateRange: {%d, %d, %d}, "
-                "drawFPS: %d, rate: %d, count: %d", instanceId_, GetVSyncRate(),
-                frameRateRange_.min_, frameRateRange_.max_, frameRateRange_.preferred_, drawFPS_,
-                currRate_, currCnt_);
+                              "drawFPS: %d, rate: %d, count: %d",
+                instanceId_, GetVSyncRate(), frameRateRange_.min_, frameRateRange_.max_, frameRateRange_.preferred_,
+                drawFPS_, currRate_, currCnt_);
             ROSEN_LOGD("SubDisplaySoloistId: %{public}d, RefreshRate: %{public}d, "
-                "FrameRateRange: {%{public}d, %{public}d, %{public}d}, "
-                "drawFPS: %{public}d, rate: %{public}d, count: %{public}d", instanceId_, GetVSyncRate(),
-                frameRateRange_.min_, frameRateRange_.max_, frameRateRange_.preferred_, drawFPS_,
-                currRate_, currCnt_);
+                       "FrameRateRange: {%{public}d, %{public}d, %{public}d}, "
+                       "drawFPS: %{public}d, rate: %{public}d, count: %{public}d",
+                instanceId_, GetVSyncRate(), frameRateRange_.min_, frameRateRange_.max_, frameRateRange_.preferred_,
+                drawFPS_, currRate_, currCnt_);
             callback_.first(timestamp_, targetTimestamp_, callback_.second);
         }
     }
@@ -98,13 +99,13 @@ void RSDisplaySoloist::Init()
     if (useExclusiveThread_ && (!subReceiver_ || !hasInitVsyncReceiver_)) {
         if (!subVsyncHandler_) {
             subVsyncHandler_ = std::make_shared<AppExecFwk::EventHandler>(
-                AppExecFwk::EventRunner::Create(std::to_string(instanceId_)+"_SubDisplaySoloist"));
+                AppExecFwk::EventRunner::Create(std::to_string(instanceId_) + "_SubDisplaySoloist"));
         }
         auto& rsClient = OHOS::Rosen::RSInterfaces::GetInstance();
         frameRateLinker_ = OHOS::Rosen::RSFrameRateLinker::Create();
         while (!subReceiver_) {
-            subReceiver_ = rsClient.CreateVSyncReceiver(std::to_string(instanceId_)+"_SubDisplaySoloist",
-                frameRateLinker_->GetId(), subVsyncHandler_);
+            subReceiver_ = rsClient.CreateVSyncReceiver(
+                std::to_string(instanceId_) + "_SubDisplaySoloist", frameRateLinker_->GetId(), subVsyncHandler_);
         }
         subReceiver_->Init();
         subStatus_ = ActiveStatus::ACTIVE;
@@ -146,7 +147,7 @@ void RSDisplaySoloist::OnVsyncTimeOut()
 void RSDisplaySoloist::FlushFrameRate(int32_t rate)
 {
     if (frameRateLinker_ && frameRateLinker_->IsEnable()) {
-        FrameRateRange range = {0, RANGE_MAX_REFRESHRATE, rate, DISPLAY_SOLOIST_FRAME_RATE_TYPE};
+        FrameRateRange range = { 0, RANGE_MAX_REFRESHRATE, rate, DISPLAY_SOLOIST_FRAME_RATE_TYPE };
         frameRateLinker_->UpdateFrameRateRangeImme(range);
     }
 }
@@ -155,7 +156,7 @@ void RSDisplaySoloist::SetSubFrameRateLinkerEnable(bool enabled)
 {
     if (frameRateLinker_) {
         if (!enabled) {
-            FrameRateRange range = {0, RANGE_MAX_REFRESHRATE, FRAME_RATE_0};
+            FrameRateRange range = { 0, RANGE_MAX_REFRESHRATE, FRAME_RATE_0 };
             frameRateLinker_->UpdateFrameRateRangeImme(range);
         }
         frameRateLinker_->SetEnable(enabled);
@@ -203,7 +204,7 @@ bool RSDisplaySoloist::IsCommonDivisor(int32_t expectedRate, int32_t vsyncRate)
         return false;
     }
 
-    int32_t n =  vsyncRate / expectedRate;
+    int32_t n = vsyncRate / expectedRate;
     if (expectedRate * n == vsyncRate) {
         return true;
     }
@@ -281,8 +282,7 @@ int32_t RSDisplaySoloist::FindMatchedRefreshRate(int32_t vsyncRate, int32_t targ
     return std::abs(*it - targetRate) < std::abs(*(it - 1) - targetRate) ? *it : *(it - 1);
 }
 
-int32_t RSDisplaySoloist::SearchMatchedRate(const FrameRateRange& frameRateRange,
-    int32_t vsyncRate, int32_t iterCount)
+int32_t RSDisplaySoloist::SearchMatchedRate(const FrameRateRange& frameRateRange, int32_t vsyncRate, int32_t iterCount)
 {
     if (vsyncRate != 0 && iterCount >= vsyncRate) {
         return FindMatchedRefreshRate(vsyncRate, frameRateRange.preferred_);
@@ -293,8 +293,7 @@ int32_t RSDisplaySoloist::SearchMatchedRate(const FrameRateRange& frameRateRange
     }
 
     int32_t expectedRate = vsyncRate / iterCount;
-    if (frameRateRange.min_ <= expectedRate &&
-        frameRateRange.max_ >= expectedRate) {
+    if (frameRateRange.min_ <= expectedRate && frameRateRange.max_ >= expectedRate) {
         return FindMatchedRefreshRate(vsyncRate, expectedRate);
     }
 
@@ -330,7 +329,7 @@ int32_t RSDisplaySoloist::GetVSyncRate()
         vsyncPeriod = soloistManager.GetVSyncPeriod();
     }
     int32_t approximateRate = static_cast<int32_t>(std::ceil(SECOND_IN_NANO / vsyncPeriod));
-    std::call_once(COMPUTE_FACTORS_FLAG, [this] () { FindAllRefreshRateFactors(); });
+    std::call_once(COMPUTE_FACTORS_FLAG, [this]() { FindAllRefreshRateFactors(); });
     int32_t rate = FindAccurateRefreshRate(approximateRate);
     SetVSyncRate(rate);
     if (!useExclusiveThread_) {
@@ -371,14 +370,13 @@ bool RSDisplaySoloistManager::InitVsyncReceiver()
     }
 
     if (!vsyncHandler_) {
-        vsyncHandler_ = std::make_shared<AppExecFwk::EventHandler>(
-            AppExecFwk::EventRunner::Create("MainDisplaySoloist"));
+        vsyncHandler_ =
+            std::make_shared<AppExecFwk::EventHandler>(AppExecFwk::EventRunner::Create("MainDisplaySoloist"));
     }
     auto& rsClient = OHOS::Rosen::RSInterfaces::GetInstance();
     frameRateLinker_ = OHOS::Rosen::RSFrameRateLinker::Create();
     while (!receiver_) {
-        receiver_ = rsClient.CreateVSyncReceiver("MainDisplaySoloist",
-            frameRateLinker_->GetId(), vsyncHandler_);
+        receiver_ = rsClient.CreateVSyncReceiver("MainDisplaySoloist", frameRateLinker_->GetId(), vsyncHandler_);
     }
 
     receiver_->Init();
@@ -460,18 +458,18 @@ void RSDisplaySoloistManager::DispatchSoloistCallback(TimestampType timestamp)
             displaySoloist->subStatus_ == ActiveStatus::ACTIVE) {
             if (displaySoloist->callback_.first) {
                 RS_TRACE_NAME_FMT("DisplaySoloistId: %d, RefreshRate: %d, FrameRateRange: {%d, %d, %d}, "
-                    "drawFPS: %d, rate: %d, count: %d",
+                                  "drawFPS: %d, rate: %d, count: %d",
                     displaySoloist->instanceId_, displaySoloist->GetVSyncRate(), displaySoloist->frameRateRange_.min_,
                     displaySoloist->frameRateRange_.max_, displaySoloist->frameRateRange_.preferred_,
                     displaySoloist->drawFPS_, displaySoloist->currRate_, displaySoloist->currCnt_);
                 ROSEN_LOGD("DisplaySoloistId: %{public}d, RefreshRate: %{public}d, "
-                    "FrameRateRange: {%{public}d, %{public}d, %{public}d}, "
-                    "drawFPS: %{public}d, rate: %{public}d, count: %{public}d",
+                           "FrameRateRange: {%{public}d, %{public}d, %{public}d}, "
+                           "drawFPS: %{public}d, rate: %{public}d, count: %{public}d",
                     displaySoloist->instanceId_, displaySoloist->GetVSyncRate(), displaySoloist->frameRateRange_.min_,
                     displaySoloist->frameRateRange_.max_, displaySoloist->frameRateRange_.preferred_,
                     displaySoloist->drawFPS_, displaySoloist->currRate_, displaySoloist->currCnt_);
-                displaySoloist->callback_.first(displaySoloist->timestamp_, displaySoloist->targetTimestamp_,
-                                                displaySoloist->callback_.second);
+                displaySoloist->callback_.first(
+                    displaySoloist->timestamp_, displaySoloist->targetTimestamp_, displaySoloist->callback_.second);
             }
             if (displaySoloist->frameRateRange_.IsValid()) {
                 frameRateRange_.Merge(displaySoloist->frameRateRange_);
@@ -574,7 +572,7 @@ void RSDisplaySoloistManager::InsertUseExclusiveThreadFlag(SoloistIdType id, boo
 void RSDisplaySoloistManager::FlushFrameRate(int32_t rate)
 {
     if (frameRateLinker_ && frameRateLinker_->IsEnable()) {
-        FrameRateRange range = {0, RANGE_MAX_REFRESHRATE, rate, DISPLAY_SOLOIST_FRAME_RATE_TYPE};
+        FrameRateRange range = { 0, RANGE_MAX_REFRESHRATE, rate, DISPLAY_SOLOIST_FRAME_RATE_TYPE };
         frameRateLinker_->UpdateFrameRateRangeImme(range);
     }
 }
@@ -583,7 +581,7 @@ void RSDisplaySoloistManager::SetMainFrameRateLinkerEnable(bool enabled)
 {
     if (frameRateLinker_) {
         if (!enabled) {
-            FrameRateRange range = {0, RANGE_MAX_REFRESHRATE, FRAME_RATE_0};
+            FrameRateRange range = { 0, RANGE_MAX_REFRESHRATE, FRAME_RATE_0 };
             frameRateLinker_->UpdateFrameRateRangeImme(range);
             managerStatus_ = ActiveStatus::INACTIVE;
         } else {

@@ -16,153 +16,118 @@
 #ifndef MAPLE_UTIL_INCLUDE_MPLSCHEDULER_H
 #define MAPLE_UTIL_INCLUDE_MPLSCHEDULER_H
 
-#include <vector>
-#include <set>
-#include <thread>
-#include <mutex>
+#include "types_def.h"
 #include <condition_variable>
 #include <inttypes.h>
-#include <pthread.h>
-#include <inttypes.h>
 #include <iostream>
+#include <mutex>
+#include <pthread.h>
+#include <set>
 #include <string>
-#include "types_def.h"
+#include <thread>
+#include <vector>
 
 namespace maple {
 class MplTaskParam {
 public:
-    MplTaskParam() = default;
-    virtual ~MplTaskParam() = default;
+  MplTaskParam() = default;
+  virtual ~MplTaskParam() = default;
 };
 
 class MplTask {
 public:
-    MplTask() : taskId(0) {}
+  MplTask() : taskId(0) {}
 
-    virtual ~MplTask() = default;
+  virtual ~MplTask() = default;
 
-    void SetTaskId(uint32 id)
-    {
-        taskId = id;
-    }
+  void SetTaskId(uint32 id) { taskId = id; }
 
-    uint32 GetTaskId() const
-    {
-        return taskId;
-    }
+  uint32 GetTaskId() const { return taskId; }
 
-    int Run(MplTaskParam *param = nullptr)
-    {
-        return RunImpl(param);
-    }
+  int Run(MplTaskParam *param = nullptr) { return RunImpl(param); }
 
-    int Finish(MplTaskParam *param = nullptr)
-    {
-        return FinishImpl(param);
-    }
+  int Finish(MplTaskParam *param = nullptr) { return FinishImpl(param); }
 
 protected:
-    virtual int RunImpl(MplTaskParam *)
-    {
-        return 0;
-    }
+  virtual int RunImpl(MplTaskParam *) { return 0; }
 
-    virtual int FinishImpl(MplTaskParam *)
-    {
-        return 0;
-    }
+  virtual int FinishImpl(MplTaskParam *) { return 0; }
 
-    uint32 taskId;
+  uint32 taskId;
 };
 
 class MplSchedulerParam {
 public:
-    MplSchedulerParam() = default;
-    ~MplSchedulerParam() = default;
+  MplSchedulerParam() = default;
+  ~MplSchedulerParam() = default;
 };
 
 class MplScheduler {
 public:
-    explicit MplScheduler(const std::string &name);
-    virtual ~MplScheduler() = default;
+  explicit MplScheduler(const std::string &name);
+  virtual ~MplScheduler() = default;
 
-    void Init();
-    virtual void AddTask(MplTask &task);
-    virtual int RunTask(uint32 threadsNum, bool seq = false);
-    virtual MplSchedulerParam *EncodeThreadMainEnvironment(uint32)
-    {
-        return nullptr;
-    }
+  void Init();
+  virtual void AddTask(MplTask &task);
+  virtual int RunTask(uint32 threadsNum, bool seq = false);
+  virtual MplSchedulerParam *EncodeThreadMainEnvironment(uint32) {
+    return nullptr;
+  }
 
-    virtual void DecodeThreadMainEnvironment(MplSchedulerParam *) {}
+  virtual void DecodeThreadMainEnvironment(MplSchedulerParam *) {}
 
-    virtual MplSchedulerParam *EncodeThreadFinishEnvironment()
-    {
-        return nullptr;
-    }
+  virtual MplSchedulerParam *EncodeThreadFinishEnvironment() { return nullptr; }
 
-    virtual void DecodeThreadFinishEnvironment(MplSchedulerParam *) {}
+  virtual void DecodeThreadFinishEnvironment(MplSchedulerParam *) {}
 
-    void GlobalLock()
-    {
-        pthread_mutex_lock(&mutexGlobal);
-    }
+  void GlobalLock() { pthread_mutex_lock(&mutexGlobal); }
 
-    void GlobalUnlock()
-    {
-        pthread_mutex_unlock(&mutexGlobal);
-    }
+  void GlobalUnlock() { pthread_mutex_unlock(&mutexGlobal); }
 
-    void Reset();
+  void Reset();
 
 protected:
-    std::string schedulerName;
-    std::vector<MplTask *> tbTasks;
-    std::set<uint32> tbTaskIdsToFinish;
-    uint32 taskIdForAdd;
-    uint32 taskIdToRun;
-    uint32 taskIdExpected;
-    uint32 numberTasks;
-    uint32 numberTasksFinish;
-    pthread_mutex_t mutexTaskIdsToRun;
-    pthread_mutex_t mutexTaskIdsToFinish;
-    pthread_mutex_t mutexTaskFinishProcess;
-    pthread_mutex_t mutexGlobal;
-    pthread_cond_t conditionFinishProcess;
-    bool isSchedulerSeq;
-    bool dumpTime;
+  std::string schedulerName;
+  std::vector<MplTask *> tbTasks;
+  std::set<uint32> tbTaskIdsToFinish;
+  uint32 taskIdForAdd;
+  uint32 taskIdToRun;
+  uint32 taskIdExpected;
+  uint32 numberTasks;
+  uint32 numberTasksFinish;
+  pthread_mutex_t mutexTaskIdsToRun;
+  pthread_mutex_t mutexTaskIdsToFinish;
+  pthread_mutex_t mutexTaskFinishProcess;
+  pthread_mutex_t mutexGlobal;
+  pthread_cond_t conditionFinishProcess;
+  bool isSchedulerSeq;
+  bool dumpTime;
 
-    enum ThreadStatus { kThreadStop, kThreadRun, kThreadPause };
+  enum ThreadStatus { kThreadStop, kThreadRun, kThreadPause };
 
-    ThreadStatus statusFinish;
-    virtual int FinishTask(const MplTask &task);
-    virtual MplTask *GetTaskToRun();
-    virtual size_t GetTaskIdsFinishSize();
-    virtual MplTask *GetTaskFinishFirst();
-    virtual void RemoveTaskFinish(uint32 id);
-    virtual void TaskIdFinish(uint32 id);
-    void ThreadMain(uint32 threadID, MplSchedulerParam *env);
-    void ThreadFinishNoSequence(MplSchedulerParam *env);
-    void ThreadFinishSequence(MplSchedulerParam *env);
-    void ThreadFinish(MplSchedulerParam *env);
-    // Callback Function
-    virtual void CallbackThreadMainStart() {}
+  ThreadStatus statusFinish;
+  virtual int FinishTask(const MplTask &task);
+  virtual MplTask *GetTaskToRun();
+  virtual size_t GetTaskIdsFinishSize();
+  virtual MplTask *GetTaskFinishFirst();
+  virtual void RemoveTaskFinish(uint32 id);
+  virtual void TaskIdFinish(uint32 id);
+  void ThreadMain(uint32 threadID, MplSchedulerParam *env);
+  void ThreadFinishNoSequence(MplSchedulerParam *env);
+  void ThreadFinishSequence(MplSchedulerParam *env);
+  void ThreadFinish(MplSchedulerParam *env);
+  // Callback Function
+  virtual void CallbackThreadMainStart() {}
 
-    virtual void CallbackThreadMainEnd() {}
+  virtual void CallbackThreadMainEnd() {}
 
-    virtual void CallbackThreadFinishStart() {}
+  virtual void CallbackThreadFinishStart() {}
 
-    virtual void CallbackThreadFinishEnd() {}
+  virtual void CallbackThreadFinishEnd() {}
 
-    virtual MplTaskParam *CallbackGetTaskRunParam() const
-    {
-        return nullptr;
-    }
+  virtual MplTaskParam *CallbackGetTaskRunParam() const { return nullptr; }
 
-    virtual MplTaskParam *CallbackGetTaskFinishParam() const
-    {
-        return nullptr;
-    }
+  virtual MplTaskParam *CallbackGetTaskFinishParam() const { return nullptr; }
 };
-}  // namespace maple
-#endif  // MAPLE_UTIL_INCLUDE_MPLSCHEDULER_H
+} // namespace maple
+#endif // MAPLE_UTIL_INCLUDE_MPLSCHEDULER_H

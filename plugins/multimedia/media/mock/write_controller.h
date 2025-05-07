@@ -64,10 +64,7 @@ public:
             keyCache.pop_back();
         }
         keyCache.push_front(key);
-        key2Index[key] = {
-            .iter = keyCache.cbegin(),
-            .value = value
-        };
+        key2Index[key] = { .iter = keyCache.cbegin(), .value = value };
     }
 
 private:
@@ -92,10 +89,10 @@ private:
 class WriteController {
 public:
     uint64_t GetCurrentTimeMills();
-    uint64_t CheckLimitWritingEvent(const ControlParam& param, const char* domain, const char* eventName,
-        const CallerInfo& callerInfo);
-    uint64_t CheckLimitWritingEvent(const ControlParam& param, const char* domain, const char* eventName,
-        const char* func, int64_t line);
+    uint64_t CheckLimitWritingEvent(
+        const ControlParam& param, const char* domain, const char* eventName, const CallerInfo& callerInfo);
+    uint64_t CheckLimitWritingEvent(
+        const ControlParam& param, const char* domain, const char* eventName, const char* func, int64_t line);
 
 private:
     struct EventLimitStat {
@@ -123,6 +120,6 @@ private:
     std::mutex lmtMutex;
     LruCache<uint64_t, EventLimitStat> lruCache;
 };
-} // HiviewDFX
-} // OHOS
+} // namespace HiviewDFX
+} // namespace OHOS
 #endif // WRITE_CONTROLLER_H

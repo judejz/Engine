@@ -982,32 +982,32 @@ void ArkWebNWebImpl::OnTextSelected()
     nweb_nweb_->OnTextSelected();
 }
 
-bool ArkWebNWebImpl::WebSendKeyEvent(int32_t key_code, int32_t key_action,
-                                     const ArkWebInt32Vector& pressedCodes)
+bool ArkWebNWebImpl::WebSendKeyEvent(int32_t key_code, int32_t key_action, const ArkWebInt32Vector& pressedCodes)
 {
-    return nweb_nweb_->WebSendKeyEvent(key_code, key_action,
-        ArkWebBasicVectorStructToClass<int32_t, ArkWebInt32Vector>(pressedCodes));
+    return nweb_nweb_->WebSendKeyEvent(
+        key_code, key_action, ArkWebBasicVectorStructToClass<int32_t, ArkWebInt32Vector>(pressedCodes));
 }
 
-void ArkWebNWebImpl::OnConfigurationUpdated(
-    ArkWebRefPtr<ArkWebSystemConfiguration> configuration)
+void ArkWebNWebImpl::OnConfigurationUpdated(ArkWebRefPtr<ArkWebSystemConfiguration> configuration)
 {
     if (CHECK_REF_PTR_IS_NULL(configuration)) {
         nweb_nweb_->OnConfigurationUpdated(nullptr);
         return;
     }
-    nweb_nweb_->OnConfigurationUpdated(
-        std::make_shared<ArkWebSystemConfigurationWrapper>(configuration));
+    nweb_nweb_->OnConfigurationUpdated(std::make_shared<ArkWebSystemConfigurationWrapper>(configuration));
 }
-void ArkWebNWebImpl::EnableAdsBlock(bool enable) {
+void ArkWebNWebImpl::EnableAdsBlock(bool enable)
+{
     nweb_nweb_->EnableAdsBlock(enable);
 }
 
-bool ArkWebNWebImpl::IsAdsBlockEnabled() {
+bool ArkWebNWebImpl::IsAdsBlockEnabled()
+{
     return nweb_nweb_->IsAdsBlockEnabled();
 }
 
-bool ArkWebNWebImpl::IsAdsBlockEnabledForCurPage() {
+bool ArkWebNWebImpl::IsAdsBlockEnabledForCurPage()
+{
     return nweb_nweb_->IsAdsBlockEnabledForCurPage();
 }
 
@@ -1024,14 +1024,13 @@ int ArkWebNWebImpl::SetUrlTrustList(const ArkWebString& urlTrustList)
 int ArkWebNWebImpl::SetUrlTrustListWithErrMsg(const ArkWebString& urlTrustList, ArkWebString& detailErrMsg)
 {
     std::string detailMsg;
-    int res = nweb_nweb_->SetUrlTrustListWithErrMsg(ArkWebStringStructToClass(urlTrustList),
-        detailMsg);
+    int res = nweb_nweb_->SetUrlTrustListWithErrMsg(ArkWebStringStructToClass(urlTrustList), detailMsg);
     detailErrMsg = ArkWebStringClassToStruct(detailMsg);
     return res;
 }
 
-void ArkWebNWebImpl::PutSpanstringConvertHtmlCallback(
-    ArkWebRefPtr<ArkWebSpanstringConvertHtmlCallback> callback) {
+void ArkWebNWebImpl::PutSpanstringConvertHtmlCallback(ArkWebRefPtr<ArkWebSpanstringConvertHtmlCallback> callback)
+{
     if (CHECK_REF_PTR_IS_NULL(callback)) {
         nweb_nweb_->PutSpanstringConvertHtmlCallback(nullptr);
         return;
@@ -1040,27 +1039,22 @@ void ArkWebNWebImpl::PutSpanstringConvertHtmlCallback(
         std::make_shared<ArkWebSpanstringConvertHtmlCallbackWrapper>(callback));
 }
 
-bool ArkWebNWebImpl::WebPageSnapshot(const char* id,
-                                     int type,
-                                     int width,
-                                     int height,
-                                     const WebSnapshotCallback callback) {
-    return nweb_nweb_->WebPageSnapshot(id, static_cast<ArkPixelUnit>(type), width,
-                                       height, callback);
+bool ArkWebNWebImpl::WebPageSnapshot(
+    const char* id, int type, int width, int height, const WebSnapshotCallback callback)
+{
+    return nweb_nweb_->WebPageSnapshot(id, static_cast<ArkPixelUnit>(type), width, height, callback);
 }
 
-void ArkWebNWebImpl::SetPathAllowingUniversalAccess(const ArkWebStringVector& dirs,
-                                                    const ArkWebStringVector& moduleName,
-                                                    ArkWebString& errorPath)
+void ArkWebNWebImpl::SetPathAllowingUniversalAccess(
+    const ArkWebStringVector& dirs, const ArkWebStringVector& moduleName, ArkWebString& errorPath)
 {
     std::string errPath;
-    nweb_nweb_->SetPathAllowingUniversalAccess(ArkWebStringVectorStructToClass(dirs),
-        ArkWebStringVectorStructToClass(moduleName), errPath);
+    nweb_nweb_->SetPathAllowingUniversalAccess(
+        ArkWebStringVectorStructToClass(dirs), ArkWebStringVectorStructToClass(moduleName), errPath);
     errorPath = ArkWebStringClassToStruct(errPath);
 }
 
-void ArkWebNWebImpl::PerformAction(int64_t accessibility_id, uint32_t action,
-    const ArkWebStringMap& actionArguments)
+void ArkWebNWebImpl::PerformAction(int64_t accessibility_id, uint32_t action, const ArkWebStringMap& actionArguments)
 {
     nweb_nweb_->PerformAction(accessibility_id, action, ArkWebStringMapStructToClass(actionArguments));
 }
@@ -1075,24 +1069,18 @@ void ArkWebNWebImpl::ScrollByWithAnime(float delta_x, float delta_y, int32_t dur
     nweb_nweb_->ScrollByWithAnime(delta_x, delta_y, duration);
 }
 
-void ArkWebNWebImpl::WebSendMouseWheelEvent(double x,
-                                            double y,
-                                            double delta_x,
-                                            double delta_y,
-                                            const ArkWebInt32Vector& pressedCodes)
+void ArkWebNWebImpl::WebSendMouseWheelEvent(
+    double x, double y, double delta_x, double delta_y, const ArkWebInt32Vector& pressedCodes)
 {
-    nweb_nweb_->WebSendMouseWheelEvent(x, y, delta_x, delta_y,
-        ArkWebBasicVectorStructToClass<int32_t, ArkWebInt32Vector>(pressedCodes));
+    nweb_nweb_->WebSendMouseWheelEvent(
+        x, y, delta_x, delta_y, ArkWebBasicVectorStructToClass<int32_t, ArkWebInt32Vector>(pressedCodes));
 }
 
-void ArkWebNWebImpl::WebSendTouchpadFlingEvent(double x,
-                                               double y,
-                                               double vx,
-                                               double vy,
-                                               const ArkWebInt32Vector& pressedCodes)
+void ArkWebNWebImpl::WebSendTouchpadFlingEvent(
+    double x, double y, double vx, double vy, const ArkWebInt32Vector& pressedCodes)
 {
-    nweb_nweb_->WebSendTouchpadFlingEvent(x, y, vx, vy,
-        ArkWebBasicVectorStructToClass<int32_t, ArkWebInt32Vector>(pressedCodes));
+    nweb_nweb_->WebSendTouchpadFlingEvent(
+        x, y, vx, vy, ArkWebBasicVectorStructToClass<int32_t, ArkWebInt32Vector>(pressedCodes));
 }
 
 void ArkWebNWebImpl::SendAccessibilityHoverEvent(int32_t x, int32_t y)

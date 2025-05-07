@@ -30,12 +30,13 @@ public:
     NetConnectUtils() = default;
     virtual ~NetConnectUtils() = default;
 
-    static NetConnectSubtype ConvertToConnectsubtype(const RadioTech &subtype);
-    static NetConnectType ConvertToConnectType(const NetBearType &netBearType, const RadioTech &subtype);
-    static std::string ConnectTypeToString(const NetConnectType &type);
-private:
-    static NetConnectType ConvertToConnectTypeInner(const RadioTech &subtype);
-};
-}  // namespace OHOS::NWeb
+    static NetConnectSubtype ConvertToConnectsubtype(const RadioTech& subtype);
+    static NetConnectType ConvertToConnectType(const NetBearType& netBearType, const RadioTech& subtype);
+    static std::string ConnectTypeToString(const NetConnectType& type);
 
-#endif  // NET_CONNECT_UTILS_H
+private:
+    static NetConnectType ConvertToConnectTypeInner(const RadioTech& subtype);
+};
+} // namespace OHOS::NWeb
+
+#endif // NET_CONNECT_UTILS_H

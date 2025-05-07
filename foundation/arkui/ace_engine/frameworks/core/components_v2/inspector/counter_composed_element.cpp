@@ -44,4 +44,4 @@ std::string CounterComposedElement::GetHeight() const
     }
     return component->GetHeight().ToString();
 }
-}
+} // namespace OHOS::Ace::V2

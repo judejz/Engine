@@ -16,8 +16,8 @@
 #ifndef COMMUNICATIONNETMANAGERBASE_SETPOLICYBYUID_CONTEXT_H
 #define COMMUNICATIONNETMANAGERBASE_SETPOLICYBYUID_CONTEXT_H
 
-#include <cstdint>
 #include <cstddef>
+#include <cstdint>
 
 #include <napi/native_api.h>
 

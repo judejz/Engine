@@ -37,6 +37,6 @@ public:
         return GetInspectorComposedElementParent(counterElement);
     }
 };
-}
+} // namespace OHOS::Ace::V2
 
 #endif

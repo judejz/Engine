@@ -16,27 +16,27 @@
 #ifndef HCF_DETAILED_ALG_25519_KEY_PARAMS_H
 #define HCF_DETAILED_ALG_25519_KEY_PARAMS_H
 
-#include <stdint.h>
 #include <stdbool.h>
+#include <stdint.h>
 
 #include "asy_key_params.h"
 #include "big_integer.h"
 #include "blob.h"
 
 typedef struct HcfAlg25519PubKeyParamsSpec {
-    HcfAsyKeyParamsSpec base;
-    HcfBigInteger pk;
+  HcfAsyKeyParamsSpec base;
+  HcfBigInteger pk;
 } HcfAlg25519PubKeyParamsSpec;
 
 typedef struct HcfAlg25519PriKeyParamsSpec {
-    HcfAsyKeyParamsSpec base;
-    HcfBigInteger sk;
+  HcfAsyKeyParamsSpec base;
+  HcfBigInteger sk;
 } HcfAlg25519PriKeyParamsSpec;
 
 typedef struct HcfAlg25519KeyPairParamsSpec {
-    HcfAsyKeyParamsSpec base;
-    HcfBigInteger sk;
-    HcfBigInteger pk;
+  HcfAsyKeyParamsSpec base;
+  HcfBigInteger sk;
+  HcfBigInteger pk;
 } HcfAlg25519KeyPairParamsSpec;
 #ifdef __cplusplus
 extern "C" {

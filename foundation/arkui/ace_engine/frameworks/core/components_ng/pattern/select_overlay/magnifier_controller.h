@@ -16,11 +16,11 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_FIELD_PATTERN_MAGNIFIER_CONTROLLER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_FIELD_PATTERN_MAGNIFIER_CONTROLLER_H
 
-#include "base/memory/type_info_base.h"
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/size_t.h"
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
+#include "base/memory/type_info_base.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/render/drawing_forward.h"
 #include "frameworks/base/memory/referenced.h"
@@ -87,6 +87,7 @@ public:
     {
         return magnifierNodeExist_;
     }
+
 private:
     MagnifierParams params_;
     bool visible_ = false;

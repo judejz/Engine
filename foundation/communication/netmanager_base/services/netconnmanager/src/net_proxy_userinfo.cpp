@@ -87,7 +87,7 @@ void NetProxyUserinfo::SaveHttpProxyHostPass(const HttpProxy &httpProxy)
     valuesBucket.PutString(NETCONNPROXY_PRIM_KEY_COL, NETCONNPROXY_PRIMARY_KEY);
     valuesBucket.PutString(NETCONNPROXY_HOST_COL, userTemp);
     valuesBucket.PutString(NETCONNPROXY_PASS_COL, passTemp);
-    
+
     errno_t userErrCode = memset_s(userTemp.data(), userTemp.size(), 0, userTemp.size());
     if (userErrCode != 0) {
         NETMGR_LOG_E("net_conn userData memory clearing failed, errCode=%{public}d", userErrCode);

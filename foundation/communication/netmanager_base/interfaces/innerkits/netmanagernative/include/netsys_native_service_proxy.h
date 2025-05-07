@@ -19,7 +19,7 @@
 #include "i_netsys_service.h"
 #include "iremote_proxy.h"
 
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 namespace OHOS {
 namespace NetsysNative {
 class NET_SYMBOL_VISIBLE NetsysNativeServiceProxy : public IRemoteProxy<INetsysService> {
@@ -66,8 +66,8 @@ public:
                                 int32_t prefixLength) override;
     int32_t DelInterfaceAddress(const std::string &interfaceName, const std::string &addrString,
                                 int32_t prefixLength) override;
-    int32_t DelInterfaceAddress(const std::string &interfaceName, const std::string &addrString,
-                                int32_t prefixLength, const std::string &netCapabilities) override;
+    int32_t DelInterfaceAddress(const std::string &interfaceName, const std::string &addrString, int32_t prefixLength,
+                                const std::string &netCapabilities) override;
     int32_t InterfaceSetIpAddress(const std::string &ifaceName, const std::string &ipAddress) override;
     int32_t InterfaceSetIffUp(const std::string &ifaceName) override;
     int32_t NetworkAddInterface(int32_t netId, const std::string &iface, NetBearType netBearerType) override;
@@ -121,17 +121,15 @@ public:
     int32_t NetDiagUpdateInterfaceConfig(const NetDiagIfaceConfig &config, const std::string &ifaceName,
                                          bool add) override;
     int32_t NetDiagSetInterfaceActiveState(const std::string &ifaceName, bool up) override;
-    int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                         const std::string &ifName) override;
-    int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                         const std::string &ifName) override;
-    
+    int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) override;
+    int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) override;
+
     int32_t RegisterDnsResultCallback(const sptr<INetDnsResultCallback> &callback, uint32_t delay) override;
     int32_t UnregisterDnsResultCallback(const sptr<INetDnsResultCallback> &callback) override;
     int32_t RegisterDnsHealthCallback(const sptr<INetDnsHealthCallback> &callback) override;
     int32_t UnregisterDnsHealthCallback(const sptr<INetDnsHealthCallback> &callback) override;
     int32_t GetCookieStats(uint64_t &stats, uint32_t type, uint64_t cookie) override;
-    int32_t GetNetworkSharingType(std::set<uint32_t>& sharingTypeIsOn)  override;
+    int32_t GetNetworkSharingType(std::set<uint32_t> &sharingTypeIsOn) override;
     int32_t UpdateNetworkSharingType(uint32_t type, bool isOpen) override;
 #ifdef FEATURE_NET_FIREWALL_ENABLE
     int32_t SetFirewallRules(NetFirewallRuleType type, const std::vector<sptr<NetFirewallBaseRule>> &ruleList,
@@ -153,6 +151,7 @@ public:
     int32_t StopClat(const std::string &interfaceName) override;
     int32_t ClearFirewallAllRules() override;
     int32_t SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status) override;
+
 private:
     int32_t DealBandwidth(uint32_t uid, uint32_t code);
     static inline BrokerDelegator<NetsysNativeServiceProxy> delegator_;

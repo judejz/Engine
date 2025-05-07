@@ -16,11 +16,12 @@
 #ifndef OHOS_ACE_FRAMEWORK_CJ_TEXTINPUT_FFI_H
 #define OHOS_ACE_FRAMEWORK_CJ_TEXTINPUT_FFI_H
 
+#include "cj_lambda.h"
+#include "ffi_remote_data.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "core/components_ng/pattern/text_field/text_field_model.h"
-#include "cj_lambda.h"
-#include "ffi_remote_data.h"
 
 namespace OHOS::Ace::Framework {
 

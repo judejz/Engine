@@ -16,8 +16,8 @@
 #ifndef HCF_CIPHER_SM2_CRYPTO_UTIL_OPENSSL_H
 #define HCF_CIPHER_SM2_CRYPTO_UTIL_OPENSSL_H
 
-#include "sm2_crypto_params.h"
 #include "result.h"
+#include "sm2_crypto_params.h"
 
 #ifdef __cplusplus
 extern "C" {

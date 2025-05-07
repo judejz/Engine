@@ -16,54 +16,54 @@
 #ifndef SYSTEM_ABILITY_MOCK_H
 #define SYSTEM_ABILITY_MOCK_H
 
-#include <gmock/gmock.h>
-#include <memory>
-#include <refbase.h>
 #include "hilog/log.h"
 #include "iremote_object.h"
 #include "iservice_registry.h"
+#include <gmock/gmock.h>
+#include <memory>
+#include <refbase.h>
 
 #ifdef REGISTER_SYSTEM_ABILITY_BY_ID
 #undef REGISTER_SYSTEM_ABILITY_BY_ID
 #endif
 #define REGISTER_SYSTEM_ABILITY_BY_ID(a, b, c)
 
-#define DECLARE_SYSTEM_ABILITY(className)                                                                              \
-public:                                                                                                                \
-    virtual std::string GetClassName()                                                                                 \
-    {                                                                                                                  \
-        return #className;                                                                                             \
-    }
+#define DECLARE_SYSTEM_ABILITY(className)                                      \
+public:                                                                        \
+  virtual std::string GetClassName() { return #className; }
 namespace OHOS {
 class SystemAbility;
 class ISystemAbilityManagerMock;
 class SystemAbilityMock {
 public:
-    SystemAbilityMock() = default;
-    ~SystemAbilityMock() = default;
+  SystemAbilityMock() = default;
+  ~SystemAbilityMock() = default;
 
-    MOCK_METHOD(void, SystemAbilityCtor, (const int32_t serviceId, bool runOnCreate));
-    MOCK_METHOD(void, SystemAbilityCtor, (bool runOnCreate));
-    MOCK_METHOD(void, SystemAbilityDtor, ());
-    MOCK_METHOD(bool, Publish, (SystemAbility * systemAbility));
-    MOCK_METHOD(bool, AddSystemAbilityListener, (int32_t systemAbilityId));
+  MOCK_METHOD(void, SystemAbilityCtor,
+              (const int32_t serviceId, bool runOnCreate));
+  MOCK_METHOD(void, SystemAbilityCtor, (bool runOnCreate));
+  MOCK_METHOD(void, SystemAbilityDtor, ());
+  MOCK_METHOD(bool, Publish, (SystemAbility * systemAbility));
+  MOCK_METHOD(bool, AddSystemAbilityListener, (int32_t systemAbilityId));
 };
 
-// SystemAbility: foundation/systemabilitymgr/safwk/interfaces/innerkits/safwk/system_ability.h
+// SystemAbility:
+// foundation/systemabilitymgr/safwk/interfaces/innerkits/safwk/system_ability.h
 class SystemAbility {
 public:
-    static void RegisterMock(std::shared_ptr<SystemAbilityMock> &mock);
+  static void RegisterMock(std::shared_ptr<SystemAbilityMock> &mock);
 
 protected:
-    explicit SystemAbility(bool runOnCreate = false);
-    SystemAbility(const int32_t serviceId, bool runOnCreate = false);
-    virtual ~SystemAbility();
-    virtual bool Publish(SystemAbility *systemAbility);
-    virtual void OnDump();
-    virtual void OnStart();
-    virtual void OnStop();
-    virtual void OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId);
-    bool AddSystemAbilityListener(int32_t systemAbilityId);
+  explicit SystemAbility(bool runOnCreate = false);
+  SystemAbility(const int32_t serviceId, bool runOnCreate = false);
+  virtual ~SystemAbility();
+  virtual bool Publish(SystemAbility *systemAbility);
+  virtual void OnDump();
+  virtual void OnStart();
+  virtual void OnStop();
+  virtual void OnAddSystemAbility(int32_t systemAbilityId,
+                                  const std::string &deviceId);
+  bool AddSystemAbilityListener(int32_t systemAbilityId);
 };
 } // namespace OHOS
 #endif // SYSTEM_ABILITY_MOCK_H

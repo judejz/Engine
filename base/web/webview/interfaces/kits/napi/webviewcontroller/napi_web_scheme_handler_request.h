@@ -59,7 +59,7 @@ public:
     static napi_value Init(napi_env env, napi_value exports);
     static void ExportWebSchemeHandlerRequestClass(napi_env, napi_value* exportsPointer);
     static napi_status DefineProperties(napi_env env, napi_value* object);
-    
+
     static napi_value JS_Constructor(napi_env env, napi_callback_info cbinfo);
     static napi_value JS_GetHeader(napi_env env, napi_callback_info cbinfo);
     static napi_value JS_GetRequestUrl(napi_env env, napi_callback_info cbinfo);

@@ -16,8 +16,9 @@
 #ifndef PLUGINS_REQUEST_PROGRESS_NOTIFY_H
 #define PLUGINS_REQUEST_PROGRESS_NOTIFY_H
 
-#include "js_notify.h"
 #include <string>
+
+#include "js_notify.h"
 
 namespace OHOS::Plugin::Request {
 class ProgressNotify : public JsNotify {
@@ -25,11 +26,11 @@ public:
     explicit ProgressNotify(napi_env env, napi_value cb, Version version, Action action);
     virtual ~ProgressNotify() = default;
 
-    void HandleCallback(napi_env env, napi_value cb, const std::string &param) override;
+    void HandleCallback(napi_env env, napi_value cb, const std::string& param) override;
 
 private:
-    int64_t GetProcessSize(const TaskInfo &info) const;
-    int64_t GetTotalSize(const TaskInfo &info) const;
+    int64_t GetProcessSize(const TaskInfo& info) const;
+    int64_t GetTotalSize(const TaskInfo& info) const;
 };
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_PROGRESS_NOTIFY_H

@@ -16,8 +16,8 @@
 #ifndef NATIVE_COMMON_H
 #define NATIVE_COMMON_H
 
-#include "result.h"
 #include "crypto_common.h"
+#include "result.h"
 
 #ifdef __cplusplus
 extern "C" {

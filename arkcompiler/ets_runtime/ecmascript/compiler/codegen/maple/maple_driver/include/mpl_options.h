@@ -18,9 +18,20 @@
 
 namespace maple {
 
-enum SafetyCheckMode { kNoCheck, kStaticCheck, kDynamicCheck, kDynamicCheckSilent };
+enum SafetyCheckMode {
+  kNoCheck,
+  kStaticCheck,
+  kDynamicCheck,
+  kDynamicCheckSilent
+};
 
-enum Level { kLevelZero = 0, kLevelOne = 1, kLevelTwo = 2, kLevelThree = 3, kLevelFour = 4 };
+enum Level {
+  kLevelZero = 0,
+  kLevelOne = 1,
+  kLevelTwo = 2,
+  kLevelThree = 3,
+  kLevelFour = 4
+};
 
-}  // namespace maple
-#endif  // MAPLE_DRIVER_INCLUDE_MPL_OPTIONS_H
+} // namespace maple
+#endif // MAPLE_DRIVER_INCLUDE_MPL_OPTIONS_H

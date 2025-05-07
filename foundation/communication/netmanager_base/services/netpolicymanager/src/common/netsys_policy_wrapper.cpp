@@ -86,7 +86,7 @@ int32_t NetsysPolicyWrapper::BandwidthRemoveAllowedList(uint32_t uid)
 
 int32_t NetsysPolicyWrapper::PowerSaveUpdataAllowedList(uint32_t uid, uint32_t firewallRule)
 {
-    std::vector<uint32_t> uids{ uid };
+    std::vector<uint32_t> uids{uid};
     uint32_t chain = ChainType::CHAIN_OHFW_ALLOWED_LIST_BOX;
     auto netsysReturnValue = NetsysController::GetInstance().FirewallSetUidRule(chain, uids, firewallRule);
     NETMGR_LOG_D("NetsysPolicyWrapper:PowerSaveUpdataAllowedList uid[%{public}u] netsys return[%{public}d]", uid,

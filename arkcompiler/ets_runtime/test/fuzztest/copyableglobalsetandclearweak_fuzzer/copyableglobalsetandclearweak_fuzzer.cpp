@@ -15,8 +15,8 @@
 
 #include "copyableglobalsetandclearweak_fuzzer.h"
 #include "ecmascript/base/string_helper.h"
-#include "ecmascript/ecma_string-inl.h"
 #include "ecmascript/ecma_global_storage.h"
+#include "ecmascript/ecma_string-inl.h"
 #include "ecmascript/ecma_vm.h"
 #include "ecmascript/global_env.h"
 #include "ecmascript/napi/include/jsnapi.h"
@@ -25,30 +25,28 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void CopyableGlobalSetandClearWeakFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    {
-        JsiFastNativeScope scope(vm);
-        if (data == nullptr || size <= 0) {
-            LOG_ECMA(ERROR) << "Parameter out of range.";
-            return;
-        }
-        Local<ObjectRef> object = ObjectRef::New(vm);
-        Global<ObjectRef> globalObject(vm, object);
-        globalObject.SetWeak();
-        globalObject.ClearWeak();
+void CopyableGlobalSetandClearWeakFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (data == nullptr || size <= 0) {
+      LOG_ECMA(ERROR) << "Parameter out of range.";
+      return;
     }
-    JSNApi::DestroyJSVM(vm);
+    Local<ObjectRef> object = ObjectRef::New(vm);
+    Global<ObjectRef> globalObject(vm, object);
+    globalObject.SetWeak();
+    globalObject.ClearWeak();
+  }
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::CopyableGlobalSetandClearWeakFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::CopyableGlobalSetandClearWeakFuzzTest(data, size);
+  return 0;
 }

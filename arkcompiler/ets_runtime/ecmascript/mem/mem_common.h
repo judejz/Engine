@@ -20,21 +20,15 @@
 #include <cstdint>
 
 namespace panda::ecmascript {
-template <class T>
-inline uintptr_t ToUintPtr(T *val)
-{
-    return reinterpret_cast<uintptr_t>(val);
+template <class T> inline uintptr_t ToUintPtr(T *val) {
+  return reinterpret_cast<uintptr_t>(val);
 }
 
-inline uintptr_t ToUintPtr(std::nullptr_t)
-{
-    return reinterpret_cast<uintptr_t>(nullptr);
+inline uintptr_t ToUintPtr(std::nullptr_t) {
+  return reinterpret_cast<uintptr_t>(nullptr);
 }
 
-inline void *ToVoidPtr(uintptr_t val)
-{
-    return reinterpret_cast<void *>(val);
-}
+inline void *ToVoidPtr(uintptr_t val) { return reinterpret_cast<void *>(val); }
 
 /*
     uint64_t return type usage in memory literals for giving
@@ -44,38 +38,32 @@ constexpr uint64_t SHIFT_KB = 10ULL;
 constexpr uint64_t SHIFT_MB = 20ULL;
 constexpr uint64_t SHIFT_GB = 30ULL;
 
-constexpr uint64_t operator"" _KB(long double count)
-{
-    return count * (1ULL << SHIFT_KB);
+constexpr uint64_t operator"" _KB(long double count) {
+  return count * (1ULL << SHIFT_KB);
 }
 
 // NOLINTNEXTLINE(google-runtime-int)
-constexpr uint64_t operator"" _KB(unsigned long long count)
-{
-    return count * (1ULL << SHIFT_KB);
+constexpr uint64_t operator"" _KB(unsigned long long count) {
+  return count * (1ULL << SHIFT_KB);
 }
 
-constexpr uint64_t operator"" _MB(long double count)
-{
-    return count * (1ULL << SHIFT_MB);
-}
-
-// NOLINTNEXTLINE(google-runtime-int)
-constexpr uint64_t operator"" _MB(unsigned long long count)
-{
-    return count * (1ULL << SHIFT_MB);
-}
-
-constexpr uint64_t operator"" _GB(long double count)
-{
-    return count * (1ULL << SHIFT_GB);
+constexpr uint64_t operator"" _MB(long double count) {
+  return count * (1ULL << SHIFT_MB);
 }
 
 // NOLINTNEXTLINE(google-runtime-int)
-constexpr uint64_t operator"" _GB(unsigned long long count)
-{
-    return count * (1ULL << SHIFT_GB);
+constexpr uint64_t operator"" _MB(unsigned long long count) {
+  return count * (1ULL << SHIFT_MB);
 }
-}  // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_MEM_MEM_COMMON_H
+constexpr uint64_t operator"" _GB(long double count) {
+  return count * (1ULL << SHIFT_GB);
+}
+
+// NOLINTNEXTLINE(google-runtime-int)
+constexpr uint64_t operator"" _GB(unsigned long long count) {
+  return count * (1ULL << SHIFT_GB);
+}
+} // namespace panda::ecmascript
+
+#endif // ECMASCRIPT_MEM_MEM_COMMON_H

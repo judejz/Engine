@@ -22,15 +22,14 @@
 
 namespace OHOS::Ace::NG {
 class CheckBoxConfiguration : public CommonConfiguration {
-    public:
-        CheckBoxConfiguration(const std::string& name, bool selected, bool enabled)
-            : CommonConfiguration(enabled), name_(name), selected_(selected)
-        {}
-        std::string name_;
-        bool selected_;
+public:
+    CheckBoxConfiguration(const std::string& name, bool selected, bool enabled)
+        : CommonConfiguration(enabled), name_(name), selected_(selected)
+    {}
+    std::string name_;
+    bool selected_;
 };
-using CheckBoxMakeCallback =
-    std::function<RefPtr<FrameNode>(const CheckBoxConfiguration& checkBoxConfiguration)>;
+using CheckBoxMakeCallback = std::function<RefPtr<FrameNode>(const CheckBoxConfiguration& checkBoxConfiguration)>;
 class ACE_EXPORT CheckBoxModelNG : public OHOS::Ace::CheckBoxModel {
 public:
     void Create(const std::optional<std::string>& name, const std::optional<std::string>& groupName,
@@ -49,7 +48,7 @@ public:
     void SetChangeEvent(ChangeEvent&& changeEvent) override;
     void SetResponseRegion(const std::vector<DimensionRect>& responseRegion) override;
     void SetCheckboxStyle(CheckBoxStyle checkboxStyle) override;
-    
+
     static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
     static void SetSelect(FrameNode* frameNode, bool isSelected);
     static void SetSelectedColor(FrameNode* frameNode, const Color& color);

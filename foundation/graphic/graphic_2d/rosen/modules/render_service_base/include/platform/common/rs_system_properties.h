@@ -33,11 +33,11 @@ enum class DirtyRegionDebugType {
     MULTI_HISTORY,
     CURRENT_SUB_AND_WHOLE,
     CURRENT_WHOLE_AND_MULTI_HISTORY,
-    EGL_DAMAGE, // all dirty region infomation, includes detailed app dirty region and global dirty.
+    EGL_DAMAGE,    // all dirty region infomation, includes detailed app dirty region and global dirty.
     DISPLAY_DIRTY, // detailed global dirty (before merge rect).
     CUR_DIRTY_DETAIL_ONLY_TRACE = 10,
     UPDATE_DIRTY_REGION, // dirty region for each node.
-    OVERLAY_RECT,   // drawRegion
+    OVERLAY_RECT,        // drawRegion
     FILTER_RECT,
     SHADOW_RECT,
     PREPARE_CLIP_RECT,
@@ -55,26 +55,16 @@ enum class SurfaceRegionDebugType {
 };
 
 enum class PartialRenderType {
-    DISABLED = 0,                               // 0, disable partial render
-    SET_DAMAGE,                                 // 1, set damageregion, without draw_op dropping
-    SET_DAMAGE_AND_DROP_OP,                     // 2, drop draw_op if node is not in dirty region
-    SET_DAMAGE_AND_DROP_OP_OCCLUSION,           // 3, drop draw_op if node is not in visible region (unirender)
-    SET_DAMAGE_AND_DROP_OP_NOT_VISIBLEDIRTY     // 4, drop draw_op if node is not in visible dirty region (unirender)
+    DISABLED = 0,                           // 0, disable partial render
+    SET_DAMAGE,                             // 1, set damageregion, without draw_op dropping
+    SET_DAMAGE_AND_DROP_OP,                 // 2, drop draw_op if node is not in dirty region
+    SET_DAMAGE_AND_DROP_OP_OCCLUSION,       // 3, drop draw_op if node is not in visible region (unirender)
+    SET_DAMAGE_AND_DROP_OP_NOT_VISIBLEDIRTY // 4, drop draw_op if node is not in visible dirty region (unirender)
 };
 
-enum class DumpSurfaceType {
-    DISABLED = 0,
-    SINGLESURFACE,
-    ALLSURFACES,
-    PIXELMAP,
-    SURFACEBUFFER
-};
+enum class DumpSurfaceType { DISABLED = 0, SINGLESURFACE, ALLSURFACES, PIXELMAP, SURFACEBUFFER };
 
-enum class ParallelRenderingType {
-    AUTO = 0,
-    DISABLE = 1,
-    ENABLE = 2
-};
+enum class ParallelRenderingType { AUTO = 0, DISABLE = 1, ENABLE = 2 };
 
 enum class HgmRefreshRates {
     SET_RATE_NULL = 0,
@@ -93,9 +83,9 @@ enum class HgmRefreshRateModes {
 };
 
 enum class SubTreePrepareCheckType {
-    DISABLED = 0,                       // 0, Disable the IsSubTreeNeedPrepare check, prepare the whole subtree
-    DISABLE_SUBTREE_DIRTY_CHECK = 1,    // 1, Disable the IsSubTreeDirty check
-    ENABLED = 2,                        // 2, Enable the IsSubTreeNeedPrepare check
+    DISABLED = 0,                    // 0, Disable the IsSubTreeNeedPrepare check, prepare the whole subtree
+    DISABLE_SUBTREE_DIRTY_CHECK = 1, // 1, Disable the IsSubTreeDirty check
+    ENABLED = 2,                     // 2, Enable the IsSubTreeNeedPrepare check
 };
 
 enum class DdgrOpincType {
@@ -109,7 +99,7 @@ enum class DdgrOpincDfxType {
     OPINC_DFX_AUTO,
 };
 
-using OnSystemPropertyChanged = void(*)(const char*, const char*, void*);
+using OnSystemPropertyChanged = void (*)(const char*, const char*, void*);
 
 class RSB_EXPORT RSSystemProperties final {
 public:
@@ -144,7 +134,7 @@ public:
     static bool GetVirtualDirtyEnabled();
     static bool GetExpandScreenDirtyEnabled();
     static bool GetOcclusionEnabled();
-    static std::string GetRSEventProperty(const std::string &paraName);
+    static std::string GetRSEventProperty(const std::string& paraName);
     static bool GetDirectClientCompEnableStatus();
     static bool GetHighContrastStatus();
     static uint32_t GetCorrectionMode();

@@ -28,104 +28,76 @@ namespace panda::ecmascript {
 class EcmaRuntimeStat;
 class PandaRuntimeCallerStat {
 public:
-    // NOLINTNEXTLINE(modernize-pass-by-value)
-    explicit PandaRuntimeCallerStat(const CString &name) : name_(name) {}
-    PandaRuntimeCallerStat() = default;
-    virtual ~PandaRuntimeCallerStat() = default;
+  // NOLINTNEXTLINE(modernize-pass-by-value)
+  explicit PandaRuntimeCallerStat(const CString &name) : name_(name) {}
+  PandaRuntimeCallerStat() = default;
+  virtual ~PandaRuntimeCallerStat() = default;
 
-    DEFAULT_NOEXCEPT_MOVE_SEMANTIC(PandaRuntimeCallerStat);
-    DEFAULT_COPY_SEMANTIC(PandaRuntimeCallerStat);
+  DEFAULT_NOEXCEPT_MOVE_SEMANTIC(PandaRuntimeCallerStat);
+  DEFAULT_COPY_SEMANTIC(PandaRuntimeCallerStat);
 
-    void UpdateState(uint64_t elapsed)
-    {
-        totalCount_++;
-        totalTime_ += elapsed;
-        maxTime_ = elapsed < maxTime_ ? maxTime_ : elapsed;
+  void UpdateState(uint64_t elapsed) {
+    totalCount_++;
+    totalTime_ += elapsed;
+    maxTime_ = elapsed < maxTime_ ? maxTime_ : elapsed;
+  }
+  const char *Name() const { return name_.c_str(); }
+  CString GetHeaderOfName() const {
+    CString::size_type index = name_.find_first_of("::");
+    if (index == CString::npos) {
+      return CString("");
     }
-    const char *Name() const
-    {
-        return name_.c_str();
-    }
-    CString GetHeaderOfName() const
-    {
-        CString::size_type index = name_.find_first_of("::");
-        if (index == CString::npos) {
-            return CString("");
-        }
-        CString header = name_.substr(0, index);
-        return header;
-    }
-    uint64_t TotalCount() const
-    {
-        return totalCount_;
-    }
-    uint64_t TotalTime() const
-    {
-        return totalTime_;
-    }
-    uint64_t MaxTime() const
-    {
-        return maxTime_;
-    }
+    CString header = name_.substr(0, index);
+    return header;
+  }
+  uint64_t TotalCount() const { return totalCount_; }
+  uint64_t TotalTime() const { return totalTime_; }
+  uint64_t MaxTime() const { return maxTime_; }
 
-    void Reset()
-    {
-        totalCount_ = 0;
-        totalTime_ = 0;
-        maxTime_ = 0;
-    }
+  void Reset() {
+    totalCount_ = 0;
+    totalTime_ = 0;
+    maxTime_ = 0;
+  }
 
 private:
-    CString name_ {};
-    uint64_t totalCount_ {0};
-    uint64_t totalTime_ {0};
-    uint64_t maxTime_ {0};
+  CString name_{};
+  uint64_t totalCount_{0};
+  uint64_t totalTime_{0};
+  uint64_t maxTime_{0};
 };
 
 class PandaRuntimeTimer {
 public:
-    void Start(PandaRuntimeCallerStat *callerStat, PandaRuntimeTimer *parent);
-    inline static uint64_t Now()
-    {
-        struct timespec timeNow = {0, 0};
-        clock_gettime(CLOCK_REALTIME, &timeNow);
-        return timeNow.tv_sec * NANOSECONDSINSECOND + timeNow.tv_nsec;
-    }
+  void Start(PandaRuntimeCallerStat *callerStat, PandaRuntimeTimer *parent);
+  inline static uint64_t Now() {
+    struct timespec timeNow = {0, 0};
+    clock_gettime(CLOCK_REALTIME, &timeNow);
+    return timeNow.tv_sec * NANOSECONDSINSECOND + timeNow.tv_nsec;
+  }
 
-    uint64_t Elapsed() const
-    {
-        return elapsed_;
-    }
+  uint64_t Elapsed() const { return elapsed_; }
 
-    inline bool IsStarted() const
-    {
-        return start_ != 0;
-    }
+  inline bool IsStarted() const { return start_ != 0; }
 
-    inline void SetParent(PandaRuntimeTimer *parent)
-    {
-        parent_ = parent;
-    }
+  inline void SetParent(PandaRuntimeTimer *parent) { parent_ = parent; }
 
-    void Snapshot();
+  void Snapshot();
 
-    inline void UpdateCallerState()
-    {
-        callerStat_->UpdateState(elapsed_);
-    }
+  inline void UpdateCallerState() { callerStat_->UpdateState(elapsed_); }
 
 private:
-    static constexpr uint64_t NANOSECONDSINSECOND = 1000000000;
-    PandaRuntimeTimer *Stop();
-    void Pause(uint64_t now);
-    void Resume(uint64_t now);
-    PandaRuntimeCallerStat *callerStat_ {nullptr};
-    PandaRuntimeTimer *parent_ {nullptr};
-    uint64_t start_ {0};
-    uint64_t elapsed_ {0};
+  static constexpr uint64_t NANOSECONDSINSECOND = 1000000000;
+  PandaRuntimeTimer *Stop();
+  void Pause(uint64_t now);
+  void Resume(uint64_t now);
+  PandaRuntimeCallerStat *callerStat_{nullptr};
+  PandaRuntimeTimer *parent_{nullptr};
+  uint64_t start_{0};
+  uint64_t elapsed_{0};
 
-    friend class EcmaRuntimeStat;
-    friend class FunctionCallTimer;
+  friend class EcmaRuntimeStat;
+  friend class FunctionCallTimer;
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 #endif // ECMASCRIPT_DFX_VMSTAT_CALLER_STAT_H

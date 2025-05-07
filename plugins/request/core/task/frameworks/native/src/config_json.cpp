@@ -14,6 +14,7 @@
  */
 
 #include "config_json.h"
+
 #include "file_spec_json.h"
 #include "form_item_json.h"
 #include "log.h"
@@ -49,41 +50,41 @@ const std::string JSON_BODY_FDS = "bodyFds";
 const std::string JSON_BODY_FILE_NAMES = "bodyFileNames";
 const std::string JSON_EXTRAS = "extras";
 
-void to_json(Json &json, const Config &config)
+void to_json(Json& json, const Config& config)
 {
     json = Json({
-        {JSON_ACTION, config.action},
-        {JSON_URL, config.url},
-        {JSON_VERSION, config.version},
-        {JSON_MODE, config.mode},
-        {JSON_NETWORK, config.network},
-        {JSON_INDEX, config.index},
-        {JSON_BEGINS, config.begins},
-        {JSON_ENDS, config.ends},
-        {JSON_OVERWRITE, config.overwrite},
-        {JSON_METERED, config.metered},
-        {JSON_ROAMING, config.roaming},
-        {JSON_RETRY, config.retry},
-        {JSON_REDIRECT, config.redirect},
-        {JSON_GAUGE, config.gauge},
-        {JSON_PRECISE, config.precise},
-        {JSON_BACKGROUND, config.background},
-        {JSON_TITLE, config.title},
-        {JSON_SAVEAS, config.saveas},
-        {JSON_METHOD, config.method},
-        {JSON_TOKEN, config.token},
-        {JSON_DESCRIPTION, config.description},
-        {JSON_DATA, config.data},
-        {JSON_HEADERS, config.headers},
-        {JSON_FORMS, config.forms},
-        {JSON_FILES, config.files},
-        {JSON_BODY_FDS, config.bodyFds},
-        {JSON_BODY_FILE_NAMES, config.bodyFileNames},
-        {JSON_EXTRAS, config.extras},
+        { JSON_ACTION, config.action },
+        { JSON_URL, config.url },
+        { JSON_VERSION, config.version },
+        { JSON_MODE, config.mode },
+        { JSON_NETWORK, config.network },
+        { JSON_INDEX, config.index },
+        { JSON_BEGINS, config.begins },
+        { JSON_ENDS, config.ends },
+        { JSON_OVERWRITE, config.overwrite },
+        { JSON_METERED, config.metered },
+        { JSON_ROAMING, config.roaming },
+        { JSON_RETRY, config.retry },
+        { JSON_REDIRECT, config.redirect },
+        { JSON_GAUGE, config.gauge },
+        { JSON_PRECISE, config.precise },
+        { JSON_BACKGROUND, config.background },
+        { JSON_TITLE, config.title },
+        { JSON_SAVEAS, config.saveas },
+        { JSON_METHOD, config.method },
+        { JSON_TOKEN, config.token },
+        { JSON_DESCRIPTION, config.description },
+        { JSON_DATA, config.data },
+        { JSON_HEADERS, config.headers },
+        { JSON_FORMS, config.forms },
+        { JSON_FILES, config.files },
+        { JSON_BODY_FDS, config.bodyFds },
+        { JSON_BODY_FILE_NAMES, config.bodyFileNames },
+        { JSON_EXTRAS, config.extras },
     });
 }
 
-void from_json(const Json &json, Config &config)
+void from_json(const Json& json, Config& config)
 {
     if (json.find(JSON_ACTION) != json.end() && json[JSON_ACTION].is_number()) {
         json.at(JSON_ACTION).get_to(config.action);

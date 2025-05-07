@@ -14,18 +14,19 @@
  */
 
 #include "notification_helper.h"
+
 #include "singleton.h"
 
 namespace OHOS {
 namespace Notification {
 std::shared_ptr<AnsNotification> notificationPtr = AnsNotification::GetInstance();
-void NotificationHelper::PublishNotification(const NotificationRequest &request,
-    void* asynccallbackinfo, NotificationCallback callback)
+void NotificationHelper::PublishNotification(
+    const NotificationRequest& request, void* asynccallbackinfo, NotificationCallback callback)
 {
     notificationPtr->PublishNotification(request, asynccallbackinfo, callback);
 }
 
-ErrorCode NotificationHelper::CancelNotification(const std::string &label, int32_t notificationId)
+ErrorCode NotificationHelper::CancelNotification(const std::string& label, int32_t notificationId)
 {
     return notificationPtr->CancelNotification(notificationId);
 }
@@ -49,5 +50,5 @@ void NotificationHelper::RequestEnableNotification(void* asynccallbackinfo, Noti
 {
     notificationPtr->RequestEnableNotification(asynccallbackinfo, callback);
 }
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS

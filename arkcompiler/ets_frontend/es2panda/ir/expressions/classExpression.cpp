@@ -20,29 +20,24 @@
 
 namespace panda::es2panda::ir {
 
-void ClassExpression::Iterate(const NodeTraverser &cb) const
-{
-    cb(def_);
+void ClassExpression::Iterate(const NodeTraverser &cb) const { cb(def_); }
+
+void ClassExpression::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "ClassExpression"}, {"definition", def_}});
 }
 
-void ClassExpression::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ClassExpression"}, {"definition", def_}});
+void ClassExpression::Compile(compiler::PandaGen *pg) const {
+  def_->Compile(pg);
 }
 
-void ClassExpression::Compile(compiler::PandaGen *pg) const
-{
-    def_->Compile(pg);
+checker::Type *
+ClassExpression::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-checker::Type *ClassExpression::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+void ClassExpression::UpdateSelf(const NodeUpdater &cb,
+                                 [[maybe_unused]] binder::Binder *binder) {
+  def_ = std::get<ir::AstNode *>(cb(def_))->AsClassDefinition();
 }
 
-void ClassExpression::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    def_ = std::get<ir::AstNode *>(cb(def_))->AsClassDefinition();
-}
-
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

@@ -15,32 +15,25 @@
 
 #include "surface_ohos_vulkan.h"
 
+#include <display_type.h>
+#include <hilog/log.h>
 #include <iostream>
 #include <vulkan_native_surface_ohos.h>
-#include <vulkan_window.h>
 #include <vulkan_proc_table.h>
-#include <hilog/log.h>
-#include <display_type.h>
-#include "window.h"
-
+#include <vulkan_window.h>
 
 #include "SkColor.h"
+#include "engine_adapter/skia_adapter/skia_surface.h"
+#include "include/gpu/GrBackendSemaphore.h"
 #include "native_buffer_inner.h"
 #include "native_window.h"
-#include "vulkan/vulkan_core.h"
-
 #include "rs_vulkan_context.h"
-#include "include/gpu/GrBackendSemaphore.h"
-
-
-#include "engine_adapter/skia_adapter/skia_surface.h"
+#include "vulkan/vulkan_core.h"
+#include "window.h"
 
 namespace OHOS {
 namespace Rosen {
-SurfaceOhosVulkan::SurfaceOhosVulkan(const sptr<Surface>& producer)
-    : SurfaceOhos(producer), frame_(nullptr)
-{
-}
+SurfaceOhosVulkan::SurfaceOhosVulkan(const sptr<Surface>& producer) : SurfaceOhos(producer), frame_(nullptr) {}
 
 SurfaceOhosVulkan::~SurfaceOhosVulkan()
 {
@@ -57,8 +50,8 @@ SurfaceOhosVulkan::~SurfaceOhosVulkan()
 
 void SurfaceOhosVulkan::SetNativeWindowInfo(int32_t width, int32_t height)
 {
-    uint64_t bufferUsage = BUFFER_USAGE_HW_RENDER | BUFFER_USAGE_HW_TEXTURE |
-        BUFFER_USAGE_HW_COMPOSER | BUFFER_USAGE_MEM_DMA;
+    uint64_t bufferUsage =
+        BUFFER_USAGE_HW_RENDER | BUFFER_USAGE_HW_TEXTURE | BUFFER_USAGE_HW_COMPOSER | BUFFER_USAGE_MEM_DMA;
     NativeWindowHandleOpt(mNativeWindow_, SET_FORMAT, GRAPHIC_PIXEL_FMT_RGBA_8888);
 #ifdef RS_ENABLE_AFBC
     if (RSSystemProperties::GetAFBCEnabled()) {
@@ -106,7 +99,7 @@ std::unique_ptr<SurfaceFrame> SurfaceOhosVulkan::RequestFrame(int32_t width, int
     ddgrCanvas_->BeginFrame();
     surface_->GetImpl<Drawing::DDGRSurface>()->ImportDDGRSurface(ddgrSurface);
     surface_->GetImpl<Drawing::DDGRSurface>()->SetGrContext(mVulkanWindow_->GetDDGRContext());
-#else // ENABLE_DDGR_OPTIMIZE
+#else  // ENABLE_DDGR_OPTIMIZE
     sk_sp<SkSurface> skSurface = mVulkanWindow_->AcquireSurface();
     surface_->GetImpl<Drawing::SkiaSurface>()->SetSkSurface(skSurface);
 #endif // ENABLE_DDGR_OPTIMIZE
@@ -146,7 +139,7 @@ int32_t SurfaceOhosVulkan::RequestNativeWindowBuffer(
     NativeWindowBuffer** nativeWindowBuffer, int32_t width, int32_t height, int& fenceFd)
 {
     SetNativeWindowInfo(width, height);
-    struct timespec curTime = {0, 0};
+    struct timespec curTime = { 0, 0 };
     clock_gettime(CLOCK_MONOTONIC, &curTime);
     // 1000000000 is used for transfer second to nsec
     uint64_t duration = static_cast<uint64_t>(curTime.tv_sec) * 1000000000 + static_cast<uint64_t>(curTime.tv_nsec);
@@ -188,7 +181,7 @@ std::unique_ptr<SurfaceFrame> SurfaceOhosVulkan::NativeRequestFrame(int32_t widt
         nativeSurface.window = mNativeWindow_;
         nativeSurface.graphicColorGamut = colorSpace_;
         if (!NativeBufferUtils::MakeFromNativeWindowBuffer(
-            drContext_, nativeWindowBuffer, nativeSurface, width, height)) {
+                drContext_, nativeWindowBuffer, nativeSurface, width, height)) {
             LOGE("RSSurfaceOhosVulkan: MakeFromeNativeWindow failed");
             NativeWindowCancelBuffer(mNativeWindow_, nativeWindowBuffer);
             return nullptr;
@@ -240,7 +233,7 @@ bool SurfaceOhosVulkan::FlushFrame(std::unique_ptr<SurfaceFrame>& frame)
     return true;
 }
 
-bool SurfaceOhosVulkan::NativeFlushFrame(std::unique_ptr<SurfaceFrame> &frame)
+bool SurfaceOhosVulkan::NativeFlushFrame(std::unique_ptr<SurfaceFrame>& frame)
 {
     if (drawingProxy_ == nullptr) {
         LOGE("drawingProxy_ is nullptr, can not FlushFrame");
@@ -292,8 +285,7 @@ bool SurfaceOhosVulkan::NativeFlushFrame(std::unique_ptr<SurfaceFrame> &frame)
     if (vkContext.GetHardWareGrContext().get() == drContext_.get()) {
         queue = vkContext.GetHardwareQueue();
     }
-    auto err = RsVulkanContext::HookedVkQueueSignalReleaseImageOHOS(
-        queue, 1, &semaphore, surface.image, &fenceFd);
+    auto err = RsVulkanContext::HookedVkQueueSignalReleaseImageOHOS(queue, 1, &semaphore, surface.image, &fenceFd);
     if (err != VK_SUCCESS) {
         LOGE("RSSurfaceOhosVulkan QueueSignalReleaseImageOHOS failed %{public}d", err);
         return false;

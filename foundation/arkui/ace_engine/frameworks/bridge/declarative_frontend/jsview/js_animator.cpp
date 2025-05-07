@@ -18,7 +18,6 @@
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
 #endif
 
-
 #include "base/log/ace_scoring_log.h"
 #include "bridge/declarative_frontend/engine/functions/js_animator_function.h"
 #include "bridge/declarative_frontend/jsview/models/animator_model_impl.h"
@@ -65,14 +64,13 @@ void AddFrameListener(const RefPtr<AnimatorInfo>& animatorInfo, const RefPtr<Key
     }
     auto frameEvent = animatorInfo->GetFrameEvent();
     if (frameEvent) {
-        animation->AddListener(
-            [frameEvent, weakInfo = WeakPtr<AnimatorInfo>(animatorInfo)](const float& progress) {
-                auto animatorInfo = weakInfo.Upgrade();
-                CHECK_NULL_VOID(animatorInfo);
-                ACE_SCOPED_TRACE("animator component onframe. duration:%d, curve:%s", animatorInfo->GetDuration(),
-                    animatorInfo->GetCurve() ? animatorInfo->GetCurve()->ToString().c_str() : "");
-                frameEvent(progress);
-            });
+        animation->AddListener([frameEvent, weakInfo = WeakPtr<AnimatorInfo>(animatorInfo)](const float& progress) {
+            auto animatorInfo = weakInfo.Upgrade();
+            CHECK_NULL_VOID(animatorInfo);
+            ACE_SCOPED_TRACE("animator component onframe. duration:%d, curve:%s", animatorInfo->GetDuration(),
+                animatorInfo->GetCurve() ? animatorInfo->GetCurve()->ToString().c_str() : "");
+            frameEvent(progress);
+        });
     }
 }
 

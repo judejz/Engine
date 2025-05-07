@@ -17,10 +17,10 @@
 
 #include <dlfcn.h>
 
+#include "arkweb_error_code.h"
 #include "arkweb_type.h"
 #include "nweb_helper.h"
 #include "nweb_log.h"
-#include "arkweb_error_code.h"
 
 namespace {
 #define ARKWEB_NATIVE_FOR_EACH_COMPONENT_API_FN(DO)           \
@@ -28,7 +28,7 @@ namespace {
     DO(onPageBegin, OH_ArkWeb_OnPageBegin);                   \
     DO(onPageEnd, OH_ArkWeb_OnPageEnd);                       \
     DO(onDestroy, OH_ArkWeb_OnDestroy)
- 
+
 #define ARKWEB_NATIVE_FOR_EACH_CONTROLLER_API_FN(DO)                          \
     DO(runJavaScript, OH_ArkWeb_RunJavaScript);                               \
     DO(registerJavaScriptProxy, OH_ArkWeb_RegisterJavaScriptProxy);           \
@@ -38,12 +38,12 @@ namespace {
     DO(createWebMessagePorts, OH_ArkWeb_CreateWebMessagePorts);               \
     DO(destroyWebMessagePorts, OH_ArkWeb_DestroyWebMessagePorts);             \
     DO(postWebMessage, OH_ArkWeb_PostWebMessage)
- 
+
 #define ARKWEB_NATIVE_FOR_EACH_WEBMESSAGEPORT_API_FN(DO) \
     DO(postMessage, OH_WebMessage_PostMessage);          \
     DO(close, OH_WebMessage_Close);                      \
     DO(setMessageEventHandler, OH_WebMessage_SetMessageEventHandler)
- 
+
 #define ARKWEB_NATIVE_FOR_EACH_WEBMESSAGE_API_FN(DO)        \
     DO(createWebMessage, OH_WebMessage_CreateWebMessage);   \
     DO(destroyWebMessage, OH_WebMessage_DestroyWebMessage); \
@@ -52,11 +52,11 @@ namespace {
     DO(setData, OH_WebMessage_SetData);                     \
     DO(getData, OH_WebMessage_GetData)
 
-#define ARKWEB_NATIVE_FOR_EACH_WEBCOOKIEMANAGER_API_FN(DO)                \
-    DO(fetchCookieSync, OH_CookieManager_FetchCookieSync);                \
-    DO(configCookieSync, OH_CookieManager_ConfigCookieSync);              \
-    DO(existCookies, OH_CookieManager_ExistCookies);                      \
-    DO(clearAllCookiesSync, OH_CookieManager_ClearAllCookiesSync);        \
+#define ARKWEB_NATIVE_FOR_EACH_WEBCOOKIEMANAGER_API_FN(DO)         \
+    DO(fetchCookieSync, OH_CookieManager_FetchCookieSync);         \
+    DO(configCookieSync, OH_CookieManager_ConfigCookieSync);       \
+    DO(existCookies, OH_CookieManager_ExistCookies);               \
+    DO(clearAllCookiesSync, OH_CookieManager_ClearAllCookiesSync); \
     DO(clearSessionCookiesSync, OH_CookieManager_ClearSessionCookiesSync)
 
 ArkWeb_ComponentAPI* g_ComponentImpl = nullptr;
@@ -129,10 +129,10 @@ static bool LoadControllerAPI()
 #define ARKWEB_NATIVE_LOAD_FN_PTR(fn, ndkFn) LoadFunction(g_webEngineHandle, #ndkFn, &(g_ControllerImpl->fn))
     ARKWEB_NATIVE_FOR_EACH_CONTROLLER_API_FN(ARKWEB_NATIVE_LOAD_FN_PTR);
 #undef ARKWEB_NATIVE_LOAD_FN_PTR
- 
+
     return true;
 }
- 
+
 static bool LoadWebMessagePortAPI()
 {
     if (g_WebMessagePortImpl) {
@@ -145,7 +145,7 @@ static bool LoadWebMessagePortAPI()
         return false;
     }
     g_WebMessagePortImpl->size = sizeof(ArkWeb_WebMessagePortAPI);
- 
+
     void* webEngineHandle = OHOS::NWeb::NWebHelper::Instance().GetWebEngineHandler();
     if (!webEngineHandle) {
         WVLOG_E("NativeArkWeb webEngineHandle is nullptr");
@@ -155,10 +155,10 @@ static bool LoadWebMessagePortAPI()
 #define ARKWEB_NATIVE_LOAD_FN_PTR(fn, ndkFn) LoadFunction(g_webEngineHandle, #ndkFn, &(g_WebMessagePortImpl->fn))
     ARKWEB_NATIVE_FOR_EACH_WEBMESSAGEPORT_API_FN(ARKWEB_NATIVE_LOAD_FN_PTR);
 #undef ARKWEB_NATIVE_LOAD_FN_PTR
- 
+
     return true;
 }
- 
+
 static bool LoadWebMessageAPI()
 {
     if (g_WebMessageImpl) {

@@ -18,13 +18,7 @@
 namespace OHOS::NetStack::Socket {
 TcpConnectOptions::TcpConnectOptions() : timeout_(DEFAULT_CONNECT_TIMEOUT) {}
 
-void TcpConnectOptions::SetTimeout(uint32_t timeout)
-{
-    timeout_ = timeout;
-}
+void TcpConnectOptions::SetTimeout(uint32_t timeout) { timeout_ = timeout; }
 
-uint32_t TcpConnectOptions::GetTimeout() const
-{
-    return timeout_;
-}
+uint32_t TcpConnectOptions::GetTimeout() const { return timeout_; }
 } // namespace OHOS::NetStack::Socket

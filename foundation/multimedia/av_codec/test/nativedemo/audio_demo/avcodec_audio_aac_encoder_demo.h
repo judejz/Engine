@@ -16,62 +16,62 @@
 #ifndef AVCODEC_AUDIO_AAC_ENCODER_DEMO_H
 #define AVCODEC_AUDIO_AAC_ENCODER_DEMO_H
 
+#include "native_avcodec_audioencoder.h"
+#include "nocopyable.h"
 #include <atomic>
 #include <condition_variable>
 #include <fstream>
 #include <queue>
 #include <string>
 #include <thread>
-#include "nocopyable.h"
-#include "native_avcodec_audioencoder.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 namespace AudioAacDemo {
 class AEncSignal {
 public:
-    std::mutex inMutex_;
-    std::mutex outMutex_;
-    std::mutex startMutex_;
-    std::condition_variable inCond_;
-    std::condition_variable outCond_;
-    std::condition_variable startCond_;
-    std::queue<uint32_t> inQueue_;
-    std::queue<uint32_t> outQueue_;
-    std::queue<OH_AVMemory *> inBufferQueue_;
-    std::queue<OH_AVMemory *> outBufferQueue_;
-    std::queue<OH_AVCodecBufferAttr> attrQueue_;
+  std::mutex inMutex_;
+  std::mutex outMutex_;
+  std::mutex startMutex_;
+  std::condition_variable inCond_;
+  std::condition_variable outCond_;
+  std::condition_variable startCond_;
+  std::queue<uint32_t> inQueue_;
+  std::queue<uint32_t> outQueue_;
+  std::queue<OH_AVMemory *> inBufferQueue_;
+  std::queue<OH_AVMemory *> outBufferQueue_;
+  std::queue<OH_AVCodecBufferAttr> attrQueue_;
 };
 
 class AEncAacDemo : public NoCopyable {
 public:
-    AEncAacDemo();
-    virtual ~AEncAacDemo();
-    void RunCase();
+  AEncAacDemo();
+  virtual ~AEncAacDemo();
+  void RunCase();
 
 private:
-    int32_t CreateEnc();
-    int32_t Configure(OH_AVFormat *format);
-    int32_t Start();
-    int32_t Stop();
-    int32_t Flush();
-    int32_t Reset();
-    int32_t Release();
-    void InputFunc();
-    void OutputFunc();
-    void HandleEOS(const uint32_t &index);
+  int32_t CreateEnc();
+  int32_t Configure(OH_AVFormat *format);
+  int32_t Start();
+  int32_t Stop();
+  int32_t Flush();
+  int32_t Reset();
+  int32_t Release();
+  void InputFunc();
+  void OutputFunc();
+  void HandleEOS(const uint32_t &index);
 
-    std::atomic<bool> isRunning_;
-    std::unique_ptr<std::ifstream> inputFile_;
-    std::unique_ptr<std::ofstream> outputFile_;
-    std::unique_ptr<std::thread> inputLoop_;
-    std::unique_ptr<std::thread> outputLoop_;
-    OH_AVCodec *audioEnc_;
-    AEncSignal *signal_;
-    struct OH_AVCodecAsyncCallback cb_;
-    bool isFirstFrame_ = true;
-    int64_t timeStamp_ = 0;
-    uint32_t frameCount_ = 0;
+  std::atomic<bool> isRunning_;
+  std::unique_ptr<std::ifstream> inputFile_;
+  std::unique_ptr<std::ofstream> outputFile_;
+  std::unique_ptr<std::thread> inputLoop_;
+  std::unique_ptr<std::thread> outputLoop_;
+  OH_AVCodec *audioEnc_;
+  AEncSignal *signal_;
+  struct OH_AVCodecAsyncCallback cb_;
+  bool isFirstFrame_ = true;
+  int64_t timeStamp_ = 0;
+  uint32_t frameCount_ = 0;
 };
 } // namespace AudioAacDemo
 } // namespace MediaAVCodec

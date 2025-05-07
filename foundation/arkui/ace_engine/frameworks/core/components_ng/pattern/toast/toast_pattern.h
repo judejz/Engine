@@ -89,7 +89,7 @@ public:
     {
         return foldDisplayModeChangedCallbackId_.has_value();
     }
-    
+
     void SetToastInfo(const ToastInfo& toastInfo)
     {
         toastInfo_ = toastInfo;
@@ -99,7 +99,7 @@ public:
     {
         return toastInfo_;
     }
-    
+
 private:
     void BeforeCreateLayoutWrapper() override;
     void UpdateToastSize(const RefPtr<FrameNode>& toast);

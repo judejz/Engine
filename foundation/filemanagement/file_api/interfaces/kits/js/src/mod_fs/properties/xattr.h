@@ -23,10 +23,10 @@ namespace FileManagement {
 namespace ModuleFileIO {
 class Xattr final {
 public:
-    static napi_value SetAsync(napi_env env, napi_callback_info info);
-    static napi_value SetSync(napi_env env, napi_callback_info info);
-    static napi_value GetAsync(napi_env env, napi_callback_info info);
-    static napi_value GetSync(napi_env env, napi_callback_info info);
+  static napi_value SetAsync(napi_env env, napi_callback_info info);
+  static napi_value SetSync(napi_env env, napi_callback_info info);
+  static napi_value GetAsync(napi_env env, napi_callback_info info);
+  static napi_value GetSync(napi_env env, napi_callback_info info);
 };
 
 } // namespace ModuleFileIO

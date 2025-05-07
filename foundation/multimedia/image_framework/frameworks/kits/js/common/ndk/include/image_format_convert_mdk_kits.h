@@ -27,26 +27,22 @@ namespace Media {
 extern "C" {
 #endif
 typedef struct ImageFormatConvertArgs {
-    std::shared_ptr<PixelMap> srcPixelMap = nullptr;
-    std::shared_ptr<PixelMap> destPixelMap = nullptr;
-    PixelFormat destPixelFormat;
-    int32_t srcFormatType;
-    int32_t destFormatType;
-    napi_env env;
-    napi_value pixelMapValue;
-    napi_value *result;
+  std::shared_ptr<PixelMap> srcPixelMap = nullptr;
+  std::shared_ptr<PixelMap> destPixelMap = nullptr;
+  PixelFormat destPixelFormat;
+  int32_t srcFormatType;
+  int32_t destFormatType;
+  napi_env env;
+  napi_value pixelMapValue;
+  napi_value *result;
 } ImageFormatCovnertArgs;
 
-enum {
-    UNKNOWN,
-    YUV_TYPE,
-    RGB_TYPE
-};
+enum { UNKNOWN, YUV_TYPE, RGB_TYPE };
 
 enum {
-    CTX_FUNC_IMAGE_CONVERT_EXEC,
-    CTX_FUNC_IMAGE_CONVERT_JS_TO_C_PIXEL_MAP,
-    CTX_FUNC_IMAGE_CONVERT_C_TO_JS_PIXEL_MAP
+  CTX_FUNC_IMAGE_CONVERT_EXEC,
+  CTX_FUNC_IMAGE_CONVERT_JS_TO_C_PIXEL_MAP,
+  CTX_FUNC_IMAGE_CONVERT_C_TO_JS_PIXEL_MAP
 };
 
 int32_t ImageConvertNativeCall(int32_t mode, ImageFormatConvertArgs *args);

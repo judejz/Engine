@@ -22,13 +22,13 @@
 #include "common/rs_common_def.h"
 #include "pipeline/rs_render_result.h"
 #include "pipeline/rs_render_thread.h"
-#include "ui/rs_canvas_node.h"
-#include "ui/rs_surface_extractor.h"
-#include "ui/rs_ui_director.h"
-#include "transaction/rs_interfaces.h"
-#include "ui/rs_display_node.h"
-#include "ui/rs_surface_node.h"
 #include "render_context/render_context.h"
+#include "transaction/rs_interfaces.h"
+#include "ui/rs_canvas_node.h"
+#include "ui/rs_display_node.h"
+#include "ui/rs_surface_extractor.h"
+#include "ui/rs_surface_node.h"
+#include "ui/rs_ui_director.h"
 // temporary debug
 #include "foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/rs_surface_frame_ohos.h"
 #include "foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/rs_surface_ohos.h"
@@ -41,132 +41,132 @@ namespace OHOS::Rosen {
 namespace {
 constexpr int SURFACE_NODE_SIZE = 100;
 constexpr int SLEEP_TIME = 8;
-}
+} // namespace
 #ifdef ACE_ENABLE_GPU
-    RenderContext* rc_ = nullptr;
+RenderContext* rc_ = nullptr;
 #endif
 
 namespace pipelineTestUtils {
-    constexpr bool wrongExit = false;
-    constexpr bool successExit = false;
-    struct Circle {
-        Circle(float x, float y, float r)
-            :x_(x), y_(y), r_(r) {};
-        float x_ = 0.0f;
-        float y_ = 0.0f;
-        float r_ = 0.0f;
-    }; // class Circle
+constexpr bool wrongExit = false;
+constexpr bool successExit = false;
+struct Circle {
+    Circle(float x, float y, float r) : x_(x), y_(y), r_(r) {};
+    float x_ = 0.0f;
+    float y_ = 0.0f;
+    float r_ = 0.0f;
+}; // class Circle
 
-    class ToDrawSurface {
-    public:
-        using drawFun = std::function<void(Drawing::Canvas&, Drawing::Brush&)>;
-        ToDrawSurface() {};
+class ToDrawSurface {
+public:
+    using drawFun = std::function<void(Drawing::Canvas&, Drawing::Brush&)>;
+    ToDrawSurface() {};
 
-        inline ToDrawSurface& SetSurfaceNode(const std::shared_ptr<RSSurfaceNode> surfaceNode)
-        {
-            surfaceNode_ = surfaceNode;
-            return *this;
-        }
-
-        inline ToDrawSurface& SetSurfaceNodeSize(Drawing::Rect surfaceGeometry)
-        {
-            surfaceGeometry_ = surfaceGeometry;
-            return *this;
-        }
-
-        inline ToDrawSurface& SetBufferSize(int width, int height)
-        {
-            bufferSize_ = Drawing::Rect(0, 0, width, height);
-            return *this;
-        }
-
-        inline ToDrawSurface& SetBufferSizeAuto()
-        {
-            bufferSize_ = surfaceGeometry_;
-            return *this;
-        }
-
-        inline ToDrawSurface& SetBufferSize(Drawing::Rect bufferSize)
-        {
-            // bufferSize has no XY
-            bufferSize_ = bufferSize;
-            return *this;
-        }
-
-        inline ToDrawSurface& SetShapeColor(uint32_t color)
-        {
-            color_ = color;
-            return *this;
-        }
-
-        inline ToDrawSurface& SetDraw(drawFun drawShape)
-        {
-            drawShape_ = drawShape;
-            return *this;
-        }
-
-        bool Run()
-        {
-            printf("ToDrawSurface::Run() start\n");
-            if (surfaceNode_ == nullptr) {
-                printf("DrawSurface: surfaceNode_ is nullptr\n");
-                return false;
-            }
-            auto x = surfaceGeometry_.GetLeft();
-            auto y = surfaceGeometry_.GetTop();
-            auto width = surfaceGeometry_.GetWidth();
-            auto height = surfaceGeometry_.GetHeight();
-            surfaceNode_->SetBounds(x, y, width, height);
-            std::shared_ptr<RSSurface> rsSurface = RSSurfaceExtractor::ExtractRSSurface(surfaceNode_);
-            if (rsSurface == nullptr) {
-                return wrongExit;
-            }
-#ifdef ACE_ENABLE_GPU
-            // SetRenderContext must before rsSurface->RequestFrame, or it will failed.
-            if (rc_) {
-                rsSurface->SetRenderContext(rc_);
-            } else {
-                printf("DrawSurface: RenderContext is nullptr\n");
-            }
-#endif
-            auto framePtr = rsSurface->RequestFrame(bufferSize_.GetWidth(), bufferSize_.GetHeight());
-            if (!framePtr) {
-                // SetRenderContext must before rsSurface->RequestFrame,
-                //      or frameptr will be nullptr.
-                printf("DrawSurface: frameptr is nullptr\n");
-                return wrongExit;
-            }
-            auto canvas = framePtr->GetCanvas();
-            if (!canvas) {
-                printf("DrawSurface: canvas is nullptr\n");
-                return wrongExit;
-            }
-            canvas->Clear(Drawing::Color::COLOR_TRANSPARENT);
-            Drawing::Brush brush;
-            brush.SetAntiAlias(true);
-            brush.SetColor(color_);
-            if (!drawShape_) {
-                printf("DrawSurface: drawShape_ is nullptr\n");
-                return wrongExit;
-            }
-            drawShape_(*canvas, brush);
-            framePtr->SetDamageRegion(0, 0, surfaceGeometry_.GetWidth(), surfaceGeometry_.GetHeight());
-            rsSurface->FlushFrame(framePtr);
-            return successExit;
-        }
-    private:
-        Drawing::Rect surfaceGeometry_ = {0.f, 0.f, 0.f, 0.f};
-        Drawing::Rect bufferSize_ = {0.f, 0.f, 0.f, 0.f};
-        drawFun drawShape_;
-        uint32_t color_ = 0;
-        std::shared_ptr<RSSurfaceNode> surfaceNode_ = nullptr;
-    }; // class ToDrawSurface
-
-    static std::shared_ptr<RSSurfaceNode> CreateSurface()
+    inline ToDrawSurface& SetSurfaceNode(const std::shared_ptr<RSSurfaceNode> surfaceNode)
     {
-        RSSurfaceNodeConfig config;
-        return RSSurfaceNode::Create(config);
+        surfaceNode_ = surfaceNode;
+        return *this;
     }
+
+    inline ToDrawSurface& SetSurfaceNodeSize(Drawing::Rect surfaceGeometry)
+    {
+        surfaceGeometry_ = surfaceGeometry;
+        return *this;
+    }
+
+    inline ToDrawSurface& SetBufferSize(int width, int height)
+    {
+        bufferSize_ = Drawing::Rect(0, 0, width, height);
+        return *this;
+    }
+
+    inline ToDrawSurface& SetBufferSizeAuto()
+    {
+        bufferSize_ = surfaceGeometry_;
+        return *this;
+    }
+
+    inline ToDrawSurface& SetBufferSize(Drawing::Rect bufferSize)
+    {
+        // bufferSize has no XY
+        bufferSize_ = bufferSize;
+        return *this;
+    }
+
+    inline ToDrawSurface& SetShapeColor(uint32_t color)
+    {
+        color_ = color;
+        return *this;
+    }
+
+    inline ToDrawSurface& SetDraw(drawFun drawShape)
+    {
+        drawShape_ = drawShape;
+        return *this;
+    }
+
+    bool Run()
+    {
+        printf("ToDrawSurface::Run() start\n");
+        if (surfaceNode_ == nullptr) {
+            printf("DrawSurface: surfaceNode_ is nullptr\n");
+            return false;
+        }
+        auto x = surfaceGeometry_.GetLeft();
+        auto y = surfaceGeometry_.GetTop();
+        auto width = surfaceGeometry_.GetWidth();
+        auto height = surfaceGeometry_.GetHeight();
+        surfaceNode_->SetBounds(x, y, width, height);
+        std::shared_ptr<RSSurface> rsSurface = RSSurfaceExtractor::ExtractRSSurface(surfaceNode_);
+        if (rsSurface == nullptr) {
+            return wrongExit;
+        }
+#ifdef ACE_ENABLE_GPU
+        // SetRenderContext must before rsSurface->RequestFrame, or it will failed.
+        if (rc_) {
+            rsSurface->SetRenderContext(rc_);
+        } else {
+            printf("DrawSurface: RenderContext is nullptr\n");
+        }
+#endif
+        auto framePtr = rsSurface->RequestFrame(bufferSize_.GetWidth(), bufferSize_.GetHeight());
+        if (!framePtr) {
+            // SetRenderContext must before rsSurface->RequestFrame,
+            //      or frameptr will be nullptr.
+            printf("DrawSurface: frameptr is nullptr\n");
+            return wrongExit;
+        }
+        auto canvas = framePtr->GetCanvas();
+        if (!canvas) {
+            printf("DrawSurface: canvas is nullptr\n");
+            return wrongExit;
+        }
+        canvas->Clear(Drawing::Color::COLOR_TRANSPARENT);
+        Drawing::Brush brush;
+        brush.SetAntiAlias(true);
+        brush.SetColor(color_);
+        if (!drawShape_) {
+            printf("DrawSurface: drawShape_ is nullptr\n");
+            return wrongExit;
+        }
+        drawShape_(*canvas, brush);
+        framePtr->SetDamageRegion(0, 0, surfaceGeometry_.GetWidth(), surfaceGeometry_.GetHeight());
+        rsSurface->FlushFrame(framePtr);
+        return successExit;
+    }
+
+private:
+    Drawing::Rect surfaceGeometry_ = { 0.f, 0.f, 0.f, 0.f };
+    Drawing::Rect bufferSize_ = { 0.f, 0.f, 0.f, 0.f };
+    drawFun drawShape_;
+    uint32_t color_ = 0;
+    std::shared_ptr<RSSurfaceNode> surfaceNode_ = nullptr;
+}; // class ToDrawSurface
+
+static std::shared_ptr<RSSurfaceNode> CreateSurface()
+{
+    RSSurfaceNodeConfig config;
+    return RSSurfaceNode::Create(config);
+}
 } // namespace pipelineTestUtils
 
 // Toy DMS.
@@ -309,10 +309,10 @@ public:
         pipelineTestUtils::ToDrawSurface()
             .SetSurfaceNode(surfaceNode1)
             .SetShapeColor(0xff00ffff)
-            .SetSurfaceNodeSize(Drawing::Rect(SURFACE_NODE_SIZE, 0,
-                screenWidth_ * 0.4f + SURFACE_NODE_SIZE, screenheight_ * 0.3f))
+            .SetSurfaceNodeSize(
+                Drawing::Rect(SURFACE_NODE_SIZE, 0, screenWidth_ * 0.4f + SURFACE_NODE_SIZE, screenheight_ * 0.3f))
             .SetBufferSizeAuto()
-            .SetDraw([&](Drawing::Canvas &canvas, Drawing::Brush &brush) -> void {
+            .SetDraw([&](Drawing::Canvas& canvas, Drawing::Brush& brush) -> void {
                 canvas.AttachBrush(brush);
                 canvas.DrawRect(Drawing::Rect(0, 0, screenWidth_ * 0.4f, screenheight_ * 0.3f));
                 canvas.DetachBrush();
@@ -322,10 +322,10 @@ public:
         pipelineTestUtils::ToDrawSurface()
             .SetSurfaceNode(surfaceNode2)
             .SetShapeColor(0xffff0000)
-            .SetSurfaceNodeSize(Drawing::Rect(SURFACE_NODE_SIZE, screenheight_ * 0.8f,
-                screenWidth_ * 0.4f + SURFACE_NODE_SIZE, screenheight_))
+            .SetSurfaceNodeSize(Drawing::Rect(
+                SURFACE_NODE_SIZE, screenheight_ * 0.8f, screenWidth_ * 0.4f + SURFACE_NODE_SIZE, screenheight_))
             .SetBufferSizeAuto()
-            .SetDraw([&](Drawing::Canvas &canvas, Drawing::Brush &brush) -> void {
+            .SetDraw([&](Drawing::Canvas& canvas, Drawing::Brush& brush) -> void {
                 canvas.AttachBrush(brush);
                 canvas.DrawRect(Drawing::Rect(0, 0, screenWidth_ * 0.4f, screenheight_ * 0.2f));
                 canvas.DetachBrush();
@@ -349,6 +349,7 @@ public:
         std::cout << "Render service Client rs Demo.cpp testCaseDefault end\n";
         std::cout << "-------------------------------------------------------\n";
     }
+
 private:
     RSDemoTestCase() = default;
     static void RenderContextInit()
@@ -356,13 +357,13 @@ private:
 #ifdef ACE_ENABLE_GPU
         std::cout << "ACE_ENABLE_GPU is true. \n";
         std::cout << "Init RenderContext start. \n";
-            rc_ = RenderContextFactory::GetInstance().CreateEngine();
-            if (rc_) {
-                std::cout << "Init RenderContext success.\n";
-                rc_->InitializeEglContext();
-            } else {
-                std::cout << "Init RenderContext failed, RenderContext is nullptr.\n";
-            }
+        rc_ = RenderContextFactory::GetInstance().CreateEngine();
+        if (rc_) {
+            std::cout << "Init RenderContext success.\n";
+            rc_->InitializeEglContext();
+        } else {
+            std::cout << "Init RenderContext failed, RenderContext is nullptr.\n";
+        }
         std::cout << "Init RenderContext start.\n";
 #endif
     }

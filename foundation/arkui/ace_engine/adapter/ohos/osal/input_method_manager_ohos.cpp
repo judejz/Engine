@@ -158,7 +158,7 @@ bool InputMethodManager::NeedSoftKeyboard() const
         }
     }
     if (currentFocusNode && (currentFocusNode->GetTag() == V2::UI_EXTENSION_COMPONENT_ETS_TAG ||
-                             currentFocusNode->GetTag() == V2::EMBEDDED_COMPONENT_ETS_TAG)) {
+                                currentFocusNode->GetTag() == V2::EMBEDDED_COMPONENT_ETS_TAG)) {
         return true;
     }
     auto pattern = currentFocusNode->GetPattern();

@@ -18,17 +18,18 @@
 
 #include <memory>
 
-#include "common/rs_rect.h"
 #include "include/core/SkCanvas.h"
 #include "include/core/SkSurface.h"
+
+#include "common/rs_rect.h"
 
 #ifndef ROSEN_CROSS_PLATFORM
 #include "surface_type.h"
 #endif
 
 #include "drawing_context.h"
-#include "rs_render_surface_frame.h"
 #include "render_context_base.h"
+#include "rs_render_surface_frame.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -61,11 +62,12 @@ public:
     {
         drawingContext_ = drawingContext;
     }
+
 protected:
     std::shared_ptr<RSRenderSurfaceFrame> frame_;
     std::shared_ptr<RenderContextBase> renderContext_;
     std::shared_ptr<DrawingContext> drawingContext_;
 };
-}
 } // namespace Rosen
+} // namespace OHOS
 #endif

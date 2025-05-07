@@ -19,13 +19,13 @@
 
 namespace OHOS {
 namespace Media {
-std::shared_ptr<ScreenCaptureMock> ScreenCaptureMockFactory::CreateScreenCapture()
-{
-    auto screencap = ScreenCaptureFactory::CreateScreenCapture();
-    if (screencap != nullptr) {
-        return std::make_shared<ScreenCaptureNativeMock>(screencap);
-    }
-    return nullptr;
+std::shared_ptr<ScreenCaptureMock>
+ScreenCaptureMockFactory::CreateScreenCapture() {
+  auto screencap = ScreenCaptureFactory::CreateScreenCapture();
+  if (screencap != nullptr) {
+    return std::make_shared<ScreenCaptureNativeMock>(screencap);
+  }
+  return nullptr;
 }
 } // namespace Media
 } // namespace OHOS

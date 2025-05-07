@@ -20,9 +20,9 @@
 #include <string_view>
 
 namespace OHOS::ArkCompiler::Toolchain {
-void* Load(std::string_view libraryName);
-void* ResolveSymbol(void* handle, std::string_view symbol);
-void CloseHandle(void* handle);
+void *Load(std::string_view libraryName);
+void *ResolveSymbol(void *handle, std::string_view symbol);
+void CloseHandle(void *handle);
 } // namespace OHOS::ArkCompiler::Toolchain
 
 #endif // ARKCOMPILER_TOOLCHAIN_INSPECTOR_LIBRARY_LOADER_H

@@ -17,40 +17,40 @@
 
 namespace OHOS {
 namespace AudioStandard {
-AudioEngineManager AudioEngineManager::GetInstance()
-{
-    static AudioEngineManager enginManager;
-    return enginManager;
+AudioEngineManager AudioEngineManager::GetInstance() {
+  static AudioEngineManager enginManager;
+  return enginManager;
 }
 
-void AudioEngineManager::AddRenderer(std::shared_ptr<IRendererStream> stream, DeviceInfo device)
-{
-    AudioProcessConfig config = stream->GetAudioProcessConfig();
-    bool isDirect = true;
-    PlaybackType playbackType_ = PlaybackType::DIRECT;
-    if (config.streamType != STREAM_MUSIC) {
-        playbackType_ = PlaybackType::VOIP;
-        isDirect = false;
-    }
-    auto iter = renderEngines_.find(playbackType_);
-    if (iter == renderEngines_.end()) {
-        std::shared_ptr<AudioPlaybackEngine> playbackEngine = std::make_shared<NoneMixEngine>();
-        playbackEngine->Init(device, !isDirect);
-        playbackEngine->AddRenderer(stream);
-        renderEngines_.emplace(playbackType_, playbackEngine);
-    }
+void AudioEngineManager::AddRenderer(std::shared_ptr<IRendererStream> stream,
+                                     DeviceInfo device) {
+  AudioProcessConfig config = stream->GetAudioProcessConfig();
+  bool isDirect = true;
+  PlaybackType playbackType_ = PlaybackType::DIRECT;
+  if (config.streamType != STREAM_MUSIC) {
+    playbackType_ = PlaybackType::VOIP;
+    isDirect = false;
+  }
+  auto iter = renderEngines_.find(playbackType_);
+  if (iter == renderEngines_.end()) {
+    std::shared_ptr<AudioPlaybackEngine> playbackEngine =
+        std::make_shared<NoneMixEngine>();
+    playbackEngine->Init(device, !isDirect);
+    playbackEngine->AddRenderer(stream);
+    renderEngines_.emplace(playbackType_, playbackEngine);
+  }
 }
-void AudioEngineManager::RemoveRenderer(std::shared_ptr<IRendererStream> stream)
-{
-    AudioProcessConfig config = stream->GetAudioProcessConfig();
-    PlaybackType playbackType_ = PlaybackType::DIRECT;
-    if (config.streamType != STREAM_MUSIC) {
-        playbackType_ = PlaybackType::VOIP;
-    }
-    auto iter = renderEngines_.find(playbackType_);
-    if (iter != renderEngines_.end()) {
-        renderEngines_.erase(iter);
-    }
+void AudioEngineManager::RemoveRenderer(
+    std::shared_ptr<IRendererStream> stream) {
+  AudioProcessConfig config = stream->GetAudioProcessConfig();
+  PlaybackType playbackType_ = PlaybackType::DIRECT;
+  if (config.streamType != STREAM_MUSIC) {
+    playbackType_ = PlaybackType::VOIP;
+  }
+  auto iter = renderEngines_.find(playbackType_);
+  if (iter != renderEngines_.end()) {
+    renderEngines_.erase(iter);
+  }
 }
 } // namespace AudioStandard
 } // namespace OHOS

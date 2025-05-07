@@ -19,7 +19,7 @@ namespace OHOS {
 namespace AAFwk {
 IINTERFACE_IMPL_1(Short, Object, IShort);
 
-ErrCode Short::GetValue(short &value) /* [out] */
+ErrCode Short::GetValue(short& value) /* [out] */
 {
     VALIDATE_NOT_NULL(&value);
 
@@ -27,9 +27,9 @@ ErrCode Short::GetValue(short &value) /* [out] */
     return ERR_OK;
 }
 
-bool Short::Equals(IObject &other) /* [in] */
+bool Short::Equals(IObject& other) /* [in] */
 {
-    Short *otherObj = static_cast<Short *>(IShort::Query(&other));
+    Short* otherObj = static_cast<Short*>(IShort::Query(&other));
     return otherObj != nullptr && otherObj->value_ == value_;
 }
 
@@ -44,14 +44,14 @@ sptr<IShort> Short::Box(short value) /* [in] */
     return object;
 }
 
-short Short::Unbox(IShort *object) /* [in] */
+short Short::Unbox(IShort* object) /* [in] */
 {
     short value;
     object->GetValue(value);
     return value;
 }
 
-sptr<IShort> Short::Parse(const std::string &str) /* [in] */
+sptr<IShort> Short::Parse(const std::string& str) /* [in] */
 {
     sptr<IShort> object;
     std::size_t idx;
@@ -61,5 +61,5 @@ sptr<IShort> Short::Parse(const std::string &str) /* [in] */
     }
     return object;
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

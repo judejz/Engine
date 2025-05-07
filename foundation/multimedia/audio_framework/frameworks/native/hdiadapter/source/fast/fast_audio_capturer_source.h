@@ -25,11 +25,11 @@ namespace OHOS {
 namespace AudioStandard {
 class FastAudioCapturerSource : public IMmapAudioCapturerSource {
 public:
-    static FastAudioCapturerSource *GetInstance();
-    static FastAudioCapturerSource *GetVoipInstance();
-    FastAudioCapturerSource() = default;
-    virtual ~FastAudioCapturerSource() = default;
+  static FastAudioCapturerSource *GetInstance();
+  static FastAudioCapturerSource *GetVoipInstance();
+  FastAudioCapturerSource() = default;
+  virtual ~FastAudioCapturerSource() = default;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
-#endif  // AUDIO_CAPTURER_SOURCE_H
+} // namespace AudioStandard
+} // namespace OHOS
+#endif // AUDIO_CAPTURER_SOURCE_H

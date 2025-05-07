@@ -22,11 +22,12 @@
 
 #define protected public
 #define private public
-#include "test/mock/core/common/mock_container.h"
 #include "test/mock/base/mock_task_executor.h"
+#include "test/mock/core/common/mock_container.h"
 #include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 
+#include "base/geometry/dimension.h"
 #include "core/common/ace_application_info.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/select/select_theme.h"
@@ -47,7 +48,6 @@
 #include "core/components_ng/pattern/select/select_pattern.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "base/geometry/dimension.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -134,8 +134,8 @@ void SelectPatternTestControlSizeNg::TearDown()
     MockContainer::TearDown();
 }
 
-RefPtr<FrameNode> SelectPatternTestControlSizeNg::CreateSelect(const std::vector<SelectParam>& value,
-    const TestProperty& test)
+RefPtr<FrameNode> SelectPatternTestControlSizeNg::CreateSelect(
+    const std::vector<SelectParam>& value, const TestProperty& test)
 {
     SelectModelNG selectModelInstance;
     selectModelInstance.Create(value);

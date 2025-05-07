@@ -22,34 +22,34 @@
 #include "ecmascript/js_handle.h"
 
 namespace panda::ecmascript {
-inline const JSTaggedValue *GlobalEnvConstants::BeginSlot() const
-{
-    return &constants_[static_cast<int>(ConstantIndex::CONSTANT_BEGIN)];
+inline const JSTaggedValue *GlobalEnvConstants::BeginSlot() const {
+  return &constants_[static_cast<int>(ConstantIndex::CONSTANT_BEGIN)];
 }
 
-inline const JSTaggedValue *GlobalEnvConstants::EndSlot() const
-{
-    return &constants_[static_cast<int>(ConstantIndex::CONSTANT_END)];
+inline const JSTaggedValue *GlobalEnvConstants::EndSlot() const {
+  return &constants_[static_cast<int>(ConstantIndex::CONSTANT_END)];
 }
 
-inline void GlobalEnvConstants::SetConstant(ConstantIndex index, JSTaggedValue value)
-{
-    DASSERT_PRINT(index >= ConstantIndex::CONSTANT_BEGIN && index < ConstantIndex::CONSTANT_END,
-                  "Root Index out of bound");
-    constants_[static_cast<int>(index)] = value;
+inline void GlobalEnvConstants::SetConstant(ConstantIndex index,
+                                            JSTaggedValue value) {
+  DASSERT_PRINT(index >= ConstantIndex::CONSTANT_BEGIN &&
+                    index < ConstantIndex::CONSTANT_END,
+                "Root Index out of bound");
+  constants_[static_cast<int>(index)] = value;
 }
 
-template<typename T>
-inline void GlobalEnvConstants::SetConstant(ConstantIndex index, JSHandle<T> value)
-{
-    DASSERT_PRINT(index >= ConstantIndex::CONSTANT_BEGIN && index < ConstantIndex::CONSTANT_END,
-                  "Root Index out of bound");
-    constants_[static_cast<int>(index)] = value.GetTaggedValue();
+template <typename T>
+inline void GlobalEnvConstants::SetConstant(ConstantIndex index,
+                                            JSHandle<T> value) {
+  DASSERT_PRINT(index >= ConstantIndex::CONSTANT_BEGIN &&
+                    index < ConstantIndex::CONSTANT_END,
+                "Root Index out of bound");
+  constants_[static_cast<int>(index)] = value.GetTaggedValue();
 }
 
-inline uintptr_t GlobalEnvConstants::GetGlobalConstantAddr(ConstantIndex index) const
-{
-    return ToUintPtr(this) + sizeof(JSTaggedValue) * static_cast<uint32_t>(index);
+inline uintptr_t
+GlobalEnvConstants::GetGlobalConstantAddr(ConstantIndex index) const {
+  return ToUintPtr(this) + sizeof(JSTaggedValue) * static_cast<uint32_t>(index);
 }
 
 // clang-format off
@@ -85,5 +85,5 @@ inline uintptr_t GlobalEnvConstants::GetGlobalConstantAddr(ConstantIndex index) 
 #undef DECL_GET_IMPL_STRING
 #undef DECL_GET_IMPL_COMMON
 // clang-format on
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_GLOBAL_ENV_CONSTANTS_INL_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_GLOBAL_ENV_CONSTANTS_INL_H

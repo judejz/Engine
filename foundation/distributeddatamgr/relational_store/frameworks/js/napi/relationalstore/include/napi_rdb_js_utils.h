@@ -33,7 +33,8 @@ using Asset = OHOS::NativeRdb::AssetValue;
 using RowEntity = OHOS::NativeRdb::RowEntity;
 using ValueObject = OHOS::NativeRdb::ValueObject;
 using Date = OHOS::DistributedRdb::Date;
-using JSChangeInfo = OHOS::RelationalStoreJsKit::NapiRdbStoreObserver::JSChangeInfo;
+using JSChangeInfo =
+    OHOS::RelationalStoreJsKit::NapiRdbStoreObserver::JSChangeInfo;
 using PRIKey = OHOS::DistributedRdb::RdbStoreObserver::PrimaryKey;
 using Error = RelationalStoreJsKit::Error;
 using SecurityLevel = NativeRdb::SecurityLevel;
@@ -43,83 +44,85 @@ using SqlExecInfo = DistributedRdb::SqlObserver::SqlExecutionInfo;
 using ValuesBucket = OHOS::NativeRdb::ValuesBucket;
 using HAMode = NativeRdb::HAMode;
 struct RdbConfig {
-    bool isEncrypt = false;
-    bool isSearchable = false;
-    bool isAutoClean = true;
-    bool vector = false;
-    bool allowRebuild = false;
-    bool isReadOnly = false;
-    SecurityLevel securityLevel = SecurityLevel::LAST;
-    std::string dataGroupId;
-    std::string name;
-    std::string customDir;
-    std::string path;
-    std::vector<std::string> pluginLibs = {};
-    int32_t haMode = HAMode::SINGLE;
+  bool isEncrypt = false;
+  bool isSearchable = false;
+  bool isAutoClean = true;
+  bool vector = false;
+  bool allowRebuild = false;
+  bool isReadOnly = false;
+  SecurityLevel securityLevel = SecurityLevel::LAST;
+  std::string dataGroupId;
+  std::string name;
+  std::string customDir;
+  std::string path;
+  std::vector<std::string> pluginLibs = {};
+  int32_t haMode = HAMode::SINGLE;
 };
 
 struct ContextParam {
-    std::string bundleName;
-    std::string moduleName;
-    std::string baseDir;
-    int32_t area;
-    bool isSystemApp = false;
-    bool isStageMode = true;
+  std::string bundleName;
+  std::string moduleName;
+  std::string baseDir;
+  int32_t area;
+  bool isSystemApp = false;
+  bool isStageMode = true;
 };
 
-template<>
+template <>
 int32_t Convert2Value(napi_env env, napi_value input, Asset &output);
 
-template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, DistributedRdb::Reference &output);
+template <>
+int32_t Convert2Value(napi_env env, napi_value jsValue,
+                      DistributedRdb::Reference &output);
 
-template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, DistributedRdb::DistributedConfig &output);
+template <>
+int32_t Convert2Value(napi_env env, napi_value jsValue,
+                      DistributedRdb::DistributedConfig &output);
 
-template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, ValueObject &valueObject);
+template <>
+int32_t Convert2Value(napi_env env, napi_value jsValue,
+                      ValueObject &valueObject);
 
-template<>
+template <>
 int32_t Convert2Value(napi_env env, napi_value jsValue, RdbConfig &rdbConfig);
 
-template<>
+template <>
 int32_t Convert2Value(napi_env env, napi_value jsValue, ContextParam &context);
 
-template<>
-napi_value Convert2JSValue(napi_env env, const Asset &value);
+template <> napi_value Convert2JSValue(napi_env env, const Asset &value);
 
-template<>
-napi_value Convert2JSValue(napi_env env, const RowEntity &value);
+template <> napi_value Convert2JSValue(napi_env env, const RowEntity &value);
 
-template<>
-napi_value Convert2JSValue(napi_env env, const ValueObject &value);
+template <> napi_value Convert2JSValue(napi_env env, const ValueObject &value);
 
-template<>
-napi_value Convert2JSValue(napi_env env, const DistributedRdb::Statistic &value);
-template<>
-napi_value Convert2JSValue(napi_env env, const DistributedRdb::TableDetail &value);
+template <>
+napi_value Convert2JSValue(napi_env env,
+                           const DistributedRdb::Statistic &value);
+template <>
+napi_value Convert2JSValue(napi_env env,
+                           const DistributedRdb::TableDetail &value);
 
-template<>
-napi_value Convert2JSValue(napi_env env, const DistributedRdb::ProgressDetail &value);
-template<>
-napi_value Convert2JSValue(napi_env env, const DistributedRdb::Details &details);
-template<>
-napi_value Convert2JSValue(napi_env env, const JSChangeInfo &value);
-template<>
-napi_value Convert2JSValue(napi_env env, const Date &date);
-template<>
-napi_value Convert2JSValue(napi_env env, const BigInt &value);
-template<>
+template <>
+napi_value Convert2JSValue(napi_env env,
+                           const DistributedRdb::ProgressDetail &value);
+template <>
+napi_value Convert2JSValue(napi_env env,
+                           const DistributedRdb::Details &details);
+template <> napi_value Convert2JSValue(napi_env env, const JSChangeInfo &value);
+template <> napi_value Convert2JSValue(napi_env env, const Date &date);
+template <> napi_value Convert2JSValue(napi_env env, const BigInt &value);
+template <>
 int32_t Convert2Value(napi_env env, napi_value jsValue, BigInt &value);
-template<>
-std::string ToString(const PRIKey &key);
-template<>
-napi_value Convert2JSValue(napi_env env, const SqlExecInfo &value);
+template <> std::string ToString(const PRIKey &key);
+template <> napi_value Convert2JSValue(napi_env env, const SqlExecInfo &value);
 bool IsNapiString(napi_env env, napi_value value);
 
-std::tuple<int32_t, std::shared_ptr<Error>> GetRealPath(
-    napi_env env, napi_value jsValue, RdbConfig &rdbConfig, ContextParam &param);
-RdbStoreConfig GetRdbStoreConfig(const RdbConfig &rdbConfig, const ContextParam &param);
+std::tuple<int32_t, std::shared_ptr<Error>> GetRealPath(napi_env env,
+                                                        napi_value jsValue,
+                                                        RdbConfig &rdbConfig,
+                                                        ContextParam &param);
+RdbStoreConfig GetRdbStoreConfig(const RdbConfig &rdbConfig,
+                                 const ContextParam &param);
 
 bool HasDuplicateAssets(const ValueObject &value);
 bool HasDuplicateAssets(const std::vector<ValueObject> &values);

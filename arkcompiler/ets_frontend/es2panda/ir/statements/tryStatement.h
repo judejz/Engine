@@ -22,12 +22,12 @@ namespace panda::es2panda::compiler {
 class PandaGen;
 class TryLabelSet;
 class TryContext;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -36,44 +36,36 @@ class CatchClause;
 
 class TryStatement : public Statement {
 public:
-    explicit TryStatement(BlockStatement *block, CatchClause *catchClause, BlockStatement *finalizer)
-        : Statement(AstNodeType::TRY_STATEMENT), block_(block), catchClause_(catchClause), finalizer_(finalizer)
-    {
-    }
+  explicit TryStatement(BlockStatement *block, CatchClause *catchClause,
+                        BlockStatement *finalizer)
+      : Statement(AstNodeType::TRY_STATEMENT), block_(block),
+        catchClause_(catchClause), finalizer_(finalizer) {}
 
-    const BlockStatement *FinallyBlock() const
-    {
-        return finalizer_;
-    }
+  const BlockStatement *FinallyBlock() const { return finalizer_; }
 
-    BlockStatement *Block() const
-    {
-        return block_;
-    }
+  BlockStatement *Block() const { return block_; }
 
-    CatchClause *GetCatchClause() const
-    {
-        return catchClause_;
-    }
+  CatchClause *GetCatchClause() const { return catchClause_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    void CompileTryCatch(compiler::PandaGen *pg) const;
-    void CompileTryFinally(compiler::PandaGen *pg) const;
-    void CompileTryCatchFinally(compiler::PandaGen *pg) const;
-    void CompileFinally(compiler::PandaGen *pg, compiler::TryContext *tryCtx,
-                        const compiler::TryLabelSet &labelSet) const;
+  void CompileTryCatch(compiler::PandaGen *pg) const;
+  void CompileTryFinally(compiler::PandaGen *pg) const;
+  void CompileTryCatchFinally(compiler::PandaGen *pg) const;
+  void CompileFinally(compiler::PandaGen *pg, compiler::TryContext *tryCtx,
+                      const compiler::TryLabelSet &labelSet) const;
 
-    BlockStatement *block_;
-    CatchClause *catchClause_;
-    BlockStatement *finalizer_;
+  BlockStatement *block_;
+  CatchClause *catchClause_;
+  BlockStatement *finalizer_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

@@ -24,117 +24,113 @@
 namespace panda::ecmascript::tooling {
 class RuntimeListener {
 public:
-    RuntimeListener() = default;
-    virtual ~RuntimeListener() = default;
-    DEFAULT_COPY_SEMANTIC(RuntimeListener);
-    DEFAULT_MOVE_SEMANTIC(RuntimeListener);
+  RuntimeListener() = default;
+  virtual ~RuntimeListener() = default;
+  DEFAULT_COPY_SEMANTIC(RuntimeListener);
+  DEFAULT_MOVE_SEMANTIC(RuntimeListener);
 
-    virtual void LoadModule(std::string_view name, std::string_view) = 0;
+  virtual void LoadModule(std::string_view name, std::string_view) = 0;
 
-    virtual void BytecodePcChanged(JSThread *thread, JSHandle<Method> method,
-                                   uint32_t bcOffset) = 0;
-    
-    virtual bool HandleDebuggerStmt(JSHandle<Method> method, uint32_t bcOffset) = 0;
-    virtual void VmStart() = 0;
-    virtual void VmDeath() = 0;
-    virtual void NativeCalling(const void *nativeAddress) = 0;
-    virtual void NativeReturn(const void *nativeAddress) = 0;
-    virtual void MethodEntry(JSHandle<Method> method, JSHandle<JSTaggedValue> envHandle) = 0;
-    virtual void MethodExit(JSHandle<Method> method) = 0;
+  virtual void BytecodePcChanged(JSThread *thread, JSHandle<Method> method,
+                                 uint32_t bcOffset) = 0;
+
+  virtual bool HandleDebuggerStmt(JSHandle<Method> method,
+                                  uint32_t bcOffset) = 0;
+  virtual void VmStart() = 0;
+  virtual void VmDeath() = 0;
+  virtual void NativeCalling(const void *nativeAddress) = 0;
+  virtual void NativeReturn(const void *nativeAddress) = 0;
+  virtual void MethodEntry(JSHandle<Method> method,
+                           JSHandle<JSTaggedValue> envHandle) = 0;
+  virtual void MethodExit(JSHandle<Method> method) = 0;
 };
 
 class NotificationManager {
 public:
-    NotificationManager() = default;
-    ~NotificationManager() = default;
-    NO_COPY_SEMANTIC(NotificationManager);
-    NO_MOVE_SEMANTIC(NotificationManager);
+  NotificationManager() = default;
+  ~NotificationManager() = default;
+  NO_COPY_SEMANTIC(NotificationManager);
+  NO_MOVE_SEMANTIC(NotificationManager);
 
-    void AddListener(RuntimeListener *listener)
-    {
-        if (listener != nullptr) {
-            listeners_.emplace_back(listener);
-        }
+  void AddListener(RuntimeListener *listener) {
+    if (listener != nullptr) {
+      listeners_.emplace_back(listener);
     }
-    void RemoveListener(RuntimeListener *listener)
-    {
-        for (auto it = listeners_.begin(); it != listeners_.end(); ++it) {
-            if (*it == listener) {
-                listeners_.erase(it);
-                return;
-            }
-        }
+  }
+  void RemoveListener(RuntimeListener *listener) {
+    for (auto it = listeners_.begin(); it != listeners_.end(); ++it) {
+      if (*it == listener) {
+        listeners_.erase(it);
+        return;
+      }
     }
+  }
 
-    void LoadModuleEvent(std::string_view name, std::string_view entryPoint) const
-    {
-        for (auto it: listeners_) {
-            it->LoadModule(name, entryPoint);
-        }
+  void LoadModuleEvent(std::string_view name,
+                       std::string_view entryPoint) const {
+    for (auto it : listeners_) {
+      it->LoadModule(name, entryPoint);
     }
+  }
 
-    void BytecodePcChangedEvent(JSThread *thread, Method *method, uint32_t bcOffset) const
-    {
-        [[maybe_unused]] EcmaHandleScope handleScope(thread);
-        JSHandle<Method> methodHandle(thread, method);
-        for (auto it: listeners_) {
-            it->BytecodePcChanged(thread, methodHandle, bcOffset);
-        }
+  void BytecodePcChangedEvent(JSThread *thread, Method *method,
+                              uint32_t bcOffset) const {
+    [[maybe_unused]] EcmaHandleScope handleScope(thread);
+    JSHandle<Method> methodHandle(thread, method);
+    for (auto it : listeners_) {
+      it->BytecodePcChanged(thread, methodHandle, bcOffset);
     }
+  }
 
-    void DebuggerStmtEvent(JSThread *thread, Method *method, uint32_t bcOffset) const
-    {
-        JSHandle<Method> methodHandle(thread, method);
-        for (auto it: listeners_) {
-            it->HandleDebuggerStmt(methodHandle, bcOffset);
-        }
+  void DebuggerStmtEvent(JSThread *thread, Method *method,
+                         uint32_t bcOffset) const {
+    JSHandle<Method> methodHandle(thread, method);
+    for (auto it : listeners_) {
+      it->HandleDebuggerStmt(methodHandle, bcOffset);
     }
+  }
 
-    void NativeCallingEvent(const void *nativeAddress) const
-    {
-        for (auto it: listeners_) {
-            it->NativeCalling(nativeAddress);
-        }
+  void NativeCallingEvent(const void *nativeAddress) const {
+    for (auto it : listeners_) {
+      it->NativeCalling(nativeAddress);
     }
+  }
 
-    void NativeReturnEvent(const void *nativeAddress) const
-    {
-        for (auto it: listeners_) {
-            it->NativeReturn(nativeAddress);
-        }
+  void NativeReturnEvent(const void *nativeAddress) const {
+    for (auto it : listeners_) {
+      it->NativeReturn(nativeAddress);
     }
+  }
 
-    void VmStartEvent() const
-    {
-        for (auto it: listeners_) {
-            it->VmStart();
-        }
+  void VmStartEvent() const {
+    for (auto it : listeners_) {
+      it->VmStart();
     }
-    void VmDeathEvent() const
-    {
-        for (auto it: listeners_) {
-            it->VmDeath();
-        }
+  }
+  void VmDeathEvent() const {
+    for (auto it : listeners_) {
+      it->VmDeath();
     }
+  }
 
-    void MethodEntryEvent(JSThread *thread, Method *method, JSTaggedValue env) const
-    {
-        JSHandle<Method> methodHandle(thread, method);
-        JSHandle<JSTaggedValue> envHandle(thread, env);
-        for (auto it: listeners_) {
-            it->MethodEntry(methodHandle, envHandle);
-        }
+  void MethodEntryEvent(JSThread *thread, Method *method,
+                        JSTaggedValue env) const {
+    JSHandle<Method> methodHandle(thread, method);
+    JSHandle<JSTaggedValue> envHandle(thread, env);
+    for (auto it : listeners_) {
+      it->MethodEntry(methodHandle, envHandle);
     }
-    void MethodExitEvent(JSThread *thread, Method *method) const
-    {
-        JSHandle<Method> methodHandle(thread, method);
-        for (auto it: listeners_) {
-            it->MethodExit(methodHandle);
-        }
+  }
+  void MethodExitEvent(JSThread *thread, Method *method) const {
+    JSHandle<Method> methodHandle(thread, method);
+    for (auto it : listeners_) {
+      it->MethodExit(methodHandle);
     }
+  }
+
 private:
-    std::vector<RuntimeListener*> listeners_;
+  std::vector<RuntimeListener *> listeners_;
 };
-}  // panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling
 
-#endif  // ECMASCRIPT_DEBUGGER_NOTIFICATION_MANAGER_H
+#endif // ECMASCRIPT_DEBUGGER_NOTIFICATION_MANAGER_H

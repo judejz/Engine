@@ -16,8 +16,7 @@
 #ifndef MAPLEBE_INCLUDE_CG_CG_PHASE_H
 #define MAPLEBE_INCLUDE_CG_CG_PHASE_H
 
-namespace maple {
-}
+namespace maple {}
 namespace maplebe {
 using namespace maple;
 class CGFunc;

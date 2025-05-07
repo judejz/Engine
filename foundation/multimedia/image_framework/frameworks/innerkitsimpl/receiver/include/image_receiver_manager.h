@@ -16,31 +16,31 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_RECEIVER_INCLUDE_IMAGE_RECEIVER_MANAGER_H
 #define FRAMEWORKS_INNERKITSIMPL_RECEIVER_INCLUDE_IMAGE_RECEIVER_MANAGER_H
 
-#include <surface.h>
-#include <cstdint>
-#include <string>
-#include <securec.h>
 #include "display_type.h"
-#include "image_receiver.h"
 #include "image_holder_manager.h"
+#include "image_receiver.h"
+#include <cstdint>
+#include <securec.h>
+#include <string>
+#include <surface.h>
 
 namespace OHOS {
 namespace Media {
 using namespace std;
 class ImageReceiverManager {
 public:
-    ~ImageReceiverManager() {}
-    ImageReceiverManager(const ImageReceiverManager&) = delete;
-    ImageReceiverManager& operator=(const ImageReceiverManager&) = delete;
-    static ImageReceiverManager& getInstance();
-    string SaveImageReceiver(shared_ptr<ImageReceiver> imageReceiver);
-    sptr<Surface> getSurfaceByKeyId(string keyId);
-    shared_ptr<ImageReceiver> getImageReceiverByKeyId(string keyId);
-    static void ReleaseReceiverById(string id);
-private:
+  ~ImageReceiverManager() {}
+  ImageReceiverManager(const ImageReceiverManager &) = delete;
+  ImageReceiverManager &operator=(const ImageReceiverManager &) = delete;
+  static ImageReceiverManager &getInstance();
+  string SaveImageReceiver(shared_ptr<ImageReceiver> imageReceiver);
+  sptr<Surface> getSurfaceByKeyId(string keyId);
+  shared_ptr<ImageReceiver> getImageReceiverByKeyId(string keyId);
+  static void ReleaseReceiverById(string id);
 
-    ImageReceiverManager() {}
-    ImageHolderManager<ImageReceiver> receiverManager_;
+private:
+  ImageReceiverManager() {}
+  ImageHolderManager<ImageReceiver> receiverManager_;
 };
 } // namespace Media
 } // namespace OHOS

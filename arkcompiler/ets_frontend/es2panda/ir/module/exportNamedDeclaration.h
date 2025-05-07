@@ -21,12 +21,12 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -35,71 +35,49 @@ class ExportSpecifier;
 
 class ExportNamedDeclaration : public Statement {
 public:
-    explicit ExportNamedDeclaration(StringLiteral *source, ArenaVector<ExportSpecifier *> &&specifiers,
-                                    AssertClause *assertClause, bool isType)
-        : Statement(AstNodeType::EXPORT_NAMED_DECLARATION),
-          source_(source),
-          decl_(nullptr),
-          specifiers_(std::move(specifiers)),
-          assertClause_(assertClause),
-          isType_(isType)
-    {
-    }
+  explicit ExportNamedDeclaration(StringLiteral *source,
+                                  ArenaVector<ExportSpecifier *> &&specifiers,
+                                  AssertClause *assertClause, bool isType)
+      : Statement(AstNodeType::EXPORT_NAMED_DECLARATION), source_(source),
+        decl_(nullptr), specifiers_(std::move(specifiers)),
+        assertClause_(assertClause), isType_(isType) {}
 
-    explicit ExportNamedDeclaration(Statement *decl, ArenaVector<ExportSpecifier *> &&specifiers)
-        : Statement(AstNodeType::EXPORT_NAMED_DECLARATION),
-          source_(nullptr),
-          decl_(decl),
-          specifiers_(std::move(specifiers)),
-          assertClause_(nullptr),
-          isType_(false)
-    {
-    }
+  explicit ExportNamedDeclaration(Statement *decl,
+                                  ArenaVector<ExportSpecifier *> &&specifiers)
+      : Statement(AstNodeType::EXPORT_NAMED_DECLARATION), source_(nullptr),
+        decl_(decl), specifiers_(std::move(specifiers)), assertClause_(nullptr),
+        isType_(false) {}
 
-    const Statement *Decl() const
-    {
-        return decl_;
-    }
+  const Statement *Decl() const { return decl_; }
 
-    Statement *Decl()
-    {
-        return decl_;
-    }
+  Statement *Decl() { return decl_; }
 
-    void SetDecl(Statement *decl)
-    {
-        decl_ = decl;
-    }
+  void SetDecl(Statement *decl) { decl_ = decl; }
 
-    const StringLiteral *Source() const
-    {
-        return source_;
-    }
+  const StringLiteral *Source() const { return source_; }
 
-    const ArenaVector<ExportSpecifier *> &Specifiers() const
-    {
-        return specifiers_;
-    }
+  const ArenaVector<ExportSpecifier *> &Specifiers() const {
+    return specifiers_;
+  }
 
-    bool IsType() const
-    {
-        return isType_;
-    }
+  bool IsType() const { return isType_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    StringLiteral *source_;
-    Statement *decl_;
-    ArenaVector<ExportSpecifier *> specifiers_;
-    AssertClause *assertClause_;
-    bool isType_;
+  StringLiteral *source_;
+  Statement *decl_;
+  ArenaVector<ExportSpecifier *> specifiers_;
+  AssertClause *assertClause_;
+  bool isType_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

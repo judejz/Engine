@@ -16,34 +16,35 @@
 #ifndef AUDIO_CAPTURE_MODULE_UNIT_TEST_H
 #define AUDIO_CAPTURE_MODULE_UNIT_TEST_H
 
-#include "gtest/gtest.h"
 #include "audio_capture_module.h"
+#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace Media {
 class AudioCaptureModuleUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 
 protected:
-    std::shared_ptr<AudioCaptureModule::AudioCaptureModule> audioCaptureModule_{nullptr};
-    std::shared_ptr<Meta> audioCaptureParameter_{nullptr};
-    int32_t appTokenId_{0};
-    int32_t appUid_{100};
-    int32_t appPid_{0};
-    int64_t appFullTokenId_{0};
-    int32_t sampleRate_{48000};
-    int32_t channel_{1};
-    int64_t bitRate_{48000};
-    uint64_t instanceId_{0};
-    std::string bundleName_{"AudioCaptureModule"};
+  std::shared_ptr<AudioCaptureModule::AudioCaptureModule> audioCaptureModule_{
+      nullptr};
+  std::shared_ptr<Meta> audioCaptureParameter_{nullptr};
+  int32_t appTokenId_{0};
+  int32_t appUid_{100};
+  int32_t appPid_{0};
+  int64_t appFullTokenId_{0};
+  int32_t sampleRate_{48000};
+  int32_t channel_{1};
+  int64_t bitRate_{48000};
+  uint64_t instanceId_{0};
+  std::string bundleName_{"AudioCaptureModule"};
 };
 } // namespace Media
 } // namespace OHOS

@@ -20,7 +20,6 @@
 
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
-
 #include "frameworks/core/components_ng/pattern/rich_editor/rich_editor_model_ng.h"
 #include "frameworks/core/components_ng/pattern/rich_editor/rich_editor_pattern.h"
 #include "frameworks/core/components_ng/pattern/rich_editor_drag/rich_editor_drag_pattern.h"
@@ -28,7 +27,7 @@
 namespace OHOS::Ace::NG {
 class RichEditorDragTestNG : public TestNG {
 public:
-    using Callback = std::function<void (RichEditorModelNG& model)>;
+    using Callback = std::function<void(RichEditorModelNG& model)>;
     static void SetUpTestSuite();
     static void TearDownTestSuite();
     void SetUp() override;

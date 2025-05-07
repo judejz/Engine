@@ -97,7 +97,7 @@ void RenderTabBar::FlushIndex(const RefPtr<TabController>& controller)
         // In partial update we have zero tabs yet here, so just keep the index
         index_ = (index < tabsSize_ || tabsSize_ == 0) ? index : tabsSize_ - 1;
     }
-	
+
     ApplyRestoreInfo(controller);
 
     controller->SetIndexWithoutChangeContent(index_);
@@ -277,7 +277,7 @@ void RenderTabBar::SetScrollIndicator(double percent, int32_t newIndex, bool nee
         LOGW("boundary index = %{public}d", newIndex);
         return;
     }
-    
+
     if (isVertical_) {
         return;
     }
@@ -292,7 +292,7 @@ void RenderTabBar::SetScrollIndicator(double percent, int32_t newIndex, bool nee
     double curItemsWidth = tabsWidth_[index_];
     indicatorPlusX_ = curItemsWidth * percent;
     if (needChange) {
-        if (percent<0) {
+        if (percent < 0) {
             indicatorPlusX_ = curItemsWidth * (1.0 - std::abs(percent));
         } else {
             indicatorPlusX_ = curItemsWidth * (1.0 - std::abs(percent)) * -1.0;
@@ -308,7 +308,7 @@ void RenderTabBar::SetIndex(int32_t index, bool force)
     indicatorPlusWidth_ = 0.0;
 
     if (Container::IsCurrentUsePartialUpdate()) {
-        tabsSize_ = static_cast<int32_t>(indicator_? GetChildren().size() - 1 : GetChildren().size());
+        tabsSize_ = static_cast<int32_t>(indicator_ ? GetChildren().size() - 1 : GetChildren().size());
     }
 
     if (index < 0 || index >= tabsSize_) {
@@ -586,20 +586,18 @@ LayoutParam RenderTabBar::MakeIndicatorLayoutParam(const RefPtr<RenderNode>& ite
             std::max(0.0, std::max(0.0, maxLayoutParam.Width()) - NormalizeToPx(FOCUS_ANIMATION_WIDTH) * DOUBLE_FACTOR),
             std::max(0.0, maxLayoutParam.Height()) - NormalizeToPx(FOCUS_ANIMATION_WIDTH) * DOUBLE_FACTOR));
     } else {
-        innerLayout.SetMaxSize(
-            Size(std::max(
-                0.0, tabsWidth_[index_] - indicatorPlusWidth_ - NormalizeToPx(FOCUS_ANIMATION_WIDTH) * DOUBLE_FACTOR),
-                std::max(0.0, maxLayoutParam.Height()) - NormalizeToPx(FOCUS_ANIMATION_WIDTH) * DOUBLE_FACTOR));
+        innerLayout.SetMaxSize(Size(std::max(0.0, tabsWidth_[index_] - indicatorPlusWidth_ -
+                                                      NormalizeToPx(FOCUS_ANIMATION_WIDTH) * DOUBLE_FACTOR),
+            std::max(0.0, maxLayoutParam.Height()) - NormalizeToPx(FOCUS_ANIMATION_WIDTH) * DOUBLE_FACTOR));
     }
 
     if (indicatorSize_ == TabBarIndicatorType::LABEL) {
         auto childSize = GetTabItemChildLayoutSize(item);
         childSize += indicatorPadding_.GetLayoutSizeInPx(context->GetDipScale());
 
-        innerLayout.SetMaxSize(
-            Size(std::min(
-                innerLayout.GetMaxSize().Width() - indicatorPlusWidth_, childSize.Width() - indicatorPlusWidth_),
-                std::min(innerLayout.GetMaxSize().Height(), childSize.Height())));
+        innerLayout.SetMaxSize(Size(
+            std::min(innerLayout.GetMaxSize().Width() - indicatorPlusWidth_, childSize.Width() - indicatorPlusWidth_),
+            std::min(innerLayout.GetMaxSize().Height(), childSize.Height())));
     }
     return innerLayout;
 }
@@ -621,8 +619,8 @@ Offset RenderTabBar::MakeIndicatorOffset(const RefPtr<RenderNode>& item) const
     }
     if (indicatorStyle_ == TabBarIndicatorStyle::DEFAULT &&
         (!onFocused_ || SystemProperties::GetDeviceType() == DeviceType::PHONE ||
-        SystemProperties::GetDeviceType() == DeviceType::TABLET ||
-        SystemProperties::GetDeviceType() == DeviceType::TWO_IN_ONE)) {
+            SystemProperties::GetDeviceType() == DeviceType::TABLET ||
+            SystemProperties::GetDeviceType() == DeviceType::TWO_IN_ONE)) {
         Size childSize = GetTabItemChildLayoutSize(item);
         offset +=
             Offset(0.0, childSize.Height() / DOUBLE_FACTOR) + indicatorPadding_.GetOffsetInPx(context->GetDipScale());
@@ -689,7 +687,7 @@ void RenderTabBar::OnPaintFinish()
     if (deviceType == DeviceType::TV) {
         if (indicator_) {
             context->ShowFocusAnimation(RRect::MakeRRect(Rect(Offset(0, 0), indicator_->GetLayoutSize()),
-                Radius(NormalizeToPx(focusRadiusDimension_))),
+                                            Radius(NormalizeToPx(focusRadiusDimension_))),
                 focusAnimationColor_, indicator_->GetGlobalOffset());
         }
     } else {

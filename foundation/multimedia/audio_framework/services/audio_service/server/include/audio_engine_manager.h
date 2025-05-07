@@ -14,27 +14,25 @@
  */
 #ifndef AUDIO_ENGINE_MANAGER_H
 #define AUDIO_ENGINE_MANAGER_H
-#include <unordered_map>
 #include "audio_playback_engine.h"
+#include <unordered_map>
 
 namespace OHOS {
 namespace AudioStandard {
-enum class PlaybackType : int32_t {
-    DIRECT,
-    VOIP
-};
+enum class PlaybackType : int32_t { DIRECT, VOIP };
 class AudioEngineManager {
 public:
-    static AudioEngineManager GetInstance();
-    ~AudioEngineManager() = default;
-    void AddRenderer(std::shared_ptr<IRendererStream> stream, DeviceInfo device);
-    void RemoveRenderer(std::shared_ptr<IRendererStream> stream);
+  static AudioEngineManager GetInstance();
+  ~AudioEngineManager() = default;
+  void AddRenderer(std::shared_ptr<IRendererStream> stream, DeviceInfo device);
+  void RemoveRenderer(std::shared_ptr<IRendererStream> stream);
 
 private:
-    AudioEngineManager() = default;
+  AudioEngineManager() = default;
 
 private:
-    std::unordered_map<PlaybackType, std::shared_ptr<AudioPlaybackEngine>> renderEngines_;
+  std::unordered_map<PlaybackType, std::shared_ptr<AudioPlaybackEngine>>
+      renderEngines_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

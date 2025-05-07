@@ -20,31 +20,26 @@
 
 namespace OHOS {
 namespace Media {
-void SleepInJob(unsigned ms)
-{
-    constexpr int factor = 1000; // to us
-    ffrt_usleep(ms * factor);
+void SleepInJob(unsigned ms) {
+  constexpr int factor = 1000; // to us
+  ffrt_usleep(ms * factor);
 }
 
-void WaitForFinish(JobHandle handle)
-{
-    if (handle) {
-        ffrt::wait({handle});
-        handle = nullptr;
-    }
-}
-
-void SubmitJobOnce(std::function<void()> job)
-{
-    JobHandle handle = ffrt::submit_h(job);
+void WaitForFinish(JobHandle handle) {
+  if (handle) {
     ffrt::wait({handle});
+    handle = nullptr;
+  }
 }
 
+void SubmitJobOnce(std::function<void()> job) {
+  JobHandle handle = ffrt::submit_h(job);
+  ffrt::wait({handle});
+}
 
-JobHandle SubmitJobOnceAsync(std::function<void()> job)
-{
-    JobHandle handle = ffrt::submit_h(job);
-    return handle;
+JobHandle SubmitJobOnceAsync(std::function<void()> job) {
+  JobHandle handle = ffrt::submit_h(job);
+  return handle;
 }
 } // namespace Media
 } // namespace OHOS

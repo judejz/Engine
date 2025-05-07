@@ -17,11 +17,13 @@
 #define OHOS_IPC_IREMOTE_STUB_H
 
 #include <string>
-#include "iremote_broker.h"
+
 #include "ipc_object_stub.h"
+#include "iremote_broker.h"
 
 namespace OHOS {
-template <typename INTERFACE> class IRemoteStub : public IPCObjectStub, public INTERFACE {
+template<typename INTERFACE>
+class IRemoteStub : public IPCObjectStub, public INTERFACE {
 public:
     IRemoteStub();
     virtual ~IRemoteStub() = default;
@@ -29,14 +31,18 @@ public:
     sptr<IRemoteBroker> AsInterface() override;
 };
 
-template <typename INTERFACE> IRemoteStub<INTERFACE>::IRemoteStub() : IPCObjectStub(INTERFACE::GetDescriptor()) {}
+template<typename INTERFACE>
+IRemoteStub<INTERFACE>::IRemoteStub() : IPCObjectStub(INTERFACE::GetDescriptor())
+{}
 
-template <typename INTERFACE> sptr<IRemoteBroker> IRemoteStub<INTERFACE>::AsInterface()
+template<typename INTERFACE>
+sptr<IRemoteBroker> IRemoteStub<INTERFACE>::AsInterface()
 {
     return this;
 }
 
-template <typename INTERFACE> sptr<IRemoteObject> IRemoteStub<INTERFACE>::AsObject()
+template<typename INTERFACE>
+sptr<IRemoteObject> IRemoteStub<INTERFACE>::AsObject()
 {
     return this;
 }

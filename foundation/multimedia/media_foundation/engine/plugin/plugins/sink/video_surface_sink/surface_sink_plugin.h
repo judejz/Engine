@@ -18,19 +18,19 @@
 
 #if !defined(OHOS_LITE) && defined(VIDEO_SUPPORT)
 
-#include <atomic>
-#include <memory>
 #include "common/graphic_common.h"
 #include "display_type.h"
 #include "foundation/osal/thread/condition_variable.h"
 #include "foundation/osal/thread/mutex.h"
+#include "plugin/common/plugin_video_tags.h"
 #include "plugin/common/surface_allocator.h"
 #include "plugin/common/surface_memory.h"
-#include "plugin/common/plugin_video_tags.h"
 #include "plugin/interface/video_sink_plugin.h"
 #include "refbase.h"
 #include "surface/surface.h"
 #include "sync_fence.h"
+#include <atomic>
+#include <memory>
 
 #ifdef DUMP_RAW_DATA
 #include <cstdio>
@@ -40,71 +40,74 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace VidSurfaceSinkPlugin {
-class SurfaceSinkPlugin : public VideoSinkPlugin, public std::enable_shared_from_this<SurfaceSinkPlugin> {
+class SurfaceSinkPlugin
+    : public VideoSinkPlugin,
+      public std::enable_shared_from_this<SurfaceSinkPlugin> {
 public:
-    explicit SurfaceSinkPlugin(std::string name);
-    ~SurfaceSinkPlugin() override = default;
+  explicit SurfaceSinkPlugin(std::string name);
+  ~SurfaceSinkPlugin() override = default;
 
-    Status Init() override;
+  Status Init() override;
 
-    Status Deinit() override;
+  Status Deinit() override;
 
-    Status Prepare() override;
+  Status Prepare() override;
 
-    Status Reset() override;
+  Status Reset() override;
 
-    Status Start() override;
+  Status Start() override;
 
-    Status Stop() override;
+  Status Stop() override;
 
-    Status GetParameter(Tag tag, ValueType &value) override;
+  Status GetParameter(Tag tag, ValueType &value) override;
 
-    Status SetParameter(Tag tag, const ValueType &value) override;
+  Status SetParameter(Tag tag, const ValueType &value) override;
 
-    std::shared_ptr<Allocator> GetAllocator() override;
+  std::shared_ptr<Allocator> GetAllocator() override;
 
-    Status SetCallback(Callback* cb) override;
+  Status SetCallback(Callback *cb) override;
 
-    Status Pause() override;
+  Status Pause() override;
 
-    Status Resume() override;
+  Status Resume() override;
 
-    Status Write(const std::shared_ptr<Buffer> &input) override;
+  Status Write(const std::shared_ptr<Buffer> &input) override;
 
-    Status Flush() override;
+  Status Flush() override;
 
-    Status GetLatency(uint64_t &nanoSec) override;
+  Status GetLatency(uint64_t &nanoSec) override;
 
 private:
-    void SetSurfaceTimeFromSysPara();
-    void SetDumpFrameFromSysPara();
-    void SetDumpFrameInternalFromSysPara();
-    void SetKpiLogFromSysPara();
-    void SetVideoWidth(const ValueType& value);
-    void SetVideoHeight(const ValueType& value);
-    void SetVideoPixelFormat(const ValueType& value);
-    void SetMaxSurfaceNum(const ValueType& value);
-    void SetVideoScaleType(const ValueType& value);
-    Status UpdateSurfaceMemory(std::shared_ptr<SurfaceMemory>& surfaceMemory, int64_t pts);
+  void SetSurfaceTimeFromSysPara();
+  void SetDumpFrameFromSysPara();
+  void SetDumpFrameInternalFromSysPara();
+  void SetKpiLogFromSysPara();
+  void SetVideoWidth(const ValueType &value);
+  void SetVideoHeight(const ValueType &value);
+  void SetVideoPixelFormat(const ValueType &value);
+  void SetMaxSurfaceNum(const ValueType &value);
+  void SetVideoScaleType(const ValueType &value);
+  Status UpdateSurfaceMemory(std::shared_ptr<SurfaceMemory> &surfaceMemory,
+                             int64_t pts);
 
-    OSAL::Mutex mutex_ {};
-    OSAL::ConditionVariable surfaceCond_;
-    uint32_t width_;
-    uint32_t height_;
-    VideoPixelFormat decodeOutputPixelFmt_;
-    sptr<Surface> surface_ {nullptr};
-    std::shared_ptr<SurfaceAllocator> mAllocator_ {nullptr};
-    uint32_t maxSurfaceNum_;
-    bool needConvFormat {false};
-    VideoScaleType scalingType_ {VideoScaleType::VIDEO_SCALE_TYPE_FIT};
+  OSAL::Mutex mutex_{};
+  OSAL::ConditionVariable surfaceCond_;
+  uint32_t width_;
+  uint32_t height_;
+  VideoPixelFormat decodeOutputPixelFmt_;
+  sptr<Surface> surface_{nullptr};
+  std::shared_ptr<SurfaceAllocator> mAllocator_{nullptr};
+  uint32_t maxSurfaceNum_;
+  bool needConvFormat{false};
+  VideoScaleType scalingType_{VideoScaleType::VIDEO_SCALE_TYPE_FIT};
 
 #ifdef DUMP_RAW_DATA
-    std::FILE* dumpFd_;
+  std::FILE *dumpFd_;
 #endif
 };
-} // SurfaceSinkPlugin
-} // Plugin
-} // Media
-} // OHOS
+} // namespace VidSurfaceSinkPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif
 #endif // MEDIA_PIPELINE_SDL_VIDEO_SINK_PLUGIN_H

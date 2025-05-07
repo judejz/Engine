@@ -19,7 +19,7 @@
 #include "core/components/navigation_bar/navigation_bar_component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework  {
+namespace OHOS::Ace::Framework {
 
 class DomNavigationBar final : public DOMNode {
     DECLARE_ACE_TYPE(DomNavigationBar, DOMNode);

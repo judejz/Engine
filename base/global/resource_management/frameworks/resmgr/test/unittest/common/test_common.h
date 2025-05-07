@@ -19,11 +19,11 @@
 #include "hap_resource.h"
 #include "hilog_wrapper.h"
 
+#include <map>
+#include <string>
 #include <unicode/localebuilder.h>
 #include <unicode/locid.h>
 #include <unicode/utypes.h>
-#include <map>
-#include <string>
 #include <vector>
 
 namespace OHOS {
@@ -33,7 +33,8 @@ namespace Resource {
 static const char *g_resFilePath = "all/assets/entry/resources.index";
 static const char *g_hapPath = "all.hap";
 static const char *g_nonExistName = "non_existent_name";
-static const char *g_overlayResFilePath = "overlay/assets/entry/resources.index";
+static const char *g_overlayResFilePath =
+    "overlay/assets/entry/resources.index";
 static const float BASE_DPI = 160.0f;
 static const int NON_EXIST_ID = 1111;
 std::string FormatFullPath(const char *fileRelativePath);
@@ -44,7 +45,8 @@ void PrintMapString(const std::map<std::string, std::string> &value);
 
 void PrintVectorString(const std::vector<std::string> &value);
 
-ResConfig *CreateResConfig(const char *language, const char *script, const char *region);
+ResConfig *CreateResConfig(const char *language, const char *script,
+                           const char *region);
 
 Locale GetLocale(const char *language, const char *script, const char *region);
 

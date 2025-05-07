@@ -38,135 +38,138 @@ static constexpr const char *PARSE_ERROR_MSG = "Parameter error";
 
 class BaseContext {
 public:
-    BaseContext() = delete;
+  BaseContext() = delete;
 
-    BaseContext(napi_env env, EventManager *manager);
+  BaseContext(napi_env env, EventManager *manager);
 
-    BaseContext(napi_env env, const std::shared_ptr<EventManager> &sharedManager);
+  BaseContext(napi_env env, const std::shared_ptr<EventManager> &sharedManager);
 
-    virtual ~BaseContext();
+  virtual ~BaseContext();
 
-    void SetParseOK(bool parseOK);
+  void SetParseOK(bool parseOK);
 
-    void SetExecOK(bool requestOK);
+  void SetExecOK(bool requestOK);
 
-    void SetErrorCode(int32_t errorCode);
+  void SetErrorCode(int32_t errorCode);
 
-    void SetError(int32_t errorCode, const std::string &errorMessage);
+  void SetError(int32_t errorCode, const std::string &errorMessage);
 
-    napi_status SetCallback(napi_value callback);
+  napi_status SetCallback(napi_value callback);
 
-    void DeleteCallback();
+  void DeleteCallback();
 
-    void CreateAsyncWork(const std::string &name, AsyncWorkExecutor executor, AsyncWorkCallback callback);
+  void CreateAsyncWork(const std::string &name, AsyncWorkExecutor executor,
+                       AsyncWorkCallback callback);
 
-    void DeleteAsyncWork();
+  void DeleteAsyncWork();
 
-    napi_value CreatePromise();
+  napi_value CreatePromise();
 
-    void DeletePromise();
+  void DeletePromise();
 
-    [[nodiscard]] bool IsParseOK() const;
+  [[nodiscard]] bool IsParseOK() const;
 
-    [[nodiscard]] bool IsExecOK() const;
+  [[nodiscard]] bool IsExecOK() const;
 
-    [[nodiscard]] napi_env GetEnv() const;
+  [[nodiscard]] napi_env GetEnv() const;
 
-    [[nodiscard]] virtual int32_t GetErrorCode() const;
+  [[nodiscard]] virtual int32_t GetErrorCode() const;
 
-    [[nodiscard]] virtual std::string GetErrorMessage() const;
+  [[nodiscard]] virtual std::string GetErrorMessage() const;
 
-    [[nodiscard]] napi_value GetCallback() const;
+  [[nodiscard]] napi_value GetCallback() const;
 
-    [[nodiscard]] napi_deferred GetDeferred() const;
+  [[nodiscard]] napi_deferred GetDeferred() const;
 
-    [[nodiscard]] const std::string &GetAsyncWorkName() const;
+  [[nodiscard]] const std::string &GetAsyncWorkName() const;
 
-    void Emit(const std::string &type, const std::pair<napi_value, napi_value> &argv);
+  void Emit(const std::string &type,
+            const std::pair<napi_value, napi_value> &argv);
 
-    void EmitSharedManager(const std::string &type, const std::pair<napi_value, napi_value> &argv);
+  void EmitSharedManager(const std::string &type,
+                         const std::pair<napi_value, napi_value> &argv);
 
-    void SetNeedPromise(bool needPromise);
+  void SetNeedPromise(bool needPromise);
 
-    [[nodiscard]] bool IsNeedPromise() const;
+  [[nodiscard]] bool IsNeedPromise() const;
 
-    void SetNeedThrowException(bool needThrowException);
+  void SetNeedThrowException(bool needThrowException);
 
-    [[nodiscard]] bool IsNeedThrowException() const;
+  [[nodiscard]] bool IsNeedThrowException() const;
 
-    void SetPermissionDenied(bool needThrowException);
+  void SetPermissionDenied(bool needThrowException);
 
-    [[nodiscard]] bool IsPermissionDenied() const;
+  [[nodiscard]] bool IsPermissionDenied() const;
 
-    void SetNoAllowedHost(bool needThrowException);
+  void SetNoAllowedHost(bool needThrowException);
 
-    [[nodiscard]] bool IsNoAllowedHost() const;
+  [[nodiscard]] bool IsNoAllowedHost() const;
 
-    [[nodiscard]] EventManager *GetManager() const;
+  [[nodiscard]] EventManager *GetManager() const;
 
-    [[nodiscard]] std::shared_ptr<EventManager> GetSharedManager() const;
+  [[nodiscard]] std::shared_ptr<EventManager> GetSharedManager() const;
 
-    void SetSharedManager(const std::shared_ptr<EventManager> &sharedManager);
+  void SetSharedManager(const std::shared_ptr<EventManager> &sharedManager);
 
-    void CreateReference(napi_value value);
+  void CreateReference(napi_value value);
 
-    void DeleteReference();
+  void DeleteReference();
 
-    napi_async_work GetAsyncWork();
+  napi_async_work GetAsyncWork();
 
-    virtual void ParseParams(napi_value *params, size_t paramsCount);
+  virtual void ParseParams(napi_value *params, size_t paramsCount);
 
-    napi_deferred deferredBack1_ = nullptr;
-    napi_deferred deferredBack2_ = nullptr;
-    napi_deferred deferredBack3_ = nullptr;
-    napi_deferred deferredBack4_ = nullptr;
-    napi_async_work asyncWorkBack1_ = nullptr;
-    napi_async_work asyncWorkBack2_ = nullptr;
-    napi_async_work asyncWorkBack3_ = nullptr;
-    napi_async_work asyncWorkBack4_ = nullptr;
-
-protected:
-    EventManager *manager_ = nullptr;
-
-private:
-    napi_env env_ = nullptr;
-
-    napi_ref ref_ = nullptr;
-
-    bool parseOK_;
-
-    bool requestOK_;
-
-    int32_t errorCode_;
-
-    napi_ref callback_ = nullptr;
-
-    napi_ref promiseRef_ = nullptr;
-
-    napi_async_work asyncWork_ = nullptr;
-
-    napi_deferred deferred_ = nullptr;
-
-    bool needPromise_;
-
-    bool needThrowException_;
-
-    bool permissionDenied_;
-
-    bool noAllowedHost_;
-
-    std::string asyncWorkName_;
-
-    std::string errorMessage_;
+  napi_deferred deferredBack1_ = nullptr;
+  napi_deferred deferredBack2_ = nullptr;
+  napi_deferred deferredBack3_ = nullptr;
+  napi_deferred deferredBack4_ = nullptr;
+  napi_async_work asyncWorkBack1_ = nullptr;
+  napi_async_work asyncWorkBack2_ = nullptr;
+  napi_async_work asyncWorkBack3_ = nullptr;
+  napi_async_work asyncWorkBack4_ = nullptr;
 
 protected:
-    std::shared_ptr<EventManager> sharedManager_;
+  EventManager *manager_ = nullptr;
 
 private:
-    napi_ref callbackBak1_ = nullptr;
-    napi_ref callbackBak2_ = nullptr;
-    napi_ref callbackBak3_ = nullptr;
-    napi_ref callbackBak4_ = nullptr;
+  napi_env env_ = nullptr;
+
+  napi_ref ref_ = nullptr;
+
+  bool parseOK_;
+
+  bool requestOK_;
+
+  int32_t errorCode_;
+
+  napi_ref callback_ = nullptr;
+
+  napi_ref promiseRef_ = nullptr;
+
+  napi_async_work asyncWork_ = nullptr;
+
+  napi_deferred deferred_ = nullptr;
+
+  bool needPromise_;
+
+  bool needThrowException_;
+
+  bool permissionDenied_;
+
+  bool noAllowedHost_;
+
+  std::string asyncWorkName_;
+
+  std::string errorMessage_;
+
+protected:
+  std::shared_ptr<EventManager> sharedManager_;
+
+private:
+  napi_ref callbackBak1_ = nullptr;
+  napi_ref callbackBak2_ = nullptr;
+  napi_ref callbackBak3_ = nullptr;
+  napi_ref callbackBak4_ = nullptr;
 };
 } // namespace OHOS::NetStack
 

@@ -107,7 +107,7 @@ napi_value WebGL2RenderingContextImpl::GetParameter(napi_env env, GLenum pname)
             return WebGLArg::GetBoolParameter(env, pname);
         case WebGL2RenderingContextBase::MAX_CLIENT_WAIT_TIMEOUT_WEBGL:
             return WebGLArg::GetInt32Parameter(env, WebGL2RenderingContextBase::MAX_CLIENT_WAIT_TIMEOUT_WEBGL);
-        case GL_READ_BUFFER:{
+        case GL_READ_BUFFER: {
             WebGLFramebuffer* readFrameBuffer = GetBoundFrameBuffer(env, GL_READ_FRAMEBUFFER);
             GLenum value = readFrameBuffer != nullptr ? readFrameBuffer->GetReadBufferMode() : defaultReadBufferMode_;
             return NVal::CreateInt64(env, value).val_;
@@ -262,11 +262,11 @@ napi_value WebGL2RenderingContextImpl::HandleFrameBufferPname(
 {
     switch (pname) {
         case GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE:
-            return attachmentObject->IsTexture() ? NVal::CreateInt64(env, GL_TEXTURE).val_ :
-                NVal::CreateInt64(env, GL_RENDERBUFFER).val_;
+            return attachmentObject->IsTexture() ? NVal::CreateInt64(env, GL_TEXTURE).val_
+                                                 : NVal::CreateInt64(env, GL_RENDERBUFFER).val_;
         case GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME:
-            return attachmentObject->IsTexture() ? GetObject<WebGLTexture>(env, attachmentObject->id) :
-                GetObject<WebGLRenderbuffer>(env, attachmentObject->id);
+            return attachmentObject->IsTexture() ? GetObject<WebGLTexture>(env, attachmentObject->id)
+                                                 : GetObject<WebGLRenderbuffer>(env, attachmentObject->id);
         case GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_CUBE_MAP_FACE:
         case GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LAYER:
         case GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL:
@@ -339,11 +339,11 @@ napi_value WebGL2RenderingContextImpl::GetFrameBufferAttachmentParameter(
     return HandleFrameBufferPname(env, target, attachment, pname, attachmentObject);
 }
 
-void WebGL2RenderingContextImpl::DoObjectDelete(int32_t type, WebGLObject *obj)
+void WebGL2RenderingContextImpl::DoObjectDelete(int32_t type, WebGLObject* obj)
 {
     WebGLRenderingContextBaseImpl::DoObjectDelete(type, obj);
     if (type == WebGLObject::WEBGL_OBJECT_BUFFER) {
-        WebGLBuffer *buffer = static_cast<WebGLBuffer *>(obj);
+        WebGLBuffer* buffer = static_cast<WebGLBuffer*>(obj);
         LOGD("DoObjectDelete %{public}d %{public}u", type, buffer->GetBufferId());
         for (size_t i = 0; i < boundIndexedTransformFeedbackBuffers_.size(); ++i) {
             if (boundIndexedTransformFeedbackBuffers_[i] == buffer->GetBufferId()) {

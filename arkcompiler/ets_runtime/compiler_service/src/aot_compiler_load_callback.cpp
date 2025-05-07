@@ -19,31 +19,29 @@
 #include "system_ability_definition.h"
 
 namespace OHOS::ArkCompiler {
-void AotCompilerLoadCallback::OnLoadSystemAbilitySuccess(int32_t systemAbilityId,
-                                                         const sptr<IRemoteObject> &remoteObject)
-{
-    if (systemAbilityId != AOT_COMPILER_SERVICE_ID) {
-        LOG_SA(ERROR) << "system ability id " << systemAbilityId << " mismatch";
-        return;
-    }
+void AotCompilerLoadCallback::OnLoadSystemAbilitySuccess(
+    int32_t systemAbilityId, const sptr<IRemoteObject> &remoteObject) {
+  if (systemAbilityId != AOT_COMPILER_SERVICE_ID) {
+    LOG_SA(ERROR) << "system ability id " << systemAbilityId << " mismatch";
+    return;
+  }
 
-    if (remoteObject == nullptr) {
-        LOG_SA(ERROR) << "remoteObject is nullptr";
-        return;
-    }
+  if (remoteObject == nullptr) {
+    LOG_SA(ERROR) << "remoteObject is nullptr";
+    return;
+  }
 
-    LOG_SA(DEBUG) << "load system ability " << systemAbilityId << " succeed";
-    AotCompilerClient::GetInstance().OnLoadSystemAbilitySuccess(remoteObject);
+  LOG_SA(DEBUG) << "load system ability " << systemAbilityId << " succeed";
+  AotCompilerClient::GetInstance().OnLoadSystemAbilitySuccess(remoteObject);
 }
 
-void AotCompilerLoadCallback::OnLoadSystemAbilityFail(int32_t systemAbilityId)
-{
-    if (systemAbilityId != AOT_COMPILER_SERVICE_ID) {
-        LOG_SA(ERROR) << "system ability id " << systemAbilityId << " mismatch";
-        return;
-    }
+void AotCompilerLoadCallback::OnLoadSystemAbilityFail(int32_t systemAbilityId) {
+  if (systemAbilityId != AOT_COMPILER_SERVICE_ID) {
+    LOG_SA(ERROR) << "system ability id " << systemAbilityId << " mismatch";
+    return;
+  }
 
-    LOG_SA(DEBUG) << "load system ability " << systemAbilityId << " failed";
-    AotCompilerClient::GetInstance().OnLoadSystemAbilityFail();
+  LOG_SA(DEBUG) << "load system ability " << systemAbilityId << " failed";
+  AotCompilerClient::GetInstance().OnLoadSystemAbilityFail();
 }
 } // namespace OHOS::ArkCompiler

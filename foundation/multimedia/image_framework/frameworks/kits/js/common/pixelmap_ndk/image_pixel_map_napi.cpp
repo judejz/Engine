@@ -18,40 +18,41 @@
 
 namespace OHOS {
 namespace Media {
-extern "C" int32_t OHOS_MEDIA_GetImageInfo(napi_env env, napi_value value, OhosPixelMapInfo *info);
-extern "C" int32_t OHOS_MEDIA_AccessPixels(napi_env env, napi_value value, uint8_t** addrPtr);
+extern "C" int32_t OHOS_MEDIA_GetImageInfo(napi_env env, napi_value value,
+                                           OhosPixelMapInfo *info);
+extern "C" int32_t OHOS_MEDIA_AccessPixels(napi_env env, napi_value value,
+                                           uint8_t **addrPtr);
 extern "C" int32_t OHOS_MEDIA_UnAccessPixels(napi_env env, napi_value value);
 
-extern "C" __attribute__((visibility("default"))) int32_t OH_GetImageInfo(napi_env env, napi_value value,
-                                                                          OhosPixelMapInfo *info)
-{
-    int32_t ret = OHOS_MEDIA_GetImageInfo(env, value, info);
-    if (ret != OHOS_IMAGE_RESULT_SUCCESS) {
-        return OHOS_IMAGE_RESULT_BAD_PARAMETER;
-    }
+extern "C" __attribute__((visibility("default"))) int32_t
+OH_GetImageInfo(napi_env env, napi_value value, OhosPixelMapInfo *info) {
+  int32_t ret = OHOS_MEDIA_GetImageInfo(env, value, info);
+  if (ret != OHOS_IMAGE_RESULT_SUCCESS) {
+    return OHOS_IMAGE_RESULT_BAD_PARAMETER;
+  }
 
-    return OHOS_IMAGE_RESULT_SUCCESS;
+  return OHOS_IMAGE_RESULT_SUCCESS;
 }
 
-extern "C" __attribute__((visibility("default"))) int32_t OH_AccessPixels(napi_env env, napi_value value,
-                                                                          void** addrPtr)
-{
-    int32_t ret = OHOS_MEDIA_AccessPixels(env, value, reinterpret_cast<uint8_t**>(addrPtr));
-    if (ret != OHOS_IMAGE_RESULT_SUCCESS) {
-        return OHOS_IMAGE_RESULT_BAD_PARAMETER;
-    }
+extern "C" __attribute__((visibility("default"))) int32_t
+OH_AccessPixels(napi_env env, napi_value value, void **addrPtr) {
+  int32_t ret = OHOS_MEDIA_AccessPixels(env, value,
+                                        reinterpret_cast<uint8_t **>(addrPtr));
+  if (ret != OHOS_IMAGE_RESULT_SUCCESS) {
+    return OHOS_IMAGE_RESULT_BAD_PARAMETER;
+  }
 
-    return OHOS_IMAGE_RESULT_SUCCESS;
+  return OHOS_IMAGE_RESULT_SUCCESS;
 }
 
-extern "C" __attribute__((visibility("default"))) int32_t OH_UnAccessPixels(napi_env env, napi_value value)
-{
-    int32_t ret = OHOS_MEDIA_UnAccessPixels(env, value);
-    if (ret != OHOS_IMAGE_RESULT_SUCCESS) {
-        return OHOS_IMAGE_RESULT_BAD_PARAMETER;
-    }
+extern "C" __attribute__((visibility("default"))) int32_t
+OH_UnAccessPixels(napi_env env, napi_value value) {
+  int32_t ret = OHOS_MEDIA_UnAccessPixels(env, value);
+  if (ret != OHOS_IMAGE_RESULT_SUCCESS) {
+    return OHOS_IMAGE_RESULT_BAD_PARAMETER;
+  }
 
-    return OHOS_IMAGE_RESULT_SUCCESS;
+  return OHOS_IMAGE_RESULT_SUCCESS;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

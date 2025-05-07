@@ -16,13 +16,13 @@
 #ifndef RECORDERSETCAPTURERATE_FUZZER
 #define RECORDERSETCAPTURERATE_FUZZER
 
-#include <cstdint>
-#include <unistd.h>
+#include "test_recorder.h"
 #include <climits>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <fcntl.h>
-#include "test_recorder.h"
+#include <unistd.h>
 
 #define FUZZ_PROJECT_NAME "recordersetcapturerate_fuzzer"
 
@@ -30,11 +30,11 @@ namespace OHOS {
 namespace Media {
 class RecorderSetCaptureRateFuzzer : public TestRecorder {
 public:
-    RecorderSetCaptureRateFuzzer();
-    ~RecorderSetCaptureRateFuzzer();
-    bool FuzzRecorderSetCaptureRate(uint8_t *data, size_t size);
+  RecorderSetCaptureRateFuzzer();
+  ~RecorderSetCaptureRateFuzzer();
+  bool FuzzRecorderSetCaptureRate(uint8_t *data, size_t size);
 };
-}
+} // namespace Media
 bool FuzzTestRecorderSetCaptureRate(uint8_t *data, size_t size);
-}
+} // namespace OHOS
 #endif

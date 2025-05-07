@@ -16,16 +16,17 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_BASE_BACKGROUND_TASK_HELPER_H
 #define FOUNDATION_ACE_FRAMEWORKS_BASE_BACKGROUND_TASK_HELPER_H
 
-#include "base/utils/macros.h"
 #include "base/memory/ace_type.h"
+#include "base/utils/macros.h"
 
 namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT BackgroundTaskHelper : public virtual AceType {
     DECLARE_ACE_TYPE(BackgroundTaskHelper, AceType);
+
 public:
     static BackgroundTaskHelper& GetInstance();
-    
+
     virtual bool HasBackgroundTask() = 0;
 };
 

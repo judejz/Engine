@@ -18,75 +18,61 @@
 #include <type_traits>
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "MediaSource" };
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION,
+                                               "MediaSource"};
 }
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
 MediaSource::MediaSource(std::string uri)
-    : uri_(std::move(uri)), type_(SourceType::SOURCE_TYPE_URI)
-{
-}
+    : uri_(std::move(uri)), type_(SourceType::SOURCE_TYPE_URI) {}
 
 #ifndef OHOS_LITE
 MediaSource::MediaSource(std::shared_ptr<IMediaDataSource> dataSrc)
-    :type_(SourceType::SOURCE_TYPE_STREAM), dataSrc_(std::move(dataSrc))
-{
-    MEDIA_LOG_I("MediaSource ctor called dataSrc");
+    : type_(SourceType::SOURCE_TYPE_STREAM), dataSrc_(std::move(dataSrc)) {
+  MEDIA_LOG_I("MediaSource ctor called dataSrc");
 }
 #endif
 
-MediaSource::MediaSource(std::string uri, std::map<std::string, std::string> header)
-    : uri_(std::move(uri)), header_(std::move(header))
-{
-    MEDIA_LOG_I("MediaSource ctor called header");
+MediaSource::MediaSource(std::string uri,
+                         std::map<std::string, std::string> header)
+    : uri_(std::move(uri)), header_(std::move(header)) {
+  MEDIA_LOG_I("MediaSource ctor called header");
 }
 
-SourceType MediaSource::GetSourceType() const
-{
-    return type_;
+SourceType MediaSource::GetSourceType() const { return type_; }
+
+const std::string &MediaSource::GetSourceUri() const { return uri_; }
+
+const std::map<std::string, std::string> &MediaSource::GetSourceHeader() const {
+  return header_;
 }
 
-const std::string &MediaSource::GetSourceUri() const
-{
-    return uri_;
+void MediaSource::SetPlayStrategy(
+    const std::shared_ptr<PlayStrategy> &playStrategy) {
+  MEDIA_LOG_I("SetPlayStrategy width: %{public}d, height: %{public}d, "
+              "duration: %{public}d, preferHDR: %{public}d",
+              playStrategy->width, playStrategy->height, playStrategy->duration,
+              playStrategy->preferHDR);
+  playStrategy_ = playStrategy;
 }
 
-const std::map<std::string, std::string> &MediaSource::GetSourceHeader() const
-{
-    return header_;
+std::shared_ptr<PlayStrategy> MediaSource::GetPlayStrategy() const {
+  return playStrategy_;
 }
 
-void MediaSource::SetPlayStrategy(const std::shared_ptr<PlayStrategy>& playStrategy)
-{
-    MEDIA_LOG_I("SetPlayStrategy width: %{public}d, height: %{public}d, duration: %{public}d, preferHDR: %{public}d",
-        playStrategy->width, playStrategy->height, playStrategy->duration, playStrategy->preferHDR);
-    playStrategy_ = playStrategy;
+void MediaSource::SetMimeType(const std::string &mimeType) {
+  mimeType_ = mimeType;
 }
 
-std::shared_ptr<PlayStrategy> MediaSource::GetPlayStrategy() const
-{
-    return playStrategy_;
-}
-
-void MediaSource::SetMimeType(const std::string& mimeType)
-{
-    mimeType_ = mimeType;
-}
-
-std::string MediaSource::GetMimeType() const
-{
-    return mimeType_;
-}
+std::string MediaSource::GetMimeType() const { return mimeType_; }
 
 #ifndef OHOS_LITE
-std::shared_ptr<IMediaDataSource> MediaSource::GetDataSrc() const
-{
-    return dataSrc_;
+std::shared_ptr<IMediaDataSource> MediaSource::GetDataSrc() const {
+  return dataSrc_;
 }
 #endif
 } // namespace Plugins
 } // namespace Media
 } // namespace OHOS
-

@@ -16,37 +16,34 @@
 #include "tsInterfaceHeritage.h"
 
 #include <binder/scope.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
 #include <ir/expressions/identifier.h>
 #include <ir/ts/tsTypeParameterInstantiation.h>
 #include <ir/ts/tsTypeReference.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void TSInterfaceHeritage::Iterate(const NodeTraverser &cb) const
-{
-    cb(expr_);
+void TSInterfaceHeritage::Iterate(const NodeTraverser &cb) const { cb(expr_); }
+
+void TSInterfaceHeritage::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({
+      {"type", "TSInterfaceHeritage"},
+      {"expression", expr_},
+  });
 }
 
-void TSInterfaceHeritage::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({
-        {"type", "TSInterfaceHeritage"},
-        {"expression", expr_},
-    });
+void TSInterfaceHeritage::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
+
+checker::Type *
+TSInterfaceHeritage::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSInterfaceHeritage::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
-
-checker::Type *TSInterfaceHeritage::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+void TSInterfaceHeritage::UpdateSelf(const NodeUpdater &cb,
+                                     [[maybe_unused]] binder::Binder *binder) {
+  expr_ = std::get<ir::AstNode *>(cb(expr_))->AsExpression();
 }
 
-void TSInterfaceHeritage::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    expr_ = std::get<ir::AstNode *>(cb(expr_))->AsExpression();
-}
-
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

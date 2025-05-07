@@ -16,11 +16,11 @@
 #define RENDER_SERVICE_CLIENT_CORE_UI_RS_COLORSPACE_CONVERT_H
 
 #include "colorspace_converter_display.h"
+
 #include "draw/canvas.h"
 #include "effect/color_filter.h"
 #include "image/image.h"
 #include "render/rs_image_base.h"
-
 #include "screen_manager/screen_types.h"
 
 #define HDIV HDI::Display::Graphic::Common::V1_0

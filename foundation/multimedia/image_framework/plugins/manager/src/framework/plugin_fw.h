@@ -16,16 +16,16 @@
 #ifndef PLUGIN_FW_H
 #define PLUGIN_FW_H
 
-#include <map>
-#include <string>
-#include <vector>
-#include "nocopyable.h"
-#include "singleton.h"
 #include "attr_data.h"
+#include "nocopyable.h"
 #include "plugin_class_base.h"
 #include "plugin_common_type.h"
 #include "plugin_errors.h"
 #include "priority_scheme.h"
+#include "singleton.h"
+#include <map>
+#include <string>
+#include <vector>
 
 namespace OHOS {
 namespace MultimediaPlugin {
@@ -34,19 +34,23 @@ class ImplClassMgr;
 
 class PluginFw final : public NoCopyable {
 public:
-    uint32_t Register(const std::vector<std::string> &canonicalPaths);
-    PluginClassBase *CreateObject(uint16_t interfaceID, const std::string &className, uint32_t &errorCode);
-    PluginClassBase *CreateObject(uint16_t interfaceID, uint16_t serviceType,
-                                  const std::map<std::string, AttrData> &capabilities,
-                                  const PriorityScheme &priorityScheme, uint32_t &errorCode);
-    uint32_t PluginFwGetClassInfo(uint16_t interfaceID, uint16_t serviceType,
-                          const std::map<std::string, AttrData> &capabilities,
-                          std::vector<ClassInfo> &classesInfo);
-    DECLARE_DELAYED_REF_SINGLETON(PluginFw);
+  uint32_t Register(const std::vector<std::string> &canonicalPaths);
+  PluginClassBase *CreateObject(uint16_t interfaceID,
+                                const std::string &className,
+                                uint32_t &errorCode);
+  PluginClassBase *
+  CreateObject(uint16_t interfaceID, uint16_t serviceType,
+               const std::map<std::string, AttrData> &capabilities,
+               const PriorityScheme &priorityScheme, uint32_t &errorCode);
+  uint32_t
+  PluginFwGetClassInfo(uint16_t interfaceID, uint16_t serviceType,
+                       const std::map<std::string, AttrData> &capabilities,
+                       std::vector<ClassInfo> &classesInfo);
+  DECLARE_DELAYED_REF_SINGLETON(PluginFw);
 
 private:
-    PluginMgr &pluginMgr_;
-    ImplClassMgr &implClassMgr_;
+  PluginMgr &pluginMgr_;
+  ImplClassMgr &implClassMgr_;
 };
 } // namespace MultimediaPlugin
 } // namespace OHOS

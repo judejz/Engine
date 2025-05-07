@@ -20,6 +20,7 @@
 
 #include "recording/draw_cmd.h"
 #include "recording/recording_canvas.h"
+
 #include "utils/log.h"
 #include "utils/performanceCaculate.h"
 
@@ -202,7 +203,7 @@ void DrawCmdList::MarshallingDrawOps()
 void DrawCmdList::CaculatePerformanceOpType()
 {
     uint32_t offset = offset_;
-    const int caculatePerformaceCount = 500;    // 被测单接口用例至少出现500次以上
+    const int caculatePerformaceCount = 500; // 被测单接口用例至少出现500次以上
     std::map<uint32_t, uint32_t> opTypeCountMap;
     do {
         void* itemPtr = opAllocator_.OffsetToAddr(offset);
@@ -218,7 +219,7 @@ void DrawCmdList::CaculatePerformanceOpType()
                 return;
             }
         } else {
-            opTypeCountMap[type] = 1;   // 记录出现的第1次
+            opTypeCountMap[type] = 1; // 记录出现的第1次
         }
         offset = curOpItemPtr->GetNextOpItemOffset();
     } while (offset != 0);
@@ -449,7 +450,7 @@ void DrawCmdList::GenerateCacheByBuffer(Canvas* canvas, const Rect* rect)
         }
         bool replaceSuccess = player.GenerateCachedOpItem(curOpItemPtr->GetType(), itemPtr);
         if (replaceSuccess) {
-            replacedOpListForBuffer_.push_back({offset, lastOpItemOffset_.value()});
+            replacedOpListForBuffer_.push_back({ offset, lastOpItemOffset_.value() });
         }
         offset = curOpItemPtr->GetNextOpItemOffset();
     } while (offset != 0 && offset < maxOffset);

@@ -123,8 +123,8 @@ void RenderTabBarItem::PlayPressAnimation(double endOpacityRatio)
     controllerPress_->Play();
 }
 
-void RenderTabBarItem::StartHoverAnimation(RefPtr<Animator> controller,
-    RefPtr<KeyframeAnimation<double>>& doubleAnimation)
+void RenderTabBarItem::StartHoverAnimation(
+    RefPtr<Animator> controller, RefPtr<KeyframeAnimation<double>>& doubleAnimation)
 {
     if (!controller || !doubleAnimation) {
         return;

@@ -16,10 +16,10 @@
 #ifndef AUDIO_MEMO_H
 #define AUDIO_MEMO_H
 
+#include "event_bean.h"
+#include "media_monitor_info.h"
 #include <map>
 #include <mutex>
-#include "media_monitor_info.h"
-#include "event_bean.h"
 
 namespace OHOS {
 namespace Media {
@@ -27,28 +27,30 @@ namespace MediaMonitor {
 
 class AudioMemo {
 public:
-    static AudioMemo& GetAudioMemo()
-    {
-        static AudioMemo audioMemo;
-        return audioMemo;
-    }
+  static AudioMemo &GetAudioMemo() {
+    static AudioMemo audioMemo;
+    return audioMemo;
+  }
 
-    AudioMemo() = default;
-    ~AudioMemo() = default;
+  AudioMemo() = default;
+  ~AudioMemo() = default;
 
-    void UpdataRouteInfo(std::shared_ptr<EventBean> &bean);
-    int32_t GetAudioRouteMsg(std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>> &perferredDevices);
+  void UpdataRouteInfo(std::shared_ptr<EventBean> &bean);
+  int32_t
+  GetAudioRouteMsg(std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>>
+                       &perferredDevices);
 
-    void WriteInfo(int32_t fd, std::string &dumpString);
+  void WriteInfo(int32_t fd, std::string &dumpString);
+
 private:
-    PerferredType GetPerferredType(std::shared_ptr<EventBean> &bean);
-    PerferredType GetPerferredRenderType(int32_t streamUsage);
-    PerferredType GetPerferredCaptureType(int32_t AudioScene);
+  PerferredType GetPerferredType(std::shared_ptr<EventBean> &bean);
+  PerferredType GetPerferredRenderType(int32_t streamUsage);
+  PerferredType GetPerferredCaptureType(int32_t AudioScene);
 
-    std::string GetPerferredNameFromType(const PerferredType &type);
+  std::string GetPerferredNameFromType(const PerferredType &type);
 
-    std::mutex perferredDeviceMutex_;
-    std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>> perferredDevices_;
+  std::mutex perferredDeviceMutex_;
+  std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>> perferredDevices_;
 };
 
 } // namespace MediaMonitor

@@ -18,49 +18,58 @@
 
 #include <string>
 
-#include "db_types.h"
 #include "auto_launch_export.h"
+#include "db_types.h"
 #include "schema_object.h"
 
 namespace DistributedDB {
 class ParamCheckUtils final {
 public:
+  static bool CheckDataDir(const std::string &dir, std::string &canonicalDir);
 
-    static bool CheckDataDir(const std::string &dir, std::string &canonicalDir);
+  // Check if the storeID is a safe arg.
+  static bool IsStoreIdSafe(const std::string &storeId,
+                            bool allowStoreIdWithDot = false);
 
-    // Check if the storeID is a safe arg.
-    static bool IsStoreIdSafe(const std::string &storeId, bool allowStoreIdWithDot = false);
+  // check appId, userId, storeId, subUser.
+  static bool CheckStoreParameter(const std::string &storeId,
+                                  const std::string &appId,
+                                  const std::string &userId,
+                                  bool isIgnoreUserIdCheck = false,
+                                  const std::string &subUser = "");
 
-    // check appId, userId, storeId, subUser.
-    static bool CheckStoreParameter(const std::string &storeId, const std::string &appId, const std::string &userId,
-        bool isIgnoreUserIdCheck = false, const std::string &subUser = "");
+  static bool CheckStoreParameter(const StoreInfo &info,
+                                  bool isIgnoreUserIdCheck = false,
+                                  const std::string &subUser = "",
+                                  bool allowStoreIdWithDot = false);
 
-    static bool CheckStoreParameter(const StoreInfo &info, bool isIgnoreUserIdCheck = false,
-        const std::string &subUser = "", bool allowStoreIdWithDot = false);
+  // check encrypted args for KvStore.
+  static bool CheckEncryptedParameter(CipherType cipher,
+                                      const CipherPassword &passwd);
 
-    // check encrypted args for KvStore.
-    static bool CheckEncryptedParameter(CipherType cipher, const CipherPassword &passwd);
+  static bool CheckConflictNotifierType(int conflictType);
 
-    static bool CheckConflictNotifierType(int conflictType);
+  static bool CheckSecOption(const SecurityOption &secOption);
 
-    static bool CheckSecOption(const SecurityOption &secOption);
+  static bool CheckObserver(const Key &key, unsigned int mode);
 
-    static bool CheckObserver(const Key &key, unsigned int mode);
+  static bool IsS3SECEOpt(const SecurityOption &secOpt);
 
-    static bool IsS3SECEOpt(const SecurityOption &secOpt);
+  static int CheckAndTransferAutoLaunchParam(const AutoLaunchParam &param,
+                                             bool checkDir,
+                                             SchemaObject &schemaObject,
+                                             std::string &canonicalDir);
 
-    static int CheckAndTransferAutoLaunchParam(const AutoLaunchParam &param, bool checkDir,
-        SchemaObject &schemaObject, std::string &canonicalDir);
+  static uint8_t GetValidCompressionRate(uint8_t compressionRate);
 
-    static uint8_t GetValidCompressionRate(uint8_t compressionRate);
+  static bool CheckRelationalTableName(const std::string &tableName);
 
-    static bool CheckRelationalTableName(const std::string &tableName);
+  static bool CheckTableReference(
+      const std::vector<TableReferenceProperty> &tableReferenceProperty);
 
-    static bool CheckTableReference(const std::vector<TableReferenceProperty> &tableReferenceProperty);
+  static bool CheckSharedTableName(const DataBaseSchema &schema);
 
-    static bool CheckSharedTableName(const DataBaseSchema &schema);
-
-    static void TransferSchemaToLower(DataBaseSchema &schema);
+  static void TransferSchemaToLower(DataBaseSchema &schema);
 };
 } // namespace DistributedDB
 #endif // PARAM_CHECK_UTILS_H

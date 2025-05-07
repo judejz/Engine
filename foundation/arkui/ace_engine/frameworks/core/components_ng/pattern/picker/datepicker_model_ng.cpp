@@ -132,12 +132,12 @@ void DatePickerModelNG::CreateDatePicker(RefPtr<PickerTheme> pickerTheme)
             createMonthOrDayColumnNode(dayColumnNode, dateNode, Color::GRAY);
         }
     }
-    
+
     stack->Push(dateNode);
 }
 
-void DatePickerModelNG::createMonthOrDayColumnNode(const RefPtr<FrameNode>& columnNode,
-    const RefPtr<FrameNode>& dateNode, Color buttonBackgroundColor)
+void DatePickerModelNG::createMonthOrDayColumnNode(
+    const RefPtr<FrameNode>& columnNode, const RefPtr<FrameNode>& dateNode, Color buttonBackgroundColor)
 {
     auto stackNode = CreateStackNode();
     auto blendNode = CreateColumnNode();
@@ -152,8 +152,7 @@ void DatePickerModelNG::createMonthOrDayColumnNode(const RefPtr<FrameNode>& colu
     stackNode->MountToParent(dateNode);
 }
 
-void DatePickerModelNG::createYearColumnNode(const RefPtr<FrameNode>& columnNode,
-    const RefPtr<FrameNode>& dateNode)
+void DatePickerModelNG::createYearColumnNode(const RefPtr<FrameNode>& columnNode, const RefPtr<FrameNode>& dateNode)
 {
     auto stackYearNode = CreateStackNode();
     auto blendYearNode = CreateColumnNode();
@@ -372,8 +371,8 @@ PickerTextStyle DatePickerModelNG::getDisappearTextStyle(FrameNode* frameNode)
         DataPickerRowLayoutProperty, DisappearWeight, pickerTextStyle.fontWeight, frameNode, style.GetFontWeight());
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(DataPickerRowLayoutProperty, DisappearFontFamily,
         pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(DataPickerRowLayoutProperty, DisappearFontStyle,
-        pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        DataPickerRowLayoutProperty, DisappearFontStyle, pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
     return pickerTextStyle;
 }
 
@@ -382,11 +381,11 @@ void DatePickerModelNG::SetDisappearTextStyle(const RefPtr<PickerTheme>& theme, 
     CHECK_NULL_VOID(theme);
     auto disappearStyle = theme->GetDisappearOptionStyle();
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(DataPickerRowLayoutProperty, DisappearFontSize,
-            ConvertFontScaleValue(value.fontSize.value()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            DataPickerRowLayoutProperty, DisappearFontSize, ConvertFontScaleValue(value.fontSize.value()));
     } else {
-        ACE_UPDATE_LAYOUT_PROPERTY(DataPickerRowLayoutProperty, DisappearFontSize,
-            ConvertFontScaleValue(disappearStyle.GetFontSize()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            DataPickerRowLayoutProperty, DisappearFontSize, ConvertFontScaleValue(disappearStyle.GetFontSize()));
     }
     ACE_UPDATE_LAYOUT_PROPERTY(
         DataPickerRowLayoutProperty, DisappearColor, value.textColor.value_or(disappearStyle.GetTextColor()));
@@ -407,17 +406,16 @@ PickerTextStyle DatePickerModelNG::getNormalTextStyle(FrameNode* frameNode)
     auto theme = context->GetTheme<PickerTheme>();
     CHECK_NULL_RETURN(theme, pickerTextStyle);
     auto style = theme->GetOptionStyle(false, false);
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
-        DataPickerRowLayoutProperty, FontSize, pickerTextStyle.fontSize, frameNode,
-        ConvertFontScaleValue(style.GetFontSize()));
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(DataPickerRowLayoutProperty, FontSize, pickerTextStyle.fontSize,
+        frameNode, ConvertFontScaleValue(style.GetFontSize()));
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         DataPickerRowLayoutProperty, Color, pickerTextStyle.textColor, frameNode, style.GetTextColor());
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         DataPickerRowLayoutProperty, Weight, pickerTextStyle.fontWeight, frameNode, style.GetFontWeight());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(DataPickerRowLayoutProperty, FontFamily,
-        pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(DataPickerRowLayoutProperty, FontStyle,
-        pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        DataPickerRowLayoutProperty, FontFamily, pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        DataPickerRowLayoutProperty, FontStyle, pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
     return pickerTextStyle;
 }
 
@@ -426,11 +424,11 @@ void DatePickerModelNG::SetNormalTextStyle(const RefPtr<PickerTheme>& theme, con
     CHECK_NULL_VOID(theme);
     auto normalStyle = theme->GetOptionStyle(false, false);
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(DataPickerRowLayoutProperty, FontSize,
-            ConvertFontScaleValue(value.fontSize.value()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            DataPickerRowLayoutProperty, FontSize, ConvertFontScaleValue(value.fontSize.value()));
     } else {
-        ACE_UPDATE_LAYOUT_PROPERTY(DataPickerRowLayoutProperty, FontSize,
-            ConvertFontScaleValue(normalStyle.GetFontSize()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            DataPickerRowLayoutProperty, FontSize, ConvertFontScaleValue(normalStyle.GetFontSize()));
     }
     ACE_UPDATE_LAYOUT_PROPERTY(
         DataPickerRowLayoutProperty, Color, value.textColor.value_or(normalStyle.GetTextColor()));
@@ -451,17 +449,16 @@ PickerTextStyle DatePickerModelNG::getSelectedTextStyle(FrameNode* frameNode)
     auto theme = context->GetTheme<PickerTheme>();
     CHECK_NULL_RETURN(theme, pickerTextStyle);
     auto style = theme->GetOptionStyle(true, false);
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
-        DataPickerRowLayoutProperty, SelectedFontSize, pickerTextStyle.fontSize, frameNode,
-        ConvertFontScaleValue(style.GetFontSize()));
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(DataPickerRowLayoutProperty, SelectedFontSize,
+        pickerTextStyle.fontSize, frameNode, ConvertFontScaleValue(style.GetFontSize()));
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         DataPickerRowLayoutProperty, SelectedColor, pickerTextStyle.textColor, frameNode, style.GetTextColor());
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         DataPickerRowLayoutProperty, SelectedWeight, pickerTextStyle.fontWeight, frameNode, style.GetFontWeight());
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(DataPickerRowLayoutProperty, SelectedFontFamily,
         pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(DataPickerRowLayoutProperty, SelectedFontStyle,
-        pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        DataPickerRowLayoutProperty, SelectedFontStyle, pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
     return pickerTextStyle;
 }
 
@@ -470,11 +467,11 @@ void DatePickerModelNG::SetSelectedTextStyle(const RefPtr<PickerTheme>& theme, c
     CHECK_NULL_VOID(theme);
     auto selectedStyle = theme->GetOptionStyle(true, false);
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(DataPickerRowLayoutProperty, SelectedFontSize,
-            ConvertFontScaleValue(value.fontSize.value()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            DataPickerRowLayoutProperty, SelectedFontSize, ConvertFontScaleValue(value.fontSize.value()));
     } else {
-        ACE_UPDATE_LAYOUT_PROPERTY(DataPickerRowLayoutProperty, SelectedFontSize,
-            ConvertFontScaleValue(selectedStyle.GetFontSize()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            DataPickerRowLayoutProperty, SelectedFontSize, ConvertFontScaleValue(selectedStyle.GetFontSize()));
     }
     ACE_UPDATE_LAYOUT_PROPERTY(
         DataPickerRowLayoutProperty, SelectedColor, value.textColor.value_or(selectedStyle.GetTextColor()));
@@ -490,8 +487,7 @@ void DatePickerModelNG::SetDefaultAttributes(RefPtr<FrameNode>& frameNode, const
 {
     auto selectedStyle = pickerTheme->GetOptionStyle(true, false);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        DataPickerRowLayoutProperty, SelectedFontSize,
-        ConvertFontScaleValue(selectedStyle.GetFontSize()), frameNode);
+        DataPickerRowLayoutProperty, SelectedFontSize, ConvertFontScaleValue(selectedStyle.GetFontSize()), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
         DataPickerRowLayoutProperty, SelectedColor, selectedStyle.GetTextColor(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
@@ -503,8 +499,7 @@ void DatePickerModelNG::SetDefaultAttributes(RefPtr<FrameNode>& frameNode, const
 
     auto disappearStyle = pickerTheme->GetDisappearOptionStyle();
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        DataPickerRowLayoutProperty, DisappearFontSize,
-        ConvertFontScaleValue(disappearStyle.GetFontSize()), frameNode);
+        DataPickerRowLayoutProperty, DisappearFontSize, ConvertFontScaleValue(disappearStyle.GetFontSize()), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
         DataPickerRowLayoutProperty, DisappearColor, disappearStyle.GetTextColor(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
@@ -515,8 +510,8 @@ void DatePickerModelNG::SetDefaultAttributes(RefPtr<FrameNode>& frameNode, const
         DataPickerRowLayoutProperty, DisappearFontStyle, disappearStyle.GetFontStyle(), frameNode);
 
     auto normalStyle = pickerTheme->GetOptionStyle(false, false);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(DataPickerRowLayoutProperty, FontSize,
-        ConvertFontScaleValue(normalStyle.GetFontSize()), frameNode);
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+        DataPickerRowLayoutProperty, FontSize, ConvertFontScaleValue(normalStyle.GetFontSize()), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(DataPickerRowLayoutProperty, Color, normalStyle.GetTextColor(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(DataPickerRowLayoutProperty, Weight, normalStyle.GetFontWeight(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(DataPickerRowLayoutProperty, FontFamily, normalStyle.GetFontFamilies(), frameNode);
@@ -702,11 +697,9 @@ void DatePickerModelNG::SetSelectedTextStyle(
     auto selectedStyle = theme->GetOptionStyle(true, false);
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-            DataPickerRowLayoutProperty, SelectedFontSize,
-            ConvertFontScaleValue(value.fontSize.value()), frameNode);
+            DataPickerRowLayoutProperty, SelectedFontSize, ConvertFontScaleValue(value.fontSize.value()), frameNode);
     } else {
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-            DataPickerRowLayoutProperty, SelectedFontSize,
+        ACE_UPDATE_NODE_LAYOUT_PROPERTY(DataPickerRowLayoutProperty, SelectedFontSize,
             ConvertFontScaleValue(selectedStyle.GetFontSize()), frameNode);
     }
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
@@ -725,11 +718,11 @@ void DatePickerModelNG::SetNormalTextStyle(
     CHECK_NULL_VOID(theme);
     auto normalStyle = theme->GetOptionStyle(false, false);
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(DataPickerRowLayoutProperty, FontSize,
-            ConvertFontScaleValue(value.fontSize.value()), frameNode);
+        ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+            DataPickerRowLayoutProperty, FontSize, ConvertFontScaleValue(value.fontSize.value()), frameNode);
     } else {
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(DataPickerRowLayoutProperty, FontSize,
-            ConvertFontScaleValue(normalStyle.GetFontSize()), frameNode);
+        ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+            DataPickerRowLayoutProperty, FontSize, ConvertFontScaleValue(normalStyle.GetFontSize()), frameNode);
     }
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
         DataPickerRowLayoutProperty, Color, value.textColor.value_or(normalStyle.GetTextColor()), frameNode);
@@ -748,11 +741,9 @@ void DatePickerModelNG::SetDisappearTextStyle(
     auto disappearStyle = theme->GetDisappearOptionStyle();
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-            DataPickerRowLayoutProperty, DisappearFontSize,
-            ConvertFontScaleValue(value.fontSize.value()), frameNode);
+            DataPickerRowLayoutProperty, DisappearFontSize, ConvertFontScaleValue(value.fontSize.value()), frameNode);
     } else {
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-            DataPickerRowLayoutProperty, DisappearFontSize,
+        ACE_UPDATE_NODE_LAYOUT_PROPERTY(DataPickerRowLayoutProperty, DisappearFontSize,
             ConvertFontScaleValue(disappearStyle.GetFontSize()), frameNode);
     }
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(DataPickerRowLayoutProperty, DisappearColor,

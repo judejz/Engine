@@ -67,7 +67,7 @@ public:
     uint32_t GetRefCount() override;
     bool GetFinalRun() override;
     napi_value GetNapiValue() override;
-    void ResetFinalizer()  override;
+    void ResetFinalizer() override;
 
 private:
     inline void ArkNativeReferenceConstructor(uint32_t initialRefCount, bool deleteSelf)
@@ -86,19 +86,19 @@ private:
 
     ArkNativeEngine* engine_;
     Global<JSValueRef> value_;
-    uint32_t refCount_ {0};
-    bool deleteSelf_ {false};
-    bool isAsyncCall_ {false};
+    uint32_t refCount_ { 0 };
+    bool deleteSelf_ { false };
+    bool isAsyncCall_ { false };
 
-    bool hasDelete_ {false};
-    bool finalRun_ {false};
-    NapiNativeFinalize napiCallback_ {nullptr};
-    void* data_ {nullptr};
-    void* hint_ {nullptr};
-    size_t nativeBindingSize_ {0};
+    bool hasDelete_ { false };
+    bool finalRun_ { false };
+    NapiNativeFinalize napiCallback_ { nullptr };
+    void* data_ { nullptr };
+    void* hint_ { nullptr };
+    size_t nativeBindingSize_ { 0 };
 
-    NativeReference* prev_ {nullptr};
-    NativeReference* next_ {nullptr};
+    NativeReference* prev_ { nullptr };
+    NativeReference* next_ { nullptr };
 
     void FinalizeCallback(FinalizerState state);
 

@@ -20,9 +20,10 @@
 #include <stdint.h>
 
 #include "common/rs_macros.h"
+
 #include "effect/color_space.h"
-#include "utils/scalar.h"
 #include "utils/drawing_macros.h"
+#include "utils/scalar.h"
 
 namespace OHOS {
 namespace Rosen {

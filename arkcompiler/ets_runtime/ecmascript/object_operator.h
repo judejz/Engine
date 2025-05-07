@@ -29,360 +29,283 @@ class JSObject;
 using SCheckMode = JSShared::SCheckMode;
 
 enum class OperatorType : uint8_t {
-    PROTOTYPE_CHAIN,
-    OWN,
+  PROTOTYPE_CHAIN,
+  OWN,
 };
 
 class ObjectOperator final {
 public:
-    ObjectOperator() = default;
+  ObjectOperator() = default;
 
-    ObjectOperator(JSThread *thread, const JSHandle<JSTaggedValue> &key,
-                   OperatorType type = OperatorType::PROTOTYPE_CHAIN);
+  ObjectOperator(JSThread *thread, const JSHandle<JSTaggedValue> &key,
+                 OperatorType type = OperatorType::PROTOTYPE_CHAIN);
 
-    ObjectOperator(JSThread *thread, const JSHandle<JSObject> &holder, const JSHandle<JSTaggedValue> &key,
-                   OperatorType type = OperatorType::PROTOTYPE_CHAIN);
+  ObjectOperator(JSThread *thread, const JSHandle<JSObject> &holder,
+                 const JSHandle<JSTaggedValue> &key,
+                 OperatorType type = OperatorType::PROTOTYPE_CHAIN);
 
-    ObjectOperator(JSThread *thread, const JSHandle<JSTaggedValue> &holder, const JSHandle<JSTaggedValue> &key,
-                   OperatorType type = OperatorType::PROTOTYPE_CHAIN);
+  ObjectOperator(JSThread *thread, const JSHandle<JSTaggedValue> &holder,
+                 const JSHandle<JSTaggedValue> &key,
+                 OperatorType type = OperatorType::PROTOTYPE_CHAIN);
 
-    ObjectOperator(JSThread *thread, const JSHandle<JSTaggedValue> &holder,
-                   const JSHandle<JSTaggedValue> &receiver, const JSHandle<JSTaggedValue> &key,
-                   OperatorType type = OperatorType::PROTOTYPE_CHAIN);
+  ObjectOperator(JSThread *thread, const JSHandle<JSTaggedValue> &holder,
+                 const JSHandle<JSTaggedValue> &receiver,
+                 const JSHandle<JSTaggedValue> &key,
+                 OperatorType type = OperatorType::PROTOTYPE_CHAIN);
 
-    ObjectOperator(JSThread *thread, const JSHandle<JSTaggedValue> &holder, uint32_t index,
-                   OperatorType type = OperatorType::PROTOTYPE_CHAIN);
-    // op for fast path, name can only string and symbol, and can't be number.
-    ObjectOperator(JSThread *thread, const JSTaggedValue &receiver, const JSTaggedValue &name,
-                   OperatorType type = OperatorType::PROTOTYPE_CHAIN);
-    // op for fast add
-    ObjectOperator(JSThread *thread, const JSTaggedValue &receiver, const JSTaggedValue &name,
-                   const PropertyAttributes &attr);
+  ObjectOperator(JSThread *thread, const JSHandle<JSTaggedValue> &holder,
+                 uint32_t index,
+                 OperatorType type = OperatorType::PROTOTYPE_CHAIN);
+  // op for fast path, name can only string and symbol, and can't be number.
+  ObjectOperator(JSThread *thread, const JSTaggedValue &receiver,
+                 const JSTaggedValue &name,
+                 OperatorType type = OperatorType::PROTOTYPE_CHAIN);
+  // op for fast add
+  ObjectOperator(JSThread *thread, const JSTaggedValue &receiver,
+                 const JSTaggedValue &name, const PropertyAttributes &attr);
 
-    static void FastAdd(JSThread *thread, const JSTaggedValue &receiver, const JSTaggedValue &name,
-                        const JSHandle<JSTaggedValue> &value, const PropertyAttributes &attr);
+  static void FastAdd(JSThread *thread, const JSTaggedValue &receiver,
+                      const JSTaggedValue &name,
+                      const JSHandle<JSTaggedValue> &value,
+                      const PropertyAttributes &attr);
 
-    void UpdateDetector();
-    static void PUBLIC_API UpdateDetector(const JSThread *thread, JSTaggedValue receiver, JSTaggedValue key);
-    static void UpdateDetectorOnSetPrototype(const JSThread *thread, JSTaggedValue receiver);
-    static bool IsDetectorName(const JSThread *thread, JSTaggedValue key);
+  void UpdateDetector();
+  static void PUBLIC_API UpdateDetector(const JSThread *thread,
+                                        JSTaggedValue receiver,
+                                        JSTaggedValue key);
+  static void UpdateDetectorOnSetPrototype(const JSThread *thread,
+                                           JSTaggedValue receiver);
+  static bool IsDetectorName(const JSThread *thread, JSTaggedValue key);
 
-    NO_COPY_SEMANTIC(ObjectOperator);
-    DEFAULT_NOEXCEPT_MOVE_SEMANTIC(ObjectOperator);
-    ~ObjectOperator() = default;
+  NO_COPY_SEMANTIC(ObjectOperator);
+  DEFAULT_NOEXCEPT_MOVE_SEMANTIC(ObjectOperator);
+  ~ObjectOperator() = default;
 
-    /**
-     * Create ObjectOperator instance by new operator is forbidden, for the member holder is a JSHandle type. it must
-     * be created and destroyed on stack
-     */
-    void *operator new([[maybe_unused]] size_t t) = delete;
-    void operator delete([[maybe_unused]] void *ptr) = delete;
+  /**
+   * Create ObjectOperator instance by new operator is forbidden, for the member
+   * holder is a JSHandle type. it must be created and destroyed on stack
+   */
+  void *operator new([[maybe_unused]] size_t t) = delete;
+  void operator delete([[maybe_unused]] void *ptr) = delete;
 
-    inline bool IsFound() const
-    {
-        return index_ != NOT_FOUND_INDEX;
+  inline bool IsFound() const { return index_ != NOT_FOUND_INDEX; }
+
+  inline bool IsFastMode() const { return IsFastModeField::Get(metaData_); }
+
+  inline void SetFastMode(bool flag) { IsFastModeField::Set(flag, &metaData_); }
+
+  inline void SetFoundDict(bool flag) {
+    IsFoundDictField::Set(flag, &metaData_);
+  }
+
+  inline bool IsFoundDict() { return IsFoundDictField::Get(metaData_); }
+
+  inline bool IsElement() const { return key_.IsEmpty(); }
+
+  inline bool GetThroughElement() const {
+    uint32_t len = EcmaStringAccessor(holder_->GetTaggedObject()).GetLength();
+    bool flag = elementIndex_ < len;
+    return key_.IsEmpty() && flag;
+  }
+
+  inline bool GetStringLength() const {
+    JSTaggedValue lenKey = thread_->GlobalConstants()->GetLengthString();
+    if (GetKey()->IsUndefined() || !GetKey()->IsString()) {
+      return false;
     }
+    EcmaString *proKey = EcmaString::Cast(GetKey()->GetTaggedObject());
+    return receiver_->IsString() &&
+           EcmaStringAccessor::StringsAreEqual(
+               proKey, EcmaString::Cast(lenKey.GetTaggedObject()));
+  }
 
-    inline bool IsFastMode() const
-    {
-        return IsFastModeField::Get(metaData_);
-    }
+  inline bool IsOnPrototype() const {
+    return IsOnPrototypeField::Get(metaData_);
+  }
 
-    inline void SetFastMode(bool flag)
-    {
-        IsFastModeField::Set(flag, &metaData_);
-    }
+  inline void SetIsOnPrototype(bool flag) {
+    IsOnPrototypeField::Set(flag, &metaData_);
+  }
 
-    inline void SetFoundDict(bool flag)
-    {
-        IsFoundDictField::Set(flag, &metaData_);
-    }
+  inline bool HasReceiver() const { return HasReceiverField::Get(metaData_); }
 
-    inline bool IsFoundDict()
-    {
-        return IsFoundDictField::Get(metaData_);
-    }
+  inline void SetHasReceiver(bool flag) {
+    HasReceiverField::Set(flag, &metaData_);
+  }
 
-    inline bool IsElement() const
-    {
-        return key_.IsEmpty();
-    }
+  inline bool IsTransition() const { return IsTransitionField::Get(metaData_); }
 
-    inline bool GetThroughElement() const
-    {
-        uint32_t len = EcmaStringAccessor(holder_->GetTaggedObject()).GetLength();
-        bool flag = elementIndex_ < len;
-        return key_.IsEmpty() && flag;
-    }
+  inline void SetIsTransition(bool flag) {
+    IsTransitionField::Set(flag, &metaData_);
+  }
 
-    inline bool GetStringLength() const
-    {
-        JSTaggedValue lenKey = thread_->GlobalConstants()->GetLengthString();
-        if (GetKey()->IsUndefined() || !GetKey()->IsString()) {
-            return false;
-        }
-        EcmaString *proKey = EcmaString::Cast(GetKey()->GetTaggedObject());
-        return receiver_->IsString() && EcmaStringAccessor::StringsAreEqual(proKey,
-            EcmaString::Cast(lenKey.GetTaggedObject()));
-    }
+  inline bool IsTSHClass() const { return IsTSHClassField::Get(metaData_); }
 
-    inline bool IsOnPrototype() const
-    {
-        return IsOnPrototypeField::Get(metaData_);
-    }
+  inline void SetIsTSHClass(bool flag) {
+    IsTSHClassField::Set(flag, &metaData_);
+  }
 
-    inline void SetIsOnPrototype(bool flag)
-    {
-        IsOnPrototypeField::Set(flag, &metaData_);
-    }
+  inline PropertyAttributes GetAttr() const { return attributes_; }
 
-    inline bool HasReceiver() const
-    {
-        return HasReceiverField::Get(metaData_);
-    }
+  inline void SetAttr(uint64_t attr) { attributes_ = PropertyAttributes(attr); }
 
-    inline void SetHasReceiver(bool flag)
-    {
-        HasReceiverField::Set(flag, &metaData_);
-    }
+  inline void SetAttr(const PropertyAttributes &attr) { attributes_ = attr; }
 
-    inline bool IsTransition() const
-    {
-        return IsTransitionField::Get(metaData_);
-    }
+  inline bool IsPrimitiveAttr() const { return !attributes_.GetValue(); }
 
-    inline void SetIsTransition(bool flag)
-    {
-        IsTransitionField::Set(flag, &metaData_);
-    }
+  inline bool IsWritable() const { return GetAttr().IsWritable(); }
 
-    inline bool IsTSHClass() const
-    {
-        return IsTSHClassField::Get(metaData_);
-    }
+  inline bool IsEnumerable() const { return GetAttr().IsEnumerable(); }
 
-    inline void SetIsTSHClass(bool flag)
-    {
-        IsTSHClassField::Set(flag, &metaData_);
-    }
+  inline bool IsConfigurable() const { return GetAttr().IsConfigurable(); }
 
-    inline PropertyAttributes GetAttr() const
-    {
-        return attributes_;
-    }
+  inline bool IsAccessorDescriptor() const { return GetAttr().IsAccessor(); }
 
-    inline void SetAttr(uint64_t attr)
-    {
-        attributes_ = PropertyAttributes(attr);
-    }
+  inline bool IsInlinedProps() const { return GetAttr().IsInlinedProps(); }
 
-    inline void SetAttr(const PropertyAttributes &attr)
-    {
-        attributes_ = attr;
-    }
+  inline void SetIsInlinedProps(bool flag) {
+    attributes_.SetIsInlinedProps(flag);
+  }
 
-    inline bool IsPrimitiveAttr() const
-    {
-        return !attributes_.GetValue();
-    }
+  inline Representation GetRepresentation() const {
+    return GetAttr().GetRepresentation();
+  }
 
-    inline bool IsWritable() const
-    {
-        return GetAttr().IsWritable();
+  inline JSTaggedValue GetValue() const {
+    if (value_.IsEmpty()) {
+      return JSTaggedValue::Undefined();
     }
+    return value_.GetTaggedValue();
+  }
 
-    inline bool IsEnumerable() const
-    {
-        return GetAttr().IsEnumerable();
+  JSHandle<JSTaggedValue> FastGetValue();
+  inline void SetValue(JSTaggedValue value) {
+    if (value_.IsEmpty()) {
+      value_ = JSMutableHandle<JSTaggedValue>(thread_, value);
     }
+    value_.Update(value);
+  }
 
-    inline bool IsConfigurable() const
-    {
-        return GetAttr().IsConfigurable();
-    }
+  inline void SetIndex(uint32_t index) { index_ = index; }
 
-    inline bool IsAccessorDescriptor() const
-    {
-        return GetAttr().IsAccessor();
-    }
+  inline uint32_t GetIndex() const { return index_; }
 
-    inline bool IsInlinedProps() const
-    {
-        return GetAttr().IsInlinedProps();
-    }
+  inline void SetElementOutOfBounds(bool val) { elementsOutOfBounds_ = val; }
 
-    inline void SetIsInlinedProps(bool flag)
-    {
-        attributes_.SetIsInlinedProps(flag);
-    }
+  inline bool GetElementOutOfBounds() const { return elementsOutOfBounds_; }
 
-    inline Representation GetRepresentation() const
-    {
-        return GetAttr().GetRepresentation();
-    }
+  inline bool HasHolder() const { return !holder_.IsEmpty(); }
 
-    inline JSTaggedValue GetValue() const
-    {
-        if (value_.IsEmpty()) {
-            return JSTaggedValue::Undefined();
-        }
-        return value_.GetTaggedValue();
-    }
+  inline JSHandle<JSTaggedValue> GetHolder() const { return holder_; }
 
-    JSHandle<JSTaggedValue> FastGetValue();
-    inline void SetValue(JSTaggedValue value)
-    {
-        if (value_.IsEmpty()) {
-            value_ = JSMutableHandle<JSTaggedValue>(thread_, value);
-        }
-        value_.Update(value);
-    }
+  inline JSHandle<JSTaggedValue> GetReceiver() const { return receiver_; }
 
-    inline void SetIndex(uint32_t index)
-    {
-        index_ = index;
+  inline JSHandle<JSTaggedValue> GetKey() const {
+    if (key_.IsEmpty()) {
+      return JSHandle<JSTaggedValue>(thread_, JSTaggedValue::Undefined());
     }
+    return key_;
+  }
 
-    inline uint32_t GetIndex() const
-    {
-        return index_;
-    }
+  inline bool KeyFromStringType() const { return keyFromStringType_; }
 
-    inline void SetElementOutOfBounds(bool val)
-    {
-        elementsOutOfBounds_ = val;
-    }
+  inline uint32_t GetElementIndex() const { return elementIndex_; }
 
-    inline bool GetElementOutOfBounds() const
-    {
-        return elementsOutOfBounds_;
-    }
+  inline JSThread *GetThread() const { return thread_; }
 
-    inline bool HasHolder() const
-    {
-        return !holder_.IsEmpty();
-    }
-
-    inline JSHandle<JSTaggedValue> GetHolder() const
-    {
-        return holder_;
-    }
-
-    inline JSHandle<JSTaggedValue> GetReceiver() const
-    {
-        return receiver_;
-    }
-
-    inline JSHandle<JSTaggedValue> GetKey() const
-    {
-        if (key_.IsEmpty()) {
-            return JSHandle<JSTaggedValue>(thread_, JSTaggedValue::Undefined());
-        }
-        return key_;
-    }
-
-    inline bool KeyFromStringType() const
-    {
-        return keyFromStringType_;
-    }
-
-    inline uint32_t GetElementIndex() const
-    {
-        return elementIndex_;
-    }
-
-    inline JSThread *GetThread() const
-    {
-        return thread_;
-    }
-
-    void ToPropertyDescriptor(PropertyDescriptor &desc) const;
-    SharedFieldType GetSharedFieldType() const;
-    void LookupProperty();
-    void GlobalLookupProperty();
-    inline void ReLookupPropertyInReceiver()
-    {
-        ResetState();
-        return LookupPropertyInlinedProps(JSHandle<JSObject>(receiver_));
-    }
-    inline void SetAsDefaultAttr()
-    {
-        SetFound(NOT_FOUND_INDEX, JSTaggedValue::Undefined(), PropertyAttributes::GetDefaultAttributes(), false, false);
-    }
-    bool UpdateDataValue(const JSHandle<JSObject> &receiver, const JSHandle<JSTaggedValue> &value,
-                         bool isInternalAccessor, bool mayThrow = false);
-    bool WriteDataPropertyInHolder(const PropertyDescriptor &desc)
-    {
-        JSHandle<JSObject> receiver(holder_);
-        return WriteDataProperty(receiver, desc);
-    }
-    bool WriteDataProperty(const JSHandle<JSObject> &receiver, const PropertyDescriptor &desc);
-    bool AddProperty(const JSHandle<JSObject> &receiver, const JSHandle<JSTaggedValue> &value, PropertyAttributes attr);
-    inline bool AddPropertyInHolder(const JSHandle<JSTaggedValue> &value, PropertyAttributes attr)
-    {
-        JSHandle<JSObject> obj(holder_);
-        return AddProperty(obj, value, attr);
-    }
-    void DeletePropertyInHolder();
-    static constexpr uint32_t NOT_FOUND_INDEX = std::numeric_limits<uint32_t>::max();
-    static JSTaggedValue ToHolder(const JSHandle<JSTaggedValue> &holder);
-    void AddPropertyInternal(const JSHandle<JSTaggedValue> &value);
-    void DefineSetter(const JSHandle<JSTaggedValue> &value);
-    void DefineGetter(const JSHandle<JSTaggedValue> &value);
+  void ToPropertyDescriptor(PropertyDescriptor &desc) const;
+  SharedFieldType GetSharedFieldType() const;
+  void LookupProperty();
+  void GlobalLookupProperty();
+  inline void ReLookupPropertyInReceiver() {
+    ResetState();
+    return LookupPropertyInlinedProps(JSHandle<JSObject>(receiver_));
+  }
+  inline void SetAsDefaultAttr() {
+    SetFound(NOT_FOUND_INDEX, JSTaggedValue::Undefined(),
+             PropertyAttributes::GetDefaultAttributes(), false, false);
+  }
+  bool UpdateDataValue(const JSHandle<JSObject> &receiver,
+                       const JSHandle<JSTaggedValue> &value,
+                       bool isInternalAccessor, bool mayThrow = false);
+  bool WriteDataPropertyInHolder(const PropertyDescriptor &desc) {
+    JSHandle<JSObject> receiver(holder_);
+    return WriteDataProperty(receiver, desc);
+  }
+  bool WriteDataProperty(const JSHandle<JSObject> &receiver,
+                         const PropertyDescriptor &desc);
+  bool AddProperty(const JSHandle<JSObject> &receiver,
+                   const JSHandle<JSTaggedValue> &value,
+                   PropertyAttributes attr);
+  inline bool AddPropertyInHolder(const JSHandle<JSTaggedValue> &value,
+                                  PropertyAttributes attr) {
+    JSHandle<JSObject> obj(holder_);
+    return AddProperty(obj, value, attr);
+  }
+  void DeletePropertyInHolder();
+  static constexpr uint32_t NOT_FOUND_INDEX =
+      std::numeric_limits<uint32_t>::max();
+  static JSTaggedValue ToHolder(const JSHandle<JSTaggedValue> &holder);
+  void AddPropertyInternal(const JSHandle<JSTaggedValue> &value);
+  void DefineSetter(const JSHandle<JSTaggedValue> &value);
+  void DefineGetter(const JSHandle<JSTaggedValue> &value);
 
 private:
-    static constexpr uint64_t ATTR_LENGTH = 5;
-    static constexpr uint64_t INDEX_LENGTH = 32;
+  static constexpr uint64_t ATTR_LENGTH = 5;
+  static constexpr uint64_t INDEX_LENGTH = 32;
 
-    using IsFastModeField = BitField<bool, 0, 1>;
-    using IsOnPrototypeField = IsFastModeField::NextFlag;  // 1: on prototype
-    using HasReceiverField = IsOnPrototypeField::NextFlag;
-    using IsTransitionField = HasReceiverField::NextFlag;
-    using IsTSHClassField = IsTransitionField::NextFlag;
-    // found dictionary obj between receriver and holder
-    using IsFoundDictField = IsTSHClassField::NextFlag;
+  using IsFastModeField = BitField<bool, 0, 1>;
+  using IsOnPrototypeField = IsFastModeField::NextFlag; // 1: on prototype
+  using HasReceiverField = IsOnPrototypeField::NextFlag;
+  using IsTransitionField = HasReceiverField::NextFlag;
+  using IsTSHClassField = IsTransitionField::NextFlag;
+  // found dictionary obj between receriver and holder
+  using IsFoundDictField = IsTSHClassField::NextFlag;
 
-    void UpdateHolder();
-    void UpdateIsTSHClass();
-    void StartLookUp(OperatorType type);
-    void StartGlobalLookUp(OperatorType type);
-    void HandleKey(const JSHandle<JSTaggedValue> &key);
-    uint32_t ComputeElementCapacity(uint32_t oldCapacity);
-    void SetFound(uint32_t index, JSTaggedValue value, uint64_t attr, bool mode, bool transition = false);
-    void UpdateFound(uint32_t index, uint64_t attr, bool mode, bool transition);
-    void ResetState();
-    void ResetStateForAddProperty();
-    inline void LookupPropertyInHolder()
-    {
-        JSHandle<JSObject> obj(holder_);
-        LookupPropertyInlinedProps(obj);
-    }
-    inline void GlobalLookupPropertyInHolder()
-    {
-        JSHandle<JSObject> obj(holder_);
-        LookupGlobal(obj);
-    }
-    void LookupGlobal(const JSHandle<JSObject> &obj);
-    void LookupPropertyInlinedProps(const JSHandle<JSObject> &obj);
-    void LookupElementInlinedProps(const JSHandle<JSObject> &obj);
-    void WriteElement(const JSHandle<JSObject> &receiver, const PropertyDescriptor &desc);
-    void WriteElement(const JSHandle<JSObject> &receiver, JSHandle<JSTaggedValue> value) const;
-    void DeleteElementInHolder() const;
-    bool UpdateValueAndDetails(const JSHandle<JSObject> &receiver, const JSHandle<JSTaggedValue> &value,
-                               PropertyAttributes attr, bool attrChanged);
-    void TransitionForAttributeChanged(const JSHandle<JSObject> &receiver, PropertyAttributes attr);
-    JSThread *thread_{nullptr};
-    JSMutableHandle<JSTaggedValue> value_{};
-    JSMutableHandle<JSTaggedValue> holder_{};
-    JSMutableHandle<JSTaggedValue> receiver_{};
-    JSHandle<JSTaggedValue> key_{};
-    uint32_t elementIndex_{NOT_FOUND_INDEX};
-    uint32_t index_{NOT_FOUND_INDEX};
-    PropertyAttributes attributes_;
-    uint32_t metaData_{0};
-    int receiverHoleEntry_{-1};
-    bool keyFromStringType_{false};
-    bool elementsOutOfBounds_{false};
+  void UpdateHolder();
+  void UpdateIsTSHClass();
+  void StartLookUp(OperatorType type);
+  void StartGlobalLookUp(OperatorType type);
+  void HandleKey(const JSHandle<JSTaggedValue> &key);
+  uint32_t ComputeElementCapacity(uint32_t oldCapacity);
+  void SetFound(uint32_t index, JSTaggedValue value, uint64_t attr, bool mode,
+                bool transition = false);
+  void UpdateFound(uint32_t index, uint64_t attr, bool mode, bool transition);
+  void ResetState();
+  void ResetStateForAddProperty();
+  inline void LookupPropertyInHolder() {
+    JSHandle<JSObject> obj(holder_);
+    LookupPropertyInlinedProps(obj);
+  }
+  inline void GlobalLookupPropertyInHolder() {
+    JSHandle<JSObject> obj(holder_);
+    LookupGlobal(obj);
+  }
+  void LookupGlobal(const JSHandle<JSObject> &obj);
+  void LookupPropertyInlinedProps(const JSHandle<JSObject> &obj);
+  void LookupElementInlinedProps(const JSHandle<JSObject> &obj);
+  void WriteElement(const JSHandle<JSObject> &receiver,
+                    const PropertyDescriptor &desc);
+  void WriteElement(const JSHandle<JSObject> &receiver,
+                    JSHandle<JSTaggedValue> value) const;
+  void DeleteElementInHolder() const;
+  bool UpdateValueAndDetails(const JSHandle<JSObject> &receiver,
+                             const JSHandle<JSTaggedValue> &value,
+                             PropertyAttributes attr, bool attrChanged);
+  void TransitionForAttributeChanged(const JSHandle<JSObject> &receiver,
+                                     PropertyAttributes attr);
+  JSThread *thread_{nullptr};
+  JSMutableHandle<JSTaggedValue> value_{};
+  JSMutableHandle<JSTaggedValue> holder_{};
+  JSMutableHandle<JSTaggedValue> receiver_{};
+  JSHandle<JSTaggedValue> key_{};
+  uint32_t elementIndex_{NOT_FOUND_INDEX};
+  uint32_t index_{NOT_FOUND_INDEX};
+  PropertyAttributes attributes_;
+  uint32_t metaData_{0};
+  int receiverHoleEntry_{-1};
+  bool keyFromStringType_{false};
+  bool elementsOutOfBounds_{false};
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_OBJECT_OPERATOR_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_OBJECT_OPERATOR_H

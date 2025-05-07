@@ -16,28 +16,28 @@
 #ifndef AVBUFFER_CAPI_MOCK_H
 #define AVBUFFER_CAPI_MOCK_H
 
+#include "avbuffer_mock.h"
 #include <map>
 #include <mutex>
-#include "avbuffer_mock.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 class AVBufferCapiMock : public AVBufferMock {
 public:
-    explicit AVBufferCapiMock(OH_AVBuffer *buffer) : buffer_(buffer) {}
-    ~AVBufferCapiMock() = default;
-    uint8_t *GetAddr() override;
-    int32_t GetCapacity() override;
-    int32_t GetBufferAttr(OH_AVCodecBufferAttr &attr) override;
-    int32_t SetBufferAttr(const OH_AVCodecBufferAttr &attr) override;
-    std::shared_ptr<FormatMock> GetParameter() override;
-    int32_t SetParameter(const std::shared_ptr<FormatMock> &format) override;
-    sptr<SurfaceBuffer> GetNativeBuffer() override;
-    int32_t Destroy() override;
-    OH_AVBuffer *GetAVBuffer();
+  explicit AVBufferCapiMock(OH_AVBuffer *buffer) : buffer_(buffer) {}
+  ~AVBufferCapiMock() = default;
+  uint8_t *GetAddr() override;
+  int32_t GetCapacity() override;
+  int32_t GetBufferAttr(OH_AVCodecBufferAttr &attr) override;
+  int32_t SetBufferAttr(const OH_AVCodecBufferAttr &attr) override;
+  std::shared_ptr<FormatMock> GetParameter() override;
+  int32_t SetParameter(const std::shared_ptr<FormatMock> &format) override;
+  sptr<SurfaceBuffer> GetNativeBuffer() override;
+  int32_t Destroy() override;
+  OH_AVBuffer *GetAVBuffer();
 
 private:
-    OH_AVBuffer *buffer_;
+  OH_AVBuffer *buffer_;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

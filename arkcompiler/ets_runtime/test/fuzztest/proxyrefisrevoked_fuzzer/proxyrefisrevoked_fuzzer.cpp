@@ -13,34 +13,32 @@
  * limitations under the License.
  */
 
+#include "proxyrefisrevoked_fuzzer.h"
 #include "ecmascript/global_env.h"
 #include "ecmascript/napi/include/jsnapi.h"
 #include "ecmascript/napi/jsnapi_helper.h"
-#include "proxyrefisrevoked_fuzzer.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void ProxyRefIsRevokedFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    Local<ProxyRef> tag = ProxyRef::New(vm);
-    tag->IsRevoked();
-    JSNApi::DestroyJSVM(vm);
+void ProxyRefIsRevokedFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<ProxyRef> tag = ProxyRef::New(vm);
+  tag->IsRevoked();
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::ProxyRefIsRevokedFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::ProxyRefIsRevokedFuzzTest(data, size);
+  return 0;
 }

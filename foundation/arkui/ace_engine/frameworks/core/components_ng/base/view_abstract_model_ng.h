@@ -657,8 +657,8 @@ public:
         ViewAbstract::SetSharedTransition(shareId, option);
     }
 
-    void SetGeometryTransition(const std::string& id,
-        bool followWithoutTransition = false, bool doRegisterSharedTransition = true) override
+    void SetGeometryTransition(
+        const std::string& id, bool followWithoutTransition = false, bool doRegisterSharedTransition = true) override
     {
         ViewAbstract::SetGeometryTransition(id, followWithoutTransition, doRegisterSharedTransition);
     }
@@ -1066,8 +1066,7 @@ public:
         ViewAbstract::SetOnAreaChanged(std::move(areaChangeCallback));
     }
 
-    void SetOnSizeChanged(
-        std::function<void(const RectF& oldRect, const RectF& rect)>&& onSizeChanged) override
+    void SetOnSizeChanged(std::function<void(const RectF& oldRect, const RectF& rect)>&& onSizeChanged) override
     {
         ViewAbstract::SetOnSizeChanged(std::move(onSizeChanged));
     }
@@ -1226,13 +1225,10 @@ public:
     void BindSheet(bool isShow, std::function<void(const std::string&)>&& callback, std::function<void()>&& buildFunc,
         std::function<void()>&& titleBuildFunc, NG::SheetStyle& sheetStyle, std::function<void()>&& onAppear,
         std::function<void()>&& onDisappear, std::function<void()>&& shouldDismiss,
-        std::function<void(const int32_t info)>&& onWillDismiss,
-        std::function<void()>&& onWillAppear, std::function<void()>&& onWillDisappear,
-        std::function<void(const float)>&& onHeightDidChange,
-        std::function<void(const float)>&& onDetentsDidChange,
-        std::function<void(const float)>&& onWidthDidChange,
-        std::function<void(const float)>&& onTypeDidChange,
-        std::function<void()>&& sheetSpringBack) override;
+        std::function<void(const int32_t info)>&& onWillDismiss, std::function<void()>&& onWillAppear,
+        std::function<void()>&& onWillDisappear, std::function<void(const float)>&& onHeightDidChange,
+        std::function<void(const float)>&& onDetentsDidChange, std::function<void(const float)>&& onWidthDidChange,
+        std::function<void(const float)>&& onTypeDidChange, std::function<void()>&& sheetSpringBack) override;
     RefPtr<PipelineContext> GetSheetContext(NG::SheetStyle& sheetStyle);
     void DismissSheet() override;
     void DismissContentCover() override;

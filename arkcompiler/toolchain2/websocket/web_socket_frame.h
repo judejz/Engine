@@ -16,59 +16,55 @@
 #ifndef ARKCOMPILER_TOOLCHAIN_WEBSOCKET_WS_FRAME_H
 #define ARKCOMPILER_TOOLCHAIN_WEBSOCKET_WS_FRAME_H
 
-#include <string>
 #include <cstdint>
+#include <string>
 
 namespace OHOS::ArkCompiler::Toolchain {
 enum class FrameType : uint8_t {
-    CONTINUATION = 0x0,
-    TEXT = 0x1,
-    BINARY = 0x2,
-    CLOSE = 0x8,
-    PING = 0x9,
-    PONG = 0xa,
+  CONTINUATION = 0x0,
+  TEXT = 0x1,
+  BINARY = 0x2,
+  CLOSE = 0x8,
+  PING = 0x9,
+  PONG = 0xa,
 };
 
-constexpr inline bool IsControlFrame(uint8_t opcode)
-{
-    return opcode >= static_cast<uint8_t>(FrameType::CLOSE);
+constexpr inline bool IsControlFrame(uint8_t opcode) {
+  return opcode >= static_cast<uint8_t>(FrameType::CLOSE);
 }
 
-template<typename T, typename = std::enable_if_t<std::is_enum_v<T>>>
-constexpr inline auto EnumToNumber(T type)
-{
-    using UnderlyingT = std::underlying_type_t<T>;
-    return static_cast<UnderlyingT>(type);
+template <typename T, typename = std::enable_if_t<std::is_enum_v<T>>>
+constexpr inline auto EnumToNumber(T type) {
+  using UnderlyingT = std::underlying_type_t<T>;
+  return static_cast<UnderlyingT>(type);
 }
 
 struct WebSocketFrame {
-    static constexpr size_t MASK_LEN = 4;
-    static constexpr size_t HEADER_LEN = 2;
-    static constexpr size_t ONE_BYTE_LENTH_ENC_LIMIT = 125;
-    static constexpr size_t TWO_BYTES_LENTH_ENC = 126;
-    static constexpr size_t TWO_BYTES_LENTH = 2;
-    static constexpr size_t TWO_BYTES_LENGTH_LIMIT = 65536;
-    static constexpr size_t EIGHT_BYTES_LENTH_ENC = 127;
-    static constexpr size_t EIGHT_BYTES_LENTH = 8;
+  static constexpr size_t MASK_LEN = 4;
+  static constexpr size_t HEADER_LEN = 2;
+  static constexpr size_t ONE_BYTE_LENTH_ENC_LIMIT = 125;
+  static constexpr size_t TWO_BYTES_LENTH_ENC = 126;
+  static constexpr size_t TWO_BYTES_LENTH = 2;
+  static constexpr size_t TWO_BYTES_LENGTH_LIMIT = 65536;
+  static constexpr size_t EIGHT_BYTES_LENTH_ENC = 127;
+  static constexpr size_t EIGHT_BYTES_LENTH = 8;
 
-    uint64_t payloadLen = 0;
-    uint8_t fin = 0;
-    uint8_t opcode = 0;
-    uint8_t mask = 0;
-    uint8_t maskingKey[MASK_LEN] = {0};
-    std::string payload;
+  uint64_t payloadLen = 0;
+  uint8_t fin = 0;
+  uint8_t opcode = 0;
+  uint8_t mask = 0;
+  uint8_t maskingKey[MASK_LEN] = {0};
+  std::string payload;
 
-    WebSocketFrame() = default;
-    explicit WebSocketFrame(const uint8_t headerRaw[HEADER_LEN])
-        : payloadLen(static_cast<uint64_t>(headerRaw[1]) & 0x7f),
-          fin(static_cast<uint8_t>((headerRaw[0] >> MSB_SHIFT_COUNT) & 0x1)),
-          opcode(static_cast<uint8_t>(headerRaw[0] & 0xf)),
-          mask(static_cast<uint8_t>((headerRaw[1] >> MSB_SHIFT_COUNT) & 0x1))
-    {
-    }
+  WebSocketFrame() = default;
+  explicit WebSocketFrame(const uint8_t headerRaw[HEADER_LEN])
+      : payloadLen(static_cast<uint64_t>(headerRaw[1]) & 0x7f),
+        fin(static_cast<uint8_t>((headerRaw[0] >> MSB_SHIFT_COUNT) & 0x1)),
+        opcode(static_cast<uint8_t>(headerRaw[0] & 0xf)),
+        mask(static_cast<uint8_t>((headerRaw[1] >> MSB_SHIFT_COUNT) & 0x1)) {}
 
 private:
-    static constexpr int MSB_SHIFT_COUNT = 7;
+  static constexpr int MSB_SHIFT_COUNT = 7;
 };
 } // namespace OHOS::ArkCompiler::Toolchain
 

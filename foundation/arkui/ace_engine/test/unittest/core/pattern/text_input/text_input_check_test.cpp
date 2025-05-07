@@ -56,9 +56,7 @@ HWTEST_F(TextInputCheckTest, CheckAutoSave002, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and SetEnableAutoFill true.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetEnableAutoFill(true);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetEnableAutoFill(true); });
     GetFocus();
 
     /**
@@ -78,9 +76,7 @@ HWTEST_F(TextInputCheckTest, CheckAutoSave003, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and set textValue empty.
      */
-    CreateTextField("", "", [](TextFieldModelNG model) {
-        model.SetEnableAutoFill(true);
-    });
+    CreateTextField("", "", [](TextFieldModelNG model) { model.SetEnableAutoFill(true); });
     GetFocus();
 
     /**
@@ -1097,4 +1093,4 @@ HWTEST_F(TextInputCheckTest, GetCaretMetrics, TestSize.Level1)
     EXPECT_EQ(caretMetrics.offset, OffsetF(0, 0));
     EXPECT_EQ(caretMetrics.height, 50);
 }
-}
+} // namespace OHOS::Ace::NG

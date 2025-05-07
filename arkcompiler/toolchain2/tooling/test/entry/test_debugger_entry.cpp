@@ -16,13 +16,12 @@
 #include "tooling/test/utils/test_entry.h"
 
 namespace panda::ecmascript::tooling::test {
-extern "C" bool StartDebug(const std::string &name, EcmaVM *vm, bool isDebugMode)
-{
-    return StartDebuggerImpl(name, vm, isDebugMode);
+extern "C" bool StartDebug(const std::string &name, EcmaVM *vm,
+                           bool isDebugMode) {
+  return StartDebuggerImpl(name, vm, isDebugMode);
 }
 
-extern "C" bool StopDebug(const std::string &name)
-{
-    return StopDebuggerImpl(name);
+extern "C" bool StopDebug(const std::string &name) {
+  return StopDebuggerImpl(name);
 }
-}  // namespace panda::ecmascript::tooling::test
+} // namespace panda::ecmascript::tooling::test

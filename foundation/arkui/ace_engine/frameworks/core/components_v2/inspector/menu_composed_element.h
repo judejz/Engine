@@ -38,7 +38,6 @@ public:
     {
         return MenuElement::TypeId();
     }
-
 };
 
 } // namespace OHOS::Ace::V2

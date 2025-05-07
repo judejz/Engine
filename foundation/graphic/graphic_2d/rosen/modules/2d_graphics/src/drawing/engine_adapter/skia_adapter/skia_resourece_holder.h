@@ -17,8 +17,9 @@
 #define SKIA_RESOURCE_HOLDER_H
 #include <unordered_map>
 
-#include "impl_interface/resource_holder_impl.h"
 #include "skia_image.h"
+
+#include "impl_interface/resource_holder_impl.h"
 
 namespace OHOS {
 namespace Rosen {

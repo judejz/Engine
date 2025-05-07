@@ -22,16 +22,15 @@ using namespace std;
 
 namespace OHOS {
 namespace HiviewDFX {
-static napi_value Export(napi_env env, napi_value exports)
-{
-    std::vector<unique_ptr<NExporter>> products;
-    products.emplace_back(make_unique<HilogNapi>(env, exports));
-    for (auto &&product : products) {
-        if (!product->Export(env, exports)) {
-            return nullptr;
-        }
+static napi_value Export(napi_env env, napi_value exports) {
+  std::vector<unique_ptr<NExporter>> products;
+  products.emplace_back(make_unique<HilogNapi>(env, exports));
+  for (auto &&product : products) {
+    if (!product->Export(env, exports)) {
+      return nullptr;
     }
-    return exports;
+  }
+  return exports;
 }
 
 NAPI_MODULE(hilog, Export)

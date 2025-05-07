@@ -20,9 +20,10 @@
 #include <memory>
 #include <vector>
 
+#include "rdb_predicates.h"
+
 #include "plugins/file/photo_access_helper/android/album_result_set.h"
 #include "plugins/file/photo_access_helper/android/photo_result_set.h"
-#include "rdb_predicates.h"
 
 namespace OHOS::Plugin {
 class PhotoPluginJni final {
@@ -36,11 +37,11 @@ public:
     static void onPickerResult(JNIEnv* env, jobject thiz, jobject rst, jint errCode);
 
     // Called by C++
-    static void startPhotoPicker(std::string &type);
-    static std::shared_ptr<Media::ResultSet> queryPhoto(const NativeRdb::RdbPredicates &queryArgs,
-        std::vector<std::string> &selectionArgs, std::vector<std::string> &projection);
-    static std::shared_ptr<Media::ResultSet> queryAlbum(const NativeRdb::RdbPredicates &queryArgs,
-        std::vector<std::string> &selectionArgs, std::vector<std::string> &projection);
+    static void startPhotoPicker(std::string& type);
+    static std::shared_ptr<Media::ResultSet> queryPhoto(const NativeRdb::RdbPredicates& queryArgs,
+        std::vector<std::string>& selectionArgs, std::vector<std::string>& projection);
+    static std::shared_ptr<Media::ResultSet> queryAlbum(const NativeRdb::RdbPredicates& queryArgs,
+        std::vector<std::string>& selectionArgs, std::vector<std::string>& projection);
     static bool checkPermission();
 };
 } // namespace OHOS::Plugin

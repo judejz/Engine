@@ -15,5 +15,4 @@
 
 #include "ecmascript/base/string_helper.h"
 
-namespace panda::ecmascript::base {
-}  // namespace panda::ecmascript::base
+namespace panda::ecmascript::base {} // namespace panda::ecmascript::base

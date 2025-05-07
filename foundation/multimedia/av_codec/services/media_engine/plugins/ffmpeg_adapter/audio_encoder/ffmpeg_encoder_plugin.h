@@ -16,11 +16,11 @@
 #ifndef FFMPEG_ENCODER_PLUGIN_H
 #define FFMPEG_ENCODER_PLUGIN_H
 
-#include <functional>
-#include <memory>
-#include "plugin/codec_plugin.h"
-#include "plugin/plugin_definition.h"
 #include "ffmpeg_aac_encoder_plugin.h"
 #include "ffmpeg_flac_encoder_plugin.h"
+#include "plugin/codec_plugin.h"
+#include "plugin/plugin_definition.h"
+#include <functional>
+#include <memory>
 
 #endif // FFMPEG_ENCODER_PLUGIN_H

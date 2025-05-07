@@ -25,39 +25,35 @@
 
 namespace OHOS {
 namespace MMI {
-template<class T>
-size_t GetObject(T &object, const uint8_t *data, size_t size)
-{
-    size_t objectSize = sizeof(object);
-    if (objectSize > size) {
-        return 0;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
-    if (ret != EOK) {
-        return 0;
-    }
-    return objectSize;
+template <class T>
+size_t GetObject(T &object, const uint8_t *data, size_t size) {
+  size_t objectSize = sizeof(object);
+  if (objectSize > size) {
+    return 0;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
+  if (ret != EOK) {
+    return 0;
+  }
+  return objectSize;
 }
 
-void SetDisplayBindFuzzTest(const uint8_t* data, size_t size)
-{
-    size_t startPos = 0;
-    int32_t deviceId;
-    startPos += GetObject<int32_t>(deviceId, data + startPos, size - startPos);
-    int32_t displayId;
-    startPos += GetObject<int32_t>(displayId, data + startPos, size - startPos);
-    std::string msg(reinterpret_cast<const char*>(data), size);
-    MMI_HILOGD("SetDisplayBind start");
-    InputManager::GetInstance()->SetDisplayBind(deviceId, displayId, msg);
+void SetDisplayBindFuzzTest(const uint8_t *data, size_t size) {
+  size_t startPos = 0;
+  int32_t deviceId;
+  startPos += GetObject<int32_t>(deviceId, data + startPos, size - startPos);
+  int32_t displayId;
+  startPos += GetObject<int32_t>(displayId, data + startPos, size - startPos);
+  std::string msg(reinterpret_cast<const char *>(data), size);
+  MMI_HILOGD("SetDisplayBind start");
+  InputManager::GetInstance()->SetDisplayBind(deviceId, displayId, msg);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::MMI::SetDisplayBindFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::MMI::SetDisplayBindFuzzTest(data, size);
+  return 0;
 }
-

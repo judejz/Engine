@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "core/components_ng/base/frame_node.h"
 #include "test/mock/core/render/mock_rosen_render_context.h"
+
+#include "core/components_ng/base/frame_node.h"
 
 namespace OHOS::Ace::NG {
 void RenderContext::SetRequestFrame(const std::function<void()>& requestFrame)

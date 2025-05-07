@@ -25,33 +25,31 @@
 namespace panda::ecmascript::tooling {
 class OverlayImpl final {
 public:
-    OverlayImpl() = default;
-    ~OverlayImpl() = default;
+  OverlayImpl() = default;
+  ~OverlayImpl() = default;
 
-    class DispatcherImpl final : public DispatcherBase {
-    public:
-        DispatcherImpl(ProtocolChannel *channel, std::unique_ptr<OverlayImpl> overlay)
-            : DispatcherBase(channel), overlay_(std::move(overlay)) {}
-        ~DispatcherImpl() override = default;
-        void Disable(const DispatchRequest &request);
-        void Dispatch(const DispatchRequest &request) override;
+  class DispatcherImpl final : public DispatcherBase {
+  public:
+    DispatcherImpl(ProtocolChannel *channel,
+                   std::unique_ptr<OverlayImpl> overlay)
+        : DispatcherBase(channel), overlay_(std::move(overlay)) {}
+    ~DispatcherImpl() override = default;
+    void Disable(const DispatchRequest &request);
+    void Dispatch(const DispatchRequest &request) override;
 
-        enum class Method {
-            DISABLE,
-            UNKNOWN
-        };
-        Method GetMethodEnum(const std::string& method);
+    enum class Method { DISABLE, UNKNOWN };
+    Method GetMethodEnum(const std::string &method);
 
-    private:
-        NO_COPY_SEMANTIC(DispatcherImpl);
-        NO_MOVE_SEMANTIC(DispatcherImpl);
+  private:
+    NO_COPY_SEMANTIC(DispatcherImpl);
+    NO_MOVE_SEMANTIC(DispatcherImpl);
 
-        std::unique_ptr<OverlayImpl> overlay_ {};
-    };
+    std::unique_ptr<OverlayImpl> overlay_{};
+  };
 
 private:
-    NO_COPY_SEMANTIC(OverlayImpl);
-    NO_MOVE_SEMANTIC(OverlayImpl);
+  NO_COPY_SEMANTIC(OverlayImpl);
+  NO_MOVE_SEMANTIC(OverlayImpl);
 };
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling
 #endif

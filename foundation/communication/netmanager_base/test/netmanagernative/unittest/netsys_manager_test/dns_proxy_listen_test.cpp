@@ -14,20 +14,20 @@
  */
 
 #include <gtest/gtest.h>
-#include <sys/socket.h>
 #include <netinet/in.h>
+#include <sys/socket.h>
 
-#include <poll.h>
 #include <fcntl.h>
+#include <poll.h>
 
 #include "iservice_registry.h"
 
-#include "net_conn_manager_test_util.h"
-#include "netsys_native_service_proxy.h"
-#include "system_ability_definition.h"
-#include "securec.h"
 #include "dns_config_client.h"
+#include "net_conn_manager_test_util.h"
 #include "netnative_log_wrapper.h"
+#include "netsys_native_service_proxy.h"
+#include "securec.h"
+#include "system_ability_definition.h"
 
 #define private public
 #include "dns_proxy_listen.h"

@@ -23,7 +23,7 @@ std::shared_ptr<RSTextBlobBuilder> TexgineTextBlobBuilder::GetTextBlobBuilder() 
     return textBlobBuilder_;
 }
 
-const RSTextBlobBuilder::RunBuffer& TexgineTextBlobBuilder::AllocRunPos(const TexgineFont &font, int count)
+const RSTextBlobBuilder::RunBuffer& TexgineTextBlobBuilder::AllocRunPos(const TexgineFont& font, int count)
 {
     return textBlobBuilder_->AllocRunPos(*font.GetFont(), count);
 }

@@ -22,17 +22,18 @@
 #ifdef HILOG_ENABLE
 
 enum CfLogLevel {
-    CF_LOG_LEVEL_I,
-    CF_LOG_LEVEL_E,
-    CF_LOG_LEVEL_W,
-    CF_LOG_LEVEL_D,
+  CF_LOG_LEVEL_I,
+  CF_LOG_LEVEL_E,
+  CF_LOG_LEVEL_W,
+  CF_LOG_LEVEL_D,
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void CfLog(uint32_t logLevel, const char *funcName, uint32_t lineNo, const char *format, ...);
+void CfLog(uint32_t logLevel, const char *funcName, uint32_t lineNo,
+           const char *format, ...);
 
 #ifdef __cplusplus
 }
@@ -54,10 +55,18 @@ void CfLog(uint32_t logLevel, const char *funcName, uint32_t lineNo, const char 
 
 #include <stdio.h>
 
-#define CF_LOG_D(fmt, ...) printf("[CertificateFramework][D][%s]: " fmt "\n", __FUNCTION__, ##__VA_ARGS__)
-#define CF_LOG_I(fmt, ...) printf("[CertificateFramework][I][%s]: " fmt "\n", __FUNCTION__, ##__VA_ARGS__)
-#define CF_LOG_W(fmt, ...) printf("[CertificateFramework][W][%s]: " fmt "\n", __FUNCTION__, ##__VA_ARGS__)
-#define CF_LOG_E(fmt, ...) printf("[CertificateFramework][E][%s]: " fmt "\n", __FUNCTION__, ##__VA_ARGS__)
+#define CF_LOG_D(fmt, ...)                                                     \
+  printf("[CertificateFramework][D][%s]: " fmt "\n", __FUNCTION__,             \
+         ##__VA_ARGS__)
+#define CF_LOG_I(fmt, ...)                                                     \
+  printf("[CertificateFramework][I][%s]: " fmt "\n", __FUNCTION__,             \
+         ##__VA_ARGS__)
+#define CF_LOG_W(fmt, ...)                                                     \
+  printf("[CertificateFramework][W][%s]: " fmt "\n", __FUNCTION__,             \
+         ##__VA_ARGS__)
+#define CF_LOG_E(fmt, ...)                                                     \
+  printf("[CertificateFramework][E][%s]: " fmt "\n", __FUNCTION__,             \
+         ##__VA_ARGS__)
 
 #endif
 

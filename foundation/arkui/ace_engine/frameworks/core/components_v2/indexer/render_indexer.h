@@ -22,8 +22,8 @@
 #include "core/components/display/render_display.h"
 #include "core/components/focus_animation/render_focus_animation.h"
 #include "core/components_v2/indexer/indexer_component.h"
-#include "core/components_v2/indexer/render_indexer_item.h"
 #include "core/components_v2/indexer/indexer_event_info.h"
+#include "core/components_v2/indexer/render_indexer_item.h"
 #include "core/components_v2/indexer/render_popup_list.h"
 #include "core/gestures/drag_recognizer.h"
 #include "core/gestures/raw_recognizer.h"
@@ -116,7 +116,7 @@ public:
 
     Color& GetBubbleBackgroundColor()
     {
-        return  color_;
+        return color_;
     }
 
     RefPtr<TextComponent> GetBubbleText() const
@@ -171,11 +171,11 @@ protected:
 
     RefPtr<RawRecognizer> touchRecognizer_;
     RefPtr<TextComponent> bubbleText_;
-    RefPtr<RenderBox> bubbleBox_;                   // reference of the bubble box render node
-    RefPtr<RenderDisplay> bubbleDisplay_;           // reference of the bubble box render node
-    RefPtr<RenderPopupList> popupList_;             // reference of the popup list render node
-    RefPtr<RenderDisplay> popupListDisplay_;        // reference of the popup list render node
-    RefPtr<Animator> bubbleController_;             // control bubble appear and disappear
+    RefPtr<RenderBox> bubbleBox_;            // reference of the bubble box render node
+    RefPtr<RenderDisplay> bubbleDisplay_;    // reference of the bubble box render node
+    RefPtr<RenderPopupList> popupList_;      // reference of the popup list render node
+    RefPtr<RenderDisplay> popupListDisplay_; // reference of the popup list render node
+    RefPtr<Animator> bubbleController_;      // control bubble appear and disappear
     Offset touchPostion_;
     std::list<RefPtr<RenderNode>> items_;
     std::vector<std::u16string> valueArray_;

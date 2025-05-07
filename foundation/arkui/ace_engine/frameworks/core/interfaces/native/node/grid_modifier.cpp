@@ -17,11 +17,11 @@
 #include <unordered_map>
 
 #include "core/components/scroll/scroll_bar_theme.h"
-#include "core/components_ng/pattern/grid/grid_model_ng.h"
 #include "core/components_ng/base/ui_node.h"
+#include "core/components_ng/pattern/grid/grid_model_ng.h"
 #include "core/components_ng/pattern/scrollable/scrollable_model_ng.h"
-#include "core/pipeline_ng/pipeline_context.h"
 #include "core/interfaces/native/node/node_adapter_impl.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
 const std::string DEFAULT_ROWS_TEMPLATE = "1fr";
@@ -466,9 +466,8 @@ const ArkUIGridModifier* GetGridModifier()
 
 const CJUIGridModifier* GetCJUIGridModifier()
 {
-    static const CJUIGridModifier modifier = {
-        SetGridColumnsTemplate, ResetGridColumnsTemplate, SetGridRowsTemplate, ResetGridRowsTemplate,
-        SetGridColumnsGap, ResetGridColumnsGap, SetGridRowsGap, ResetGridRowsGap,
+    static const CJUIGridModifier modifier = { SetGridColumnsTemplate, ResetGridColumnsTemplate, SetGridRowsTemplate,
+        ResetGridRowsTemplate, SetGridColumnsGap, ResetGridColumnsGap, SetGridRowsGap, ResetGridRowsGap,
         SetGridScrollBar, ResetGridScrollBar, SetGridScrollBarWidth, ResetGridScrollBarWidth, SetGridScrollBarColor,
         ResetGridScrollBarColor, SetGridCachedCount, ResetGridCachedCount, SetGridEditMode, ResetGridEditMode,
         SetGridMultiSelectable, ResetGridMultiSelectable, SetGridMaxCount, ResetGridMaxCount, SetGridMinCount,

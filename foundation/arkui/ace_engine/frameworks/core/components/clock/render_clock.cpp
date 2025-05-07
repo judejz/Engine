@@ -44,7 +44,7 @@ std::function<void()> GenerateClockHandLoadFailCallback(const RefPtr<RenderImage
     InternalResource::ResourceId resourceIdForNight)
 {
     auto clockHandLoadFailCallback = [wp = AceType::WeakClaim(AceType::RawPtr(renderClockHand)), hoursWest, handType,
-        resourceIdForDay, resourceIdForNight]() {
+                                         resourceIdForDay, resourceIdForNight]() {
         auto renderClockHand = wp.Upgrade();
         if (!renderClockHand) {
             LOGE("renderClockHand upgrade fail when try handle clock hand load fail event");
@@ -117,12 +117,11 @@ void RenderClock::Update(const RefPtr<Component>& component)
         return;
     }
     auto inputDigitSizeRatio = declaration_->GetDigitSizeRatio();
-    digitSizeRatio_ = InRegion(EPSILON, DIGIT_SIZE_RATIO_UPPER_BOUND, inputDigitSizeRatio) ? inputDigitSizeRatio
-                                                                                           : digitSizeRatio_;
+    digitSizeRatio_ =
+        InRegion(EPSILON, DIGIT_SIZE_RATIO_UPPER_BOUND, inputDigitSizeRatio) ? inputDigitSizeRatio : digitSizeRatio_;
     auto inputDigitRadiusRatio = declaration_->GetDigitRadiusRatio();
-    digitRadiusRatio_ = InRegion(EPSILON, DIGIT_RADIUS_RATIO_UPPER_BOUND, inputDigitRadiusRatio)
-                            ? inputDigitRadiusRatio
-                            : digitRadiusRatio_;
+    digitRadiusRatio_ = InRegion(EPSILON, DIGIT_RADIUS_RATIO_UPPER_BOUND, inputDigitRadiusRatio) ? inputDigitRadiusRatio
+                                                                                                 : digitRadiusRatio_;
 
     // update attributes and styles for night mode
     clockFaceNightSrc_ = declaration_->GetClockFaceNightSrc();
@@ -137,8 +136,7 @@ void RenderClock::Update(const RefPtr<Component>& component)
     auto timeOfNow = GetTimeOfNow(hoursWest);
     IsDayTime(timeOfNow) ? UseDayConfig() : UseNightConfig();
     renderHourHand_->SetLoadFailCallback(GenerateClockHandLoadFailCallback(renderHourHand_, hoursWest, "hour",
-        InternalResource::ResourceId::FA_CLOCK_WIDGET_HOUR,
-        InternalResource::ResourceId::FA_BLACK_CLOCK_WIDGET_HOUR));
+        InternalResource::ResourceId::FA_CLOCK_WIDGET_HOUR, InternalResource::ResourceId::FA_BLACK_CLOCK_WIDGET_HOUR));
     renderMinuteHand_->SetLoadFailCallback(GenerateClockHandLoadFailCallback(renderMinuteHand_, hoursWest, "minute",
         InternalResource::ResourceId::FA_CLOCK_WIDGET_MINUTE,
         InternalResource::ResourceId::FA_BLACK_CLOCK_WIDGET_MINUTE));
@@ -218,7 +216,7 @@ void RenderClock::UpdateAccessibilityInfo(double hour, double minute)
         return;
     }
     std::string prefix = minute < 10 ? "0" : "";
-    std::string minuteToString =  prefix.append(std::to_string(static_cast<int32_t>(minute)));
+    std::string minuteToString = prefix.append(std::to_string(static_cast<int32_t>(minute)));
     std::string content = std::to_string(static_cast<int32_t>(hour)).append(":").append(minuteToString);
     node->SetText(content);
 

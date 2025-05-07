@@ -44,10 +44,10 @@ public:
     void Create(const UIExtensionConfig& config) override;
     void InitializeDynamicComponent(const RefPtr<FrameNode>& frameNode, const std::string& hapPath,
         const std::string& abcPath, const std::string& entryPoint, void* runtime) override;
-    void InitializeIsolatedComponent(const RefPtr<NG::FrameNode>& frameNode,
-        const RefPtr<OHOS::Ace::WantWrap>& wantWrap, void* runtime) override;
-    void SetPlatformOnError(std::function<void(
-        int32_t code, const std::string& name, const std::string& message)>&& onError) override;
+    void InitializeIsolatedComponent(
+        const RefPtr<NG::FrameNode>& frameNode, const RefPtr<OHOS::Ace::WantWrap>& wantWrap, void* runtime) override;
+    void SetPlatformOnError(
+        std::function<void(int32_t code, const std::string& name, const std::string& message)>&& onError) override;
     void SetAdaptiveWidth(bool state) override;
     void SetAdaptiveHeight(bool state) override;
 
@@ -60,8 +60,7 @@ public:
         NG::SessionType sessionType = NG::SessionType::UI_EXTENSION_ABILITY) override;
     void SetSecurityOnRemoteReady(
         std::function<void(const RefPtr<NG::SecurityUIExtensionProxy>&)>&& onRemoteReady) override;
-    void SetOnError(
-        std::function<void(int32_t code, const std::string& name, const std::string& message)>&& onError,
+    void SetOnError(std::function<void(int32_t code, const std::string& name, const std::string& message)>&& onError,
         NG::SessionType sessionType = NG::SessionType::UI_EXTENSION_ABILITY) override;
 
 private:

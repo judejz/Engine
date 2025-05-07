@@ -23,9 +23,9 @@ namespace CJSystemapi {
 
 class FsyncImpl {
 public:
-    static int Fsync(int32_t fd);
+  static int Fsync(int32_t fd);
 };
 
-}
-}
+} // namespace CJSystemapi
+} // namespace OHOS
 #endif // OHOS_FILE_FS_FDATASYNC_H

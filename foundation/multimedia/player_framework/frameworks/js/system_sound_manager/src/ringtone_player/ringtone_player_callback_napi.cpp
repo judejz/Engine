@@ -23,139 +23,161 @@
 namespace {
 const std::string AUDIO_INTERRUPT_CALLBACK_NAME = "audioInterrupt";
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "RingtonePlayerCallbackNapi"};
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI,
+                                               "RingtonePlayerCallbackNapi"};
+} // namespace
 
 namespace OHOS {
 namespace Media {
 RingtonePlayerCallbackNapi::RingtonePlayerCallbackNapi(napi_env env)
-    : env_(env)
-{
-    MEDIA_LOGI("RingtonePlayerCallbackNapi: instance create");
+    : env_(env) {
+  MEDIA_LOGI("RingtonePlayerCallbackNapi: instance create");
 }
 
-RingtonePlayerCallbackNapi::~RingtonePlayerCallbackNapi()
-{
-    MEDIA_LOGI("RingtonePlayerCallbackNapi: instance destroy");
+RingtonePlayerCallbackNapi::~RingtonePlayerCallbackNapi() {
+  MEDIA_LOGI("RingtonePlayerCallbackNapi: instance destroy");
 }
 
-void RingtonePlayerCallbackNapi::SaveCallbackReference(const std::string &callbackName, napi_value args)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    napi_ref callback = nullptr;
-    const int32_t refCount = 1;
-    napi_status status = napi_create_reference(env_, args, refCount, &callback);
-    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr,
-                         "RingtonePlayerCallbackNapi: creating reference for callback fail");
+void RingtonePlayerCallbackNapi::SaveCallbackReference(
+    const std::string &callbackName, napi_value args) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  napi_ref callback = nullptr;
+  const int32_t refCount = 1;
+  napi_status status = napi_create_reference(env_, args, refCount, &callback);
+  CHECK_AND_RETURN_LOG(
+      status == napi_ok && callback != nullptr,
+      "RingtonePlayerCallbackNapi: creating reference for callback fail");
 
-    std::shared_ptr<AutoRef> cb = std::make_shared<AutoRef>(env_, callback);
-    if (callbackName == AUDIO_INTERRUPT_CALLBACK_NAME) {
-        interruptCallback_ = cb;
-    } else {
-        MEDIA_LOGE("RingtonePlayerCallbackNapi: Unknown callback type: %{public}s", callbackName.c_str());
-    }
+  std::shared_ptr<AutoRef> cb = std::make_shared<AutoRef>(env_, callback);
+  if (callbackName == AUDIO_INTERRUPT_CALLBACK_NAME) {
+    interruptCallback_ = cb;
+  } else {
+    MEDIA_LOGE("RingtonePlayerCallbackNapi: Unknown callback type: %{public}s",
+               callbackName.c_str());
+  }
 }
 
-void RingtonePlayerCallbackNapi::RemoveCallbackReference(const std::string &callbackName)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
+void RingtonePlayerCallbackNapi::RemoveCallbackReference(
+    const std::string &callbackName) {
+  std::lock_guard<std::mutex> lock(mutex_);
 
-    if (callbackName == AUDIO_INTERRUPT_CALLBACK_NAME) {
-        interruptCallback_ = nullptr;
-    } else {
-        MEDIA_LOGE("Unknown callback type: %{public}s", callbackName.c_str());
-    }
+  if (callbackName == AUDIO_INTERRUPT_CALLBACK_NAME) {
+    interruptCallback_ = nullptr;
+  } else {
+    MEDIA_LOGE("Unknown callback type: %{public}s", callbackName.c_str());
+  }
 }
 
-static void SetValueInt32(const napi_env& env, const std::string& fieldStr, const int intValue, napi_value& result)
-{
-    napi_handle_scope scope = nullptr;
-    napi_open_handle_scope(env, &scope);
+static void SetValueInt32(const napi_env &env, const std::string &fieldStr,
+                          const int intValue, napi_value &result) {
+  napi_handle_scope scope = nullptr;
+  napi_open_handle_scope(env, &scope);
 
-    napi_value value = nullptr;
-    napi_create_int32(env, intValue, &value);
-    napi_set_named_property(env, result, fieldStr.c_str(), value);
+  napi_value value = nullptr;
+  napi_create_int32(env, intValue, &value);
+  napi_set_named_property(env, result, fieldStr.c_str(), value);
 
-    napi_close_handle_scope(env, scope);
+  napi_close_handle_scope(env, scope);
 }
 
-static void NativeInterruptEventToJsObj(const napi_env& env, napi_value& jsObj,
-    const AudioStandard::InterruptEvent& interruptEvent)
-{
-    napi_create_object(env, &jsObj);
-    SetValueInt32(env, "eventType", static_cast<int32_t>(interruptEvent.eventType), jsObj);
-    SetValueInt32(env, "forceType", static_cast<int32_t>(interruptEvent.forceType), jsObj);
-    SetValueInt32(env, "hintType", static_cast<int32_t>(interruptEvent.hintType), jsObj);
+static void NativeInterruptEventToJsObj(
+    const napi_env &env, napi_value &jsObj,
+    const AudioStandard::InterruptEvent &interruptEvent) {
+  napi_create_object(env, &jsObj);
+  SetValueInt32(env, "eventType",
+                static_cast<int32_t>(interruptEvent.eventType), jsObj);
+  SetValueInt32(env, "forceType",
+                static_cast<int32_t>(interruptEvent.forceType), jsObj);
+  SetValueInt32(env, "hintType", static_cast<int32_t>(interruptEvent.hintType),
+                jsObj);
 }
 
-void RingtonePlayerCallbackNapi::OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    MEDIA_LOGI("RingtonePlayerCallbackNapi: OnInterrupt is called");
-    MEDIA_LOGI("RingtonePlayerCallbackNapi: hintType: %{public}d", interruptEvent.hintType);
-    CHECK_AND_RETURN_LOG(interruptCallback_ != nullptr, "Cannot find the reference of interrupt callback");
+void RingtonePlayerCallbackNapi::OnInterrupt(
+    const AudioStandard::InterruptEvent &interruptEvent) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  MEDIA_LOGI("RingtonePlayerCallbackNapi: OnInterrupt is called");
+  MEDIA_LOGI("RingtonePlayerCallbackNapi: hintType: %{public}d",
+             interruptEvent.hintType);
+  CHECK_AND_RETURN_LOG(interruptCallback_ != nullptr,
+                       "Cannot find the reference of interrupt callback");
 
-    std::unique_ptr<RingtonePlayerJsCallback> cb = std::make_unique<RingtonePlayerJsCallback>();
-    CHECK_AND_RETURN_LOG(cb != nullptr, "No memory");
-    cb->callback = interruptCallback_;
-    cb->callbackName = AUDIO_INTERRUPT_CALLBACK_NAME;
-    cb->interruptEvent = interruptEvent;
-    return OnJsCallbackInterrupt(cb);
+  std::unique_ptr<RingtonePlayerJsCallback> cb =
+      std::make_unique<RingtonePlayerJsCallback>();
+  CHECK_AND_RETURN_LOG(cb != nullptr, "No memory");
+  cb->callback = interruptCallback_;
+  cb->callbackName = AUDIO_INTERRUPT_CALLBACK_NAME;
+  cb->interruptEvent = interruptEvent;
+  return OnJsCallbackInterrupt(cb);
 }
 
-void RingtonePlayerCallbackNapi::OnJsCallbackInterrupt(std::unique_ptr<RingtonePlayerJsCallback> &jsCb)
-{
-    uv_loop_s *loop = nullptr;
-    napi_get_uv_event_loop(env_, &loop);
-    CHECK_AND_RETURN(loop != nullptr);
+void RingtonePlayerCallbackNapi::OnJsCallbackInterrupt(
+    std::unique_ptr<RingtonePlayerJsCallback> &jsCb) {
+  uv_loop_s *loop = nullptr;
+  napi_get_uv_event_loop(env_, &loop);
+  CHECK_AND_RETURN(loop != nullptr);
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
-    CHECK_AND_RETURN_LOG(work != nullptr, "RingtonePlayerCallbackNapi: OnJsCallBackInterrupt: No memory");
-    if (jsCb.get() == nullptr) {
-        MEDIA_LOGE("RingtonePlayerCallbackNapi: OnJsCallBackInterrupt: jsCb.get() is null");
-        delete work;
-        return;
-    }
-    work->data = reinterpret_cast<void *>(jsCb.get());
+  uv_work_t *work = new (std::nothrow) uv_work_t;
+  CHECK_AND_RETURN_LOG(
+      work != nullptr,
+      "RingtonePlayerCallbackNapi: OnJsCallBackInterrupt: No memory");
+  if (jsCb.get() == nullptr) {
+    MEDIA_LOGE("RingtonePlayerCallbackNapi: OnJsCallBackInterrupt: jsCb.get() "
+               "is null");
+    delete work;
+    return;
+  }
+  work->data = reinterpret_cast<void *>(jsCb.get());
 
-    int ret = uv_queue_work(loop, work, [] (uv_work_t *work) {}, [] (uv_work_t *work, int status) {
+  int ret = uv_queue_work(
+      loop, work, [](uv_work_t *work) {},
+      [](uv_work_t *work, int status) {
         // Js Thread
-        RingtonePlayerJsCallback *event = reinterpret_cast<RingtonePlayerJsCallback *>(work->data);
+        RingtonePlayerJsCallback *event =
+            reinterpret_cast<RingtonePlayerJsCallback *>(work->data);
         std::string request = event->callbackName;
         napi_env env = event->callback->env_;
         napi_ref callback = event->callback->cb_;
         napi_handle_scope scope = nullptr;
         napi_open_handle_scope(env, &scope);
-        MEDIA_LOGI("RingtonePlayerCallbackNapi: JsCallBack %{public}s, uv_queue_work start", request.c_str());
+        MEDIA_LOGI("RingtonePlayerCallbackNapi: JsCallBack %{public}s, "
+                   "uv_queue_work start",
+                   request.c_str());
         do {
-            CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s cancelled", request.c_str());
+          CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s cancelled",
+                              request.c_str());
 
-            napi_value jsCallback = nullptr;
-            napi_status napiStatus = napi_get_reference_value(env, callback, &jsCallback);
-            CHECK_AND_BREAK_LOG(napiStatus == napi_ok && jsCallback != nullptr,
-                "%{public}s get reference value fail", request.c_str());
+          napi_value jsCallback = nullptr;
+          napi_status napiStatus =
+              napi_get_reference_value(env, callback, &jsCallback);
+          CHECK_AND_BREAK_LOG(napiStatus == napi_ok && jsCallback != nullptr,
+                              "%{public}s get reference value fail",
+                              request.c_str());
 
-            // Call back function
-            napi_value args[1] = { nullptr };
-            NativeInterruptEventToJsObj(env, args[0], event->interruptEvent);
-            CHECK_AND_BREAK_LOG(napiStatus == napi_ok && args[0] != nullptr,
-                "%{public}s fail to create Interrupt callback", request.c_str());
+          // Call back function
+          napi_value args[1] = {nullptr};
+          NativeInterruptEventToJsObj(env, args[0], event->interruptEvent);
+          CHECK_AND_BREAK_LOG(napiStatus == napi_ok && args[0] != nullptr,
+                              "%{public}s fail to create Interrupt callback",
+                              request.c_str());
 
-            const size_t argCount = 1;
-            napi_value result = nullptr;
-            napiStatus = napi_call_function(env, nullptr, jsCallback, argCount, args, &result);
-            CHECK_AND_BREAK_LOG(napiStatus == napi_ok, "%{public}s fail to send interrupt callback", request.c_str());
+          const size_t argCount = 1;
+          napi_value result = nullptr;
+          napiStatus = napi_call_function(env, nullptr, jsCallback, argCount,
+                                          args, &result);
+          CHECK_AND_BREAK_LOG(napiStatus == napi_ok,
+                              "%{public}s fail to send interrupt callback",
+                              request.c_str());
         } while (0);
         napi_close_handle_scope(env, scope);
         delete event;
         delete work;
-    });
-    if (ret != 0) {
-        MEDIA_LOGE("Failed to execute libuv work queue");
-        delete work;
-    } else {
-        jsCb.release();
-    }
+      });
+  if (ret != 0) {
+    MEDIA_LOGE("Failed to execute libuv work queue");
+    delete work;
+  } else {
+    jsCb.release();
+  }
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

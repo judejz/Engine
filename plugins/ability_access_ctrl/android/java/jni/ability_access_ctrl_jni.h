@@ -19,6 +19,7 @@
 #include <jni.h>
 #include <memory>
 #include <vector>
+
 #include "plugin_utils.h"
 
 namespace OHOS::Plugin {

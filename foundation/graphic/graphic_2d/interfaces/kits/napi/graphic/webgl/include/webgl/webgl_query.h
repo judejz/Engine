@@ -57,6 +57,7 @@ public:
     {
         return target_;
     }
+
 private:
     unsigned int query_;
     GLenum target_ { 0 };

@@ -15,8 +15,8 @@
 
 #include "hardware/imagecodec/image_codec_list.h"
 #include "hardware/imagecodec/image_codec_log.h"
-#include "iremote_object.h"
 #include "iproxy_broker.h"
+#include "iremote_object.h"
 #include "syspara/parameters.h" // base/startup/init/interfaces/innerkits/include/
 
 namespace OHOS::ImagePlugin {
@@ -28,69 +28,68 @@ static sptr<ICodecComponentManager> g_compMgrForHeif;
 
 class CodecHeifDeathRecipient : public IRemoteObject::DeathRecipient {
 public:
-    void OnRemoteDied(const wptr<IRemoteObject> &object) override
-    {
-        LOGW("codec_component_manager_service died");
-        std::lock_guard<std::mutex> lk(g_heifCodecMtx);
-        g_compMgrForHeif = nullptr;
-    }
+  void OnRemoteDied(const wptr<IRemoteObject> &object) override {
+    LOGW("codec_component_manager_service died");
+    std::lock_guard<std::mutex> lk(g_heifCodecMtx);
+    g_compMgrForHeif = nullptr;
+  }
 };
 
-static bool IsPassthrough()
-{
-    static bool usePassthrough = OHOS::system::GetBoolParameter("image.codec.usePassthrough", false);
-    LOGI("%{public}s mode", usePassthrough ? "passthrough" : "ipc");
-    return usePassthrough;
+static bool IsPassthrough() {
+  static bool usePassthrough =
+      OHOS::system::GetBoolParameter("image.codec.usePassthrough", false);
+  LOGI("%{public}s mode", usePassthrough ? "passthrough" : "ipc");
+  return usePassthrough;
 }
 
-sptr<ICodecComponentManager> GetManager()
-{
-    lock_guard<mutex> lk(g_heifCodecMtx);
-    if (g_compMgrForHeif) {
-        return g_compMgrForHeif;
-    }
-    LOGI("need to get ICodecComponentManager");
-    bool isPassthrough = IsPassthrough();
-    g_compMgrForHeif = ICodecComponentManager::Get(isPassthrough);
-    if (g_compMgrForHeif == nullptr || isPassthrough) {
-        return g_compMgrForHeif;
-    }
-    bool isDeathRecipientAdded = false;
-    const sptr<OHOS::IRemoteObject> &remote = OHOS::HDI::hdi_objcast<ICodecComponentManager>(g_compMgrForHeif);
-    if (remote) {
-        sptr<CodecHeifDeathRecipient> deathCallBack(new CodecHeifDeathRecipient());
-        isDeathRecipientAdded = remote->AddDeathRecipient(deathCallBack);
-    }
-    if (!isDeathRecipientAdded) {
-        LOGE("failed to add deathRecipient for ICodecComponentManager!");
-    }
+sptr<ICodecComponentManager> GetManager() {
+  lock_guard<mutex> lk(g_heifCodecMtx);
+  if (g_compMgrForHeif) {
     return g_compMgrForHeif;
+  }
+  LOGI("need to get ICodecComponentManager");
+  bool isPassthrough = IsPassthrough();
+  g_compMgrForHeif = ICodecComponentManager::Get(isPassthrough);
+  if (g_compMgrForHeif == nullptr || isPassthrough) {
+    return g_compMgrForHeif;
+  }
+  bool isDeathRecipientAdded = false;
+  const sptr<OHOS::IRemoteObject> &remote =
+      OHOS::HDI::hdi_objcast<ICodecComponentManager>(g_compMgrForHeif);
+  if (remote) {
+    sptr<CodecHeifDeathRecipient> deathCallBack(new CodecHeifDeathRecipient());
+    isDeathRecipientAdded = remote->AddDeathRecipient(deathCallBack);
+  }
+  if (!isDeathRecipientAdded) {
+    LOGE("failed to add deathRecipient for ICodecComponentManager!");
+  }
+  return g_compMgrForHeif;
 }
 
-vector<CodecCompCapability> GetCapList()
-{
-    sptr<ICodecComponentManager> mnger = GetManager();
-    if (mnger == nullptr) {
-        LOGE("failed to create codec component manager");
-        return {};
-    }
-    int32_t compCnt = 0;
-    int32_t ret = mnger->GetComponentNum(compCnt);
-    if (ret != HDF_SUCCESS || compCnt <= 0) {
-        LOGE("failed to query component number, ret=%{public}d", ret);
-        return {};
-    }
-    std::vector<CodecCompCapability> capList(compCnt);
-    ret = mnger->GetComponentCapabilityList(capList, compCnt);
-    if (ret != HDF_SUCCESS) {
-        LOGE("failed to query component capability list, ret=%{public}d", ret);
-        return {};
-    }
-    if (capList.empty()) {
-        LOGE("GetComponentCapabilityList return empty");
-    } else {
-        LOGD("GetComponentCapabilityList return %{public}zu components", capList.size());
-    }
-    return capList;
+vector<CodecCompCapability> GetCapList() {
+  sptr<ICodecComponentManager> mnger = GetManager();
+  if (mnger == nullptr) {
+    LOGE("failed to create codec component manager");
+    return {};
+  }
+  int32_t compCnt = 0;
+  int32_t ret = mnger->GetComponentNum(compCnt);
+  if (ret != HDF_SUCCESS || compCnt <= 0) {
+    LOGE("failed to query component number, ret=%{public}d", ret);
+    return {};
+  }
+  std::vector<CodecCompCapability> capList(compCnt);
+  ret = mnger->GetComponentCapabilityList(capList, compCnt);
+  if (ret != HDF_SUCCESS) {
+    LOGE("failed to query component capability list, ret=%{public}d", ret);
+    return {};
+  }
+  if (capList.empty()) {
+    LOGE("GetComponentCapabilityList return empty");
+  } else {
+    LOGD("GetComponentCapabilityList return %{public}zu components",
+         capList.size());
+  }
+  return capList;
 }
 } // namespace OHOS::ImagePlugin

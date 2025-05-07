@@ -60,8 +60,8 @@ shared_ptr<JsValue> CanIUse(const shared_ptr<JsRuntime>& runtime, const shared_p
     return runtime->NewBoolean(ret);
 }
 
-bool JsiSyscapModule::GetCallBack(uint32_t callBackId, shared_ptr<JsValue>& func,
-    std::vector<shared_ptr<JsValue>>& params)
+bool JsiSyscapModule::GetCallBack(
+    uint32_t callBackId, shared_ptr<JsValue>& func, std::vector<shared_ptr<JsValue>>& params)
 {
     auto iterFunc = callBackFuncMap_.find(callBackId);
     auto iterParams = callBackParamsMap_.find(callBackId);

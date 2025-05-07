@@ -21,76 +21,72 @@
 namespace panda::ecmascript {
 class VTable : public TaggedArray {
 public:
-    static constexpr uint32_t DEFAULT_SUPERS_CAPACITY = 4;
+  static constexpr uint32_t DEFAULT_SUPERS_CAPACITY = 4;
 
-    enum TupleItem {
-        NAME = 0,
-        TYPE,
-        OWNER,
-        OFFSET,
+  enum TupleItem {
+    NAME = 0,
+    TYPE,
+    OWNER,
+    OFFSET,
 
-        ITEM_NUM,
-        ITEM_FIRST = NAME,
-        ITEM_LAST = OFFSET,
-    };
+    ITEM_NUM,
+    ITEM_FIRST = NAME,
+    ITEM_LAST = OFFSET,
+  };
 
-    class Tuple {
-    public:
-        JSHandle<JSTaggedValue> GetItem(TupleItem item) const
-        {
-            return items_[item];
-        }
-    private:
-        // only allow VTable to create a instance of Tuple
-        explicit Tuple(const CVector<JSHandle<JSTaggedValue>> &vec) : items_(std::move(vec)) {}
-        CVector<JSHandle<JSTaggedValue>> items_;
-
-        friend class VTable;
-    };
-
-    enum TypeKind {
-        FUNCTION = 0,
-        ACCESSOR,
-        NORMAL
-    };
-
-    static constexpr uint32_t TUPLE_SIZE = 4;
-
-    CAST_CHECK(VTable, IsTaggedArray);
-
-    static Tuple CreateTuple(const JSThread *thread, JSTaggedValue phc,
-                             const JSHandle<JSTaggedValue> &owner, uint32_t propIndex);
-
-    static JSHandle<VTable> Copy(const JSThread *thread, const JSHandle<VTable> &vtable);
-
-    uint32_t GetNumberOfTuples() const
-    {
-        return GetLength() / TUPLE_SIZE;
+  class Tuple {
+  public:
+    JSHandle<JSTaggedValue> GetItem(TupleItem item) const {
+      return items_[item];
     }
 
-    JSTaggedValue GetTupleItem(uint32_t tupleIdx, TupleItem kind) const
-    {
-        return Get(tupleIdx * TUPLE_SIZE + kind);
-    }
+  private:
+    // only allow VTable to create a instance of Tuple
+    explicit Tuple(const CVector<JSHandle<JSTaggedValue>> &vec)
+        : items_(std::move(vec)) {}
+    CVector<JSHandle<JSTaggedValue>> items_;
 
-    bool IsAccessor(uint32_t tupleIdx) const
-    {
-        TypeKind type = static_cast<TypeKind>(GetTupleItem(tupleIdx, TupleItem::TYPE).GetInt());
-        return type == TypeKind::ACCESSOR;
-    }
+    friend class VTable;
+  };
 
-    Tuple GetTuple(const JSThread *thread, uint32_t tupleIdx) const;
+  enum TypeKind { FUNCTION = 0, ACCESSOR, NORMAL };
 
-    void SetByIndex(const JSThread *thread, uint32_t idx, const VTable::Tuple &tuple);
+  static constexpr uint32_t TUPLE_SIZE = 4;
 
-    void Trim(const JSThread *thread, uint32_t newLength);
+  CAST_CHECK(VTable, IsTaggedArray);
 
-    int GetTupleIndexByName(JSTaggedValue val) const;
+  static Tuple CreateTuple(const JSThread *thread, JSTaggedValue phc,
+                           const JSHandle<JSTaggedValue> &owner,
+                           uint32_t propIndex);
 
-    bool Find(JSTaggedValue val) const;
+  static JSHandle<VTable> Copy(const JSThread *thread,
+                               const JSHandle<VTable> &vtable);
 
-    DECL_DUMP()
+  uint32_t GetNumberOfTuples() const { return GetLength() / TUPLE_SIZE; }
+
+  JSTaggedValue GetTupleItem(uint32_t tupleIdx, TupleItem kind) const {
+    return Get(tupleIdx * TUPLE_SIZE + kind);
+  }
+
+  bool IsAccessor(uint32_t tupleIdx) const {
+    TypeKind type =
+        static_cast<TypeKind>(GetTupleItem(tupleIdx, TupleItem::TYPE).GetInt());
+    return type == TypeKind::ACCESSOR;
+  }
+
+  Tuple GetTuple(const JSThread *thread, uint32_t tupleIdx) const;
+
+  void SetByIndex(const JSThread *thread, uint32_t idx,
+                  const VTable::Tuple &tuple);
+
+  void Trim(const JSThread *thread, uint32_t newLength);
+
+  int GetTupleIndexByName(JSTaggedValue val) const;
+
+  bool Find(JSTaggedValue val) const;
+
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_VTABLE_H
+#endif // ECMASCRIPT_VTABLE_H

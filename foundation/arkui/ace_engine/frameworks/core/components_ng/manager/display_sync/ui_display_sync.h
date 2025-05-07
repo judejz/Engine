@@ -16,19 +16,19 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_UI_DISPLAY_SYNC_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_UI_DISPLAY_SYNC_H
 
-#include <unordered_map>
-#include <string>
-#include <functional>
-#include <mutex>
-#include <iostream>
 #include <atomic>
+#include <functional>
+#include <iostream>
+#include <mutex>
 #include <set>
+#include <string>
+#include <unordered_map>
 
-#include "base/memory/ace_type.h"
-#include "base/utils/utils.h"
-#include "base/log/log.h"
-#include "base/utils/base_id.h"
 #include "base/log/ace_trace.h"
+#include "base/log/log.h"
+#include "base/memory/ace_type.h"
+#include "base/utils/base_id.h"
+#include "base/utils/utils.h"
 
 namespace OHOS::Ace {
 enum class RefreshRateMode : int32_t {
@@ -57,8 +57,8 @@ public:
 
     bool IsValid() const
     {
-        return !this->IsZero() && this->min_ <= this->preferred_ && this->preferred_ <= this->max_ &&
-            this->min_ >= 0 && this->max_ <= rangeMaxRefreshrate;
+        return !this->IsZero() && this->min_ <= this->preferred_ && this->preferred_ <= this->max_ && this->min_ >= 0 &&
+               this->max_ <= rangeMaxRefreshrate;
     }
 
     bool IsDynamic() const
@@ -89,14 +89,12 @@ public:
 
     bool operator==(const FrameRateRange& other)
     {
-        return this->min_ == other.min_ && this->max_ == other.max_ &&
-            this->preferred_ == other.preferred_;
+        return this->min_ == other.min_ && this->max_ == other.max_ && this->preferred_ == other.preferred_;
     }
 
     bool operator!=(const FrameRateRange& other)
     {
-        return this->min_ != other.min_ || this->max_ != other.max_ ||
-            this->preferred_ != other.preferred_;
+        return this->min_ != other.min_ || this->max_ != other.max_ || this->preferred_ != other.preferred_;
     }
 
     int min_ = 0;

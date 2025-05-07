@@ -20,77 +20,84 @@ namespace UDMF {
 using NapiErrorCode = OHOS::UDMF::NapiErrorCode;
 
 static constexpr NapiErrorCode JS_ERROR_CODE_MSGS[] = {
-    { Status::E_NO_PERMISSION, 201, "Permission denied!" },
-    { Status::E_INVALID_PARAMETERS, 401, "Parameter error." },
-    { Status::E_SETTINGS_EXISTED, 20400001, "Settings already exist." },
-    { Status::E_NO_SYSTEM_PERMISSION, 202,
-      "Permission denied, application which is not a system application uses system API." },
+    {Status::E_NO_PERMISSION, 201, "Permission denied!"},
+    {Status::E_INVALID_PARAMETERS, 401, "Parameter error."},
+    {Status::E_SETTINGS_EXISTED, 20400001, "Settings already exist."},
+    {Status::E_NO_SYSTEM_PERMISSION, 202,
+     "Permission denied, application which is not a system application uses "
+     "system API."},
 };
 
-const std::optional<NapiErrorCode> GetErrorCode(int32_t errorCode)
-{
-    auto napiErrorCode = NapiErrorCode{ errorCode, -1, "" };
-    auto iter = std::lower_bound(JS_ERROR_CODE_MSGS,
-        JS_ERROR_CODE_MSGS + sizeof(JS_ERROR_CODE_MSGS) / sizeof(JS_ERROR_CODE_MSGS[0]), napiErrorCode,
-        [](const NapiErrorCode &napiErrorCode1, const NapiErrorCode &napiErrorCode2) {
-            return napiErrorCode1.status < napiErrorCode2.status;
-        });
-    if (iter < JS_ERROR_CODE_MSGS + sizeof(JS_ERROR_CODE_MSGS) / sizeof(JS_ERROR_CODE_MSGS[0]) &&
-        iter->status == errorCode) {
-        return *iter;
-    }
-    return std::nullopt;
+const std::optional<NapiErrorCode> GetErrorCode(int32_t errorCode) {
+  auto napiErrorCode = NapiErrorCode{errorCode, -1, ""};
+  auto iter =
+      std::lower_bound(JS_ERROR_CODE_MSGS,
+                       JS_ERROR_CODE_MSGS + sizeof(JS_ERROR_CODE_MSGS) /
+                                                sizeof(JS_ERROR_CODE_MSGS[0]),
+                       napiErrorCode,
+                       [](const NapiErrorCode &napiErrorCode1,
+                          const NapiErrorCode &napiErrorCode2) {
+                         return napiErrorCode1.status < napiErrorCode2.status;
+                       });
+  if (iter < JS_ERROR_CODE_MSGS +
+                 sizeof(JS_ERROR_CODE_MSGS) / sizeof(JS_ERROR_CODE_MSGS[0]) &&
+      iter->status == errorCode) {
+    return *iter;
+  }
+  return std::nullopt;
 }
 
-Status GenerateNapiError(Status error, int32_t &errCode, std::string &errMessage)
-{
-    auto errormsg = GetErrorCode(error);
-    if (errormsg.has_value()) {
-        auto napiError = errormsg.value();
-        errCode = napiError.jsCode;
-        errMessage = napiError.message;
-    } else {
-        // unmatched status return unified error code
-        errCode = -1;
-        errMessage = "";
-    }
-    LOG_DEBUG(UDMF_KITS_NAPI, "GenerateNapiError errCode is %{public}d", errCode);
-    if (errCode == 0) {
-        return Status::E_OK;
-    }
-    return error;
+Status GenerateNapiError(Status error, int32_t &errCode,
+                         std::string &errMessage) {
+  auto errormsg = GetErrorCode(error);
+  if (errormsg.has_value()) {
+    auto napiError = errormsg.value();
+    errCode = napiError.jsCode;
+    errMessage = napiError.message;
+  } else {
+    // unmatched status return unified error code
+    errCode = -1;
+    errMessage = "";
+  }
+  LOG_DEBUG(UDMF_KITS_NAPI, "GenerateNapiError errCode is %{public}d", errCode);
+  if (errCode == 0) {
+    return Status::E_OK;
+  }
+  return error;
 }
 
-void ThrowNapiError(napi_env env, int32_t status, const std::string &errMessage, bool isParamsCheck)
-{
-    if (status == Status::E_OK) {
-        return;
-    }
-    auto errorMsg = GetErrorCode(status);
-    NapiErrorCode napiError;
-    if (errorMsg.has_value()) {
-        napiError = errorMsg.value();
-    } else {
-        napiError.jsCode = -1;
-        napiError.message = "";
-    }
+void ThrowNapiError(napi_env env, int32_t status, const std::string &errMessage,
+                    bool isParamsCheck) {
+  if (status == Status::E_OK) {
+    return;
+  }
+  auto errorMsg = GetErrorCode(status);
+  NapiErrorCode napiError;
+  if (errorMsg.has_value()) {
+    napiError = errorMsg.value();
+  } else {
+    napiError.jsCode = -1;
+    napiError.message = "";
+  }
 
-    std::string message(napiError.message);
-    if (isParamsCheck) {
-        auto paramsCheckError = 401;
-        napiError.jsCode = paramsCheckError;
-        message += errMessage;
-    }
+  std::string message(napiError.message);
+  if (isParamsCheck) {
+    auto paramsCheckError = 401;
+    napiError.jsCode = paramsCheckError;
+    message += errMessage;
+  }
 
-    std::string jsCode;
-    if (napiError.jsCode == -1) {
-        jsCode = "";
-    } else {
-        jsCode = std::to_string(napiError.jsCode);
-    }
-    LOG_INFO(UDMF_KITS_NAPI, "ThrowNapiError, status:%{public}d, jsCode: %{public}s, message: %{public}s",
-             status, jsCode.c_str(), errMessage.c_str());
-    napi_throw_error(env, jsCode.c_str(), message.c_str());
+  std::string jsCode;
+  if (napiError.jsCode == -1) {
+    jsCode = "";
+  } else {
+    jsCode = std::to_string(napiError.jsCode);
+  }
+  LOG_INFO(UDMF_KITS_NAPI,
+           "ThrowNapiError, status:%{public}d, jsCode: %{public}s, message: "
+           "%{public}s",
+           status, jsCode.c_str(), errMessage.c_str());
+  napi_throw_error(env, jsCode.c_str(), message.c_str());
 }
 } // namespace UDMF
 } // namespace OHOS

@@ -16,9 +16,9 @@
 #ifndef DASH_SEGMENT_BASE_NODE_H
 #define DASH_SEGMENT_BASE_NODE_H
 
-#include <cstdint>
 #include "i_dash_mpd_node.h"
 #include "mpd_parser_def.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace Media {
@@ -26,24 +26,25 @@ namespace Plugins {
 namespace HttpPlugin {
 class DashSegBaseNode : public IDashMpdNode {
 public:
-    DashSegBaseNode();
-    ~DashSegBaseNode() override;
+  DashSegBaseNode();
+  ~DashSegBaseNode() override;
 
-    void ParseNode(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement) override;
-    void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
-    void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
-    void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
-    void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
-    void GetAttr(const std::string &attrName, double &dAttrVal) override;
+  void ParseNode(std::shared_ptr<XmlParser> xmlParser,
+                 std::shared_ptr<XmlElement> rootElement) override;
+  void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
+  void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
+  void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
+  void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
+  void GetAttr(const std::string &attrName, double &dAttrVal) override;
 
 private:
-    static constexpr int32_t DASH_SEG_BASE_ATTR_NUM = 4;
-    static constexpr const char *segBaseAttrs_[DASH_SEG_BASE_ATTR_NUM] = {"timescale", "presentationTimeOffset",
-                                                                          "indexRange", "indexRangeExact"};
-    NodeAttr segBaseAttr_[DASH_SEG_BASE_ATTR_NUM];
+  static constexpr int32_t DASH_SEG_BASE_ATTR_NUM = 4;
+  static constexpr const char *segBaseAttrs_[DASH_SEG_BASE_ATTR_NUM] = {
+      "timescale", "presentationTimeOffset", "indexRange", "indexRangeExact"};
+  NodeAttr segBaseAttr_[DASH_SEG_BASE_ATTR_NUM];
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_SEGMENT_BASE_NODE_H

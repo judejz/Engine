@@ -26,67 +26,69 @@ namespace Media {
 namespace Record {
 class RecordingSettingState : public State {
 public:
-    explicit RecordingSettingState(StateId stateId, RecorderExecutor& executor)
-        : State(stateId, "RecordingSettingState", executor)
-    {
-    }
+  explicit RecordingSettingState(StateId stateId, RecorderExecutor &executor)
+      : State(stateId, "RecordingSettingState", executor) {}
 
-    ~RecordingSettingState() override = default;
+  ~RecordingSettingState() override = default;
 
-    std::tuple<ErrorCode, Action> SetVideoSource(const Plugin::Any& param) override
-    {
-        auto ret = executor_.DoSetVideoSource(param);
-        Action action = (ret == ErrorCode::SUCCESS) ? Action::TRANS_TO_RECORDING_SETTING : Action::ACTION_BUTT;
-        return {ret, action};
-    }
+  std::tuple<ErrorCode, Action>
+  SetVideoSource(const Plugin::Any &param) override {
+    auto ret = executor_.DoSetVideoSource(param);
+    Action action = (ret == ErrorCode::SUCCESS)
+                        ? Action::TRANS_TO_RECORDING_SETTING
+                        : Action::ACTION_BUTT;
+    return {ret, action};
+  }
 
-    std::tuple<ErrorCode, Action> SetAudioSource(const Plugin::Any& param) override
-    {
-        auto ret = executor_.DoSetAudioSource(param);
-        Action action = (ret == ErrorCode::SUCCESS) ? Action::TRANS_TO_RECORDING_SETTING : Action::ACTION_BUTT;
-        return {ret, action};
-    }
+  std::tuple<ErrorCode, Action>
+  SetAudioSource(const Plugin::Any &param) override {
+    auto ret = executor_.DoSetAudioSource(param);
+    Action action = (ret == ErrorCode::SUCCESS)
+                        ? Action::TRANS_TO_RECORDING_SETTING
+                        : Action::ACTION_BUTT;
+    return {ret, action};
+  }
 
-    std::tuple<ErrorCode, Action> Configure(const Plugin::Any& param) override
-    {
-        auto ret = executor_.DoConfigure(param);
-        Action action = (ret == ErrorCode::SUCCESS) ? Action::TRANS_TO_RECORDING_SETTING : Action::ACTION_BUTT;
-        return {ret, action};
-    }
+  std::tuple<ErrorCode, Action> Configure(const Plugin::Any &param) override {
+    auto ret = executor_.DoConfigure(param);
+    Action action = (ret == ErrorCode::SUCCESS)
+                        ? Action::TRANS_TO_RECORDING_SETTING
+                        : Action::ACTION_BUTT;
+    return {ret, action};
+  }
 
-    std::tuple<ErrorCode, Action> SetOutputFormat(const Plugin::Any& param) override
-    {
-        auto ret = executor_.DoSetOutputFormat(param);
-        Action action = (ret == ErrorCode::SUCCESS) ? Action::TRANS_TO_RECORDING_SETTING : Action::ACTION_BUTT;
-        return {ret, action};
-    }
+  std::tuple<ErrorCode, Action>
+  SetOutputFormat(const Plugin::Any &param) override {
+    auto ret = executor_.DoSetOutputFormat(param);
+    Action action = (ret == ErrorCode::SUCCESS)
+                        ? Action::TRANS_TO_RECORDING_SETTING
+                        : Action::ACTION_BUTT;
+    return {ret, action};
+  }
 
-    std::tuple<ErrorCode, Action> Prepare() override
-    {
-        auto rtv = executor_.DoPrepare();
-        if (rtv == ErrorCode::SUCCESS) {
-            return {rtv, Action::ACTION_BUTT};
-        } else {
-            return {rtv, Action::TRANS_TO_ERROR};
-        }
+  std::tuple<ErrorCode, Action> Prepare() override {
+    auto rtv = executor_.DoPrepare();
+    if (rtv == ErrorCode::SUCCESS) {
+      return {rtv, Action::ACTION_BUTT};
+    } else {
+      return {rtv, Action::TRANS_TO_ERROR};
     }
+  }
 
-    std::tuple<ErrorCode, Action> Start() override
-    {
-        return {ErrorCode::SUCCESS, Action::ACTION_PENDING};
-    }
+  std::tuple<ErrorCode, Action> Start() override {
+    return {ErrorCode::SUCCESS, Action::ACTION_PENDING};
+  }
 
-    std::tuple<ErrorCode, Action> Stop(const Plugin::Any& param) override
-    {
-        auto ret = executor_.DoStop(param);
-        Action action = (ret == ErrorCode::SUCCESS) ? Action::TRANS_TO_INIT : Action::TRANS_TO_ERROR;
-        return {ret, action};
-    }
+  std::tuple<ErrorCode, Action> Stop(const Plugin::Any &param) override {
+    auto ret = executor_.DoStop(param);
+    Action action = (ret == ErrorCode::SUCCESS) ? Action::TRANS_TO_INIT
+                                                : Action::TRANS_TO_ERROR;
+    return {ret, action};
+  }
 
-    std::tuple<ErrorCode, Action> OnReady() override
-    {
-        return {ErrorCode::SUCCESS, Action::TRANS_TO_READY};
-    }
+  std::tuple<ErrorCode, Action> OnReady() override {
+    return {ErrorCode::SUCCESS, Action::TRANS_TO_READY};
+  }
 };
 } // namespace Record
 } // namespace Media

@@ -19,74 +19,83 @@
 #include "ecmascript/runtime.h"
 
 namespace panda::ecmascript {
-void Barriers::UpdateWithoutEden(const JSThread *thread, uintptr_t slotAddr, Region *objectRegion, TaggedObject *value,
-                                 Region *valueRegion, WriteBarrierType writeType)
-{
-    ASSERT(!valueRegion->InSharedHeap());
-    auto heap = thread->GetEcmaVM()->GetHeap();
-    if (heap->IsConcurrentFullMark()) {
-        if (valueRegion->InCollectSet() && !objectRegion->InGeneralNewSpaceOrCSet()) {
-            objectRegion->AtomicInsertCrossRegionRSet(slotAddr);
-        }
-    } else {
-        if (!valueRegion->InYoungSpace()) {
-            return;
-        }
+void Barriers::UpdateWithoutEden(const JSThread *thread, uintptr_t slotAddr,
+                                 Region *objectRegion, TaggedObject *value,
+                                 Region *valueRegion,
+                                 WriteBarrierType writeType) {
+  ASSERT(!valueRegion->InSharedHeap());
+  auto heap = thread->GetEcmaVM()->GetHeap();
+  if (heap->IsConcurrentFullMark()) {
+    if (valueRegion->InCollectSet() &&
+        !objectRegion->InGeneralNewSpaceOrCSet()) {
+      objectRegion->AtomicInsertCrossRegionRSet(slotAddr);
     }
+  } else {
+    if (!valueRegion->InYoungSpace()) {
+      return;
+    }
+  }
 
-    // Weak ref record and concurrent mark record maybe conflict.
-    // This conflict is solved by keeping alive weak reference. A small amount of floating garbage may be added.
-    TaggedObject *heapValue = JSTaggedValue(value).GetHeapObject();
-    if (valueRegion->IsFreshRegion()) {
-        valueRegion->NonAtomicMark(heapValue);
-    } else if (writeType != WriteBarrierType::DESERIALIZE && valueRegion->AtomicMark(heapValue)) {
-        heap->GetWorkManager()->Push(MAIN_THREAD_INDEX, heapValue);
-    }
+  // Weak ref record and concurrent mark record maybe conflict.
+  // This conflict is solved by keeping alive weak reference. A small amount of
+  // floating garbage may be added.
+  TaggedObject *heapValue = JSTaggedValue(value).GetHeapObject();
+  if (valueRegion->IsFreshRegion()) {
+    valueRegion->NonAtomicMark(heapValue);
+  } else if (writeType != WriteBarrierType::DESERIALIZE &&
+             valueRegion->AtomicMark(heapValue)) {
+    heap->GetWorkManager()->Push(MAIN_THREAD_INDEX, heapValue);
+  }
 }
 
-void Barriers::Update(const JSThread *thread, uintptr_t slotAddr, Region *objectRegion, TaggedObject *value,
-                      Region *valueRegion, WriteBarrierType writeType)
-{
-    if (valueRegion->InSharedHeap()) {
-        return;
+void Barriers::Update(const JSThread *thread, uintptr_t slotAddr,
+                      Region *objectRegion, TaggedObject *value,
+                      Region *valueRegion, WriteBarrierType writeType) {
+  if (valueRegion->InSharedHeap()) {
+    return;
+  }
+  auto heap = thread->GetEcmaVM()->GetHeap();
+  if (heap->IsConcurrentFullMark()) {
+    if (valueRegion->InCollectSet() &&
+        !objectRegion->InGeneralNewSpaceOrCSet()) {
+      objectRegion->AtomicInsertCrossRegionRSet(slotAddr);
     }
-    auto heap = thread->GetEcmaVM()->GetHeap();
-    if (heap->IsConcurrentFullMark()) {
-        if (valueRegion->InCollectSet() && !objectRegion->InGeneralNewSpaceOrCSet()) {
-            objectRegion->AtomicInsertCrossRegionRSet(slotAddr);
-        }
-    } else if (heap->IsYoungMark()) {
-        if (!valueRegion->InGeneralNewSpace()) {
-            return;
-        }
-    } else {
-        if (!valueRegion->InEdenSpace()) {
-            return;
-        }
+  } else if (heap->IsYoungMark()) {
+    if (!valueRegion->InGeneralNewSpace()) {
+      return;
     }
+  } else {
+    if (!valueRegion->InEdenSpace()) {
+      return;
+    }
+  }
 
-    // Weak ref record and concurrent mark record maybe conflict.
-    // This conflict is solved by keeping alive weak reference. A small amount of floating garbage may be added.
-    TaggedObject *heapValue = JSTaggedValue(value).GetHeapObject();
-    if (valueRegion->IsFreshRegion()) {
-        valueRegion->NonAtomicMark(heapValue);
-    } else if (writeType != WriteBarrierType::DESERIALIZE && valueRegion->AtomicMark(heapValue)) {
-        heap->GetWorkManager()->Push(MAIN_THREAD_INDEX, heapValue);
-    }
+  // Weak ref record and concurrent mark record maybe conflict.
+  // This conflict is solved by keeping alive weak reference. A small amount of
+  // floating garbage may be added.
+  TaggedObject *heapValue = JSTaggedValue(value).GetHeapObject();
+  if (valueRegion->IsFreshRegion()) {
+    valueRegion->NonAtomicMark(heapValue);
+  } else if (writeType != WriteBarrierType::DESERIALIZE &&
+             valueRegion->AtomicMark(heapValue)) {
+    heap->GetWorkManager()->Push(MAIN_THREAD_INDEX, heapValue);
+  }
 }
 
-void Barriers::UpdateShared(const JSThread *thread, TaggedObject *value, Region *valueRegion)
-{
-    ASSERT(DaemonThread::GetInstance()->IsConcurrentMarkingOrFinished());
-    ASSERT(valueRegion->InSharedSweepableSpace());
+void Barriers::UpdateShared(const JSThread *thread, TaggedObject *value,
+                            Region *valueRegion) {
+  ASSERT(DaemonThread::GetInstance()->IsConcurrentMarkingOrFinished());
+  ASSERT(valueRegion->InSharedSweepableSpace());
 
-    // Weak ref record and concurrent mark record maybe conflict.
-    // This conflict is solved by keeping alive weak reference. A small amount of floating garbage may be added.
-    TaggedObject *heapValue = JSTaggedValue(value).GetHeapObject();
-    if (valueRegion->AtomicMark(heapValue)) {
-        Heap *heap = const_cast<Heap*>(thread->GetEcmaVM()->GetHeap());
-        WorkNode *&localBuffer = heap->GetMarkingObjectLocalBuffer();
-        SharedHeap::GetInstance()->GetWorkManager()->PushToLocalMarkingBuffer(localBuffer, heapValue);
-    }
+  // Weak ref record and concurrent mark record maybe conflict.
+  // This conflict is solved by keeping alive weak reference. A small amount of
+  // floating garbage may be added.
+  TaggedObject *heapValue = JSTaggedValue(value).GetHeapObject();
+  if (valueRegion->AtomicMark(heapValue)) {
+    Heap *heap = const_cast<Heap *>(thread->GetEcmaVM()->GetHeap());
+    WorkNode *&localBuffer = heap->GetMarkingObjectLocalBuffer();
+    SharedHeap::GetInstance()->GetWorkManager()->PushToLocalMarkingBuffer(
+        localBuffer, heapValue);
+  }
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

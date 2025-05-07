@@ -25,102 +25,91 @@
 namespace panda::ecmascript::kungfu {
 class StringBuilderOptimizer {
 public:
-    StringBuilderOptimizer(Circuit* circuit,
-                           bool enableLog,
-                           const std::string& name,
-                           CompilationConfig* cmpCfg,
-                           Chunk* chunk)
-        : circuit_(circuit),
-          acc_(circuit),
-          builder_(circuit, cmpCfg),
-          graphLinearizer_(circuit, enableLog, name, chunk, true, true),
-          dependEntry_(circuit->GetDependRoot()),
-          status_(chunk),
-          stringBuilders_(chunk),
-          toVisit_(chunk),
-          ends_(chunk),
-          concatGates_(chunk) {}
+  StringBuilderOptimizer(Circuit *circuit, bool enableLog,
+                         const std::string &name, CompilationConfig *cmpCfg,
+                         Chunk *chunk)
+      : circuit_(circuit), acc_(circuit), builder_(circuit, cmpCfg),
+        graphLinearizer_(circuit, enableLog, name, chunk, true, true),
+        dependEntry_(circuit->GetDependRoot()), status_(chunk),
+        stringBuilders_(chunk), toVisit_(chunk), ends_(chunk),
+        concatGates_(chunk) {}
 
-    ~StringBuilderOptimizer() = default;
+  ~StringBuilderOptimizer() = default;
 
-    void Run();
+  void Run();
+
 private:
-    static constexpr int INVALID_ID = -1;
-    enum State {
-        UNVISITED = 0,
-        BEGIN_STRING_BUILDER,
-        IN_STRING_BUILDER,
-        PENDING_PHI,
-        CONFIRMED_IN_STRING_BUILDER,
-        END_STRING_BUILDER,
-        END_STRING_BUILDER_LOOP_PHI,
-        INVALID_OPT,
-        NUM_OF_STATE,
-    };
+  static constexpr int INVALID_ID = -1;
+  enum State {
+    UNVISITED = 0,
+    BEGIN_STRING_BUILDER,
+    IN_STRING_BUILDER,
+    PENDING_PHI,
+    CONFIRMED_IN_STRING_BUILDER,
+    END_STRING_BUILDER,
+    END_STRING_BUILDER_LOOP_PHI,
+    INVALID_OPT,
+    NUM_OF_STATE,
+  };
 
-    struct Status {
-        int id {INVALID_ID};
-        State state {State::INVALID_OPT};
-    };
+  struct Status {
+    int id{INVALID_ID};
+    State state{State::INVALID_OPT};
+  };
 
-    Status& GetStatus(GateRef gate)
-    {
-        ASSERT(acc_.GetId(gate) < status_.size());
-        return status_[acc_.GetId(gate)];
-    }
-    const Status& GetStatus(GateRef gate) const
-    {
-        ASSERT(acc_.GetId(gate) < status_.size());
-        return status_[acc_.GetId(gate)];
-    }
-    void SetStatus(GateRef gate, State state, int id = INVALID_ID)
-    {
-        status_[acc_.GetId(gate)] = Status{id, state};
-    }
-    void UpdateStatus(GateRef gate, State state)
-    {
-        int id = state == State::INVALID_OPT ? INVALID_ID : GetStatus(gate).id;
-        status_[acc_.GetId(gate)] = Status{id, state};
-    }
-    bool IsInvalidGate(GateRef gate) const
-    {
-        return GetStatus(gate).state == State::INVALID_OPT;
-    }
+  Status &GetStatus(GateRef gate) {
+    ASSERT(acc_.GetId(gate) < status_.size());
+    return status_[acc_.GetId(gate)];
+  }
+  const Status &GetStatus(GateRef gate) const {
+    ASSERT(acc_.GetId(gate) < status_.size());
+    return status_[acc_.GetId(gate)];
+  }
+  void SetStatus(GateRef gate, State state, int id = INVALID_ID) {
+    status_[acc_.GetId(gate)] = Status{id, state};
+  }
+  void UpdateStatus(GateRef gate, State state) {
+    int id = state == State::INVALID_OPT ? INVALID_ID : GetStatus(gate).id;
+    status_[acc_.GetId(gate)] = Status{id, state};
+  }
+  bool IsInvalidGate(GateRef gate) const {
+    return GetStatus(gate).state == State::INVALID_OPT;
+  }
 
-    struct StringBuilder {
-        GateRef start {Circuit::NullGate()};
-        int id {INVALID_ID};
-        bool has_loop_phi {false};
-    };
+  struct StringBuilder {
+    GateRef start{Circuit::NullGate()};
+    int id{INVALID_ID};
+    bool has_loop_phi{false};
+  };
 
-    void VisitGraph();
-    void FindBuilderBegin(GateRef gate);
-    void FindInBuilder(GateRef gate);
-    void FinalizeStringBuilders();
-    void VisitGateUse(GateRef use);
-    void StatusTransfer(GateRef gate);
-    bool HasConcatOrPhiUse(GateRef gate);
-    bool CheckStringAddUses(GateRef gate);
-    bool IsLiteralString(GateRef gate);
-    bool IsLoopHeader(GateRef gate);
-    bool LoopContains(GateRef loopPhi, GateRef gate);
-    bool PhiInputsAreConcatsOrPhi(GateRef phi);
+  void VisitGraph();
+  void FindBuilderBegin(GateRef gate);
+  void FindInBuilder(GateRef gate);
+  void FinalizeStringBuilders();
+  void VisitGateUse(GateRef use);
+  void StatusTransfer(GateRef gate);
+  bool HasConcatOrPhiUse(GateRef gate);
+  bool CheckStringAddUses(GateRef gate);
+  bool IsLiteralString(GateRef gate);
+  bool IsLoopHeader(GateRef gate);
+  bool LoopContains(GateRef loopPhi, GateRef gate);
+  bool PhiInputsAreConcatsOrPhi(GateRef phi);
 
-    Circuit *circuit_;
-    GateAccessor acc_;
-    CircuitBuilder builder_;
-    GraphLinearizer graphLinearizer_;
-    GateRef dependEntry_;
+  Circuit *circuit_;
+  GateAccessor acc_;
+  CircuitBuilder builder_;
+  GraphLinearizer graphLinearizer_;
+  GateRef dependEntry_;
 
-    uint32_t stringBuilderCount_ {0};
-    size_t currentIndex_ {0};
-    GateId curStringAddId_ {0};
+  uint32_t stringBuilderCount_{0};
+  size_t currentIndex_{0};
+  GateId curStringAddId_{0};
 
-    ChunkVector<Status> status_;
-    ChunkVector<StringBuilder> stringBuilders_;
-    ChunkVector<GateRef> toVisit_;
-    ChunkVector<GateRef> ends_;
-    ChunkVector<GateRef> concatGates_;
+  ChunkVector<Status> status_;
+  ChunkVector<StringBuilder> stringBuilders_;
+  ChunkVector<GateRef> toVisit_;
+  ChunkVector<GateRef> ends_;
+  ChunkVector<GateRef> concatGates_;
 };
-}  // panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_STRING_BUILDER_OPTIMIZER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_STRING_BUILDER_OPTIMIZER_H

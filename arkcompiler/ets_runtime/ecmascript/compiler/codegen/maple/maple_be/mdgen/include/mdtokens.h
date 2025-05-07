@@ -16,38 +16,38 @@
 #ifndef MAPLEBE_MDGEN_INCLUDE_MDTOKENS_H
 #define MAPLEBE_MDGEN_INCLUDE_MDTOKENS_H
 enum MDTokenKind {
-    /* special symbols */
-    kMDError,
-    kMDEOF,
-    kMDInvalid,
+  /* special symbols */
+  kMDError,
+  kMDEOF,
+  kMDInvalid,
 
-    /* normal symbols */
-    kMDOpenParen,   /* ( */
-    kMDCloseParen,  /* ) */
-    kMDOpenBrace,   /* { */
-    kMDCloseBrace,  /* } */
-    kMDOpenSquare,  /* [ */
-    kMDCloseSquare, /* ] */
-    kMDEqual,       /* = */
-    kMDSemi,        /* ; */
-    kMDComma,       /* , */
-    kMDColon,       /* : */
-    kMDLess,        /* < */
-    kMDGreater,     /* > */
-    kMDLgAnd,       /* & */
-    kMDLgOr,        /* | */
+  /* normal symbols */
+  kMDOpenParen,   /* ( */
+  kMDCloseParen,  /* ) */
+  kMDOpenBrace,   /* { */
+  kMDCloseBrace,  /* } */
+  kMDOpenSquare,  /* [ */
+  kMDCloseSquare, /* ] */
+  kMDEqual,       /* = */
+  kMDSemi,        /* ; */
+  kMDComma,       /* , */
+  kMDColon,       /* : */
+  kMDLess,        /* < */
+  kMDGreater,     /* > */
+  kMDLgAnd,       /* & */
+  kMDLgOr,        /* | */
 
-    kMDIdentifier,
-    /* const values */
-    kMDIntVal,
-    kMDFloatVal,
-    kMDDoubleVal,
+  kMDIdentifier,
+  /* const values */
+  kMDIntVal,
+  kMDFloatVal,
+  kMDDoubleVal,
 
-    /* keywords */
-    kMDDef,
-    kMDClass,
-    kMDAnonClass,
-    kMDDefType,
+  /* keywords */
+  kMDDef,
+  kMDClass,
+  kMDAnonClass,
+  kMDDefType,
 };
 
 #endif /* MAPLEBE_MDGEN_INCLUDE_MDTOKENS_H */

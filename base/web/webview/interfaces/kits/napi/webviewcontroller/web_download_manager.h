@@ -21,7 +21,6 @@
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 #include "napi/native_node_api.h"
-
 #include "web_download_delegate.h"
 #include "web_download_item.h"
 
@@ -31,11 +30,11 @@ class WebDownloadDelegate;
 
 class WebDownloadManager {
 public:
-    static void SetDownloadDelegate(WebDownloadDelegate *delegate);
-    static void ResumeDownload(const WebDownloadItem *webDownload);
+    static void SetDownloadDelegate(WebDownloadDelegate* delegate);
+    static void ResumeDownload(const WebDownloadItem* webDownload);
 
-    static void AddDownloadDelegateForWeb(int32_t nwebId, WebDownloadDelegate *delegate);
-    static void RemoveDownloadDelegate(WebDownloadDelegate *delegate);
+    static void AddDownloadDelegateForWeb(int32_t nwebId, WebDownloadDelegate* delegate);
+    static void RemoveDownloadDelegate(WebDownloadDelegate* delegate);
     static void RemoveDownloadDelegateRef(int32_t nwebId);
 
     static bool HasValidDelegate();

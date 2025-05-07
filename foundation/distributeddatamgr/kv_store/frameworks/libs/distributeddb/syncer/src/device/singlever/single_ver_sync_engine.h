@@ -21,39 +21,41 @@
 namespace DistributedDB {
 class SingleVerSyncEngine final : public SyncEngine {
 public:
-    SingleVerSyncEngine() : needClearRemoteStaleData_(false) {};
+  SingleVerSyncEngine() : needClearRemoteStaleData_(false){};
 
-    // If set true, remote stale data will be clear when remote db rebuilt.
-    void EnableClearRemoteStaleData(bool enable);
+  // If set true, remote stale data will be clear when remote db rebuilt.
+  void EnableClearRemoteStaleData(bool enable);
 
-    // used by SingleVerKVSyncer when db online
-    int StartAutoSubscribeTimer() override;
+  // used by SingleVerKVSyncer when db online
+  int StartAutoSubscribeTimer() override;
 
-    // used by SingleVerKVSyncer when remote/local db closed
-    void StopAutoSubscribeTimer() override;
+  // used by SingleVerKVSyncer when remote/local db closed
+  void StopAutoSubscribeTimer() override;
 
-    int SubscribeTimeOut(TimerId id);
+  int SubscribeTimeOut(TimerId id);
 
-    DISABLE_COPY_ASSIGN_MOVE(SingleVerSyncEngine);
+  DISABLE_COPY_ASSIGN_MOVE(SingleVerSyncEngine);
+
 protected:
-    ~SingleVerSyncEngine() override {};
+  ~SingleVerSyncEngine() override{};
 
-    // Create a context
-    ISyncTaskContext *CreateSyncTaskContext() override;
+  // Create a context
+  ISyncTaskContext *CreateSyncTaskContext() override;
 
 private:
-    DECLARE_OBJECT_TAG(SingleVerSyncEngine);
+  DECLARE_OBJECT_TAG(SingleVerSyncEngine);
 #ifndef RUNNING_ON_TESTCASE
-    static constexpr int SUBSCRIBE_TRIGGER_TIME_OUT = 30 * 60 * 1000; // 30min
+  static constexpr int SUBSCRIBE_TRIGGER_TIME_OUT = 30 * 60 * 1000; // 30min
 #else
-    static constexpr int SUBSCRIBE_TRIGGER_TIME_OUT = 5 * 60 * 1000; // 5min for test
+  static constexpr int SUBSCRIBE_TRIGGER_TIME_OUT =
+      5 * 60 * 1000; // 5min for test
 #endif
 
-    bool needClearRemoteStaleData_;
+  bool needClearRemoteStaleData_;
 
-    // for subscribe timeout callback
-    std::mutex timerLock_;
-    TimerId subscribeTimerId_ = 0;
+  // for subscribe timeout callback
+  std::mutex timerLock_;
+  TimerId subscribeTimerId_ = 0;
 };
 } // namespace DistributedDB
 

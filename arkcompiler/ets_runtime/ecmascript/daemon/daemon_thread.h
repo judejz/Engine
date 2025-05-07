@@ -31,81 +31,82 @@ static constexpr uint32_t DAEMON_THREAD_INDEX = 0;
 
 class DaemonThread : public JSThread {
 public:
-    static void CreateNewInstance();
-    static DaemonThread *PUBLIC_API GetInstance();
-    static void DestroyInstance();
+  static void CreateNewInstance();
+  static DaemonThread *PUBLIC_API GetInstance();
+  static void DestroyInstance();
 
-    using ThreadId = uint32_t;
+  using ThreadId = uint32_t;
 
-    void StartRunning();
+  void StartRunning();
 
-    bool IsRunning() const;
+  bool IsRunning() const;
 
-    void MarkTerminate();       // In daemon thread
+  void MarkTerminate(); // In daemon thread
 
-    // Wait daemon thread finished, and then call TaskPool.Destroy
-    void WaitFinished();
+  // Wait daemon thread finished, and then call TaskPool.Destroy
+  void WaitFinished();
 
-    bool CheckAndPostTask(DaemonTask task);
+  bool CheckAndPostTask(DaemonTask task);
 
-    /**
-     * Called in daemon thread, and manually call this in DaemonTask at the appropriate time,
-     * e.g. for GC task, call this before ResumeAll instead of the task complete ended, to prevent in some
-     * time sequence, all js_thread is resumed and one of these post another GC task, but the PostedGroup
-     * have not been cleaned, leading the task lost.
-    */
-    void FinishRunningTask();
+  /**
+   * Called in daemon thread, and manually call this in DaemonTask at the
+   * appropriate time, e.g. for GC task, call this before ResumeAll instead of
+   * the task complete ended, to prevent in some time sequence, all js_thread is
+   * resumed and one of these post another GC task, but the PostedGroup have not
+   * been cleaned, leading the task lost.
+   */
+  void FinishRunningTask();
 
-    SharedMarkStatus GetSharedMarkStatus() const
-    {
-        return markStatus_.load(std::memory_order_acquire);
-    }
+  SharedMarkStatus GetSharedMarkStatus() const {
+    return markStatus_.load(std::memory_order_acquire);
+  }
 
-    void SetSharedMarkStatus(SharedMarkStatus markStatus);
+  void SetSharedMarkStatus(SharedMarkStatus markStatus);
 
-    bool IsReadyToConcurrentMark() const
-    {
-        return GetSharedMarkStatus() == SharedMarkStatus::READY_TO_CONCURRENT_MARK;
-    }
+  bool IsReadyToConcurrentMark() const {
+    return GetSharedMarkStatus() == SharedMarkStatus::READY_TO_CONCURRENT_MARK;
+  }
 
-    bool IsConcurrentMarkingOrFinished() const
-    {
-        return GetSharedMarkStatus() == SharedMarkStatus::CONCURRENT_MARKING_OR_FINISHED;
-    }
+  bool IsConcurrentMarkingOrFinished() const {
+    return GetSharedMarkStatus() ==
+           SharedMarkStatus::CONCURRENT_MARKING_OR_FINISHED;
+  }
 
 #ifndef NDEBUG
-    MutatorLock::MutatorLockState GetMutatorLockState() const;
-    void SetMutatorLockState(MutatorLock::MutatorLockState newState);
+  MutatorLock::MutatorLockState GetMutatorLockState() const;
+  void SetMutatorLockState(MutatorLock::MutatorLockState newState);
 #endif
 
 private:
-    DaemonThread() : JSThread(ThreadType::DAEMON_THREAD) {}
-    ~DaemonThread() = default;
+  DaemonThread() : JSThread(ThreadType::DAEMON_THREAD) {}
+  ~DaemonThread() = default;
 
-    void Run();
+  void Run();
 
-    bool AddTaskGroup(DaemonTaskGroup taskGroup);
+  bool AddTaskGroup(DaemonTaskGroup taskGroup);
 
-    DaemonTask PopTask();
+  DaemonTask PopTask();
 
-    static DaemonThread *instance_;
+  static DaemonThread *instance_;
 
-    // In js thread, load the running need atomic, but in daemon do not need, since only daemon thread
-    // will set running_ to false
-    std::atomic<bool> running_ {false};
+  // In js thread, load the running need atomic, but in daemon do not need,
+  // since only daemon thread will set running_ to false
+  std::atomic<bool> running_{false};
 
-    std::atomic<SharedMarkStatus> markStatus_ {SharedMarkStatus::READY_TO_CONCURRENT_MARK};
+  std::atomic<SharedMarkStatus> markStatus_{
+      SharedMarkStatus::READY_TO_CONCURRENT_MARK};
 
-    std::unique_ptr<std::thread> thread_;
+  std::unique_ptr<std::thread> thread_;
 
-    std::deque<DaemonTask> tasks_;
-    DaemonTaskGroup runningGroup_ {DaemonTaskGroup::NONE};
-    uint32_t postedGroups_ {0};
-    Mutex mtx_;
-    ConditionVariable cv_;
+  std::deque<DaemonTask> tasks_;
+  DaemonTaskGroup runningGroup_{DaemonTaskGroup::NONE};
+  uint32_t postedGroups_{0};
+  Mutex mtx_;
+  ConditionVariable cv_;
 #ifndef NDEBUG
-    MutatorLock::MutatorLockState mutatorLockState_ = MutatorLock::MutatorLockState::UNLOCKED;
+  MutatorLock::MutatorLockState mutatorLockState_ =
+      MutatorLock::MutatorLockState::UNLOCKED;
 #endif
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_DAEMON_THREAD_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_DAEMON_THREAD_H

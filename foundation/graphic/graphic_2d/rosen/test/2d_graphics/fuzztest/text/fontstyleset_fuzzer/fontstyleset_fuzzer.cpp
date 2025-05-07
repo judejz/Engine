@@ -20,8 +20,9 @@
 #include <securec.h>
 
 #include "get_object.h"
-#include "text/font_style_set.h"
+
 #include "text/font_mgr.h"
+#include "text/font_style_set.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -48,14 +49,14 @@ bool FontStyleSetFuzzTest001(const uint8_t* data, size_t size)
         return false;
     }
     for (size_t i = 0; i < count; i++) {
-        familyName[i] =  GetObject<char>();
+        familyName[i] = GetObject<char>();
     }
     familyName[count - 1] = '\0';
     FontStyleSet* fontStyleSet = fontMgr->MatchFamily(familyName);
     int index = GetObject<int>();
     fontStyleSet->CreateTypeface(index);
     if (familyName != nullptr) {
-        delete [] familyName;
+        delete[] familyName;
         familyName = nullptr;
     }
     return true;
@@ -82,7 +83,7 @@ bool FontStyleSetFuzzTest002(const uint8_t* data, size_t size)
         return false;
     }
     for (size_t i = 0; i < count; i++) {
-        familyName[i] =  GetObject<char>();
+        familyName[i] = GetObject<char>();
     }
     familyName[count - 1] = '\0';
     FontStyleSet* fontStyleSet = fontMgr->MatchFamily(familyName);
@@ -91,7 +92,7 @@ bool FontStyleSetFuzzTest002(const uint8_t* data, size_t size)
     fontStyleSet->GetStyle(index, &fontStyle, &str);
     fontStyleSet->MatchStyle(fontStyle);
     if (familyName != nullptr) {
-        delete [] familyName;
+        delete[] familyName;
         familyName = nullptr;
     }
     return true;

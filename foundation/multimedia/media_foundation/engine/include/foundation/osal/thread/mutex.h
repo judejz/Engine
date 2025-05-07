@@ -24,25 +24,25 @@ namespace Media {
 namespace OSAL {
 class Mutex {
 public:
-    Mutex();
+  Mutex();
 
-    virtual ~Mutex();
+  virtual ~Mutex();
 
-    Mutex(const Mutex&) = delete;
+  Mutex(const Mutex &) = delete;
 
-    Mutex operator=(const Mutex&) = delete;
+  Mutex operator=(const Mutex &) = delete;
 
-    void Lock();
+  void Lock();
 
-    bool TryLock();
+  bool TryLock();
 
-    void Unlock();
+  void Unlock();
 
 private:
-    pthread_mutex_t nativeHandle_ {};
-    bool created_;
+  pthread_mutex_t nativeHandle_{};
+  bool created_;
 
-    friend class ConditionVariable;
+  friend class ConditionVariable;
 };
 } // namespace OSAL
 } // namespace Media

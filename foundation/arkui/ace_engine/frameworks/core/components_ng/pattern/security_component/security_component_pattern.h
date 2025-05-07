@@ -21,11 +21,11 @@
 #endif
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
+#include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/security_component/security_component_accessibility_property.h"
 #include "core/components_ng/pattern/security_component/security_component_layout_algorithm.h"
 #include "core/components_ng/pattern/security_component/security_component_layout_property.h"
 #include "core/components_ng/pattern/security_component/security_component_paint_property.h"
-#include "core/components_ng/pattern/pattern.h"
 
 namespace OHOS::Ace::NG {
 class InspectorFilter;
@@ -99,12 +99,13 @@ protected:
     bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
     void OnModifyDone() override;
     void SetNodeHitTestMode(RefPtr<FrameNode>& node, HitTestMode mode);
-    void InitOnClick(RefPtr<FrameNode>& secCompNode, RefPtr<FrameNode>& icon,
-        RefPtr<FrameNode>& text, RefPtr<FrameNode>& button);
+    void InitOnClick(
+        RefPtr<FrameNode>& secCompNode, RefPtr<FrameNode>& icon, RefPtr<FrameNode>& text, RefPtr<FrameNode>& button);
     void InitAppearCallback(RefPtr<FrameNode>& frameNode);
     void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
     void ToJsonValueRect(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const;
     bool IsParentMenu(RefPtr<FrameNode>& secCompNode);
+
 private:
     void HandleClickEventFromTouch(const TouchEventInfo& info);
     void UpdateIconProperty(RefPtr<FrameNode>& scNode, RefPtr<FrameNode>& iconNode);

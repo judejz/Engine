@@ -25,11 +25,12 @@ class Label;
 
 class Condition {
 public:
-    Condition() = delete;
+  Condition() = delete;
 
-    static void Compile(PandaGen *pg, const ir::Expression *expr, Label *falseLabel);
+  static void Compile(PandaGen *pg, const ir::Expression *expr,
+                      Label *falseLabel);
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

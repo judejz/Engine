@@ -46,7 +46,8 @@ constexpr Dimension CALENDAR_BUTTON_RADIUS = 4.0_vp;
 
 CalendarController::CalendarController(
     const CalendarDataAdapterAction& dataAdapterAction, const WeakPtr<PipelineContext>& pipelineContext)
-    : dataAdapter_(AceType::MakeRefPtr<CalendarDataAdapter>(dataAdapterAction, pipelineContext)) {}
+    : dataAdapter_(AceType::MakeRefPtr<CalendarDataAdapter>(dataAdapterAction, pipelineContext))
+{}
 
 void CalendarController::Initialize()
 {
@@ -426,7 +427,8 @@ const EventMarker& CalendarComponent::GetRequestDataEvent() const
 
 CalendarMonthComponent::CalendarMonthComponent(
     int32_t indexOfContainer, const RefPtr<CalendarController>& calendarController)
-    : indexOfContainer_(indexOfContainer), calendarController_(calendarController) {}
+    : indexOfContainer_(indexOfContainer), calendarController_(calendarController)
+{}
 
 RefPtr<RenderNode> CalendarMonthComponent::CreateRenderNode()
 {

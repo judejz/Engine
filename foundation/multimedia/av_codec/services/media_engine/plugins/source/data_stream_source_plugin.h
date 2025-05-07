@@ -16,10 +16,10 @@
 #ifndef HISTREAMER_STREAM_SOURCE_PLUGIN_H
 #define HISTREAMER_STREAM_SOURCE_PLUGIN_H
 
+#include "common/avsharedmemorypool.h"
+#include "common/media_data_source.h"
 #include "plugin/plugin_buffer.h"
 #include "plugin/source_plugin.h"
-#include "common/media_data_source.h"
-#include "common/avsharedmemorypool.h"
 
 namespace OHOS {
 namespace Media {
@@ -27,33 +27,36 @@ namespace Plugin {
 namespace DataStreamSource {
 class DataStreamSourcePlugin : public Plugins::SourcePlugin {
 public:
-    explicit DataStreamSourcePlugin(std::string name);
-    ~DataStreamSourcePlugin() override;
+  explicit DataStreamSourcePlugin(std::string name);
+  ~DataStreamSourcePlugin() override;
 
-    Status SetCallback(Plugins::Callback* cb) override;
-    Status SetSource(std::shared_ptr<Plugins::MediaSource> source) override;
-    Status Read(std::shared_ptr<Plugins::Buffer>& buffer, uint64_t offset, size_t expectedLen) override;
-    Status GetSize(uint64_t& size) override;
-    Plugins::Seekable GetSeekable() override;
-    Status SeekTo(uint64_t offset) override;
-    Status Reset() override;
-    bool IsNeedPreDownload() override;
+  Status SetCallback(Plugins::Callback *cb) override;
+  Status SetSource(std::shared_ptr<Plugins::MediaSource> source) override;
+  Status Read(std::shared_ptr<Plugins::Buffer> &buffer, uint64_t offset,
+              size_t expectedLen) override;
+  Status GetSize(uint64_t &size) override;
+  Plugins::Seekable GetSeekable() override;
+  Status SeekTo(uint64_t offset) override;
+  Status Reset() override;
+  bool IsNeedPreDownload() override;
+
 private:
-    std::shared_ptr<Plugins::Buffer> WrapAVSharedMemory(
-        const std::shared_ptr<AVSharedMemory>& avSharedMemory, int32_t realLen);
-    void InitPool();
-    void HandleBufferingStart();
-    void HandleBufferingEnd();
-    std::shared_ptr<AVSharedMemory> GetMemory();
-    void ResetPool();
-    Plugins::Seekable seekable_ {Plugins::Seekable::INVALID};
-    std::shared_ptr<IMediaDataSource> dataSrc_;
-    std::shared_ptr<AVSharedMemoryPool> pool_;
-    std::atomic<bool> isBufferingStart{false};
-    Plugins::Callback* callback_ {nullptr};
-    int64_t size_ {0};
-    uint64_t offset_ {0};
-    uint32_t retryTimes_ = 0;
+  std::shared_ptr<Plugins::Buffer>
+  WrapAVSharedMemory(const std::shared_ptr<AVSharedMemory> &avSharedMemory,
+                     int32_t realLen);
+  void InitPool();
+  void HandleBufferingStart();
+  void HandleBufferingEnd();
+  std::shared_ptr<AVSharedMemory> GetMemory();
+  void ResetPool();
+  Plugins::Seekable seekable_{Plugins::Seekable::INVALID};
+  std::shared_ptr<IMediaDataSource> dataSrc_;
+  std::shared_ptr<AVSharedMemoryPool> pool_;
+  std::atomic<bool> isBufferingStart{false};
+  Plugins::Callback *callback_{nullptr};
+  int64_t size_{0};
+  uint64_t offset_{0};
+  uint32_t retryTimes_ = 0;
 };
 } // namespace DataStreamSource
 } // namespace Plugin

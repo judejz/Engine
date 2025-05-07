@@ -21,36 +21,36 @@
 
 namespace panda::es2panda::ir {
 
-void TSClassImplements::Iterate(const NodeTraverser &cb) const
-{
-    cb(expression_);
+void TSClassImplements::Iterate(const NodeTraverser &cb) const {
+  cb(expression_);
 
-    if (typeParameters_) {
-        cb(typeParameters_);
-    }
+  if (typeParameters_) {
+    cb(typeParameters_);
+  }
 }
 
-void TSClassImplements::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSClassImplements"},
-                 {"expression", expression_},
-                 {"typeParameters", AstDumper::Optional(typeParameters_)}});
+void TSClassImplements::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSClassImplements"},
+               {"expression", expression_},
+               {"typeParameters", AstDumper::Optional(typeParameters_)}});
 }
 
-void TSClassImplements::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
-
-checker::Type *TSClassImplements::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+void TSClassImplements::Compile([[maybe_unused]] compiler::PandaGen *pg) const {
 }
 
-void TSClassImplements::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    expression_ = std::get<ir::AstNode *>(cb(expression_))->AsExpression();
-
-    if (typeParameters_) {
-        typeParameters_ = std::get<ir::AstNode *>(cb(typeParameters_))->AsTSTypeParameterInstantiation();
-    }
+checker::Type *
+TSClassImplements::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-}  // namespace panda::es2panda::ir
+void TSClassImplements::UpdateSelf(const NodeUpdater &cb,
+                                   [[maybe_unused]] binder::Binder *binder) {
+  expression_ = std::get<ir::AstNode *>(cb(expression_))->AsExpression();
+
+  if (typeParameters_) {
+    typeParameters_ = std::get<ir::AstNode *>(cb(typeParameters_))
+                          ->AsTSTypeParameterInstantiation();
+  }
+}
+
+} // namespace panda::es2panda::ir

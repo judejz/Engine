@@ -24,8 +24,9 @@
 
 #include "error_code.h"
 #include "napi/native_api.h"
-#include "plugins/interfaces/native/plugin_utils.h"
+
 #include "plugins/interfaces/native/inner_api/plugin_utils_napi.h"
+#include "plugins/interfaces/native/plugin_utils.h"
 
 namespace OHOS::Plugin::Bridge {
 using OnAsyncEventSuccess = std::function<void(
@@ -60,8 +61,7 @@ public:
     void DeleteRefData(void);
     void DeleteRefErrorData(void);
     bool IsCallback(void);
-    bool CreateAsyncWork(const std::string& asyncWorkName,
-        AsyncWorkExecutor executor, AsyncWorkComplete callback);
+    bool CreateAsyncWork(const std::string& asyncWorkName, AsyncWorkExecutor executor, AsyncWorkComplete callback);
     void DeleteAsyncWork(void);
     napi_value CreatePromise(void);
     void AsyncWorkCallback(void);

@@ -13,20 +13,19 @@
  * limitations under the License.
  */
 
-#include <iostream>
-#include "native_avmagic.h"
 #include "codeclist_demo.h"
+#include "native_avmagic.h"
+#include <iostream>
 
 namespace OHOS {
 namespace MediaAVCodec {
-void CodecListDemo::RunCase()
-{
-    std::cout << "===== ============== ======" << std::endl;
-    const char *mime = "video/avc";
-    OH_AVCapability *cap = OH_AVCodec_GetCapability(mime, false);
-    const char *name = OH_AVCapability_GetName(cap);
-    std::cout << name << std::endl;
-    std::cout << "get caps successful" << std::endl;
+void CodecListDemo::RunCase() {
+  std::cout << "===== ============== ======" << std::endl;
+  const char *mime = "video/avc";
+  OH_AVCapability *cap = OH_AVCodec_GetCapability(mime, false);
+  const char *name = OH_AVCapability_GetName(cap);
+  std::cout << name << std::endl;
+  std::cout << "get caps successful" << std::endl;
 }
 } // namespace MediaAVCodec
 } // namespace OHOS

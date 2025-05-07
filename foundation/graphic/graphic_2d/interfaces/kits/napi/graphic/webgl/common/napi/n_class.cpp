@@ -18,24 +18,24 @@
 namespace OHOS {
 namespace Rosen {
 using namespace std;
-NClass &NClass::GetInstance()
+NClass& NClass::GetInstance()
 {
     static NClass nClass;
     return nClass;
 }
 
-tuple<bool, napi_value> NClass::DefineClass(napi_env env, string className, napi_callback constructor,
-    vector<napi_property_descriptor> &&properties)
+tuple<bool, napi_value> NClass::DefineClass(
+    napi_env env, string className, napi_callback constructor, vector<napi_property_descriptor>&& properties)
 {
     napi_value classVal = nullptr;
-    napi_status stat = napi_define_class(env, className.c_str(), className.length(), constructor,
-        nullptr, properties.size(), properties.data(), &classVal);
+    napi_status stat = napi_define_class(env, className.c_str(), className.length(), constructor, nullptr,
+        properties.size(), properties.data(), &classVal);
     return { stat == napi_ok, classVal };
 }
 
 bool NClass::SaveClass(napi_env env, string className, napi_value exClass)
 {
-    NClass &nClass = NClass::GetInstance();
+    NClass& nClass = NClass::GetInstance();
     lock_guard(nClass.exClassMapLock);
 
     if (nClass.exClassMap.find(className) != nClass.exClassMap.end()) {
@@ -52,7 +52,7 @@ bool NClass::SaveClass(napi_env env, string className, napi_value exClass)
 
 napi_value NClass::InstantiateClass(napi_env env, string className, vector<napi_value> args)
 {
-    NClass &nClass = NClass::GetInstance();
+    NClass& nClass = NClass::GetInstance();
     lock_guard(nClass.exClassMapLock);
 
     auto it = nClass.exClassMap.find(className);

@@ -22,14 +22,15 @@
 #define protected public
 #define private public
 #include "test/mock/base/mock_task_executor.h"
+#include "test/mock/core/common/mock_container.h"
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "core/components_ng/pattern/button/button_pattern.h"
 #include "core/components_ng/pattern/navigation/navigation_model_ng.h"
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
 #include "core/components_ng/pattern/navigation/title_bar_pattern.h"
 #include "core/components_ng/pattern/scroll/scroll_pattern.h"
-#include "test/mock/core/common/mock_theme_manager.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
-#include "test/mock/core/common/mock_container.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -662,8 +663,8 @@ HWTEST_F(NavigationLayoutTestNg, NavigationPatternTest038, TestSize.Level1)
     auto frameNode_test = AceType::MakeRefPtr<FrameNode>(V2::ROW_COMPONENT_TAG, -1, AceType::MakeRefPtr<Pattern>());
     auto parent = AceType::WeakClaim(AceType::RawPtr(frameNode_test));
     preTopNavDestination->SetParent(parent);
-    auto navigationContentNode = FrameNode::GetOrCreateFrameNode(V2::NAVIGATION_CONTENT_ETS_TAG, 12,
-        []() { return AceType::MakeRefPtr<ButtonPattern>(); });
+    auto navigationContentNode = FrameNode::GetOrCreateFrameNode(
+        V2::NAVIGATION_CONTENT_ETS_TAG, 12, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     preTopNavDestination->SetContentNode(navigationContentNode);
 
     auto newTopNavDestination = NavDestinationGroupNode::GetOrCreateGroupNode(
@@ -806,8 +807,8 @@ HWTEST_F(NavigationLayoutTestNg, NavigationPatternTest042, TestSize.Level1)
     auto frameNode_test = AceType::MakeRefPtr<FrameNode>(V2::ROW_COMPONENT_TAG, -1, AceType::MakeRefPtr<Pattern>());
     auto parent = AceType::WeakClaim(AceType::RawPtr(frameNode_test));
     preTopNavDestination->SetParent(parent);
-    auto navigationContentNode = FrameNode::GetOrCreateFrameNode(V2::NAVIGATION_CONTENT_ETS_TAG, 12,
-        []() { return AceType::MakeRefPtr<ButtonPattern>(); });
+    auto navigationContentNode = FrameNode::GetOrCreateFrameNode(
+        V2::NAVIGATION_CONTENT_ETS_TAG, 12, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     preTopNavDestination->SetContentNode(navigationContentNode);
     auto newTopNavDestination = nullptr;
     bool isPopPage = false;
@@ -1306,8 +1307,7 @@ HWTEST_F(NavigationLayoutTestNg, TransitionWithPop001, TestSize.Level1)
     auto preNode = NavDestinationGroupNode::GetOrCreateGroupNode(
         "navDestinationNode", 3, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     auto titleBarNode = AceType::MakeRefPtr<TitleBarNode>("TitleBarNode", 66, AceType::MakeRefPtr<TitleBarPattern>());
-    auto backButtonNode = FrameNode::CreateFrameNode(
-        V2::BACK_BUTTON_ETS_TAG, 7, AceType::MakeRefPtr<ButtonPattern>());
+    auto backButtonNode = FrameNode::CreateFrameNode(V2::BACK_BUTTON_ETS_TAG, 7, AceType::MakeRefPtr<ButtonPattern>());
     titleBarNode->backButton_ = backButtonNode;
     preNode->titleBarNode_ = titleBarNode;
 
@@ -1329,8 +1329,8 @@ HWTEST_F(NavigationLayoutTestNg, TransitionWithPop001, TestSize.Level1)
     navigationNode->TransitionWithPop(preNode, curNode2, isNavBar);
 
     isNavBar = true;
-    auto curNode3 = NavBarNode::GetOrCreateNavBarNode(
-        "navBarNode", 33, []() { return AceType::MakeRefPtr<NavBarPattern>(); });
+    auto curNode3 =
+        NavBarNode::GetOrCreateNavBarNode("navBarNode", 33, []() { return AceType::MakeRefPtr<NavBarPattern>(); });
     EXPECT_TRUE(isNavBar);
     ASSERT_NE(curNode3, nullptr);
     curNode3->titleBarNode_ = TitleBarNode::GetOrCreateTitleBarNode(
@@ -1362,8 +1362,7 @@ HWTEST_F(NavigationLayoutTestNg, TransitionWithPop002, TestSize.Level1)
     auto preNode = NavDestinationGroupNode::GetOrCreateGroupNode(
         "navDestinationNode", 3, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     auto titleBarNode = AceType::MakeRefPtr<TitleBarNode>("TitleBarNode", 66, AceType::MakeRefPtr<TitleBarPattern>());
-    auto backButtonNode = FrameNode::CreateFrameNode(
-        V2::BACK_BUTTON_ETS_TAG, 7, AceType::MakeRefPtr<ButtonPattern>());
+    auto backButtonNode = FrameNode::CreateFrameNode(V2::BACK_BUTTON_ETS_TAG, 7, AceType::MakeRefPtr<ButtonPattern>());
     titleBarNode->backButton_ = backButtonNode;
     preNode->titleBarNode_ = titleBarNode;
 
@@ -1439,8 +1438,8 @@ HWTEST_F(NavigationLayoutTestNg, TransitionWithPush002, TestSize.Level1)
 
     bool isNavBar = true;
     // Make needSetInvisible true
-    auto preNode = NavBarNode::GetOrCreateNavBarNode(
-        "navBarNode", 301, []() { return AceType::MakeRefPtr<NavBarPattern>(); });
+    auto preNode =
+        NavBarNode::GetOrCreateNavBarNode("navBarNode", 301, []() { return AceType::MakeRefPtr<NavBarPattern>(); });
     auto curNode = NavDestinationGroupNode::GetOrCreateGroupNode(
         "navDestinationNode", 401, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     // Make preTitleNode and curTitleNode not NULL
@@ -1500,8 +1499,8 @@ HWTEST_F(NavigationLayoutTestNg, TransitionWithReplace001, TestSize.Level1)
     RefPtr<NavigationStack> navigationStack = AceType::MakeRefPtr<NavigationStack>();
     navigationPattern->SetNavigationStack(std::move(navigationStack));
 
-    auto preNode1 = NavBarNode::GetOrCreateNavBarNode(
-        "navBarNode", 33, []() { return AceType::MakeRefPtr<NavBarPattern>(); });
+    auto preNode1 =
+        NavBarNode::GetOrCreateNavBarNode("navBarNode", 33, []() { return AceType::MakeRefPtr<NavBarPattern>(); });
     auto curNode = NavDestinationGroupNode::GetOrCreateGroupNode(
         "navDestinationNode", 3, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
 
@@ -1620,4 +1619,3 @@ HWTEST_F(NavigationLayoutTestNg, DealNavigationExit003, TestSize.Level1)
     navigationNode->DealNavigationExit(preNode, isNavBar, isAnimated);
 }
 } // namespace OHOS::Ace::NG
-

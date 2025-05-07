@@ -139,7 +139,7 @@ enum ArkWeb_NetError {
      * @since 12
      */
     ARKWEB_ERR_INSUFFICIENT_RESOURCES = -12,
-    
+
     /*
      * @brief Memory allocation failed.
      *
@@ -204,7 +204,7 @@ enum ArkWeb_NetError {
      * @since 12
      */
     ARKWEB_ERR_BLOCKED_BY_CLIENT = -20,
-    
+
     /*
      * @brief The network changed.
      *
@@ -229,7 +229,7 @@ enum ArkWeb_NetError {
      * @since 12
      */
     ARKWEB_ERR_SOCKET_CONNECTED = -23,
-    
+
     /*
      * @brief The upload failed because the upload stream needed to be re-read, due to a
      *        retry or a redirect, but the upload stream doesn't support that operation.
@@ -247,7 +247,7 @@ enum ArkWeb_NetError {
      * @since 12
      */
     ARKWEB_ERR_CONTEXT_SHUT_DOWN = -26,
-    
+
     /*
      * @brief The request failed because the response was delivered along with requirements
      *        which are not met ('X-Frame-Options' and 'Content-Security-Policy' ancestor
@@ -266,7 +266,7 @@ enum ArkWeb_NetError {
      * @since 12
      */
     ARKWEB_ERR_CLEARTEXT_NOT_PERMITTED = -29,
-    
+
     /*
      * @brief The request was blocked by a Content Security Policy.
      *
@@ -314,7 +314,7 @@ enum ArkWeb_NetError {
      * @since 12
      */
     ARKWEB_ERR_CONNECTION_REFUSED = -102,
-    
+
     /*
      * @brief A connection timed out as a result of not receiving an ACK for data sent.
      *        This can include a FIN packet that did not get ACK'd.
@@ -596,7 +596,7 @@ enum ArkWeb_NetError {
      * @since 12
      */
     ARKWEB_ERR_TEMPORARILY_THROTTLED = -139,
- 
+
     /*
      * @brief A request to create an SSL tunnel connection through the HTTPS proxy
      *        received a 302 (temporary redirect, response.  The response body might
@@ -689,7 +689,7 @@ enum ArkWeb_NetError {
      * @since 12
      */
     ARKWEB_ERR_SSL_DECRYPT_ERROR_ALERT = -153,
-    
+
     /*
      * @brief There are too many pending WebSocketJob instances, so the new job was not
      *        pushed to the queue.
@@ -698,7 +698,7 @@ enum ArkWeb_NetError {
      * @since 12
      */
     ARKWEB_ERR_WS_THROTTLE_QUEUE_TOO_LARGE = -154,
-        
+
     /*
      * @brief The SSL server certificate changed in a renegotiation.
      *
@@ -1056,7 +1056,7 @@ enum ArkWeb_NetError {
      * @since 12
      */
     ARKWEB_ERR_CERT_WEAK_KEY = -211,
-    
+
     /*
      * @brief The certificate claimed DNS names that are in violation of name constraints.
      *
@@ -1163,7 +1163,7 @@ enum ArkWeb_NetError {
      * @since 12
      */
     ARKWEB_ERR_UNSAFE_REDIRECT = -311,
-    
+
     /*
      * @brief Attempting to load an URL with an unsafe port number.
      *
@@ -1220,7 +1220,7 @@ enum ArkWeb_NetError {
      * @since 12
      */
     ARKWEB_ERR_RESPONSE_HEADERS_TOO_BIG = -325,
-    
+
     /*
      * @brief The evaluation of the PAC script failed.
      *
@@ -1465,7 +1465,7 @@ enum ArkWeb_NetError {
      * @since 12
      */
     ARKWEB_ERR_RESPONSE_HEADERS_TRUNCATED = -357,
- 
+
     /*
      * @brief The QUIC crypto handshake failed.  This means that the server was unable
      *        to read any requests sent, so they may be resent.
@@ -2050,7 +2050,7 @@ enum ArkWeb_NetError {
      * @since 12
      */
     ARKWEB_ERR_DNS_SERVER_FAILED = -802,
- 
+
     /*
      * @brief DNS transaction timed out.
      *

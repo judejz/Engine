@@ -23,17 +23,13 @@ namespace OHOS {
 namespace Media {
 class ImageReceiverNapiListener : public SurfaceBufferAvaliableListener {
 public:
-    ~ImageReceiverNapiListener() override
-    {
-        callBack = nullptr;
+  ~ImageReceiverNapiListener() override { callBack = nullptr; }
+  void OnSurfaceBufferAvaliable() __attribute__((no_sanitize("cfi"))) override {
+    if (callBack != nullptr) {
+      callBack();
     }
-    void OnSurfaceBufferAvaliable() __attribute__((no_sanitize("cfi"))) override
-    {
-        if (callBack != nullptr) {
-            callBack();
-        }
-    }
-    OH_Image_Receiver_On_Callback callBack = nullptr;
+  }
+  OH_Image_Receiver_On_Callback callBack = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

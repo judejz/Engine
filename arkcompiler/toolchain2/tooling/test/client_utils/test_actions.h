@@ -27,8 +27,8 @@ namespace panda::ecmascript::tooling::test {
  * {RECV} Should recv a message from server.
  */
 enum class SocketAction {
-    SEND = 0U,
-    RECV = 1U,
+  SEND = 0U,
+  RECV = 1U,
 };
 
 /*
@@ -38,26 +38,27 @@ enum class SocketAction {
  * {CUSTOM_RULE} Recv string should match custom rule.
  */
 enum class ActionRule {
-    STRING_EQUAL,
-    STRING_CONTAIN,
-    CUSTOM_RULE,
+  STRING_EQUAL,
+  STRING_CONTAIN,
+  CUSTOM_RULE,
 };
 std::ostream &operator<<(std::ostream &out, ActionRule value);
 
-using MatchFunc = std::function<bool(const std::string&, const std::string&, bool&)>;
+using MatchFunc =
+    std::function<bool(const std::string &, const std::string &, bool &)>;
 
 enum class TestCase {
-    COMMON,
-    SOURCE,
-    WATCH,
-    WATCH_OBJECT,
+  COMMON,
+  SOURCE,
+  WATCH,
+  WATCH_OBJECT,
 };
 
 /*
  * Add some common match func here
  */
 struct MatchRule {
-    static MatchFunc replySuccess;
+  static MatchFunc replySuccess;
 };
 
 /*
@@ -68,26 +69,24 @@ struct MatchRule {
  * @param matchFunc Custom matching rule
  */
 struct ActionInfo {
-    SocketAction action;
-    std::string message;
-    ActionRule rule = ActionRule::STRING_CONTAIN;
-    MatchFunc matchFunc = [] (auto, auto, auto) -> auto {
-        return true;
-    };
-    TestCase event = TestCase::COMMON;
+  SocketAction action;
+  std::string message;
+  ActionRule rule = ActionRule::STRING_CONTAIN;
+  MatchFunc matchFunc = [](auto, auto, auto) -> auto{ return true; };
+  TestCase event = TestCase::COMMON;
 
-    ActionInfo(const ActionInfo&) = default;
-    ActionInfo& operator=(const ActionInfo&) = default;
+  ActionInfo(const ActionInfo &) = default;
+  ActionInfo &operator=(const ActionInfo &) = default;
 };
 
 struct TestActions {
-    std::vector<ActionInfo> testAction;
+  std::vector<ActionInfo> testAction;
 
-    TestActions() = default;
-    virtual ~TestActions() = default;
+  TestActions() = default;
+  virtual ~TestActions() = default;
 
-    virtual std::pair<std::string, std::string> GetEntryPoint() = 0;
+  virtual std::pair<std::string, std::string> GetEntryPoint() = 0;
 };
-}  // namespace panda::ecmascript::tooling::test
+} // namespace panda::ecmascript::tooling::test
 
-#endif  // ECMASCRIPT_TOOLING_TEST_UTILS_TEST_ACTIONS_H
+#endif // ECMASCRIPT_TOOLING_TEST_UTILS_TEST_ACTIONS_H

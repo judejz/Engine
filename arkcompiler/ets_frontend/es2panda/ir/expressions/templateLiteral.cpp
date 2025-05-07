@@ -16,84 +16,82 @@
 #include "templateLiteral.h"
 
 #include <compiler/core/pandagen.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
 #include <ir/base/templateElement.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void TemplateLiteral::Iterate(const NodeTraverser &cb) const
-{
-    for (auto *it : expressions_) {
-        cb(it);
-    }
+void TemplateLiteral::Iterate(const NodeTraverser &cb) const {
+  for (auto *it : expressions_) {
+    cb(it);
+  }
 
-    for (auto *it : quasis_) {
-        cb(it);
-    }
+  for (auto *it : quasis_) {
+    cb(it);
+  }
 }
 
-void TemplateLiteral::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TemplateLiteral"}, {"expressions", expressions_}, {"quasis", quasis_}});
+void TemplateLiteral::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TemplateLiteral"},
+               {"expressions", expressions_},
+               {"quasis", quasis_}});
 }
 
-void TemplateLiteral::Compile(compiler::PandaGen *pg) const
-{
-    auto quasisIt = quasis_.begin();
-    auto expressionIt = expressions_.begin();
+void TemplateLiteral::Compile(compiler::PandaGen *pg) const {
+  auto quasisIt = quasis_.begin();
+  auto expressionIt = expressions_.begin();
 
-    pg->LoadAccumulatorString(this, (*quasisIt)->Cooked());
+  pg->LoadAccumulatorString(this, (*quasisIt)->Cooked());
 
-    quasisIt++;
+  quasisIt++;
 
-    bool isQuais = false;
-    size_t total = quasis_.size() + expressions_.size();
+  bool isQuais = false;
+  size_t total = quasis_.size() + expressions_.size();
 
-    compiler::RegScope rs(pg);
-    compiler::VReg lhs = pg->AllocReg();
+  compiler::RegScope rs(pg);
+  compiler::VReg lhs = pg->AllocReg();
 
-    while (total != 1) {
-        const ir::AstNode *node = nullptr;
+  while (total != 1) {
+    const ir::AstNode *node = nullptr;
 
-        if (isQuais) {
-            pg->StoreAccumulator(*quasisIt, lhs);
-            pg->LoadAccumulatorString(this, (*quasisIt)->Cooked());
+    if (isQuais) {
+      pg->StoreAccumulator(*quasisIt, lhs);
+      pg->LoadAccumulatorString(this, (*quasisIt)->Cooked());
 
-            node = *quasisIt;
-            quasisIt++;
-        } else {
-            const ir::Expression *element = *expressionIt;
-            pg->StoreAccumulator(element, lhs);
+      node = *quasisIt;
+      quasisIt++;
+    } else {
+      const ir::Expression *element = *expressionIt;
+      pg->StoreAccumulator(element, lhs);
 
-            element->Compile(pg);
+      element->Compile(pg);
 
-            node = element;
-            expressionIt++;
-        }
-
-        pg->Binary(node, lexer::TokenType::PUNCTUATOR_PLUS, lhs);
-
-        isQuais = !isQuais;
-        total--;
-    }
-}
-
-checker::Type *TemplateLiteral::Check(checker::Checker *checker) const
-{
-    // TODO(aszilagyi)
-    return checker->GlobalAnyType();
-}
-
-void TemplateLiteral::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    for (auto iter = expressions_.begin(); iter != expressions_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
+      node = element;
+      expressionIt++;
     }
 
-    for (auto iter = quasis_.begin(); iter != quasis_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsTemplateElement();
-    }
+    pg->Binary(node, lexer::TokenType::PUNCTUATOR_PLUS, lhs);
+
+    isQuais = !isQuais;
+    total--;
+  }
 }
 
-}  // namespace panda::es2panda::ir
+checker::Type *TemplateLiteral::Check(checker::Checker *checker) const {
+  // TODO(aszilagyi)
+  return checker->GlobalAnyType();
+}
+
+void TemplateLiteral::UpdateSelf(const NodeUpdater &cb,
+                                 [[maybe_unused]] binder::Binder *binder) {
+  for (auto iter = expressions_.begin(); iter != expressions_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
+  }
+
+  for (auto iter = quasis_.begin(); iter != quasis_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsTemplateElement();
+  }
+}
+
+} // namespace panda::es2panda::ir

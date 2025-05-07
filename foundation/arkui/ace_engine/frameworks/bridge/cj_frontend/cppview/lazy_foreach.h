@@ -24,8 +24,8 @@
 #include "bridge/cj_frontend/cppview/native_view.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_native_view_ffi.h"
 #include "core/components_ng/base/view_stack_processor.h"
-#include "core/components_ng/syntax/lazy_for_each_model.h"
 #include "core/components_ng/syntax/lazy_for_each_builder.h"
+#include "core/components_ng/syntax/lazy_for_each_model.h"
 
 namespace OHOS {
 namespace Ace {
@@ -55,8 +55,9 @@ public:
     void NotifyDataChanged(size_t index, const RefPtr<NG::UINode>& lazyForEachNode, bool isRebuild = true) override {};
     void NotifyDataDeleted(const RefPtr<NG::UINode>& lazyForEachNode, size_t index, bool removeIds) override {};
     void NotifyDataAdded(size_t index) override {};
-    void KeepRemovedItemInCache(NG::LazyForEachChild node,
-        std::unordered_map<std::string, NG::LazyForEachCacheChild>& cachedItems) override {}
+    void KeepRemovedItemInCache(
+        NG::LazyForEachChild node, std::unordered_map<std::string, NG::LazyForEachCacheChild>& cachedItems) override
+    {}
 
 private:
     sptr<LazyForEachFuncs> cjBuilder_;

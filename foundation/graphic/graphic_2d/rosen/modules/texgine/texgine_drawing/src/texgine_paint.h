@@ -19,7 +19,6 @@
 #include <memory>
 
 #include "drawing.h"
-
 #include "texgine_mask_filter.h"
 #include "texgine_path_effect.h"
 
@@ -86,12 +85,12 @@ public:
     /*
      * @brief Sets Brush to TexginePaint
      */
-    void SetBrush(const RSBrush &brush);
+    void SetBrush(const RSBrush& brush);
 
     /*
      * @brief Sets Pen to TexginePaint
      */
-    void SetPen(const RSPen &pen);
+    void SetPen(const RSPen& pen);
 
     /*
      * @brief Sets alpha and RGB used when stroking and filling
@@ -120,8 +119,7 @@ public:
      * @param g Green, from no green (0) to full green (255)
      * @param b blue, from no blue (0) to full blue (255)
      */
-    void SetARGB(const unsigned int a, const unsigned int r,
-        const unsigned int g, const unsigned int b);
+    void SetARGB(const unsigned int a, const unsigned int r, const unsigned int g, const unsigned int b);
 
     /*
      * @brief Sets whether the geometry is filled, stroked or filled and stroked
@@ -152,7 +150,7 @@ public:
      * @brief Sets blend mode to paint
      */
     void SetBlendMode(TexgineBlendMode mode);
-    bool operator==(const TexginePaint &rhs) const;
+    bool operator==(const TexginePaint& rhs) const;
 
 private:
     Style style_;

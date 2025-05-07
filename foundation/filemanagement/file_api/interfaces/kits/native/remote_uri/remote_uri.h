@@ -16,10 +16,10 @@
 #ifndef REMOTE_URI_H
 #define REMOTE_URI_H
 
-#include <string>
+#include "uri.h"
 #include <fcntl.h>
 #include <set>
-#include "uri.h"
+#include <string>
 
 namespace OHOS {
 namespace DistributedFS {
@@ -37,20 +37,22 @@ const string MEDIALIBRARY_FILE_URI_PREFIX = "file://media";
 const string ZERO_FD = "0";
 const string MEDIA = "/media/";
 const string PATH_SYMBOL = "/";
-const int MAX_URI_SIZE  = 128;
+const int MAX_URI_SIZE = 128;
 class RemoteUri : public OHOS::Uri {
-    static set<int>fdFromBinder;
-    static void RemoveFd(int fd);
+  static set<int> fdFromBinder;
+  static void RemoveFd(int fd);
+
 public:
-    explicit RemoteUri(const std::string& uriString): Uri(uriString) {}
-    static bool IsRemoteUri(const string& path, int &fd, const int& flags = O_RDONLY);
-    static int ConvertUri(const int &fd, string &remoteUri);
-    static int OpenRemoteUri(const string &remoteUri);
-    static bool IsMediaUri(const string &uriString);
-    static bool IsFileUri(const string &uriString);
-    ~RemoteUri() {}
+  explicit RemoteUri(const std::string &uriString) : Uri(uriString) {}
+  static bool IsRemoteUri(const string &path, int &fd,
+                          const int &flags = O_RDONLY);
+  static int ConvertUri(const int &fd, string &remoteUri);
+  static int OpenRemoteUri(const string &remoteUri);
+  static bool IsMediaUri(const string &uriString);
+  static bool IsFileUri(const string &uriString);
+  ~RemoteUri() {}
 };
-std::set<int>RemoteUri::fdFromBinder;
+std::set<int> RemoteUri::fdFromBinder;
 } // namespace ModuleRemoteUri
 } // namespace DistributedFS
 } // namespace OHOS

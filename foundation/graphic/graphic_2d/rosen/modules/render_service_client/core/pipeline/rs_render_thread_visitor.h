@@ -16,18 +16,17 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_RENDER_RS_RENDER_THREAD_VISITOR_H
 #define RENDER_SERVICE_CLIENT_CORE_RENDER_RS_RENDER_THREAD_VISITOR_H
 
-#include <memory>
 #include <map>
+#include <memory>
 #include <set>
-
-#include "pipeline/rs_dirty_region_manager.h"
-#include "pipeline/rs_paint_filter_canvas.h"
-#include "transaction/rs_transaction_proxy.h"
-#include "visitor/rs_node_visitor.h"
 
 #include "draw/brush.h"
 #include "draw/color.h"
 #include "draw/pen.h"
+#include "pipeline/rs_dirty_region_manager.h"
+#include "pipeline/rs_paint_filter_canvas.h"
+#include "transaction/rs_transaction_proxy.h"
+#include "visitor/rs_node_visitor.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -56,17 +55,15 @@ public:
     void ProcessSurfaceRenderNode(RSSurfaceRenderNode& node) override;
     void ProcessEffectRenderNode(RSEffectRenderNode& node) override;
 
-    void AddSurfaceChangedCallBack(uint64_t id,
-        const std::function<void(float, float, float, float)>& callback) override;
+    void AddSurfaceChangedCallBack(
+        uint64_t id, const std::function<void(float, float, float, float)>& callback) override;
     void RemoveSurfaceChangedCallBack(uint64_t id) override;
 
     // Partial render status and renderForce flag should be updated by rt thread
     void SetPartialRenderStatus(PartialRenderType status, bool isRenderForced);
+
 private:
-    enum class RSPaintStyle {
-        FILL,
-        STROKE
-    };
+    enum class RSPaintStyle { FILL, STROKE };
     void DrawRectOnCanvas(const RectI& dirtyRect, const Drawing::ColorQuad color, RSPaintStyle fillType, float alpha,
         int strokeWidth = 6);
     void DrawDirtyRegion();
@@ -113,6 +110,7 @@ private:
 
     static void SendCommandFromRT(std::unique_ptr<RSCommand>& command, NodeId nodeId, FollowType followType);
     static bool IsValidRootRenderNode(RSRootRenderNode& node);
+
 private:
     void ProcessTextureSurfaceRenderNode(RSSurfaceRenderNode& node);
     void ProcessOtherSurfaceRenderNode(RSSurfaceRenderNode& node);

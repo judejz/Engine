@@ -20,61 +20,65 @@
 #include "ecmascript/object_factory.h"
 
 namespace panda::ecmascript {
-void JSMap::Set(JSThread *thread, const JSHandle<JSMap> &map, const JSHandle<JSTaggedValue> &key,
-                const JSHandle<JSTaggedValue> &value)
-{
-    if (!LinkedHashMap::IsKey(key.GetTaggedValue())) {
-        THROW_TYPE_ERROR(thread, "the value must be Key of JSSet");
-    }
-    JSHandle<LinkedHashMap> mapHandle(thread, LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject()));
+void JSMap::Set(JSThread *thread, const JSHandle<JSMap> &map,
+                const JSHandle<JSTaggedValue> &key,
+                const JSHandle<JSTaggedValue> &value) {
+  if (!LinkedHashMap::IsKey(key.GetTaggedValue())) {
+    THROW_TYPE_ERROR(thread, "the value must be Key of JSSet");
+  }
+  JSHandle<LinkedHashMap> mapHandle(
+      thread, LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject()));
 
-    JSHandle<LinkedHashMap> newMap = LinkedHashMap::Set(thread, mapHandle, key, value);
-    map->SetLinkedMap(thread, newMap);
+  JSHandle<LinkedHashMap> newMap =
+      LinkedHashMap::Set(thread, mapHandle, key, value);
+  map->SetLinkedMap(thread, newMap);
 }
 
-bool JSMap::Delete(const JSThread *thread, const JSHandle<JSMap> &map, const JSHandle<JSTaggedValue> &key)
-{
-    JSHandle<LinkedHashMap> mapHandle(thread, LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject()));
-    int entry = mapHandle->FindElement(thread, key.GetTaggedValue());
-    if (entry == -1) {
-        return false;
-    }
-    mapHandle->RemoveEntry(thread, entry);
-    return true;
+bool JSMap::Delete(const JSThread *thread, const JSHandle<JSMap> &map,
+                   const JSHandle<JSTaggedValue> &key) {
+  JSHandle<LinkedHashMap> mapHandle(
+      thread, LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject()));
+  int entry = mapHandle->FindElement(thread, key.GetTaggedValue());
+  if (entry == -1) {
+    return false;
+  }
+  mapHandle->RemoveEntry(thread, entry);
+  return true;
 }
 
-void JSMap::Clear(const JSThread *thread, const JSHandle<JSMap> &map)
-{
-    LinkedHashMap *linkedMap = LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject());
-    JSHandle<LinkedHashMap> mapHandle(thread, LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject()));
-    JSHandle<LinkedHashMap> newMap = linkedMap->Clear(thread, mapHandle);
-    map->SetLinkedMap(thread, newMap);
+void JSMap::Clear(const JSThread *thread, const JSHandle<JSMap> &map) {
+  LinkedHashMap *linkedMap =
+      LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject());
+  JSHandle<LinkedHashMap> mapHandle(
+      thread, LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject()));
+  JSHandle<LinkedHashMap> newMap = linkedMap->Clear(thread, mapHandle);
+  map->SetLinkedMap(thread, newMap);
 }
 
-bool JSMap::Has(JSThread *thread, JSTaggedValue key) const
-{
-    return LinkedHashMap::Cast(GetLinkedMap().GetTaggedObject())->Has(thread, key);
+bool JSMap::Has(JSThread *thread, JSTaggedValue key) const {
+  return LinkedHashMap::Cast(GetLinkedMap().GetTaggedObject())
+      ->Has(thread, key);
 }
 
-JSTaggedValue JSMap::Get(JSThread *thread, JSTaggedValue key) const
-{
-    return LinkedHashMap::Cast(GetLinkedMap().GetTaggedObject())->Get(thread, key);
+JSTaggedValue JSMap::Get(JSThread *thread, JSTaggedValue key) const {
+  return LinkedHashMap::Cast(GetLinkedMap().GetTaggedObject())
+      ->Get(thread, key);
 }
 
-uint32_t JSMap::GetSize() const
-{
-    return LinkedHashMap::Cast(GetLinkedMap().GetTaggedObject())->NumberOfElements();
+uint32_t JSMap::GetSize() const {
+  return LinkedHashMap::Cast(GetLinkedMap().GetTaggedObject())
+      ->NumberOfElements();
 }
 
-JSTaggedValue JSMap::GetKey(uint32_t entry) const
-{
-    ASSERT_PRINT(entry >= 0 && entry < GetSize(), "entry must be non-negative integer less than capacity");
-    return LinkedHashMap::Cast(GetLinkedMap().GetTaggedObject())->GetKey(entry);
+JSTaggedValue JSMap::GetKey(uint32_t entry) const {
+  ASSERT_PRINT(entry >= 0 && entry < GetSize(),
+               "entry must be non-negative integer less than capacity");
+  return LinkedHashMap::Cast(GetLinkedMap().GetTaggedObject())->GetKey(entry);
 }
 
-JSTaggedValue JSMap::GetValue(uint32_t entry) const
-{
-    ASSERT_PRINT(entry >= 0 && entry < GetSize(), "entry must be non-negative integer less than capacity");
-    return LinkedHashMap::Cast(GetLinkedMap().GetTaggedObject())->GetValue(entry);
+JSTaggedValue JSMap::GetValue(uint32_t entry) const {
+  ASSERT_PRINT(entry >= 0 && entry < GetSize(),
+               "entry must be non-negative integer less than capacity");
+  return LinkedHashMap::Cast(GetLinkedMap().GetTaggedObject())->GetValue(entry);
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

@@ -31,7 +31,7 @@ public:
     static void NativeInit(JNIEnv* env, jobject jobj);
     // Called by C++
     static int CallIntMethod(int id, int defValue);
-    static std::string CallMethod(int id, const std::string &defValue);
+    static std::string CallMethod(int id, const std::string& defValue);
 };
 } // namespace OHOS::Plugin
 #endif // init_common_service.c

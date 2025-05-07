@@ -22,25 +22,25 @@
 typedef struct HcfDsaCommParamsSpec HcfDsaCommParamsSpec;
 
 struct HcfDsaCommParamsSpec {
-    HcfAsyKeyParamsSpec base;
-    HcfBigInteger p;
-    HcfBigInteger q;
-    HcfBigInteger g;
+  HcfAsyKeyParamsSpec base;
+  HcfBigInteger p;
+  HcfBigInteger q;
+  HcfBigInteger g;
 };
 
 typedef struct HcfDsaPubKeyParamsSpec HcfDsaPubKeyParamsSpec;
 
 struct HcfDsaPubKeyParamsSpec {
-    HcfDsaCommParamsSpec base;
-    HcfBigInteger pk;
+  HcfDsaCommParamsSpec base;
+  HcfBigInteger pk;
 };
 
 typedef struct HcfDsaKeyPairParamsSpec HcfDsaKeyPairParamsSpec;
 
 struct HcfDsaKeyPairParamsSpec {
-    HcfDsaCommParamsSpec base;
-    HcfBigInteger pk;
-    HcfBigInteger sk;
+  HcfDsaCommParamsSpec base;
+  HcfBigInteger pk;
+  HcfBigInteger sk;
 };
 
 #ifdef __cplusplus

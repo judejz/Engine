@@ -16,16 +16,16 @@
 #ifndef MEDIA_DATA_SOURCE_TEST_H
 #define MEDIA_DATA_SOURCE_TEST_H
 
-#include <string>
 #include "media_data_source.h"
 #include "nocopyable.h"
+#include <string>
 
 namespace OHOS {
 namespace Media {
 class MediaDataSourceTest : public IMediaDataSource {
 public:
-    virtual ~MediaDataSourceTest() = default;
-    virtual void Reset() = 0;
+  virtual ~MediaDataSourceTest() = default;
+  virtual void Reset() = 0;
 };
 } // namespace Media
 } // namespace OHOS

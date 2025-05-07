@@ -18,15 +18,9 @@
 #include "result.h"
 
 namespace OHOS {
-    namespace CryptoFramework {
-        SignImpl::SignImpl(HcfSign *signObj)
-        {
-            signObj_ = signObj;
-        }
+namespace CryptoFramework {
+SignImpl::SignImpl(HcfSign *signObj) { signObj_ = signObj; }
 
-        SignImpl::~SignImpl()
-        {
-            HcfObjDestroy(this->signObj_);
-        }
-    }
-}
+SignImpl::~SignImpl() { HcfObjDestroy(this->signObj_); }
+} // namespace CryptoFramework
+} // namespace OHOS

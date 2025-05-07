@@ -67,7 +67,6 @@ public:
 
 private:
     std::string topologicalResult_;
-
 };
 
 } // namespace OHOS::Ace::NG

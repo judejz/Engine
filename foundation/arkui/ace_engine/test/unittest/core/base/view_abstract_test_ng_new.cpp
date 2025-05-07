@@ -471,7 +471,7 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractTest040, TestSize.Level1)
      */
     auto inputHub = mainNode->GetOrCreateInputEventHub();
     ASSERT_NE(inputHub, nullptr);
-    auto mouseCallback = [](MouseInfo& info){};
+    auto mouseCallback = [](MouseInfo& info) {};
     inputHub->showMenu_ = AceType::MakeRefPtr<InputEvent>(mouseCallback);
     ASSERT_NE(inputHub->showMenu_, nullptr);
     MouseInfo mouseInfo;
@@ -505,14 +505,14 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractTest040, TestSize.Level1)
     std::vector<OptionParam> param;
     ViewAbstract::BindMenuWithItems(std::move(param), targetNode, OFFSETF, menuParam);
     menuParam.type = MenuType::MULTI_MENU;
-    ViewAbstract::BindMenuWithCustomNode(std::move(buildFunc), targetNode, OFFSETF, menuParam,
-        std::move(previewBuildFunc));
+    ViewAbstract::BindMenuWithCustomNode(
+        std::move(buildFunc), targetNode, OFFSETF, menuParam, std::move(previewBuildFunc));
     EXPECT_FALSE(mouseInfo.IsStopPropagation());
     param.push_back(OptionParam());
     ViewAbstract::BindMenuWithItems(std::move(param), targetNode, OFFSETF, menuParam);
     menuParam.type = MenuType::CONTEXT_MENU;
-    ViewAbstract::BindMenuWithCustomNode(std::move(buildFunc), targetNode, OFFSETF, menuParam,
-        std::move(previewBuildFunc));
+    ViewAbstract::BindMenuWithCustomNode(
+        std::move(buildFunc), targetNode, OFFSETF, menuParam, std::move(previewBuildFunc));
     EXPECT_FALSE(mouseInfo.IsStopPropagation());
 }
 
@@ -666,9 +666,15 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractOffset001, TestSize.Level1)
 
     EXPECT_NE(FRAME_NODE_ROOT->GetRenderContext(), nullptr);
     EXPECT_EQ(FRAME_NODE_ROOT->GetRenderContext()
-                  ->GetOffsetEdgesValue(EdgesParam {}).top.value_or(Dimension {}).ConvertToVp(), 30.0f);
+                  ->GetOffsetEdgesValue(EdgesParam {})
+                  .top.value_or(Dimension {})
+                  .ConvertToVp(),
+        30.0f);
     EXPECT_EQ(FRAME_NODE_ROOT->GetRenderContext()
-                  ->GetOffsetEdgesValue(EdgesParam {}).left.value_or(Dimension {}).ConvertToVp(), 20.0f);
+                  ->GetOffsetEdgesValue(EdgesParam {})
+                  .left.value_or(Dimension {})
+                  .ConvertToVp(),
+        20.0f);
 
     /**
      * @tc.steps: step5. finish view stack.
@@ -708,9 +714,15 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractPositionEdges001, TestSize.Level1)
 
     EXPECT_NE(FRAME_NODE_ROOT->GetRenderContext(), nullptr);
     EXPECT_EQ(FRAME_NODE_ROOT->GetRenderContext()
-                  ->GetPositionEdgesValue(EdgesParam {}).bottom.value_or(Dimension {}).ConvertToVp(), 30.0f);
+                  ->GetPositionEdgesValue(EdgesParam {})
+                  .bottom.value_or(Dimension {})
+                  .ConvertToVp(),
+        30.0f);
     EXPECT_EQ(FRAME_NODE_ROOT->GetRenderContext()
-                  ->GetPositionEdgesValue(EdgesParam {}).right.value_or(Dimension {}).ConvertToVp(), 20.0f);
+                  ->GetPositionEdgesValue(EdgesParam {})
+                  .right.value_or(Dimension {})
+                  .ConvertToVp(),
+        20.0f);
 
     /**
      * @tc.steps: step5. finish view stack.
@@ -1721,12 +1733,9 @@ HWTEST_F(ViewAbstractTestNg, MotionBlur001, TestSize.Level1)
      * @tc.expected: anchor.x = 0.5, anchor.y = 0.5, radius = 5.
      */
     EXPECT_NE(FRAME_NODE_ROOT->GetRenderContext(), nullptr);
-    EXPECT_EQ(FRAME_NODE_ROOT->GetRenderContext()
-                  ->GetOrCreateForeground()->propMotionBlur->anchor.x, 0.5);
-    EXPECT_EQ(FRAME_NODE_ROOT->GetRenderContext()
-                  ->GetOrCreateForeground()->propMotionBlur->anchor.y, 0.5);
-    EXPECT_EQ(FRAME_NODE_ROOT->GetRenderContext()
-                  ->GetOrCreateForeground()->propMotionBlur->radius, 5);
+    EXPECT_EQ(FRAME_NODE_ROOT->GetRenderContext()->GetOrCreateForeground()->propMotionBlur->anchor.x, 0.5);
+    EXPECT_EQ(FRAME_NODE_ROOT->GetRenderContext()->GetOrCreateForeground()->propMotionBlur->anchor.y, 0.5);
+    EXPECT_EQ(FRAME_NODE_ROOT->GetRenderContext()->GetOrCreateForeground()->propMotionBlur->radius, 5);
 
     /**
      * @tc.steps: step5. finish view stack.

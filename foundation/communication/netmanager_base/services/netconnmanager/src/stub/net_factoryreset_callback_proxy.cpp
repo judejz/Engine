@@ -21,7 +21,8 @@ namespace OHOS {
 namespace NetManagerStandard {
 NetFactoryResetCallbackProxy::NetFactoryResetCallbackProxy(const sptr<IRemoteObject> &impl)
     : IRemoteProxy<INetFactoryResetCallback>(impl)
-{}
+{
+}
 
 NetFactoryResetCallbackProxy::~NetFactoryResetCallbackProxy() {}
 

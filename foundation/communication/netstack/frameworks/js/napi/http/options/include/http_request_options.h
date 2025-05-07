@@ -25,173 +25,178 @@
 
 namespace OHOS::NetStack::Http {
 enum class HttpProtocol {
-    HTTP1_1,
-    HTTP2,
-    HTTP3,
-    HTTP_NONE, // default choose by curl
+  HTTP1_1,
+  HTTP2,
+  HTTP3,
+  HTTP_NONE, // default choose by curl
 };
 
 enum class UsingHttpProxyType {
-    NOT_USE,
-    USE_DEFAULT,
-    USE_SPECIFIED,
+  NOT_USE,
+  USE_DEFAULT,
+  USE_SPECIFIED,
 };
 
 struct MultiFormData {
-    MultiFormData() = default;
-    ~MultiFormData() = default;
-    std::string name;
-    std::string contentType;
-    std::string remoteFileName;
-    std::string data;
-    std::string filePath;
+  MultiFormData() = default;
+  ~MultiFormData() = default;
+  std::string name;
+  std::string contentType;
+  std::string remoteFileName;
+  std::string data;
+  std::string filePath;
 };
 
 enum class HashAlgorithm {
-    SHA256,
-    INVALID,
+  SHA256,
+  INVALID,
 };
 
 struct CertificatePinning {
-    HashAlgorithm hashAlgorithm = HashAlgorithm::SHA256;
-    std::string publicKeyHash;
+  HashAlgorithm hashAlgorithm = HashAlgorithm::SHA256;
+  std::string publicKeyHash;
 };
 
 class HttpRequestOptions final {
 public:
-    HttpRequestOptions();
+  HttpRequestOptions();
 
-    void SetUrl(const std::string &url);
+  void SetUrl(const std::string &url);
 
-    void SetMethod(const std::string &method);
+  void SetMethod(const std::string &method);
 
-    void SetBody(const void *data, size_t length);
+  void SetBody(const void *data, size_t length);
 
-    void SetHeader(const std::string &key, const std::string &val);
+  void SetHeader(const std::string &key, const std::string &val);
 
-    void SetReadTimeout(uint32_t readTimeout);
+  void SetReadTimeout(uint32_t readTimeout);
 
-    void SetMaxLimit(uint32_t maxLimit);
+  void SetMaxLimit(uint32_t maxLimit);
 
-    void SetConnectTimeout(uint32_t connectTimeout);
+  void SetConnectTimeout(uint32_t connectTimeout);
 
-    void SetUsingProtocol(HttpProtocol httpProtocol);
+  void SetUsingProtocol(HttpProtocol httpProtocol);
 
-    void SetHttpDataType(HttpDataType dataType);
+  void SetHttpDataType(HttpDataType dataType);
 
-    void SetUsingHttpProxyType(UsingHttpProxyType type);
+  void SetUsingHttpProxyType(UsingHttpProxyType type);
 
-    void SetSpecifiedHttpProxy(const std::string &host, int32_t port, const std::string &exclusionList);
+  void SetSpecifiedHttpProxy(const std::string &host, int32_t port,
+                             const std::string &exclusionList);
 
-    void SetCaPath(const std::string &SetCaPath);
+  void SetCaPath(const std::string &SetCaPath);
 
-    void SetDnsServers(const std::vector<std::string> &dnsServers);
+  void SetDnsServers(const std::vector<std::string> &dnsServers);
 
-    void SetDohUrl(const std::string &SetDohUrl);
+  void SetDohUrl(const std::string &SetDohUrl);
 
-    void SetRangeNumber(int64_t resumeFromNumber, int64_t resumeToNumber);
+  void SetRangeNumber(int64_t resumeFromNumber, int64_t resumeToNumber);
 
-    void SetClientCert(std::string &cert, std::string &certType, std::string &key, Secure::SecureChar &keyPasswd);
+  void SetClientCert(std::string &cert, std::string &certType, std::string &key,
+                     Secure::SecureChar &keyPasswd);
 
-    void AddMultiFormData(const MultiFormData &multiFormData);
+  void AddMultiFormData(const MultiFormData &multiFormData);
 
-    void SetCertificatePinning(std::string certPIN);
+  void SetCertificatePinning(std::string certPIN);
 
-    [[nodiscard]] std::string GetCertificatePinning() const;
+  [[nodiscard]] std::string GetCertificatePinning() const;
 
-    [[nodiscard]] const std::string &GetUrl() const;
+  [[nodiscard]] const std::string &GetUrl() const;
 
-    [[nodiscard]] const std::string &GetMethod() const;
+  [[nodiscard]] const std::string &GetMethod() const;
 
-    [[nodiscard]] const std::string &GetBody() const;
+  [[nodiscard]] const std::string &GetBody() const;
 
-    [[nodiscard]] const std::map<std::string, std::string> &GetHeader() const;
+  [[nodiscard]] const std::map<std::string, std::string> &GetHeader() const;
 
-    [[nodiscard]] uint32_t GetReadTimeout() const;
+  [[nodiscard]] uint32_t GetReadTimeout() const;
 
-    [[nodiscard]] uint32_t GetMaxLimit() const;
+  [[nodiscard]] uint32_t GetMaxLimit() const;
 
-    [[nodiscard]] uint32_t GetConnectTimeout() const;
+  [[nodiscard]] uint32_t GetConnectTimeout() const;
 
-    [[nodiscard]] uint32_t GetHttpVersion() const;
+  [[nodiscard]] uint32_t GetHttpVersion() const;
 
-    void SetRequestTime(const std::string &time);
+  void SetRequestTime(const std::string &time);
 
-    [[nodiscard]] const std::string &GetRequestTime() const;
+  [[nodiscard]] const std::string &GetRequestTime() const;
 
-    [[nodiscard]] HttpDataType GetHttpDataType() const;
+  [[nodiscard]] HttpDataType GetHttpDataType() const;
 
-    void SetPriority(uint32_t priority);
+  void SetPriority(uint32_t priority);
 
-    [[nodiscard]] uint32_t GetPriority() const;
+  [[nodiscard]] uint32_t GetPriority() const;
 
-    [[nodiscard]] UsingHttpProxyType GetUsingHttpProxyType() const;
+  [[nodiscard]] UsingHttpProxyType GetUsingHttpProxyType() const;
 
-    void GetSpecifiedHttpProxy(std::string &host, int32_t &port, std::string &exclusionList);
+  void GetSpecifiedHttpProxy(std::string &host, int32_t &port,
+                             std::string &exclusionList);
 
-    [[nodiscard]] const std::string &GetCaPath() const;
+  [[nodiscard]] const std::string &GetCaPath() const;
 
-    [[nodiscard]] const std::string &GetDohUrl() const;
+  [[nodiscard]] const std::string &GetDohUrl() const;
 
-    [[nodiscard]] std::string GetRangeString() const;
+  [[nodiscard]] std::string GetRangeString() const;
 
-    [[nodiscard]] const std::vector<std::string> &GetDnsServers() const;
+  [[nodiscard]] const std::vector<std::string> &GetDnsServers() const;
 
-    void GetClientCert(std::string &cert, std::string &certType, std::string &key, Secure::SecureChar &keyPasswd);
+  void GetClientCert(std::string &cert, std::string &certType, std::string &key,
+                     Secure::SecureChar &keyPasswd);
 
-    std::vector<MultiFormData> GetMultiPartDataList();
+  std::vector<MultiFormData> GetMultiPartDataList();
+
 private:
-    std::string url_;
+  std::string url_;
 
-    std::string body_;
+  std::string body_;
 
-    std::string method_;
+  std::string method_;
 
-    std::map<std::string, std::string> header_;
+  std::map<std::string, std::string> header_;
 
-    uint32_t readTimeout_;
+  uint32_t readTimeout_;
 
-    uint32_t maxLimit_;
+  uint32_t maxLimit_;
 
-    uint32_t connectTimeout_;
+  uint32_t connectTimeout_;
 
-    HttpProtocol usingProtocol_;
+  HttpProtocol usingProtocol_;
 
-    std::string requestTime_;
+  std::string requestTime_;
 
-    HttpDataType dataType_;
+  HttpDataType dataType_;
 
-    uint32_t priority_;
+  uint32_t priority_;
 
-    UsingHttpProxyType usingHttpProxyType_;
+  UsingHttpProxyType usingHttpProxyType_;
 
-    std::string httpProxyHost_;
+  std::string httpProxyHost_;
 
-    int32_t httpProxyPort_;
+  int32_t httpProxyPort_;
 
-    std::string httpProxyExclusions_;
+  std::string httpProxyExclusions_;
 
-    std::string caPath_;
+  std::string caPath_;
 
-    std::string dohUrl_;
+  std::string dohUrl_;
 
-    std::vector<std::string> dnsServers_;
+  std::vector<std::string> dnsServers_;
 
-    int64_t resumeFromNumber_;
+  int64_t resumeFromNumber_;
 
-    int64_t resumeToNumber_;
+  int64_t resumeToNumber_;
 
-    std::string cert_;
+  std::string cert_;
 
-    std::string certType_;
+  std::string certType_;
 
-    std::string key_;
+  std::string key_;
 
-    Secure::SecureChar keyPasswd_;
+  Secure::SecureChar keyPasswd_;
 
-    std::vector<MultiFormData> multiFormDataList_;
+  std::vector<MultiFormData> multiFormDataList_;
 
-    std::string certificatePinning_;
+  std::string certificatePinning_;
 };
 } // namespace OHOS::NetStack::Http
 

@@ -16,8 +16,8 @@
 #ifndef CF_CHECK_H
 #define CF_CHECK_H
 
-#include <stdint.h>
 #include "cf_blob.h"
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {

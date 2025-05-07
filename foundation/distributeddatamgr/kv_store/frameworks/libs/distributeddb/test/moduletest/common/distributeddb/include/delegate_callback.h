@@ -17,33 +17,36 @@
 #include "kv_store_snapshot_delegate.h"
 #include "types_export.h"
 
-// DelegateCallback conclude the Callback implements of function< void(DBStatus, KvStoreSnapshotDelegate*)>
+// DelegateCallback conclude the Callback implements of function< void(DBStatus,
+// KvStoreSnapshotDelegate*)>
 class DelegateCallback {
 public:
-    DelegateCallback() {}
-    ~DelegateCallback() {}
+  DelegateCallback() {}
+  ~DelegateCallback() {}
 
-    // Delete the copy and assign constructors
-    DelegateCallback(const DelegateCallback &callback) = delete;
-    DelegateCallback& operator=(const DelegateCallback &callback) = delete;
-    DelegateCallback(DelegateCallback &&callback) = delete;
-    DelegateCallback& operator=(DelegateCallback &&callback) = delete;
+  // Delete the copy and assign constructors
+  DelegateCallback(const DelegateCallback &callback) = delete;
+  DelegateCallback &operator=(const DelegateCallback &callback) = delete;
+  DelegateCallback(DelegateCallback &&callback) = delete;
+  DelegateCallback &operator=(DelegateCallback &&callback) = delete;
 
-    void Callback(DistributedDB::DBStatus status, DistributedDB::KvStoreSnapshotDelegate *kvStoreSnapshotDelegate);
-    void CallbackKv(DistributedDB::DBStatus status, const DistributedDB::Value &value);
+  void
+  Callback(DistributedDB::DBStatus status,
+           DistributedDB::KvStoreSnapshotDelegate *kvStoreSnapshotDelegate);
+  void CallbackKv(DistributedDB::DBStatus status,
+                  const DistributedDB::Value &value);
 
-    DistributedDB::DBStatus GetStatus();
-    const DistributedDB::Value &GetValue();
+  DistributedDB::DBStatus GetStatus();
+  const DistributedDB::Value &GetValue();
 
-    const DistributedDB::KvStoreSnapshotDelegate *GetKvStoreSnapshot()
-    {
-        return kvStoreSnapshotDelegate_;
-    }
+  const DistributedDB::KvStoreSnapshotDelegate *GetKvStoreSnapshot() {
+    return kvStoreSnapshotDelegate_;
+  }
 
 private:
-    DistributedDB::DBStatus status_ = DistributedDB::DBStatus::INVALID_ARGS;
-    DistributedDB::Value value_ = {};
-    DistributedDB::KvStoreSnapshotDelegate *kvStoreSnapshotDelegate_ = nullptr;
+  DistributedDB::DBStatus status_ = DistributedDB::DBStatus::INVALID_ARGS;
+  DistributedDB::Value value_ = {};
+  DistributedDB::KvStoreSnapshotDelegate *kvStoreSnapshotDelegate_ = nullptr;
 };
 
 #endif // DELEGATE_CALLBACK_H

@@ -21,45 +21,52 @@
 #include <filesystem>
 #include <list>
 #include <map>
+#include <shared_mutex>
 #include <string>
 #include <vector>
-#include <shared_mutex>
 
 #include "preferences_base.h"
 #include "preferences_db_adapter.h"
 
 namespace OHOS {
 namespace NativePreferences {
-class PreferencesEnhanceImpl : public PreferencesBase, public std::enable_shared_from_this<PreferencesEnhanceImpl> {
+class PreferencesEnhanceImpl
+    : public PreferencesBase,
+      public std::enable_shared_from_this<PreferencesEnhanceImpl> {
 public:
-    static std::shared_ptr<PreferencesEnhanceImpl> GetPreferences(const Options &options)
-    {
-        return std::shared_ptr<PreferencesEnhanceImpl>(new PreferencesEnhanceImpl(options));
-    }
-    virtual ~PreferencesEnhanceImpl();
+  static std::shared_ptr<PreferencesEnhanceImpl>
+  GetPreferences(const Options &options) {
+    return std::shared_ptr<PreferencesEnhanceImpl>(
+        new PreferencesEnhanceImpl(options));
+  }
+  virtual ~PreferencesEnhanceImpl();
 
-    int Init();
+  int Init();
 
-    PreferencesValue Get(const std::string &key, const PreferencesValue &defValue) override;
+  PreferencesValue Get(const std::string &key,
+                       const PreferencesValue &defValue) override;
 
-    int Put(const std::string &key, const PreferencesValue &value) override;
+  int Put(const std::string &key, const PreferencesValue &value) override;
 
-    bool HasKey(const std::string &key) override;
+  bool HasKey(const std::string &key) override;
 
-    std::map<std::string, PreferencesValue> GetAll() override;
+  std::map<std::string, PreferencesValue> GetAll() override;
 
-    int Delete(const std::string &key) override;
+  int Delete(const std::string &key) override;
 
-    int Clear() override;
+  int Clear() override;
 
-    int CloseDb() override;
+  int CloseDb() override;
+
 private:
-    explicit PreferencesEnhanceImpl(const Options &options);
-    static void NotifyPreferencesObserver(std::shared_ptr<PreferencesEnhanceImpl> pref, const std::string &key,
-        const PreferencesValue &value);
-    std::shared_mutex dbMutex_;
-    std::shared_ptr<PreferencesDb> db_;
-    std::shared_mutex mapSharedMutex_;
+  explicit PreferencesEnhanceImpl(const Options &options);
+  static void
+  NotifyPreferencesObserver(std::shared_ptr<PreferencesEnhanceImpl> pref,
+                            const std::string &key,
+                            const PreferencesValue &value);
+  std::shared_mutex dbMutex_;
+  std::shared_ptr<PreferencesDb> db_;
+  std::shared_mutex mapSharedMutex_;
 };
 } // End of namespace NativePreferences
 } // End of namespace OHOS

@@ -15,8 +15,8 @@
 
 #include "interfaces/inner_api/ace/ui_content.h"
 
-#include "utils.h"
 #include "ace_forward_compatibility.h"
+#include "utils.h"
 
 #ifdef UICAST_COMPONENT_SUPPORTED
 #include "interfaces/inner_api/ace/uicast/uicast_subscriber.h"

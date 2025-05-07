@@ -20,26 +20,25 @@
 
 namespace panda::es2panda::ir {
 
-void ImportNamespaceSpecifier::Iterate(const NodeTraverser &cb) const
-{
-    cb(local_);
+void ImportNamespaceSpecifier::Iterate(const NodeTraverser &cb) const {
+  cb(local_);
 }
 
-void ImportNamespaceSpecifier::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ImportNamespaceSpecifier"}, {"local", local_}});
+void ImportNamespaceSpecifier::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "ImportNamespaceSpecifier"}, {"local", local_}});
 }
 
-void ImportNamespaceSpecifier::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void ImportNamespaceSpecifier::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *ImportNamespaceSpecifier::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *ImportNamespaceSpecifier::Check(
+    [[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void ImportNamespaceSpecifier::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    local_ = std::get<ir::AstNode *>(cb(local_))->AsIdentifier();
+void ImportNamespaceSpecifier::UpdateSelf(
+    const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {
+  local_ = std::get<ir::AstNode *>(cb(local_))->AsIdentifier();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

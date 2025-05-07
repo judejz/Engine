@@ -17,8 +17,8 @@
 #define WEBGL_ACTIVEINFO_H
 
 #include <GLES2/gl2.h>
-#include <GLES3/gl31.h>
 #include <GLES2/gl2ext.h>
+#include <GLES3/gl31.h>
 
 #include "napi/n_exporter.h"
 #include "webgl_object.h"
@@ -35,11 +35,11 @@ public:
     bool Export(napi_env env, napi_value exports) override;
     std::string GetClassName() override;
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static WebGLActiveInfo *GetWebGLActiveInfo(napi_env env, napi_callback_info info);
+    static WebGLActiveInfo* GetWebGLActiveInfo(napi_env env, napi_callback_info info);
     static napi_value GetActiveName(napi_env env, napi_callback_info info);
     static napi_value GetActiveSize(napi_env env, napi_callback_info info);
     static napi_value GetActiveType(napi_env env, napi_callback_info info);
-    static NVal CreateObjectInstance(napi_env env, WebGLActiveInfo **instance)
+    static NVal CreateObjectInstance(napi_env env, WebGLActiveInfo** instance)
     {
         return WebGLObject::CreateObjectInstance<WebGLActiveInfo>(env, instance);
     }
@@ -81,6 +81,7 @@ public:
 
     WebGLActiveInfo(napi_env env, napi_value exports) : NExporter(env, exports), size_(0), type_(0) {};
     ~WebGLActiveInfo() {};
+
 private:
     std::string name_;
     int size_;

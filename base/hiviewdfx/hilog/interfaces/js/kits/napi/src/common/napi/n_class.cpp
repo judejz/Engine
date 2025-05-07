@@ -18,42 +18,42 @@
 namespace OHOS {
 namespace HiviewDFX {
 using namespace std;
-NClass &NClass::GetInstance()
-{
-    static NClass nClass;
-    return nClass;
+NClass &NClass::GetInstance() {
+  static NClass nClass;
+  return nClass;
 }
 
-tuple<bool, napi_value> NClass::DefineClass(napi_env env, string className, napi_callback constructor,
-    vector<napi_property_descriptor> &&properties)
-{
-    napi_value classVal = nullptr;
-    napi_status stat = napi_define_class(env, className.c_str(), className.length(), constructor,
-        nullptr, properties.size(), properties.data(), &classVal);
-    return { stat == napi_ok, classVal };
+tuple<bool, napi_value>
+NClass::DefineClass(napi_env env, string className, napi_callback constructor,
+                    vector<napi_property_descriptor> &&properties) {
+  napi_value classVal = nullptr;
+  napi_status stat = napi_define_class(
+      env, className.c_str(), className.length(), constructor, nullptr,
+      properties.size(), properties.data(), &classVal);
+  return {stat == napi_ok, classVal};
 }
 
-napi_value NClass::InstantiateClass(napi_env env, string className, vector<napi_value> args)
-{
-    NClass &nClass = NClass::GetInstance();
-#if not (defined(__WINDOWS__) || defined(__MAC__) || defined(__LINUX__))
-    lock_guard(nClass.exClassMapLock);
+napi_value NClass::InstantiateClass(napi_env env, string className,
+                                    vector<napi_value> args) {
+  NClass &nClass = NClass::GetInstance();
+#if not(defined(__WINDOWS__) || defined(__MAC__) || defined(__LINUX__))
+  lock_guard(nClass.exClassMapLock);
 #endif
-    auto it = nClass.exClassMap.find(className);
-    if (it == nClass.exClassMap.end()) {
-        return nullptr;
-    }
-    napi_value cons = nullptr;
-    napi_status status = napi_get_reference_value(env, it->second, &cons);
-    if (status != napi_ok) {
-        return nullptr;
-    }
-    napi_value instance = nullptr;
-    status = napi_new_instance(env, cons, args.size(), args.data(), &instance);
-    if (status != napi_ok) {
-        return nullptr;
-    }
-    return instance;
+  auto it = nClass.exClassMap.find(className);
+  if (it == nClass.exClassMap.end()) {
+    return nullptr;
+  }
+  napi_value cons = nullptr;
+  napi_status status = napi_get_reference_value(env, it->second, &cons);
+  if (status != napi_ok) {
+    return nullptr;
+  }
+  napi_value instance = nullptr;
+  status = napi_new_instance(env, cons, args.size(), args.data(), &instance);
+  if (status != napi_ok) {
+    return nullptr;
+  }
+  return instance;
 }
 } // namespace HiviewDFX
 } // namespace OHOS

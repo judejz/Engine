@@ -38,31 +38,31 @@ extern "C" {
 #endif
 
 /**
-* @brief Defines the javascript callback of the web component.
-*
-* @since 11
-*/
+ * @brief Defines the javascript callback of the web component.
+ *
+ * @since 11
+ */
 typedef void (*NativeArkWeb_OnJavaScriptCallback)(const char*);
 
 /**
-* @brief Defines the javascript proxy callback of the web component.
-*
-* @since 11
-*/
+ * @brief Defines the javascript proxy callback of the web component.
+ *
+ * @since 11
+ */
 typedef char* (*NativeArkWeb_OnJavaScriptProxyCallback)(const char** argv, int32_t argc);
 
 /**
-* @brief Defines the valid callback of the web component.
-*
-* @since 11
-*/
+ * @brief Defines the valid callback of the web component.
+ *
+ * @since 11
+ */
 typedef void (*NativeArkWeb_OnValidCallback)(const char*);
 
 /**
-* @brief Defines the destroy callback of the web component.
-*
-* @since 11
-*/
+ * @brief Defines the destroy callback of the web component.
+ *
+ * @since 11
+ */
 typedef void (*NativeArkWeb_OnDestroyCallback)(const char*);
 
 /*

@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-#include "concurrent_task_service.h"
 #include "concurrent_task_controller.h"
+#include "concurrent_task_service.h"
+#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace FFRT_TEST {
@@ -23,42 +23,32 @@ using namespace testing;
 using namespace testing::ext;
 using namespace OHOS::ConcurrentTask;
 
-
 class ConcurrentTaskServiceTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
-void ConcurrentTaskServiceTest::SetUpTestCase()
-{
-}
+void ConcurrentTaskServiceTest::SetUpTestCase() {}
 
-void ConcurrentTaskServiceTest::TearDownTestCase()
-{
-}
+void ConcurrentTaskServiceTest::TearDownTestCase() {}
 
-void ConcurrentTaskServiceTest::SetUp()
-{
-}
+void ConcurrentTaskServiceTest::SetUp() {}
 
-void ConcurrentTaskServiceTest::TearDown()
-{
-}
+void ConcurrentTaskServiceTest::TearDown() {}
 
 /**
  * @tc.name: QueryIntervalTest
  * @tc.desc: Test whether the QueryInterval interface are normal.
  * @tc.type: FUNC
  */
-HWTEST_F(ConcurrentTaskServiceTest, QueryIntervalTest, TestSize.Level1)
-{
-    int queryItem = 0;
-    IntervalReply queryRs = {87, 657, 357, 214};
-    ConcurrentTaskService queInt;
-    queInt.QueryInterval(queryItem, queryRs);
+HWTEST_F(ConcurrentTaskServiceTest, QueryIntervalTest, TestSize.Level1) {
+  int queryItem = 0;
+  IntervalReply queryRs = {87, 657, 357, 214};
+  ConcurrentTaskService queInt;
+  queInt.QueryInterval(queryItem, queryRs);
 }
 
 /**
@@ -66,15 +56,14 @@ HWTEST_F(ConcurrentTaskServiceTest, QueryIntervalTest, TestSize.Level1)
  * @tc.desc: Test whether the QueryDeadline interface are normal.
  * @tc.type: FUNC
  */
-HWTEST_F(ConcurrentTaskServiceTest, QueryDeadlineTest, TestSize.Level1)
-{
-    int queryItem = 0;
-    DeadlineReply ddlReply = { false };
-    Json::Value payload;
-    payload["1111"] = "60";
-    payload["2222"] = "90";
-    ConcurrentTaskService queInt;
-    queInt.QueryDeadline(queryItem, ddlReply, payload);
+HWTEST_F(ConcurrentTaskServiceTest, QueryDeadlineTest, TestSize.Level1) {
+  int queryItem = 0;
+  DeadlineReply ddlReply = {false};
+  Json::Value payload;
+  payload["1111"] = "60";
+  payload["2222"] = "90";
+  ConcurrentTaskService queInt;
+  queInt.QueryDeadline(queryItem, ddlReply, payload);
 }
-}
-}
+} // namespace FFRT_TEST
+} // namespace OHOS

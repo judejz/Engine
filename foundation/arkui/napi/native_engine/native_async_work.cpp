@@ -16,10 +16,11 @@
 #include "native_async_work.h"
 
 #ifdef ENABLE_HITRACE
+#include <securec.h>
+
 #include "hitrace/trace.h"
 #include "hitrace_meter.h"
 #include "parameter.h"
-#include <securec.h>
 #endif
 #ifdef ENABLE_CONTAINER_SCOPE
 #include "core/common/container_scope.h"
@@ -48,7 +49,7 @@ using namespace OHOS::HiviewDFX;
 NativeAsyncWork::NativeAsyncWork(NativeEngine* engine,
                                  NativeAsyncExecuteCallback execute,
                                  NativeAsyncCompleteCallback complete,
-                                 const std::string &asyncResourceName,
+                                 const std::string& asyncResourceName,
                                  void* data)
     : work_({ 0 }), engine_(engine), execute_(execute), complete_(complete), data_(data)
 {
@@ -56,9 +57,9 @@ NativeAsyncWork::NativeAsyncWork(NativeEngine* engine,
     (void)asyncResourceName;
 #ifdef ENABLE_HITRACE
     if (!g_ParamUpdated) {
-        char napiTraceIdEnabled[TRACEID_PARAM_SIZE] = {0};
-        int ret = GetParameter("persist.hiviewdfx.napitraceid.enabled", "false",
-            napiTraceIdEnabled, sizeof(napiTraceIdEnabled));
+        char napiTraceIdEnabled[TRACEID_PARAM_SIZE] = { 0 };
+        int ret = GetParameter("persist.hiviewdfx.napitraceid.enabled", "false", napiTraceIdEnabled,
+                               sizeof(napiTraceIdEnabled));
         if (ret > 0 && strcmp(napiTraceIdEnabled, "true") == 0) {
             g_napiTraceIdEnabled = true;
         }
@@ -74,9 +75,9 @@ NativeAsyncWork::NativeAsyncWork(NativeEngine* engine,
     if (thisId.IsValid()) {
         taskTraceId_ = HiTraceChain::CreateSpan();
     }
-    char traceStr[TRACE_BUFFER_SIZE] = {0};
-    if (sprintf_s(traceStr, sizeof(traceStr),
-        "name:%s, traceid:0x%x", asyncResourceName.c_str(), taskTraceId_.GetChainId()) < 0) {
+    char traceStr[TRACE_BUFFER_SIZE] = { 0 };
+    if (sprintf_s(traceStr, sizeof(traceStr), "name:%s, traceid:0x%x", asyncResourceName.c_str(),
+                  taskTraceId_.GetChainId()) < 0) {
         HILOG_ERROR("Get traceStr fail");
     }
     traceDescription_ = traceStr;

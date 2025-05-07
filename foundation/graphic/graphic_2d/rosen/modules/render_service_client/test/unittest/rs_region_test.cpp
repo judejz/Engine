@@ -17,6 +17,7 @@
 #include <hilog/log.h>
 #include <memory>
 #include <unistd.h>
+
 #include "common/rs_occlusion_region.h"
 
 using namespace testing;
@@ -51,7 +52,7 @@ HWTEST_F(RSRegionTest, OperatorSub, Function | SmallTest | Level2)
     Occlusion::Region resgion2 { rect2 };
     Occlusion::Region sub = resgion1.Sub(resgion2);
 
-    Occlusion::Rect res {0, 0, 100, 100};
+    Occlusion::Rect res { 0, 0, 100, 100 };
     EXPECT_EQ(sub.GetSize(), 2);
     EXPECT_EQ(sub.GetBound(), res);
 }
@@ -70,7 +71,7 @@ HWTEST_F(RSRegionTest, OperatorOr, Function | SmallTest | Level2)
     Occlusion::Region resgion2 { rect2 };
     Occlusion::Region resOr = resgion1.Or(resgion2);
 
-    Occlusion::Rect res {0, 0, 150, 150};
+    Occlusion::Rect res { 0, 0, 150, 150 };
     EXPECT_EQ(resOr.GetSize(), 3);
     EXPECT_EQ(resOr.GetBound(), res);
 }
@@ -89,7 +90,7 @@ HWTEST_F(RSRegionTest, OperatorAnd, Function | SmallTest | Level2)
     Occlusion::Region resgion2 { rect2 };
     Occlusion::Region resAnd = resgion1.And(resgion2);
 
-    Occlusion::Rect res {50, 50, 100, 100};
+    Occlusion::Rect res { 50, 50, 100, 100 };
     EXPECT_EQ(resAnd.GetSize(), 1);
     EXPECT_EQ(resAnd.GetBound(), res);
 }

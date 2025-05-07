@@ -22,52 +22,41 @@
 namespace panda::ecmascript {
 class LexicalEnv : public TaggedArray {
 public:
-    static constexpr uint32_t PARENT_ENV_INDEX = 0;
-    static constexpr uint32_t SCOPE_INFO_INDEX = 1;
-    static constexpr uint32_t RESERVED_ENV_LENGTH = 2;
+  static constexpr uint32_t PARENT_ENV_INDEX = 0;
+  static constexpr uint32_t SCOPE_INFO_INDEX = 1;
+  static constexpr uint32_t RESERVED_ENV_LENGTH = 2;
 
-    static LexicalEnv *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsTaggedArray());
-        return static_cast<LexicalEnv *>(object);
-    }
+  static LexicalEnv *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsTaggedArray());
+    return static_cast<LexicalEnv *>(object);
+  }
 
-    static size_t ComputeSize(uint32_t numSlots)
-    {
-        return TaggedArray::ComputeSize(JSTaggedValue::TaggedTypeSize(), numSlots + RESERVED_ENV_LENGTH);
-    }
+  static size_t ComputeSize(uint32_t numSlots) {
+    return TaggedArray::ComputeSize(JSTaggedValue::TaggedTypeSize(),
+                                    numSlots + RESERVED_ENV_LENGTH);
+  }
 
-    void SetParentEnv(JSThread *thread, JSTaggedValue value)
-    {
-        Set(thread, PARENT_ENV_INDEX, value);
-    }
+  void SetParentEnv(JSThread *thread, JSTaggedValue value) {
+    Set(thread, PARENT_ENV_INDEX, value);
+  }
 
-    JSTaggedValue GetParentEnv() const
-    {
-        return Get(PARENT_ENV_INDEX);
-    }
+  JSTaggedValue GetParentEnv() const { return Get(PARENT_ENV_INDEX); }
 
-    JSTaggedValue GetProperties(uint32_t index) const
-    {
-        return Get(index + RESERVED_ENV_LENGTH);
-    }
+  JSTaggedValue GetProperties(uint32_t index) const {
+    return Get(index + RESERVED_ENV_LENGTH);
+  }
 
-    void SetProperties(JSThread *thread, uint32_t index, JSTaggedValue value)
-    {
-        Set(thread, index + RESERVED_ENV_LENGTH, value);
-    }
+  void SetProperties(JSThread *thread, uint32_t index, JSTaggedValue value) {
+    Set(thread, index + RESERVED_ENV_LENGTH, value);
+  }
 
-    JSTaggedValue GetScopeInfo() const
-    {
-        return Get(SCOPE_INFO_INDEX);
-    }
+  JSTaggedValue GetScopeInfo() const { return Get(SCOPE_INFO_INDEX); }
 
-    void SetScopeInfo(JSThread *thread, JSTaggedValue value)
-    {
-        Set(thread, SCOPE_INFO_INDEX, value);
-    }
+  void SetScopeInfo(JSThread *thread, JSTaggedValue value) {
+    Set(thread, SCOPE_INFO_INDEX, value);
+  }
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_LEXICALENV_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_LEXICALENV_H

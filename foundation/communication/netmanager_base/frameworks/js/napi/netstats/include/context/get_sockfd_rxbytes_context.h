@@ -16,10 +16,10 @@
 #ifndef NETMANAGER_BASE_TSTATSGETSOCKFDRXBYTES_CONTEXT_H
 #define NETMANAGER_BASE_TSTATSGETSOCKFDRXBYTES_CONTEXT_H
 
+#include "base_context.h"
 #include <cstddef>
 #include <cstdint>
 #include <napi/native_api.h>
-#include "base_context.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

@@ -25,20 +25,22 @@ namespace OHOS {
 namespace Media {
 class HeifExifMetadataAccessor : public AbstractExifMetadataAccessor {
 public:
-    HeifExifMetadataAccessor(std::shared_ptr<MetadataStream> &stream);
-    ~HeifExifMetadataAccessor();
+  HeifExifMetadataAccessor(std::shared_ptr<MetadataStream> &stream);
+  ~HeifExifMetadataAccessor();
 
-    virtual uint32_t Read() override;
-    virtual bool ReadBlob(DataBuf &blob) override;
-    virtual uint32_t Write() override;
-    virtual uint32_t WriteBlob(DataBuf &blob) override;
+  virtual uint32_t Read() override;
+  virtual bool ReadBlob(DataBuf &blob) override;
+  virtual uint32_t Write() override;
+  virtual uint32_t WriteBlob(DataBuf &blob) override;
 
 private:
-    bool CheckTiffPos(byte* buff, size_t size, size_t &byteOrderPos);
-    bool GetExifItemData(std::shared_ptr<ImagePlugin::HeifParser> &parser, DataBuf &dataBuf);
-    bool GetExifItemIdByHeifParser(std::shared_ptr<ImagePlugin::HeifParser> &parser,
-        ImagePlugin::heif_item_id &exifItemId);
-    uint32_t WriteMetadata(DataBuf &dataBuf);
+  bool CheckTiffPos(byte *buff, size_t size, size_t &byteOrderPos);
+  bool GetExifItemData(std::shared_ptr<ImagePlugin::HeifParser> &parser,
+                       DataBuf &dataBuf);
+  bool
+  GetExifItemIdByHeifParser(std::shared_ptr<ImagePlugin::HeifParser> &parser,
+                            ImagePlugin::heif_item_id &exifItemId);
+  uint32_t WriteMetadata(DataBuf &dataBuf);
 };
 } // namespace Media
 } // namespace OHOS

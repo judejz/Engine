@@ -190,7 +190,7 @@ void RenderTabContent::HandleDragUpdate(double offset)
     if (NearZero(scrollOffset_)) {
         return;
     }
-    
+
     int32_t newIndex = IsRightToLeft() ? (scrollOffset_ < 0.0 ? GetPrevIndex() : GetNextIndex())
                                        : (scrollOffset_ > 0.0 ? GetPrevIndex() : GetNextIndex());
     HandContentIndicatorEvent(newIndex, false);

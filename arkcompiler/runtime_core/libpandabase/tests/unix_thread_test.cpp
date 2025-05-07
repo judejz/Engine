@@ -29,4 +29,4 @@ HWTEST_F(UnixThreadTest, ThreadGetStackInfoTest, testing::ext::TestSize.Level0)
     ASSERT_EQ(error, 0);
 }
 
-}  // namespace panda
+}  // namespace panda::test

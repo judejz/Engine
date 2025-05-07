@@ -18,19 +18,19 @@
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
-FilterFactory& FilterFactory::Instance()
-{
-    static FilterFactory instance;
-    return instance;
+FilterFactory &FilterFactory::Instance() {
+  static FilterFactory instance;
+  return instance;
 }
 
-std::shared_ptr<Pipeline::Filter> FilterFactory::CreateFilterPriv(const std::string& filterName, const FilterType type)
-{
-    auto it = generators.find(type);
-    if (it != generators.end()) {
-        return it->second(filterName, type);
-    }
-    return nullptr;
+std::shared_ptr<Pipeline::Filter>
+FilterFactory::CreateFilterPriv(const std::string &filterName,
+                                const FilterType type) {
+  auto it = generators.find(type);
+  if (it != generators.end()) {
+    return it->second(filterName, type);
+  }
+  return nullptr;
 }
 } // namespace Pipeline
 } // namespace Media

@@ -16,10 +16,10 @@
 #ifndef PLATFORM_ADP_H
 #define PLATFORM_ADP_H
 
-#include <cstdint>
 #include "iosfwd"
 #include "nocopyable.h"
 #include "singleton.h"
+#include <cstdint>
 #ifdef _WIN32
 #include <windows.h>
 #else
@@ -30,21 +30,21 @@ namespace MultimediaPlugin {
 class PlatformAdp final : public NoCopyable {
 public:
 #ifdef _WIN32
-    HMODULE AdpLoadLibrary(const std::string &packageName);
-    void AdpFreeLibrary(HMODULE handle);
-    FARPROC AdpGetSymAddress(HMODULE handle, const std::string &symbol);
+  HMODULE AdpLoadLibrary(const std::string &packageName);
+  void AdpFreeLibrary(HMODULE handle);
+  FARPROC AdpGetSymAddress(HMODULE handle, const std::string &symbol);
 #else
-    void *LoadLibrary(const std::string &packageName);
-    void FreeLibrary(void *handle);
-    void *GetSymAddress(void *handle, const std::string &symbol);
+  void *LoadLibrary(const std::string &packageName);
+  void FreeLibrary(void *handle);
+  void *GetSymAddress(void *handle, const std::string &symbol);
 #endif
 
-    uint32_t CheckAndNormalizePath(std::string &path);
-    DECLARE_DELAYED_REF_SINGLETON(PlatformAdp);
+  uint32_t CheckAndNormalizePath(std::string &path);
+  DECLARE_DELAYED_REF_SINGLETON(PlatformAdp);
 
 public:
-    static const std::string DIR_SEPARATOR;
-    static const std::string LIBRARY_FILE_SUFFIX;
+  static const std::string DIR_SEPARATOR;
+  static const std::string LIBRARY_FILE_SUFFIX;
 };
 } // namespace MultimediaPlugin
 } // namespace OHOS

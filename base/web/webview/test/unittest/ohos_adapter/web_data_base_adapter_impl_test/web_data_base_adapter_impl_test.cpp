@@ -77,14 +77,12 @@ void WebDataBaseAdapterImplTest::InitPermissionDataBase(void)
 void WebDataBaseAdapterImplTest::SetUpTestCase(void)
 {
     bool result = true;
-    ApplicationContextMock *contextMock = new ApplicationContextMock();
+    ApplicationContextMock* contextMock = new ApplicationContextMock();
     ASSERT_NE(contextMock, nullptr);
     EXPECT_CALL(*contextMock, GetBundleName())
         .Times(1)
         .WillRepeatedly(::testing::Return("com.example.testapplication"));
-    EXPECT_CALL(*contextMock, GetCacheDir())
-        .Times(TIME_SECONDS_THREE)
-        .WillRepeatedly(::testing::Return("/data"));
+    EXPECT_CALL(*contextMock, GetCacheDir()).Times(TIME_SECONDS_THREE).WillRepeatedly(::testing::Return("/data"));
 
     g_applicationContext.reset(contextMock);
     g_dataBaseNull.reset(new OhosWebDataBaseAdapterImpl());
@@ -107,11 +105,9 @@ void WebDataBaseAdapterImplTest::TearDownTestCase(void)
     system("rm -rf /data/web");
 }
 
-void WebDataBaseAdapterImplTest::SetUp(void)
-{}
+void WebDataBaseAdapterImplTest::SetUp(void) {}
 
-void WebDataBaseAdapterImplTest::TearDown(void)
-{}
+void WebDataBaseAdapterImplTest::TearDown(void) {}
 
 class AbsSharedResultSetMock : public ResultSet {
 public:
@@ -168,7 +164,7 @@ HWTEST_F(WebDataBaseAdapterImplTest, WebDataBaseAdapterImplTest_GetHttpAuthCrede
 {
     std::string username;
     constexpr int32_t maxLength = 256;
-    char password[maxLength + 1] = {0};
+    char password[maxLength + 1] = { 0 };
     auto& dataBase = OhosWebDataBaseAdapterImpl::GetInstance();
     EXPECT_NE(dataBase.rdbStore_, nullptr);
     dataBase.GetHttpAuthCredentials("", TEST_REALME, username, password, maxLength + 1);

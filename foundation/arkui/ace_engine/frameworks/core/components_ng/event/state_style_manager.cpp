@@ -15,6 +15,8 @@
 
 #include "core/components_ng/event/state_style_manager.h"
 
+#include <cstdint>
+
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
 #include "base/utils/utils.h"
@@ -22,20 +24,19 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/event/touch_event.h"
 #include "core/components_ng/pattern/custom/custom_node_base.h"
-#include "core/components_ng/pattern/list/list_pattern.h"
 #include "core/components_ng/pattern/list/list_item_group_pattern.h"
+#include "core/components_ng/pattern/list/list_pattern.h"
 #include "core/components_ng/pattern/navigation/navigation_group_node.h"
 #include "core/components_ng/pattern/overlay/popup_base_pattern.h"
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include <cstdint>
 
 namespace OHOS::Ace::NG {
 
 namespace {
 constexpr uint32_t PRESS_STYLE_DELAY = 300;
 constexpr uint32_t PRESS_CANCEL_STYLE_DELAY = 64;
-}
+} // namespace
 
 StateStyleManager::StateStyleManager(WeakPtr<FrameNode> frameNode) : host_(std::move(frameNode)) {}
 
@@ -128,8 +129,10 @@ void StateStyleManager::FireStateFunc(bool isReset)
     auto node = GetFrameNode();
     CHECK_NULL_VOID(node);
     auto nodeId = node->GetId();
-    TAG_LOGI(AceLogTag::ACE_STATE_STYLE, "Start execution, node is %{public}s/%{public}d, "
-        "reset is %{public}d", node->GetTag().c_str(), nodeId, isReset);
+    TAG_LOGI(AceLogTag::ACE_STATE_STYLE,
+        "Start execution, node is %{public}s/%{public}d, "
+        "reset is %{public}d",
+        node->GetTag().c_str(), nodeId, isReset);
     RefPtr<CustomNodeBase> customNode;
     GetCustomNode(customNode, node);
     if (!customNode) {
@@ -140,15 +143,14 @@ void StateStyleManager::FireStateFunc(bool isReset)
     customNode->FireNodeUpdateFunc(nodeId);
 }
 
-void StateStyleManager::GetCustomNode(RefPtr<CustomNodeBase>& customNode,
-    RefPtr<FrameNode>& node)
+void StateStyleManager::GetCustomNode(RefPtr<CustomNodeBase>& customNode, RefPtr<FrameNode>& node)
 {
     auto nodeId = node->GetId();
     if (AceType::InstanceOf<CustomNodeBase>(node)) {
         customNode = DynamicCast<CustomNodeBase>(node);
         if (customNode && customNode->FireHasNodeUpdateFunc(nodeId)) {
-            TAG_LOGI(AceLogTag::ACE_STATE_STYLE, "Find customNode by self: %{public}s",
-                customNode->GetJSViewName().c_str());
+            TAG_LOGI(
+                AceLogTag::ACE_STATE_STYLE, "Find customNode by self: %{public}s", customNode->GetJSViewName().c_str());
             return;
         }
     }
@@ -352,8 +354,8 @@ bool StateStyleManager::IsOutOfPressedRegion(int32_t sourceType, const Offset& l
     return false;
 }
 
-bool StateStyleManager::IsOutOfPressedRegionWithoutClip(RefPtr<FrameNode> node, int32_t sourceType,
-    const Offset& location) const
+bool StateStyleManager::IsOutOfPressedRegionWithoutClip(
+    RefPtr<FrameNode> node, int32_t sourceType, const Offset& location) const
 {
     CHECK_NULL_RETURN(node, false);
     auto renderContext = node->GetRenderContext();

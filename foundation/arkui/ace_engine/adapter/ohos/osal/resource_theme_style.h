@@ -18,8 +18,8 @@
 
 #include <map>
 
-#include "core/components/theme/theme_style.h"
 #include "core/components/theme/resource_adapter.h"
+#include "core/components/theme/theme_style.h"
 
 namespace OHOS::Ace {
 class ResourceThemeStyle : public ThemeStyle {

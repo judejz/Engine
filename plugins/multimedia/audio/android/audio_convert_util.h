@@ -175,9 +175,9 @@ struct AudioUsage {
 
 AudioFormatEncoding ConvertAudioSampleFormatToAn(AudioSampleFormat formatOh);
 AudioSampleFormat ConvertAudioSampleFormatToOh(AudioFormatEncoding formatAn);
-void ConvertAudioUsageToAn(StreamUsage usageOh, AudioAttributesUsage &usage, AudioAttributesContenType &content);
-void ConvertAudioUsageToOh(AudioAttributesUsage usage, AudioAttributesContenType content,
-    StreamUsage &usageOh, ContentType &contentOh);
+void ConvertAudioUsageToAn(StreamUsage usageOh, AudioAttributesUsage& usage, AudioAttributesContenType& content);
+void ConvertAudioUsageToOh(
+    AudioAttributesUsage usage, AudioAttributesContenType content, StreamUsage& usageOh, ContentType& contentOh);
 AudioFormatChannelLayoutIn ConvertCapturerAudioChannelLayoutToAn(AudioChannelLayout layoutOh);
 CapturePolicy ConvertPrivacyTypeToAn(AudioPrivacyType privacyOh);
 int32_t ConvertChannelCountToLayout(AudioChannel channelCount);

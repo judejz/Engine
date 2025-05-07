@@ -15,64 +15,32 @@
 
 #ifndef MAPLE_IR_INCLUDE_PRIM_TYPES_H
 #define MAPLE_IR_INCLUDE_PRIM_TYPES_H
-#include "types_def.h"
 #include "cfg_primitive_types.h"
+#include "types_def.h"
 
 namespace maple {
 class PrimitiveType {
 public:
-    // we need implicit conversion from PrimType to PrimitiveType, so there is no explicit keyword here.
-    PrimitiveType(PrimType type) : property(GetPrimitiveTypeProperty(type)) {}
-    ~PrimitiveType() = default;
+  // we need implicit conversion from PrimType to PrimitiveType, so there is no
+  // explicit keyword here.
+  PrimitiveType(PrimType type) : property(GetPrimitiveTypeProperty(type)) {}
+  ~PrimitiveType() = default;
 
-    PrimType GetType() const
-    {
-        return property.type;
-    }
+  PrimType GetType() const { return property.type; }
 
-    bool IsInteger() const
-    {
-        return property.IsInteger();
-    }
-    bool IsUnsigned() const
-    {
-        return property.IsUnsigned();
-    }
-    bool IsAddress() const
-    {
-        return property.IsAddress();
-    }
-    bool IsFloat() const
-    {
-        return property.IsFloat();
-    }
-    bool IsPointer() const
-    {
-        return property.IsPointer();
-    }
-    bool IsDynamic() const
-    {
-        return property.IsDynamic();
-    }
-    bool IsSimple() const
-    {
-        return property.IsSimple();
-    }
-    bool IsDynamicAny() const
-    {
-        return property.IsDynamicAny();
-    }
-    bool IsDynamicNone() const
-    {
-        return property.IsDynamicNone();
-    }
-    bool IsVector() const
-    {
-        return property.IsVector();
-    }
+  bool IsInteger() const { return property.IsInteger(); }
+  bool IsUnsigned() const { return property.IsUnsigned(); }
+  bool IsAddress() const { return property.IsAddress(); }
+  bool IsFloat() const { return property.IsFloat(); }
+  bool IsPointer() const { return property.IsPointer(); }
+  bool IsDynamic() const { return property.IsDynamic(); }
+  bool IsSimple() const { return property.IsSimple(); }
+  bool IsDynamicAny() const { return property.IsDynamicAny(); }
+  bool IsDynamicNone() const { return property.IsDynamicNone(); }
+  bool IsVector() const { return property.IsVector(); }
 
 private:
-    const PrimitiveTypeProperty &property;
+  const PrimitiveTypeProperty &property;
 };
-}  // namespace maple
-#endif  // MAPLE_IR_INCLUDE_PRIM_TYPES_H
+} // namespace maple
+#endif // MAPLE_IR_INCLUDE_PRIM_TYPES_H

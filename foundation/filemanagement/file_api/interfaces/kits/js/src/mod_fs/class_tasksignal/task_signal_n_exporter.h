@@ -24,17 +24,17 @@
 namespace OHOS::FileManagement::ModuleFileIO {
 class TaskSignalNExporter final : public LibN::NExporter {
 public:
-    inline static const std::string className_ = "TaskSignal";
+  inline static const std::string className_ = "TaskSignal";
 
-    bool Export() override;
-    std::string GetClassName() override;
+  bool Export() override;
+  std::string GetClassName() override;
 
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static napi_value Cancel(napi_env env, napi_callback_info info);
-    static napi_value OnCancel(napi_env env, napi_callback_info info);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static napi_value Cancel(napi_env env, napi_callback_info info);
+  static napi_value OnCancel(napi_env env, napi_callback_info info);
 
-    TaskSignalNExporter(napi_env env, napi_value exports);
-    ~TaskSignalNExporter() override;
+  TaskSignalNExporter(napi_env env, napi_value exports);
+  ~TaskSignalNExporter() override;
 };
 } // namespace OHOS::FileManagement::ModuleFileIO
 

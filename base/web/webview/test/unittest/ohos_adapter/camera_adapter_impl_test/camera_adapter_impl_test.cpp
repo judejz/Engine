@@ -317,8 +317,7 @@ HWTEST_F(CameraAdapterImplTest, CameraAdapterImplTest_GetAdapterFocusMode_005, T
     focusMode = adapter.GetAdapterFocusMode(static_cast<FocusMode>(-1));
     EXPECT_EQ(focusMode, FocusModeAdapter::FOCUS_MODE_MANUAL);
     std::string errnoTypeString;
-    CameraManagerAdapterImpl::GetInstance().ErrorTypeToString(
-        static_cast<CameraErrorType>(-1), errnoTypeString);
+    CameraManagerAdapterImpl::GetInstance().ErrorTypeToString(static_cast<CameraErrorType>(-1), errnoTypeString);
 }
 
 /**

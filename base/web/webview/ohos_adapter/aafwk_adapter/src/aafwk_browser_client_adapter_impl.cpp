@@ -13,25 +13,24 @@
  * limitations under the License.
  */
 
-#include "aafwk_browser_host_impl.h"
+#include "aafwk_browser_client_adapter_impl.h"
 
-#include "nweb_log.h"
+#include "aafwk_browser_host_impl.h"
+#include "aafwk_render_scheduler_impl.h"
+#include "foundation/graphic/graphic_surface/interfaces/inner_api/surface/window.h"
+#include "foundation/graphic/graphic_surface/surface/include/native_window.h"
 #include "graphic_adapter.h"
 #include "ibuffer_consumer_listener.h"
 #include "iconsumer_surface.h"
-#include "aafwk_browser_client_adapter_impl.h"
-#include "aafwk_render_scheduler_impl.h"
-#include "surface_utils.h"
-#include "surface.h"
 #include "ipc_types.h"
-#include "foundation/graphic/graphic_surface/interfaces/inner_api/surface/window.h"
-#include "foundation/graphic/graphic_surface/surface/include/native_window.h"
+#include "nweb_log.h"
+#include "surface.h"
+#include "surface_utils.h"
 
 namespace OHOS::NWeb {
-BrowserClient::BrowserClient(
-    const sptr<IRemoteObject> &impl) : IRemoteProxy<IBrowser>(impl) {}
+BrowserClient::BrowserClient(const sptr<IRemoteObject>& impl) : IRemoteProxy<IBrowser>(impl) {}
 
-bool BrowserClient::WriteInterfaceToken(MessageParcel &data)
+bool BrowserClient::WriteInterfaceToken(MessageParcel& data)
 {
     if (!data.WriteInterfaceToken(BrowserClient::GetDescriptor())) {
         return false;
@@ -53,9 +52,8 @@ sptr<IRemoteObject> BrowserClient::QueryRenderSurface(int32_t surface_id)
         WVLOG_E("Remote is NULL.");
         return nullptr;
     }
-    int32_t ret = remote->SendRequest(
-        static_cast<uint32_t>(IBrowser::Message::QUERY_RENDER_SURFACE),
-        data, reply, option);
+    int32_t ret =
+        remote->SendRequest(static_cast<uint32_t>(IBrowser::Message::QUERY_RENDER_SURFACE), data, reply, option);
     if (ret != NO_ERROR) {
         WVLOG_E("SendRequest failed, error code = %{public}d", ret);
     }
@@ -80,9 +78,7 @@ void BrowserClient::ReportThread(int32_t status, int32_t process_id, int32_t thr
         WVLOG_E("Remote is NULL.");
         return;
     }
-    int32_t ret = remote->SendRequest(
-        static_cast<uint32_t>(IBrowser::Message::REPORT_THREAD),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(static_cast<uint32_t>(IBrowser::Message::REPORT_THREAD), data, reply, option);
     if (ret != NO_ERROR) {
         WVLOG_E("SendRequest failed, error code = %{public}d", ret);
     }
@@ -107,9 +103,7 @@ void BrowserClient::PassSurface(sptr<Surface> surface, int64_t surface_id)
         WVLOG_E("Remote is NULL.");
         return;
     }
-    int32_t ret = remote->SendRequest(
-        static_cast<uint32_t>(IBrowser::Message::PASS_SURFACE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(static_cast<uint32_t>(IBrowser::Message::PASS_SURFACE), data, reply, option);
     if (ret != NO_ERROR) {
         WVLOG_E("SendRequest failed, error code = %{public}d", ret);
     }
@@ -130,9 +124,8 @@ void BrowserClient::DestroyRenderSurface(int32_t surface_id)
         WVLOG_E("Remote is NULL.");
         return;
     }
-    int32_t ret = remote->SendRequest(
-        static_cast<uint32_t>(IBrowser::Message::DESTROY_RENDER_SURFACE),
-        data, reply, option);
+    int32_t ret =
+        remote->SendRequest(static_cast<uint32_t>(IBrowser::Message::DESTROY_RENDER_SURFACE), data, reply, option);
     if (ret != NO_ERROR) {
         WVLOG_E("SendRequest failed, error code = %{public}d", ret);
     }

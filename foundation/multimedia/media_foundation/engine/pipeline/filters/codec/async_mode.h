@@ -29,54 +29,57 @@ namespace Media {
 namespace Pipeline {
 class AsyncMode : public CodecMode {
 public:
-    explicit AsyncMode(std::string name);
-    ~AsyncMode() override;
+  explicit AsyncMode(std::string name);
+  ~AsyncMode() override;
 
-    ErrorCode Configure() override;
+  ErrorCode Configure() override;
 
-    ErrorCode PushData(const std::string &inPort, const AVBufferPtr& buffer, int64_t offset) override;
+  ErrorCode PushData(const std::string &inPort, const AVBufferPtr &buffer,
+                     int64_t offset) override;
 
-    ErrorCode Stop() override;
+  ErrorCode Stop() override;
 
-    void FlushStart() override;
+  void FlushStart() override;
 
-    void FlushEnd() override;
+  void FlushEnd() override;
 
-    void OnOutputBufferDone(const std::shared_ptr<Plugin::Buffer>& buffer) override;
+  void
+  OnOutputBufferDone(const std::shared_ptr<Plugin::Buffer> &buffer) override;
 
-    ErrorCode Prepare() override;
+  ErrorCode Prepare() override;
 
-    ErrorCode Release() override;
+  ErrorCode Release() override;
 
 protected:
-    ErrorCode HandleFrame();
+  ErrorCode HandleFrame();
 
-    ErrorCode DecodeFrame();
+  ErrorCode DecodeFrame();
 
-    ErrorCode FinishFrame();
+  ErrorCode FinishFrame();
 
-    ErrorCode QueueAllBufferInPoolToPluginLocked();
+  ErrorCode QueueAllBufferInPoolToPluginLocked();
 
-    ErrorCode CheckBufferValidity(std::shared_ptr<AVBuffer>& buffer);
+  ErrorCode CheckBufferValidity(std::shared_ptr<AVBuffer> &buffer);
 
 private:
-    // dequeue from es bufferQ then enqueue to plugin
-    std::shared_ptr<OHOS::Media::OSAL::Task> handleFrameTask_ {};
+  // dequeue from es bufferQ then enqueue to plugin
+  std::shared_ptr<OHOS::Media::OSAL::Task> handleFrameTask_{};
 
-    // this task will queue output buffer and decode
-    std::shared_ptr<OHOS::Media::OSAL::Task> decodeFrameTask_ {};
+  // this task will queue output buffer and decode
+  std::shared_ptr<OHOS::Media::OSAL::Task> decodeFrameTask_{};
 
-    // this task will dequeue from the plugin and then push to downstream
-    std::shared_ptr<OHOS::Media::OSAL::Task> pushTask_ {nullptr};
+  // this task will dequeue from the plugin and then push to downstream
+  std::shared_ptr<OHOS::Media::OSAL::Task> pushTask_{nullptr};
 
-    std::shared_ptr<OHOS::Media::BlockingQueue<OHOS::Media::AVBufferPtr>> inBufQue_ {nullptr};
-    std::queue<AVBufferPtr> outBufQue_;  // PCM data
-    mutable OSAL::Mutex renderMutex_ {};
-    bool stopped_ {false};
+  std::shared_ptr<OHOS::Media::BlockingQueue<OHOS::Media::AVBufferPtr>>
+      inBufQue_{nullptr};
+  std::queue<AVBufferPtr> outBufQue_; // PCM data
+  mutable OSAL::Mutex renderMutex_{};
+  bool stopped_{false};
 
-    mutable OSAL::ConditionVariable cv_;
-    std::atomic<bool> isNeedQueueInputBuffer_;
-    mutable OSAL::Mutex mutex_;
+  mutable OSAL::ConditionVariable cv_;
+  std::atomic<bool> isNeedQueueInputBuffer_;
+  mutable OSAL::Mutex mutex_;
 };
 } // namespace Pipeline
 } // namespace Media

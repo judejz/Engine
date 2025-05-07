@@ -22,18 +22,23 @@
 typedef struct HcfPriKey HcfPriKey;
 
 struct HcfPriKey {
-    HcfKey base;
+  HcfKey base;
 
-    HcfResult (*getAsyKeySpecBigInteger)(const HcfPriKey *self, const AsyKeySpecItem item,
-        HcfBigInteger *returnBigInteger);
+  HcfResult (*getAsyKeySpecBigInteger)(const HcfPriKey *self,
+                                       const AsyKeySpecItem item,
+                                       HcfBigInteger *returnBigInteger);
 
-    HcfResult (*getAsyKeySpecString)(const HcfPriKey *self, const AsyKeySpecItem item, char **returnString);
+  HcfResult (*getAsyKeySpecString)(const HcfPriKey *self,
+                                   const AsyKeySpecItem item,
+                                   char **returnString);
 
-    HcfResult (*getAsyKeySpecInt)(const HcfPriKey *self, const AsyKeySpecItem item, int *returnInt);
+  HcfResult (*getAsyKeySpecInt)(const HcfPriKey *self,
+                                const AsyKeySpecItem item, int *returnInt);
 
-    HcfResult (*getEncodedDer)(const HcfPriKey *self, const char *format, HcfBlob *returnBlob);
+  HcfResult (*getEncodedDer)(const HcfPriKey *self, const char *format,
+                             HcfBlob *returnBlob);
 
-    void (*clearMem)(HcfPriKey *self);
+  void (*clearMem)(HcfPriKey *self);
 };
 
 #endif

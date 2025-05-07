@@ -19,21 +19,16 @@
 #include <limits>
 
 namespace OHOS::Rosen::TestSrc::limitNumber {
-    constexpr static float floatLimit[] = {
-        0.0f, 485.44f, -34.4f,
-        std::numeric_limits<float>::max(), std::numeric_limits<float>::min(),
-        };
+constexpr static float floatLimit[] = {
+    0.0f,
+    485.44f,
+    -34.4f,
+    std::numeric_limits<float>::max(),
+    std::numeric_limits<float>::min(),
+};
 
-    static constexpr uint64_t Uint64[] = {
-        std::numeric_limits<uint64_t>::min(),
-        std::numeric_limits<uint64_t>::max(),
-        std::numeric_limits<int64_t>::max(),
-        std::numeric_limits<int64_t>::min(),
-        1,
-        255,
-        256,
-        300
-    };
+static constexpr uint64_t Uint64[] = { std::numeric_limits<uint64_t>::min(), std::numeric_limits<uint64_t>::max(),
+    std::numeric_limits<int64_t>::max(), std::numeric_limits<int64_t>::min(), 1, 255, 256, 300 };
 } // namespace OHOS::Rosen::TestSrc::limitNumber
 
 #endif // ROSEN_TEST_LIMIT_H

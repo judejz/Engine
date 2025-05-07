@@ -23,8 +23,8 @@ namespace OHOS {
 namespace DistributedFS {
 namespace ModuleFileIO {
 struct DirEntity {
-    std::mutex lock_;
-    std::unique_ptr<DIR, std::function<void(DIR *)>> dir_ = { nullptr, closedir };
+  std::mutex lock_;
+  std::unique_ptr<DIR, std::function<void(DIR *)>> dir_ = {nullptr, closedir};
 };
 } // namespace ModuleFileIO
 } // namespace DistributedFS

@@ -16,17 +16,17 @@
 #ifndef FFMPEG_UTILS_H
 #define FFMPEG_UTILS_H
 
-#include <string>
-#include "meta/media_types.h"
-#include "meta/audio_types.h"
-#include "meta/video_types.h"
 #include "buffer/avbuffer.h"
+#include "meta/audio_types.h"
+#include "meta/media_types.h"
+#include "meta/video_types.h"
+#include <string>
 #ifdef __cplusplus
 extern "C" {
 #endif
-#include "libavutil/rational.h"
-#include "libavformat/avformat.h"
 #include "libavcodec/avcodec.h"
+#include "libavformat/avformat.h"
+#include "libavutil/rational.h"
 #ifdef __cplusplus
 };
 #endif
@@ -44,23 +44,29 @@ int64_t ConvertPts(int64_t pts, int64_t startTime);
 int64_t ConvertTimeToFFmpeg(int64_t timestampNs, AVRational base);
 int64_t ConvertTimeToFFmpegByUs(int64_t timestampUs, AVRational base);
 std::string_view ConvertFFmpegMediaTypeToString(AVMediaType mediaType);
-bool StartWith(const char* name, const char* chars);
-uint32_t ConvertFlagsFromFFmpeg(const AVPacket& pkt, bool memoryNotEnough);
-int64_t CalculateTimeByFrameIndex(AVStream* avStream, int keyFrameIdx);
-void ReplaceDelimiter(const std::string &delimiters, char newDelimiter, std::string &str);
+bool StartWith(const char *name, const char *chars);
+uint32_t ConvertFlagsFromFFmpeg(const AVPacket &pkt, bool memoryNotEnough);
+int64_t CalculateTimeByFrameIndex(AVStream *avStream, int keyFrameIdx);
+void ReplaceDelimiter(const std::string &delimiters, char newDelimiter,
+                      std::string &str);
 
-std::vector<std::string> SplitString(const char* str, char delimiter);
-std::vector<std::string> SplitString(const std::string& str, char delimiter);
+std::vector<std::string> SplitString(const char *str, char delimiter);
+std::vector<std::string> SplitString(const std::string &str, char delimiter);
 
-std::pair<bool, AVColorPrimaries> ColorPrimary2AVColorPrimaries(ColorPrimary primary);
-std::pair<bool, AVColorTransferCharacteristic> ColorTransfer2AVColorTransfer(TransferCharacteristic transfer);
-std::pair<bool, AVColorSpace> ColorMatrix2AVColorSpace(MatrixCoefficient matrix);
+std::pair<bool, AVColorPrimaries>
+ColorPrimary2AVColorPrimaries(ColorPrimary primary);
+std::pair<bool, AVColorTransferCharacteristic>
+ColorTransfer2AVColorTransfer(TransferCharacteristic transfer);
+std::pair<bool, AVColorSpace>
+ColorMatrix2AVColorSpace(MatrixCoefficient matrix);
 
-std::vector<uint8_t> GenerateAACCodecConfig(int32_t profile, int32_t sampleRate, int32_t channels);
+std::vector<uint8_t> GenerateAACCodecConfig(int32_t profile, int32_t sampleRate,
+                                            int32_t channels);
 uint32_t TimeStampUs2FrameId(int64_t timeUs, double fps);
-void FfmpegLogPrint(void* avcl, int level, const char* fmt, va_list vl);
-void SetDropTag(const AVPacket& pkt, std::shared_ptr<AVBuffer> sample, AVCodecID codecId);
-bool IsInputFormatSupported(const char* name);
+void FfmpegLogPrint(void *avcl, int level, const char *fmt, va_list vl);
+void SetDropTag(const AVPacket &pkt, std::shared_ptr<AVBuffer> sample,
+                AVCodecID codecId);
+bool IsInputFormatSupported(const char *name);
 int64_t AvTime2Us(int64_t hTime);
 } // namespace Ffmpeg
 } // namespace Plugins

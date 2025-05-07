@@ -19,8 +19,7 @@ extern const char _binary_xnode_abc_start[];
 extern const char _binary_xnode_abc_end[];
 
 // Napi get abc code function
-extern "C" __attribute__((visibility("default"))) void NAPI_arkui_node_GetABCCode(
-    const char** buf, int* buflen)
+extern "C" __attribute__((visibility("default"))) void NAPI_arkui_node_GetABCCode(const char** buf, int* buflen)
 {
     if (buf != nullptr) {
         *buf = _binary_xnode_abc_start;

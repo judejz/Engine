@@ -41,31 +41,33 @@ Func GetEglApi(const char* procname)
 static GetGlHookTableFunc g_pfnGetGlHookTable = GetEglApi<GetGlHookTableFunc>("GetHookTable");
 
 #undef CALL_HOOK_API
-#define CALL_HOOK_API(api, ...)                                                         \
-    do {                                                                                \
-        OHOS::GlHookTable *table = g_pfnGetGlHookTable();                               \
-        if (table && table->table3.api) {                                               \
-            table->table3.api(__VA_ARGS__);                                             \
-        } else {                                                                        \
-            WLOGE("%{public}s is invalid.", #api);                                      \
-        }                                                                               \
-    } while (0);                                                                        \
-}
+#define CALL_HOOK_API(api, ...)                           \
+    do {                                                  \
+        OHOS::GlHookTable* table = g_pfnGetGlHookTable(); \
+        if (table && table->table3.api) {                 \
+            table->table3.api(__VA_ARGS__);               \
+        } else {                                          \
+            WLOGE("%{public}s is invalid.", #api);        \
+        }                                                 \
+    } while (0);                                          \
+    }
 
 #undef CALL_HOOK_API_RET
-#define CALL_HOOK_API_RET(api, ...) do {                                                \
-        OHOS::GlHookTable *table = g_pfnGetGlHookTable();                               \
-        if (table && table->table3.api) {                                               \
-            return table->table3.api(__VA_ARGS__);                                      \
-        } else {                                                                        \
-            WLOGE("%{public}s is invalid.", #api);                                      \
-            return 0;                                                                   \
-        }                                                                               \
-    } while (0);                                                                        \
-}
+#define CALL_HOOK_API_RET(api, ...)                       \
+    do {                                                  \
+        OHOS::GlHookTable* table = g_pfnGetGlHookTable(); \
+        if (table && table->table3.api) {                 \
+            return table->table3.api(__VA_ARGS__);        \
+        } else {                                          \
+            WLOGE("%{public}s is invalid.", #api);        \
+            return 0;                                     \
+        }                                                 \
+    } while (0);                                          \
+    }
 #undef HOOK_API_ENTRY
-#define HOOK_API_ENTRY(r, api, ...) r api(__VA_ARGS__) {                                \
-
+#define HOOK_API_ENTRY(r, api, ...) \
+    r api(__VA_ARGS__)              \
+    {
 extern "C" {
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #include "gl3_hook_entries.in"

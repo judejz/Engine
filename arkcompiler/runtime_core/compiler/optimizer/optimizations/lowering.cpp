@@ -149,9 +149,7 @@ void Lowering::InPlaceLowerIfImm(IfImmInst *inst, Inst *input, Inst *cst, Condit
     COMPILER_LOG(DEBUG, LOWERING) << "Lowering is applied for " << GetOpcodeString(inst->GetOpcode());
 }
 
-void Lowering::InvalidateAnalyses()
-{
-}
+void Lowering::InvalidateAnalyses() {}
 
 bool Lowering::RunImpl()
 {

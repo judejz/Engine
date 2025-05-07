@@ -20,16 +20,16 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::binder {
 class LocalScope;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::ir {
 
@@ -38,49 +38,33 @@ class SwitchCaseStatement;
 
 class SwitchStatement : public Statement {
 public:
-    explicit SwitchStatement(binder::LocalScope *scope, Expression *discriminant,
-                             ArenaVector<SwitchCaseStatement *> &&cases)
-        : Statement(AstNodeType::SWITCH_STATEMENT), scope_(scope), discriminant_(discriminant), cases_(std::move(cases))
-    {
-    }
+  explicit SwitchStatement(binder::LocalScope *scope, Expression *discriminant,
+                           ArenaVector<SwitchCaseStatement *> &&cases)
+      : Statement(AstNodeType::SWITCH_STATEMENT), scope_(scope),
+        discriminant_(discriminant), cases_(std::move(cases)) {}
 
-    const Expression *Discriminant() const
-    {
-        return discriminant_;
-    }
+  const Expression *Discriminant() const { return discriminant_; }
 
-    Expression *Discriminant()
-    {
-        return discriminant_;
-    }
+  Expression *Discriminant() { return discriminant_; }
 
-    const ArenaVector<SwitchCaseStatement *> &Cases() const
-    {
-        return cases_;
-    }
+  const ArenaVector<SwitchCaseStatement *> &Cases() const { return cases_; }
 
-    ArenaVector<SwitchCaseStatement *> &Cases()
-    {
-        return cases_;
-    }
+  ArenaVector<SwitchCaseStatement *> &Cases() { return cases_; }
 
-    binder::LocalScope *Scope() const
-    {
-        return scope_;
-    }
+  binder::LocalScope *Scope() const { return scope_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
 
 protected:
-    binder::LocalScope *scope_;
-    Expression *discriminant_;
-    ArenaVector<SwitchCaseStatement *> cases_;
+  binder::LocalScope *scope_;
+  Expression *discriminant_;
+  ArenaVector<SwitchCaseStatement *> cases_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

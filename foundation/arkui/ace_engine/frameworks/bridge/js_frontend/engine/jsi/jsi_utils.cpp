@@ -14,22 +14,21 @@
  */
 
 #include "frameworks/bridge/js_frontend/engine/jsi/jsi_base_utils.h"
-
 #include "frameworks/bridge/js_frontend/engine/jsi/jsi_engine.h"
 
 namespace OHOS::Ace::Framework {
-int32_t GetLineOffset(const AceType *data)
+int32_t GetLineOffset(const AceType* data)
 {
     const int32_t offset = 14;
     return offset;
 }
 
-RefPtr<JsAcePage> GetRunningPage(const AceType *data)
+RefPtr<JsAcePage> GetRunningPage(const AceType* data)
 {
     if (data == nullptr || !AceType::InstanceOf<JsiEngineInstance>(data)) {
         return nullptr;
     }
-    auto instance = static_cast<const JsiEngineInstance *>(data);
+    auto instance = static_cast<const JsiEngineInstance*>(data);
 
     return instance->GetRunningPage();
 }

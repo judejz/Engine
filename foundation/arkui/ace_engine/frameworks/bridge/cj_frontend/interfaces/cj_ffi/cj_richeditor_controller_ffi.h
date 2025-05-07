@@ -19,11 +19,12 @@
 #include <optional>
 #include <string>
 
+#include "ffi_remote_data.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "core/components_ng/pattern/rich_editor/rich_editor_model.h"
 #include "core/components_ng/pattern/rich_editor/rich_editor_model_ng.h"
-#include "ffi_remote_data.h"
 
 extern "C" {
 struct NativeTextDecoration {
@@ -173,30 +174,26 @@ struct NativeRichEditorParagraphStyle {
 CJ_EXPORT int64_t FfiOHOSAceFrameworkRichEditorControllerCtor();
 CJ_EXPORT int64_t FfiOHOSAceFrameworkRichEditorControllerGetCaretOffset(int64_t id);
 CJ_EXPORT bool FfiOHOSAceFrameworkRichEditorControllerSetCaretOffset(int64_t id, int64_t value);
-CJ_EXPORT int32_t FfiOHOSAceFrameworkRichEditorControllerAddTextSpan(int64_t id, const char* value,
-    NativeRichEditorTextSpanOptions params);
-CJ_EXPORT int32_t FfiOHOSAceFrameworkRichEditorControllerAddImageSpan(int64_t id, const char* value,
-    NativeRichEditorImageSpanOptions params);
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerDeleteSpans(int64_t id, int32_t start,  int32_t end);
+CJ_EXPORT int32_t FfiOHOSAceFrameworkRichEditorControllerAddTextSpan(
+    int64_t id, const char* value, NativeRichEditorTextSpanOptions params);
+CJ_EXPORT int32_t FfiOHOSAceFrameworkRichEditorControllerAddImageSpan(
+    int64_t id, const char* value, NativeRichEditorImageSpanOptions params);
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerDeleteSpans(int64_t id, int32_t start, int32_t end);
 CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerDeleteAllSpans(int64_t id);
 CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerCloseSelectionMenu(int64_t id);
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerUpdateSpanStyleText(int64_t id, int32_t start,
-    int32_t end, NativeRichEditorTextStyle params);
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerUpdateSpanStyleImage(int64_t id, int32_t start,
-    int32_t end, NativeRichEditorImageSpanStyle params);
-CJ_EXPORT NativeRichEditorSpanResultList FfiOHOSAceFrameworkRichEditorControllerGetSpans(int64_t id,
-    int32_t start, int32_t end);
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerUpdateParagraphStyle(int64_t id, int32_t start,
-    int32_t end, NativeRichEditorParagraphStyle params);
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerUpdateSpanStyleText(
+    int64_t id, int32_t start, int32_t end, NativeRichEditorTextStyle params);
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerUpdateSpanStyleImage(
+    int64_t id, int32_t start, int32_t end, NativeRichEditorImageSpanStyle params);
+CJ_EXPORT NativeRichEditorSpanResultList FfiOHOSAceFrameworkRichEditorControllerGetSpans(
+    int64_t id, int32_t start, int32_t end);
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerUpdateParagraphStyle(
+    int64_t id, int32_t start, int32_t end, NativeRichEditorParagraphStyle params);
 }
 
 namespace OHOS::Ace::Framework {
 
-enum MarginType {
-    NONE = 0,
-    MARGIN_LENGTH = 1,
-    MARGIN_PLACEHOLDER = 2
-};
+enum MarginType { NONE = 0, MARGIN_LENGTH = 1, MARGIN_PLACEHOLDER = 2 };
 
 class ACE_EXPORT NativeRichEditorController : public OHOS::FFI::FFIData {
     DECL_TYPE(NativeRichEditorController, OHOS::FFI::FFIData)
@@ -234,20 +231,20 @@ public:
 
     void ParseTextStyle(const NativeRichEditorTextStyle& nativeStyle, TextStyle& style);
 
-    static void ParseTextStyleResult(const TextStyleResult& textStyle,
-        NativeRichEditorTextStyleResult& nativeTextStyle);
+    static void ParseTextStyleResult(
+        const TextStyleResult& textStyle, NativeRichEditorTextStyleResult& nativeTextStyle);
 
-    static void ParseRichEditorTextSpanResult(const ResultObject& spanObject,
-        NativeRichEditorTextSpanResult& nativeTextResult);
+    static void ParseRichEditorTextSpanResult(
+        const ResultObject& spanObject, NativeRichEditorTextSpanResult& nativeTextResult);
 
-    static void ParseRichEditorImageSpanResult(const ResultObject& spanObject,
-        NativeRichEditorImageSpanResult& nativeImageResult);
+    static void ParseRichEditorImageSpanResult(
+        const ResultObject& spanObject, NativeRichEditorImageSpanResult& nativeImageResult);
 
-    static void ParseRichEditorAbstractTextSpanResult(const NG::RichEditorAbstractSpanResult& spanObject,
-        NativeRichEditorTextSpanResult& nativeTextResult);
+    static void ParseRichEditorAbstractTextSpanResult(
+        const NG::RichEditorAbstractSpanResult& spanObject, NativeRichEditorTextSpanResult& nativeTextResult);
 
-    static void ParseRichEditorAbstractImageSpanResult(const NG::RichEditorAbstractSpanResult& spanObject,
-        NativeRichEditorImageSpanResult& nativeImageResult);
+    static void ParseRichEditorAbstractImageSpanResult(
+        const NG::RichEditorAbstractSpanResult& spanObject, NativeRichEditorImageSpanResult& nativeImageResult);
 
     void SetInstanceId(int32_t id)
     {
@@ -261,4 +258,4 @@ private:
 };
 } // namespace OHOS::Ace::Framework
 
-#endif //OHOS_ACE_FRAMEWORK_CJ_RICHEDITOR_CONTROLLER_FFI_H
+#endif // OHOS_ACE_FRAMEWORK_CJ_RICHEDITOR_CONTROLLER_FFI_H

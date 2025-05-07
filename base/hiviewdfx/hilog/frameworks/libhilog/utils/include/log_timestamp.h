@@ -22,96 +22,80 @@ namespace HiviewDFX {
 #define NS_PER_SEC 1000000000ULL
 class LogTimeStamp {
 public:
-    LogTimeStamp() = default;
-    ~LogTimeStamp() = default;
+  LogTimeStamp() = default;
+  ~LogTimeStamp() = default;
 
 #ifdef __linux__
-    explicit LogTimeStamp(clockid_t id)
-    {
-        timespec time;
-        clock_gettime(id, &time);
-        tv_sec = static_cast<uint32_t>(time.tv_sec);
-        tv_nsec = static_cast<uint32_t>(time.tv_nsec);
-    }
+  explicit LogTimeStamp(clockid_t id) {
+    timespec time;
+    clock_gettime(id, &time);
+    tv_sec = static_cast<uint32_t>(time.tv_sec);
+    tv_nsec = static_cast<uint32_t>(time.tv_nsec);
+  }
 #endif
-    explicit LogTimeStamp(const timespec& time)
-        : tv_sec(static_cast<uint32_t>(time.tv_sec)),
+  explicit LogTimeStamp(const timespec &time)
+      : tv_sec(static_cast<uint32_t>(time.tv_sec)),
         tv_nsec(static_cast<uint32_t>(time.tv_nsec)) {}
 
-    explicit LogTimeStamp(uint32_t sec, uint32_t nsec = 0)
-        : tv_sec(sec), tv_nsec(nsec) {}
+  explicit LogTimeStamp(uint32_t sec, uint32_t nsec = 0)
+      : tv_sec(sec), tv_nsec(nsec) {}
 
-    bool operator == (const LogTimeStamp& time) const
-    {
-        return (tv_sec == time.tv_sec) && (tv_nsec == time.tv_nsec);
-    }
+  bool operator==(const LogTimeStamp &time) const {
+    return (tv_sec == time.tv_sec) && (tv_nsec == time.tv_nsec);
+  }
 
-    bool operator != (const LogTimeStamp& time) const
-    {
-        return !(*this == time);
-    }
+  bool operator!=(const LogTimeStamp &time) const { return !(*this == time); }
 
-    bool operator < (const LogTimeStamp& time) const
-    {
-        return (tv_sec < time.tv_sec) ||
-        ((tv_sec == time.tv_sec) && (tv_nsec < time.tv_nsec));
-    }
+  bool operator<(const LogTimeStamp &time) const {
+    return (tv_sec < time.tv_sec) ||
+           ((tv_sec == time.tv_sec) && (tv_nsec < time.tv_nsec));
+  }
 
-    bool operator >= (const LogTimeStamp& time) const
-    {
-        return !(*this < time);
-    }
+  bool operator>=(const LogTimeStamp &time) const { return !(*this < time); }
 
-    bool operator > (const LogTimeStamp& time) const
-    {
-        return (tv_sec > time.tv_sec) ||
-        ((tv_sec == time.tv_sec) && (tv_nsec > time.tv_nsec));
-    }
-    bool operator <= (const LogTimeStamp& time) const
-    {
-        return !(*this > time);
-    }
+  bool operator>(const LogTimeStamp &time) const {
+    return (tv_sec > time.tv_sec) ||
+           ((tv_sec == time.tv_sec) && (tv_nsec > time.tv_nsec));
+  }
+  bool operator<=(const LogTimeStamp &time) const { return !(*this > time); }
 
-    LogTimeStamp operator -= (const LogTimeStamp& time)
-    {
-        if (*this <= time) {
-            tv_sec = tv_nsec = 0;
-            return *this;
-        }
-        if (this->tv_nsec < time.tv_nsec) {
-            --this->tv_sec;
-            this->tv_nsec = NS_PER_SEC + this->tv_nsec - time.tv_nsec;
-        } else {
-            this->tv_nsec -= time.tv_nsec;
-        }
-        this->tv_sec -= time.tv_sec;
-        return *this;
+  LogTimeStamp operator-=(const LogTimeStamp &time) {
+    if (*this <= time) {
+      tv_sec = tv_nsec = 0;
+      return *this;
     }
-
-    LogTimeStamp operator += (const LogTimeStamp& time)
-    {
-        this->tv_nsec += time.tv_nsec;
-        if (this->tv_nsec >= NS_PER_SEC) {
-            this->tv_nsec -= NS_PER_SEC;
-            ++this->tv_sec;
-        }
-        this->tv_sec += time.tv_sec;
-        return *this;
+    if (this->tv_nsec < time.tv_nsec) {
+      --this->tv_sec;
+      this->tv_nsec = NS_PER_SEC + this->tv_nsec - time.tv_nsec;
+    } else {
+      this->tv_nsec -= time.tv_nsec;
     }
+    this->tv_sec -= time.tv_sec;
+    return *this;
+  }
 
-    void SetTimeStamp(uint32_t sec, uint32_t nsec)
-    {
-        this->tv_sec = sec;
-        this->tv_nsec = nsec;
+  LogTimeStamp operator+=(const LogTimeStamp &time) {
+    this->tv_nsec += time.tv_nsec;
+    if (this->tv_nsec >= NS_PER_SEC) {
+      this->tv_nsec -= NS_PER_SEC;
+      ++this->tv_sec;
     }
+    this->tv_sec += time.tv_sec;
+    return *this;
+  }
 
-    float FloatSecs()
-    {
-        return static_cast<float>(tv_sec) + static_cast<float>(tv_nsec) / NS_PER_SEC;
-    }
+  void SetTimeStamp(uint32_t sec, uint32_t nsec) {
+    this->tv_sec = sec;
+    this->tv_nsec = nsec;
+  }
 
-    uint32_t tv_sec = 0;
-    uint32_t tv_nsec = 0;
+  float FloatSecs() {
+    return static_cast<float>(tv_sec) +
+           static_cast<float>(tv_nsec) / NS_PER_SEC;
+  }
+
+  uint32_t tv_sec = 0;
+  uint32_t tv_nsec = 0;
 };
 } // namespace HiviewDFX
 } // namespace OHOS

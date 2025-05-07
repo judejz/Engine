@@ -21,8 +21,8 @@
 #include "foundation/multimedia/av_codec/interfaces/inner_api/native/media_description.h"
 #endif
 
-#include "media_codec_adapter.h"
 #include "capability_data_adapter_impl.h"
+#include "media_codec_adapter.h"
 
 namespace OHOS::NWeb {
 

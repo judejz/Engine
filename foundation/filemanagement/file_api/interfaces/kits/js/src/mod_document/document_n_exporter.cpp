@@ -28,16 +28,14 @@
 namespace OHOS {
 namespace DistributedFS {
 namespace ModuleDocument {
-napi_value Choose(napi_env env, napi_callback_info info)
-{
-    UniError(EINVAL).ThrowErr(env, "error");
-    return nullptr;
+napi_value Choose(napi_env env, napi_callback_info info) {
+  UniError(EINVAL).ThrowErr(env, "error");
+  return nullptr;
 }
 
-napi_value Show(napi_env env, napi_callback_info info)
-{
-    UniError(EINVAL).ThrowErr(env, "error");
-    return nullptr;
+napi_value Show(napi_env env, napi_callback_info info) {
+  UniError(EINVAL).ThrowErr(env, "error");
+  return nullptr;
 }
 } // namespace ModuleDocument
 } // namespace DistributedFS

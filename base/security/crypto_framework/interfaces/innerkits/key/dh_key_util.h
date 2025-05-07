@@ -16,15 +16,16 @@
 #ifndef HCF_DH_KEY_UTIL_H
 #define HCF_DH_KEY_UTIL_H
 
-#include <stdint.h>
-#include "result.h"
 #include "detailed_dh_key_params.h"
+#include "result.h"
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-HcfResult HcfDhKeyUtilCreate(int32_t pLen, int32_t skLen, HcfDhCommParamsSpec **returnCommonParamSpec);
+HcfResult HcfDhKeyUtilCreate(int32_t pLen, int32_t skLen,
+                             HcfDhCommParamsSpec **returnCommonParamSpec);
 
 #ifdef __cplusplus
 }

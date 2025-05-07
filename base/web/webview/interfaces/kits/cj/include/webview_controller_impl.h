@@ -18,172 +18,155 @@
 
 #include <cstdint>
 #include <map>
+
 #include "ffi_remote_data.h"
-#include "web_errors.h"
-#include "webview_javascript_result_callback.h"
 #include "nweb.h"
 #include "nweb_helper.h"
+#include "web_errors.h"
+#include "webview_javascript_result_callback.h"
 
 namespace OHOS::Webview {
-    enum class WebHitTestType : int {
-        EDIT = 0,
-        EMAIL,
-        HTTP,
-        HTTP_IMG,
-        IMG,
-        MAP,
-        PHONE,
-        UNKNOWN
+enum class WebHitTestType : int { EDIT = 0, EMAIL, HTTP, HTTP_IMG, IMG, MAP, PHONE, UNKNOWN };
+
+enum class SecurityLevel : int { NONE = 0, SECURE, WARNING, DANGEROUS };
+
+enum class CoreSecurityLevel : int { NONE = 0, SECURE = 3, WARNING = 6, DANGEROUS = 5 };
+
+class __attribute__((visibility("default"))) WebviewControllerImpl : public OHOS::FFI::FFIData {
+    DECL_TYPE(WebviewControllerImpl, OHOS::FFI::FFIData)
+public:
+    explicit WebviewControllerImpl() = default;
+
+    explicit WebviewControllerImpl(int32_t nwebId);
+
+    explicit WebviewControllerImpl(const std::string& webTag) : webTag_(webTag)
+    {
+        NWeb::NWebHelper::Instance().SetWebTag(-1, webTag_.c_str());
     };
 
-    enum class SecurityLevel : int {
-        NONE = 0,
-        SECURE,
-        WARNING,
-        DANGEROUS
-    };
+    bool IsInit();
 
-    enum class CoreSecurityLevel : int {
-        NONE = 0,
-        SECURE = 3,
-        WARNING = 6,
-        DANGEROUS = 5
-    };
+    void SetWebId(int32_t nwebId);
 
-    class __attribute__((visibility("default"))) WebviewControllerImpl : public OHOS::FFI::FFIData {
-        DECL_TYPE(WebviewControllerImpl, OHOS::FFI::FFIData)
-    public:
-        explicit WebviewControllerImpl() = default;
+    void InnerSetHapPath(const std::string& hapPath);
 
-        explicit WebviewControllerImpl(int32_t nwebId);
+    int32_t GetWebId() const;
 
-        explicit WebviewControllerImpl(const std::string& webTag) : webTag_(webTag)
-        {
-            NWeb::NWebHelper::Instance().SetWebTag(-1, webTag_.c_str());
-        };
+    int32_t LoadUrl(std::string url);
 
-        bool IsInit();
+    int32_t LoadUrl(std::string url, std::map<std::string, std::string> headers);
 
-        void SetWebId(int32_t nwebId);
+    ErrCode LoadData(
+        std::string data, std::string mimeType, std::string encoding, std::string baseUrl, std::string historyUrl);
 
-        void InnerSetHapPath(const std::string &hapPath);
+    void Refresh();
 
-        int32_t GetWebId() const;
+    std::string GetUserAgent();
 
-        int32_t LoadUrl(std::string url);
+    bool AccessForward();
 
-        int32_t LoadUrl(std::string url, std::map<std::string, std::string> headers);
+    bool AccessBackward();
 
-        ErrCode LoadData(std::string data, std::string mimeType, std::string encoding, std::string baseUrl,
-            std::string historyUrl);
+    int32_t SetCustomUserAgent(const std::string& userAgent);
 
-        void Refresh();
+    std::string GetCustomUserAgent() const;
 
-        std::string GetUserAgent();
+    void RunJavaScript(std::string script, const std::function<void(RetDataCString)>& callbackRef);
 
-        bool AccessForward();
+    std::string GetUrl();
 
-        bool AccessBackward();
+    std::string GetOriginalUrl();
 
-        int32_t SetCustomUserAgent(const std::string& userAgent);
+    void ScrollPageUp(bool top);
 
-        std::string GetCustomUserAgent() const;
+    void ScrollPageDown(bool bottom);
 
-        void RunJavaScript(std::string script, const std::function<void(RetDataCString)>& callbackRef);
+    void ScrollTo(float x, float y);
 
-        std::string GetUrl();
+    void ScrollBy(float deltaX, float deltaY);
 
-        std::string GetOriginalUrl();
+    void Forward();
 
-        void ScrollPageUp(bool top);
+    void Backward();
 
-        void ScrollPageDown(bool bottom);
+    int32_t BackOrForward(int32_t step);
 
-        void ScrollTo(float x, float y);
+    int32_t GetPageHeight();
 
-        void ScrollBy(float deltaX, float deltaY);
+    std::string GetTitle();
 
-        void Forward();
+    int32_t Zoom(float factor);
 
-        void Backward();
+    int32_t ZoomIn();
 
-        int32_t BackOrForward(int32_t step);
+    int32_t ZoomOut();
 
-        int32_t GetPageHeight();
+    void ClearHistory();
 
-        std::string GetTitle();
+    bool AccessStep(int32_t step);
 
-        int32_t Zoom(float factor);
-        
-        int32_t ZoomIn();
+    void OnActive();
 
-        int32_t ZoomOut();
+    void OnInactive();
 
-        void ClearHistory();
+    int32_t GetHitTest();
 
-        bool AccessStep(int32_t step);
+    std::shared_ptr<NWeb::HitTestResult> GetHitTestValue();
 
-        void OnActive();
+    void StoreWebArchiveCallback(
+        std::string baseName, bool autoName, const std::function<void(RetDataCString)>& callbackRef);
 
-        void OnInactive();
+    void EnableSafeBrowsing(bool enable);
 
-        int32_t GetHitTest();
-        
-        std::shared_ptr<NWeb::HitTestResult> GetHitTestValue();
+    bool IsSafeBrowsingEnabled();
 
-        void StoreWebArchiveCallback(std::string baseName, bool autoName,
-            const std::function<void(RetDataCString)>& callbackRef);
+    int32_t GetSecurityLevel();
 
-        void EnableSafeBrowsing(bool enable);
+    bool IsIncognitoMode();
 
-        bool IsSafeBrowsingEnabled();
+    void RemoveCache(bool includeDiskFiles);
 
-        int32_t GetSecurityLevel();
+    std::shared_ptr<OHOS::NWeb::NWebHistoryList> GetHistoryList();
 
-        bool IsIncognitoMode();
+    void SetNWebJavaScriptResultCallBack();
 
-        void RemoveCache(bool includeDiskFiles);
+    void RegisterJavaScriptProxy(const std::vector<std::function<char*(const char*)>>& cjFuncs,
+        const std::string& objName, const std::vector<std::string>& methodList);
 
-        std::shared_ptr<OHOS::NWeb::NWebHistoryList> GetHistoryList();
+    void Stop();
 
-        void SetNWebJavaScriptResultCallBack();
+    void SetBackForwardCacheOptions(int32_t size, int32_t timeToLive);
 
-        void RegisterJavaScriptProxy(const std::vector<std::function<char*(const char*)>>& cjFuncs,
-            const std::string& objName, const std::vector<std::string>& methodList);
+public:
+    static std::string customeSchemeCmdLine_;
+    static bool existNweb_;
+    static bool webDebuggingAccess_;
 
-        void Stop();
+private:
+    int ConverToWebHitTestType(int hitType);
 
-        void SetBackForwardCacheOptions(int32_t size, int32_t timeToLive);
+private:
+    std::mutex webMtx_;
+    int32_t nwebId_ = -1;
+    std::shared_ptr<WebviewJavaScriptResultCallBackImpl> javaScriptResultCb_ = nullptr;
+    std::string hapPath_ = "";
+    std::string webTag_ = "";
+};
 
-    public:
-        static std::string customeSchemeCmdLine_;
-        static bool existNweb_;
-        static bool webDebuggingAccess_;
+class __attribute__((visibility("default"))) WebHistoryListImpl : public OHOS::FFI::FFIData {
+    DECL_TYPE(WebHistoryListImpl, OHOS::FFI::FFIData)
+public:
+    explicit WebHistoryListImpl(std::shared_ptr<NWeb::NWebHistoryList> sptrHistoryList)
+        : sptrHistoryList_(sptrHistoryList) {};
 
-    private:
-        int ConverToWebHitTestType(int hitType);
+    int32_t GetCurrentIndex();
 
-    private:
-        std::mutex webMtx_;
-        int32_t nwebId_ = -1;
-        std::shared_ptr<WebviewJavaScriptResultCallBackImpl> javaScriptResultCb_ = nullptr;
-        std::string hapPath_ = "";
-        std::string webTag_ = "";
-    };
+    std::shared_ptr<OHOS::NWeb::NWebHistoryItem> GetItem(int32_t index);
 
-    class __attribute__((visibility("default"))) WebHistoryListImpl : public OHOS::FFI::FFIData {
-        DECL_TYPE(WebHistoryListImpl, OHOS::FFI::FFIData)
-    public:
-        explicit WebHistoryListImpl(std::shared_ptr<NWeb::NWebHistoryList> sptrHistoryList)
-            :sptrHistoryList_(sptrHistoryList) {};
+    int32_t GetListSize();
 
-        int32_t GetCurrentIndex();
-
-        std::shared_ptr<OHOS::NWeb::NWebHistoryItem> GetItem(int32_t index);
-
-        int32_t GetListSize();
-    private:
-        std::shared_ptr<OHOS::NWeb::NWebHistoryList> sptrHistoryList_ = nullptr;
-    };
-}
+private:
+    std::shared_ptr<OHOS::NWeb::NWebHistoryList> sptrHistoryList_ = nullptr;
+};
+} // namespace OHOS::Webview
 #endif // WEBVIEW_CONTROLLER_IMPL_FFI_H

@@ -22,25 +22,26 @@ namespace OHOS {
 namespace UDMF {
 class API_EXPORT PlainText : public Text {
 public:
-    PlainText();
-    explicit PlainText(const std::string &content, const std::string &abstract);
-    PlainText(UDType type, ValueType value);
+  PlainText();
+  explicit PlainText(const std::string &content, const std::string &abstract);
+  PlainText(UDType type, ValueType value);
 
-    int64_t GetSize() override;
+  int64_t GetSize() override;
 
-    std::string GetContent() const;
-    void SetContent(const std::string &content);
-    std::string GetAbstract() const;
-    void SetAbstract(const std::string &abstract);
-    ValueType GetValue() override;
+  std::string GetContent() const;
+  void SetContent(const std::string &content);
+  std::string GetAbstract() const;
+  void SetAbstract(const std::string &abstract);
+  ValueType GetValue() override;
 
-    static bool CheckValue(const ValueType &value);
+  static bool CheckValue(const ValueType &value);
+
 private:
-    void InitObject();
-    constexpr static const char *TEXT_CONTENT = "textContent";
-    constexpr static const char *ABSTRACT = "abstract";
-    std::string content_;
-    std::string abstract_;
+  void InitObject();
+  constexpr static const char *TEXT_CONTENT = "textContent";
+  constexpr static const char *ABSTRACT = "abstract";
+  std::string content_;
+  std::string abstract_;
 };
 } // namespace UDMF
 } // namespace OHOS

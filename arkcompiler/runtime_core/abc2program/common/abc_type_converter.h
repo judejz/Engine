@@ -35,4 +35,4 @@ private:
 
 }  // namespace panda::abc2program
 
-#endif // ABC2PROGRAM_COMMON_ABC_TYPE_CONVERTER_H
+#endif  // ABC2PROGRAM_COMMON_ABC_TYPE_CONVERTER_H

@@ -20,80 +20,80 @@
 #include <string>
 #include <vector>
 
+#include "net_address.h"
 #include "tls.h"
 #include "tls_certificate.h"
 #include "tls_key.h"
-#include "net_address.h"
 namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
 class TLSConfiguration {
 public:
-    TLSConfiguration() = default;
-    explicit TLSConfiguration(TLSConfiguration *tlsConfiguration);
-    ~TLSConfiguration() = default;
-    TLSConfiguration(const TLSConfiguration &other);
-    TLSConfiguration &operator=(const TLSConfiguration &other);
+  TLSConfiguration() = default;
+  explicit TLSConfiguration(TLSConfiguration *tlsConfiguration);
+  ~TLSConfiguration() = default;
+  TLSConfiguration(const TLSConfiguration &other);
+  TLSConfiguration &operator=(const TLSConfiguration &other);
 
-    void SetLocalCertificate(const TLSCertificate &certificate);
-    void SetLocalCertificate(const std::string &certificate);
-    [[nodiscard]] TLSCertificate GetLocalCertificate() const;
+  void SetLocalCertificate(const TLSCertificate &certificate);
+  void SetLocalCertificate(const std::string &certificate);
+  [[nodiscard]] TLSCertificate GetLocalCertificate() const;
 
-    void SetCaCertificate(const TLSCertificate &certificate);
-    void SetCaCertificate(const std::vector<std::string> &certificate);
-    [[nodiscard]] std::vector<std::string> GetCaCertificate() const;
+  void SetCaCertificate(const TLSCertificate &certificate);
+  void SetCaCertificate(const std::vector<std::string> &certificate);
+  [[nodiscard]] std::vector<std::string> GetCaCertificate() const;
 
-    [[nodiscard]] const TLSKey &PrivateKey() const;
-    void SetPrivateKey(const TLSKey &key);
-    void SetPrivateKey(const SecureData &key, const SecureData &keyPass);
-    [[nodiscard]] TLSKey GetPrivateKey() const;
+  [[nodiscard]] const TLSKey &PrivateKey() const;
+  void SetPrivateKey(const TLSKey &key);
+  void SetPrivateKey(const SecureData &key, const SecureData &keyPass);
+  [[nodiscard]] TLSKey GetPrivateKey() const;
 
-    void SetProtocol(const std::string &Protocol);
-    void SetProtocol(const std::vector<std::string> &Protocol);
-    [[nodiscard]] TLSProtocol GetMinProtocol() const;
-    [[nodiscard]] TLSProtocol GetMaxProtocol() const;
-    [[nodiscard]] TLSProtocol GetProtocol() const;
+  void SetProtocol(const std::string &Protocol);
+  void SetProtocol(const std::vector<std::string> &Protocol);
+  [[nodiscard]] TLSProtocol GetMinProtocol() const;
+  [[nodiscard]] TLSProtocol GetMaxProtocol() const;
+  [[nodiscard]] TLSProtocol GetProtocol() const;
 
-    void SetUseRemoteCipherPrefer(bool useRemoteCipherPrefer);
-    [[nodiscard]] bool GetUseRemoteCipherPrefer() const;
+  void SetUseRemoteCipherPrefer(bool useRemoteCipherPrefer);
+  [[nodiscard]] bool GetUseRemoteCipherPrefer() const;
 
-    void SetCipherSuite(const std::string &cipherSuite);
-    [[nodiscard]] std::string GetCipherSuite() const;
+  void SetCipherSuite(const std::string &cipherSuite);
+  [[nodiscard]] std::string GetCipherSuite() const;
 
-    [[nodiscard]] const X509CertRawData &GetCertificate() const;
-    void SetSignatureAlgorithms(const std::string &signatureAlgorithms);
-    [[nodiscard]] const std::string &GetSignatureAlgorithms() const;
-    [[nodiscard]] std::vector<CipherSuite> GetCipherSuiteVec() const;
+  [[nodiscard]] const X509CertRawData &GetCertificate() const;
+  void SetSignatureAlgorithms(const std::string &signatureAlgorithms);
+  [[nodiscard]] const std::string &GetSignatureAlgorithms() const;
+  [[nodiscard]] std::vector<CipherSuite> GetCipherSuiteVec() const;
 
-    void SetVerifyMode(VerifyMode verifyMode);
-    [[nodiscard]] VerifyMode GetVerifyMode() const;
+  void SetVerifyMode(VerifyMode verifyMode);
+  [[nodiscard]] VerifyMode GetVerifyMode() const;
 
-    void SetNetAddress(const Socket::NetAddress& address);
-    [[nodiscard]] Socket::NetAddress GetNetAddress() const;
+  void SetNetAddress(const Socket::NetAddress &address);
+  [[nodiscard]] Socket::NetAddress GetNetAddress() const;
 
-    void SetSkipFlag(bool whetherToSkip);
-    [[nodiscard]] bool GetSkipFlag() const;
+  void SetSkipFlag(bool whetherToSkip);
+  [[nodiscard]] bool GetSkipFlag() const;
 
 private:
-    TLSProtocol minProtocol_ = TLS_V1_2;
-    TLSProtocol maxProtocol_ = TLS_V1_3;
-    TLSProtocol protocol_ = TLS_V1_3;
+  TLSProtocol minProtocol_ = TLS_V1_2;
+  TLSProtocol maxProtocol_ = TLS_V1_3;
+  TLSProtocol protocol_ = TLS_V1_3;
 
-    std::string cipherSuite_;
-    std::string signatureAlgorithms_;
-    std::string localCertString_;
+  std::string cipherSuite_;
+  std::string signatureAlgorithms_;
+  std::string localCertString_;
 
-    bool useRemoteCipherPrefer_ = false;
+  bool useRemoteCipherPrefer_ = false;
 
-    std::vector<CipherSuite> cipherSuiteVec_;
+  std::vector<CipherSuite> cipherSuiteVec_;
 
-    TLSKey privateKey_;
-    TLSCertificate localCertificate_;
-    TLSCertificate caCertificate_;
-    std::vector<std::string> caCertificateChain_;
-    VerifyMode tlsVerifyMode_;
-    Socket::NetAddress netAddress_;
-    bool whetherToSkip_ = false;
+  TLSKey privateKey_;
+  TLSCertificate localCertificate_;
+  TLSCertificate caCertificate_;
+  std::vector<std::string> caCertificateChain_;
+  VerifyMode tlsVerifyMode_;
+  Socket::NetAddress netAddress_;
+  bool whetherToSkip_ = false;
 };
 } // namespace TlsSocket
 } // namespace NetStack

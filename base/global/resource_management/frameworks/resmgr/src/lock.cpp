@@ -17,24 +17,18 @@
 namespace OHOS {
 namespace Global {
 namespace Resource {
-Lock::Lock():mtx_(new std::mutex)
-{}
+Lock::Lock() : mtx_(new std::mutex) {}
 
-Lock::~Lock()
-{
-    delete mtx_;
+Lock::~Lock() { delete mtx_; }
+
+bool Lock::lock() {
+  this->mtx_->lock();
+  return true;
 }
 
-bool Lock::lock()
-{
-    this->mtx_->lock();
-    return true;
-}
-
-bool Lock::unlock()
-{
-    this->mtx_->unlock();
-    return true;
+bool Lock::unlock() {
+  this->mtx_->unlock();
+  return true;
 }
 } // namespace Resource
 } // namespace Global

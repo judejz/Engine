@@ -23,20 +23,21 @@
 #include "pipeline/rs_recording_canvas.h"
 #include "platform/common/rs_log.h"
 #if defined(RS_ENABLE_VK)
-#include "common/rs_optional_trace.h"
-#include "image/image.h"
 #include "native_window.h"
-#include "platform/ohos/backend/native_buffer_utils.h"
 #include "recording/cmd_list_helper.h"
 #include "surface_buffer.h"
+
+#include "common/rs_optional_trace.h"
+#include "image/image.h"
+#include "platform/ohos/backend/native_buffer_utils.h"
 #endif
 
 namespace OHOS {
 namespace Rosen {
 
 #if defined(RS_ENABLE_VK)
-static sptr<SurfaceBuffer> DmaMemAlloc(const int32_t& width, const int32_t& height,
-    const std::unique_ptr<Media::PixelMap>& pixelMap)
+static sptr<SurfaceBuffer> DmaMemAlloc(
+    const int32_t& width, const int32_t& height, const std::unique_ptr<Media::PixelMap>& pixelMap)
 {
 #if defined(_WIN32) || defined(_APPLE) || defined(A_PLATFORM) || defined(IOS_PLATFORM)
     RS_LOGE("DmaMemAlloc::Unsupport dma mem alloc");
@@ -49,7 +50,7 @@ static sptr<SurfaceBuffer> DmaMemAlloc(const int32_t& width, const int32_t& heig
     BufferRequestConfig requestConfig = {
         .width = width,
         .height = height,
-        .strideAlignment = 0x8, // set 0x8 as default value to alloc SurfaceBufferImpl
+        .strideAlignment = 0x8,                // set 0x8 as default value to alloc SurfaceBufferImpl
         .format = GRAPHIC_PIXEL_FMT_RGBA_8888, // PixelFormat
         .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_HW_RENDER | BUFFER_USAGE_MEM_MMZ_CACHE | BUFFER_USAGE_MEM_DMA,
         .timeout = 0,
@@ -65,17 +66,17 @@ static sptr<SurfaceBuffer> DmaMemAlloc(const int32_t& width, const int32_t& heig
     if (!nativeBuffer) {
         return nullptr;
     }
-    OHOS::RefBase *ref = reinterpret_cast<OHOS::RefBase *>(nativeBuffer);
+    OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(nativeBuffer);
     ref->IncStrongRef(ref);
     int32_t bufferSize = pixelMap->GetByteCount();
-    pixelMap->SetPixelsAddr(surfaceBuffer->GetVirAddr(), nativeBuffer, bufferSize,
-        Media::AllocatorType::DMA_ALLOC, nullptr);
+    pixelMap->SetPixelsAddr(
+        surfaceBuffer->GetVirAddr(), nativeBuffer, bufferSize, Media::AllocatorType::DMA_ALLOC, nullptr);
     return surfaceBuffer;
 #endif
 }
 
-static std::shared_ptr<Drawing::Surface> CreateSurface(const std::unique_ptr<Media::PixelMap>& pixelMap, int32_t& width,
-    int32_t& height)
+static std::shared_ptr<Drawing::Surface> CreateSurface(
+    const std::unique_ptr<Media::PixelMap>& pixelMap, int32_t& width, int32_t& height)
 {
     sptr<SurfaceBuffer> surfaceBufferTmp = DmaMemAlloc(width, height, pixelMap);
     if (!surfaceBufferTmp) {
@@ -83,7 +84,7 @@ static std::shared_ptr<Drawing::Surface> CreateSurface(const std::unique_ptr<Med
         return nullptr;
     }
 
-    OHNativeWindowBuffer *nativeWindowBufferTmp = CreateNativeWindowBufferFromSurfaceBuffer(&surfaceBufferTmp);
+    OHNativeWindowBuffer* nativeWindowBufferTmp = CreateNativeWindowBufferFromSurfaceBuffer(&surfaceBufferTmp);
     if (!nativeWindowBufferTmp) {
         RS_LOGE("CreateSurface::CreateNativeWindowBufferFromSurfaceBuffer fail");
         return nullptr;
@@ -99,8 +100,8 @@ static std::shared_ptr<Drawing::Surface> CreateSurface(const std::unique_ptr<Med
 
     auto vkTextureInfo = backendTextureTmp.GetTextureInfo().GetVKTextureInfo();
     vkTextureInfo->imageUsageFlags = vkTextureInfo->imageUsageFlags | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
-    auto cleanUpHelper = new NativeBufferUtils::VulkanCleanupHelper(RsVulkanContext::GetSingleton(),
-        vkTextureInfo->vkImage, vkTextureInfo->vkAlloc.memory);
+    auto cleanUpHelper = new NativeBufferUtils::VulkanCleanupHelper(
+        RsVulkanContext::GetSingleton(), vkTextureInfo->vkImage, vkTextureInfo->vkAlloc.memory);
     if (!cleanUpHelper) {
         DestroyNativeWindowBuffer(nativeWindowBufferTmp);
         RS_LOGE("CreateSurface::construct VulkanCleanupHelper fail.");
@@ -126,8 +127,8 @@ static std::shared_ptr<Drawing::Surface> CreateSurface(const std::unique_ptr<Med
     return drawingSurface;
 }
 
-static std::shared_ptr<Drawing::DrawCmdList> MakePiexlMapDrawCmdList(std::shared_ptr<Drawing::DrawCmdList>& recording,
-    RSDrawingContext& ctx)
+static std::shared_ptr<Drawing::DrawCmdList> MakePiexlMapDrawCmdList(
+    std::shared_ptr<Drawing::DrawCmdList>& recording, RSDrawingContext& ctx)
 {
     static constexpr size_t LONGTEXT_WATER_LINE = 20;
     static constexpr float OFFSET_COORDANATE = 0.5f;
@@ -163,8 +164,8 @@ static std::shared_ptr<Drawing::DrawCmdList> MakePiexlMapDrawCmdList(std::shared
         Drawing::PaintHandle paintHandle;
         paintHandle.isAntiAlias = true;
         paintHandle.style = Drawing::Paint::PaintStyle::PAINT_FILL;
-        pixelMapDrawCmdList->AddDrawOp<Drawing::DrawPixelMapWithParmOpItem::ConstructorHandle>(objectHandle, sampling,
-            paintHandle);
+        pixelMapDrawCmdList->AddDrawOp<Drawing::DrawPixelMapWithParmOpItem::ConstructorHandle>(
+            objectHandle, sampling, paintHandle);
     }
     return pixelMapDrawCmdList;
 }
@@ -185,9 +186,9 @@ RSDrawingContext RSExtendedModifierHelper::CreateDrawingContext(NodeId nodeId)
 std::shared_ptr<RSRenderModifier> RSExtendedModifierHelper::CreateRenderModifier(
     RSDrawingContext& ctx, PropertyId id, RSModifierType type)
 {
-    auto renderProperty = std::make_shared<RSRenderProperty<Drawing::DrawCmdListPtr>>(
-        RSExtendedModifierHelper::FinishDrawing(ctx), id);
-    auto renderModifier =  std::make_shared<RSDrawCmdListRenderModifier>(renderProperty);
+    auto renderProperty =
+        std::make_shared<RSRenderProperty<Drawing::DrawCmdListPtr>>(RSExtendedModifierHelper::FinishDrawing(ctx), id);
+    auto renderModifier = std::make_shared<RSDrawCmdListRenderModifier>(renderProperty);
     renderModifier->SetType(type);
     return renderModifier;
 }

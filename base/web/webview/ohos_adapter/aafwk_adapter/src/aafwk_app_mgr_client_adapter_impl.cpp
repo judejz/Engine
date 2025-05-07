@@ -78,7 +78,7 @@ void AafwkAppMgrClientAdapterImpl::AttachRenderProcess(std::shared_ptr<AafwkRend
         return;
     }
 
-    AafwkRenderSchedulerImpl *renderScheduler = new (std::nothrow) AafwkRenderSchedulerImpl(adapter);
+    AafwkRenderSchedulerImpl* renderScheduler = new (std::nothrow) AafwkRenderSchedulerImpl(adapter);
     if (renderScheduler == nullptr) {
         WVLOG_E("new AafwkRenderSchedulerImpl failed.");
         return;
@@ -87,7 +87,7 @@ void AafwkAppMgrClientAdapterImpl::AttachRenderProcess(std::shared_ptr<AafwkRend
     appMgrClient_->AttachRenderProcess(renderScheduler);
 }
 
-int AafwkAppMgrClientAdapterImpl::GetRenderProcessTerminationStatus(pid_t renderPid, int &status)
+int AafwkAppMgrClientAdapterImpl::GetRenderProcessTerminationStatus(pid_t renderPid, int& status)
 {
     if (appMgrClient_ == nullptr) {
         WVLOG_E("app mgr client is nullptr.");
@@ -111,8 +111,7 @@ int AafwkAppMgrClientAdapterImpl::GetRenderProcessTerminationStatus(pid_t render
     return 0;
 }
 
-int AafwkAppMgrClientAdapterImpl::StartChildProcess(
-    const std::string& renderParam, int32_t ipcFd, int32_t sharedFd,
+int AafwkAppMgrClientAdapterImpl::StartChildProcess(const std::string& renderParam, int32_t ipcFd, int32_t sharedFd,
     int32_t crashFd, pid_t& renderPid, const std::string& processType)
 {
     if (appMgrClient_ == nullptr) {
@@ -160,7 +159,7 @@ void AafwkAppMgrClientAdapterImpl::SaveBrowserConnect(std::shared_ptr<AafwkBrows
         return;
     }
 
-    AafwkBrowserHostImpl *browser = new (std::nothrow) AafwkBrowserHostImpl(adapter);
+    AafwkBrowserHostImpl* browser = new (std::nothrow) AafwkBrowserHostImpl(adapter);
     if (browser == nullptr) {
         WVLOG_E("create new AafwkBrowserHostImpl failed!");
     }

@@ -16,22 +16,22 @@
 #ifndef HCF_MAC_SPI_H
 #define HCF_MAC_SPI_H
 
-#include <stdint.h>
 #include "result.h"
 #include "sym_key.h"
+#include <stdint.h>
 
 typedef struct HcfMacSpi HcfMacSpi;
 
 struct HcfMacSpi {
-    HcfObjectBase base;
-    // init the Mac with given key
-    HcfResult (*engineInitMac)(HcfMacSpi *self, const HcfSymKey *key);
-    // update mac with input datablob
-    HcfResult (*engineUpdateMac)(HcfMacSpi *self, HcfBlob *input);
-    // output mac in output datablob
-    HcfResult (*engineDoFinalMac)(HcfMacSpi *self, HcfBlob *output);
-    // get the length of chosen hash algo
-    uint32_t (*engineGetMacLength)(HcfMacSpi *self);
+  HcfObjectBase base;
+  // init the Mac with given key
+  HcfResult (*engineInitMac)(HcfMacSpi *self, const HcfSymKey *key);
+  // update mac with input datablob
+  HcfResult (*engineUpdateMac)(HcfMacSpi *self, HcfBlob *input);
+  // output mac in output datablob
+  HcfResult (*engineDoFinalMac)(HcfMacSpi *self, HcfBlob *output);
+  // get the length of chosen hash algo
+  uint32_t (*engineGetMacLength)(HcfMacSpi *self);
 };
 
 #endif

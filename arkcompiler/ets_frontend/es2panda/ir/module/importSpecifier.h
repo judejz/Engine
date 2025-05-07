@@ -20,12 +20,12 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -33,44 +33,34 @@ class Identifier;
 
 class ImportSpecifier : public Statement {
 public:
-    explicit ImportSpecifier(Identifier *imported, Identifier *local, bool isType, bool isLazy)
-        : Statement(AstNodeType::IMPORT_SPECIFIER), imported_(imported), local_(local), isType_(isType), isLazy_(isLazy)
-    {
-    }
+  explicit ImportSpecifier(Identifier *imported, Identifier *local, bool isType,
+                           bool isLazy)
+      : Statement(AstNodeType::IMPORT_SPECIFIER), imported_(imported),
+        local_(local), isType_(isType), isLazy_(isLazy) {}
 
-    const Identifier *Imported() const
-    {
-        return imported_;
-    }
+  const Identifier *Imported() const { return imported_; }
 
-    const Identifier *Local() const
-    {
-        return local_;
-    }
+  const Identifier *Local() const { return local_; }
 
-    bool IsType() const
-    {
-        return isType_;
-    }
+  bool IsType() const { return isType_; }
 
-    bool IsLazy() const
-    {
-        return isLazy_;
-    }
+  bool IsLazy() const { return isLazy_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Identifier *imported_;
-    Identifier *local_;
-    bool isType_ { false };
-    bool isLazy_ { false };
+  Identifier *imported_;
+  Identifier *local_;
+  bool isType_{false};
+  bool isLazy_{false};
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

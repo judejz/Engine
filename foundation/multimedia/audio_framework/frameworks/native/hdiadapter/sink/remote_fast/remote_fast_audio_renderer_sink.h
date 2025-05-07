@@ -23,11 +23,12 @@ namespace OHOS {
 namespace AudioStandard {
 class RemoteFastAudioRendererSink : public IMmapAudioRendererSink {
 public:
-    static IMmapAudioRendererSink *GetInstance(const std::string &deviceNetworkId);
+  static IMmapAudioRendererSink *
+  GetInstance(const std::string &deviceNetworkId);
 
-    RemoteFastAudioRendererSink() = default;
-    ~RemoteFastAudioRendererSink() = default;
+  RemoteFastAudioRendererSink() = default;
+  ~RemoteFastAudioRendererSink() = default;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // REMOTE_FAST_AUDIO_RENDERER_SINK_H

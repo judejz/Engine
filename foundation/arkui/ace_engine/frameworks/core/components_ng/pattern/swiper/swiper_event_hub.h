@@ -96,8 +96,8 @@ public:
 
     void FireChangeEvent(int32_t preIndex, int32_t currentIndex) const
     {
-        ACE_SCOPED_TRACE("Swiper FireChangeEvent, preIndex: %d currentIndex: %d eventSize: %zu",
-            preIndex, currentIndex, changeEvents_.size() + changeEventsWithPreIndex_.size());
+        ACE_SCOPED_TRACE("Swiper FireChangeEvent, preIndex: %d currentIndex: %d eventSize: %zu", preIndex, currentIndex,
+            changeEvents_.size() + changeEventsWithPreIndex_.size());
         if (!changeEvents_.empty()) {
             std::for_each(
                 changeEvents_.begin(), changeEvents_.end(), [currentIndex](const ChangeEventPtr& changeEvent) {

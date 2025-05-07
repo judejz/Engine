@@ -28,7 +28,8 @@ namespace OHOS {
 namespace DistributedFS {
 #ifndef FILE_SUBSYSTEM_DEBUG_LOCAL
 #define FILEIO_DOMAIN_ID 0xD004388
-static constexpr OHOS::HiviewDFX::HiLogLabel FILEIO_LABEL = { LOG_CORE, FILEIO_DOMAIN_ID, "file_api" };
+static constexpr OHOS::HiviewDFX::HiLogLabel FILEIO_LABEL = {
+    LOG_CORE, FILEIO_DOMAIN_ID, "file_api"};
 
 #ifdef HILOGD
 #undef HILOGD
@@ -50,34 +51,54 @@ static constexpr OHOS::HiviewDFX::HiLogLabel FILEIO_LABEL = { LOG_CORE, FILEIO_D
 #undef HILOGI
 #endif
 
-#define HILOGD(fmt, ...) \
-    (void)OHOS::HiviewDFX::HiLog::Debug(OHOS::DistributedFS::FILEIO_LABEL, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
-#define HILOGI(fmt, ...) \
-    (void)OHOS::HiviewDFX::HiLog::Info(OHOS::DistributedFS::FILEIO_LABEL, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
-#define HILOGW(fmt, ...) \
-    (void)OHOS::HiviewDFX::HiLog::Warn(OHOS::DistributedFS::FILEIO_LABEL, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
-#define HILOGE(fmt, ...) \
-    (void)OHOS::HiviewDFX::HiLog::Error(OHOS::DistributedFS::FILEIO_LABEL, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
-#define HILOGF(fmt, ...) \
-    (void)OHOS::HiviewDFX::HiLog::Fatal(OHOS::DistributedFS::FILEIO_LABEL, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+#define HILOGD(fmt, ...)                                                       \
+  (void)OHOS::HiviewDFX::HiLog::Debug(OHOS::DistributedFS::FILEIO_LABEL,       \
+                                      "%{public}s: " fmt, __func__,            \
+                                      ##__VA_ARGS__)
+#define HILOGI(fmt, ...)                                                       \
+  (void)OHOS::HiviewDFX::HiLog::Info(OHOS::DistributedFS::FILEIO_LABEL,        \
+                                     "%{public}s: " fmt, __func__,             \
+                                     ##__VA_ARGS__)
+#define HILOGW(fmt, ...)                                                       \
+  (void)OHOS::HiviewDFX::HiLog::Warn(OHOS::DistributedFS::FILEIO_LABEL,        \
+                                     "%{public}s: " fmt, __func__,             \
+                                     ##__VA_ARGS__)
+#define HILOGE(fmt, ...)                                                       \
+  (void)OHOS::HiviewDFX::HiLog::Error(OHOS::DistributedFS::FILEIO_LABEL,       \
+                                      "%{public}s: " fmt, __func__,            \
+                                      ##__VA_ARGS__)
+#define HILOGF(fmt, ...)                                                       \
+  (void)OHOS::HiviewDFX::HiLog::Fatal(OHOS::DistributedFS::FILEIO_LABEL,       \
+                                      "%{public}s: " fmt, __func__,            \
+                                      ##__VA_ARGS__)
 
 #else
 
-#define HILOGF(fmt, ...)            \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_FATAL, FILEIO_DOMAIN_ID, FILEMGMT_LOG_TAG, \
-    "[%{public}s:%{public}d->%{public}s] " fmt, FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__, ##__VA_ARGS__))
-#define HILOGE(fmt, ...)            \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_ERROR, FILEIO_DOMAIN_ID, FILEMGMT_LOG_TAG, \
-    "[%{public}s:%{public}d->%{public}s] " fmt, FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__, ##__VA_ARGS__))
-#define HILOGW(fmt, ...)            \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_WARN, FILEIO_DOMAIN_ID, FILEMGMT_LOG_TAG, \
-    "[%{public}s:%{public}d->%{public}s] " fmt, FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__, ##__VA_ARGS__))
-#define HILOGI(fmt, ...)            \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_INFO, FILEIO_DOMAIN_ID, FILEMGMT_LOG_TAG, \
-    "[%{public}s:%{public}d->%{public}s] " fmt, FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__, ##__VA_ARGS__))
-#define HILOGD(fmt, ...)            \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_DEBUG, FILEIO_DOMAIN_ID, FILEMGMT_LOG_TAG, \
-    "[%{public}s:%{public}d->%{public}s] " fmt, FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__, ##__VA_ARGS__))
+#define HILOGF(fmt, ...)                                                       \
+  ((void)HILOG_IMPL(LOG_CORE, LOG_FATAL, FILEIO_DOMAIN_ID, FILEMGMT_LOG_TAG,   \
+                    "[%{public}s:%{public}d->%{public}s] " fmt,                \
+                    FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__,                \
+                    ##__VA_ARGS__))
+#define HILOGE(fmt, ...)                                                       \
+  ((void)HILOG_IMPL(LOG_CORE, LOG_ERROR, FILEIO_DOMAIN_ID, FILEMGMT_LOG_TAG,   \
+                    "[%{public}s:%{public}d->%{public}s] " fmt,                \
+                    FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__,                \
+                    ##__VA_ARGS__))
+#define HILOGW(fmt, ...)                                                       \
+  ((void)HILOG_IMPL(LOG_CORE, LOG_WARN, FILEIO_DOMAIN_ID, FILEMGMT_LOG_TAG,    \
+                    "[%{public}s:%{public}d->%{public}s] " fmt,                \
+                    FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__,                \
+                    ##__VA_ARGS__))
+#define HILOGI(fmt, ...)                                                       \
+  ((void)HILOG_IMPL(LOG_CORE, LOG_INFO, FILEIO_DOMAIN_ID, FILEMGMT_LOG_TAG,    \
+                    "[%{public}s:%{public}d->%{public}s] " fmt,                \
+                    FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__,                \
+                    ##__VA_ARGS__))
+#define HILOGD(fmt, ...)                                                       \
+  ((void)HILOG_IMPL(LOG_CORE, LOG_DEBUG, FILEIO_DOMAIN_ID, FILEMGMT_LOG_TAG,   \
+                    "[%{public}s:%{public}d->%{public}s] " fmt,                \
+                    FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__,                \
+                    ##__VA_ARGS__))
 
 #endif
 } // namespace DistributedFS

@@ -15,10 +15,10 @@
 
 #include <gtest/gtest.h>
 
-#include "net_conn_service_iface.h"
 #include "net_conn_constants.h"
-#include "net_manager_constants.h"
+#include "net_conn_service_iface.h"
 #include "net_factoryreset_callback_stub.h"
+#include "net_manager_constants.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

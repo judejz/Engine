@@ -18,16 +18,17 @@
 #include <fcntl.h>
 #include <linux/if_tun.h>
 #include <netinet/in.h>
+#include <pthread.h>
 #include <sys/ioctl.h>
 #include <sys/socket.h>
 #include <sys/types.h>
 #include <thread>
-#include <pthread.h>
 #include <unistd.h>
 
 #include "iservice_registry.h"
 #include "system_ability_definition.h"
 
+#include "ipc_skeleton.h"
 #include "net_conn_constants.h"
 #include "net_conn_types.h"
 #include "net_manager_constants.h"
@@ -35,7 +36,6 @@
 #include "netmanager_base_common_utils.h"
 #include "netsys_native_client.h"
 #include "netsys_native_service_proxy.h"
-#include "ipc_skeleton.h"
 
 using namespace OHOS::NetManagerStandard::CommonUtils;
 namespace OHOS {
@@ -177,8 +177,8 @@ NetsysNativeClient::NativeNetDnsResultCallback::NativeNetDnsResultCallback(Netsy
 {
 }
 
-int32_t NetsysNativeClient::NativeNetDnsResultCallback::OnDnsResultReport(uint32_t size,
-    std::list<OHOS::NetsysNative::NetDnsResultReport> res)
+int32_t NetsysNativeClient::NativeNetDnsResultCallback::OnDnsResultReport(
+    uint32_t size, std::list<OHOS::NetsysNative::NetDnsResultReport> res)
 {
     std::lock_guard lock(netsysNativeClient_.cbDnsReportObjMutex_);
     for (auto cb = netsysNativeClient_.cbDnsReportObjects_.begin();
@@ -442,8 +442,8 @@ int32_t NetsysNativeClient::SetTcpBufferSizes(const std::string &tcpBufferSizes)
 int32_t NetsysNativeClient::AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
                                                 int32_t prefixLength)
 {
-    NETMGR_LOG_D("Add address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]",
-        ifName.c_str(), ToAnonymousIp(ipAddr).c_str(), prefixLength);
+    NETMGR_LOG_D("Add address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]", ifName.c_str(),
+                 ToAnonymousIp(ipAddr).c_str(), prefixLength);
     auto proxy = GetProxy();
     if (proxy == nullptr) {
         NETMGR_LOG_E("proxy is nullptr");
@@ -455,8 +455,8 @@ int32_t NetsysNativeClient::AddInterfaceAddress(const std::string &ifName, const
 int32_t NetsysNativeClient::DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
                                                 int32_t prefixLength)
 {
-    NETMGR_LOG_D("Delete address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]",
-        ifName.c_str(), ToAnonymousIp(ipAddr).c_str(), prefixLength);
+    NETMGR_LOG_D("Delete address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]", ifName.c_str(),
+                 ToAnonymousIp(ipAddr).c_str(), prefixLength);
     auto proxy = GetProxy();
     if (proxy == nullptr) {
         NETMGR_LOG_E("proxy is nullptr");
@@ -468,8 +468,8 @@ int32_t NetsysNativeClient::DelInterfaceAddress(const std::string &ifName, const
 int32_t NetsysNativeClient::DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
                                                 int32_t prefixLength, const std::string &netCapabilities)
 {
-    NETMGR_LOG_D("Delete address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]",
-        ifName.c_str(), ToAnonymousIp(ipAddr).c_str(), prefixLength);
+    NETMGR_LOG_D("Delete address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]", ifName.c_str(),
+                 ToAnonymousIp(ipAddr).c_str(), prefixLength);
     auto proxy = GetProxy();
     if (proxy == nullptr) {
         NETMGR_LOG_E("proxy is nullptr");
@@ -480,8 +480,8 @@ int32_t NetsysNativeClient::DelInterfaceAddress(const std::string &ifName, const
 
 int32_t NetsysNativeClient::InterfaceSetIpAddress(const std::string &ifaceName, const std::string &ipAddress)
 {
-    NETMGR_LOG_D("Set Ip Address: ifaceName[%{public}s], ipAddr[%{public}s]",
-        ifaceName.c_str(), ToAnonymousIp(ipAddress).c_str());
+    NETMGR_LOG_D("Set Ip Address: ifaceName[%{public}s], ipAddr[%{public}s]", ifaceName.c_str(),
+                 ToAnonymousIp(ipAddress).c_str());
     auto proxy = GetProxy();
     if (proxy == nullptr) {
         NETMGR_LOG_E("proxy is nullptr");
@@ -1344,7 +1344,7 @@ int32_t NetsysNativeClient::DeleteStatsInfo(uint32_t uid)
 }
 
 int32_t NetsysNativeClient::SetIptablesCommandForRes(const std::string &cmd, std::string &respond,
-    NetsysNative::IptablesType ipType)
+                                                     NetsysNative::IptablesType ipType)
 {
     auto proxy = GetProxy();
     if (proxy == nullptr) {
@@ -1496,7 +1496,7 @@ int32_t NetsysNativeClient::GetCookieStats(uint64_t &stats, uint32_t type, uint6
     return proxy->GetCookieStats(stats, type, cookie);
 }
 
-int32_t NetsysNativeClient::GetNetworkSharingType(std::set<uint32_t>& sharingTypeIsOn)
+int32_t NetsysNativeClient::GetNetworkSharingType(std::set<uint32_t> &sharingTypeIsOn)
 {
     auto proxy = GetProxy();
     if (proxy == nullptr) {

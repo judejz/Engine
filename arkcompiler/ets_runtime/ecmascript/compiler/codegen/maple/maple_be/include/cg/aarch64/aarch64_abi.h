@@ -17,8 +17,8 @@
 #define MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_ABI_H
 
 #include "aarch64_isa.h"
-#include "types_def.h"
 #include "becommon.h"
+#include "types_def.h"
 
 namespace maplebe {
 using namespace maple;
@@ -28,9 +28,9 @@ constexpr int32 kNumIntParmRegs = 8;
 constexpr int32 kNumFloatParmRegs = 8;
 constexpr int32 kYieldPointReservedReg = 19;
 constexpr uint32 kNormalUseOperandNum = 3;
-constexpr uint32 kMaxInstrForTbnz = 8000;      // approximately less than (2^13);
-constexpr uint32 kMaxInstrForCondBr = 260000;  // approximately less than (2^18);
-constexpr uint32 kMaxInstrForLdr = 260000;     // approximately less than (2^18);
+constexpr uint32 kMaxInstrForTbnz = 8000;     // approximately less than (2^13);
+constexpr uint32 kMaxInstrForCondBr = 260000; // approximately less than (2^18);
+constexpr uint32 kMaxInstrForLdr = 260000;    // approximately less than (2^18);
 
 extern std::vector<AArch64reg> intReturnRegs;
 extern std::vector<AArch64reg> floatReturnRegs;

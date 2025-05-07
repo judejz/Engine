@@ -25,25 +25,25 @@ namespace panda::es2panda::util {
 
 class BitSet {
 public:
-    explicit BitSet(size_t size);
-    NO_COPY_SEMANTIC(BitSet);
-    DEFAULT_MOVE_SEMANTIC(BitSet);
-    ~BitSet();
+  explicit BitSet(size_t size);
+  NO_COPY_SEMANTIC(BitSet);
+  DEFAULT_MOVE_SEMANTIC(BitSet);
+  ~BitSet();
 
-    void Clear(bool value) noexcept;
-    void Set(size_t pos) noexcept;
-    void Set(size_t pos, bool value) noexcept;
-    bool Test(size_t pos) const noexcept;
+  void Clear(bool value) noexcept;
+  void Set(size_t pos) noexcept;
+  void Set(size_t pos, bool value) noexcept;
+  bool Test(size_t pos) const noexcept;
 
 private:
-    static const size_t shiftOffset = 3;
-    static const size_t shiftMask = (1U << shiftOffset) - 1;
-    size_t DataSize() const noexcept;
+  static const size_t shiftOffset = 3;
+  static const size_t shiftMask = (1U << shiftOffset) - 1;
+  size_t DataSize() const noexcept;
 
-    uint8_t *data_;
-    size_t size_;
+  uint8_t *data_;
+  size_t size_;
 };
 
-}  // namespace panda::es2panda::util
+} // namespace panda::es2panda::util
 
 #endif

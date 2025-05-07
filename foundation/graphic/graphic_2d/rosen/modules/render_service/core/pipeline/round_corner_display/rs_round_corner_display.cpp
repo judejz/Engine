@@ -14,11 +14,14 @@
  */
 
 #include "rs_round_corner_display.h"
+
 #include <mutex>
-#include "platform/common/rs_system_properties.h"
+
+#include "rs_trace.h"
+
 #include "common/rs_optional_trace.h"
 #include "common/rs_singleton.h"
-#include "rs_trace.h"
+#include "platform/common/rs_system_properties.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -56,8 +59,9 @@ bool RoundCornerDisplay::SeletedLcdModel(const char* lcdModelName)
     supportBottomSurface_ = lcdModel_->surfaceConfig.bottomSurface.support;
     supportHardware_ = lcdModel_->hardwareConfig.hardwareComposer.support;
     RS_LOGI("[%{public}s] Selected model: %{public}s, supported: top->%{public}d, bottom->%{public}d,"
-        "hardware->%{public}d \n", __func__, lcdModelName, static_cast<int>(supportTopSurface_),
-        static_cast<int>(supportBottomSurface_), static_cast<int>(supportHardware_));
+            "hardware->%{public}d \n",
+        __func__, lcdModelName, static_cast<int>(supportTopSurface_), static_cast<int>(supportBottomSurface_),
+        static_cast<int>(supportHardware_));
     return true;
 }
 
@@ -86,7 +90,7 @@ bool RoundCornerDisplay::LoadImg(const char* path, std::shared_ptr<Drawing::Imag
     return true;
 }
 
-bool RoundCornerDisplay::DecodeBitmap(std::shared_ptr<Drawing::Image> image, Drawing::Bitmap &bitmap)
+bool RoundCornerDisplay::DecodeBitmap(std::shared_ptr<Drawing::Image> image, Drawing::Bitmap& bitmap)
 {
     if (image == nullptr) {
         RS_LOGE("[%{public}s] No image found \n", __func__);
@@ -178,8 +182,8 @@ bool RoundCornerDisplay::LoadImgsbyResolution(uint32_t width, uint32_t height)
     }
     rog_ = lcdModel_->GetRog(width, height);
     if (rog_ == nullptr) {
-        RS_LOGE("[%{public}s] Can't find resolution (%{public}u x %{public}u) in config file \n",
-            __func__, width, height);
+        RS_LOGE(
+            "[%{public}s] Can't find resolution (%{public}u x %{public}u) in config file \n", __func__, width, height);
         return false;
     }
     RS_LOGD("[%{public}s] Get rog resolution (%{public}u x %{public}u) in config file \n", __func__, width, height);
@@ -206,8 +210,8 @@ void RoundCornerDisplay::UpdateDisplayParameter(uint32_t width, uint32_t height)
         return;
     }
     RS_LOGD("[%{public}s] displayWidth_ updated from %{public}u -> %{public}u,"
-        "displayHeight_ updated from %{public}u -> %{public}u \n", __func__,
-        displayWidth_, width, displayHeight_, height);
+            "displayHeight_ updated from %{public}u -> %{public}u \n",
+        __func__, displayWidth_, width, displayHeight_, height);
     if (LoadImgsbyResolution(width, height)) {
         updateFlag_["display"] = true;
         displayWidth_ = width;
@@ -241,8 +245,8 @@ void RoundCornerDisplay::UpdateOrientationStatus(ScreenRotation orientation)
     }
     lastOrientation_ = curOrientation_;
     curOrientation_ = orientation;
-    RS_LOGD("[%{public}s] curOrientation_ = %{public}d, lastOrientation_ = %{public}d \n",
-        __func__, curOrientation_, lastOrientation_);
+    RS_LOGD("[%{public}s] curOrientation_ = %{public}d, lastOrientation_ = %{public}d \n", __func__, curOrientation_,
+        lastOrientation_);
     updateFlag_["orientation"] = true;
 }
 
@@ -263,7 +267,7 @@ void RoundCornerDisplay::UpdateParameter(std::map<std::string, bool>& updateFlag
             SetHardwareLayerSize();
         }
         hardInfo_.resourceChanged = resourceChanged; // output
-        resourceChanged = false; // reset
+        resourceChanged = false;                     // reset
     } else {
         RS_LOGD("[%{public}s] Status is not changed \n", __func__);
     }

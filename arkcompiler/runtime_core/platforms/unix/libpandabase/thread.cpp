@@ -59,7 +59,7 @@ int GetPid()
 int SetPriority(int thread_id, int prio)
 {
     // The priority can be set within range [-20, 19]
-    ASSERT(prio <= 19);  // 19: the lowest priority
+    ASSERT(prio <= 19);   // 19: the lowest priority
     ASSERT(prio >= -20);  // -20: the highest priority
     // The return value is 0 if the function succeeds, and -1 if it fails.
     return setpriority(PRIO_PROCESS, thread_id, prio);

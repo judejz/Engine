@@ -16,11 +16,12 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_ELEMENT_REGISTER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_ELEMENT_REGISTER_H
 
+#include <functional>
+#include <list>
 #include <mutex>
 #include <unordered_map>
 #include <unordered_set>
-#include <list>
-#include <functional>
+
 #include "base/memory/referenced.h"
 #include "frameworks/base/memory/ace_type.h"
 #include "frameworks/core/components_ng/animation/geometry_transition.h"
@@ -108,17 +109,19 @@ public:
         const std::string& id, bool followWithoutTransition = false, bool doRegisterSharedTransition = true);
     void DumpGeometryTransition();
 
-    void ReSyncGeometryTransition(const WeakPtr<NG::FrameNode>& trigger = nullptr,
-                                  const AnimationOption& option = AnimationOption());
+    void ReSyncGeometryTransition(
+        const WeakPtr<NG::FrameNode>& trigger = nullptr, const AnimationOption& option = AnimationOption());
 
     void AddPendingRemoveNode(const RefPtr<NG::UINode>& node);
     void ClearPendingRemoveNodes();
 
-    void RegisterJSCleanUpIdleTaskFunc(const std::function<void(void)>& jsCallback) {
+    void RegisterJSCleanUpIdleTaskFunc(const std::function<void(void)>& jsCallback)
+    {
         jsCleanUpIdleTaskCallback_ = std::move(jsCallback);
     }
 
-    void CallJSCleanUpIdleTaskFunc() {
+    void CallJSCleanUpIdleTaskFunc()
+    {
         if (jsCleanUpIdleTaskCallback_) {
             jsCleanUpIdleTaskCallback_();
         }

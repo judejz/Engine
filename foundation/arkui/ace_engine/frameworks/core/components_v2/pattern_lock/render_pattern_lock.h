@@ -112,6 +112,7 @@ protected:
         {
             return code_;
         }
+
     private:
         int16_t column_;
         int16_t row_;

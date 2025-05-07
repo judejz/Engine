@@ -14,18 +14,15 @@
  */
 #include "delegate_kv_mgr_callback.h"
 
-void DelegateKvMgrCallback::Callback(DistributedDB::DBStatus status, DistributedDB::KvStoreDelegate *kvStoreDelegate)
-{
-    this->status_ = status;
-    this->kvStoreDelegate_ = kvStoreDelegate;
+void DelegateKvMgrCallback::Callback(
+    DistributedDB::DBStatus status,
+    DistributedDB::KvStoreDelegate *kvStoreDelegate) {
+  this->status_ = status;
+  this->kvStoreDelegate_ = kvStoreDelegate;
 }
 
-DistributedDB::DBStatus DelegateKvMgrCallback::GetStatus()
-{
-    return status_;
-}
+DistributedDB::DBStatus DelegateKvMgrCallback::GetStatus() { return status_; }
 
-const DistributedDB::KvStoreDelegate *DelegateKvMgrCallback::GetKvStore()
-{
-    return kvStoreDelegate_;
+const DistributedDB::KvStoreDelegate *DelegateKvMgrCallback::GetKvStore() {
+  return kvStoreDelegate_;
 }

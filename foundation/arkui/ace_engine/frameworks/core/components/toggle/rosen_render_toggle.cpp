@@ -100,9 +100,8 @@ void RosenRenderToggle::DrawToggle(RSCanvas* canvas, const Offset& offset) const
 
     double radius = toggleSize_.Height() / 2;
     RSRoundRect rRect(
-        RSRect(0, 0, static_cast<RSScalar>(toggleSize_.Width()),
-            static_cast<RSScalar>(toggleSize_.Height())),
-        radius, radius);
+        RSRect(0, 0, static_cast<RSScalar>(toggleSize_.Width()), static_cast<RSScalar>(toggleSize_.Height())), radius,
+        radius);
     rRect.Offset(offset.GetX(), offset.GetY());
     canvas->AttachBrush(brush);
     canvas->DrawRoundRect(rRect);

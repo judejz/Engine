@@ -15,9 +15,9 @@
 
 #ifndef MAPLEBE_INCLUDE_BE_COMMON_UTILS_H
 #define MAPLEBE_INCLUDE_BE_COMMON_UTILS_H
-#include <cstdint>
-#include "types_def.h"
 #include "mpl_logging.h"
+#include "types_def.h"
+#include <cstdint>
 
 namespace maplebe {
 using namespace maple;
@@ -174,8 +174,8 @@ constexpr int32 kOpndNum2 = 2;
 constexpr uint8 kAlignOfU8 = 3;
 
 /*
- * if the number of local refvar is less than 12, use stp or str to init local refvar
- * else call function MCC_InitializeLocalStackRef to init.
+ * if the number of local refvar is less than 12, use stp or str to init local
+ * refvar else call function MCC_InitializeLocalStackRef to init.
  */
 constexpr int32 kRefNum12 = 12;
 
@@ -186,8 +186,9 @@ constexpr uint32 kMaxModFuncArgSize = 8;
 constexpr int32 kEARetTempNameSize = 10;
 
 /*
- * Aarch64 data processing instructions have 12 bits of space for values in their instuction word
- * This is arranged as a four-bit rotate value and an eight-bit immediate value:
+ * Aarch64 data processing instructions have 12 bits of space for values in
+ * their instuction word This is arranged as a four-bit rotate value and an
+ * eight-bit immediate value:
  */
 constexpr uint32 kMaxImmVal5Bits = 5;
 constexpr uint32 kMaxImmVal6Bits = 6;
@@ -202,8 +203,10 @@ constexpr int32 kMaxPimm32 = 16380;
 constexpr int32 kMaxPimm64 = 32760;
 constexpr int32 kMaxPimm128 = 65520;
 
-constexpr int32 kMaxPimm[k5BitSize] = {kMaxPimm8, kMaxPimm16, kMaxPimm32, kMaxPimm64, kMaxPimm128};
-constexpr int32 kMaxPairPimm[k3BitSize] = {k256BitSize, k512BitSize, k512BitSize};
+constexpr int32 kMaxPimm[k5BitSize] = {kMaxPimm8, kMaxPimm16, kMaxPimm32,
+                                       kMaxPimm64, kMaxPimm128};
+constexpr int32 kMaxPairPimm[k3BitSize] = {k256BitSize, k512BitSize,
+                                           k512BitSize};
 
 constexpr int32 kMaxSimm32 = 255;
 constexpr int32 kMaxSimm32Pair = 252;
@@ -230,130 +233,117 @@ constexpr double kMicroSecPerMilliSec = 1000.0;
 constexpr double kPercent = 100.0;
 
 enum ConditionCode : uint8 {
-    CC_EQ, /* equal */
-    CC_NE, /* not equal */
-    CC_CS, /* carry set (== HS) */
-    CC_HS, /* unsigned higher or same (== CS) */
-    CC_CC, /* carry clear (== LO) */
-    CC_LO, /* Unsigned lower (== CC) */
-    CC_MI, /* Minus or negative result */
-    CC_PL, /* positive or zero result */
-    CC_VS, /* overflow */
-    CC_VC, /* no overflow */
-    CC_HI, /* unsigned higher */
-    CC_LS, /* unsigned lower or same */
-    CC_GE, /* signed greater than or equal */
-    CC_LT, /* signed less than */
-    CC_GT, /* signed greater than */
-    CC_LE, /* signed less than or equal */
-    CC_AL, /* always, this is the default. usually omitted. */
-    kCcLast
+  CC_EQ, /* equal */
+  CC_NE, /* not equal */
+  CC_CS, /* carry set (== HS) */
+  CC_HS, /* unsigned higher or same (== CS) */
+  CC_CC, /* carry clear (== LO) */
+  CC_LO, /* Unsigned lower (== CC) */
+  CC_MI, /* Minus or negative result */
+  CC_PL, /* positive or zero result */
+  CC_VS, /* overflow */
+  CC_VC, /* no overflow */
+  CC_HI, /* unsigned higher */
+  CC_LS, /* unsigned lower or same */
+  CC_GE, /* signed greater than or equal */
+  CC_LT, /* signed less than */
+  CC_GT, /* signed greater than */
+  CC_LE, /* signed less than or equal */
+  CC_AL, /* always, this is the default. usually omitted. */
+  kCcLast
 };
 
-inline ConditionCode GetReverseCC(ConditionCode cc)
-{
-    switch (cc) {
-        case CC_NE:
-            return CC_EQ;
-        case CC_EQ:
-            return CC_NE;
-        case CC_HS:
-            return CC_LO;
-        case CC_LO:
-            return CC_HS;
-        case CC_MI:
-            return CC_PL;
-        case CC_PL:
-            return CC_MI;
-        case CC_VS:
-            return CC_VC;
-        case CC_VC:
-            return CC_VS;
-        case CC_HI:
-            return CC_LS;
-        case CC_LS:
-            return CC_HI;
-        case CC_LT:
-            return CC_GE;
-        case CC_GE:
-            return CC_LT;
-        case CC_GT:
-            return CC_LE;
-        case CC_LE:
-            return CC_GT;
-        default:
-            CHECK_FATAL(0, "unknown condition code");
-    }
-    return kCcLast;
+inline ConditionCode GetReverseCC(ConditionCode cc) {
+  switch (cc) {
+  case CC_NE:
+    return CC_EQ;
+  case CC_EQ:
+    return CC_NE;
+  case CC_HS:
+    return CC_LO;
+  case CC_LO:
+    return CC_HS;
+  case CC_MI:
+    return CC_PL;
+  case CC_PL:
+    return CC_MI;
+  case CC_VS:
+    return CC_VC;
+  case CC_VC:
+    return CC_VS;
+  case CC_HI:
+    return CC_LS;
+  case CC_LS:
+    return CC_HI;
+  case CC_LT:
+    return CC_GE;
+  case CC_GE:
+    return CC_LT;
+  case CC_GT:
+    return CC_LE;
+  case CC_LE:
+    return CC_GT;
+  default:
+    CHECK_FATAL(0, "unknown condition code");
+  }
+  return kCcLast;
 }
-inline ConditionCode GetReverseBasicCC(ConditionCode cc)
-{
-    switch (cc) {
-        case CC_NE:
-            return CC_EQ;
-        case CC_EQ:
-            return CC_NE;
-        case CC_LT:
-            return CC_GE;
-        case CC_GE:
-            return CC_LT;
-        case CC_GT:
-            return CC_LE;
-        case CC_LE:
-            return CC_GT;
-        default:
-            CHECK_FATAL(false, "Not support yet.");
-    }
-    return kCcLast;
+inline ConditionCode GetReverseBasicCC(ConditionCode cc) {
+  switch (cc) {
+  case CC_NE:
+    return CC_EQ;
+  case CC_EQ:
+    return CC_NE;
+  case CC_LT:
+    return CC_GE;
+  case CC_GE:
+    return CC_LT;
+  case CC_GT:
+    return CC_LE;
+  case CC_LE:
+    return CC_GT;
+  default:
+    CHECK_FATAL(false, "Not support yet.");
+  }
+  return kCcLast;
 }
 
-inline bool IsPowerOf2Const(uint64 i)
-{
-    return (i & (i - 1)) == 0;
+inline bool IsPowerOf2Const(uint64 i) { return (i & (i - 1)) == 0; }
+
+inline uint64 RoundUpConst(uint64 offset, uint64 align) {
+  CHECK_FATAL(offset <= UINT64_MAX - align, "must not be zero");
+  DEBUG_ASSERT(offset + align >= 1, "result must be uint");
+  return (-align) & (offset + align - 1);
 }
 
-inline uint64 RoundUpConst(uint64 offset, uint64 align)
-{
-    CHECK_FATAL(offset <= UINT64_MAX - align, "must not be zero");
-    DEBUG_ASSERT(offset + align >= 1, "result must be uint");
-    return (-align) & (offset + align - 1);
-}
-
-inline bool IsPowerOf2(uint64 i)
-{
-    return IsPowerOf2Const(i);
-}
+inline bool IsPowerOf2(uint64 i) { return IsPowerOf2Const(i); }
 
 /* align must be a power of 2 */
-inline uint64 RoundUp(uint64 offset, uint64 align)
-{
-    if (align == 0) {
-        return offset;
-    }
-    DEBUG_ASSERT(IsPowerOf2(align), "align must be power of 2!");
-    return RoundUpConst(offset, align);
+inline uint64 RoundUp(uint64 offset, uint64 align) {
+  if (align == 0) {
+    return offset;
+  }
+  DEBUG_ASSERT(IsPowerOf2(align), "align must be power of 2!");
+  return RoundUpConst(offset, align);
 }
 
-inline int64 RoundDownConst(int64 offset, int64 align)
-{
-    return (-align) & offset;
+inline int64 RoundDownConst(int64 offset, int64 align) {
+  return (-align) & offset;
 }
 
 // align must be a power of 2
-inline int64 RoundDown(int64 offset, int64 align)
-{
-    if (align == 0) {
-        return offset;
-    }
-    DEBUG_ASSERT(IsPowerOf2(align), "align must be power of 2!");
-    return RoundDownConst(offset, align);
+inline int64 RoundDown(int64 offset, int64 align) {
+  if (align == 0) {
+    return offset;
+  }
+  DEBUG_ASSERT(IsPowerOf2(align), "align must be power of 2!");
+  return RoundDownConst(offset, align);
 }
 
-inline bool IsAlignedTo(uint64 offset, uint64 align)
-{
-    DEBUG_ASSERT(IsPowerOf2(align), "align must be power of 2!");
-    CHECK_FATAL(align > 0, "must not be zero");
-    return (offset & (align - 1)) == 0;
+inline bool IsAlignedTo(uint64 offset, uint64 align) {
+  DEBUG_ASSERT(IsPowerOf2(align), "align must be power of 2!");
+  CHECK_FATAL(align > 0, "must not be zero");
+  return (offset & (align - 1)) == 0;
 }
 } /* namespace maplebe */
 

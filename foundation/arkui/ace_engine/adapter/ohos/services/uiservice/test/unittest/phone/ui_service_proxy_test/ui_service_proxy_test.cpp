@@ -31,14 +31,10 @@ public:
     std::shared_ptr<UIServiceProxy> proxy_ = nullptr;
 };
 
-void UIServiceProxyTest::SetUpTestCase(void)
-{}
-void UIServiceProxyTest::TearDownTestCase(void)
-{}
-void UIServiceProxyTest::SetUp()
-{}
-void UIServiceProxyTest::TearDown()
-{}
+void UIServiceProxyTest::SetUpTestCase(void) {}
+void UIServiceProxyTest::TearDownTestCase(void) {}
+void UIServiceProxyTest::SetUp() {}
+void UIServiceProxyTest::TearDown() {}
 
 /*
  * Feature: UIServiceProxy.
@@ -83,7 +79,7 @@ HWTEST_F(UIServiceProxyTest, UIServiceProxy_OnRequestCallBack_001, TestSize.Leve
 
     AAFwk::Want want;
     const std::string name = "name";
-    const std::string data  = "data";
+    const std::string data = "data";
     EXPECT_CALL(*mockUIServiceStub, OnRequestCallBack(_, _, _)).Times(1);
 
     if (proxy != nullptr) {
@@ -108,13 +104,13 @@ HWTEST_F(UIServiceProxyTest, UIServiceProxy_OnReturnRequest_001, TestSize.Level1
 
     AAFwk::Want want;
     const std::string source = "source";
-    const std::string data  = "data";
-    const std::string extraData  = "extraData";
+    const std::string data = "data";
+    const std::string extraData = "extraData";
     EXPECT_CALL(*mockUIServiceStub, OnReturnRequest(_, _, _, _)).Times(1);
 
     if (proxy != nullptr) {
         proxy->OnReturnRequest(want, source, data, extraData);
     }
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

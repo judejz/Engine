@@ -18,15 +18,14 @@
 #include "ecmascript/tagged_array-inl.h"
 
 namespace panda::ecmascript::base {
-JSHandle<TaggedArray> BuiltinsBase::GetArgsArray(EcmaRuntimeCallInfo *msg)
-{
-    JSThread *thread = msg->GetThread();
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    uint32_t length = msg->GetArgsNumber();
-    JSHandle<TaggedArray> array = factory->NewTaggedArray(length);
-    for (uint32_t i = 0; i < length; ++i) {
-        array->Set(thread, i, GetCallArg(msg, i).GetTaggedValue());
-    }
-    return array;
+JSHandle<TaggedArray> BuiltinsBase::GetArgsArray(EcmaRuntimeCallInfo *msg) {
+  JSThread *thread = msg->GetThread();
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  uint32_t length = msg->GetArgsNumber();
+  JSHandle<TaggedArray> array = factory->NewTaggedArray(length);
+  for (uint32_t i = 0; i < length; ++i) {
+    array->Set(thread, i, GetCallArg(msg, i).GetTaggedValue());
+  }
+  return array;
 }
-}  // namespace panda::ecmascript::base
+} // namespace panda::ecmascript::base

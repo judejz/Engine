@@ -21,10 +21,9 @@
 #include "ipc_skeleton.h"
 #include "string_ex.h"
 #include "system_ability_definition.h"
+#include "ui_service_hilog.h"
 #include "ui_service_mgr_errors.h"
 #include "xcollie/watchdog.h"
-
-#include "ui_service_hilog.h"
 namespace OHOS {
 namespace Ace {
 namespace {

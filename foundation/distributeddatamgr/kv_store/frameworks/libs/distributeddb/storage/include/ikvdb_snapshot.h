@@ -22,13 +22,14 @@
 namespace DistributedDB {
 class IKvDBSnapshot {
 public:
-    virtual ~IKvDBSnapshot() {}
+  virtual ~IKvDBSnapshot() {}
 
-    // Get the value according the key in the snapshot
-    virtual int Get(const Key &key, Value &value) const = 0;
+  // Get the value according the key in the snapshot
+  virtual int Get(const Key &key, Value &value) const = 0;
 
-    // Get the data according the prefix key in the snapshot
-    virtual int GetEntries(const Key &keyPrefix, std::vector<Entry> &entries) const = 0;
+  // Get the data according the prefix key in the snapshot
+  virtual int GetEntries(const Key &keyPrefix,
+                         std::vector<Entry> &entries) const = 0;
 };
 } // namespace DistributedDB
 

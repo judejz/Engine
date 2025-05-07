@@ -26,8 +26,9 @@ void FormManagerDelegate::Stop() {}
 void FormManagerDelegate::UnregisterEvent() {}
 
 #if OHOS_STANDARD_SYSTEM
-void FormManagerDelegate::AddForm(const WeakPtr<PipelineBase>& context, const RequestFormInfo& info,
-    const AppExecFwk::FormInfo& formInfo) {}
+void FormManagerDelegate::AddForm(
+    const WeakPtr<PipelineBase>& context, const RequestFormInfo& info, const AppExecFwk::FormInfo& formInfo)
+{}
 #else
 void FormManagerDelegate::AddForm(const WeakPtr<PipelineBase>& context, const RequestFormInfo& info) {}
 #endif
@@ -69,8 +70,9 @@ void FormManagerDelegate::AddActionEventHandle(const ActionEventHandle& callback
 
 void FormManagerDelegate::SetAllowUpdate(bool allowUpdate) {}
 
-void FormManagerDelegate::DispatchPointerEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-    SerializedGesture& serializedGesture) {}
+void FormManagerDelegate::DispatchPointerEvent(
+    const std::shared_ptr<MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture)
+{}
 
 void FormManagerDelegate::NotifySurfaceChange(float width, float height, float borderWidth) {}
 
@@ -94,17 +96,19 @@ void FormManagerDelegate::ReleaseRenderer() {}
 
 void FormManagerDelegate::OnFormLinkInfoUpdate(const std::vector<std::string>& formLinkInfos) {}
 
-void FormManagerDelegate::OnGetRectRelativeToWindow(int32_t &top, int32_t &left) {}
+void FormManagerDelegate::OnGetRectRelativeToWindow(int32_t& top, int32_t& left) {}
 
 void FormManagerDelegate::SetObscured(bool isObscured) {}
 
-void FormManagerDelegate::OnAccessibilityChildTreeRegister(
-    uint32_t windowId, int32_t treeId, int64_t accessibilityId) {}
+void FormManagerDelegate::OnAccessibilityChildTreeRegister(uint32_t windowId, int32_t treeId, int64_t accessibilityId)
+{}
 void FormManagerDelegate::OnAccessibilityChildTreeDeregister() {}
 void FormManagerDelegate::OnAccessibilityDumpChildInfo(
-    const std::vector<std::string>& params, std::vector<std::string>& info) {}
-void FormManagerDelegate::OnAccessibilityTransferHoverEvent(float pointX, float pointY, int32_t sourceType,
-    int32_t eventType, int64_t timeMs) {}
+    const std::vector<std::string>& params, std::vector<std::string>& info)
+{}
+void FormManagerDelegate::OnAccessibilityTransferHoverEvent(
+    float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs)
+{}
 
 void FormManagerDelegate::HandleCachedClickEvents() {}
 

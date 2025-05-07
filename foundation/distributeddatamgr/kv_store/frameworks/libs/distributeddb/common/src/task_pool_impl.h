@@ -28,59 +28,59 @@
 namespace DistributedDB {
 class TaskPoolImpl : public TaskPool {
 public:
-    // maxThreads > 0.
-    TaskPoolImpl(int maxThreads, int minThreads);
+  // maxThreads > 0.
+  TaskPoolImpl(int maxThreads, int minThreads);
 
-    // Start the task pool.
-    int Start() override;
+  // Start the task pool.
+  int Start() override;
 
-    // Stop the task pool.
-    void Stop() override;
+  // Stop the task pool.
+  void Stop() override;
 
-    // Schedule a task, the task can be ran in any thread.
-    int Schedule(const Task &task) override;
+  // Schedule a task, the task can be ran in any thread.
+  int Schedule(const Task &task) override;
 
-    // Schedule tasks one by one.
-    int Schedule(const std::string &queueTag, const Task &task) override;
+  // Schedule tasks one by one.
+  int Schedule(const std::string &queueTag, const Task &task) override;
 
-    // Shrink memory associated with the given tag if possible.
-    void ShrinkMemory(const std::string &tag) override;
+  // Shrink memory associated with the given tag if possible.
+  void ShrinkMemory(const std::string &tag) override;
 
 protected:
-    ~TaskPoolImpl();
+  ~TaskPoolImpl();
 
 private:
-    int SpawnThreads(bool isStart);
-    bool IdleExit(std::unique_lock<std::mutex> &lock);
-    void SetThreadFree();
-    Task ReapTask(TaskQueue *&queue);
-    void GetTask(Task &task, TaskQueue *&queue);
-    bool IsGenericWorker() const;
-    void BecomeGenericWorker();
-    void ExitWorker();
-    void TaskWorker();
-    void FinishExecuteTask(TaskQueue *taskQueue);
-    void TryToSpawnThreads();
-    bool IsExecutingTasksEmpty() const;
+  int SpawnThreads(bool isStart);
+  bool IdleExit(std::unique_lock<std::mutex> &lock);
+  void SetThreadFree();
+  Task ReapTask(TaskQueue *&queue);
+  void GetTask(Task &task, TaskQueue *&queue);
+  bool IsGenericWorker() const;
+  void BecomeGenericWorker();
+  void ExitWorker();
+  void TaskWorker();
+  void FinishExecuteTask(TaskQueue *taskQueue);
+  void TryToSpawnThreads();
+  bool IsExecutingTasksEmpty() const;
 
-    // Member Variables.
-    static constexpr int IDLE_WAIT_PERIOD = 1;  // wait 1 second before exiting.
-    std::mutex tasksMutex_;
-    std::condition_variable hasTasks_;
-    std::map<std::string, TaskQueue> queuedTasks_;
-    TaskQueue genericTasks_;
-    std::thread::id genericThread_;  // execute generic task only.
-    int genericTaskCount_;
-    int queuedTaskCount_;
-    bool isStarted_;
-    bool isStopping_;   // Stop() invoked.
-    std::condition_variable allThreadsExited_;
+  // Member Variables.
+  static constexpr int IDLE_WAIT_PERIOD = 1; // wait 1 second before exiting.
+  std::mutex tasksMutex_;
+  std::condition_variable hasTasks_;
+  std::map<std::string, TaskQueue> queuedTasks_;
+  TaskQueue genericTasks_;
+  std::thread::id genericThread_; // execute generic task only.
+  int genericTaskCount_;
+  int queuedTaskCount_;
+  bool isStarted_;
+  bool isStopping_; // Stop() invoked.
+  std::condition_variable allThreadsExited_;
 
-    // Thread counter.
-    int maxThreads_;
-    int minThreads_;
-    int curThreads_;
-    int idleThreads_;
+  // Thread counter.
+  int maxThreads_;
+  int minThreads_;
+  int curThreads_;
+  int idleThreads_;
 };
 } // namespace DistributedDB
 

@@ -18,14 +18,14 @@
 
 #include <ctime>
 
-#include "parcel.h"
+#include "net_manager_constants.h"
 #include "net_mgr_log_wrapper.h"
 #include "netmanager_base_common_utils.h"
-#include "net_manager_constants.h"
+#include "parcel.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
-int32_t NetworkAccessPolicy::Marshalling(Parcel &parcel, AccessPolicySave& policies, bool flag)
+int32_t NetworkAccessPolicy::Marshalling(Parcel &parcel, AccessPolicySave &policies, bool flag)
 {
     if (flag) {
         if (!parcel.WriteBool(policies.policy.wifiAllow)) {
@@ -56,7 +56,7 @@ int32_t NetworkAccessPolicy::Marshalling(Parcel &parcel, AccessPolicySave& polic
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetworkAccessPolicy::Unmarshalling(Parcel &parcel, AccessPolicySave& policies, bool flag)
+int32_t NetworkAccessPolicy::Unmarshalling(Parcel &parcel, AccessPolicySave &policies, bool flag)
 {
     if (flag) {
         NetworkAccessPolicy accessPolicyTmp;

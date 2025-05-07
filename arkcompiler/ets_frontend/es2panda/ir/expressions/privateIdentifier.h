@@ -21,60 +21,44 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class PrivateIdentifier : public Expression {
 public:
-    explicit PrivateIdentifier(util::StringView name)
-        : Expression(AstNodeType::PRIVATE_IDENTIFIER), name_(name)
-    {
-    }
+  explicit PrivateIdentifier(util::StringView name)
+      : Expression(AstNodeType::PRIVATE_IDENTIFIER), name_(name) {}
 
-    explicit PrivateIdentifier(util::StringView name, Expression *typeAnnotation)
-        : Expression(AstNodeType::PRIVATE_IDENTIFIER),
-          name_(name),
-          typeAnnotation_(typeAnnotation)
-    {
-    }
+  explicit PrivateIdentifier(util::StringView name, Expression *typeAnnotation)
+      : Expression(AstNodeType::PRIVATE_IDENTIFIER), name_(name),
+        typeAnnotation_(typeAnnotation) {}
 
-    const Expression *TypeAnnotation() const
-    {
-        return typeAnnotation_;
-    }
+  const Expression *TypeAnnotation() const { return typeAnnotation_; }
 
-    Expression *TypeAnnotation()
-    {
-        return typeAnnotation_;
-    }
+  Expression *TypeAnnotation() { return typeAnnotation_; }
 
-    const util::StringView &Name() const
-    {
-        return name_;
-    }
+  const util::StringView &Name() const { return name_; }
 
-    void SetName(util::StringView name)
-    {
-        name_ = name;
-    }
+  void SetName(util::StringView name) { name_ = name; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    util::StringView name_;
-    Expression *typeAnnotation_ {};
+  util::StringView name_;
+  Expression *typeAnnotation_{};
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

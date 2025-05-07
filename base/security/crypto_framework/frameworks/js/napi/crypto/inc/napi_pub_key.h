@@ -16,33 +16,33 @@
 #ifndef HCF_NAPI_PUB_KEY_H
 #define HCF_NAPI_PUB_KEY_H
 
-#include <cstdint>
 #include "log.h"
-#include "pub_key.h"
-#include "napi_key.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
+#include "napi_key.h"
+#include "pub_key.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace CryptoFramework {
 class NapiPubKey : public NapiKey {
 public:
-    explicit NapiPubKey(HcfPubKey *pubKey);
-    ~NapiPubKey() override;
+  explicit NapiPubKey(HcfPubKey *pubKey);
+  ~NapiPubKey() override;
 
-    HcfPubKey *GetPubKey();
-    napi_value ConvertToJsPubKey(napi_env env);
+  HcfPubKey *GetPubKey();
+  napi_value ConvertToJsPubKey(napi_env env);
 
-    static void DefinePubKeyJSClass(napi_env env);
-    static napi_value PubKeyConstructor(napi_env env, napi_callback_info info);
+  static void DefinePubKeyJSClass(napi_env env);
+  static napi_value PubKeyConstructor(napi_env env, napi_callback_info info);
 
-    static napi_value JsGetEncoded(napi_env env, napi_callback_info info);
-    static napi_value JsGetEncodedDer(napi_env env, napi_callback_info info);
-    static napi_value JsGetEncodedPem(napi_env env, napi_callback_info info);
-    static napi_value JsGetAsyKeySpec(napi_env env, napi_callback_info info);
+  static napi_value JsGetEncoded(napi_env env, napi_callback_info info);
+  static napi_value JsGetEncodedDer(napi_env env, napi_callback_info info);
+  static napi_value JsGetEncodedPem(napi_env env, napi_callback_info info);
+  static napi_value JsGetAsyKeySpec(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 };
-}  // namespace CryptoFramework
-}  // namespace OHOS
+} // namespace CryptoFramework
+} // namespace OHOS
 #endif

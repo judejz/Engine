@@ -57,13 +57,13 @@ bool DOMStack::GetAxisOffset(const std::pair<std::string, std::string>& style)
     static const LinearMapNode<void (*)(const std::string&, DOMStack&)> stackStyleOperators[] = {
         { DOM_ALIGN_ITEMS,
             [](const std::string& val, DOMStack& stack) {
-              if (val == DOM_ALIGN_ITEMS_END) {
-                  stack.crossAxisAlign_ = END;
-              } else if (val == DOM_ALIGN_ITEMS_CENTER) {
-                  stack.crossAxisAlign_ = CENTER;
-              } else {
-                  stack.crossAxisAlign_ = START;
-              }
+                if (val == DOM_ALIGN_ITEMS_END) {
+                    stack.crossAxisAlign_ = END;
+                } else if (val == DOM_ALIGN_ITEMS_CENTER) {
+                    stack.crossAxisAlign_ = CENTER;
+                } else {
+                    stack.crossAxisAlign_ = START;
+                }
             } },
         { DOM_FLEX_DIRECTION,
             [](const std::string& val, DOMStack& stack) {
@@ -79,13 +79,13 @@ bool DOMStack::GetAxisOffset(const std::pair<std::string, std::string>& style)
             } },
         { DOM_JUSTIFY_CONTENT,
             [](const std::string& val, DOMStack& stack) {
-              if (val == DOM_JUSTIFY_CONTENT_END) {
-                  stack.mainAxisAlign_ = END;
-              } else if (val == DOM_JUSTIFY_CONTENT_CENTER || val == DOM_JUSTIFY_CONTENT_AROUND) {
-                  stack.mainAxisAlign_ = CENTER;
-              } else {
-                  stack.mainAxisAlign_ = START;
-              }
+                if (val == DOM_JUSTIFY_CONTENT_END) {
+                    stack.mainAxisAlign_ = END;
+                } else if (val == DOM_JUSTIFY_CONTENT_CENTER || val == DOM_JUSTIFY_CONTENT_AROUND) {
+                    stack.mainAxisAlign_ = CENTER;
+                } else {
+                    stack.mainAxisAlign_ = START;
+                }
             } },
     };
     auto operatorIter = BinarySearchFindIndex(stackStyleOperators, ArraySize(stackStyleOperators), style.first.c_str());
@@ -146,7 +146,7 @@ void DOMStack::CompositeComponents()
         auto rootChild = rootComponent_->GetChild();
         scroll_ = AceType::MakeRefPtr<ScrollComponent>(rootChild);
         scroll_->InitScrollBar(GetTheme<ScrollBarTheme>(), overflowStyle.scrollBarColor, overflowStyle.scrollBarWidth,
-                               overflowStyle.edgeEffect);
+            overflowStyle.edgeEffect);
         declaration_->SetPositionController(scroll_->GetScrollPositionController());
         rootComponent_->SetChild(scroll_);
     }

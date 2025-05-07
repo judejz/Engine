@@ -45,4 +45,3 @@ void PickerAnimation::Stop()
 }
 
 } // namespace OHOS::Ace
-

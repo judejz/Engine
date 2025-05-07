@@ -16,6 +16,7 @@
 #define NWEB_WEBVIEW_HAS_IMAGE_CALLBACK_H
 
 #include <uv.h>
+
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 #include "nweb_value_callback.h"
@@ -24,7 +25,8 @@ namespace OHOS::NWeb {
 class WebviewHasImageCallback : public NWebBoolValueCallback {
 public:
     explicit WebviewHasImageCallback(napi_env env, napi_ref callbackRef, napi_deferred deferred)
-        : env_(env), callbackRef_(callbackRef), deferred_(deferred) {}
+        : env_(env), callbackRef_(callbackRef), deferred_(deferred)
+    {}
     ~WebviewHasImageCallback() = default;
     void OnReceiveValue(bool result) override;
 
@@ -45,5 +47,5 @@ private:
     static void UvAfterWorkCbPromise(napi_env env, napi_deferred deferred, bool result);
 };
 
-}
+} // namespace OHOS::NWeb
 #endif

@@ -22,24 +22,22 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::tooling;
 
 namespace OHOS {
-    void PtTypesRemoteObjectHasClassNameFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        auto vm = JSNApi::CreateJSVM(option);
-        if (size <= 0 || data == NULL) {
-            return;
-        }
-        RemoteObject obj;
-        obj.HasClassName();
-        JSNApi::DestroyJSVM(vm);
-    }
+void PtTypesRemoteObjectHasClassNameFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  if (size <= 0 || data == NULL) {
+    return;
+  }
+  RemoteObject obj;
+  obj.HasClassName();
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::PtTypesRemoteObjectHasClassNameFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::PtTypesRemoteObjectHasClassNameFuzzTest(data, size);
+  return 0;
 }

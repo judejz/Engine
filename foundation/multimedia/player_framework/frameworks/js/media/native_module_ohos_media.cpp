@@ -17,71 +17,68 @@
 #include "media_log.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "JSMediaModule"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER,
+                                               "JSMediaModule"};
 }
 
 /*
  * Function registering all props and functions of ohos.media module
  * which involves player and the recorder
  */
-static napi_value Export(napi_env env, napi_value exports)
-{
-    MEDIA_LOGD("Export() is called");
+static napi_value Export(napi_env env, napi_value exports) {
+  MEDIA_LOGD("Export() is called");
 
-    OHOS::Media::MediaEnumNapi::Init(env, exports);
+  OHOS::Media::MediaEnumNapi::Init(env, exports);
 
 #ifdef SUPPORT_PLAYER
-    OHOS::Media::AudioPlayerNapi::Init(env, exports);
-    OHOS::Media::VideoPlayerNapi::Init(env, exports);
+  OHOS::Media::AudioPlayerNapi::Init(env, exports);
+  OHOS::Media::VideoPlayerNapi::Init(env, exports);
 #endif
 #ifdef SUPPORT_METADATA
-    OHOS::Media::AVMetadataExtractorNapi::Init(env, exports);
-    OHOS::Media::AVImageGeneratorNapi::Init(env, exports);
+  OHOS::Media::AVMetadataExtractorNapi::Init(env, exports);
+  OHOS::Media::AVImageGeneratorNapi::Init(env, exports);
 #endif
 #ifdef SUPPORT_PLAYER_API9
-    OHOS::Media::AVPlayerNapi::Init(env, exports);
+  OHOS::Media::AVPlayerNapi::Init(env, exports);
 #endif
 #ifdef SUPPORT_RECORDER
-    OHOS::Media::AudioRecorderNapi::Init(env, exports);
-    OHOS::Media::VideoRecorderNapi::Init(env, exports);
+  OHOS::Media::AudioRecorderNapi::Init(env, exports);
+  OHOS::Media::VideoRecorderNapi::Init(env, exports);
 #endif
 #ifdef SUPPORT_RECORDER_API9
-    OHOS::Media::AVRecorderNapi::Init(env, exports);
+  OHOS::Media::AVRecorderNapi::Init(env, exports);
 #endif
 #ifdef SUPPORT_TRANSCODER
-    OHOS::Media::AVTransCoderNapi::Init(env, exports);
+  OHOS::Media::AVTransCoderNapi::Init(env, exports);
 #endif
 #ifdef SUPPORT_SOUND_POOL
-    OHOS::Media::SoundPoolNapi::Init(env, exports);
+  OHOS::Media::SoundPoolNapi::Init(env, exports);
 #endif
 #ifdef SUPPORT_SCREEN_CAPTURE
-    OHOS::Media::AVScreenCaptureNapi::Init(env, exports);
+  OHOS::Media::AVScreenCaptureNapi::Init(env, exports);
 #endif
 #ifdef SUPPORT_MEDIA_SOURCE
-    OHOS::Media::MediaSourceNapi::Init(env, exports);
+  OHOS::Media::MediaSourceNapi::Init(env, exports);
 #endif
 
-    return exports;
+  return exports;
 }
 
 /*
  * module define
  */
-static napi_module g_module = {
-    .nm_version = 1,
-    .nm_flags = 0,
-    .nm_filename = nullptr,
-    .nm_register_func = Export,
-    .nm_modname = "multimedia.media",
-    .nm_priv = (reinterpret_cast<void*>(0)),
-    .reserved = {0}
-};
+static napi_module g_module = {.nm_version = 1,
+                               .nm_flags = 0,
+                               .nm_filename = nullptr,
+                               .nm_register_func = Export,
+                               .nm_modname = "multimedia.media",
+                               .nm_priv = (reinterpret_cast<void *>(0)),
+                               .reserved = {0}};
 
 /*
  * module register
  */
-extern "C" __attribute__((constructor)) void RegisterModule(void)
-{
-    MEDIA_LOGD("RegisterModule() is called");
-    napi_module_register(&g_module);
+extern "C" __attribute__((constructor)) void RegisterModule(void) {
+  MEDIA_LOGD("RegisterModule() is called");
+  napi_module_register(&g_module);
 }

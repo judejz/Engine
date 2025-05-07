@@ -16,6 +16,7 @@
 #include "boot_compatible_display_strategy.h"
 
 #include "log.h"
+
 #include "transaction/rs_interfaces.h"
 
 using namespace OHOS;

@@ -21,56 +21,44 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class TemplateElement : public Expression {
 public:
-    explicit TemplateElement() : Expression(AstNodeType::TEMPLATE_ELEMENT) {}
+  explicit TemplateElement() : Expression(AstNodeType::TEMPLATE_ELEMENT) {}
 
-    explicit TemplateElement(util::StringView raw, util::StringView cooked)
-        : Expression(AstNodeType::TEMPLATE_ELEMENT), raw_(raw), cooked_(cooked)
-    {
-    }
+  explicit TemplateElement(util::StringView raw, util::StringView cooked)
+      : Expression(AstNodeType::TEMPLATE_ELEMENT), raw_(raw), cooked_(cooked) {}
 
-    const util::StringView &Raw() const
-    {
-        return raw_;
-    }
+  const util::StringView &Raw() const { return raw_; }
 
-    const util::StringView &Cooked() const
-    {
-        return cooked_;
-    }
+  const util::StringView &Cooked() const { return cooked_; }
 
-    bool EscapeError() const
-    {
-        return escapeError_;
-    }
+  bool EscapeError() const { return escapeError_; }
 
-    void SetEscapeError(bool escapeError)
-    {
-        escapeError_ = escapeError;
-    }
+  void SetEscapeError(bool escapeError) { escapeError_ = escapeError; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 protected:
-    util::StringView raw_ {};
-    util::StringView cooked_ {};
-    bool escapeError_ {false};
+  util::StringView raw_{};
+  util::StringView cooked_{};
+  bool escapeError_{false};
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

@@ -16,27 +16,29 @@
 #ifndef HELPER_LISTENER_STUB_H
 #define HELPER_LISTENER_STUB_H
 
-#include "i_standard_helper_listener.h"
 #include "avmetadatahelper.h"
+#include "i_standard_helper_listener.h"
 #include "meta/format.h"
 
 namespace OHOS {
 namespace Media {
 class HelperListenerStub : public IRemoteStub<IStandardHelperListener> {
 public:
-    HelperListenerStub();
-    virtual ~HelperListenerStub();
-    // IStandardHelperListener override
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-    void OnError(HelperErrorType errorType, int32_t errorCode) override;
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(HelperOnInfoType type, int32_t extra, const Format &infoBody = {}) override;
+  HelperListenerStub();
+  virtual ~HelperListenerStub();
+  // IStandardHelperListener override
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
+  void OnError(HelperErrorType errorType, int32_t errorCode) override;
+  void OnError(int32_t errorCode, const std::string &errorMsg) override;
+  void OnInfo(HelperOnInfoType type, int32_t extra,
+              const Format &infoBody = {}) override;
 
-    // HelperListenerStub
-    void SetHelperCallback(const std::weak_ptr<HelperCallback> &callback);
+  // HelperListenerStub
+  void SetHelperCallback(const std::weak_ptr<HelperCallback> &callback);
 
 private:
-    std::weak_ptr<HelperCallback> callback_;
+  std::weak_ptr<HelperCallback> callback_;
 };
 } // namespace Media
 } // namespace OHOS

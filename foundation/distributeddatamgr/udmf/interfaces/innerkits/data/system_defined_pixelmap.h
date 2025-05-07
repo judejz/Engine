@@ -22,16 +22,17 @@ namespace OHOS {
 namespace UDMF {
 class API_EXPORT SystemDefinedPixelMap : public SystemDefinedRecord {
 public:
-    SystemDefinedPixelMap();
-    explicit SystemDefinedPixelMap(std::vector<uint8_t> &data);
-    SystemDefinedPixelMap(UDType type, ValueType value);
+  SystemDefinedPixelMap();
+  explicit SystemDefinedPixelMap(std::vector<uint8_t> &data);
+  SystemDefinedPixelMap(UDType type, ValueType value);
 
-    int64_t GetSize() override;
+  int64_t GetSize() override;
 
-    std::vector<uint8_t> GetRawData() const;
-    void SetRawData(const std::vector<uint8_t> &rawData);
+  std::vector<uint8_t> GetRawData() const;
+  void SetRawData(const std::vector<uint8_t> &rawData);
+
 private:
-    std::vector<uint8_t> rawData_;
+  std::vector<uint8_t> rawData_;
 };
 } // namespace UDMF
 } // namespace OHOS

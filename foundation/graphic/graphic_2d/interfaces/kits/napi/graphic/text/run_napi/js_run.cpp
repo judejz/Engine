@@ -14,10 +14,11 @@
  */
 
 #include "js_run.h"
-#include "napi_common.h"
-#include "log_wrapper.h"
+
 #include "canvas_napi/js_canvas.h"
 #include "font_napi/js_font.h"
+#include "log_wrapper.h"
+#include "napi_common.h"
 #include "recording/recording_canvas.h"
 
 namespace OHOS::Rosen {
@@ -33,14 +34,13 @@ napi_value JsRun::Constructor(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    JsRun* jsRun = new(std::nothrow) JsRun();
+    JsRun* jsRun = new (std::nothrow) JsRun();
     if (!jsRun) {
         TEXT_LOGE("JsRun::Constructor failed to create JsRun");
         return nullptr;
     }
 
-    status = napi_wrap(env, jsThis, jsRun,
-        JsRun::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, jsThis, jsRun, JsRun::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsRun;
         TEXT_LOGE("JsRun::Constructor Failed to wrap native instance");
@@ -111,9 +111,7 @@ napi_value JsRun::CreateRun(napi_env env, napi_callback_info info)
     return result;
 }
 
-JsRun::JsRun()
-{
-}
+JsRun::JsRun() {}
 
 void JsRun::SetRun(std::unique_ptr<Run> run)
 {
@@ -154,8 +152,8 @@ napi_value JsRun::OnGetGlyphs(napi_env env, napi_callback_info info)
     NAPI_CALL(env, napi_create_array(env, &napiGlyphs));
     size_t glyphSize = glyphs.size();
     for (size_t index = 0; index < glyphSize; ++index) {
-        NAPI_CALL(env, napi_set_element(env, napiGlyphs, index,
-            CreateJsNumber(env, static_cast<uint32_t>(glyphs.at(index)))));
+        NAPI_CALL(env,
+            napi_set_element(env, napiGlyphs, index, CreateJsNumber(env, static_cast<uint32_t>(glyphs.at(index)))));
     }
     return napiGlyphs;
 }
@@ -178,8 +176,8 @@ napi_value JsRun::OnGetPositions(napi_env env, napi_callback_info info)
     NAPI_CALL(env, napi_create_array(env, &napiPositions));
     size_t positionSize = positions.size();
     for (size_t index = 0; index < positionSize; ++index) {
-        NAPI_CALL(env, napi_set_element(env, napiPositions, index,
-            GetPointAndConvertToJsValue(env, positions.at(index))));
+        NAPI_CALL(
+            env, napi_set_element(env, napiPositions, index, GetPointAndConvertToJsValue(env, positions.at(index))));
     }
     return napiPositions;
 }
@@ -202,8 +200,7 @@ napi_value JsRun::OnGetOffsets(napi_env env, napi_callback_info info)
     NAPI_CALL(env, napi_create_array(env, &napiOffsets));
     size_t offsetSize = offsets.size();
     for (size_t index = 0; index < offsetSize; ++index) {
-        NAPI_CALL(env, napi_set_element(env, napiOffsets, index,
-            GetPointAndConvertToJsValue(env, offsets.at(index))));
+        NAPI_CALL(env, napi_set_element(env, napiOffsets, index, GetPointAndConvertToJsValue(env, offsets.at(index))));
     }
     return napiOffsets;
 }
@@ -227,7 +224,7 @@ napi_value JsRun::OnGetFont(napi_env env, napi_callback_info info)
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "JsRun::OnGetFont fontPtr is nullptr.");
     }
 
-    napi_value resultValue  = Drawing::JsFont::CreateFont(env, info);
+    napi_value resultValue = Drawing::JsFont::CreateFont(env, info);
     if (!resultValue) {
         TEXT_LOGE("JsRun::OnGetFont JsFont::CreateFont resultValue is null");
         return nullptr;
@@ -255,7 +252,7 @@ napi_value JsRun::OnPaint(napi_env env, napi_callback_info info)
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "JsRun::OnPaint run is nullptr.");
     }
     size_t argc = ARGC_THREE;
-    napi_value argv[ARGC_THREE] = {nullptr};
+    napi_value argv[ARGC_THREE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_THREE) {
         TEXT_LOGE("JsRun::OnPaint Argc is invalid: %{public}zu", argc);
@@ -264,7 +261,7 @@ napi_value JsRun::OnPaint(napi_env env, napi_callback_info info)
     Drawing::JsCanvas* jsCanvas = nullptr;
     double x = 0.0;
     double y = 0.0;
-    napi_unwrap(env, argv[0], reinterpret_cast<void **>(&jsCanvas));
+    napi_unwrap(env, argv[0], reinterpret_cast<void**>(&jsCanvas));
     if (!jsCanvas || !jsCanvas->GetCanvas() ||
         !(ConvertFromJsValue(env, argv[ARGC_ONE], x) && ConvertFromJsValue(env, argv[ARGC_TWO], y))) {
         TEXT_LOGE("JsRun::OnPaint Argv is invalid");

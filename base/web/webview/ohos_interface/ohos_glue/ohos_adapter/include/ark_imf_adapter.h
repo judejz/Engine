@@ -142,8 +142,8 @@ public:
     virtual void SetNeedUnderLine(bool isNeedUnderline) = 0;
 
     /*--ark web()--*/
-    virtual void AutoFillWithIMFEvent(bool isUsername, bool isOtherAccount, bool isNewPassword,
-        const ArkWebString& content) = 0;
+    virtual void AutoFillWithIMFEvent(
+        bool isUsername, bool isOtherAccount, bool isNewPassword, const ArkWebString& content) = 0;
 };
 
 /*--ark web(source=webview)--*/

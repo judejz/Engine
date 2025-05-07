@@ -15,14 +15,14 @@
 
 #include "paragraph_builder.h"
 
-#include "paragraph_style.h"
 #include "impl/paragraph_builder_impl.h"
+#include "paragraph_style.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace SPText {
-std::unique_ptr<ParagraphBuilder> ParagraphBuilder::Create(const ParagraphStyle& style,
-    std::shared_ptr<txt::FontCollection> fontCollection)
+std::unique_ptr<ParagraphBuilder> ParagraphBuilder::Create(
+    const ParagraphStyle& style, std::shared_ptr<txt::FontCollection> fontCollection)
 {
     return std::make_unique<ParagraphBuilderImpl>(style, fontCollection);
 }

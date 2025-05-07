@@ -22,75 +22,76 @@
 namespace panda::ecmascript {
 
 struct ModuleLoadInfo {
-    bool isUsed {false};
-    CSet<CString> parentModules {};
-    CMap<CString, CSet<CString>> upLevel {}; // parent module and importName
-    double time {0};
+  bool isUsed{false};
+  CSet<CString> parentModules{};
+  CMap<CString, CSet<CString>> upLevel{}; // parent module and importName
+  double time{0};
 };
 
 class ModuleLogger {
 public:
-    explicit ModuleLogger(EcmaVM *vm);
-    ~ModuleLogger()
-    {
-        for (auto &info : jsModuleLoadInfo_) {
-            delete info.second;
-        }
-        jsModuleLoadInfo_.clear();
+  explicit ModuleLogger(EcmaVM *vm);
+  ~ModuleLogger() {
+    for (auto &info : jsModuleLoadInfo_) {
+      delete info.second;
     }
-    void SetStartTime(const CString &recordName);
-    void SetEndTime(const CString &recordName);
-    void PostModuleLoggerTask(int32_t id, EcmaVM *vm);
-    void InsertModuleLoadInfo(JSHandle<SourceTextModule> currentModule,
-                              JSHandle<SourceTextModule> exportModule,
-                              int32_t index);
-    void InsertParentModule(JSHandle<SourceTextModule> currentModule, JSHandle<SourceTextModule> requiredModule);
-    void InsertEntryPointModule(JSHandle<SourceTextModule> currentModule);
+    jsModuleLoadInfo_.clear();
+  }
+  void SetStartTime(const CString &recordName);
+  void SetEndTime(const CString &recordName);
+  void PostModuleLoggerTask(int32_t id, EcmaVM *vm);
+  void InsertModuleLoadInfo(JSHandle<SourceTextModule> currentModule,
+                            JSHandle<SourceTextModule> exportModule,
+                            int32_t index);
+  void InsertParentModule(JSHandle<SourceTextModule> currentModule,
+                          JSHandle<SourceTextModule> requiredModule);
+  void InsertEntryPointModule(JSHandle<SourceTextModule> currentModule);
 
 private:
-    static constexpr const int MILLISECONDS_PER_SEC = 1000;
-    static constexpr const double DOUBLE_MILLISECONDS_PER_SEC = 1000.0;
-    static constexpr const int TWO = 2;
-    static constexpr const int THREE = 3;
-    static constexpr const double TWO_SECONDS = TWO * MILLISECONDS_PER_SEC * MILLISECONDS_PER_SEC;
-    static constexpr const char FILEDIR[] = "/data/storage/el2/base/files/";
-    static constexpr const char SUFFIX[] = "_redundant_file.txt";
+  static constexpr const int MILLISECONDS_PER_SEC = 1000;
+  static constexpr const double DOUBLE_MILLISECONDS_PER_SEC = 1000.0;
+  static constexpr const int TWO = 2;
+  static constexpr const int THREE = 3;
+  static constexpr const double TWO_SECONDS =
+      TWO * MILLISECONDS_PER_SEC * MILLISECONDS_PER_SEC;
+  static constexpr const char FILEDIR[] = "/data/storage/el2/base/files/";
+  static constexpr const char SUFFIX[] = "_redundant_file.txt";
 
-    NO_COPY_SEMANTIC(ModuleLogger);
-    NO_MOVE_SEMANTIC(ModuleLogger);
+  NO_COPY_SEMANTIC(ModuleLogger);
+  NO_MOVE_SEMANTIC(ModuleLogger);
 
-    bool CreateResultFile(std::string &path) const; // first time
-    bool OpenResultFile(std::string &path) const;
-    ModuleLoadInfo *GetModuleLoadInfo(const CString &recordName);
-    void PrintModuleLoadInfo();
-    void PrintSummary() const;
-    void PrintUsedFileInfo() const;
-    void PrintUnusedFileInfo() const;
-    void ProcessModuleExecuteTime();
-    static std::string ToStringWithPrecision(const double num, const uint8_t n);
+  bool CreateResultFile(std::string &path) const; // first time
+  bool OpenResultFile(std::string &path) const;
+  ModuleLoadInfo *GetModuleLoadInfo(const CString &recordName);
+  void PrintModuleLoadInfo();
+  void PrintSummary() const;
+  void PrintUsedFileInfo() const;
+  void PrintUnusedFileInfo() const;
+  void ProcessModuleExecuteTime();
+  static std::string ToStringWithPrecision(const double num, const uint8_t n);
 
-    EcmaVM *vm_ {nullptr};
-    CUnorderedMap<CString, ModuleLoadInfo*> jsModuleLoadInfo_ {};
-    uint32_t totalFileNumber_ {0};
-    uint32_t unusedFileNumber_ {0};
-    uint32_t usedFileNumber_ {0};
-    int64_t totalTime_ {0};
-    int64_t usedFileTime_ {0};
-    int64_t unusedFileTime_ {0};
-    Mutex mutex_;
+  EcmaVM *vm_{nullptr};
+  CUnorderedMap<CString, ModuleLoadInfo *> jsModuleLoadInfo_{};
+  uint32_t totalFileNumber_{0};
+  uint32_t unusedFileNumber_{0};
+  uint32_t usedFileNumber_{0};
+  int64_t totalTime_{0};
+  int64_t usedFileTime_{0};
+  int64_t unusedFileTime_{0};
+  Mutex mutex_;
 
-    class ModuleLoggerTask : public Task {
-    public:
-        ModuleLoggerTask(int32_t id, EcmaVM *vm)
-            : Task(id), vm_(vm) {}
-        ~ModuleLoggerTask() override = default;
-        bool Run([[maybe_unused]]uint32_t threadIndex) override;
+  class ModuleLoggerTask : public Task {
+  public:
+    ModuleLoggerTask(int32_t id, EcmaVM *vm) : Task(id), vm_(vm) {}
+    ~ModuleLoggerTask() override = default;
+    bool Run([[maybe_unused]] uint32_t threadIndex) override;
 
-        NO_COPY_SEMANTIC(ModuleLoggerTask);
-        NO_MOVE_SEMANTIC(ModuleLoggerTask);
-    private:
-        EcmaVM *vm_ {nullptr};
-    };
+    NO_COPY_SEMANTIC(ModuleLoggerTask);
+    NO_MOVE_SEMANTIC(ModuleLoggerTask);
+
+  private:
+    EcmaVM *vm_{nullptr};
+  };
 };
 } // namespace panda::ecmascript
 #endif // ECMASCRIPT_MODULE_MODULE_LOGGER_H

@@ -135,8 +135,8 @@ public:
 
     void SetTouchRectList(std::vector<Rect>& touchRectList);
     bool CompareTouchRect(const Rect& parentTouchRect, const Rect& childTouchRect);
-    void CompareTouchRectList(std::vector<Rect>& touchRectList,
-        const std::vector<Rect>& childTouchRectList, const std::vector<Rect>& parentTouchRectList);
+    void CompareTouchRectList(std::vector<Rect>& touchRectList, const std::vector<Rect>& childTouchRectList,
+        const std::vector<Rect>& parentTouchRectList);
 
     bool NeedLayout() const
     {
@@ -1151,8 +1151,8 @@ protected:
     virtual void OnMouseHoverExitTest() {}
     void SendAccessibilityEvent(const std::string& eventType);
     void SetAccessibilityClick(RefPtr<ClickRecognizer> clickRecognizer);
-    bool DispatchTouchTestToChildren(const Point& localPoint, const Point& globalPoint,
-        const TouchRestrict& touchRestrict, TouchTestResult& result);
+    bool DispatchTouchTestToChildren(
+        const Point& localPoint, const Point& globalPoint, const TouchRestrict& touchRestrict, TouchTestResult& result);
 
     void PrepareLayout();
 

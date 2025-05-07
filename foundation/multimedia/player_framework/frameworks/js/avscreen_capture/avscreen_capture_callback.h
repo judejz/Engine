@@ -16,48 +16,48 @@
 #ifndef AV_SCREEN_CAPTURE_CALLBACK_H
 #define AV_SCREEN_CAPTURE_CALLBACK_H
 
-#include <uv.h>
-#include "screen_capture.h"
 #include "avscreen_capture_napi.h"
+#include "screen_capture.h"
+#include <uv.h>
 
 namespace OHOS {
 namespace Media {
 class AVScreenCaptureCallback : public ScreenCaptureCallBack {
 public:
-    explicit AVScreenCaptureCallback(napi_env env);
-    virtual ~AVScreenCaptureCallback();
+  explicit AVScreenCaptureCallback(napi_env env);
+  virtual ~AVScreenCaptureCallback();
 
-    void SendErrorCallback(int32_t errCode, const std::string &msg);
-    void SendStateCallback(AVScreenCaptureStateCode stateCode);
-    void SaveCallbackReference(const std::string &name, std::weak_ptr<AutoRef> ref);
-    void CancelCallbackReference(const std::string &name);
-    void ClearCallbackReference();
+  void SendErrorCallback(int32_t errCode, const std::string &msg);
+  void SendStateCallback(AVScreenCaptureStateCode stateCode);
+  void SaveCallbackReference(const std::string &name,
+                             std::weak_ptr<AutoRef> ref);
+  void CancelCallbackReference(const std::string &name);
+  void ClearCallbackReference();
+
 protected:
-    void OnError(ScreenCaptureErrorType errorType, int32_t errorCode) override;
-    void OnStateChange(AVScreenCaptureStateCode stateCode) override;
-    void OnAudioBufferAvailable(bool isReady, AudioCaptureSourceType type) override
-    {
-        (void)isReady;
-        (void)type;
-    }
-    void OnVideoBufferAvailable(bool isReady) override
-    {
-        (void)isReady;
-    }
+  void OnError(ScreenCaptureErrorType errorType, int32_t errorCode) override;
+  void OnStateChange(AVScreenCaptureStateCode stateCode) override;
+  void OnAudioBufferAvailable(bool isReady,
+                              AudioCaptureSourceType type) override {
+    (void)isReady;
+    (void)type;
+  }
+  void OnVideoBufferAvailable(bool isReady) override { (void)isReady; }
+
 private:
-    struct AVScreenCaptureJsCallback {
-        std::weak_ptr<AutoRef> autoRef;
-        std::string callbackName = "unknown";
-        std::string errorMsg = "unknown";
-        int32_t errorCode = MSERR_EXT_UNKNOWN;
-        AVScreenCaptureStateCode stateCode;
-    };
-    static void OnJsErrorCallBackWork(uv_work_t *work, int status);
-    void OnJsErrorCallBack(AVScreenCaptureJsCallback *jsCb) const;
-    void OnJsStateChangeCallBack(AVScreenCaptureJsCallback *jsCb) const;
-    napi_env env_ = nullptr;
-    std::mutex mutex_;
-    std::map<std::string, std::weak_ptr<AutoRef>> refMap_;
+  struct AVScreenCaptureJsCallback {
+    std::weak_ptr<AutoRef> autoRef;
+    std::string callbackName = "unknown";
+    std::string errorMsg = "unknown";
+    int32_t errorCode = MSERR_EXT_UNKNOWN;
+    AVScreenCaptureStateCode stateCode;
+  };
+  static void OnJsErrorCallBackWork(uv_work_t *work, int status);
+  void OnJsErrorCallBack(AVScreenCaptureJsCallback *jsCb) const;
+  void OnJsStateChangeCallBack(AVScreenCaptureJsCallback *jsCb) const;
+  napi_env env_ = nullptr;
+  std::mutex mutex_;
+  std::map<std::string, std::weak_ptr<AutoRef>> refMap_;
 };
 } // namespace Media
 } // namespace OHOS

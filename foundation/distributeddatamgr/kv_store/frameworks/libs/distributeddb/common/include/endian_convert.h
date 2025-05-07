@@ -20,36 +20,31 @@
 #include <cstdint>
 
 namespace DistributedDB {
-inline bool IsBigEndian()
-{
-    uint32_t data = 0x12345678; // 0x12345678 only used here, for endian test
-    uint8_t *firstByte = reinterpret_cast<uint8_t *>(&data);
-    if (*firstByte == 0x12) { // 0x12 only used here, for endian test
-        return true;
-    }
-    return false;
+inline bool IsBigEndian() {
+  uint32_t data = 0x12345678; // 0x12345678 only used here, for endian test
+  uint8_t *firstByte = reinterpret_cast<uint8_t *>(&data);
+  if (*firstByte == 0x12) { // 0x12 only used here, for endian test
+    return true;
+  }
+  return false;
 }
 
-template<typename T> T HostToNet(const T &from)
-{
-    if (IsBigEndian()) {
-        return from;
-    } else {
-        T to;
-        size_t typeLen = sizeof(T);
-        const uint8_t *fromByte = reinterpret_cast<const uint8_t *>(&from);
-        uint8_t *toByte = reinterpret_cast<uint8_t *>(&to);
-        for (size_t i = 0; i < typeLen; i++) {
-            toByte[i] = fromByte[typeLen - i - 1]; // 1 is for index boundary
-        }
-        return to;
+template <typename T> T HostToNet(const T &from) {
+  if (IsBigEndian()) {
+    return from;
+  } else {
+    T to;
+    size_t typeLen = sizeof(T);
+    const uint8_t *fromByte = reinterpret_cast<const uint8_t *>(&from);
+    uint8_t *toByte = reinterpret_cast<uint8_t *>(&to);
+    for (size_t i = 0; i < typeLen; i++) {
+      toByte[i] = fromByte[typeLen - i - 1]; // 1 is for index boundary
     }
+    return to;
+  }
 }
 
-template<typename T> T NetToHost(const T &from)
-{
-    return HostToNet(from);
-}
-}
+template <typename T> T NetToHost(const T &from) { return HostToNet(from); }
+} // namespace DistributedDB
 
 #endif

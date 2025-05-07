@@ -16,14 +16,14 @@
 #ifndef SCREENCAPTUREFILEFORMATFILE_FUZZER
 #define SCREENCAPTUREFILEFORMATFILE_FUZZER
 
+#include "test_screen_capture.h"
+#include <climits>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <fcntl.h>
 #include <securec.h>
 #include <unistd.h>
-#include <cstdint>
-#include <climits>
-#include <cstdio>
-#include <cstdlib>
-#include "test_screen_capture.h"
 
 #define FUZZ_PROJECT_NAME "screencapturefileformatfile_fuzzer"
 
@@ -31,10 +31,10 @@ namespace OHOS {
 namespace Media {
 class ScreenCaptureFileFormatFileFuzzer : public TestScreenCapture {
 public:
-    ScreenCaptureFileFormatFileFuzzer();
-    ~ScreenCaptureFileFormatFileFuzzer();
-    bool FuzzScreenCaptureFileFormatFile(uint8_t *data, size_t size);
-    std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
+  ScreenCaptureFileFormatFileFuzzer();
+  ~ScreenCaptureFileFormatFileFuzzer();
+  bool FuzzScreenCaptureFileFormatFile(uint8_t *data, size_t size);
+  std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
 };
 } // namespace Media
 bool FuzzTestScreenCaptureFileFormatFile(uint8_t *data, size_t size);

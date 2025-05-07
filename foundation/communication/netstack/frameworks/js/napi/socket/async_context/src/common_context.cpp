@@ -16,94 +16,92 @@
 #include "common_context.h"
 
 #include "context_key.h"
-#include "socket_constant.h"
 #include "event_manager.h"
 #include "napi_utils.h"
+#include "socket_constant.h"
 
 namespace OHOS::NetStack::Socket {
-CommonContext::CommonContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+CommonContext::CommonContext(napi_env env, EventManager *manager)
+    : BaseContext(env, manager) {}
 
-void CommonContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    bool valid = CheckParamsType(params, paramsCount);
-    if (!valid) {
-        if (paramsCount == PARAM_JUST_CALLBACK) {
-            if (NapiUtils::GetValueType(GetEnv(), params[0]) == napi_function) {
-                SetCallback(params[0]);
-            }
-            return;
-        }
-        return;
-    }
-
-    if (paramsCount != PARAM_NONE) {
-        SetParseOK(SetCallback(params[0]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
-}
-
-int CommonContext::GetSocketFd() const
-{
-    return manager_->GetData() ? static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData())) : -1;
-}
-
-bool CommonContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_NONE) {
-        return true;
-    }
-
+void CommonContext::ParseParams(napi_value *params, size_t paramsCount) {
+  bool valid = CheckParamsType(params, paramsCount);
+  if (!valid) {
     if (paramsCount == PARAM_JUST_CALLBACK) {
-        return NapiUtils::GetValueType(GetEnv(), params[0]) == napi_function;
+      if (NapiUtils::GetValueType(GetEnv(), params[0]) == napi_function) {
+        SetCallback(params[0]);
+      }
+      return;
     }
-    return false;
+    return;
+  }
+
+  if (paramsCount != PARAM_NONE) {
+    SetParseOK(SetCallback(params[0]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-CloseContext::CloseContext(napi_env env, EventManager *manager) : CommonContext(env, manager) {}
-
-void CloseContext::SetSocketFd(int sock)
-{
-    manager_->SetData(reinterpret_cast<void *>(sock));
+int CommonContext::GetSocketFd() const {
+  return manager_->GetData()
+             ? static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData()))
+             : -1;
 }
 
-int32_t CommonContext::GetErrorCode() const
-{
-    if (BaseContext::IsPermissionDenied()) {
-        return PERMISSION_DENIED_CODE;
-    }
+bool CommonContext::CheckParamsType(napi_value *params, size_t paramsCount) {
+  if (paramsCount == PARAM_NONE) {
+    return true;
+  }
 
-    auto err = BaseContext::GetErrorCode();
-    if (err == PARSE_ERROR_CODE) {
-        return PARSE_ERROR_CODE;
-    }
+  if (paramsCount == PARAM_JUST_CALLBACK) {
+    return NapiUtils::GetValueType(GetEnv(), params[0]) == napi_function;
+  }
+  return false;
+}
+
+CloseContext::CloseContext(napi_env env, EventManager *manager)
+    : CommonContext(env, manager) {}
+
+void CloseContext::SetSocketFd(int sock) {
+  manager_->SetData(reinterpret_cast<void *>(sock));
+}
+
+int32_t CommonContext::GetErrorCode() const {
+  if (BaseContext::IsPermissionDenied()) {
+    return PERMISSION_DENIED_CODE;
+  }
+
+  auto err = BaseContext::GetErrorCode();
+  if (err == PARSE_ERROR_CODE) {
+    return PARSE_ERROR_CODE;
+  }
 #if defined(IOS_PLATFORM)
-    err = ErrCodePlatformAdapter::GetOHOSErrCode(err);
+  err = ErrCodePlatformAdapter::GetOHOSErrCode(err);
 #endif
-    return err + SOCKET_ERROR_CODE_BASE;
+  return err + SOCKET_ERROR_CODE_BASE;
 }
 
-std::string CommonContext::GetErrorMessage() const
-{
-    if (BaseContext::IsPermissionDenied()) {
-        return PERMISSION_DENIED_MSG;
-    }
+std::string CommonContext::GetErrorMessage() const {
+  if (BaseContext::IsPermissionDenied()) {
+    return PERMISSION_DENIED_MSG;
+  }
 
-    auto errCode = BaseContext::GetErrorCode();
-    if (errCode == PARSE_ERROR_CODE) {
-        return PARSE_ERROR_MSG;
-    }
+  auto errCode = BaseContext::GetErrorCode();
+  if (errCode == PARSE_ERROR_CODE) {
+    return PARSE_ERROR_MSG;
+  }
 #if defined(IOS_PLATFORM)
-    std::string errMessage;
-    ErrCodePlatformAdapter::GetOHOSErrMessage(errCode, errMessage);
-    return errMessage;
+  std::string errMessage;
+  ErrCodePlatformAdapter::GetOHOSErrMessage(errCode, errMessage);
+  return errMessage;
 #else
-    if (errCode == -1) {
-        return "Unknown Other Error";
-    }
-    char err[MAX_ERR_NUM] = {0};
-    (void)strerror_r(errCode, err, MAX_ERR_NUM);
-    return err;
+  if (errCode == -1) {
+    return "Unknown Other Error";
+  }
+  char err[MAX_ERR_NUM] = {0};
+  (void)strerror_r(errCode, err, MAX_ERR_NUM);
+  return err;
 #endif
 }
 } // namespace OHOS::NetStack::Socket

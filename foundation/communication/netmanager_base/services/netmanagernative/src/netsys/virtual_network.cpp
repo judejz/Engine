@@ -21,8 +21,8 @@
 #include "netmanager_base_common_utils.h"
 #include "netnative_log_wrapper.h"
 #include "route_manager.h"
-#include "vpn_manager.h"
 #include "vnic_manager.h"
+#include "vpn_manager.h"
 
 namespace OHOS {
 namespace nmd {

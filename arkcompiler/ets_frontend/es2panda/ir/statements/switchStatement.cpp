@@ -18,108 +18,110 @@
 #include <binder/binder.h>
 #include <binder/scope.h>
 #include <compiler/core/labelTarget.h>
-#include <compiler/core/switchBuilder.h>
 #include <compiler/core/pandagen.h>
-#include <typescript/checker.h>
+#include <compiler/core/switchBuilder.h>
 #include <ir/astDump.h>
 #include <ir/expression.h>
 #include <ir/statements/switchCaseStatement.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void SwitchStatement::Iterate(const NodeTraverser &cb) const
-{
-    cb(discriminant_);
+void SwitchStatement::Iterate(const NodeTraverser &cb) const {
+  cb(discriminant_);
 
-    for (auto *it : cases_) {
-        cb(it);
-    }
+  for (auto *it : cases_) {
+    cb(it);
+  }
 }
 
-void SwitchStatement::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "SwitchStatement"}, {"discriminant", discriminant_}, {"cases", cases_}});
+void SwitchStatement::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "SwitchStatement"},
+               {"discriminant", discriminant_},
+               {"cases", cases_}});
 }
 
-void SwitchStatement::Compile(compiler::PandaGen *pg) const
-{
-    compiler::SwitchBuilder builder(pg, this);
-    compiler::VReg tag = pg->AllocReg();
+void SwitchStatement::Compile(compiler::PandaGen *pg) const {
+  compiler::SwitchBuilder builder(pg, this);
+  compiler::VReg tag = pg->AllocReg();
 
-    builder.CompileTagOfSwitch(tag);
+  builder.CompileTagOfSwitch(tag);
 
-    compiler::LocalRegScope lrs(pg, scope_);
-    uint32_t defaultIndex = 0;
+  compiler::LocalRegScope lrs(pg, scope_);
+  uint32_t defaultIndex = 0;
 
-    if (cases_.size() == 0) {
-        return;
+  if (cases_.size() == 0) {
+    return;
+  }
+
+  for (size_t i = 0; i < cases_.size(); i++) {
+    const auto *clause = cases_[i];
+
+    if (!clause->Test()) {
+      defaultIndex = i;
+      continue;
     }
 
-    for (size_t i = 0; i < cases_.size(); i++) {
-        const auto *clause = cases_[i];
+    builder.JumpIfCase(tag, i);
+  }
 
-        if (!clause->Test()) {
-            defaultIndex = i;
-            continue;
-        }
+  if (!cases_[defaultIndex]->Test()) {
+    builder.JumpToDefault(defaultIndex);
+  } else {
+    builder.Break();
+  }
 
-        builder.JumpIfCase(tag, i);
-    }
-
-    if (!cases_[defaultIndex]->Test()) {
-        builder.JumpToDefault(defaultIndex);
-    } else {
-        builder.Break();
-    }
-
-    for (size_t i = 0; i < cases_.size(); i++) {
-        builder.SetCaseTarget(i);
-        builder.CompileCaseStatements(i);
-    }
+  for (size_t i = 0; i < cases_.size(); i++) {
+    builder.SetCaseTarget(i);
+    builder.CompileCaseStatements(i);
+  }
 }
 
-checker::Type *SwitchStatement::Check(checker::Checker *checker) const
-{
-    checker::ScopeContext scopeCtx(checker, scope_);
+checker::Type *SwitchStatement::Check(checker::Checker *checker) const {
+  checker::ScopeContext scopeCtx(checker, scope_);
 
-    checker::Type *exprType = discriminant_->Check(checker);
-    bool exprIsLiteral = checker::Checker::IsLiteralType(exprType);
+  checker::Type *exprType = discriminant_->Check(checker);
+  bool exprIsLiteral = checker::Checker::IsLiteralType(exprType);
 
-    for (auto *it : cases_) {
-        if (it->Test()) {
-            checker::Type *caseType = it->Test()->Check(checker);
-            bool caseIsLiteral = checker::Checker::IsLiteralType(caseType);
-            checker::Type *comparedExprType = exprType;
+  for (auto *it : cases_) {
+    if (it->Test()) {
+      checker::Type *caseType = it->Test()->Check(checker);
+      bool caseIsLiteral = checker::Checker::IsLiteralType(caseType);
+      checker::Type *comparedExprType = exprType;
 
-            if (!caseIsLiteral || !exprIsLiteral) {
-                caseType = caseIsLiteral ? checker->GetBaseTypeOfLiteralType(caseType) : caseType;
-                comparedExprType = checker->GetBaseTypeOfLiteralType(exprType);
-            }
+      if (!caseIsLiteral || !exprIsLiteral) {
+        caseType = caseIsLiteral ? checker->GetBaseTypeOfLiteralType(caseType)
+                                 : caseType;
+        comparedExprType = checker->GetBaseTypeOfLiteralType(exprType);
+      }
 
-            if (!checker->IsTypeEqualityComparableTo(comparedExprType, caseType) &&
-                !checker->IsTypeComparableTo(caseType, comparedExprType)) {
-                checker->ThrowTypeError({"Type ", caseType, " is not comparable to type ", comparedExprType},
-                                        it->Test()->Start());
-            }
-        }
-
-        for (auto *caseStmt : it->Consequent()) {
-            caseStmt->Check(checker);
-        }
+      if (!checker->IsTypeEqualityComparableTo(comparedExprType, caseType) &&
+          !checker->IsTypeComparableTo(caseType, comparedExprType)) {
+        checker->ThrowTypeError({"Type ", caseType,
+                                 " is not comparable to type ",
+                                 comparedExprType},
+                                it->Test()->Start());
+      }
     }
 
-    return nullptr;
-}
-
-void SwitchStatement::UpdateSelf(const NodeUpdater &cb, binder::Binder *binder)
-{
-    auto scopeCtx = binder::LexicalScope<binder::LocalScope>::Enter(binder, scope_);
-
-    discriminant_ = std::get<ir::AstNode *>(cb(discriminant_))->AsExpression();
-
-    for (auto iter = cases_.begin(); iter != cases_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsSwitchCaseStatement();
+    for (auto *caseStmt : it->Consequent()) {
+      caseStmt->Check(checker);
     }
+  }
+
+  return nullptr;
 }
 
-}  // namespace panda::es2panda::ir
+void SwitchStatement::UpdateSelf(const NodeUpdater &cb,
+                                 binder::Binder *binder) {
+  auto scopeCtx =
+      binder::LexicalScope<binder::LocalScope>::Enter(binder, scope_);
+
+  discriminant_ = std::get<ir::AstNode *>(cb(discriminant_))->AsExpression();
+
+  for (auto iter = cases_.begin(); iter != cases_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsSwitchCaseStatement();
+  }
+}
+
+} // namespace panda::es2panda::ir

@@ -15,11 +15,11 @@
 
 #include "gles_render_backend.h"
 
-#include "egl_manager.h"
 #include "drawing_utils.h"
+#include "egl_manager.h"
+#include "iostream"
 #include "skia_adapter/skia_surface.h"
 #include "surface_ohos_gl.h"
-#include "iostream"
 
 namespace OHOS {
 namespace Rosen {
@@ -210,8 +210,7 @@ Drawing::Canvas* GLESRenderBackend::AcquireDrCanvas(std::unique_ptr<SurfaceFrame
 
     std::shared_ptr<Drawing::ColorSpace> colorSpace = nullptr;
 
-    colorSpace = Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB,
-        Drawing::CMSMatrixType::DCIP3);
+    colorSpace = Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::DCIP3);
 
     struct Drawing::FrameBuffer bufferInfo;
     bufferInfo.width = width;
@@ -233,5 +232,5 @@ Drawing::Canvas* GLESRenderBackend::AcquireDrCanvas(std::unique_ptr<SurfaceFrame
     pSkSurface_ = drSurface_->GetImpl<Drawing::SkiaSurface>()->GetSkSurface().get();
     return drSurface_->GetCanvas().get();
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

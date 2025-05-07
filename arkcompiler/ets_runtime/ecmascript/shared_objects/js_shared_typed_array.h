@@ -25,30 +25,36 @@
 namespace panda::ecmascript {
 class JSSharedTypedArray : public JSTypedArray {
 public:
-    static constexpr size_t MAX_ONHEAP_LENGTH = 512 * 8;
-    static JSSharedTypedArray *Cast(TaggedObject *object)
-    {
-    #if ECMASCRIPT_ENABLE_CAST_CHECK
-        if (!(JSTaggedValue(object).IsSharedTypedArray() || JSTaggedValue(object).IsJSSharedTypedArray())) {
-            LOG_ECMA(FATAL) << "this branch is unreachable";
-            UNREACHABLE();
-        }
-    #else
-        ASSERT(JSTaggedValue(object).IsSharedTypedArray() || JSTaggedValue(object).IsJSSharedTypedArray());
-    #endif
-        return static_cast<JSSharedTypedArray *>(object);
+  static constexpr size_t MAX_ONHEAP_LENGTH = 512 * 8;
+  static JSSharedTypedArray *Cast(TaggedObject *object) {
+#if ECMASCRIPT_ENABLE_CAST_CHECK
+    if (!(JSTaggedValue(object).IsSharedTypedArray() ||
+          JSTaggedValue(object).IsJSSharedTypedArray())) {
+      LOG_ECMA(FATAL) << "this branch is unreachable";
+      UNREACHABLE();
     }
+#else
+    ASSERT(JSTaggedValue(object).IsSharedTypedArray() ||
+           JSTaggedValue(object).IsJSSharedTypedArray());
+#endif
+    return static_cast<JSSharedTypedArray *>(object);
+  }
 
-    static JSTaggedValue GetSharedOffHeapBuffer(JSThread *thread, JSHandle<JSSharedTypedArray> typedArray);
+  static JSTaggedValue
+  GetSharedOffHeapBuffer(JSThread *thread,
+                         JSHandle<JSSharedTypedArray> typedArray);
 
-    static constexpr size_t MOD_RECORD_OFFSET = JSTypedArray::SIZE;
-    ACCESSORS_SYNCHRONIZED_PRIMITIVE_FIELD(ModRecord, uint32_t, MOD_RECORD_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t MOD_RECORD_OFFSET = JSTypedArray::SIZE;
+  ACCESSORS_SYNCHRONIZED_PRIMITIVE_FIELD(ModRecord, uint32_t, MOD_RECORD_OFFSET,
+                                         LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    static constexpr uint32_t MAX_INLINE = PropertyAttributes::MAX_FAST_PROPS_CAPACITY -
-        SIZE / JSTaggedValue::TaggedTypeSize() + 1;
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSTypedArray, MOD_RECORD_OFFSET, MOD_RECORD_OFFSET)
-    DECL_DUMP()
+  static constexpr uint32_t MAX_INLINE =
+      PropertyAttributes::MAX_FAST_PROPS_CAPACITY -
+      SIZE / JSTaggedValue::TaggedTypeSize() + 1;
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSTypedArray, MOD_RECORD_OFFSET,
+                                  MOD_RECORD_OFFSET)
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_JS_SHARED_TYPED_ARRAY_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_JS_SHARED_TYPED_ARRAY_H

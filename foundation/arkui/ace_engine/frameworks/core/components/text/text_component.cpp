@@ -48,38 +48,52 @@ uint32_t TextComponent::Compare(const RefPtr<Component>& component) const
     uint32_t updateType = static_cast<uint32_t>(UpdateRenderType::NONE);
     TextStyle declarationStyle = declaration_->GetTextStyle();
     TextStyle textStyle = text->GetTextStyle();
-    updateType |= static_cast<uint32_t>(declarationStyle.GetMaxLines() == textStyle.GetMaxLines() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(declarationStyle.GetLineHeight() == textStyle.GetLineHeight() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(declarationStyle.GetAdaptMinFontSize() == textStyle.GetAdaptMinFontSize() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(declarationStyle.GetAdaptMaxFontSize() == textStyle.GetAdaptMaxFontSize() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(declarationStyle.GetLetterSpacing() == textStyle.GetLetterSpacing() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(declarationStyle.GetBaselineOffset() == textStyle.GetBaselineOffset() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(declarationStyle.GetTextAlign() == textStyle.GetTextAlign() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(declarationStyle.GetTextOverflow() == textStyle.GetTextOverflow() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(textStyle.GetTextColor() == declarationStyle.GetTextColor() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(declarationStyle.GetFontFamilies() == textStyle.GetFontFamilies() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(declarationStyle.GetTextDecoration() == textStyle.GetTextDecoration() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(declarationStyle.GetTextDecorationStyle() ==
-        textStyle.GetTextDecorationStyle() ? UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(declarationStyle.GetTextDecorationColor() ==
-        textStyle.GetTextDecorationColor() ? UpdateRenderType::NONE : UpdateRenderType::PAINT);
-    updateType |= static_cast<uint32_t>(declarationStyle.GetFontStyle() == textStyle.GetFontStyle() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(declarationStyle.GetFontWeight() == textStyle.GetFontWeight() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateType |= static_cast<uint32_t>(declarationStyle.GetTextCase() == textStyle.GetTextCase() ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
+    updateType |= static_cast<uint32_t>(
+        declarationStyle.GetMaxLines() == textStyle.GetMaxLines() ? UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
+    updateType |=
+        static_cast<uint32_t>(declarationStyle.GetLineHeight() == textStyle.GetLineHeight() ? UpdateRenderType::NONE
+                                                                                            : UpdateRenderType::LAYOUT);
+    updateType |= static_cast<uint32_t>(declarationStyle.GetAdaptMinFontSize() == textStyle.GetAdaptMinFontSize()
+                                            ? UpdateRenderType::NONE
+                                            : UpdateRenderType::LAYOUT);
+    updateType |= static_cast<uint32_t>(declarationStyle.GetAdaptMaxFontSize() == textStyle.GetAdaptMaxFontSize()
+                                            ? UpdateRenderType::NONE
+                                            : UpdateRenderType::LAYOUT);
+    updateType |= static_cast<uint32_t>(declarationStyle.GetLetterSpacing() == textStyle.GetLetterSpacing()
+                                            ? UpdateRenderType::NONE
+                                            : UpdateRenderType::LAYOUT);
+    updateType |= static_cast<uint32_t>(declarationStyle.GetBaselineOffset() == textStyle.GetBaselineOffset()
+                                            ? UpdateRenderType::NONE
+                                            : UpdateRenderType::LAYOUT);
+    updateType |=
+        static_cast<uint32_t>(declarationStyle.GetTextAlign() == textStyle.GetTextAlign() ? UpdateRenderType::NONE
+                                                                                          : UpdateRenderType::LAYOUT);
+    updateType |= static_cast<uint32_t>(declarationStyle.GetTextOverflow() == textStyle.GetTextOverflow()
+                                            ? UpdateRenderType::NONE
+                                            : UpdateRenderType::LAYOUT);
+    updateType |=
+        static_cast<uint32_t>(textStyle.GetTextColor() == declarationStyle.GetTextColor() ? UpdateRenderType::NONE
+                                                                                          : UpdateRenderType::LAYOUT);
+    updateType |= static_cast<uint32_t>(declarationStyle.GetFontFamilies() == textStyle.GetFontFamilies()
+                                            ? UpdateRenderType::NONE
+                                            : UpdateRenderType::LAYOUT);
+    updateType |= static_cast<uint32_t>(declarationStyle.GetTextDecoration() == textStyle.GetTextDecoration()
+                                            ? UpdateRenderType::NONE
+                                            : UpdateRenderType::LAYOUT);
+    updateType |= static_cast<uint32_t>(declarationStyle.GetTextDecorationStyle() == textStyle.GetTextDecorationStyle()
+                                            ? UpdateRenderType::NONE
+                                            : UpdateRenderType::LAYOUT);
+    updateType |= static_cast<uint32_t>(declarationStyle.GetTextDecorationColor() == textStyle.GetTextDecorationColor()
+                                            ? UpdateRenderType::NONE
+                                            : UpdateRenderType::PAINT);
+    updateType |=
+        static_cast<uint32_t>(declarationStyle.GetFontStyle() == textStyle.GetFontStyle() ? UpdateRenderType::NONE
+                                                                                          : UpdateRenderType::LAYOUT);
+    updateType |=
+        static_cast<uint32_t>(declarationStyle.GetFontWeight() == textStyle.GetFontWeight() ? UpdateRenderType::NONE
+                                                                                            : UpdateRenderType::LAYOUT);
+    updateType |= static_cast<uint32_t>(
+        declarationStyle.GetTextCase() == textStyle.GetTextCase() ? UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
     return updateType;
 }
 

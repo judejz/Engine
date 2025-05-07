@@ -15,14 +15,12 @@
 
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_CONTAINER_SCOPE_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_CONTAINER_SCOPE_H
-#include <set>
 #include <array>
 #include <atomic>
 #include <cinttypes>
-
 #include <mutex>
+#include <set>
 #include <shared_mutex>
-
 
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
@@ -67,6 +65,7 @@ public:
     static void UpdateSingleton(int32_t id);
     static void UpdateRecentActive(int32_t id);
     static void UpdateRecentForeground(int32_t id);
+
 private:
     int32_t restoreId_ = CurrentId();
 

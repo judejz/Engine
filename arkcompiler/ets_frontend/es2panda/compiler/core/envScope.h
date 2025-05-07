@@ -17,15 +17,15 @@
 #define ES2PANDA_COMPILER_CORE_ENV_SCOPE_H
 
 #include <binder/scope.h>
-#include <ir/irnode.h>
 #include <compiler/core/dynamicContext.h>
-#include <compiler/core/regScope.h>
 #include <compiler/core/labelTarget.h>
+#include <compiler/core/regScope.h>
+#include <ir/irnode.h>
 
 namespace panda::es2panda::ir {
 class AstNode;
 class Statement;
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 namespace panda::es2panda::compiler {
 
@@ -33,82 +33,73 @@ class PandaGen;
 
 class ScopeContext {
 public:
-    explicit ScopeContext(PandaGen *pg, binder::Scope *newScope);
-    ~ScopeContext();
+  explicit ScopeContext(PandaGen *pg, binder::Scope *newScope);
+  ~ScopeContext();
 
-    NO_COPY_SEMANTIC(ScopeContext);
-    NO_MOVE_SEMANTIC(ScopeContext);
+  NO_COPY_SEMANTIC(ScopeContext);
+  NO_MOVE_SEMANTIC(ScopeContext);
 
 private:
-    PandaGen *pg_;
-    binder::Scope *prevScope_;
+  PandaGen *pg_;
+  binder::Scope *prevScope_;
 };
 
 class EnvScope {
 public:
-    explicit EnvScope() = default;
+  explicit EnvScope() = default;
 
-    NO_COPY_SEMANTIC(EnvScope);
-    NO_MOVE_SEMANTIC(EnvScope);
-    ~EnvScope();
+  NO_COPY_SEMANTIC(EnvScope);
+  NO_MOVE_SEMANTIC(EnvScope);
+  ~EnvScope();
 
-    void Initialize(PandaGen *pg);
+  void Initialize(PandaGen *pg);
 
-    EnvScope *Prev() const
-    {
-        return prev_;
-    }
+  EnvScope *Prev() const { return prev_; }
 
 protected:
-    friend class PandaGen;
+  friend class PandaGen;
 
-    PandaGen *pg_ {};
-    EnvScope *prev_ {};
+  PandaGen *pg_{};
+  EnvScope *prev_{};
 };
 
 class VariableEnvScope : public EnvScope {
 public:
-    explicit VariableEnvScope(PandaGen *pg, binder::VariableScope *scope, LabelTarget target)
-        : scope_(InitVariableContext(pg, scope) ? scope : nullptr), regScope_(pg, scope), lexEnvCtx_(this, pg, target)
-    {
-    }
+  explicit VariableEnvScope(PandaGen *pg, binder::VariableScope *scope,
+                            LabelTarget target)
+      : scope_(InitVariableContext(pg, scope) ? scope : nullptr),
+        regScope_(pg, scope), lexEnvCtx_(this, pg, target) {}
 
-    bool HasEnv() const
-    {
-        return scope_ != nullptr;
-    }
+  bool HasEnv() const { return scope_ != nullptr; }
 
-    binder::VariableScope *Scope() const
-    {
-        ASSERT(HasEnv());
-        return scope_;
-    }
+  binder::VariableScope *Scope() const {
+    ASSERT(HasEnv());
+    return scope_;
+  }
 
 protected:
-    binder::VariableScope *scope_ {};
+  binder::VariableScope *scope_{};
 
 private:
-    bool InitVariableContext(PandaGen *pg, binder::VariableScope *scope);
+  bool InitVariableContext(PandaGen *pg, binder::VariableScope *scope);
 
-    LocalRegScope regScope_;
-    LexEnvContext lexEnvCtx_;
+  LocalRegScope regScope_;
+  LexEnvContext lexEnvCtx_;
 };
 
 class LoopEnvScope : public VariableEnvScope {
 public:
-    explicit LoopEnvScope(PandaGen *pg, binder::LoopScope *scope, LabelTarget target)
-        : VariableEnvScope(pg, scope, target)
-    {
-    }
+  explicit LoopEnvScope(PandaGen *pg, binder::LoopScope *scope,
+                        LabelTarget target)
+      : VariableEnvScope(pg, scope, target) {}
 
-    explicit LoopEnvScope(PandaGen *pg, LabelTarget target, binder::LoopScope *scope)
-        : VariableEnvScope(pg, scope, target)
-    {
-    }
+  explicit LoopEnvScope(PandaGen *pg, LabelTarget target,
+                        binder::LoopScope *scope)
+      : VariableEnvScope(pg, scope, target) {}
 
-    void CopyPerIterationCtx();
+  void CopyPerIterationCtx();
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

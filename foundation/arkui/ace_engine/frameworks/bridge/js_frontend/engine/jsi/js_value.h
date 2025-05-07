@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_FRAMEWORKS_BRIDGE_ENGINE_JSI_JS_VALUE_H
 
 #include <functional>
-#include <string>
 #include <memory>
+#include <string>
 
 // NOLINTNEXTLINE(readability-identifier-naming)
 namespace OHOS::Ace::Framework {
@@ -51,28 +51,28 @@ public:
     virtual bool IsException(shared_ptr<JsRuntime> runtime) = 0;
 
     // NOLINTNEXTLINE(google-runtime-references)
-    virtual bool GetPropertyNames(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> &propertyNames, int32_t &len) = 0;
-    virtual bool GetEnumerablePropertyNames(shared_ptr<JsRuntime> runtime,
-                                            shared_ptr<JsValue> &propertyNames, int32_t &len) = 0;
+    virtual bool GetPropertyNames(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue>& propertyNames, int32_t& len) = 0;
+    virtual bool GetEnumerablePropertyNames(
+        shared_ptr<JsRuntime> runtime, shared_ptr<JsValue>& propertyNames, int32_t& len) = 0;
 
     // Get object property by name or index, returns an nullptr if failed to get the specified property.
     virtual shared_ptr<JsValue> GetProperty(shared_ptr<JsRuntime> runtime, int32_t idx) = 0;
-    virtual shared_ptr<JsValue> GetProperty(shared_ptr<JsRuntime> runtime, const std::string &name) = 0;
-    virtual shared_ptr<JsValue> GetProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue> &name) = 0;
+    virtual shared_ptr<JsValue> GetProperty(shared_ptr<JsRuntime> runtime, const std::string& name) = 0;
+    virtual shared_ptr<JsValue> GetProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& name) = 0;
 
     // Set a property with the given name and value, returns true if success.
-    virtual bool SetProperty(shared_ptr<JsRuntime> runtime, const std::string &name,
-                             const shared_ptr<JsValue> &value) = 0;
-    virtual bool SetProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue> &name,
-                             const shared_ptr<JsValue> &value) = 0;
-    virtual bool SetAccessorProperty(shared_ptr<JsRuntime> runtime, const std::string &name,
-                                     const shared_ptr<JsValue> &getter, const shared_ptr<JsValue> &setter) = 0;
-    virtual bool SetAccessorProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue> &name,
-                                     const shared_ptr<JsValue> &getter, const shared_ptr<JsValue> &setter) = 0;
+    virtual bool SetProperty(
+        shared_ptr<JsRuntime> runtime, const std::string& name, const shared_ptr<JsValue>& value) = 0;
+    virtual bool SetProperty(
+        shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& name, const shared_ptr<JsValue>& value) = 0;
+    virtual bool SetAccessorProperty(shared_ptr<JsRuntime> runtime, const std::string& name,
+        const shared_ptr<JsValue>& getter, const shared_ptr<JsValue>& setter) = 0;
+    virtual bool SetAccessorProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& name,
+        const shared_ptr<JsValue>& getter, const shared_ptr<JsValue>& setter) = 0;
 
     // Has object property by name, returns true if has the specified property.
-    virtual bool HasProperty(shared_ptr<JsRuntime> runtime, const std::string &name) = 0;
-    virtual bool HasProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue> &name) = 0;
+    virtual bool HasProperty(shared_ptr<JsRuntime> runtime, const std::string& name) = 0;
+    virtual bool HasProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& name) = 0;
 
     // Get an array's length. Return -1 if fails.
     virtual int32_t GetArrayLength(shared_ptr<JsRuntime> runtime) = 0;
@@ -80,8 +80,8 @@ public:
     virtual shared_ptr<JsValue> GetElement(shared_ptr<JsRuntime> runtime, int32_t idx) = 0;
 
     virtual shared_ptr<JsValue> Call(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
-                                     std::vector<shared_ptr<JsValue>> argv, int32_t argc) = 0;
+        std::vector<shared_ptr<JsValue>> argv, int32_t argc) = 0;
     virtual std::string GetJsonString(const shared_ptr<JsRuntime>& runtime) = 0;
 };
-}  // namespace OHOS::Ace::Framework
+} // namespace OHOS::Ace::Framework
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_ENGINE_JSI_JS_VALUE_H

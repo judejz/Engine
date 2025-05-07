@@ -23,8 +23,8 @@
 #endif
 #include "include/core/SkSamplingOptions.h"
 #ifndef PREVIEW
-#include "pixel_map.h"
 #include "image_source.h"
+#include "pixel_map.h"
 #else
 #include "image_source_preview.h"
 #endif
@@ -36,19 +36,16 @@ public:
 #ifndef USE_ROSEN_DRAWING
     static SkColorType PixelFormatToSkColorType(Media::PixelFormat pixelFormat);
     static SkAlphaType AlphaTypeToSkAlphaType(Media::AlphaType alphaType);
-    static std::shared_ptr<SkBitmap> PixelMapToBitmap(
-        const std::shared_ptr<Media::PixelMap>& pixelMap);
+    static std::shared_ptr<SkBitmap> PixelMapToBitmap(const std::shared_ptr<Media::PixelMap>& pixelMap);
     static std::shared_ptr<Media::PixelMap> BitmapToPixelMap(
         const std::shared_ptr<SkBitmap>& bitMap, Media::InitializationOptions& opts);
 #else
     static Rosen::Drawing::ColorType PixelFormatToColorType(Media::PixelFormat pixelFormat);
     static Rosen::Drawing::AlphaType AlphaTypeToAlphaType(Media::AlphaType alphaType);
-    static std::shared_ptr<Rosen::Drawing::Bitmap> PixelMapToBitmap(
-        const std::shared_ptr<Media::PixelMap>& pixelMap);
+    static std::shared_ptr<Rosen::Drawing::Bitmap> PixelMapToBitmap(const std::shared_ptr<Media::PixelMap>& pixelMap);
     static std::shared_ptr<Media::PixelMap> BitmapToPixelMap(
         const std::shared_ptr<Rosen::Drawing::Bitmap>& bitMap, Media::InitializationOptions& opts);
 #endif
 };
 } // namespace OHOS::Ace::Napi
 #endif // #define FOUNDATION_ACE_INTERFACE_INNERKITS_IMAGE_CONVERTER_H
-

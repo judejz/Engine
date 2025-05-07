@@ -17,6 +17,7 @@
 #define RS_CORE_PIPELINE_UNI_RENDER_ENGINE_H
 
 #include "hdi_layer_info.h"
+
 #include "pipeline/rs_base_render_engine.h"
 
 namespace OHOS {
@@ -35,12 +36,12 @@ public:
     void DrawLayers(RSPaintFilterCanvas& canvas, const std::vector<LayerInfoPtr>& layers, bool forceCPU,
         const ScreenInfo& screenInfo = {}) override;
     void DrawUIFirstCacheWithParams(RSPaintFilterCanvas& canvas, BufferDrawParam& params) override;
+
 private:
 #ifdef USE_VIDEO_PROCESSING_ENGINE
     GraphicColorGamut ComputeTargetColorGamut(const std::vector<LayerInfoPtr>& layers);
 #endif
-    void DrawHdiLayerWithParams(RSPaintFilterCanvas& canvas, const LayerInfoPtr& layer,
-        BufferDrawParam& params);
+    void DrawHdiLayerWithParams(RSPaintFilterCanvas& canvas, const LayerInfoPtr& layer, BufferDrawParam& params);
 };
 } // namespace Rosen
 } // namespace OHOS

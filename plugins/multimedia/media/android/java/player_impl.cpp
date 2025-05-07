@@ -14,12 +14,13 @@
  */
 
 #include "player_impl.h"
-#include "media_log.h"
+
 #include "media_errors.h"
+#include "media_log.h"
 #include "player_jni.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerImpl" };
 }
 
 namespace OHOS {
@@ -53,7 +54,7 @@ PlayerImpl::~PlayerImpl()
     Plugin::PlayerJni::CallVoidFunc(long(this), "releasePlayer");
 }
 
-int32_t PlayerImpl::SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc)
+int32_t PlayerImpl::SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc)
 {
     MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " SetSource in(dataSrc)", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(dataSrc != nullptr, MSERR_INVALID_VAL, "failed to create data source");
@@ -61,7 +62,7 @@ int32_t PlayerImpl::SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc)
     return Plugin::PlayerJni::setDataSource(long(this), dataSrc);
 }
 
-int32_t PlayerImpl::SetSource(const std::string &url)
+int32_t PlayerImpl::SetSource(const std::string& url)
 {
     return Plugin::PlayerJni::setDataSource(long(this), url);
 }
@@ -71,7 +72,7 @@ int32_t PlayerImpl::SetSource(int32_t fd, int64_t offset, int64_t size)
     return Plugin::PlayerJni::setDataSource(long(this), fd, offset, size);
 }
 
-int32_t PlayerImpl::AddSubSource(const std::string &url)
+int32_t PlayerImpl::AddSubSource(const std::string& url)
 {
     return MSERR_OK;
 }
@@ -133,12 +134,12 @@ int32_t PlayerImpl::Seek(int32_t mSeconds, PlayerSeekMode mode)
     return Plugin::PlayerJni::Seek(long(this), mSeconds, mode);
 }
 
-int32_t PlayerImpl::GetCurrentTime(int32_t &currentTime)
+int32_t PlayerImpl::GetCurrentTime(int32_t& currentTime)
 {
     return Plugin::PlayerJni::GetCurrentPosition(long(this), currentTime);
 }
 
-int32_t PlayerImpl::GetVideoTrackInfo(std::vector<Format> &videoTrack)
+int32_t PlayerImpl::GetVideoTrackInfo(std::vector<Format>& videoTrack)
 {
     return Plugin::PlayerJni::GetVideoTrackInfo(long(this), videoTrack);
 }
@@ -148,12 +149,12 @@ int32_t PlayerImpl::GetPlaybackInfo(Format& playbackInfo)
     return MSERR_UNSUPPORT;
 }
 
-int32_t PlayerImpl::GetAudioTrackInfo(std::vector<Format> &audioTrack)
+int32_t PlayerImpl::GetAudioTrackInfo(std::vector<Format>& audioTrack)
 {
     return Plugin::PlayerJni::GetAudioTrackInfo(long(this), audioTrack);
 }
 
-int32_t PlayerImpl::GetSubtitleTrackInfo(std::vector<Format> &subtitleTrack)
+int32_t PlayerImpl::GetSubtitleTrackInfo(std::vector<Format>& subtitleTrack)
 {
     return Plugin::PlayerJni::GetSubtitleTrackInfo(long(this), subtitleTrack);
 }
@@ -173,7 +174,7 @@ int32_t PlayerImpl::SetPlaybackSpeed(PlaybackRateMode mode)
     return Plugin::PlayerJni::SetSpeed(long(this), mode);
 }
 
-int32_t PlayerImpl::GetPlaybackSpeed(PlaybackRateMode &mode)
+int32_t PlayerImpl::GetPlaybackSpeed(PlaybackRateMode& mode)
 {
     return Plugin::PlayerJni::GetSpeed(long(this), mode);
 }
@@ -183,7 +184,7 @@ int32_t PlayerImpl::SelectBitRate(uint32_t bitRate)
     return Plugin::PlayerJni::SelectBitRate(long(this), bitRate);
 }
 
-int32_t PlayerImpl::GetDuration(int32_t &duration)
+int32_t PlayerImpl::GetDuration(int32_t& duration)
 {
     return Plugin::PlayerJni::GetDuration(long(this), duration);
 }
@@ -212,12 +213,12 @@ int32_t PlayerImpl::SetLooping(bool loop)
     return Plugin::PlayerJni::SetLooping(long(this), loop);
 }
 
-int32_t PlayerImpl::SetPlayerCallback(const std::shared_ptr<PlayerCallback> &callback)
+int32_t PlayerImpl::SetPlayerCallback(const std::shared_ptr<PlayerCallback>& callback)
 {
     return Plugin::PlayerJni::SetCallback(long(this), callback);
 }
 
-int32_t PlayerImpl::SetParameter(const Format &param)
+int32_t PlayerImpl::SetParameter(const Format& param)
 {
     int32_t value = 0;
     if (param.GetIntValue(PlayerKeys::VIDEO_SCALE_TYPE, value)) {
@@ -236,19 +237,19 @@ int32_t PlayerImpl::DeselectTrack(int32_t index)
     return MSERR_UNSUPPORT;
 }
 
-int32_t PlayerImpl::GetCurrentTrack(int32_t trackType, int32_t &index)
+int32_t PlayerImpl::GetCurrentTrack(int32_t trackType, int32_t& index)
 {
     return MSERR_UNSUPPORT;
 }
 
 #ifdef SUPPORT_DRM
-int32_t PlayerImpl::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySessionProxy, bool svp)
+int32_t PlayerImpl::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp)
 {
     return MSERR_UNSUPPORT;
 }
 #endif
 
-int32_t PlayerImpl::SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSource, AVPlayStrategy strategy)
+int32_t PlayerImpl::SetMediaSource(const std::shared_ptr<AVMediaSource>& mediaSource, AVPlayStrategy strategy)
 {
     return MSERR_UNSUPPORT;
 }

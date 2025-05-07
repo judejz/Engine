@@ -13,10 +13,12 @@
  * limitations under the License.
  */
 
+#include <unistd.h>
+
 #include "gtest/gtest.h"
+
 #include "animation/rs_animation_group.h"
 #include "ui/rs_node.h"
-#include <unistd.h>
 #ifdef ROSEN_OHOS
 #include "base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/hisysevent.h"
 #include "sandbox_utils.h"
@@ -135,4 +137,4 @@ HWTEST_F(RSAnimationGroupTest, RemoveAnimationTest003, Level3)
     rsAnimationGroup.RemoveAnimation(animation);
     ASSERT_EQ(res, true);
 }
-}
+} // namespace OHOS::Rosen

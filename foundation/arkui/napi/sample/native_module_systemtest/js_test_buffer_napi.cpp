@@ -14,12 +14,13 @@
  */
 #include <cstring>
 #include <uv.h>
+
 #include "js_napi_common.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 #include "napi/native_node_api.h"
-#include "utils/log.h"
 #include "securec.h"
+#include "utils/log.h"
 namespace ACE {
 namespace NAPI {
 namespace SYSTEM_TEST_NAPI {
@@ -53,9 +54,9 @@ static napi_value NewBufferFun(napi_env env, napi_callback_info info)
     UnwrapStringParam(paraStr, env, args[0]);
     HILOG_INFO("%{public}s, ====step1===args[0] = %{public}s", __func__, paraStr.c_str());
 
-    NAPI_CALL(env, napi_create_buffer(env, paraStr.size()+1, (void**)(&theCopy), &theBuffer));
+    NAPI_CALL(env, napi_create_buffer(env, paraStr.size() + 1, (void**)(&theCopy), &theBuffer));
     NAPI_ASSERT(env, theCopy, "Failed to copy static text for NewBufferFun");
-    
+
     if (memcpy_s(theCopy, paraStr.size(), paraStr.c_str(), paraStr.size()) != 0) {
         return nullptr;
     }
@@ -87,8 +88,7 @@ static napi_value NewExternalBufferFun(napi_env env, napi_callback_info info)
         return nullptr;
     }
     HILOG_INFO("%{public}s, ====step1===args[0] = %{public}s", __func__, paraStr.c_str());
-    NAPI_CALL(env, napi_create_external_buffer(env, TMP_BUJJER_SIZE, tmpBuffer,
-        DeleteTheTextFun, nullptr, &theBuffer));
+    NAPI_CALL(env, napi_create_external_buffer(env, TMP_BUJJER_SIZE, tmpBuffer, DeleteTheTextFun, nullptr, &theBuffer));
 
     return theBuffer;
 }
@@ -109,8 +109,8 @@ static napi_value CopyBufferFun(napi_env env, napi_callback_info info)
     std::string paraStr;
     UnwrapStringParam(paraStr, env, args[0]);
     HILOG_INFO("%{public}s, ====step1===args[0] = %{public}s", __func__, paraStr.c_str());
-    NAPI_CALL(env, napi_create_buffer_copy(env, paraStr.size()+1,
-        const_cast<char*>(paraStr.c_str()), &result_data, &theBuffer));
+    NAPI_CALL(env, napi_create_buffer_copy(env, paraStr.size() + 1, const_cast<char*>(paraStr.c_str()), &result_data,
+                                           &theBuffer));
     HILOG_INFO("%{public}s,end", __func__);
     HILOG_INFO("%{public}s,str", static_cast<char*>(result_data));
     return theBuffer;
@@ -165,13 +165,11 @@ napi_value BufferInit(napi_env env, napi_value exports)
     NAPI_CALL(env, napi_create_string_utf8(env, theText, sizeof(theText), &theValue));
     NAPI_CALL(env, napi_set_named_property(env, exports, "theText", theValue));
 
-    napi_property_descriptor methods[] = {
-        DECLARE_NAPI_FUNCTION("testNewBufferFun", NewBufferFun),
-        DECLARE_NAPI_FUNCTION("testNewExternalBufferFun", NewExternalBufferFun),
-        DECLARE_NAPI_FUNCTION("testCopyBufferFun", CopyBufferFun),
-        DECLARE_NAPI_FUNCTION("testBufferHasInstance", BufferHasInstanceFun),
-        DECLARE_NAPI_FUNCTION("testBufferInfoFun", BufferInfoFun)
-    };
+    napi_property_descriptor methods[] = { DECLARE_NAPI_FUNCTION("testNewBufferFun", NewBufferFun),
+                                           DECLARE_NAPI_FUNCTION("testNewExternalBufferFun", NewExternalBufferFun),
+                                           DECLARE_NAPI_FUNCTION("testCopyBufferFun", CopyBufferFun),
+                                           DECLARE_NAPI_FUNCTION("testBufferHasInstance", BufferHasInstanceFun),
+                                           DECLARE_NAPI_FUNCTION("testBufferInfoFun", BufferInfoFun) };
 
     NAPI_CALL(env, napi_define_properties(env, exports, sizeof(methods) / sizeof(methods[0]), methods));
     return exports;

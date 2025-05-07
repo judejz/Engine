@@ -16,32 +16,31 @@
 #ifndef NINE_PATCH_LISTENER_H
 #define NINE_PATCH_LISTENER_H
 
+#include "nocopyable.h"
+#include "png_ninepatch_res.h"
 #include <cstdint>
 #include <cstdio>
 #include <string>
-#include "nocopyable.h"
-#include "png_ninepatch_res.h"
 
 namespace OHOS {
 namespace ImagePlugin {
 class NinePatchListener {
 public:
-    NinePatchListener() : patch_(nullptr), patchSize_(0)
-    {}
-    ~NinePatchListener()
-    {
-        if (patch_ != nullptr) {
-            free(patch_);
-            patch_ = nullptr;
-        }
+  NinePatchListener() : patch_(nullptr), patchSize_(0) {}
+  ~NinePatchListener() {
+    if (patch_ != nullptr) {
+      free(patch_);
+      patch_ = nullptr;
     }
-    bool ReadChunk(const std::string &tag, void *data, size_t length);
-    void Scale(float scaleX, float scaleY, int32_t scaledWidth, int32_t scaledHeight);
-    PngNinePatchRes *patch_ = nullptr;
-    size_t patchSize_ = 0;
+  }
+  bool ReadChunk(const std::string &tag, void *data, size_t length);
+  void Scale(float scaleX, float scaleY, int32_t scaledWidth,
+             int32_t scaledHeight);
+  PngNinePatchRes *patch_ = nullptr;
+  size_t patchSize_ = 0;
 
 private:
-    DISALLOW_COPY_AND_MOVE(NinePatchListener);
+  DISALLOW_COPY_AND_MOVE(NinePatchListener);
 };
 } // namespace ImagePlugin
 } // namespace OHOS

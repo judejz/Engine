@@ -28,7 +28,7 @@ public:
     FrameSaver();
     ~FrameSaver();
 
-    void SaveFrameEvent(const FrameEventType &type, int64_t timeNs);
+    void SaveFrameEvent(const FrameEventType& type, int64_t timeNs);
 
 private:
     std::ofstream ofs_;

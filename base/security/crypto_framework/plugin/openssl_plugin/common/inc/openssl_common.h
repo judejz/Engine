@@ -16,25 +16,25 @@
 #ifndef HCF_OPENSSL_COMMON_H
 #define HCF_OPENSSL_COMMON_H
 
-#include <stdint.h>
-#include <stdbool.h>
 #include <openssl/bn.h>
 #include <openssl/ec.h>
 #include <openssl/evp.h>
 #include <openssl/rsa.h>
+#include <stdbool.h>
+#include <stdint.h>
 
 #include "big_integer.h"
 #include "params_parser.h"
 #include "result.h"
 #include "utils.h"
 
-#define HCF_OPENSSL_SUCCESS 1     /* openssl return 1: success */
+#define HCF_OPENSSL_SUCCESS 1 /* openssl return 1: success */
 #define HCF_BITS_PER_BYTE 8
 
 typedef enum {
-    UNINITIALIZED = 0,
-    INITIALIZED = 1,
-    READY = 2,
+  UNINITIALIZED = 0,
+  INITIALIZED = 1,
+  READY = 2,
 } CryptoStatus;
 
 #ifdef __cplusplus
@@ -66,7 +66,8 @@ HcfResult GetSm2SpecStringSm3(char **returnString);
 
 HcfResult KeyDerive(EVP_PKEY *priKey, EVP_PKEY *pubKey, HcfBlob *returnSecret);
 
-HcfResult GetKeyEncodedPem(EVP_PKEY *pkey, const char *outPutStruct, int selection, char **returnString);
+HcfResult GetKeyEncodedPem(EVP_PKEY *pkey, const char *outPutStruct,
+                           int selection, char **returnString);
 
 #ifdef __cplusplus
 }

@@ -45,9 +45,8 @@ public:
     void InitForShader(const std::string& sl) override;
     void InitForES3Shader(const std::string& sl) override;
     void InitForBlender(const std::string& sl) override;
-    std::shared_ptr<ShaderEffect> MakeShader(std::shared_ptr<Data> uniforms,
-        std::shared_ptr<ShaderEffect> children[], size_t childCount,
-        const Matrix* localMatrix, bool isOpaque) override;
+    std::shared_ptr<ShaderEffect> MakeShader(std::shared_ptr<Data> uniforms, std::shared_ptr<ShaderEffect> children[],
+        size_t childCount, const Matrix* localMatrix, bool isOpaque) override;
     sk_sp<SkRuntimeEffect> GetRuntimeEffect() const;
     /*
      * @brief  Update the member variable to SkRuntimeEffect, adaptation layer calls.

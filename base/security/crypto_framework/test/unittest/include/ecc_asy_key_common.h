@@ -16,8 +16,8 @@
 #ifndef ECC_ASY_KEY_COMMON_TEST_H
 #define ECC_ASY_KEY_COMMON_TEST_H
 
-#include "result.h"
 #include "asy_key_params.h"
+#include "result.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -48,7 +48,6 @@ HcfResult ConstructEcc384ErrKeyPairParamsSpec(HcfAsyKeyParamsSpec **spec);
 HcfResult ConstructEcc521ErrKeyPairParamsSpec(HcfAsyKeyParamsSpec **spec);
 HcfResult ConstructEcc224ErrPubKeyParamsSpec(HcfAsyKeyParamsSpec **spec);
 HcfResult ConstructEcc224ErrPriKeyParamsSpec(HcfAsyKeyParamsSpec **spec);
-
 
 #ifdef __cplusplus
 }

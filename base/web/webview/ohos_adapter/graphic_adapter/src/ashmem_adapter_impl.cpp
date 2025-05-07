@@ -13,9 +13,8 @@
  * limitations under the License.
  */
 
-#include "graphic_adapter.h"
-
 #include "ashmem.h"
+#include "graphic_adapter.h"
 
 namespace OHOS::NWeb {
 int AshmemAdapter::AshmemCreate(const char* name, size_t size)

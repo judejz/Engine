@@ -30,58 +30,53 @@ class Lexer;
 
 class KeywordsUtil {
 public:
-    explicit KeywordsUtil(Lexer *lexer, lexer::LexerNextTokenFlags flags) : lexer_(lexer), flags_(flags) {}
-    explicit KeywordsUtil(Lexer *lexer, lexer::LexerNextTokenFlags flags, char32_t cp)
-        : lexer_(lexer), flags_(flags), cp_(cp)
-    {
-    }
-    NO_COPY_SEMANTIC(KeywordsUtil);
-    DEFAULT_MOVE_SEMANTIC(KeywordsUtil);
-    ~KeywordsUtil() = default;
+  explicit KeywordsUtil(Lexer *lexer, lexer::LexerNextTokenFlags flags)
+      : lexer_(lexer), flags_(flags) {}
+  explicit KeywordsUtil(Lexer *lexer, lexer::LexerNextTokenFlags flags,
+                        char32_t cp)
+      : lexer_(lexer), flags_(flags), cp_(cp) {}
+  NO_COPY_SEMANTIC(KeywordsUtil);
+  DEFAULT_MOVE_SEMANTIC(KeywordsUtil);
+  ~KeywordsUtil() = default;
 
-    inline bool HasEscape() const
-    {
-        return (lexer_->GetToken().flags_ & lexer::TokenFlags::HAS_ESCAPE) != 0;
-    }
+  inline bool HasEscape() const {
+    return (lexer_->GetToken().flags_ & lexer::TokenFlags::HAS_ESCAPE) != 0;
+  }
 
-    template <TokenType keyword_type>
-    inline void SetKeyword(std::string_view str, TokenType type);
+  template <TokenType keyword_type>
+  inline void SetKeyword(std::string_view str, TokenType type);
 
-    inline util::StringView::Iterator &Iterator()
-    {
-        return lexer_->Iterator();
-    }
+  inline util::StringView::Iterator &Iterator() { return lexer_->Iterator(); }
 
-    void ScanIdentifierStart(char32_t cp);
-    void ScanIdContinue();
+  void ScanIdentifierStart(char32_t cp);
+  void ScanIdContinue();
 
-    void ScanIdContinueMaybeKeyword(Span<const KeywordString> map);
-    char32_t ScanUnicodeEscapeSequence();
+  void ScanIdContinueMaybeKeyword(Span<const KeywordString> map);
+  char32_t ScanUnicodeEscapeSequence();
 
-    static bool IsIdentifierStart(char32_t cp);
-    static bool IsIdentifierPart(char32_t cp);
+  static bool IsIdentifierStart(char32_t cp);
+  static bool IsIdentifierPart(char32_t cp);
 
 private:
-    Lexer *lexer_;
-    lexer::LexerNextTokenFlags flags_ {};
-    char32_t cp_ {util::StringView::Iterator::INVALID_CP};
+  Lexer *lexer_;
+  lexer::LexerNextTokenFlags flags_{};
+  char32_t cp_{util::StringView::Iterator::INVALID_CP};
 };
 
 template <TokenType keyword_type>
-inline void KeywordsUtil::SetKeyword(std::string_view str, TokenType type)
-{
-    lexer_->GetToken().src_ = util::StringView(str);
-    // NOLINTNEXTLINE
-    lexer_->GetToken().keywordType_ = keyword_type;
+inline void KeywordsUtil::SetKeyword(std::string_view str, TokenType type) {
+  lexer_->GetToken().src_ = util::StringView(str);
+  // NOLINTNEXTLINE
+  lexer_->GetToken().keywordType_ = keyword_type;
 
-    if (flags_ & lexer::LexerNextTokenFlags::KEYWORD_TO_IDENT) {
-        lexer_->GetToken().type_ = TokenType::LITERAL_IDENT;
-    } else {
-        // NOLINTNEXTLINE
-        lexer_->CheckKeyword<keyword_type>(type, flags_);
-    }
+  if (flags_ & lexer::LexerNextTokenFlags::KEYWORD_TO_IDENT) {
+    lexer_->GetToken().type_ = TokenType::LITERAL_IDENT;
+  } else {
+    // NOLINTNEXTLINE
+    lexer_->CheckKeyword<keyword_type>(type, flags_);
+  }
 }
 
-}  // namespace panda::es2panda::lexer
+} // namespace panda::es2panda::lexer
 
 #endif

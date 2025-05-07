@@ -15,55 +15,56 @@
 
 #include "ecmascript/global_env.h"
 
-#include "ecmascript/global_dictionary.h"
 #include "ecmascript/builtins/builtins_promise_handler.h"
+#include "ecmascript/ecma_string_table.h"
+#include "ecmascript/global_dictionary.h"
 #include "ecmascript/ic/ic_handler.h"
 #include "ecmascript/ic/proto_change_details.h"
 #include "ecmascript/jobs/micro_job_queue.h"
-#include "ecmascript/jspandafile/program_object.h"
+#include "ecmascript/js_array.h"
 #include "ecmascript/js_generator_object.h"
 #include "ecmascript/js_handle.h"
 #include "ecmascript/js_promise.h"
+#include "ecmascript/js_realm.h"
+#include "ecmascript/jspandafile/program_object.h"
 #include "ecmascript/object_factory.h"
 #include "ecmascript/symbol_table.h"
-#include "ecmascript/ecma_string_table.h"
 #include "ecmascript/template_map.h"
-#include "ecmascript/js_array.h"
-#include "ecmascript/js_realm.h"
 
 namespace panda::ecmascript {
-void GlobalEnv::Init(JSThread *thread)
-{
-    SetRegisterSymbols(thread, SymbolTable::Create(thread));
-    SetGlobalRecord(thread, GlobalDictionary::Create(thread));
-    JSTaggedValue emptyStr = thread->GlobalConstants()->GetEmptyString();
-    EcmaStringTable *stringTable = thread->GetEcmaVM()->GetEcmaStringTable();
-    stringTable->InternEmptyString(thread, EcmaString::Cast(emptyStr.GetTaggedObject()));
-    SetTemplateMap(thread, TemplateMap::Create(thread));
-    SetObjectLiteralHClassCache(thread, JSTaggedValue::Hole());
-    SetJsonObjectHclassCache(thread, JSTaggedValue::Hole());
-    SetJSThread(thread);
+void GlobalEnv::Init(JSThread *thread) {
+  SetRegisterSymbols(thread, SymbolTable::Create(thread));
+  SetGlobalRecord(thread, GlobalDictionary::Create(thread));
+  JSTaggedValue emptyStr = thread->GlobalConstants()->GetEmptyString();
+  EcmaStringTable *stringTable = thread->GetEcmaVM()->GetEcmaStringTable();
+  stringTable->InternEmptyString(thread,
+                                 EcmaString::Cast(emptyStr.GetTaggedObject()));
+  SetTemplateMap(thread, TemplateMap::Create(thread));
+  SetObjectLiteralHClassCache(thread, JSTaggedValue::Hole());
+  SetJsonObjectHclassCache(thread, JSTaggedValue::Hole());
+  SetJSThread(thread);
 }
-JSHandle<JSTaggedValue> GlobalEnv::GetSymbol(JSThread *thread, const JSHandle<JSTaggedValue> &string)
-{
-    JSHandle<JSTaggedValue> symbolFunction(GetSymbolFunction());
-    return JSObject::GetProperty(thread, symbolFunction, string).GetValue();
-}
-
-JSHandle<JSTaggedValue> GlobalEnv::GetStringPrototypeFunctionByName(JSThread *thread, const char *name)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSTaggedValue> stringFuncPrototype(thread,
-        JSObject::GetPrototype(JSHandle<JSObject>(GetStringFunction())));
-    JSHandle<JSTaggedValue> nameKey(factory->NewFromUtf8(name));
-    return JSObject::GetProperty(thread, stringFuncPrototype, nameKey).GetValue();
+JSHandle<JSTaggedValue>
+GlobalEnv::GetSymbol(JSThread *thread, const JSHandle<JSTaggedValue> &string) {
+  JSHandle<JSTaggedValue> symbolFunction(GetSymbolFunction());
+  return JSObject::GetProperty(thread, symbolFunction, string).GetValue();
 }
 
-JSHandle<JSTaggedValue> GlobalEnv::GetStringFunctionByName(JSThread *thread, const char *name)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSTaggedValue> stringFuncObj = GetStringFunction();
-    JSHandle<JSTaggedValue> nameKey(factory->NewFromUtf8(name));
-    return JSObject::GetProperty(thread, stringFuncObj, nameKey).GetValue();
+JSHandle<JSTaggedValue>
+GlobalEnv::GetStringPrototypeFunctionByName(JSThread *thread,
+                                            const char *name) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSTaggedValue> stringFuncPrototype(
+      thread, JSObject::GetPrototype(JSHandle<JSObject>(GetStringFunction())));
+  JSHandle<JSTaggedValue> nameKey(factory->NewFromUtf8(name));
+  return JSObject::GetProperty(thread, stringFuncPrototype, nameKey).GetValue();
 }
-}  // namespace panda::ecmascript
+
+JSHandle<JSTaggedValue> GlobalEnv::GetStringFunctionByName(JSThread *thread,
+                                                           const char *name) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSTaggedValue> stringFuncObj = GetStringFunction();
+  JSHandle<JSTaggedValue> nameKey(factory->NewFromUtf8(name));
+  return JSObject::GetProperty(thread, stringFuncObj, nameKey).GetValue();
+}
+} // namespace panda::ecmascript

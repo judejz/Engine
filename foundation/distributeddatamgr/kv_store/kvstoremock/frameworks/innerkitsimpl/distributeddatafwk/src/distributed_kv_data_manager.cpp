@@ -21,126 +21,124 @@
 
 namespace OHOS {
 namespace DistributedKv {
-DistributedKvDataManager::DistributedKvDataManager()
-{}
+DistributedKvDataManager::DistributedKvDataManager() {}
 
-DistributedKvDataManager::~DistributedKvDataManager()
-{}
+DistributedKvDataManager::~DistributedKvDataManager() {}
 
-Status DistributedKvDataManager::GetSingleKvStore(const Options &options, const AppId &appId, const StoreId &storeId,
-                                                  std::shared_ptr<SingleKvStore> &singleKvStore)
-{
-    singleKvStore = nullptr;
+Status DistributedKvDataManager::GetSingleKvStore(
+    const Options &options, const AppId &appId, const StoreId &storeId,
+    std::shared_ptr<SingleKvStore> &singleKvStore) {
+  singleKvStore = nullptr;
 
-    if (!options.baseDir.empty()) {
-        Status status = Status::INVALID_ARGUMENT;
-        singleKvStore = StoreManager::GetInstance().GetKVStore(appId, storeId, options, status);
-        return status;
-    }
-
-    return SUCCESS;
-}
-
-Status DistributedKvDataManager::GetAllKvStoreId(const AppId &appId, std::vector<StoreId> &storeIds)
-{
-    auto status = StoreManager::GetInstance().GetStoreIds(appId, storeIds);
-    if (status == Status::SUCCESS) {
-        return status;
-    }
-    return SUCCESS;
-}
-
-Status DistributedKvDataManager::CloseKvStore(const AppId &appId, const StoreId &storeId)
-{
-    auto status = StoreManager::GetInstance().CloseKVStore(appId, storeId);
-    if (status == SUCCESS) {
-        return status;
-    }
-
-    return SUCCESS;
-}
-
-Status DistributedKvDataManager::CloseKvStore(const AppId &appId, std::shared_ptr<SingleKvStore> &kvStorePtr)
-{
-    if (kvStorePtr == nullptr) {
-        ZLOGE("kvStorePtr is nullptr.");
-        return Status::INVALID_ARGUMENT;
-    }
-    StoreId storeId = kvStorePtr->GetStoreId();
-    kvStorePtr = nullptr;
-
-    auto status = StoreManager::GetInstance().CloseKVStore(appId, storeId);
-    if (status == SUCCESS) {
-        return status;
-    }
-
-    return SUCCESS;
-}
-
-Status DistributedKvDataManager::CloseAllKvStore(const AppId &appId)
-{
-    auto status = StoreManager::GetInstance().CloseAllKVStore(appId);
-
+  if (!options.baseDir.empty()) {
+    Status status = Status::INVALID_ARGUMENT;
+    singleKvStore =
+        StoreManager::GetInstance().GetKVStore(appId, storeId, options, status);
     return status;
+  }
+
+  return SUCCESS;
 }
 
-Status DistributedKvDataManager::DeleteKvStore(const AppId &appId, const StoreId &storeId, const std::string &path)
-{
-    if (!path.empty()) {
-        return StoreManager::GetInstance().Delete(appId, storeId, path);
-    }
-
-    return SUCCESS;
+Status
+DistributedKvDataManager::GetAllKvStoreId(const AppId &appId,
+                                          std::vector<StoreId> &storeIds) {
+  auto status = StoreManager::GetInstance().GetStoreIds(appId, storeIds);
+  if (status == Status::SUCCESS) {
+    return status;
+  }
+  return SUCCESS;
 }
 
-Status DistributedKvDataManager::DeleteAllKvStore(const AppId &appId, const std::string &path)
-{
-    if (!path.empty()) {
-        std::vector<StoreId> storeIds;
-        Status status = GetAllKvStoreId(appId, storeIds);
-        if (status != SUCCESS) {
-            return status;
-        }
-        for (auto &storeId : storeIds) {
-            status = StoreManager::GetInstance().Delete(appId, storeId, path);
-            if (status != SUCCESS) {
-                return status;
-            }
-        }
-        return SUCCESS;
-    }
+Status DistributedKvDataManager::CloseKvStore(const AppId &appId,
+                                              const StoreId &storeId) {
+  auto status = StoreManager::GetInstance().CloseKVStore(appId, storeId);
+  if (status == SUCCESS) {
+    return status;
+  }
 
+  return SUCCESS;
+}
+
+Status DistributedKvDataManager::CloseKvStore(
+    const AppId &appId, std::shared_ptr<SingleKvStore> &kvStorePtr) {
+  if (kvStorePtr == nullptr) {
+    ZLOGE("kvStorePtr is nullptr.");
+    return Status::INVALID_ARGUMENT;
+  }
+  StoreId storeId = kvStorePtr->GetStoreId();
+  kvStorePtr = nullptr;
+
+  auto status = StoreManager::GetInstance().CloseKVStore(appId, storeId);
+  if (status == SUCCESS) {
+    return status;
+  }
+
+  return SUCCESS;
+}
+
+Status DistributedKvDataManager::CloseAllKvStore(const AppId &appId) {
+  auto status = StoreManager::GetInstance().CloseAllKVStore(appId);
+
+  return status;
+}
+
+Status DistributedKvDataManager::DeleteKvStore(const AppId &appId,
+                                               const StoreId &storeId,
+                                               const std::string &path) {
+  if (!path.empty()) {
+    return StoreManager::GetInstance().Delete(appId, storeId, path);
+  }
+
+  return SUCCESS;
+}
+
+Status DistributedKvDataManager::DeleteAllKvStore(const AppId &appId,
+                                                  const std::string &path) {
+  if (!path.empty()) {
+    std::vector<StoreId> storeIds;
+    Status status = GetAllKvStoreId(appId, storeIds);
+    if (status != SUCCESS) {
+      return status;
+    }
+    for (auto &storeId : storeIds) {
+      status = StoreManager::GetInstance().Delete(appId, storeId, path);
+      if (status != SUCCESS) {
+        return status;
+      }
+    }
     return SUCCESS;
+  }
+
+  return SUCCESS;
 }
 
 void DistributedKvDataManager::RegisterKvStoreServiceDeathRecipient(
-    std::shared_ptr<KvStoreDeathRecipient> kvStoreDeathRecipient)
-{
-    ZLOGD("begin");
-    if (kvStoreDeathRecipient == nullptr) {
-        ZLOGW("Register KvStoreService Death Recipient input is null.");
-        return;
-    }
+    std::shared_ptr<KvStoreDeathRecipient> kvStoreDeathRecipient) {
+  ZLOGD("begin");
+  if (kvStoreDeathRecipient == nullptr) {
+    ZLOGW("Register KvStoreService Death Recipient input is null.");
+    return;
+  }
 }
 
 void DistributedKvDataManager::UnRegisterKvStoreServiceDeathRecipient(
-    std::shared_ptr<KvStoreDeathRecipient> kvStoreDeathRecipient)
-{
-    ZLOGD("begin");
-    if (kvStoreDeathRecipient == nullptr) {
-        ZLOGW("UnRegister KvStoreService Death Recipient input is null.");
-        return;
-    }
+    std::shared_ptr<KvStoreDeathRecipient> kvStoreDeathRecipient) {
+  ZLOGD("begin");
+  if (kvStoreDeathRecipient == nullptr) {
+    ZLOGW("UnRegister KvStoreService Death Recipient input is null.");
+    return;
+  }
 }
 
-Status DistributedKvDataManager::GetLocalDevice(DeviceInfo &localDevice)
-{
-    return SUCCESS;
+Status DistributedKvDataManager::GetLocalDevice(DeviceInfo &localDevice) {
+  return SUCCESS;
 }
 
-Status DistributedKvDataManager::GetDeviceList(std::vector<DeviceInfo> &deviceInfoList, DeviceFilterStrategy strategy)
-{
-    return SUCCESS;
+Status
+DistributedKvDataManager::GetDeviceList(std::vector<DeviceInfo> &deviceInfoList,
+                                        DeviceFilterStrategy strategy) {
+  return SUCCESS;
 }
-}  // namespace DistributedKv
-}  // namespace OHOS
+} // namespace DistributedKv
+} // namespace OHOS

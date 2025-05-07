@@ -24,39 +24,40 @@ namespace panda {
 namespace ecmascript {
 class FullGC : public GarbageCollector {
 public:
-    explicit FullGC(Heap *heap);
-    ~FullGC() override = default;
+  explicit FullGC(Heap *heap);
+  ~FullGC() override = default;
 
-    NO_COPY_SEMANTIC(FullGC);
-    NO_MOVE_SEMANTIC(FullGC);
+  NO_COPY_SEMANTIC(FullGC);
+  NO_MOVE_SEMANTIC(FullGC);
 
-    void RunPhases() override;
-    void RunPhasesForAppSpawn();
-    void SetForAppSpawn(bool flag);
+  void RunPhases() override;
+  void RunPhasesForAppSpawn();
+  void SetForAppSpawn(bool flag);
+
 protected:
-    void Initialize() override;
-    void Mark() override;
-    void Sweep() override;
-    void Finish() override;
+  void Initialize() override;
+  void Mark() override;
+  void Sweep() override;
+  void Finish() override;
 
 private:
-    void ProcessSharedGCRSetWorkList();
-    bool HasEvacuated(Region *region);
+  void ProcessSharedGCRSetWorkList();
+  bool HasEvacuated(Region *region);
 
-    Heap *heap_;
-    size_t youngAndOldAliveSize_ = 0;
-    size_t nonMoveSpaceFreeSize_ = 0;
-    size_t youngSpaceCommitSize_ = 0;
-    size_t oldSpaceCommitSize_ = 0;
-    size_t nonMoveSpaceCommitSize_ = 0;
-    bool forAppSpawn_ {false};
-    // obtain from heap
-    WorkManager *workManager_ {nullptr};
+  Heap *heap_;
+  size_t youngAndOldAliveSize_ = 0;
+  size_t nonMoveSpaceFreeSize_ = 0;
+  size_t youngSpaceCommitSize_ = 0;
+  size_t oldSpaceCommitSize_ = 0;
+  size_t nonMoveSpaceCommitSize_ = 0;
+  bool forAppSpawn_{false};
+  // obtain from heap
+  WorkManager *workManager_{nullptr};
 
-    friend class WorkManager;
-    friend class Heap;
+  friend class WorkManager;
+  friend class Heap;
 };
-}  // namespace ecmascript
-}  // namespace panda
+} // namespace ecmascript
+} // namespace panda
 
-#endif  // ECMASCRIPT_MEM_FULL_GC_H
+#endif // ECMASCRIPT_MEM_FULL_GC_H

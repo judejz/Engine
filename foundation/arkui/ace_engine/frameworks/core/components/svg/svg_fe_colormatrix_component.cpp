@@ -45,7 +45,6 @@ RefPtr<Element> SvgFeColorMatrixComponent::CreateElement()
     return AceType::MakeRefPtr<SvgFeColorMatrixElement>();
 }
 
-
 RefPtr<RenderNode> SvgFeColorMatrixComponent::CreateRenderNode()
 {
     return RenderSvgFeColorMatrix::Create();

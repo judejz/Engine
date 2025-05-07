@@ -26,13 +26,13 @@ namespace OHOS {
 namespace MMI {
 class IInputEventCollectionHandler {
 public:
-    static constexpr int32_t DEFAULT_INTERCEPTOR = 10;
-    static constexpr int32_t DEFAULT_MONITOR = 20;
+  static constexpr int32_t DEFAULT_INTERCEPTOR = 10;
+  static constexpr int32_t DEFAULT_MONITOR = 20;
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-    virtual bool HandleEvent(std::shared_ptr<KeyEvent> keyEvent) = 0;
+  virtual bool HandleEvent(std::shared_ptr<KeyEvent> keyEvent) = 0;
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
-    virtual bool HandleEvent(std::shared_ptr<PointerEvent> pointerEvent) = 0;
+  virtual bool HandleEvent(std::shared_ptr<PointerEvent> pointerEvent) = 0;
 #endif // OHOS_BUILD_ENABLE_POINTER || OHOS_BUILD_ENABLE_TOUCH
 };
 } // namespace MMI

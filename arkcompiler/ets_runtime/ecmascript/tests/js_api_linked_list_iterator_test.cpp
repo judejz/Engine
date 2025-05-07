@@ -37,10 +37,9 @@ using namespace panda::ecmascript::containers;
 namespace panda::test {
 class JSAPILinkedListIteratorTest : public BaseTestWithScope<false> {
 protected:
-    JSAPILinkedList *CreateLinkedList()
-    {
-        return EcmaContainerCommon::CreateLinkedList(thread);
-    }
+  JSAPILinkedList *CreateLinkedList() {
+    return EcmaContainerCommon::CreateLinkedList(thread);
+  }
 };
 
 /**
@@ -49,56 +48,67 @@ protected:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPILinkedListIteratorTest, NextCreateLinkedListIterator)
-{
-    JSHandle<JSAPILinkedList> linkedList(thread, CreateLinkedList());
-    uint32_t elementsNum = 256;
-    for (uint32_t i = 0; i < elementsNum; i++) {
-        JSHandle<JSTaggedValue> value(thread, JSTaggedValue(i));
-        JSAPILinkedList::Add(thread, linkedList, value);
-    }
-    JSHandle<JSTaggedValue> taggedValueHandle(thread, linkedList.GetTaggedValue());
+HWTEST_F_L0(JSAPILinkedListIteratorTest, NextCreateLinkedListIterator) {
+  JSHandle<JSAPILinkedList> linkedList(thread, CreateLinkedList());
+  uint32_t elementsNum = 256;
+  for (uint32_t i = 0; i < elementsNum; i++) {
+    JSHandle<JSTaggedValue> value(thread, JSTaggedValue(i));
+    JSAPILinkedList::Add(thread, linkedList, value);
+  }
+  JSHandle<JSTaggedValue> taggedValueHandle(thread,
+                                            linkedList.GetTaggedValue());
 
-    JSHandle<JSAPILinkedListIterator> linkedListIterator(
-        thread, JSAPILinkedListIterator::CreateLinkedListIterator(thread, taggedValueHandle).GetTaggedValue());
-    JSHandle<JSTaggedValue> valueStr = thread->GlobalConstants()->GetHandledValueString();
-    uint32_t capacity = static_cast<uint32_t>(linkedList->Length());
-    for (uint32_t i = 0; i < capacity; i++) {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(linkedListIterator.GetTaggedValue());
-
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPILinkedListIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-
-        JSHandle<JSObject> resultObj(thread, result);
-        if (i < elementsNum) {
-            EXPECT_EQ(linkedListIterator->GetNextIndex(), i + 1U);
-            EXPECT_EQ((JSObject::GetProperty(thread, resultObj, valueStr).GetValue()).GetTaggedValue(),
-                JSTaggedValue(i));
-        } else {
-            EXPECT_EQ(linkedListIterator->GetIteratedLinkedList(), JSTaggedValue::Undefined());
-            EXPECT_EQ((JSObject::GetProperty(thread, resultObj, valueStr).GetValue()).GetTaggedValue(),
-                JSTaggedValue::Undefined());
-        }
-    }
-
-    // test Next exception
-    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
+  JSHandle<JSAPILinkedListIterator> linkedListIterator(
+      thread, JSAPILinkedListIterator::CreateLinkedListIterator(
+                  thread, taggedValueHandle)
+                  .GetTaggedValue());
+  JSHandle<JSTaggedValue> valueStr =
+      thread->GlobalConstants()->GetHandledValueString();
+  uint32_t capacity = static_cast<uint32_t>(linkedList->Length());
+  for (uint32_t i = 0; i < capacity; i++) {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
     ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-    ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(linkedListIterator.GetTaggedValue());
 
-    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
     JSTaggedValue result = JSAPILinkedListIterator::Next(ecmaRuntimeCallInfo);
     TestHelper::TearDownFrame(thread, prev);
-    EXPECT_EQ(result, JSTaggedValue::Exception());
-    EXPECT_EXCEPTION();
 
-    // test CreateLinkedListIterator exception
-    JSHandle<JSTaggedValue> undefined(thread, JSTaggedValue::Undefined());
-    JSHandle<JSTaggedValue> result1 = JSAPILinkedListIterator::CreateLinkedListIterator(thread, undefined);
-    EXPECT_EQ(result1.GetTaggedValue(), JSTaggedValue::Exception());
-    EXPECT_EXCEPTION();
+    JSHandle<JSObject> resultObj(thread, result);
+    if (i < elementsNum) {
+      EXPECT_EQ(linkedListIterator->GetNextIndex(), i + 1U);
+      EXPECT_EQ((JSObject::GetProperty(thread, resultObj, valueStr).GetValue())
+                    .GetTaggedValue(),
+                JSTaggedValue(i));
+    } else {
+      EXPECT_EQ(linkedListIterator->GetIteratedLinkedList(),
+                JSTaggedValue::Undefined());
+      EXPECT_EQ((JSObject::GetProperty(thread, resultObj, valueStr).GetValue())
+                    .GetTaggedValue(),
+                JSTaggedValue::Undefined());
+    }
+  }
+
+  // test Next exception
+  auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+      thread, JSTaggedValue::Undefined(), 4);
+  ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+  ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
+
+  [[maybe_unused]] auto prev =
+      TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+  JSTaggedValue result = JSAPILinkedListIterator::Next(ecmaRuntimeCallInfo);
+  TestHelper::TearDownFrame(thread, prev);
+  EXPECT_EQ(result, JSTaggedValue::Exception());
+  EXPECT_EXCEPTION();
+
+  // test CreateLinkedListIterator exception
+  JSHandle<JSTaggedValue> undefined(thread, JSTaggedValue::Undefined());
+  JSHandle<JSTaggedValue> result1 =
+      JSAPILinkedListIterator::CreateLinkedListIterator(thread, undefined);
+  EXPECT_EQ(result1.GetTaggedValue(), JSTaggedValue::Exception());
+  EXPECT_EXCEPTION();
 }
-}  // namespace panda::test
+} // namespace panda::test

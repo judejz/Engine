@@ -25,16 +25,16 @@
 namespace panda::ecmascript {
 class ClassLiteral : public TaggedObject {
 public:
-    CAST_CHECK(ClassLiteral, IsClassLiteral);
+  CAST_CHECK(ClassLiteral, IsClassLiteral);
 
-    static constexpr size_t ARRAY_OFFSET = TaggedObjectSize();
+  static constexpr size_t ARRAY_OFFSET = TaggedObjectSize();
 
-    ACCESSORS(Array, ARRAY_OFFSET, IS_AOT_USED_OFFSET);
-    ACCESSORS_PRIMITIVE_FIELD(IsAOTUsed, bool, IS_AOT_USED_OFFSET, LAST_OFFSET);
+  ACCESSORS(Array, ARRAY_OFFSET, IS_AOT_USED_OFFSET);
+  ACCESSORS_PRIMITIVE_FIELD(IsAOTUsed, bool, IS_AOT_USED_OFFSET, LAST_OFFSET);
 
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
-    DECL_VISIT_OBJECT(ARRAY_OFFSET, IS_AOT_USED_OFFSET);
-    DECL_DUMP()
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  DECL_VISIT_OBJECT(ARRAY_OFFSET, IS_AOT_USED_OFFSET);
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_JSPANDAFILE_CLASS_LITERAL_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_JSPANDAFILE_CLASS_LITERAL_H

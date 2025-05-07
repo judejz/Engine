@@ -20,7 +20,8 @@
 #include <string>
 
 // create pixelMap by data, and encode to the file descriptor
-int ConvertDataToFd(const uint8_t* data, size_t size, std::string encodeFormat = "image/jpeg");
+int ConvertDataToFd(const uint8_t *data, size_t size,
+                    std::string encodeFormat = "image/jpeg");
 
 std::string GetNowTimeStr();
 

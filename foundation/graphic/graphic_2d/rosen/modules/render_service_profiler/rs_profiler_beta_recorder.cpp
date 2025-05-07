@@ -97,8 +97,8 @@ void RSProfiler::WriteBetaRecordFileThread(RSFile& file, const std::string path)
     if (!file.GetDataCopy(fileData)) {
         return;
     }
-    
-    std::thread thread([fileDataCopy{std::move(fileData)}, path]() {
+
+    std::thread thread([fileDataCopy { std::move(fileData) }, path]() {
         const std::lock_guard<std::mutex> fileSavingMutex(g_fileSavingMutex);
 
         FILE* fileCopy = Utils::FileOpen(path, "wbe");

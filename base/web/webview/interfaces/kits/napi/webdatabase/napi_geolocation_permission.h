@@ -42,28 +42,27 @@ private:
 
     static napi_value JsDeleteAllGeolocation(napi_env env, napi_callback_info info);
 
-    static void GetPermissionStateComplete(napi_env env, napi_status status, void *data);
+    static void GetPermissionStateComplete(napi_env env, napi_status status, void* data);
 
-    static void GetPermissionStatePromiseComplete(napi_env env, napi_status status, void *data);
+    static void GetPermissionStatePromiseComplete(napi_env env, napi_status status, void* data);
 
-    static void ExecuteGetPermissionState(napi_env env, void *data);
+    static void ExecuteGetPermissionState(napi_env env, void* data);
 
-    static napi_value GetPermissionStateAsync(napi_env env, napi_value *argv,
-        const std::string& origin, bool incognitoMode);
+    static napi_value GetPermissionStateAsync(
+        napi_env env, napi_value* argv, const std::string& origin, bool incognitoMode);
 
-    static napi_value GetPermissionStatePromise(napi_env env, napi_value *argv,
-        const std::string& origin, bool incognitoMode);
+    static napi_value GetPermissionStatePromise(
+        napi_env env, napi_value* argv, const std::string& origin, bool incognitoMode);
 
     static napi_value JsGetAccessibleGeolocation(napi_env env, napi_callback_info info);
 
-    static void GetOriginComplete(napi_env env, napi_status status, void *data);
+    static void GetOriginComplete(napi_env env, napi_status status, void* data);
 
-    static void GetOriginsPromiseComplete(napi_env env, napi_status status, void *data);
+    static void GetOriginsPromiseComplete(napi_env env, napi_status status, void* data);
 
-    static void ExecuteGetOrigins(napi_env env, void *data);
+    static void ExecuteGetOrigins(napi_env env, void* data);
 
-    static napi_value GetOriginsAsync(napi_env env, napi_value *argv,
-        bool incognitoMode);
+    static napi_value GetOriginsAsync(napi_env env, napi_value* argv, bool incognitoMode);
 
     static napi_value GetOriginsPromise(napi_env env, bool incognitoMode);
 

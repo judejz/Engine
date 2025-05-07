@@ -19,7 +19,7 @@
 namespace OHOS {
 namespace AAFwk {
 namespace {
-size_t FindMatchingBrackets(const std::string &str, size_t leftIndex)
+size_t FindMatchingBrackets(const std::string& str, size_t leftIndex)
 {
     int count = 0;
     for (size_t i = leftIndex + 1; i < str.size(); ++i) {
@@ -34,22 +34,21 @@ size_t FindMatchingBrackets(const std::string &str, size_t leftIndex)
     }
     return -1;
 }
-}
+} // namespace
 constexpr int32_t WANT_PARAM_WRAPPER_TWO = 2;
 
 IINTERFACE_IMPL_1(WantParamWrapper, Object, IWantParams);
-const InterfaceID g_IID_IWantParams = {
-    0xa75b9db6, 0x9813, 0x4371, 0x8848, {0xd, 0x2, 0x9, 0x6, 0x6, 0xc, 0xe, 0x6, 0xe, 0xc, 0x6, 0x8}
-};
-ErrCode WantParamWrapper::GetValue(WantParams &value)
+const InterfaceID g_IID_IWantParams = { 0xa75b9db6, 0x9813, 0x4371, 0x8848,
+    { 0xd, 0x2, 0x9, 0x6, 0x6, 0xc, 0xe, 0x6, 0xe, 0xc, 0x6, 0x8 } };
+ErrCode WantParamWrapper::GetValue(WantParams& value)
 {
     value = wantParams_;
     return ERR_OK;
 }
 
-bool WantParamWrapper::Equals(IObject &other)
+bool WantParamWrapper::Equals(IObject& other)
 {
-    WantParamWrapper *otherObj = static_cast<WantParamWrapper *>(IWantParams::Query(&other));
+    WantParamWrapper* otherObj = static_cast<WantParamWrapper*>(IWantParams::Query(&other));
     return otherObj != nullptr && otherObj->wantParams_ == wantParams_;
 }
 
@@ -62,7 +61,7 @@ std::string WantParamWrapper::ToString()
             int typeId = WantParams::GetDataType(it.second);
             result = result + "\"" + it.first + "\":{\"" + std::to_string(typeId) + "\":";
             if (IWantParams::Query(it.second) != nullptr) {
-                result = result + static_cast<WantParamWrapper *>(IWantParams::Query(it.second))->ToString();
+                result = result + static_cast<WantParamWrapper*>(IWantParams::Query(it.second))->ToString();
             } else {
                 result = result + "\"" + WantParams::GetStringByType(it.second, typeId) + "\"";
             }
@@ -79,19 +78,19 @@ std::string WantParamWrapper::ToString()
     return result;
 }
 
-sptr<IWantParams> WantParamWrapper::Box(const WantParams &value)
+sptr<IWantParams> WantParamWrapper::Box(const WantParams& value)
 {
-    sptr<IWantParams> object = new (std::nothrow)WantParamWrapper(value);
+    sptr<IWantParams> object = new (std::nothrow) WantParamWrapper(value);
     return object;
 }
 
-sptr<IWantParams> WantParamWrapper::Box(WantParams &&value)
+sptr<IWantParams> WantParamWrapper::Box(WantParams&& value)
 {
     sptr<IWantParams> object = new (std::nothrow) WantParamWrapper(std::move(value));
     return object;
 }
 
-WantParams WantParamWrapper::Unbox(IWantParams *object)
+WantParams WantParamWrapper::Unbox(IWantParams* object)
 {
     WantParams value;
     if (object != nullptr) {
@@ -99,7 +98,7 @@ WantParams WantParamWrapper::Unbox(IWantParams *object)
     }
     return value;
 }
-bool WantParamWrapper::ValidateStr(const std::string &str)
+bool WantParamWrapper::ValidateStr(const std::string& str)
 {
     if (str == "" || str == "{}" || str == "{\"\"}") {
         return false;
@@ -125,7 +124,7 @@ bool WantParamWrapper::ValidateStr(const std::string &str)
     return true;
 }
 
-sptr<IWantParams> WantParamWrapper::Parse(const std::string &str)
+sptr<IWantParams> WantParamWrapper::Parse(const std::string& str)
 {
     WantParams wantPaqrams;
     std::string key = "";
@@ -176,7 +175,7 @@ sptr<IWantParams> WantParamWrapper::Parse(const std::string &str)
     return iwantParams;
 }
 
-WantParams WantParamWrapper::ParseWantParams(const std::string &str)
+WantParams WantParamWrapper::ParseWantParams(const std::string& str)
 {
     WantParams wantPaqrams;
     std::string key = "";
@@ -216,8 +215,8 @@ WantParams WantParamWrapper::ParseWantParams(const std::string &str)
                 strnum = str.find('"', strnum);
             } else {
                 strnum++;
-                wantPaqrams.SetParam(key,
-                    WantParams::GetInterfaceByType(typeId, str.substr(strnum, str.find('"', strnum) - strnum)));
+                wantPaqrams.SetParam(
+                    key, WantParams::GetInterfaceByType(typeId, str.substr(strnum, str.find('"', strnum) - strnum)));
                 strnum = str.find('"', strnum);
                 typeId = 0;
                 key = "";
@@ -227,7 +226,7 @@ WantParams WantParamWrapper::ParseWantParams(const std::string &str)
     return wantPaqrams;
 }
 
-WantParams WantParamWrapper::ParseWantParamsWithBrackets(const std::string &str)
+WantParams WantParamWrapper::ParseWantParamsWithBrackets(const std::string& str)
 {
     WantParams wantPaqrams;
     std::string key = "";
@@ -270,8 +269,8 @@ WantParams WantParamWrapper::ParseWantParamsWithBrackets(const std::string &str)
             } else {
                 strnum++;
                 auto index = FindMatchingBrackets(str, type_index_before - 1);
-                wantPaqrams.SetParam(key,
-                    WantParams::GetInterfaceByType(typeId, str.substr(strnum, index - 1 - strnum)));
+                wantPaqrams.SetParam(
+                    key, WantParams::GetInterfaceByType(typeId, str.substr(strnum, index - 1 - strnum)));
                 strnum = index + 1;
                 typeId = 0;
                 key = "";
@@ -280,5 +279,5 @@ WantParams WantParamWrapper::ParseWantParamsWithBrackets(const std::string &str)
     }
     return wantPaqrams;
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

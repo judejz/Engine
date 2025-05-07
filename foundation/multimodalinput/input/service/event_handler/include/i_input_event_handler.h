@@ -29,33 +29,34 @@ namespace OHOS {
 namespace MMI {
 class IInputEventHandler {
 public:
-    IInputEventHandler() = default;
-    DISALLOW_COPY_AND_MOVE(IInputEventHandler);
-    virtual ~IInputEventHandler() = default;
+  IInputEventHandler() = default;
+  DISALLOW_COPY_AND_MOVE(IInputEventHandler);
+  virtual ~IInputEventHandler() = default;
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-    virtual void HandleKeyEvent(const std::shared_ptr<KeyEvent> keyEvent) = 0;
+  virtual void HandleKeyEvent(const std::shared_ptr<KeyEvent> keyEvent) = 0;
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    virtual void HandlePointerEvent(const std::shared_ptr<PointerEvent> pointerEvent) = 0;
+  virtual void
+  HandlePointerEvent(const std::shared_ptr<PointerEvent> pointerEvent) = 0;
 #endif // OHOS_BUILD_ENABLE_POINTER
 #ifdef OHOS_BUILD_ENABLE_TOUCH
-    virtual void HandleTouchEvent(const std::shared_ptr<PointerEvent> pointerEvent) = 0;
+  virtual void
+  HandleTouchEvent(const std::shared_ptr<PointerEvent> pointerEvent) = 0;
 #endif // OHOS_BUILD_ENABLE_TOUCH
 #ifdef OHOS_BUILD_ENABLE_SWITCH
-    virtual void HandleSwitchEvent(const std::shared_ptr<SwitchEvent> switchEvent)
-    {
-        if (nextHandler_ != nullptr) {
-            nextHandler_->HandleSwitchEvent(switchEvent);
-        }
+  virtual void
+  HandleSwitchEvent(const std::shared_ptr<SwitchEvent> switchEvent) {
+    if (nextHandler_ != nullptr) {
+      nextHandler_->HandleSwitchEvent(switchEvent);
     }
+  }
 #endif // OHOS_BUILD_ENABLE_SWITCH
-    virtual void SetNext(std::shared_ptr<IInputEventHandler> nextHandler)
-    {
-        nextHandler_ = nextHandler;
-    };
+  virtual void SetNext(std::shared_ptr<IInputEventHandler> nextHandler) {
+    nextHandler_ = nextHandler;
+  };
 
 protected:
-    std::shared_ptr<IInputEventHandler> nextHandler_ { nullptr };
+  std::shared_ptr<IInputEventHandler> nextHandler_{nullptr};
 };
 } // namespace MMI
 } // namespace OHOS

@@ -15,61 +15,60 @@
 
 #include "tsPropertySignature.h"
 
-#include <typescript/checker.h>
-#include <ir/expressions/literals/numberLiteral.h>
-#include <ir/astDump.h>
-#include <ir/typeNode.h>
 #include <binder/scope.h>
+#include <ir/astDump.h>
+#include <ir/expressions/literals/numberLiteral.h>
+#include <ir/typeNode.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void TSPropertySignature::Iterate(const NodeTraverser &cb) const
-{
-    cb(key_);
+void TSPropertySignature::Iterate(const NodeTraverser &cb) const {
+  cb(key_);
 
-    if (typeAnnotation_) {
-        cb(typeAnnotation_);
-    }
+  if (typeAnnotation_) {
+    cb(typeAnnotation_);
+  }
 }
 
-void TSPropertySignature::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSPropertySignature"},
-                 {"computed", computed_},
-                 {"optional", optional_},
-                 {"readonly", readonly_},
-                 {"key", key_},
-                 {"typeAnnotation", AstDumper::Optional(typeAnnotation_)}});
+void TSPropertySignature::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSPropertySignature"},
+               {"computed", computed_},
+               {"optional", optional_},
+               {"readonly", readonly_},
+               {"key", key_},
+               {"typeAnnotation", AstDumper::Optional(typeAnnotation_)}});
 }
 
-void TSPropertySignature::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void TSPropertySignature::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSPropertySignature::Check(checker::Checker *checker) const
-{
-    if (typeAnnotation_) {
-        typeAnnotation_->Check(checker);
-    }
+checker::Type *TSPropertySignature::Check(checker::Checker *checker) const {
+  if (typeAnnotation_) {
+    typeAnnotation_->Check(checker);
+  }
 
-    if (computed_) {
-        checker->CheckComputedPropertyName(key_);
-    }
+  if (computed_) {
+    checker->CheckComputedPropertyName(key_);
+  }
 
-    if (typeAnnotation_) {
-        Variable()->SetTsType(typeAnnotation_->AsTypeNode()->GetType(checker));
-        return nullptr;
-    }
-
-    checker->ThrowTypeError("Property implicitly has an 'any' type.", Start());
+  if (typeAnnotation_) {
+    Variable()->SetTsType(typeAnnotation_->AsTypeNode()->GetType(checker));
     return nullptr;
+  }
+
+  checker->ThrowTypeError("Property implicitly has an 'any' type.", Start());
+  return nullptr;
 }
 
-void TSPropertySignature::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    key_ = std::get<ir::AstNode *>(cb(key_))->AsExpression();
+void TSPropertySignature::UpdateSelf(const NodeUpdater &cb,
+                                     [[maybe_unused]] binder::Binder *binder) {
+  key_ = std::get<ir::AstNode *>(cb(key_))->AsExpression();
 
-    if (typeAnnotation_) {
-        typeAnnotation_ = std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
-    }
+  if (typeAnnotation_) {
+    typeAnnotation_ =
+        std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

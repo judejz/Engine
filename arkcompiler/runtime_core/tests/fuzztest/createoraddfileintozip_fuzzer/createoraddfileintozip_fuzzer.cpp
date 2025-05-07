@@ -18,38 +18,37 @@
 #include "libziparchive/zip_archive.h"
 
 namespace OHOS {
-    void CreateOrAddFileIntoZipFuzzTest(const uint8_t* data, size_t size)
+void CreateOrAddFileIntoZipFuzzTest(const uint8_t *data, size_t size)
+{
+    std::string str(data, data + size);
     {
-        std::string str(data, data + size);
-        {
-            // zipOpen test
-            const char* zipname = nullptr;
-            const char* filename = str.c_str();
-            panda::CreateOrAddFileIntoZip(zipname, filename, data, size, APPEND_STATUS_CREATE, Z_NO_COMPRESSION);
-            (void)remove(zipname);
-        }
-        {
-            // zipOpenNewFileInZip test
-            const char* zipname = str.c_str();
-            const char* filename = nullptr;
-            panda::CreateOrAddFileIntoZip(zipname, filename, data, size, APPEND_STATUS_CREATE, Z_NO_COMPRESSION);
-            (void)remove(zipname);
-        }
-        {
-            // zipWriteInFileInZip test
-            const char* zipname = str.c_str();
-            const char* filename = panda::panda_file::ARCHIVE_FILENAME;
-            panda::CreateOrAddFileIntoZip(zipname, filename, data, 0, APPEND_STATUS_CREATE, Z_NO_COMPRESSION);
-            (void)remove(zipname);
-        }
+        // zipOpen test
+        const char *zipname = nullptr;
+        const char *filename = str.c_str();
+        panda::CreateOrAddFileIntoZip(zipname, filename, data, size, APPEND_STATUS_CREATE, Z_NO_COMPRESSION);
+        (void)remove(zipname);
+    }
+    {
+        // zipOpenNewFileInZip test
+        const char *zipname = str.c_str();
+        const char *filename = nullptr;
+        panda::CreateOrAddFileIntoZip(zipname, filename, data, size, APPEND_STATUS_CREATE, Z_NO_COMPRESSION);
+        (void)remove(zipname);
+    }
+    {
+        // zipWriteInFileInZip test
+        const char *zipname = str.c_str();
+        const char *filename = panda::panda_file::ARCHIVE_FILENAME;
+        panda::CreateOrAddFileIntoZip(zipname, filename, data, 0, APPEND_STATUS_CREATE, Z_NO_COMPRESSION);
+        (void)remove(zipname);
     }
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::CreateOrAddFileIntoZipFuzzTest(data, size);
     return 0;
 }
-

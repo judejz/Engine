@@ -25,9 +25,11 @@
 namespace OHOS {
 namespace CertFramework {
 
-bool BuildX509CertChainValidateParams(napi_env env, napi_value arg, HcfX509CertChainValidateParams &param);
+bool BuildX509CertChainValidateParams(napi_env env, napi_value arg,
+                                      HcfX509CertChainValidateParams &param);
 void FreeX509CertChainValidateParams(HcfX509CertChainValidateParams &param);
-void FreeTrustAnchorArray(HcfX509TrustAnchorArray *trustAnchorArray, bool freeCertFlag);
+void FreeTrustAnchorArray(HcfX509TrustAnchorArray *trustAnchorArray,
+                          bool freeCertFlag);
 
 } // namespace CertFramework
 } // namespace OHOS

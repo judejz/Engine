@@ -22,7 +22,7 @@
 
 namespace panda::es2panda::binder {
 class LocalVariable;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::checker {
 
@@ -34,28 +34,25 @@ class GlobalTypesHolder;
 
 class ObjectDescriptor {
 public:
-    explicit ObjectDescriptor(ArenaAllocator *allocator)
-        : properties(allocator->Adapter()),
-          callSignatures(allocator->Adapter()),
-          constructSignatures(allocator->Adapter())
-    {
-    }
+  explicit ObjectDescriptor(ArenaAllocator *allocator)
+      : properties(allocator->Adapter()), callSignatures(allocator->Adapter()),
+        constructSignatures(allocator->Adapter()) {}
 
-    ~ObjectDescriptor() = default;
-    NO_COPY_SEMANTIC(ObjectDescriptor);
-    NO_MOVE_SEMANTIC(ObjectDescriptor);
+  ~ObjectDescriptor() = default;
+  NO_COPY_SEMANTIC(ObjectDescriptor);
+  NO_MOVE_SEMANTIC(ObjectDescriptor);
 
-    binder::LocalVariable *FindProperty(const util::StringView &name) const;
-    void Copy(ArenaAllocator *allocator, ObjectDescriptor *copiedDesc, TypeRelation *relation,
-              GlobalTypesHolder *globalTypes);
+  binder::LocalVariable *FindProperty(const util::StringView &name) const;
+  void Copy(ArenaAllocator *allocator, ObjectDescriptor *copiedDesc,
+            TypeRelation *relation, GlobalTypesHolder *globalTypes);
 
-    ArenaVector<binder::LocalVariable *> properties;
-    ArenaVector<Signature *> callSignatures;
-    ArenaVector<Signature *> constructSignatures;
-    IndexInfo *stringIndexInfo {};
-    IndexInfo *numberIndexInfo {};
+  ArenaVector<binder::LocalVariable *> properties;
+  ArenaVector<Signature *> callSignatures;
+  ArenaVector<Signature *> constructSignatures;
+  IndexInfo *stringIndexInfo{};
+  IndexInfo *numberIndexInfo{};
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_OBJECT_DESCRIPTOR_H */

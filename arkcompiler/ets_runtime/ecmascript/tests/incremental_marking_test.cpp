@@ -27,40 +27,41 @@ using namespace panda::ecmascript;
 namespace panda::test {
 class IncrementalMarkingTest : public BaseTestWithScope<false> {
 public:
-    void SetUp() override
-    {
-        JSRuntimeOptions options;
-        instance = JSNApi::CreateEcmaVM(options);
-        ASSERT_TRUE(instance != nullptr) << "Cannot create EcmaVM";
-        thread = instance->GetJSThread();
-        thread->ManagedCodeBegin();
-        scope = new EcmaHandleScope(thread);
-        instance->SetEnableForceGC(false);
-    }
+  void SetUp() override {
+    JSRuntimeOptions options;
+    instance = JSNApi::CreateEcmaVM(options);
+    ASSERT_TRUE(instance != nullptr) << "Cannot create EcmaVM";
+    thread = instance->GetJSThread();
+    thread->ManagedCodeBegin();
+    scope = new EcmaHandleScope(thread);
+    instance->SetEnableForceGC(false);
+  }
 
-    JSHandle<TaggedArray> CreateTaggedArray(uint32_t length, JSTaggedValue initVal, MemSpaceType spaceType)
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        return factory->NewTaggedArray(length, initVal, spaceType);
-    }
+  JSHandle<TaggedArray> CreateTaggedArray(uint32_t length,
+                                          JSTaggedValue initVal,
+                                          MemSpaceType spaceType) {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    return factory->NewTaggedArray(length, initVal, spaceType);
+  }
 };
 
-HWTEST_F_L0(IncrementalMarkingTest, PerformanceWithIncrementalMarking)
-{
-    uint32_t length = 1_KB;
-    JSHandle<TaggedArray> rootArray =
-        CreateTaggedArray(length, JSTaggedValue::Undefined(), MemSpaceType::OLD_SPACE);
-    for (uint32_t i = 0; i < length; i++) {
-        auto array = CreateTaggedArray(length, JSTaggedValue::Undefined(), MemSpaceType::OLD_SPACE);
-        rootArray->Set(thread, i, array);
-    }
-    auto heap = const_cast<Heap *>(thread->GetEcmaVM()->GetHeap());
-    heap->EnableNotifyIdle();
-    heap->SetIdleTask(IdleTaskType::INCREMENTAL_MARK);  // incremental mark
-    for (uint32_t i = 0; i < length; i++) {
-        auto array = CreateTaggedArray(length, JSTaggedValue::Undefined(), MemSpaceType::OLD_SPACE);
-        rootArray->Set(thread, i, array);
-    }
-    heap->CollectGarbage(TriggerGCType::OLD_GC);
+HWTEST_F_L0(IncrementalMarkingTest, PerformanceWithIncrementalMarking) {
+  uint32_t length = 1_KB;
+  JSHandle<TaggedArray> rootArray = CreateTaggedArray(
+      length, JSTaggedValue::Undefined(), MemSpaceType::OLD_SPACE);
+  for (uint32_t i = 0; i < length; i++) {
+    auto array = CreateTaggedArray(length, JSTaggedValue::Undefined(),
+                                   MemSpaceType::OLD_SPACE);
+    rootArray->Set(thread, i, array);
+  }
+  auto heap = const_cast<Heap *>(thread->GetEcmaVM()->GetHeap());
+  heap->EnableNotifyIdle();
+  heap->SetIdleTask(IdleTaskType::INCREMENTAL_MARK); // incremental mark
+  for (uint32_t i = 0; i < length; i++) {
+    auto array = CreateTaggedArray(length, JSTaggedValue::Undefined(),
+                                   MemSpaceType::OLD_SPACE);
+    rootArray->Set(thread, i, array);
+  }
+  heap->CollectGarbage(TriggerGCType::OLD_GC);
 }
-}  // namespace panda::test
+} // namespace panda::test

@@ -23,13 +23,12 @@ namespace panda::ecmascript::ohos {
 
 class OhosParams {
 public:
-    static bool IsEdenGCEnable()
-    {
-    #ifdef OHOS_GET_PARAMETER
-        return OHOS::system::GetBoolParameter("persist.ark.edengc.enable", false);
-    #endif
-        return false;
-    }
+  static bool IsEdenGCEnable() {
+#ifdef OHOS_GET_PARAMETER
+    return OHOS::system::GetBoolParameter("persist.ark.edengc.enable", false);
+#endif
+    return false;
+  }
 };
-}
-#endif  // ECMASCRIPT_OHOS_PARAMS_H
+} // namespace panda::ecmascript::ohos
+#endif // ECMASCRIPT_OHOS_PARAMS_H

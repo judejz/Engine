@@ -58,11 +58,11 @@ public:
                     ArenaAllocator allocator {SpaceType::SPACE_TYPE_COMPILER};
                     ArenaAllocator local_allocator {SpaceType::SPACE_TYPE_COMPILER, nullptr, true};
 
-                    auto method_ptr = reinterpret_cast<compiler::RuntimeInterface::MethodPtr>(
-                        mda.GetMethodId().GetOffset());
+                    auto method_ptr =
+                        reinterpret_cast<compiler::RuntimeInterface::MethodPtr>(mda.GetMethodId().GetOffset());
                     panda::BytecodeOptimizerRuntimeAdapter adapter(mda.GetPandaFile());
                     auto *graph = allocator.New<Graph>(&allocator, &local_allocator, Arch::NONE, method_ptr, &adapter,
-                                                        false, nullptr, true, true);
+                                                       false, nullptr, true, true);
                     graph->RunPass<panda::compiler::IrBuilder>();
 
                     auto method_name = std::string(utf::Mutf8AsCString(pfile->GetStringData(mda.GetNameId()).data));
@@ -78,8 +78,8 @@ public:
 
     template <class Callback>
     void TestBuildGraphFromFunc(pandasm::Program &prog, const char *method_name,
-        pandasm::AsmEmitter::PandaFileToPandaAsmMaps &maps, bytecodeopt::BytecodeOptIrInterface &ir_interface,
-        const Callback &cb)
+                                pandasm::AsmEmitter::PandaFileToPandaAsmMaps &maps,
+                                bytecodeopt::BytecodeOptIrInterface &ir_interface, const Callback &cb)
     {
         auto pfile = pandasm::AsmEmitter::Emit(prog, &maps);
         for (uint32_t id : pfile->GetClasses()) {
@@ -94,8 +94,8 @@ public:
                 ArenaAllocator allocator {SpaceType::SPACE_TYPE_COMPILER};
                 ArenaAllocator local_allocator {SpaceType::SPACE_TYPE_COMPILER, nullptr, true};
 
-                auto method_ptr = reinterpret_cast<compiler::RuntimeInterface::MethodPtr>(
-                    mda.GetMethodId().GetOffset());
+                auto method_ptr =
+                    reinterpret_cast<compiler::RuntimeInterface::MethodPtr>(mda.GetMethodId().GetOffset());
                 panda::BytecodeOptimizerRuntimeAdapter adapter(mda.GetPandaFile());
                 auto *graph = allocator.New<Graph>(&allocator, &local_allocator, Arch::NONE, method_ptr, &adapter,
                                                    false, nullptr, true, true);
@@ -106,6 +106,6 @@ public:
     }
 };
 
-} // namespace panda::compiler
+}  // namespace panda::compiler
 
 #endif  // GRAPH_TEST_H

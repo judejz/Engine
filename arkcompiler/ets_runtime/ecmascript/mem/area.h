@@ -19,58 +19,34 @@
 namespace panda::ecmascript {
 class Area {
 public:
-    Area(uintptr_t begin, size_t capacity)
-        // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic)
-        : begin_(begin), end_(begin + capacity), next_(nullptr), prev_(nullptr)
-    {
-    }
-    ~Area() = default;
-    NO_COPY_SEMANTIC(Area);
-    NO_MOVE_SEMANTIC(Area);
+  Area(uintptr_t begin, size_t capacity)
+      // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+      : begin_(begin), end_(begin + capacity), next_(nullptr), prev_(nullptr) {}
+  ~Area() = default;
+  NO_COPY_SEMANTIC(Area);
+  NO_MOVE_SEMANTIC(Area);
 
-    uintptr_t GetBegin() const
-    {
-        return begin_;
-    }
+  uintptr_t GetBegin() const { return begin_; }
 
-    uintptr_t GetEnd() const
-    {
-        return end_;
-    }
+  uintptr_t GetEnd() const { return end_; }
 
-    void LinkPrev(Area *prev)
-    {
-        prev_ = prev;
-    }
+  void LinkPrev(Area *prev) { prev_ = prev; }
 
-    void LinkNext(Area *next)
-    {
-        next_ = next;
-    }
+  void LinkNext(Area *next) { next_ = next; }
 
-    size_t GetSize()
-    {
-        return end_ - begin_;
-    }
+  size_t GetSize() { return end_ - begin_; }
 
 private:
-    template<class T>
-    friend class EcmaList;
-    friend class Worker;
-    Area *GetPrev() const
-    {
-        return prev_;
-    }
+  template <class T> friend class EcmaList;
+  friend class Worker;
+  Area *GetPrev() const { return prev_; }
 
-    Area *GetNext() const
-    {
-        return next_;
-    }
-    uintptr_t begin_;
-    uintptr_t end_;
-    Area *next_;
-    Area *prev_;
+  Area *GetNext() const { return next_; }
+  uintptr_t begin_;
+  uintptr_t end_;
+  Area *next_;
+  Area *prev_;
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_MEM_AREA_H
+#endif // ECMASCRIPT_MEM_AREA_H

@@ -19,10 +19,10 @@
 #include <cstdint>
 #include <securec.h>
 
-#include "ui/rs_canvas_node.h"
 #include "common/rs_common_def.h"
 #include "modifier/rs_property.h"
 #include "render/rs_image.h"
+#include "ui/rs_canvas_node.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -52,7 +52,6 @@ T GetData()
     return object;
 }
 
-
 bool TestProperty(const uint8_t* data, size_t size)
 {
     if (data == nullptr) {
@@ -79,4 +78,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::Rosen::TestProperty(data, size);
     return 0;
 }
-

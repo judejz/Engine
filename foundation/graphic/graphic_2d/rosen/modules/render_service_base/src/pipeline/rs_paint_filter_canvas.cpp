@@ -13,13 +13,12 @@
  * limitations under the License.
  */
 
-#include "pipeline/rs_display_render_node.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 
 #include <algorithm>
 
 #include "draw/canvas.h"
-
+#include "pipeline/rs_display_render_node.h"
 #include "platform/common/rs_log.h"
 
 namespace OHOS {
@@ -434,8 +433,8 @@ void RSPaintFilterCanvasBase::DrawImageNine(const Drawing::Image* image, const D
 #endif
 }
 
-void RSPaintFilterCanvasBase::DrawImageLattice(const Drawing::Image* image, const Drawing::Lattice& lattice,
-    const Drawing::Rect& dst, Drawing::FilterMode filter)
+void RSPaintFilterCanvasBase::DrawImageLattice(
+    const Drawing::Image* image, const Drawing::Lattice& lattice, const Drawing::Rect& dst, Drawing::FilterMode filter)
 {
 #ifdef ENABLE_RECORDING_DCL
     for (auto iter = pCanvasList_.begin(); iter != pCanvasList_.end(); ++iter) {
@@ -466,8 +465,8 @@ void RSPaintFilterCanvasBase::DrawImage(
 #endif
 }
 
-void RSPaintFilterCanvasBase::DrawImageRect(const Image& image, const Rect& src, const Rect& dst,
-    const SamplingOptions& sampling, SrcRectConstraint constraint)
+void RSPaintFilterCanvasBase::DrawImageRect(
+    const Image& image, const Rect& src, const Rect& dst, const SamplingOptions& sampling, SrcRectConstraint constraint)
 {
 #ifdef ENABLE_RECORDING_DCL
     for (auto iter = pCanvasList_.begin(); iter != pCanvasList_.end(); ++iter) {
@@ -573,8 +572,8 @@ void RSPaintFilterCanvasBase::ClipRoundRect(const RoundRect& roundRect, ClipOp o
 #endif
 }
 
-void RSPaintFilterCanvasBase::ClipRoundRect(const Drawing::Rect& rect,
-    std::vector<Drawing::Point>& pts, bool doAntiAlias)
+void RSPaintFilterCanvasBase::ClipRoundRect(
+    const Drawing::Rect& rect, std::vector<Drawing::Point>& pts, bool doAntiAlias)
 {
 #ifdef ENABLE_RECORDING_DCL
     for (auto iter = pCanvasList_.begin(); iter != pCanvasList_.end(); ++iter) {
@@ -942,7 +941,7 @@ bool RSPaintFilterCanvasBase::DrawBlurImage(const Drawing::Image& image, const D
 
 std::array<int, 2> RSPaintFilterCanvasBase::CalcHpsBluredImageDimension(const Drawing::HpsBlurParameter& blurParams)
 {
-    std::array<int, 2> result = {0, 0}; // There are 2 variables
+    std::array<int, 2> result = { 0, 0 }; // There are 2 variables
 #ifdef ENABLE_RECORDING_DCL
     for (auto iter = pCanvasList_.begin(); iter != pCanvasList_.end(); ++iter) {
         if ((*iter) != nullptr) {
@@ -1054,7 +1053,7 @@ CoreCanvas& RSPaintFilterCanvas::AttachBrush(const Brush& brush)
     return *this;
 }
 
-template <typename T>
+template<typename T>
 void RSPaintFilterCanvas::PaintFilter(T& paint)
 {
     Filter filter = paint.GetFilter();
@@ -1121,7 +1120,6 @@ Drawing::Canvas* RSPaintFilterCanvas::GetRecordingCanvas() const
 {
     return recordingState_ ? canvas_ : nullptr;
 }
-
 
 bool RSPaintFilterCanvas::GetRecordingState() const
 {
@@ -1374,8 +1372,8 @@ Drawing::Rect RSPaintFilterCanvas::GetVisibleRect() const
     return visibleRect_;
 }
 
-std::optional<Drawing::Rect> RSPaintFilterCanvas::GetLocalClipBounds(const Drawing::Canvas& canvas,
-    const Drawing::RectI* clipRect)
+std::optional<Drawing::Rect> RSPaintFilterCanvas::GetLocalClipBounds(
+    const Drawing::Canvas& canvas, const Drawing::RectI* clipRect)
 {
     // if clipRect is explicitly specified, use it as the device clip bounds
     Drawing::Rect bounds = Rect((clipRect != nullptr) ? *clipRect : canvas.GetDeviceClipBounds());
@@ -1395,7 +1393,6 @@ std::optional<Drawing::Rect> RSPaintFilterCanvas::GetLocalClipBounds(const Drawi
     return dst;
 }
 
-
 void RSPaintFilterCanvas::SetEffectData(const std::shared_ptr<RSPaintFilterCanvas::CachedEffectData>& effectData)
 {
     envStack_.top().effectData_ = effectData;
@@ -1406,15 +1403,15 @@ const std::shared_ptr<RSPaintFilterCanvas::CachedEffectData>& RSPaintFilterCanva
     return envStack_.top().effectData_;
 }
 
-void RSPaintFilterCanvas::ReplaceMainScreenData(std::shared_ptr<Drawing::Surface>& offscreenSurface,
-    std::shared_ptr<RSPaintFilterCanvas>& offscreenCanvas)
+void RSPaintFilterCanvas::ReplaceMainScreenData(
+    std::shared_ptr<Drawing::Surface>& offscreenSurface, std::shared_ptr<RSPaintFilterCanvas>& offscreenCanvas)
 {
     if (offscreenSurface != nullptr && offscreenCanvas != nullptr) {
         storeMainScreenSurface_.push(surface_);
         storeMainScreenCanvas_.push(canvas_);
         surface_ = offscreenSurface.get();
         canvas_ = offscreenCanvas.get();
-        OffscreenData offscreenData = {offscreenSurface, offscreenCanvas};
+        OffscreenData offscreenData = { offscreenSurface, offscreenCanvas };
         offscreenDataList_.push(offscreenData);
     }
 }
@@ -1456,8 +1453,8 @@ RSPaintFilterCanvas::CanvasStatus RSPaintFilterCanvas::GetCanvasStatus() const
     return { GetAlpha(), GetTotalMatrix(), GetEffectData() };
 }
 
-RSPaintFilterCanvas::CachedEffectData::CachedEffectData(std::shared_ptr<Drawing::Image>&& image,
-    const Drawing::RectI& rect)
+RSPaintFilterCanvas::CachedEffectData::CachedEffectData(
+    std::shared_ptr<Drawing::Image>&& image, const Drawing::RectI& rect)
     : cachedImage_(image), cachedRect_(rect), cachedMatrix_(Drawing::Matrix())
 {}
 

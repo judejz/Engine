@@ -22,11 +22,12 @@
 #include <string>
 #include <vector>
 
+#include "interfaces/inner_api/ace/ace_forward_compatibility.h"
+
 #include "base/json/json_util.h"
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 #include "base/utils/string_utils.h"
-#include "interfaces/inner_api/ace/ace_forward_compatibility.h"
 
 namespace OHOS::Ace {
 

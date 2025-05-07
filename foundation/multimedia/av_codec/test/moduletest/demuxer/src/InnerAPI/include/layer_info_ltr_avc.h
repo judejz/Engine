@@ -356,4 +356,4 @@ auto FrameLayerInfoLTRAvc = R"([
     {"frameId": 329, "dts": 10900000, "layer": 0, "discardable": true}
 ])"_json;
 
-#endif //LAYER_INFO_LTR_AVC_H
+#endif // LAYER_INFO_LTR_AVC_H

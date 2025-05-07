@@ -23,12 +23,14 @@ namespace panda {
 /// Iterable concept
 
 template <typename T, typename = void>
-struct is_iterable : public std::false_type {};  // NOLINT(readability-identifier-naming)
+struct is_iterable : public std::false_type {
+};  // NOLINT(readability-identifier-naming)
 
 template <typename T>
 struct is_iterable<  // NOLINT(readability-identifier-naming)
     T, std::void_t<typename T::iterator, decltype(std::declval<T>().begin()), decltype(std::declval<T>().end())>>
-    : public std::true_type {};
+    : public std::true_type {
+};
 
 template <typename T>
 // NOLINTNEXTLINE(readability-identifier-naming, misc-definitions-in-headers)
@@ -40,7 +42,8 @@ template <typename T>
 struct is_random_access_iterable  // NOLINT(readability-identifier-naming)
     : public std::bool_constant<is_iterable_v<T> &&
                                 std::is_same_v<typename std::iterator_traits<typename T::iterator>::iterator_category,
-                                               std::random_access_iterator_tag>> {};
+                                               std::random_access_iterator_tag>> {
+};
 
 template <typename T>
 // NOLINTNEXTLINE(readability-identifier-naming, misc-definitions-in-headers)
@@ -52,7 +55,8 @@ template <typename T>
 struct is_forward_iterable  // NOLINT(readability-identifier-naming)
     : public std::bool_constant<is_iterable_v<T> &&
                                 std::is_same_v<typename std::iterator_traits<typename T::iterator>::iterator_category,
-                                               std::forward_iterator_tag>> {};
+                                               std::forward_iterator_tag>> {
+};
 
 template <typename T>
 // NOLINTNEXTLINE(readability-identifier-naming, misc-definitions-in-headers)
@@ -61,12 +65,14 @@ constexpr bool is_forward_iterable_v = is_forward_iterable<T>::value;
 /// Vectorable concept
 
 template <class V, typename = void>
-struct is_vectorable : public std::false_type {};  // NOLINT(readability-identifier-naming)
+struct is_vectorable : public std::false_type {
+};  // NOLINT(readability-identifier-naming)
 
 template <class V>
 struct is_vectorable<  // NOLINT(readability-identifier-naming)
     V, std::void_t<typename V::value_type, typename V::allocator_type, decltype(std::declval<V>().size()),
-                   decltype(std::declval<V>().data())>> : public std::bool_constant<is_random_access_iterable_v<V>> {};
+                   decltype(std::declval<V>().data())>> : public std::bool_constant<is_random_access_iterable_v<V>> {
+};
 
 template <class V>
 // NOLINTNEXTLINE(readability-identifier-naming, misc-definitions-in-headers)
@@ -75,13 +81,15 @@ constexpr bool is_vectorable_v = is_vectorable<V>::value;
 /// Stringable concept
 
 template <class S, typename = void>
-struct is_stringable : public std::false_type {};  // NOLINT(readability-identifier-naming)
+struct is_stringable : public std::false_type {
+};  // NOLINT(readability-identifier-naming)
 
 template <class S>
 struct is_stringable<  // NOLINT(readability-identifier-naming)
     S, std::void_t<typename S::value_type, typename S::allocator_type, typename S::traits_type,
                    decltype(std::declval<S>().length()), decltype(std::declval<S>().data())>>
-    : public std::bool_constant<is_random_access_iterable_v<S>> {};
+    : public std::bool_constant<is_random_access_iterable_v<S>> {
+};
 
 template <class S>
 // NOLINTNEXTLINE(readability-identifier-naming, misc-definitions-in-headers)
@@ -90,13 +98,15 @@ constexpr bool is_stringable_v = is_stringable<S>::value;
 /// Hash mappable concept
 
 template <class HM, typename = void>
-struct is_hash_mappable : public std::false_type {};  // NOLINT(readability-identifier-naming)
+struct is_hash_mappable : public std::false_type {
+};  // NOLINT(readability-identifier-naming)
 
 template <class HM>
 struct is_hash_mappable<  // NOLINT(readability-identifier-naming)
     HM, std::void_t<typename HM::key_type, typename HM::mapped_type, typename HM::value_type, typename HM::hasher,
                     typename HM::key_equal, typename HM::allocator_type, decltype(std::declval<HM>().size())>>
-    : public std::bool_constant<is_forward_iterable_v<HM>> {};
+    : public std::bool_constant<is_forward_iterable_v<HM>> {
+};
 
 template <class HM>
 // NOLINTNEXTLINE(readability-identifier-naming, misc-definitions-in-headers)
@@ -110,11 +120,13 @@ constexpr bool is_hash_mappable_v = is_hash_mappable<HM>::value;
 
 template <class T>
 // NOLINTNEXTLINE(readability-identifier-naming)
-struct is_unbounded_array : public std::false_type {};
+struct is_unbounded_array : public std::false_type {
+};
 
 template <class T>
 // NOLINTNEXTLINE(readability-identifier-naming, modernize-avoid-c-arrays)
-struct is_unbounded_array<T[]> : public std::true_type {};
+struct is_unbounded_array<T[]> : public std::true_type {
+};
 
 template <class T>
 // NOLINTNEXTLINE(readability-identifier-naming, misc-definitions-in-headers)
@@ -124,11 +136,13 @@ constexpr bool is_unbounded_array_v = is_unbounded_array<T>::value;
 
 template <class T>
 // NOLINTNEXTLINE(readability-identifier-naming)
-struct is_bounded_array : public std::false_type {};
+struct is_bounded_array : public std::false_type {
+};
 
 template <class T, size_t N>
 // NOLINTNEXTLINE(readability-identifier-naming, modernize-avoid-c-arrays)
-struct is_bounded_array<T[N]> : public std::true_type {};
+struct is_bounded_array<T[N]> : public std::true_type {
+};
 
 template <class T>
 // NOLINTNEXTLINE(readability-identifier-naming, misc-definitions-in-headers)

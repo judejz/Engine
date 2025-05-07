@@ -48,7 +48,8 @@ public:
  * @tc.type: FUNC
  * @tc.require: issueNumber
  */
-HWTEST_F(OptimizeBytecodeTest, optimize_bytecode_test_001, TestSize.Level1) {
+HWTEST_F(OptimizeBytecodeTest, optimize_bytecode_test_001, TestSize.Level1)
+{
     const auto source = R"(
         .language ECMAScript
         .array array_unsigned_byte u8 3 { 1 2 3 }
@@ -104,7 +105,8 @@ HWTEST_F(OptimizeBytecodeTest, optimize_bytecode_test_001, TestSize.Level1) {
  * @tc.type: FUNC
  * @tc.require: issueNumber
  */
-HWTEST_F(OptimizeBytecodeTest, optimize_bytecode_test_002, TestSize.Level1) {
+HWTEST_F(OptimizeBytecodeTest, optimize_bytecode_test_002, TestSize.Level1)
+{
     const auto source = R"(
         .language ECMAScript
         .array array_unsigned_byte u8 3 { 1 2 3 }
@@ -163,7 +165,8 @@ HWTEST_F(OptimizeBytecodeTest, optimize_bytecode_test_002, TestSize.Level1) {
  * @tc.type: FUNC
  * @tc.require: issueNumber
  */
-HWTEST_F(OptimizeBytecodeTest, optimize_bytecode_test_003, TestSize.Level1) {
+HWTEST_F(OptimizeBytecodeTest, optimize_bytecode_test_003, TestSize.Level1)
+{
     const auto source = R"(
         .language ECMAScript
         .array array_unsigned_byte u8 3 { 1 2 3 }

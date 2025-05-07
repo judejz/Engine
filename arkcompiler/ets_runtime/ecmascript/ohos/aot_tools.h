@@ -22,13 +22,12 @@
 namespace panda::ecmascript::ohos {
 class AotTools {
 public:
-    static bool GetPgoTraceEnable()
-    {
+  static bool GetPgoTraceEnable() {
 #if defined(OHOS_GET_PARAMETER)
-        return OHOS::system::GetBoolParameter("ark.pgo.trace.enable", false);
+    return OHOS::system::GetBoolParameter("ark.pgo.trace.enable", false);
 #endif
-        return false;
-    }
+    return false;
+  }
 };
-}
+} // namespace panda::ecmascript::ohos
 #endif // ECMASCRIPT_AOT_TOOLS_H

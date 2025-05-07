@@ -16,21 +16,21 @@
 #ifndef MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_CG_H
 #define MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_CG_H
 
-#include "cg.h"
+#include "aarch64_alignment.h"
+#include "aarch64_args.h"
+#include "aarch64_cfgo.h"
 #include "aarch64_cgfunc.h"
-#include "aarch64_ssa.h"
-#include "aarch64_phi_elimination.h"
-#include "aarch64_prop.h"
 #include "aarch64_dce.h"
 #include "aarch64_live.h"
-#include "aarch64_reaching.h"
-#include "aarch64_args.h"
-#include "aarch64_alignment.h"
-#include "aarch64_validbit_opt.h"
-#include "aarch64_reg_coalesce.h"
-#include "aarch64_cfgo.h"
 #include "aarch64_peep.h"
+#include "aarch64_phi_elimination.h"
 #include "aarch64_proepilog.h"
+#include "aarch64_prop.h"
+#include "aarch64_reaching.h"
+#include "aarch64_reg_coalesce.h"
+#include "aarch64_ssa.h"
+#include "aarch64_validbit_opt.h"
+#include "cg.h"
 
 #include "aarch64_local_schedule.h"
 
@@ -45,128 +45,125 @@ constexpr uint32 kAlignMovedFlag = 31;
 /* sub Target info & implement */
 class AArch64CG : public CG {
 public:
-    AArch64CG(MIRModule &mod, const CGOptions &opts, const std::vector<std::string> &nameVec,
-              const std::unordered_map<std::string, std::vector<std::string>> &patternMap)
-        : CG(mod, opts),
-          ehExclusiveNameVec(nameVec),
-          cyclePatternMap(patternMap),
-          keyPatternMap(allocator.Adapter()),
-          symbolPatternMap(allocator.Adapter())
-    {
-    }
+  AArch64CG(MIRModule &mod, const CGOptions &opts,
+            const std::vector<std::string> &nameVec,
+            const std::unordered_map<std::string, std::vector<std::string>>
+                &patternMap)
+      : CG(mod, opts), ehExclusiveNameVec(nameVec), cyclePatternMap(patternMap),
+        keyPatternMap(allocator.Adapter()),
+        symbolPatternMap(allocator.Adapter()) {}
 
-    ~AArch64CG() override = default;
+  ~AArch64CG() override = default;
 
-    CGFunc *CreateCGFunc(MIRModule &mod, MIRFunction &mirFunc, BECommon &bec, MemPool &memPool, StackMemPool &stackMp,
-                         MapleAllocator &mallocator, uint32 funcId) override
-    {
-        return memPool.New<AArch64CGFunc>(mod, *this, mirFunc, bec, memPool, stackMp, mallocator, funcId);
-    }
+  CGFunc *CreateCGFunc(MIRModule &mod, MIRFunction &mirFunc, BECommon &bec,
+                       MemPool &memPool, StackMemPool &stackMp,
+                       MapleAllocator &mallocator, uint32 funcId) override {
+    return memPool.New<AArch64CGFunc>(mod, *this, mirFunc, bec, memPool,
+                                      stackMp, mallocator, funcId);
+  }
 
-    void EnrollTargetPhases(MaplePhaseManager *pm) const override;
+  void EnrollTargetPhases(MaplePhaseManager *pm) const override;
 
-    const std::unordered_map<std::string, std::vector<std::string>> &GetCyclePatternMap() const
-    {
-        return cyclePatternMap;
-    }
+  const std::unordered_map<std::string, std::vector<std::string>> &
+  GetCyclePatternMap() const {
+    return cyclePatternMap;
+  }
 
-    void GenerateObjectMaps(BECommon &beCommon) override;
+  void GenerateObjectMaps(BECommon &beCommon) override;
 
-    bool IsExclusiveFunc(MIRFunction &) override;
+  bool IsExclusiveFunc(MIRFunction &) override;
 
-    void FindOrCreateRepresentiveSym(std::vector<uint64> &bitmapWords, uint32 rcHeader, const std::string &name);
+  void FindOrCreateRepresentiveSym(std::vector<uint64> &bitmapWords,
+                                   uint32 rcHeader, const std::string &name);
 
-    void CreateRefSymForGlobalPtn(GCTIBPattern &ptn) const;
+  void CreateRefSymForGlobalPtn(GCTIBPattern &ptn) const;
 
-    Insn &BuildPhiInsn(RegOperand &defOpnd, Operand &listParam) override;
+  Insn &BuildPhiInsn(RegOperand &defOpnd, Operand &listParam) override;
 
-    PhiOperand &CreatePhiOperand(MemPool &mp, MapleAllocator &mAllocator) override;
+  PhiOperand &CreatePhiOperand(MemPool &mp,
+                               MapleAllocator &mAllocator) override;
 
-    std::string FindGCTIBPatternName(const std::string &name) const override;
+  std::string FindGCTIBPatternName(const std::string &name) const override;
 
-    LiveAnalysis *CreateLiveAnalysis(MemPool &mp, CGFunc &f) const override
-    {
-        return mp.New<AArch64LiveAnalysis>(f, mp);
-    }
-    ReachingDefinition *CreateReachingDefinition(MemPool &mp, CGFunc &f) const override
-    {
-        return mp.New<AArch64ReachingDefinition>(f, mp);
-    }
-    GenProEpilog *CreateGenProEpilog(CGFunc &f, MemPool &mp, MemPool *tempMemPool = nullptr) const override
-    {
-        return mp.New<AArch64GenProEpilog>(f, *tempMemPool);
-    }
-    CGPeepHole *CreateCGPeepHole(MemPool &mp, CGFunc &f) const override
-    {
-        return mp.New<AArch64CGPeepHole>(f, &mp);
-    }
-    MoveRegArgs *CreateMoveRegArgs(MemPool &mp, CGFunc &f) const override
-    {
-        return mp.New<AArch64MoveRegArgs>(f);
-    }
-    AlignAnalysis *CreateAlignAnalysis(MemPool &mp, CGFunc &f, LoopAnalysis &loop) const override
-    {
-        return mp.New<AArch64AlignAnalysis>(f, mp, loop);
-    }
-    CGSSAInfo *CreateCGSSAInfo(MemPool &mp, CGFunc &f, DomAnalysis &da, MemPool &tmp) const override
-    {
-        return mp.New<AArch64CGSSAInfo>(f, da, mp, tmp);
-    }
-    LiveIntervalAnalysis *CreateLLAnalysis(MemPool &mp, CGFunc &f) const override
-    {
-        return mp.New<AArch64LiveIntervalAnalysis>(f, mp);
-    };
-    PhiEliminate *CreatePhiElimintor(MemPool &mp, CGFunc &f, CGSSAInfo &ssaInfo) const override
-    {
-        return mp.New<AArch64PhiEliminate>(f, ssaInfo, mp);
-    }
-    CGProp *CreateCGProp(MemPool &mp, CGFunc &f, CGSSAInfo &ssaInfo, LiveIntervalAnalysis &ll) const override
-    {
-        return mp.New<AArch64Prop>(mp, f, ssaInfo, ll);
-    }
-    CGDce *CreateCGDce(MemPool &mp, CGFunc &f, CGSSAInfo &ssaInfo) const override
-    {
-        return mp.New<AArch64Dce>(mp, f, ssaInfo);
-    }
-    ValidBitOpt *CreateValidBitOpt(MemPool &mp, CGFunc &f, CGSSAInfo &ssaInfo) const override
-    {
-        return mp.New<AArch64ValidBitOpt>(f, ssaInfo);
-    }
-    LocalSchedule *CreateLocalSchedule(MemPool &mp, CGFunc &f, ControlDepAnalysis &cda,
-                                       DataDepAnalysis &dda) const override
-    {
-        return mp.New<AArch64LocalSchedule>(mp, f, cda, dda);
-    }
-    CFGOptimizer *CreateCFGOptimizer(MemPool &mp, CGFunc &f, LoopAnalysis &loop) const override
-    {
-        return mp.New<AArch64CFGOptimizer>(f, mp, loop);
-    }
+  LiveAnalysis *CreateLiveAnalysis(MemPool &mp, CGFunc &f) const override {
+    return mp.New<AArch64LiveAnalysis>(f, mp);
+  }
+  ReachingDefinition *CreateReachingDefinition(MemPool &mp,
+                                               CGFunc &f) const override {
+    return mp.New<AArch64ReachingDefinition>(f, mp);
+  }
+  GenProEpilog *
+  CreateGenProEpilog(CGFunc &f, MemPool &mp,
+                     MemPool *tempMemPool = nullptr) const override {
+    return mp.New<AArch64GenProEpilog>(f, *tempMemPool);
+  }
+  CGPeepHole *CreateCGPeepHole(MemPool &mp, CGFunc &f) const override {
+    return mp.New<AArch64CGPeepHole>(f, &mp);
+  }
+  MoveRegArgs *CreateMoveRegArgs(MemPool &mp, CGFunc &f) const override {
+    return mp.New<AArch64MoveRegArgs>(f);
+  }
+  AlignAnalysis *CreateAlignAnalysis(MemPool &mp, CGFunc &f,
+                                     LoopAnalysis &loop) const override {
+    return mp.New<AArch64AlignAnalysis>(f, mp, loop);
+  }
+  CGSSAInfo *CreateCGSSAInfo(MemPool &mp, CGFunc &f, DomAnalysis &da,
+                             MemPool &tmp) const override {
+    return mp.New<AArch64CGSSAInfo>(f, da, mp, tmp);
+  }
+  LiveIntervalAnalysis *CreateLLAnalysis(MemPool &mp,
+                                         CGFunc &f) const override {
+    return mp.New<AArch64LiveIntervalAnalysis>(f, mp);
+  };
+  PhiEliminate *CreatePhiElimintor(MemPool &mp, CGFunc &f,
+                                   CGSSAInfo &ssaInfo) const override {
+    return mp.New<AArch64PhiEliminate>(f, ssaInfo, mp);
+  }
+  CGProp *CreateCGProp(MemPool &mp, CGFunc &f, CGSSAInfo &ssaInfo,
+                       LiveIntervalAnalysis &ll) const override {
+    return mp.New<AArch64Prop>(mp, f, ssaInfo, ll);
+  }
+  CGDce *CreateCGDce(MemPool &mp, CGFunc &f,
+                     CGSSAInfo &ssaInfo) const override {
+    return mp.New<AArch64Dce>(mp, f, ssaInfo);
+  }
+  ValidBitOpt *CreateValidBitOpt(MemPool &mp, CGFunc &f,
+                                 CGSSAInfo &ssaInfo) const override {
+    return mp.New<AArch64ValidBitOpt>(f, ssaInfo);
+  }
+  LocalSchedule *CreateLocalSchedule(MemPool &mp, CGFunc &f,
+                                     ControlDepAnalysis &cda,
+                                     DataDepAnalysis &dda) const override {
+    return mp.New<AArch64LocalSchedule>(mp, f, cda, dda);
+  }
+  CFGOptimizer *CreateCFGOptimizer(MemPool &mp, CGFunc &f,
+                                   LoopAnalysis &loop) const override {
+    return mp.New<AArch64CFGOptimizer>(f, mp, loop);
+  }
 
-    /* Return the copy operand id of reg1 if it is an insn who just do copy from reg1 to reg2.
-     * i. mov reg2, reg1
-     * ii. add/sub reg2, reg1, 0/zero register
-     * iii. mul reg2, reg1, 1
-     */
-    bool IsEffectiveCopy(Insn &insn) const final;
-    bool IsTargetInsn(MOperator mOp) const final;
-    bool IsClinitInsn(MOperator mOp) const final;
-    bool IsPseudoInsn(MOperator mOp) const final;
-    void DumpTargetOperand(Operand &opnd, const OpndDesc &opndDesc) const final;
-    const InsnDesc &GetTargetMd(MOperator mOp) const final
-    {
-        return kMd[mOp];
-    }
+  /* Return the copy operand id of reg1 if it is an insn who just do copy from
+   * reg1 to reg2. i. mov reg2, reg1 ii. add/sub reg2, reg1, 0/zero register
+   * iii. mul reg2, reg1, 1
+   */
+  bool IsEffectiveCopy(Insn &insn) const final;
+  bool IsTargetInsn(MOperator mOp) const final;
+  bool IsClinitInsn(MOperator mOp) const final;
+  bool IsPseudoInsn(MOperator mOp) const final;
+  void DumpTargetOperand(Operand &opnd, const OpndDesc &opndDesc) const final;
+  const InsnDesc &GetTargetMd(MOperator mOp) const final { return kMd[mOp]; }
 
-    static const InsnDesc kMd[kMopLast];
-    enum : uint8 { kR8List, kR16List, kR32List, kR64List, kV64List };
-    static std::array<std::array<const std::string, kAllRegNum>, kIntRegTypeNum> intRegNames;
-    static std::array<const std::string, kAllRegNum> vectorRegNames;
+  static const InsnDesc kMd[kMopLast];
+  enum : uint8 { kR8List, kR16List, kR32List, kR64List, kV64List };
+  static std::array<std::array<const std::string, kAllRegNum>, kIntRegTypeNum>
+      intRegNames;
+  static std::array<const std::string, kAllRegNum> vectorRegNames;
 
 private:
-    const std::vector<std::string> &ehExclusiveNameVec;
-    const std::unordered_map<std::string, std::vector<std::string>> &cyclePatternMap;
-    MapleUnorderedMap<GCTIBKey *, GCTIBPattern *, Hasher, EqualFn> keyPatternMap;
-    MapleUnorderedMap<std::string, GCTIBPattern *> symbolPatternMap;
+  const std::vector<std::string> &ehExclusiveNameVec;
+  const std::unordered_map<std::string, std::vector<std::string>>
+      &cyclePatternMap;
+  MapleUnorderedMap<GCTIBKey *, GCTIBPattern *, Hasher, EqualFn> keyPatternMap;
+  MapleUnorderedMap<std::string, GCTIBPattern *> symbolPatternMap;
 };
 } /* namespace maplebe */
 

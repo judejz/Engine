@@ -21,19 +21,19 @@ namespace OHOS {
 namespace MMI {
 class JsShortKeyContext {
 public:
-    JsShortKeyContext();
-    DISALLOW_COPY_AND_MOVE(JsShortKeyContext);
-    ~JsShortKeyContext() = default;
-    static napi_value Export(napi_env env, napi_value exports);
-    std::shared_ptr<JsShortKeyManager> GetJsShortKeyMgr() const;
-    static napi_value SetKeyDownDuration(napi_env env, napi_callback_info info);
+  JsShortKeyContext();
+  DISALLOW_COPY_AND_MOVE(JsShortKeyContext);
+  ~JsShortKeyContext() = default;
+  static napi_value Export(napi_env env, napi_value exports);
+  std::shared_ptr<JsShortKeyManager> GetJsShortKeyMgr() const;
+  static napi_value SetKeyDownDuration(napi_env env, napi_callback_info info);
 
 private:
-    static napi_value CreateInstance(napi_env env);
-    static JsShortKeyContext* GetInstance(napi_env env);
-    static napi_value CreateJsObject(napi_env env, napi_callback_info info);
-    std::shared_ptr<JsShortKeyManager> mgr_ { nullptr };
-    napi_ref contextRef_ { nullptr };
+  static napi_value CreateInstance(napi_env env);
+  static JsShortKeyContext *GetInstance(napi_env env);
+  static napi_value CreateJsObject(napi_env env, napi_callback_info info);
+  std::shared_ptr<JsShortKeyManager> mgr_{nullptr};
+  napi_ref contextRef_{nullptr};
 };
 } // namespace MMI
 } // namespace OHOS

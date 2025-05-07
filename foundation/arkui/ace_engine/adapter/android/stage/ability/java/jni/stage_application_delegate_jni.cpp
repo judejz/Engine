@@ -32,12 +32,12 @@ namespace Platform {
 bool StageApplicationDelegateJni::Register(const std::shared_ptr<JNIEnv>& env)
 {
     LOGI("StageApplicationDelegateJni register start.");
-    static const JNINativeMethod methods[] = {
-        {
-            .name = "nativeAttachStageApplicationDelegate",
-            .signature = "(Lohos/stage/ability/adapter/StageApplicationDelegate;)V",
-            .fnPtr = reinterpret_cast<void*>(&AttachStageApplicationDelegate),
-        },
+    static const JNINativeMethod methods[] = { {
+                                                   .name = "nativeAttachStageApplicationDelegate",
+                                                   .signature =
+                                                       "(Lohos/stage/ability/adapter/StageApplicationDelegate;)V",
+                                                   .fnPtr = reinterpret_cast<void*>(&AttachStageApplicationDelegate),
+                                               },
         {
             .name = "nativeSetAssetManager",
             .signature = "(Ljava/lang/Object;)V",

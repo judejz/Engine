@@ -102,11 +102,7 @@ struct HashFunc {
     }
 };
 
-enum class MonthState {
-    CUR_MONTH,
-    PRE_MONTH,
-    NEXT_MONTH
-};
+enum class MonthState { CUR_MONTH, PRE_MONTH, NEXT_MONTH };
 
 struct CalendarDay {
     int32_t index = 0;
@@ -220,9 +216,8 @@ struct DataAdapterAction {
 
     std::string GetAction()
     {
-        return "{\"element\":{\"bundleName\":\"" + bundleName +
-                "\",\"name\":\"" + abilityName + "\",\"type\":1},\"code\":" +
-                std::to_string(messageCode) + "}";
+        return "{\"element\":{\"bundleName\":\"" + bundleName + "\",\"name\":\"" + abilityName +
+               "\",\"type\":1},\"code\":" + std::to_string(messageCode) + "}";
     }
 };
 
@@ -320,8 +315,7 @@ public:
     {
         if (requestData_ != requestData.GetData().eventId) {
             requestData_ = requestData;
-            requestDataEvent_ =
-                AceAsyncEvent<void(const std::string&)>::Create(requestData, pipelineContext_);
+            requestDataEvent_ = AceAsyncEvent<void(const std::string&)>::Create(requestData, pipelineContext_);
         }
     }
 

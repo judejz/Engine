@@ -16,28 +16,28 @@
 #ifndef CODECLIST_UNIT_TEST_H
 #define CODECLIST_UNIT_TEST_H
 
-#include <vector>
-#include "gtest/gtest.h"
 #include "avcodec_info.h"
 #include "codeclist_mock.h"
 #include "media_description.h"
+#include "gtest/gtest.h"
+#include <vector>
 
 namespace OHOS {
 namespace MediaAVCodec {
 class CodecListUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 
 protected:
-    std::shared_ptr<CodecListMock> capability_ = nullptr;
-    bool isHardIncluded_ = false;
+  std::shared_ptr<CodecListMock> capability_ = nullptr;
+  bool isHardIncluded_ = false;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

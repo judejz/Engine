@@ -23,8 +23,9 @@
 #include <unordered_set>
 #include <vector>
 
-#include "common/rs_common_def.h"
 #include "nocopyable.h"
+
+#include "common/rs_common_def.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -34,20 +35,17 @@ using RSNodeStatsType = std::tuple<RSNodeCount, NodeId, RSNodeDescription>;
 
 inline RSNodeStatsType CreateRSNodeStatsItem(RSNodeCount nodeCount, NodeId nodeId, RSNodeDescription nodeDesc)
 {
-    RSNodeStatsType nodeStats{nodeCount, nodeId, nodeDesc};
+    RSNodeStatsType nodeStats { nodeCount, nodeId, nodeDesc };
     return nodeStats;
 }
 
-enum class RSNodeStatsUpdateMode : size_t {
-    SIMPLE_APPEND = 0,
-    DISCARD_DUPLICATE = 1
-};
+enum class RSNodeStatsUpdateMode : size_t { SIMPLE_APPEND = 0, DISCARD_DUPLICATE = 1 };
 
 class RSNodeStats {
 public:
     static RSNodeStats& GetInstance();
-    void AddNodeStats(const RSNodeStatsType& nodeStats,
-                      RSNodeStatsUpdateMode updateMode = RSNodeStatsUpdateMode::DISCARD_DUPLICATE);
+    void AddNodeStats(
+        const RSNodeStatsType& nodeStats, RSNodeStatsUpdateMode updateMode = RSNodeStatsUpdateMode::DISCARD_DUPLICATE);
     void ClearNodeStats();
     void ReportRSNodeLimitExceeded();
 

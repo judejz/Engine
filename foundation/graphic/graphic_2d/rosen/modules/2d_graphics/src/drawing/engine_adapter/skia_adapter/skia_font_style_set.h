@@ -20,8 +20,8 @@
 
 #include "include/core/SkFontMgr.h"
 
-#include "text/font_style_set.h"
 #include "impl_interface/font_style_set_impl.h"
+#include "text/font_style_set.h"
 
 namespace OHOS {
 namespace Rosen {

@@ -20,16 +20,16 @@
 
 namespace panda::es2panda::binder {
 class Scope;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -37,90 +37,58 @@ class TSTypeParameterDeclaration;
 
 class TSMethodSignature : public Expression {
 public:
-    explicit TSMethodSignature(binder::Scope *scope, Expression *key, TSTypeParameterDeclaration *typeParams,
-                               ArenaVector<Expression *> &&params, Expression *returnTypeAnnotation, bool computed,
-                               bool optional, bool isGetAccessor, bool isSetAccessor)
-        : Expression(AstNodeType::TS_METHOD_SIGNATURE),
-          scope_(scope),
-          key_(key),
-          typeParams_(typeParams),
-          params_(std::move(params)),
-          returnTypeAnnotation_(returnTypeAnnotation),
-          computed_(computed),
-          optional_(optional),
-          isGetAccessor_(isGetAccessor),
-          isSetAccessor_(isSetAccessor)
-    {
-    }
+  explicit TSMethodSignature(binder::Scope *scope, Expression *key,
+                             TSTypeParameterDeclaration *typeParams,
+                             ArenaVector<Expression *> &&params,
+                             Expression *returnTypeAnnotation, bool computed,
+                             bool optional, bool isGetAccessor,
+                             bool isSetAccessor)
+      : Expression(AstNodeType::TS_METHOD_SIGNATURE), scope_(scope), key_(key),
+        typeParams_(typeParams), params_(std::move(params)),
+        returnTypeAnnotation_(returnTypeAnnotation), computed_(computed),
+        optional_(optional), isGetAccessor_(isGetAccessor),
+        isSetAccessor_(isSetAccessor) {}
 
-    binder::Scope *Scope() const
-    {
-        return scope_;
-    }
+  binder::Scope *Scope() const { return scope_; }
 
-    const Expression *Key() const
-    {
-        return key_;
-    }
+  const Expression *Key() const { return key_; }
 
-    Expression *Key()
-    {
-        return key_;
-    }
+  Expression *Key() { return key_; }
 
-    const TSTypeParameterDeclaration *TypeParams() const
-    {
-        return typeParams_;
-    }
+  const TSTypeParameterDeclaration *TypeParams() const { return typeParams_; }
 
-    const ArenaVector<Expression *> &Params() const
-    {
-        return params_;
-    }
+  const ArenaVector<Expression *> &Params() const { return params_; }
 
-    const Expression *ReturnTypeAnnotation() const
-    {
-        return returnTypeAnnotation_;
-    }
+  const Expression *ReturnTypeAnnotation() const {
+    return returnTypeAnnotation_;
+  }
 
-    bool Computed() const
-    {
-        return computed_;
-    }
+  bool Computed() const { return computed_; }
 
-    bool Optional() const
-    {
-        return optional_;
-    }
+  bool Optional() const { return optional_; }
 
-    bool IsGetAccessor() const
-    {
-        return isGetAccessor_;
-    }
-    
-    bool IsSetAccessor() const
-    {
-        return isSetAccessor_;
-    }
+  bool IsGetAccessor() const { return isGetAccessor_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
+  bool IsSetAccessor() const { return isSetAccessor_; }
+
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
 
 private:
-    binder::Scope *scope_;
-    Expression *key_;
-    TSTypeParameterDeclaration *typeParams_;
-    ArenaVector<Expression *> params_;
-    Expression *returnTypeAnnotation_;
-    bool computed_;
-    bool optional_;
-    bool isGetAccessor_;
-    bool isSetAccessor_;
+  binder::Scope *scope_;
+  Expression *key_;
+  TSTypeParameterDeclaration *typeParams_;
+  ArenaVector<Expression *> params_;
+  Expression *returnTypeAnnotation_;
+  bool computed_;
+  bool optional_;
+  bool isGetAccessor_;
+  bool isSetAccessor_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

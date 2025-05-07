@@ -26,43 +26,33 @@
 namespace OHOS::NetStack::HttpOverCurl {
 
 struct ManualResetEvent {
-    ManualResetEvent()
-    {
-        underlying_ = eventfd(0, 0);
-    }
+  ManualResetEvent() { underlying_ = eventfd(0, 0); }
 
-    ~ManualResetEvent()
-    {
-        close(underlying_);
-    }
+  ~ManualResetEvent() { close(underlying_); }
 
-    ManualResetEvent(const ManualResetEvent &) = delete;
-    ManualResetEvent(ManualResetEvent &&other) = default;
+  ManualResetEvent(const ManualResetEvent &) = delete;
+  ManualResetEvent(ManualResetEvent &&other) = default;
 
-    void RegisterForPolling(Epoller &poller) const
-    {
-        poller.RegisterMe(underlying_);
-    }
+  void RegisterForPolling(Epoller &poller) const {
+    poller.RegisterMe(underlying_);
+  }
 
-    [[nodiscard]] bool IsItYours(FileDescriptor descriptor) const
-    {
-        return descriptor == underlying_;
-    }
+  [[nodiscard]] bool IsItYours(FileDescriptor descriptor) const {
+    return descriptor == underlying_;
+  }
 
-    void Set()
-    {
-        uint64_t u = 1;
-        write(underlying_, &u, sizeof(uint64_t));
-    }
+  void Set() {
+    uint64_t u = 1;
+    write(underlying_, &u, sizeof(uint64_t));
+  }
 
-    void Reset()
-    {
-        uint64_t u;
-        read(underlying_, &u, sizeof(uint64_t));
-    }
+  void Reset() {
+    uint64_t u;
+    read(underlying_, &u, sizeof(uint64_t));
+  }
 
 private:
-    FileDescriptor underlying_;
+  FileDescriptor underlying_;
 };
 
 } // namespace OHOS::NetStack::HttpOverCurl

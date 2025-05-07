@@ -18,36 +18,36 @@
 
 #include <string>
 
+#include "collator.h"
+#include "date_time_format.h"
+#include "locale_info.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
-#include "locale_info.h"
-#include "date_time_format.h"
 #include "number_format.h"
-#include "relative_time_format.h"
-#include "collator.h"
 #include "plural_rules.h"
+#include "relative_time_format.h"
 
 namespace OHOS {
 namespace Global {
 namespace I18n {
-void GetLocaleTags(napi_env env, napi_value rawLocaleTag, std::vector<std::string> &localeTags);
-void GetOptionValue(napi_env env, napi_value options, const std::string &optionName,
-    std::map<std::string, std::string> &map);
-void GetBoolOptionValue(napi_env env, napi_value options, const std::string &optionName,
-    std::map<std::string, std::string> &map);
-void GetIntegerOptionValue(napi_env env, napi_value options, const std::string &optionName,
-    std::map<std::string, std::string> &map);
-void GetDateOptionValues(napi_env env, napi_value options, std::map<std::string, std::string> &map);
-void GetNumberOptionValues(napi_env env, napi_value options, std::map<std::string, std::string> &map);
-void GetCollatorOptionValue(napi_env env, napi_value options, std::map<std::string, std::string> &map);
-void GetPluralRulesOptionValues(napi_env env, napi_value options, std::map<std::string, std::string> &map);
-void SetOptionProperties(napi_env env, napi_value &result, std::map<std::string, std::string> &options,
-    const std::string &option);
-void SetIntegerOptionProperties(napi_env env, napi_value &result,
-    std::map<std::string, std::string> &options, const std::string &option);
-void SetBooleanOptionProperties(napi_env env, napi_value &result,
-    std::map<std::string, std::string> &options, const std::string &option);
-void GetRelativeTimeOptionValues(napi_env env, napi_value options, std::map<std::string, std::string> &map);
+void GetLocaleTags(napi_env env, napi_value rawLocaleTag, std::vector<std::string>& localeTags);
+void GetOptionValue(
+    napi_env env, napi_value options, const std::string& optionName, std::map<std::string, std::string>& map);
+void GetBoolOptionValue(
+    napi_env env, napi_value options, const std::string& optionName, std::map<std::string, std::string>& map);
+void GetIntegerOptionValue(
+    napi_env env, napi_value options, const std::string& optionName, std::map<std::string, std::string>& map);
+void GetDateOptionValues(napi_env env, napi_value options, std::map<std::string, std::string>& map);
+void GetNumberOptionValues(napi_env env, napi_value options, std::map<std::string, std::string>& map);
+void GetCollatorOptionValue(napi_env env, napi_value options, std::map<std::string, std::string>& map);
+void GetPluralRulesOptionValues(napi_env env, napi_value options, std::map<std::string, std::string>& map);
+void SetOptionProperties(
+    napi_env env, napi_value& result, std::map<std::string, std::string>& options, const std::string& option);
+void SetIntegerOptionProperties(
+    napi_env env, napi_value& result, std::map<std::string, std::string>& options, const std::string& option);
+void SetBooleanOptionProperties(
+    napi_env env, napi_value& result, std::map<std::string, std::string>& options, const std::string& option);
+void GetRelativeTimeOptionValues(napi_env env, napi_value options, std::map<std::string, std::string>& map);
 
 class IntlAddon {
 public:
@@ -57,7 +57,7 @@ public:
     static napi_value InitCollator(napi_env env, napi_value exports);
     static napi_value InitRelativeTimeFormat(napi_env env, napi_value exports);
     static napi_value InitPluralRules(napi_env env, napi_value exports);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize_hint);
 
     IntlAddon();
     virtual ~IntlAddon();
@@ -87,8 +87,8 @@ private:
 
     static napi_value FormatRelativeTime(napi_env env, napi_callback_info info);
     static napi_value FormatToParts(napi_env env, napi_callback_info info);
-    static void FillInArrayElement(napi_env env, napi_value &result, napi_status &status,
-        const std::vector<std::vector<std::string>> &timeVector);
+    static void FillInArrayElement(
+        napi_env env, napi_value& result, napi_status& status, const std::vector<std::vector<std::string>>& timeVector);
     static napi_value GetRelativeTimeResolvedOptions(napi_env env, napi_callback_info info);
 
     static napi_value GetNumberResolvedOptions(napi_env env, napi_callback_info info);
@@ -101,19 +101,19 @@ private:
     static napi_value PluralRulesConstructor(napi_env env, napi_callback_info info);
     static napi_value Select(napi_env env, napi_callback_info info);
 
-    static int64_t GetMilliseconds(napi_env env, napi_value *argv, int index);
-    bool InitLocaleContext(napi_env env, napi_callback_info info, const std::string localeTag,
-        std::map<std::string, std::string> &map);
+    static int64_t GetMilliseconds(napi_env env, napi_value* argv, int index);
+    bool InitLocaleContext(
+        napi_env env, napi_callback_info info, const std::string localeTag, std::map<std::string, std::string>& map);
     bool InitDateTimeFormatContext(napi_env env, napi_callback_info info, std::vector<std::string> localeTags,
-        std::map<std::string, std::string> &map);
+        std::map<std::string, std::string>& map);
     bool InitNumberFormatContext(napi_env env, napi_callback_info info, std::vector<std::string> localeTags,
-        std::map<std::string, std::string> &map);
+        std::map<std::string, std::string>& map);
     bool InitCollatorContext(napi_env env, napi_callback_info info, std::vector<std::string> localeTags,
-        std::map<std::string, std::string> &map);
+        std::map<std::string, std::string>& map);
     bool InitRelativeTimeFormatContext(napi_env env, napi_callback_info info, std::vector<std::string> localeTags,
-        std::map<std::string, std::string> &map);
+        std::map<std::string, std::string>& map);
     bool InitPluralRulesContext(napi_env env, napi_callback_info info, std::vector<std::string> localeTags,
-        std::map<std::string, std::string> &map);
+        std::map<std::string, std::string>& map);
 
     static napi_value SetProperty(napi_env env, napi_callback_info info);
 

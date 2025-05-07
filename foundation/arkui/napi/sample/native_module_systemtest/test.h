@@ -16,9 +16,8 @@
 #ifndef FOUNDATION_ACE_NAPI_TEST_UNITTEST_TEST_H
 #define FOUNDATION_ACE_NAPI_TEST_UNITTEST_TEST_H
 
-#include "native_engine.h"
-
 #include "gtest/gtest.h"
+#include "native_engine.h"
 
 class NativeEngineTest : public testing::Test {
 public:
@@ -26,6 +25,7 @@ public:
     virtual ~NativeEngineTest();
     void SetUp() override {}
     void TearDown() override {}
+
 protected:
     NativeEngine* engine_;
 };

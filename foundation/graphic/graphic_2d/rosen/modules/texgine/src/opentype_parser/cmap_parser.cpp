@@ -15,9 +15,8 @@
 
 #include "cmap_parser.h"
 
-#include "texgine/utils/exlog.h"
-
 #include "opentype_basic_type.h"
+#include "texgine/utils/exlog.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -38,10 +37,9 @@ struct EncodingRecord {
     OpenTypeBasicType::Uint16 encodingID;
     OpenTypeBasicType::Uint32 subtableOffset;
 
-    const struct CmapSubtable *GetSubtable(const void *data) const
+    const struct CmapSubtable* GetSubtable(const void* data) const
     {
-        return reinterpret_cast<const struct CmapSubtable *>(
-            reinterpret_cast<const char *>(data) + subtableOffset.Get());
+        return reinterpret_cast<const struct CmapSubtable*>(reinterpret_cast<const char*>(data) + subtableOffset.Get());
     }
 };
 
@@ -66,22 +64,22 @@ struct CmapSubtableFormat4 {
         return segCountX2.Get() / SEG_SIZE;
     }
 
-    const OpenTypeBasicType::Uint16 *GetEndCodes() const
+    const OpenTypeBasicType::Uint16* GetEndCodes() const
     {
         return array;
     }
 
-    const OpenTypeBasicType::Uint16 *GetStartCodes() const
+    const OpenTypeBasicType::Uint16* GetStartCodes() const
     {
         return array + GetSegCount() + OFFSET;
     }
 
-    const OpenTypeBasicType::Int16 *GetIdDeltas() const
+    const OpenTypeBasicType::Int16* GetIdDeltas() const
     {
-        return reinterpret_cast<const OpenTypeBasicType::Int16 *>(array + GetSegCount() * SEG_SIZE + OFFSET);
+        return reinterpret_cast<const OpenTypeBasicType::Int16*>(array + GetSegCount() * SEG_SIZE + OFFSET);
     }
 
-    const OpenTypeBasicType::Uint16 *GetIdRangeOffsets() const
+    const OpenTypeBasicType::Uint16* GetIdRangeOffsets() const
     {
         return array + GetSegCount() * SEG_OFFSET + OFFSET;
     }
@@ -103,17 +101,17 @@ struct CmapSubtableFormat12 {
 };
 } // namespace
 
-int CmapParser::Parse(const char *data, int32_t size)
+int CmapParser::Parse(const char* data, int32_t size)
 {
     int ret = 1;
     if (data == nullptr) {
         return ret;
     }
 
-    const auto &cmap = *reinterpret_cast<const struct CmapTable *>(data);
+    const auto& cmap = *reinterpret_cast<const struct CmapTable*>(data);
     for (auto i = 0; i < cmap.numTables.Get(); i++) {
-        const auto &record = cmap.encodingRecords[i];
-        const auto &subtable = *record.GetSubtable(data);
+        const auto& record = cmap.encodingRecords[i];
+        const auto& subtable = *record.GetSubtable(data);
         if (subtable.format.Get() == FORMAT4) {
             auto offset = record.subtableOffset.Get();
             if (ret = ParseFormat4(subtable, size - offset); ret) {
@@ -145,13 +143,13 @@ void CmapParser::Dump() const
     ranges_.Dump();
 }
 
-int CmapParser::ParseFormat4(const CmapSubtable &subtable, const std::size_t size)
+int CmapParser::ParseFormat4(const CmapSubtable& subtable, const std::size_t size)
 {
-    const auto &subtable4 = *reinterpret_cast<const struct CmapSubtableFormat4 *>(&subtable);
-    const auto &endCodes = subtable4.GetEndCodes();
-    const auto &startCodes = subtable4.GetStartCodes();
-    const auto &idDeltas = subtable4.GetIdDeltas();
-    const auto &idRangeOffsets = subtable4.GetIdRangeOffsets();
+    const auto& subtable4 = *reinterpret_cast<const struct CmapSubtableFormat4*>(&subtable);
+    const auto& endCodes = subtable4.GetEndCodes();
+    const auto& startCodes = subtable4.GetStartCodes();
+    const auto& idDeltas = subtable4.GetIdDeltas();
+    const auto& idRangeOffsets = subtable4.GetIdRangeOffsets();
 
     if (size < sizeof(CmapSubtableFormat4)) {
         return 1;
@@ -175,9 +173,9 @@ int CmapParser::ParseFormat4(const CmapSubtable &subtable, const std::size_t siz
             continue;
         }
         for (uint32_t j = start; j <= end; j++) {
-            const auto &gid = idRangeOffsets[idRangeOffset / 2 + i + j - start].Get();
+            const auto& gid = idRangeOffsets[idRangeOffset / 2 + i + j - start].Get();
             if (gid) {
-                ranges_.AddRange({j, j + 1, static_cast<int32_t>(gid)});
+                ranges_.AddRange({ j, j + 1, static_cast<int32_t>(gid) });
             }
         }
     }
@@ -187,20 +185,20 @@ int CmapParser::ParseFormat4(const CmapSubtable &subtable, const std::size_t siz
 void CmapParser::ParseFormat4NoOffset(int32_t delta, uint32_t start, uint32_t end)
 {
     if (((static_cast<uint32_t>(delta) + end) & 0xffff) > end - start) {
-        ranges_.AddRange({start, end + 1, delta});
+        ranges_.AddRange({ start, end + 1, delta });
     } else {
         for (uint32_t j = start; j <= end; j++) {
             if ((j + static_cast<uint32_t>(delta)) & 0xffff) {
-                ranges_.AddRange({j, j + 1, delta});
+                ranges_.AddRange({ j, j + 1, delta });
             }
         }
     }
 }
 
-int CmapParser::ParseFormat12(const CmapSubtable &subtable, const std::size_t size)
+int CmapParser::ParseFormat12(const CmapSubtable& subtable, const std::size_t size)
 {
-    const auto &subtable12 = *reinterpret_cast<const struct CmapSubtableFormat12 *>(&subtable);
-    const auto &length = subtable12.length.Get();
+    const auto& subtable12 = *reinterpret_cast<const struct CmapSubtableFormat12*>(&subtable);
+    const auto& length = subtable12.length.Get();
 
     if (size < sizeof(CmapSubtableFormat12)) {
         return 1;
@@ -211,10 +209,10 @@ int CmapParser::ParseFormat12(const CmapSubtable &subtable, const std::size_t si
     }
 
     for (uint32_t i = 0; i < subtable12.numGroups.Get(); i++) {
-        const auto &[scc, ecc, sgi] = subtable12.groups[i];
+        const auto& [scc, ecc, sgi] = subtable12.groups[i];
         int32_t delta = static_cast<int32_t>(scc.Get());
         delta -= static_cast<int32_t>(sgi.Get());
-        ranges_.AddRange({scc.Get(), ecc.Get() + 1, delta});
+        ranges_.AddRange({ scc.Get(), ecc.Get() + 1, delta });
     }
     return 0;
 }

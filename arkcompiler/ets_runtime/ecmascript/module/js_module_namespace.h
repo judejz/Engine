@@ -22,51 +22,65 @@
 namespace panda::ecmascript {
 class ModuleNamespace final : public JSObject {
 public:
-    CAST_CHECK(ModuleNamespace, IsModuleNamespace);
+  CAST_CHECK(ModuleNamespace, IsModuleNamespace);
 
-    static JSHandle<JSTaggedValue> CreateSortedExports(JSThread *thread, const JSHandle<TaggedArray> &exports);
+  static JSHandle<JSTaggedValue>
+  CreateSortedExports(JSThread *thread, const JSHandle<TaggedArray> &exports);
 
-    static void SetModuleDeregisterProcession(JSThread *thread, const JSHandle<ModuleNamespace> &nameSpace,
-        const NativePointerCallback &callback);
+  static void
+  SetModuleDeregisterProcession(JSThread *thread,
+                                const JSHandle<ModuleNamespace> &nameSpace,
+                                const NativePointerCallback &callback);
 
-    // 9.4.6.11ModuleNamespaceCreate ( module, exports )
-    static JSHandle<ModuleNamespace> ModuleNamespaceCreate(JSThread *thread, const JSHandle<JSTaggedValue> &module,
-                                                           const JSHandle<TaggedArray> &exports);
-    // 9.4.6.1[[SetPrototypeOf]]
-    static bool SetPrototype(const JSHandle<JSTaggedValue> &obj,
-                             const JSHandle<JSTaggedValue> &proto);
-    // 9.4.6.3[[PreventExtensions]]
-    static bool PreventExtensions();
-    // 9.4.6.4[[GetOwnProperty]]
-    static bool GetOwnProperty(JSThread *thread, const JSHandle<JSTaggedValue> &obj, const JSHandle<JSTaggedValue> &key,
-                               PropertyDescriptor &desc);
-    // 9.4.6.5[[DefineOwnProperty]] ( P, Desc )
-    static bool DefineOwnProperty(JSThread *thread, const JSHandle<JSTaggedValue> &obj,
-                                  const JSHandle<JSTaggedValue> &key, PropertyDescriptor desc);
-    // 9.4.6.6[[HasProperty]]
-    static bool HasProperty(JSThread *thread, const JSHandle<JSTaggedValue> &obj, const JSHandle<JSTaggedValue> &key);
-    // 9.4.6.7[[Get]] ( P, Receiver )
-    static OperationResult GetProperty(JSThread *thread, const JSHandle<JSTaggedValue> &obj,
-                                       const JSHandle<JSTaggedValue> &key);
-    // 9.4.6.8[[Set]] ( P, V, Receiver )
-    static bool SetProperty(JSThread *thread, bool mayThrow);
-    // 9.4.6.9[[Delete]] ( P )
-    static bool DeleteProperty(JSThread *thread, const JSHandle<JSTaggedValue> &obj,
-                               const JSHandle<JSTaggedValue> &key);
-    // 9.4.6.10[[OwnPropertyKeys]]
-    static JSHandle<TaggedArray> OwnPropertyKeys(JSThread *thread, const JSHandle<JSTaggedValue> &proxy);
+  // 9.4.6.11ModuleNamespaceCreate ( module, exports )
+  static JSHandle<ModuleNamespace>
+  ModuleNamespaceCreate(JSThread *thread, const JSHandle<JSTaggedValue> &module,
+                        const JSHandle<TaggedArray> &exports);
+  // 9.4.6.1[[SetPrototypeOf]]
+  static bool SetPrototype(const JSHandle<JSTaggedValue> &obj,
+                           const JSHandle<JSTaggedValue> &proto);
+  // 9.4.6.3[[PreventExtensions]]
+  static bool PreventExtensions();
+  // 9.4.6.4[[GetOwnProperty]]
+  static bool GetOwnProperty(JSThread *thread,
+                             const JSHandle<JSTaggedValue> &obj,
+                             const JSHandle<JSTaggedValue> &key,
+                             PropertyDescriptor &desc);
+  // 9.4.6.5[[DefineOwnProperty]] ( P, Desc )
+  static bool DefineOwnProperty(JSThread *thread,
+                                const JSHandle<JSTaggedValue> &obj,
+                                const JSHandle<JSTaggedValue> &key,
+                                PropertyDescriptor desc);
+  // 9.4.6.6[[HasProperty]]
+  static bool HasProperty(JSThread *thread, const JSHandle<JSTaggedValue> &obj,
+                          const JSHandle<JSTaggedValue> &key);
+  // 9.4.6.7[[Get]] ( P, Receiver )
+  static OperationResult GetProperty(JSThread *thread,
+                                     const JSHandle<JSTaggedValue> &obj,
+                                     const JSHandle<JSTaggedValue> &key);
+  // 9.4.6.8[[Set]] ( P, V, Receiver )
+  static bool SetProperty(JSThread *thread, bool mayThrow);
+  // 9.4.6.9[[Delete]] ( P )
+  static bool DeleteProperty(JSThread *thread,
+                             const JSHandle<JSTaggedValue> &obj,
+                             const JSHandle<JSTaggedValue> &key);
+  // 9.4.6.10[[OwnPropertyKeys]]
+  static JSHandle<TaggedArray>
+  OwnPropertyKeys(JSThread *thread, const JSHandle<JSTaggedValue> &proxy);
 
-    static JSHandle<TaggedArray> OwnEnumPropertyKeys(JSThread *thread, const JSHandle<JSTaggedValue> &obj);
+  static JSHandle<TaggedArray>
+  OwnEnumPropertyKeys(JSThread *thread, const JSHandle<JSTaggedValue> &obj);
 
-    bool ValidateKeysAvailable(JSThread *thread, const JSHandle<TaggedArray> &exports);
+  bool ValidateKeysAvailable(JSThread *thread,
+                             const JSHandle<TaggedArray> &exports);
 
-    static constexpr size_t MODULE_OFFSET = JSObject::SIZE;
-    ACCESSORS(Module, MODULE_OFFSET, EXPORTS_OFFSET)
-    ACCESSORS(Exports, EXPORTS_OFFSET, DEREGISTER_PROCESSION_OFFSET)
-    ACCESSORS(DeregisterProcession, DEREGISTER_PROCESSION_OFFSET, SIZE)
+  static constexpr size_t MODULE_OFFSET = JSObject::SIZE;
+  ACCESSORS(Module, MODULE_OFFSET, EXPORTS_OFFSET)
+  ACCESSORS(Exports, EXPORTS_OFFSET, DEREGISTER_PROCESSION_OFFSET)
+  ACCESSORS(DeregisterProcession, DEREGISTER_PROCESSION_OFFSET, SIZE)
 
-    DECL_DUMP()
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, MODULE_OFFSET, SIZE)
+  DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, MODULE_OFFSET, SIZE)
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_MODULE_JS_MODULE_NAMESPACE_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_MODULE_JS_MODULE_NAMESPACE_H

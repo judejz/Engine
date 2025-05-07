@@ -24,8 +24,10 @@ const InsnDesc InsnDesc::abstractId[abstract::kMopLast] = {
 };
 #undef DEFINE_MOP
 
-bool InsnDesc::IsSame(const InsnDesc &left, std::function<bool(const InsnDesc &left, const InsnDesc &right)> cmp) const
-{
-    return cmp == nullptr ? false : cmp(left, *this);
+bool InsnDesc::IsSame(
+    const InsnDesc &left,
+    std::function<bool(const InsnDesc &left, const InsnDesc &right)> cmp)
+    const {
+  return cmp == nullptr ? false : cmp(left, *this);
 }
-}  // namespace maplebe
+} // namespace maplebe

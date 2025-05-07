@@ -12,18 +12,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include "gtest/gtest.h"
 #include "gmock/gmock.h"
+#include "gtest/gtest.h"
 
 #include "base/utils/utils.h"
 #define protected public
 #define private public
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 
-#include "core/components_ng/render/debug_boundary_painter.h"
-#include "core/components_ng/render/render_context.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
+#include "core/components_ng/render/debug_boundary_painter.h"
+#include "core/components_ng/render/render_context.h"
 
 #undef private
 #undef protected
@@ -44,11 +44,11 @@ const Color RED = Color(0xffff0000);
 const Color BLACK = Color(0xff000000);
 const Color WHITE = Color(0xffffffff);
 
-constexpr Dimension ZERO_TEST {0.0f, DimensionUnit::PX};
-constexpr Dimension LEFT_TEST {10.0f, DimensionUnit::PX};
-constexpr Dimension TOP_TEST {20.0f, DimensionUnit::PX};
-constexpr Dimension RIGHT_TEST {30.0f, DimensionUnit::PX};
-constexpr Dimension BOTTOM_TEST {40.0f, DimensionUnit::PX};
+constexpr Dimension ZERO_TEST { 0.0f, DimensionUnit::PX };
+constexpr Dimension LEFT_TEST { 10.0f, DimensionUnit::PX };
+constexpr Dimension TOP_TEST { 20.0f, DimensionUnit::PX };
+constexpr Dimension RIGHT_TEST { 30.0f, DimensionUnit::PX };
+constexpr Dimension BOTTOM_TEST { 40.0f, DimensionUnit::PX };
 
 RefPtr<NG::ProgressMaskProperty> CreateProgressMaskProperty()
 {
@@ -72,7 +72,7 @@ void MakeProperty(NG::RenderContext& renderContext)
     renderContext.propTransform_ = std::make_unique<NG::TransformProperty>();
     renderContext.propClip_ = std::make_unique<NG::ClipProperty>();
 };
-}
+} // namespace
 
 class RenderContextTestNg : public testing::Test {
 public:
@@ -101,9 +101,7 @@ HWTEST_F(RenderContextTestNg, RenderContextTest001, TestSize.Level1)
      * @tc.steps: step1. Build a object renderContext.
      */
     NG::RenderContext renderContext;
-    auto requestFrame = []() {
-        srcimages = "common/images/mmm.jpg";
-    };
+    auto requestFrame = []() { srcimages = "common/images/mmm.jpg"; };
 
     /**
      * @tc.steps: step2. callback SetRequestFrame.
@@ -125,9 +123,7 @@ HWTEST_F(RenderContextTestNg, RenderContextTest002, TestSize.Level1)
      * @tc.steps: step1. Build a object renderContext.
      */
     NG::RenderContext renderContext;
-    auto requestFrame = []() {
-        srcimages = "common/images/mmm.jpg";
-    };
+    auto requestFrame = []() { srcimages = "common/images/mmm.jpg"; };
 
     /**
      * @tc.steps: step2. callback RequestNextFrame.
@@ -263,7 +259,7 @@ HWTEST_F(RenderContextTestNg, RenderContextTest006, TestSize.Level1)
     PixStretchEffectOption pixStretchEffectOption;
     pixStretchEffectOption.bottom = BOTTOM_TEST;
     pixStretchEffectOption.left = LEFT_TEST;
-    pixStretchEffectOption.right= RIGHT_TEST;
+    pixStretchEffectOption.right = RIGHT_TEST;
     pixStretchEffectOption.top = TOP_TEST;
 
     /**
@@ -328,7 +324,8 @@ HWTEST_F(RenderContextTestNg, RenderContextTest008, TestSize.Level1)
      * @tc.steps: step2. callback ToJsonValue.push propTransformMatrix_ is CreateIdentity.
      */
     MakeProperty(renderContext);
-    renderContext.propTransformMatrix_ = Matrix4::CreateIdentity();;
+    renderContext.propTransformMatrix_ = Matrix4::CreateIdentity();
+    ;
     renderContext.ToJsonValue(json, filter);
 
     /**
@@ -390,7 +387,8 @@ HWTEST_F(RenderContextTestNg, RenderContextTest010, TestSize.Level1)
      * @tc.steps: step2. callback ToJsonValue.push propTransformMatrix_ is CreateIdentity.
      */
     MakeProperty(renderContext);
-    renderContext.propTransformMatrix_ = Matrix4::CreateIdentity();;
+    renderContext.propTransformMatrix_ = Matrix4::CreateIdentity();
+    ;
     renderContext.ToJsonValue(json, testFilter);
 
     /**

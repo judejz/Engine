@@ -16,85 +16,89 @@
 #ifndef MAPLE_UTIL_INCLUDE_STRING_UTILS_H
 #define MAPLE_UTIL_INCLUDE_STRING_UTILS_H
 #include <map>
-#include <string>
-#include <vector>
-#include <sstream>
-#include <unordered_set>
-#include <regex>
 #include <queue>
+#include <regex>
+#include <sstream>
+#include <string>
+#include <unordered_set>
+#include <vector>
 
 namespace maple {
 class StringUtils {
 public:
-    template <class Container>
-    static void Split(const std::string &src, Container &container, char delim)
-    {
-        if (Trim(src).empty()) {
-            return;
-        }
-
-        std::stringstream strStream(src + delim);
-        std::string item;
-        while (std::getline(strStream, item, delim)) {
-            container.emplace_back(item);
-        }
+  template <class Container>
+  static void Split(const std::string &src, Container &container, char delim) {
+    if (Trim(src).empty()) {
+      return;
     }
 
-    template <typename Container>
-    static void SplitSV(const std::string_view &src, Container &container, char delim)
-    {
-        size_t startInd = 0;
-        while (startInd < src.size()) {
-            if (src[startInd] == delim) {
-                ++startInd;
-                continue;
-            }
+    std::stringstream strStream(src + delim);
+    std::string item;
+    while (std::getline(strStream, item, delim)) {
+      container.emplace_back(item);
+    }
+  }
 
-            size_t endInd = src.find_first_of(delim, startInd);
-            if (startInd != endInd) {
-                container.emplace_back(src.substr(startInd, endInd - startInd));
-            }
+  template <typename Container>
+  static void SplitSV(const std::string_view &src, Container &container,
+                      char delim) {
+    size_t startInd = 0;
+    while (startInd < src.size()) {
+      if (src[startInd] == delim) {
+        ++startInd;
+        continue;
+      }
 
-            if (endInd == std::string_view::npos) {
-                break;
-            }
-            startInd = endInd + 1;
-        }
+      size_t endInd = src.find_first_of(delim, startInd);
+      if (startInd != endInd) {
+        container.emplace_back(src.substr(startInd, endInd - startInd));
+      }
+
+      if (endInd == std::string_view::npos) {
+        break;
+      }
+      startInd = endInd + 1;
+    }
+  }
+
+  static void Split(const std::string &src,
+                    std::unordered_set<std::string> &container, char delim);
+  static void Split(const std::string &src, std::queue<std::string> &container,
+                    char delim);
+
+  static std::string Trim(const std::string &s);
+  static std::string Replace(const std::string &src, const std::string &target,
+                             const std::string &replacement);
+  static std::string Append(const std::string &src, const std::string &target,
+                            const std::string &spliter);
+  static std::string GetStrAfterLast(const std::string &src,
+                                     const std::string &target,
+                                     bool isReturnEmpty = false);
+  static std::string GetStrBeforeLast(const std::string &src,
+                                      const std::string &target,
+                                      bool isReturnEmpty = false);
+  static bool HasCommandInjectionChar(const std::string &s) {
+    return std::regex_search(s, kCommandInjectionRegex);
+  }
+
+  static bool EndsWith(const std::string &str, const std::string &end) {
+    if (end.size() > str.size()) {
+      return false;
     }
 
-    static void Split(const std::string &src, std::unordered_set<std::string> &container, char delim);
-    static void Split(const std::string &src, std::queue<std::string> &container, char delim);
+    return std::equal(end.rbegin(), end.rend(), str.rbegin());
+  }
 
-    static std::string Trim(const std::string &s);
-    static std::string Replace(const std::string &src, const std::string &target, const std::string &replacement);
-    static std::string Append(const std::string &src, const std::string &target, const std::string &spliter);
-    static std::string GetStrAfterLast(const std::string &src, const std::string &target, bool isReturnEmpty = false);
-    static std::string GetStrBeforeLast(const std::string &src, const std::string &target, bool isReturnEmpty = false);
-    static bool HasCommandInjectionChar(const std::string &s)
-    {
-        return std::regex_search(s, kCommandInjectionRegex);
+  static bool StartsWith(const std::string &str, const std::string &start) {
+    if (start.size() > str.size()) {
+      return false;
     }
 
-    static bool EndsWith(const std::string &str, const std::string &end)
-    {
-        if (end.size() > str.size()) {
-            return false;
-        }
-
-        return std::equal(end.rbegin(), end.rend(), str.rbegin());
-    }
-
-    static bool StartsWith(const std::string &str, const std::string &start)
-    {
-        if (start.size() > str.size()) {
-            return false;
-        }
-
-        return std::equal(start.cbegin(), start.cend(), str.cbegin());
-    }
+    return std::equal(start.cbegin(), start.cend(), str.cbegin());
+  }
 
 private:
-    static std::regex kCommandInjectionRegex;
+  static std::regex kCommandInjectionRegex;
 };
-}  // namespace maple
-#endif  // MAPLE_UTIL_INCLUDE_STRING_UTILS_H
+} // namespace maple
+#endif // MAPLE_UTIL_INCLUDE_STRING_UTILS_H

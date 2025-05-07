@@ -16,10 +16,10 @@
 #ifndef ECMASCRIPT_MEM_JIT_FORT_MEMDESC_H
 #define ECMASCRIPT_MEM_JIT_FORT_MEMDESC_H
 
-#include <deque>
-#include "ecmascript/js_tagged_value.h"
 #include "ecmascript/base/asan_interface.h"
+#include "ecmascript/js_tagged_value.h"
 #include "ecmascript/platform/mutex.h"
+#include <deque>
 
 namespace panda::ecmascript {
 
@@ -46,140 +46,101 @@ namespace panda::ecmascript {
 // same null pointer value forlink pointer that FreeObject uses, i.e.
 // NULL_POINTER with a value of 0x5 instead of 0.
 //
-#define INVALID_OBJPTR ((uintptr_t) JSTaggedValue::NULL_POINTER)
+#define INVALID_OBJPTR ((uintptr_t)JSTaggedValue::NULL_POINTER)
 
 class MemDesc {
 public:
-    MemDesc() = default;
-    ~MemDesc() = default;
+  MemDesc() = default;
+  ~MemDesc() = default;
 
-    static MemDesc *Cast(uintptr_t object)
-    {
-        return reinterpret_cast<MemDesc *>(object);
-    }
+  static MemDesc *Cast(uintptr_t object) {
+    return reinterpret_cast<MemDesc *>(object);
+  }
 
-    inline uintptr_t GetBegin() const
-    {
-        return mem_;
-    }
+  inline uintptr_t GetBegin() const { return mem_; }
 
-    inline uintptr_t GetEnd() const
-    {
-        return mem_ + size_;
-    }
+  inline uintptr_t GetEnd() const { return mem_ + size_; }
 
-    inline void SetMem(uintptr_t mem)
-    {
-        mem_ = mem;
-    }
+  inline void SetMem(uintptr_t mem) { mem_ = mem; }
 
-    inline void SetSize(size_t size)
-    {
-        size_ = size;
-    }
+  inline void SetSize(size_t size) { size_ = size; }
 
-    inline void SetNext(MemDesc *desc)
-    {
-        next_ = desc;
-    }
+  inline void SetNext(MemDesc *desc) { next_ = desc; }
 
-    inline MemDesc *GetNext()
-    {
-        return next_;
-    }
+  inline MemDesc *GetNext() { return next_; }
 
-    inline uint32_t Available() const
-    {
-        return size_;
-    }
+  inline uint32_t Available() const { return size_; }
 
-    inline bool IsFreeObject() const
-    {
-        return true; // for compatibility with FreeObject
-    }
+  inline bool IsFreeObject() const {
+    return true; // for compatibility with FreeObject
+  }
 
-    inline void SetAvailable(uint32_t size)
-    {
-        size_ = size;
-    }
+  inline void SetAvailable(uint32_t size) { size_ = size; }
 
-    inline void AsanPoisonFreeObject() const
-    {
-        ASAN_POISON_MEMORY_REGION(mem_, size_);
-    }
+  inline void AsanPoisonFreeObject() const {
+    ASAN_POISON_MEMORY_REGION(mem_, size_);
+  }
 
-    inline void AsanUnPoisonFreeObject() const
-    {
-        ASAN_UNPOISON_MEMORY_REGION(mem_, size_);
-    }
+  inline void AsanUnPoisonFreeObject() const {
+    ASAN_UNPOISON_MEMORY_REGION(mem_, size_);
+  }
 
-    inline void SetInstalled(bool installed)
-    {
-        installed_.store(installed, std::memory_order_release);
-    }
+  inline void SetInstalled(bool installed) {
+    installed_.store(installed, std::memory_order_release);
+  }
 
-    inline bool IsInstalled()
-    {
-        return installed_.load(std::memory_order_acquire);
-    }
+  inline bool IsInstalled() {
+    return installed_.load(std::memory_order_acquire);
+  }
 
 private:
-    uintptr_t mem_ {0};
-    size_t size_ {0};
-    std::atomic<bool> installed_ {false};
-    MemDesc *next_ {MemDesc::Cast(INVALID_OBJPTR)};
+  uintptr_t mem_{0};
+  size_t size_{0};
+  std::atomic<bool> installed_{false};
+  MemDesc *next_{MemDesc::Cast(INVALID_OBJPTR)};
 };
 
 class MemDescPool {
 public:
-    MemDescPool(uintptr_t fortBegin, size_t fortSize);
-    ~MemDescPool();
+  MemDescPool(uintptr_t fortBegin, size_t fortSize);
+  ~MemDescPool();
 
-    static inline bool IsEmpty(MemDesc* list)
-    {
-        return (list == nullptr || list == MemDesc::Cast(INVALID_OBJPTR));
-    }
+  static inline bool IsEmpty(MemDesc *list) {
+    return (list == nullptr || list == MemDesc::Cast(INVALID_OBJPTR));
+  }
 
-    inline MemDesc *GetDescFromPool()
-    {
-        LockHolder lock(lock_);
-        return GetDesc();
-    }
+  inline MemDesc *GetDescFromPool() {
+    LockHolder lock(lock_);
+    return GetDesc();
+  }
 
-    inline void ReturnDescToPool(MemDesc *desc)
-    {
-        LockHolder lock(lock_);
-        Add(desc);
-        returned_++;
-    }
+  inline void ReturnDescToPool(MemDesc *desc) {
+    LockHolder lock(lock_);
+    Add(desc);
+    returned_++;
+  }
 
-    inline uintptr_t JitFortBegin()
-    {
-        return fortBegin_;
-    }
+  inline uintptr_t JitFortBegin() { return fortBegin_; }
 
-    inline size_t JitFortSize()
-    {
-        return fortSize_;
-    }
+  inline size_t JitFortSize() { return fortSize_; }
 
 private:
-    MemDesc *GetDesc();
-    void Add(MemDesc *);
-    void Expand();
+  MemDesc *GetDesc();
+  void Add(MemDesc *);
+  void Expand();
 
-    static constexpr size_t MEMDESCS_PER_BLOCK = 100;
-    MemDesc *freeList_ {nullptr};
-    std::deque<void *> memDescBlocks_;
-    size_t allocated_ {0};
-    size_t returned_ {0};
-    size_t highwater_ {0};
-    Mutex lock_;
+  static constexpr size_t MEMDESCS_PER_BLOCK = 100;
+  MemDesc *freeList_{nullptr};
+  std::deque<void *> memDescBlocks_;
+  size_t allocated_{0};
+  size_t returned_{0};
+  size_t highwater_{0};
+  Mutex lock_;
 
-    uintptr_t fortBegin_;
-    size_t fortSize_;
+  uintptr_t fortBegin_;
+  size_t fortSize_;
 };
 
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_MEM_JIT_FORT_MEMDESC_H
+#endif // ECMASCRIPT_MEM_JIT_FORT_MEMDESC_H

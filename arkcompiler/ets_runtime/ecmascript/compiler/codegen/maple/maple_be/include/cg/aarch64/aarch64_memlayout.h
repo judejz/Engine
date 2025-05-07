@@ -16,34 +16,31 @@
 #ifndef MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_MEMLAYOUT_H
 #define MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_MEMLAYOUT_H
 
-#include "memlayout.h"
 #include "aarch64_abi.h"
+#include "memlayout.h"
 
 namespace maplebe {
 class AArch64SymbolAlloc : public SymbolAlloc {
 public:
-    AArch64SymbolAlloc() = default;
+  AArch64SymbolAlloc() = default;
 
-    ~AArch64SymbolAlloc() = default;
+  ~AArch64SymbolAlloc() = default;
 
-    void SetRegisters(AArch64reg r0, AArch64reg r1, AArch64reg r2, AArch64reg r3)
-    {
-        reg0 = r0;
-        reg1 = r1;
-        reg2 = r2;
-        reg3 = r3;
-    }
+  void SetRegisters(AArch64reg r0, AArch64reg r1, AArch64reg r2,
+                    AArch64reg r3) {
+    reg0 = r0;
+    reg1 = r1;
+    reg2 = r2;
+    reg3 = r3;
+  }
 
-    inline bool IsRegister() const
-    {
-        return reg0 != kRinvalid;
-    }
+  inline bool IsRegister() const { return reg0 != kRinvalid; }
 
 private:
-    AArch64reg reg0 = kRinvalid;
-    AArch64reg reg1 = kRinvalid;
-    AArch64reg reg2 = kRinvalid;
-    AArch64reg reg3 = kRinvalid;
+  AArch64reg reg0 = kRinvalid;
+  AArch64reg reg1 = kRinvalid;
+  AArch64reg reg2 = kRinvalid;
+  AArch64reg reg3 = kRinvalid;
 };
 
 /*
@@ -136,102 +133,79 @@ private:
  */
 class AArch64MemLayout : public MemLayout {
 public:
-    AArch64MemLayout(BECommon &b, MIRFunction &f, MapleAllocator &mallocator)
-        : MemLayout(b, f, mallocator, kAarch64StackPtrAlignment)
-    {
-    }
+  AArch64MemLayout(BECommon &b, MIRFunction &f, MapleAllocator &mallocator)
+      : MemLayout(b, f, mallocator, kAarch64StackPtrAlignment) {}
 
-    ~AArch64MemLayout() override = default;
+  ~AArch64MemLayout() override = default;
 
-    /*
-     * Returns stack space required for a call
-     * which is used to pass arguments that cannot be
-     * passed through registers
-     */
-    uint32 ComputeStackSpaceRequirementForCall(StmtNode &stmt, int32 &aggCopySize, bool isIcall) override;
+  /*
+   * Returns stack space required for a call
+   * which is used to pass arguments that cannot be
+   * passed through registers
+   */
+  uint32 ComputeStackSpaceRequirementForCall(StmtNode &stmt, int32 &aggCopySize,
+                                             bool isIcall) override;
 
-    void LayoutStackFrame(int32 &structCopySize, int32 &maxParmStackSize) override;
+  void LayoutStackFrame(int32 &structCopySize,
+                        int32 &maxParmStackSize) override;
 
-    void AssignSpillLocationsToPseudoRegisters() override;
+  void AssignSpillLocationsToPseudoRegisters() override;
 
-    uint64 StackFrameSize() const;
+  uint64 StackFrameSize() const;
 
-    uint32 RealStackFrameSize() const;
+  uint32 RealStackFrameSize() const;
 
-    const MemSegment &Locals() const
-    {
-        return segLocals;
-    }
+  const MemSegment &Locals() const { return segLocals; }
 
-    uint32 GetSizeOfSpillReg() const
-    {
-        return segSpillReg.GetSize();
-    }
+  uint32 GetSizeOfSpillReg() const { return segSpillReg.GetSize(); }
 
-    uint32 GetSizeOfLocals() const
-    {
-        return segLocals.GetSize();
-    }
+  uint32 GetSizeOfLocals() const { return segLocals.GetSize(); }
 
-    uint32 GetSizeOfCold() const
-    {
-        return segCold.GetSize();
-    }
+  uint32 GetSizeOfCold() const { return segCold.GetSize(); }
 
-    void SetSizeOfGRSaveArea(uint32 sz)
-    {
-        segGrSaveArea.SetSize(sz);
-    }
+  void SetSizeOfGRSaveArea(uint32 sz) { segGrSaveArea.SetSize(sz); }
 
-    uint32 GetSizeOfGRSaveArea() const
-    {
-        return segGrSaveArea.GetSize();
-    }
+  uint32 GetSizeOfGRSaveArea() const { return segGrSaveArea.GetSize(); }
 
-    inline void SetSizeOfVRSaveArea(uint32 sz)
-    {
-        segVrSaveArea.SetSize(sz);
-    }
+  inline void SetSizeOfVRSaveArea(uint32 sz) { segVrSaveArea.SetSize(sz); }
 
-    uint32 GetSizeOfVRSaveArea() const
-    {
-        return segVrSaveArea.GetSize();
-    }
+  uint32 GetSizeOfVRSaveArea() const { return segVrSaveArea.GetSize(); }
 
-    uint32 GetSizeOfRefLocals() const
-    {
-        return segRefLocals.GetSize();
-    }
+  uint32 GetSizeOfRefLocals() const { return segRefLocals.GetSize(); }
 
-    uint64 GetSizeOfColdToStk() const;
-    bool IsSegMentVaried(const MemSegment *seg) const;
-    int32 GetRefLocBaseLoc() const;
-    int32 GetGRSaveAreaBaseLoc() const;
-    int32 GetVRSaveAreaBaseLoc() const;
-    int32 GetCalleeSaveBaseLoc() const override;
+  uint64 GetSizeOfColdToStk() const;
+  bool IsSegMentVaried(const MemSegment *seg) const;
+  int32 GetRefLocBaseLoc() const;
+  int32 GetGRSaveAreaBaseLoc() const;
+  int32 GetVRSaveAreaBaseLoc() const;
+  int32 GetCalleeSaveBaseLoc() const override;
 
 private:
-    MemSegment segRefLocals = MemSegment(kMsRefLocals);
-    /* callee saved register R19-R28 (10) */
-    MemSegment segLocals = MemSegment(kMsLocals); /* these are accessed via Frame Pointer */
-    MemSegment segGrSaveArea = MemSegment(kMsGrSaveArea);
-    MemSegment segVrSaveArea = MemSegment(kMsVrSaveArea);
-    int32 fixStackSize = 0;
-    void SetSizeAlignForTypeIdx(uint32 typeIdx, uint32 &size, uint32 &align) const;
-    void SetSegmentSize(AArch64SymbolAlloc &symbolAlloc, MemSegment &segment, uint32 typeIdx) const;
-    void LayoutVarargParams();
-    void LayoutFormalParams();
-    void LayoutActualParams();
-    void LayoutLocalVariables(std::vector<MIRSymbol *> &tempVar, std::vector<MIRSymbol *> &returnDelays);
-    void LayoutEAVariales(std::vector<MIRSymbol *> &tempVar);
-    void LayoutReturnRef(std::vector<MIRSymbol *> &returnDelays, int32 &structCopySize, int32 &maxParmStackSize);
-    // layout small local near sp, otherwise, above spill region
-    void LayoutLocalsInSize(const MIRSymbol &mirSym);
+  MemSegment segRefLocals = MemSegment(kMsRefLocals);
+  /* callee saved register R19-R28 (10) */
+  MemSegment segLocals =
+      MemSegment(kMsLocals); /* these are accessed via Frame Pointer */
+  MemSegment segGrSaveArea = MemSegment(kMsGrSaveArea);
+  MemSegment segVrSaveArea = MemSegment(kMsVrSaveArea);
+  int32 fixStackSize = 0;
+  void SetSizeAlignForTypeIdx(uint32 typeIdx, uint32 &size,
+                              uint32 &align) const;
+  void SetSegmentSize(AArch64SymbolAlloc &symbolAlloc, MemSegment &segment,
+                      uint32 typeIdx) const;
+  void LayoutVarargParams();
+  void LayoutFormalParams();
+  void LayoutActualParams();
+  void LayoutLocalVariables(std::vector<MIRSymbol *> &tempVar,
+                            std::vector<MIRSymbol *> &returnDelays);
+  void LayoutEAVariales(std::vector<MIRSymbol *> &tempVar);
+  void LayoutReturnRef(std::vector<MIRSymbol *> &returnDelays,
+                       int32 &structCopySize, int32 &maxParmStackSize);
+  // layout small local near sp, otherwise, above spill region
+  void LayoutLocalsInSize(const MIRSymbol &mirSym);
 
-    SymbolAlloc *CreateSymbolAlloc() const override
-    {
-        return memAllocator->GetMemPool()->New<AArch64SymbolAlloc>();
-    }
+  SymbolAlloc *CreateSymbolAlloc() const override {
+    return memAllocator->GetMemPool()->New<AArch64SymbolAlloc>();
+  }
 };
 } /* namespace maplebe */
 

@@ -127,6 +127,7 @@ private:
         DataType::Type type2 = inst2->GetType();
         return DataType::GetCommonType(type1) == DataType::GetCommonType(type2);
     }
+
 private:
     Graph *graph_;
     ArenaAllocator allocator_ {SpaceType::SPACE_TYPE_COMPILER, nullptr, true};

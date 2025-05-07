@@ -31,9 +31,8 @@ SafetyCheckMode MeOption::npeCheckMode = SafetyCheckMode::kNoCheck;
 SafetyCheckMode MeOption::boundaryCheckMode = SafetyCheckMode::kNoCheck;
 bool MeOption::unifyRets = false;
 
-MeOption &MeOption::GetInstance()
-{
-    static MeOption instance;
-    return instance;
+MeOption &MeOption::GetInstance() {
+  static MeOption instance;
+  return instance;
 }
-}  // namespace maple
+} // namespace maple

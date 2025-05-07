@@ -122,8 +122,7 @@ bool GridElement::RequestNextFocus(bool vertical, bool reverse, const Rect& rect
         LOGE("Render grid is null.");
         return false;
     }
-    Offset center = Offset(rect.Left() + rect.Width() / DOUBLE_FACTOR,
-        rect.Top() + rect.Height() / DOUBLE_FACTOR);
+    Offset center = Offset(rect.Left() + rect.Width() / DOUBLE_FACTOR, rect.Top() + rect.Height() / DOUBLE_FACTOR);
     bool ret = false;
     while (!ret) {
         int32_t focusIndex = grid->RequestNextFocus(vertical, reverse, center);

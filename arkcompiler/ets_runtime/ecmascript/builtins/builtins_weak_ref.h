@@ -22,10 +22,10 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsWeakRef : public base::BuiltinsBase {
 public:
-    // 26.1.1.1
-    static JSTaggedValue WeakRefConstructor(EcmaRuntimeCallInfo *argv);
-    // 26.1.3.2
-    static JSTaggedValue Deref(EcmaRuntimeCallInfo *argv);
+  // 26.1.1.1
+  static JSTaggedValue WeakRefConstructor(EcmaRuntimeCallInfo *argv);
+  // 26.1.3.2
+  static JSTaggedValue Deref(EcmaRuntimeCallInfo *argv);
 };
 } // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_REF_H
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_REF_H

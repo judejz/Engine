@@ -171,8 +171,8 @@ HWTEST_F(ImageFilterTest, ImageFilterCreateTest003, TestSize.Level1)
     coefficients.push_back(10.0f);
     coefficients.push_back(10.0f);
     coefficients.push_back(10.0f);
-    auto imageFilter = std::make_shared<ImageFilter>(ImageFilter::FilterType::ARITHMETIC, coefficients,
-        true, nullptr, nullptr);
+    auto imageFilter =
+        std::make_shared<ImageFilter>(ImageFilter::FilterType::ARITHMETIC, coefficients, true, nullptr, nullptr);
     ASSERT_TRUE(imageFilter != nullptr);
 }
 
@@ -295,7 +295,7 @@ HWTEST_F(ImageFilterTest, CreateShaderImageFilterTest002, TestSize.Level1)
 HWTEST_F(ImageFilterTest, CreateShaderImageFilterTest003, TestSize.Level1)
 {
     std::shared_ptr<ShaderEffect> effect = ShaderEffect::CreateColorShader(0);
-    Rect rect {0, 0, 100.0f, 100.0f};
+    Rect rect { 0, 0, 100.0f, 100.0f };
     auto imageFilter = ImageFilter::CreateShaderImageFilter(effect, rect);
     EXPECT_TRUE(imageFilter != nullptr);
 }

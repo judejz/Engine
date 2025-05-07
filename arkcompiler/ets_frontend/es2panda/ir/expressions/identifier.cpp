@@ -17,88 +17,87 @@
 
 #include <binder/scope.h>
 #include <compiler/core/pandagen.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
-#include <ir/typeNode.h>
 #include <ir/base/decorator.h>
 #include <ir/base/scriptFunction.h>
+#include <ir/expression.h>
 #include <ir/expressions/assignmentExpression.h>
 #include <ir/statements/functionDeclaration.h>
 #include <ir/statements/variableDeclarator.h>
-#include <ir/expression.h>
+#include <ir/typeNode.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void Identifier::Iterate(const NodeTraverser &cb) const
-{
-    if (typeAnnotation_) {
-        cb(typeAnnotation_);
-    }
+void Identifier::Iterate(const NodeTraverser &cb) const {
+  if (typeAnnotation_) {
+    cb(typeAnnotation_);
+  }
 }
 
-void Identifier::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "Identifier"},
-                 {"name", name_},
-                 {"typeAnnotation", AstDumper::Optional(typeAnnotation_)},
-                 {"optional", AstDumper::Optional(IsOptional())}});
+void Identifier::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "Identifier"},
+               {"name", name_},
+               {"typeAnnotation", AstDumper::Optional(typeAnnotation_)},
+               {"optional", AstDumper::Optional(IsOptional())}});
 }
 
-void Identifier::Compile(compiler::PandaGen *pg) const
-{
-    binder::ScopeFindResult res = pg->Scope()->Find(name_);
-    if (res.variable) {
-        pg->LoadVar(this, res);
-        return;
-    }
+void Identifier::Compile(compiler::PandaGen *pg) const {
+  binder::ScopeFindResult res = pg->Scope()->Find(name_);
+  if (res.variable) {
+    pg->LoadVar(this, res);
+    return;
+  }
 
-    if (name_.Is("NaN")) {
-        pg->LoadConst(this, compiler::Constant::JS_NAN);
-        return;
-    }
+  if (name_.Is("NaN")) {
+    pg->LoadConst(this, compiler::Constant::JS_NAN);
+    return;
+  }
 
-    if (name_.Is("Infinity")) {
-        pg->LoadConst(this, compiler::Constant::JS_INFINITY);
-        return;
-    }
+  if (name_.Is("Infinity")) {
+    pg->LoadConst(this, compiler::Constant::JS_INFINITY);
+    return;
+  }
 
-    if (name_.Is("globalThis")) {
-        pg->LoadConst(this, compiler::Constant::JS_GLOBAL);
-        return;
-    }
+  if (name_.Is("globalThis")) {
+    pg->LoadConst(this, compiler::Constant::JS_GLOBAL);
+    return;
+  }
 
+  if (name_.Is("undefined")) {
+    pg->LoadConst(this, compiler::Constant::JS_UNDEFINED);
+    return;
+  }
+
+  pg->TryLoadGlobalByName(this, name_);
+}
+
+checker::Type *Identifier::Check(checker::Checker *checker) const {
+  if (!Variable()) {
     if (name_.Is("undefined")) {
-        pg->LoadConst(this, compiler::Constant::JS_UNDEFINED);
-        return;
+      return checker->GlobalUndefinedType();
     }
 
-    pg->TryLoadGlobalByName(this, name_);
+    checker->ThrowTypeError({"Cannot find name ", name_}, Start());
+  }
+
+  const binder::Decl *decl = Variable()->Declaration();
+
+  if (decl->IsTypeAliasDecl() || decl->IsInterfaceDecl()) {
+    checker->ThrowTypeError(
+        {name_, " only refers to a type, but is being used as a value here."},
+        Start());
+  }
+
+  return checker->GetTypeOfVariable(Variable());
 }
 
-checker::Type *Identifier::Check(checker::Checker *checker) const
-{
-    if (!Variable()) {
-        if (name_.Is("undefined")) {
-            return checker->GlobalUndefinedType();
-        }
-
-        checker->ThrowTypeError({"Cannot find name ", name_}, Start());
-    }
-
-    const binder::Decl *decl = Variable()->Declaration();
-
-    if (decl->IsTypeAliasDecl() || decl->IsInterfaceDecl()) {
-        checker->ThrowTypeError({name_, " only refers to a type, but is being used as a value here."}, Start());
-    }
-
-    return checker->GetTypeOfVariable(Variable());
+void Identifier::UpdateSelf(const NodeUpdater &cb,
+                            [[maybe_unused]] binder::Binder *binder) {
+  if (typeAnnotation_) {
+    typeAnnotation_ =
+        std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
+  }
 }
 
-void Identifier::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    if (typeAnnotation_) {
-        typeAnnotation_ = std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
-    }
-}
-
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

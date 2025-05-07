@@ -18,15 +18,15 @@
 #include "trace/trace.h"
 
 namespace OHOS {
-    void BeginTracePointFuzzTest(const uint8_t* data, size_t size)
-    {
-        panda::trace::BeginTracePoint(std::string(data, data + size).c_str());
-        panda::trace::EndTracePoint();
-    }
+void BeginTracePointFuzzTest(const uint8_t *data, size_t size)
+{
+    panda::trace::BeginTracePoint(std::string(data, data + size).c_str());
+    panda::trace::EndTracePoint();
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::BeginTracePointFuzzTest(data, size);

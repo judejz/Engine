@@ -21,13 +21,7 @@
 namespace OHOS {
 namespace MMI {
 
-enum class SourceType : int32_t {
-    NONE = 0,
-    MOUSE = 1,
-    TOUCH = 2,
-    TOUCH_PAD = 3,
-    KEYBOARD = 4
-};
+enum class SourceType : int32_t { NONE = 0, MOUSE = 1, TOUCH = 2, TOUCH_PAD = 3, KEYBOARD = 4 };
 
 enum class SourceTool : int32_t {
     UNKNOWN = 0,

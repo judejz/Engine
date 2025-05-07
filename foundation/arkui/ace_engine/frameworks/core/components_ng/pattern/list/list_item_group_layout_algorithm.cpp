@@ -64,8 +64,8 @@ void ListItemGroupLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     paddingBeforeContent_ = axis_ == Axis::HORIZONTAL ? padding.left.value_or(0) : padding.top.value_or(0);
     paddingAfterContent_ = axis_ == Axis::HORIZONTAL ? padding.right.value_or(0) : padding.bottom.value_or(0);
     auto contentConstraint = layoutProperty->GetContentLayoutConstraint().value();
-    auto contentIdealSize = CreateIdealSize(
-        contentConstraint, axis_, layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT_CROSS_AXIS));
+    auto contentIdealSize =
+        CreateIdealSize(contentConstraint, axis_, layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT_CROSS_AXIS));
 
     auto mainPercentRefer = GetMainAxisSize(contentConstraint.percentReference, axis_);
     auto space = layoutProperty->GetSpace().value_or(Dimension(0));
@@ -100,8 +100,8 @@ void ListItemGroupLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     MeasureHeaderFooter(layoutWrapper);
     totalMainSize_ = std::max(totalMainSize_, headerMainSize_ + footerMainSize_);
     if (childrenSize_) {
-        posMap_->UpdateGroupPosMap(totalItemCount_, GetLanes(), spaceWidth_, childrenSize_,
-            headerMainSize_, footerMainSize_);
+        posMap_->UpdateGroupPosMap(
+            totalItemCount_, GetLanes(), spaceWidth_, childrenSize_, headerMainSize_, footerMainSize_);
         totalMainSize_ = posMap_->GetTotalHeight();
     }
     if (cacheParam_) {
@@ -189,10 +189,10 @@ void ListItemGroupLayoutAlgorithm::MeasureHeaderFooter(LayoutWrapper* layoutWrap
     const auto& layoutProperty = layoutWrapper->GetLayoutProperty();
     auto headerFooterLayoutConstraint = layoutProperty->CreateChildConstraint();
     headerFooterLayoutConstraint.maxSize.SetMainSize(Infinity<float>(), axis_);
-    RefPtr<LayoutWrapper> headerWrapper = headerIndex_ >= 0 ?
-        layoutWrapper->GetOrCreateChildByIndex(headerIndex_) : nullptr;
-    RefPtr<LayoutWrapper> footerWrapper = footerIndex_ >= 0 ?
-        layoutWrapper->GetOrCreateChildByIndex(footerIndex_) : nullptr;
+    RefPtr<LayoutWrapper> headerWrapper =
+        headerIndex_ >= 0 ? layoutWrapper->GetOrCreateChildByIndex(headerIndex_) : nullptr;
+    RefPtr<LayoutWrapper> footerWrapper =
+        footerIndex_ >= 0 ? layoutWrapper->GetOrCreateChildByIndex(footerIndex_) : nullptr;
     if (headerWrapper) {
         headerWrapper->Measure(headerFooterLayoutConstraint);
         headerMainSize_ = GetMainAxisSize(headerWrapper->GetGeometryNode()->GetMarginFrameSize(), axis_);
@@ -221,8 +221,8 @@ void ListItemGroupLayoutAlgorithm::SetActiveChildRange(LayoutWrapper* layoutWrap
     }
 }
 
-void ListItemGroupLayoutAlgorithm::UpdateListItemConstraint(const OptionalSizeF& selfIdealSize,
-    LayoutConstraintF& contentConstraint)
+void ListItemGroupLayoutAlgorithm::UpdateListItemConstraint(
+    const OptionalSizeF& selfIdealSize, LayoutConstraintF& contentConstraint)
 {
     contentConstraint.parentIdealSize = selfIdealSize;
     contentConstraint.maxSize.SetMainSize(Infinity<float>(), axis_);
@@ -312,16 +312,16 @@ bool ListItemGroupLayoutAlgorithm::NeedMeasureItem(LayoutWrapper* layoutWrapper)
     return true;
 }
 
-void ListItemGroupLayoutAlgorithm::LayoutListItemAll(LayoutWrapper* layoutWrapper,
-    const LayoutConstraintF& layoutConstraint, float startPos)
+void ListItemGroupLayoutAlgorithm::LayoutListItemAll(
+    LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, float startPos)
 {
     int32_t currentIndex = -1;
     float currentEndPos = startPos;
     float currentStartPos = 0.0f;
     while (currentIndex < totalItemCount_) {
         currentStartPos = currentEndPos;
-        int32_t count = MeasureALineForward(layoutWrapper, layoutConstraint, currentIndex,
-            currentStartPos, currentEndPos);
+        int32_t count =
+            MeasureALineForward(layoutWrapper, layoutConstraint, currentIndex, currentStartPos, currentEndPos);
         if (count == 0) {
             break;
         }
@@ -404,7 +404,8 @@ void ListItemGroupLayoutAlgorithm::MeasureListItem(
             startIndex = totalItemCount_ - 1;
             if (itemPosition_.begin()->first > 0) {
                 startPos = ((startPos - headerMainSize_) / GetLanesFloor(itemPosition_.begin()->first)) *
-                               GetLanesFloor(startIndex) + headerMainSize_;
+                               GetLanesFloor(startIndex) +
+                           headerMainSize_;
             }
         }
         if (!isNeedMeasureFormLastItem_) {
@@ -489,8 +490,8 @@ float ListItemGroupLayoutAlgorithm::GetItemHeight(int32_t index)
     return 0.0f;
 }
 
-int32_t ListItemGroupLayoutAlgorithm::MeasureALineAuto(LayoutWrapper* layoutWrapper,
-    const LayoutConstraintF& layoutConstraint, int32_t currentIndex)
+int32_t ListItemGroupLayoutAlgorithm::MeasureALineAuto(
+    LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t currentIndex)
 {
     auto wrapper = GetListItem(layoutWrapper, currentIndex);
     if (!wrapper) {
@@ -506,8 +507,8 @@ int32_t ListItemGroupLayoutAlgorithm::MeasureALineAuto(LayoutWrapper* layoutWrap
     return 1;
 }
 
-int32_t ListItemGroupLayoutAlgorithm::MeasureALineCenter(LayoutWrapper* layoutWrapper,
-    const LayoutConstraintF& layoutConstraint, int32_t currentIndex)
+int32_t ListItemGroupLayoutAlgorithm::MeasureALineCenter(
+    LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t currentIndex)
 {
     float mainLen = 0;
     int32_t cnt = 0;
@@ -526,7 +527,7 @@ int32_t ListItemGroupLayoutAlgorithm::MeasureALineCenter(LayoutWrapper* layoutWr
     }
     if (cnt > 0) {
         auto startPos = (startPos_ + endPos_ - mainLen) / 2; // 2:average
-        auto endPos = startPos + mainLen; // 2:average
+        auto endPos = startPos + mainLen;                    // 2:average
         for (int32_t i = 0; i < cnt; i++) {
             auto wrapper = GetListItem(layoutWrapper, currentIndex + i);
             int32_t id = wrapper->GetHostNode()->GetId();
@@ -599,8 +600,8 @@ int32_t ListItemGroupLayoutAlgorithm::MeasureALineBackward(LayoutWrapper* layout
     return cnt;
 }
 
-void ListItemGroupLayoutAlgorithm::MeasureCenter(LayoutWrapper* layoutWrapper,
-    const LayoutConstraintF& layoutConstraint, int32_t startIndex)
+void ListItemGroupLayoutAlgorithm::MeasureCenter(
+    LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t startIndex)
 {
     MeasureALineCenter(layoutWrapper, layoutConstraint, startIndex);
     MeasureJumpToItemForward(layoutWrapper, layoutConstraint, GetEndIndex() + 1, GetEndPosition());
@@ -621,8 +622,8 @@ void ListItemGroupLayoutAlgorithm::MeasureCenter(LayoutWrapper* layoutWrapper,
     }
 }
 
-void ListItemGroupLayoutAlgorithm::MeasureAuto(LayoutWrapper* layoutWrapper,
-    const LayoutConstraintF& layoutConstraint, int32_t startIndex)
+void ListItemGroupLayoutAlgorithm::MeasureAuto(
+    LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t startIndex)
 {
     if (MeasureALineAuto(layoutWrapper, layoutConstraint, startIndex) == 0) {
         return;
@@ -631,16 +632,16 @@ void ListItemGroupLayoutAlgorithm::MeasureAuto(LayoutWrapper* layoutWrapper,
     totalMainSize_ = GetEndPosition() - GetStartPosition() + headerMainSize_ + footerMainSize_;
 }
 
-void ListItemGroupLayoutAlgorithm::MeasureJumpToItemForward(LayoutWrapper* layoutWrapper,
-    const LayoutConstraintF& layoutConstraint, int32_t startIndex, float startPos)
+void ListItemGroupLayoutAlgorithm::MeasureJumpToItemForward(
+    LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t startIndex, float startPos)
 {
     float currentStartPos = startPos;
     float currentEndPos = startPos;
     int32_t currentIndex = startIndex - 1;
     while (LessOrEqual(currentEndPos, endPos_)) {
         currentStartPos = currentEndPos;
-        int32_t count = MeasureALineForward(layoutWrapper, layoutConstraint, currentIndex,
-            currentStartPos, currentEndPos);
+        int32_t count =
+            MeasureALineForward(layoutWrapper, layoutConstraint, currentIndex, currentStartPos, currentEndPos);
         if (count == 0) {
             break;
         }
@@ -650,16 +651,16 @@ void ListItemGroupLayoutAlgorithm::MeasureJumpToItemForward(LayoutWrapper* layou
     }
 }
 
-void ListItemGroupLayoutAlgorithm::MeasureJumpToItemBackward(LayoutWrapper* layoutWrapper,
-    const LayoutConstraintF& layoutConstraint, int32_t endIndex, float endPos)
+void ListItemGroupLayoutAlgorithm::MeasureJumpToItemBackward(
+    LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t endIndex, float endPos)
 {
     float currentEndPos = endPos;
     float currentStartPos = endPos;
     int32_t currentIndex = endIndex + 1;
     while (GreatOrEqual(currentStartPos, startPos_)) {
         currentEndPos = currentStartPos;
-        int32_t count = MeasureALineBackward(layoutWrapper, layoutConstraint, currentIndex,
-            currentEndPos, currentStartPos);
+        int32_t count =
+            MeasureALineBackward(layoutWrapper, layoutConstraint, currentIndex, currentEndPos, currentStartPos);
         if (count == 0) {
             break;
         }
@@ -669,8 +670,8 @@ void ListItemGroupLayoutAlgorithm::MeasureJumpToItemBackward(LayoutWrapper* layo
     }
 }
 
-void ListItemGroupLayoutAlgorithm::MeasureStart(LayoutWrapper* layoutWrapper,
-    const LayoutConstraintF& layoutConstraint, int32_t startIndex)
+void ListItemGroupLayoutAlgorithm::MeasureStart(
+    LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t startIndex)
 {
     V2::StickyStyle sticky = listLayoutProperty_->GetStickyStyle().value_or(V2::StickyStyle::NONE);
     float currentStartPos = startPos_ + contentStartOffset_;
@@ -698,8 +699,8 @@ void ListItemGroupLayoutAlgorithm::MeasureStart(LayoutWrapper* layoutWrapper,
     }
 }
 
-void ListItemGroupLayoutAlgorithm::MeasureEnd(LayoutWrapper* layoutWrapper,
-    const LayoutConstraintF& layoutConstraint, int32_t endIndex)
+void ListItemGroupLayoutAlgorithm::MeasureEnd(
+    LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t endIndex)
 {
     V2::StickyStyle sticky = listLayoutProperty_->GetStickyStyle().value_or(V2::StickyStyle::NONE);
     float currentEndPos = endPos_ - contentEndOffset_;
@@ -765,16 +766,16 @@ void ListItemGroupLayoutAlgorithm::CheckJumpBackwardForBigOffset(int32_t& endInd
     }
 }
 
-void ListItemGroupLayoutAlgorithm::MeasureForward(LayoutWrapper* layoutWrapper,
-    const LayoutConstraintF& layoutConstraint, int32_t startIndex, float startPos)
+void ListItemGroupLayoutAlgorithm::MeasureForward(
+    LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t startIndex, float startPos)
 {
     float currentEndPos = childrenSize_ ? posMap_->GetPos(startIndex) : startPos;
     float currentStartPos = 0.0f;
     int32_t currentIndex = startIndex - 1;
     while (LessOrEqual(currentEndPos, endPos_ - referencePos_)) {
         currentStartPos = currentEndPos;
-        int32_t count = MeasureALineForward(layoutWrapper, layoutConstraint, currentIndex,
-            currentStartPos, currentEndPos);
+        int32_t count =
+            MeasureALineForward(layoutWrapper, layoutConstraint, currentIndex, currentStartPos, currentEndPos);
         if (count == 0) {
             break;
         }
@@ -791,10 +792,10 @@ void ListItemGroupLayoutAlgorithm::MeasureForward(LayoutWrapper* layoutWrapper,
     currentStartPos = GetStartPosition();
     currentIndex = GetStartIndex();
     float th = std::max(startPos_ - referencePos_, headerMainSize_);
-    while (currentIndex > 0  && GreatNotEqual(currentStartPos, th)) {
+    while (currentIndex > 0 && GreatNotEqual(currentStartPos, th)) {
         currentEndPos = currentStartPos;
-        int32_t count = MeasureALineBackward(layoutWrapper, layoutConstraint, currentIndex,
-            currentEndPos, currentStartPos);
+        int32_t count =
+            MeasureALineBackward(layoutWrapper, layoutConstraint, currentIndex, currentEndPos, currentStartPos);
         if (count == 0) {
             break;
         }
@@ -804,16 +805,16 @@ void ListItemGroupLayoutAlgorithm::MeasureForward(LayoutWrapper* layoutWrapper,
     }
 }
 
-void ListItemGroupLayoutAlgorithm::MeasureBackward(LayoutWrapper* layoutWrapper,
-    const LayoutConstraintF& layoutConstraint, int32_t endIndex, float endPos)
+void ListItemGroupLayoutAlgorithm::MeasureBackward(
+    LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t endIndex, float endPos)
 {
     float currentStartPos = childrenSize_ ? posMap_->GetPos(endIndex) + posMap_->GetRowHeight(endIndex) : endPos;
     float currentEndPos = 0.0f;
     auto currentIndex = endIndex + 1;
     while (GreatOrEqual(currentStartPos, startPos_ - (referencePos_ - totalMainSize_))) {
         currentEndPos = currentStartPos;
-        int32_t count = MeasureALineBackward(layoutWrapper, layoutConstraint, currentIndex,
-            currentEndPos, currentStartPos);
+        int32_t count =
+            MeasureALineBackward(layoutWrapper, layoutConstraint, currentIndex, currentEndPos, currentStartPos);
         if (count == 0) {
             break;
         }
@@ -830,8 +831,8 @@ void ListItemGroupLayoutAlgorithm::MeasureBackward(LayoutWrapper* layoutWrapper,
     currentEndPos = GetEndPosition();
     while (childrenSize_ && LessOrEqual(currentEndPos, endPos_ - (referencePos_ - totalMainSize_))) {
         currentStartPos = currentEndPos;
-        int32_t count = MeasureALineForward(layoutWrapper, layoutConstraint, currentIndex,
-            currentStartPos, currentEndPos);
+        int32_t count =
+            MeasureALineForward(layoutWrapper, layoutConstraint, currentIndex, currentStartPos, currentEndPos);
         if (count == 0) {
             break;
         }
@@ -853,8 +854,8 @@ void ListItemGroupLayoutAlgorithm::ModifyReferencePos(int32_t index, float pos)
         referencePos_ = newReferencePos;
     } else if (!forwardLayout_ && GreatNotEqual(referencePos_, prevContentMainSize_)) {
         float offset = referencePos_ - posMap_->GetPrevTotalHeight() + pos - prevContentMainSize_;
-        float newReferencePos = offset + endPos_ - startPos_ + totalMainSize_ -
-            (posMap_->GetPos(index) + posMap_->GetRowHeight(index));
+        float newReferencePos =
+            offset + endPos_ - startPos_ + totalMainSize_ - (posMap_->GetPos(index) + posMap_->GetRowHeight(index));
         refPos_ = refPos_ + newReferencePos - referencePos_;
         referencePos_ = newReferencePos;
     }
@@ -946,8 +947,8 @@ void ListItemGroupLayoutAlgorithm::CheckRecycle(
     }
 }
 
-void ListItemGroupLayoutAlgorithm::LayoutListItem(LayoutWrapper* layoutWrapper,
-    const OffsetF& paddingOffset, float crossSize)
+void ListItemGroupLayoutAlgorithm::LayoutListItem(
+    LayoutWrapper* layoutWrapper, const OffsetF& paddingOffset, float crossSize)
 {
     // layout items.
     for (auto& pos : itemPosition_) {
@@ -964,8 +965,8 @@ void ListItemGroupLayoutAlgorithm::LayoutListItem(LayoutWrapper* layoutWrapper,
         if (layoutDirection_ == TextDirection::RTL) {
             if (axis_ == Axis::VERTICAL) {
                 auto size = wrapper->GetGeometryNode()->GetMarginFrameSize();
-                auto tmpX = crossSize - laneCrossOffset -
-                    ((crossSize + laneGutter_) / lanes_) * laneIndex - size.Width();
+                auto tmpX =
+                    crossSize - laneCrossOffset - ((crossSize + laneGutter_) / lanes_) * laneIndex - size.Width();
                 offset = offset + OffsetF(tmpX, pos.second.startPos);
             } else {
                 auto tmpY = laneCrossOffset + ((crossSize + laneGutter_) / lanes_) * laneIndex;
@@ -973,13 +974,11 @@ void ListItemGroupLayoutAlgorithm::LayoutListItem(LayoutWrapper* layoutWrapper,
             }
         } else {
             if (axis_ == Axis::VERTICAL) {
-                offset =
-                    offset + OffsetF(0, pos.second.startPos) + OffsetF(laneCrossOffset, 0) +
-                    OffsetF(((crossSize + laneGutter_) / lanes_) * laneIndex, 0);
+                offset = offset + OffsetF(0, pos.second.startPos) + OffsetF(laneCrossOffset, 0) +
+                         OffsetF(((crossSize + laneGutter_) / lanes_) * laneIndex, 0);
             } else {
-                offset =
-                    offset + OffsetF(pos.second.startPos, 0) + OffsetF(0, laneCrossOffset) +
-                    OffsetF(0, ((crossSize + laneGutter_) / lanes_) * laneIndex);
+                offset = offset + OffsetF(pos.second.startPos, 0) + OffsetF(0, laneCrossOffset) +
+                         OffsetF(0, ((crossSize + laneGutter_) / lanes_) * laneIndex);
             }
         }
         SetListItemIndex(layoutWrapper, wrapper, pos.first);
@@ -1001,18 +1000,18 @@ void ListItemGroupLayoutAlgorithm::UpdateZIndex(const RefPtr<LayoutWrapper>& lay
     renderContext->UpdateZIndex(1);
 }
 
-void ListItemGroupLayoutAlgorithm::LayoutHeaderFooterRTL(LayoutWrapper* layoutWrapper,
-    const OffsetF& paddingOffset, float crossSize)
+void ListItemGroupLayoutAlgorithm::LayoutHeaderFooterRTL(
+    LayoutWrapper* layoutWrapper, const OffsetF& paddingOffset, float crossSize)
 {
     OffsetF selfOffset = layoutWrapper->GetGeometryNode()->GetPaddingOffset();
     selfOffset = selfOffset - listLayoutProperty_->CreatePaddingAndBorder().Offset();
     float mainPos = GetMainAxisOffset(selfOffset, axis_);
     float footerMainSize = 0.0f;
     V2::StickyStyle sticky = listLayoutProperty_->GetStickyStyle().value_or(V2::StickyStyle::NONE);
-    RefPtr<LayoutWrapper> headerWrapper = headerIndex_ >= 0 ?
-        layoutWrapper->GetOrCreateChildByIndex(headerIndex_) : nullptr;
-    RefPtr<LayoutWrapper> footerWrapper = footerIndex_ >= 0 ?
-        layoutWrapper->GetOrCreateChildByIndex(footerIndex_) : nullptr;
+    RefPtr<LayoutWrapper> headerWrapper =
+        headerIndex_ >= 0 ? layoutWrapper->GetOrCreateChildByIndex(headerIndex_) : nullptr;
+    RefPtr<LayoutWrapper> footerWrapper =
+        footerIndex_ >= 0 ? layoutWrapper->GetOrCreateChildByIndex(footerIndex_) : nullptr;
     if (footerWrapper) {
         UpdateZIndex(footerWrapper);
         footerMainSize = footerWrapper->GetGeometryNode()->GetFrameSize().MainSize(axis_);
@@ -1049,18 +1048,18 @@ void ListItemGroupLayoutAlgorithm::LayoutHeaderFooterRTL(LayoutWrapper* layoutWr
     }
 }
 
-void ListItemGroupLayoutAlgorithm::LayoutHeaderFooterLTR(LayoutWrapper* layoutWrapper,
-    const OffsetF& paddingOffset, float crossSize)
+void ListItemGroupLayoutAlgorithm::LayoutHeaderFooterLTR(
+    LayoutWrapper* layoutWrapper, const OffsetF& paddingOffset, float crossSize)
 {
     OffsetF selfOffset = layoutWrapper->GetGeometryNode()->GetPaddingOffset();
     selfOffset = selfOffset - listLayoutProperty_->CreatePaddingAndBorder().Offset();
     float mainPos = GetMainAxisOffset(selfOffset, axis_);
     float headerMainSize = 0.0f;
     V2::StickyStyle sticky = listLayoutProperty_->GetStickyStyle().value_or(V2::StickyStyle::NONE);
-    RefPtr<LayoutWrapper> headerWrapper = headerIndex_ >= 0 ?
-        layoutWrapper->GetOrCreateChildByIndex(headerIndex_) : nullptr;
-    RefPtr<LayoutWrapper> footerWrapper = footerIndex_ >= 0 ?
-        layoutWrapper->GetOrCreateChildByIndex(footerIndex_) : nullptr;
+    RefPtr<LayoutWrapper> headerWrapper =
+        headerIndex_ >= 0 ? layoutWrapper->GetOrCreateChildByIndex(headerIndex_) : nullptr;
+    RefPtr<LayoutWrapper> footerWrapper =
+        footerIndex_ >= 0 ? layoutWrapper->GetOrCreateChildByIndex(footerIndex_) : nullptr;
     if (headerWrapper) {
         UpdateZIndex(headerWrapper);
         headerMainSize = headerWrapper->GetGeometryNode()->GetFrameSize().MainSize(axis_);
@@ -1096,8 +1095,8 @@ void ListItemGroupLayoutAlgorithm::LayoutHeaderFooterLTR(LayoutWrapper* layoutWr
     }
 }
 
-void ListItemGroupLayoutAlgorithm::LayoutIndex(const RefPtr<LayoutWrapper>& wrapper, const OffsetF& paddingOffset,
-    float crossSize, float startPos)
+void ListItemGroupLayoutAlgorithm::LayoutIndex(
+    const RefPtr<LayoutWrapper>& wrapper, const OffsetF& paddingOffset, float crossSize, float startPos)
 {
     CHECK_NULL_VOID(wrapper);
     auto offset = paddingOffset;
@@ -1143,12 +1142,12 @@ void ListItemGroupLayoutAlgorithm::CalculateLanes(const RefPtr<ListLayoutPropert
     lanes = lanes > 1 ? lanes : 1;
     if (crossSizeOptional.has_value()) {
         if (layoutProperty->GetLaneMinLength().has_value()) {
-            minLaneLength_ = ConvertToPx(layoutProperty->GetLaneMinLength().value(),
-                layoutConstraint.scaleProperty, crossSizeOptional.value());
+            minLaneLength_ = ConvertToPx(
+                layoutProperty->GetLaneMinLength().value(), layoutConstraint.scaleProperty, crossSizeOptional.value());
         }
         if (layoutProperty->GetLaneMaxLength().has_value()) {
-            maxLaneLength_ = ConvertToPx(layoutProperty->GetLaneMaxLength().value(),
-                layoutConstraint.scaleProperty, crossSizeOptional.value());
+            maxLaneLength_ = ConvertToPx(
+                layoutProperty->GetLaneMaxLength().value(), layoutConstraint.scaleProperty, crossSizeOptional.value());
         }
         if (layoutProperty->GetLaneGutter().has_value()) {
             auto laneGutter = ConvertToPx(
@@ -1160,8 +1159,8 @@ void ListItemGroupLayoutAlgorithm::CalculateLanes(const RefPtr<ListLayoutPropert
         minLaneLength_, maxLaneLength_, lanes, crossSizeOptional, laneGutter_);
 }
 
-void ListItemGroupLayoutAlgorithm::SetListItemIndex(const LayoutWrapper* groupLayoutWrapper,
-    const RefPtr<LayoutWrapper>& itemLayoutWrapper, int32_t indexInGroup)
+void ListItemGroupLayoutAlgorithm::SetListItemIndex(
+    const LayoutWrapper* groupLayoutWrapper, const RefPtr<LayoutWrapper>& itemLayoutWrapper, int32_t indexInGroup)
 {
     auto host = itemLayoutWrapper->GetHostNode();
     CHECK_NULL_VOID(host);

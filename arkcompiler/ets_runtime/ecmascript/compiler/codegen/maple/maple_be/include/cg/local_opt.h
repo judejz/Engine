@@ -16,75 +16,68 @@
 #ifndef MAPLEBE_INCLUDE_CG_LOCALO_H
 #define MAPLEBE_INCLUDE_CG_LOCALO_H
 
+#include "cg.h"
 #include "cg_phase.h"
 #include "cgbb.h"
 #include "live.h"
 #include "loop.h"
-#include "cg.h"
 
 namespace maplebe {
 class LocalOpt {
 public:
-    LocalOpt(MemPool &memPool, CGFunc &func, ReachingDefinition &rd)
-        : localoMp(&memPool), cgFunc(&func), reachindDef(&rd)
-    {
-    }
+  LocalOpt(MemPool &memPool, CGFunc &func, ReachingDefinition &rd)
+      : localoMp(&memPool), cgFunc(&func), reachindDef(&rd) {}
 
-    virtual ~LocalOpt() = default;
+  virtual ~LocalOpt() = default;
 
-    void DoLocalCopyPropOptmize();
+  void DoLocalCopyPropOptmize();
 
 protected:
-    ReachingDefinition *GetRDInfo()
-    {
-        return reachindDef;
-    }
-    MemPool *localoMp;
-    CGFunc *cgFunc;
-    ReachingDefinition *reachindDef;
+  ReachingDefinition *GetRDInfo() { return reachindDef; }
+  MemPool *localoMp;
+  CGFunc *cgFunc;
+  ReachingDefinition *reachindDef;
 
 private:
-    virtual void DoLocalCopyProp() = 0;
+  virtual void DoLocalCopyProp() = 0;
 };
 
 class LocalOptimizeManager {
 public:
-    LocalOptimizeManager(CGFunc &cgFunc, ReachingDefinition &rd) : cgFunc(cgFunc), reachingDef(&rd) {}
-    ~LocalOptimizeManager() = default;
-    template <typename LocalPropOptimizePattern>
-    void Optimize()
-    {
-        LocalPropOptimizePattern optPattern(cgFunc, *reachingDef);
-        optPattern.Run();
-    }
+  LocalOptimizeManager(CGFunc &cgFunc, ReachingDefinition &rd)
+      : cgFunc(cgFunc), reachingDef(&rd) {}
+  ~LocalOptimizeManager() = default;
+  template <typename LocalPropOptimizePattern> void Optimize() {
+    LocalPropOptimizePattern optPattern(cgFunc, *reachingDef);
+    optPattern.Run();
+  }
 
 private:
-    CGFunc &cgFunc;
-    ReachingDefinition *reachingDef;
+  CGFunc &cgFunc;
+  ReachingDefinition *reachingDef;
 };
 
 class LocalPropOptimizePattern {
 public:
-    LocalPropOptimizePattern(CGFunc &cgFunc, ReachingDefinition &rd) : cgFunc(cgFunc), reachingDef(&rd) {}
-    virtual ~LocalPropOptimizePattern() = default;
-    virtual bool CheckCondition(Insn &insn) = 0;
-    virtual void Optimize(BB &bb, Insn &insn) = 0;
-    void Run();
+  LocalPropOptimizePattern(CGFunc &cgFunc, ReachingDefinition &rd)
+      : cgFunc(cgFunc), reachingDef(&rd) {}
+  virtual ~LocalPropOptimizePattern() = default;
+  virtual bool CheckCondition(Insn &insn) = 0;
+  virtual void Optimize(BB &bb, Insn &insn) = 0;
+  void Run();
 
 protected:
-    std::string PhaseName() const
-    {
-        return "localopt";
-    }
-    CGFunc &cgFunc;
-    ReachingDefinition *reachingDef;
+  std::string PhaseName() const { return "localopt"; }
+  CGFunc &cgFunc;
+  ReachingDefinition *reachingDef;
 };
 
 class RedundantDefRemove : public LocalPropOptimizePattern {
 public:
-    RedundantDefRemove(CGFunc &cgFunc, ReachingDefinition &rd) : LocalPropOptimizePattern(cgFunc, rd) {}
-    ~RedundantDefRemove() override = default;
-    bool CheckCondition(Insn &insn) final;
+  RedundantDefRemove(CGFunc &cgFunc, ReachingDefinition &rd)
+      : LocalPropOptimizePattern(cgFunc, rd) {}
+  ~RedundantDefRemove() override = default;
+  bool CheckCondition(Insn &insn) final;
 };
 
 MAPLE_FUNC_PHASE_DECLARE(LocalCopyProp, maplebe::CGFunc)

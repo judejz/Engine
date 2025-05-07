@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "drawable/dfx/rs_skp_capture_dfx.h"
 #include "drawable/rs_display_render_node_drawable.h"
 #include "params/rs_render_thread_params.h"
@@ -64,7 +65,7 @@ HWTEST_F(RSSkpCaptureDFXTest, captureTest001, TestSize.Level1)
 
     auto drawingCanvas = std::make_unique<Drawing::Canvas>(DEFAULT_CANVAS_SIZE, DEFAULT_CANVAS_SIZE);
     auto canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    
+
     ASSERT_NE(canvas, nullptr);
     {
         rtThread.uniRenderEngine_->renderContext_ = nullptr;
@@ -81,4 +82,4 @@ HWTEST_F(RSSkpCaptureDFXTest, captureTest001, TestSize.Level1)
         ASSERT_EQ(capture.recordingCanvas_, nullptr);
     }
 }
-}
+} // namespace OHOS::Rosen

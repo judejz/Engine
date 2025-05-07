@@ -31,45 +31,50 @@ struct RequestInfo;
 
 class EpollMultiDriver {
 public:
-    EpollMultiDriver() = delete;
-    explicit EpollMultiDriver(const std::shared_ptr<HttpOverCurl::ThreadSafeStorage<RequestInfo *>> &incomingQueue);
-    ~EpollMultiDriver();
+  EpollMultiDriver() = delete;
+  explicit EpollMultiDriver(
+      const std::shared_ptr<HttpOverCurl::ThreadSafeStorage<RequestInfo *>>
+          &incomingQueue);
+  ~EpollMultiDriver();
 
-    void Step(int waitEventsTimeoutMs);
+  void Step(int waitEventsTimeoutMs);
 
 private:
-    class CurlSocketContext {
-    public:
-        CurlSocketContext(HttpOverCurl::Epoller &poller, curl_socket_t socket, int action);
-        void Reassign(curl_socket_t socket, int action);
-        ~CurlSocketContext();
+  class CurlSocketContext {
+  public:
+    CurlSocketContext(HttpOverCurl::Epoller &poller, curl_socket_t socket,
+                      int action);
+    void Reassign(curl_socket_t socket, int action);
+    ~CurlSocketContext();
 
-    private:
-        HttpOverCurl::Epoller &poller_;
-        curl_socket_t socketDescriptor_;
-    };
+  private:
+    HttpOverCurl::Epoller &poller_;
+    curl_socket_t socketDescriptor_;
+  };
 
-    int MultiTimeoutCallback(long timeoutMs);
-    int MultiSocketCallback(curl_socket_t s, int action, CurlSocketContext *socketContext);
+  int MultiTimeoutCallback(long timeoutMs);
+  int MultiSocketCallback(curl_socket_t s, int action,
+                          CurlSocketContext *socketContext);
 
-    void EpollTimerCallback();
-    void EpollSocketCallback(int fd);
+  void EpollTimerCallback();
+  void EpollSocketCallback(int fd);
 
-    void CheckMultiInfo();
+  void CheckMultiInfo();
 
-    void Initialize();
-    void IncomingRequestCallback();
+  void Initialize();
+  void IncomingRequestCallback();
 
-    std::shared_ptr<HttpOverCurl::ThreadSafeStorage<RequestInfo *>> incomingQueue_;
+  std::shared_ptr<HttpOverCurl::ThreadSafeStorage<RequestInfo *>>
+      incomingQueue_;
 
-    HttpOverCurl::Epoller poller_;
-    HttpOverCurl::TimeoutTimer timeoutTimer_;
+  HttpOverCurl::Epoller poller_;
+  HttpOverCurl::TimeoutTimer timeoutTimer_;
 
-    CURLM *multi_ = nullptr;
-    // Number of running handles
-    int stillRunning = 0;
+  CURLM *multi_ = nullptr;
+  // Number of running handles
+  int stillRunning = 0;
 
-    std::map<CURL *, RequestInfo *> ongoingRequests_;
+  std::map<CURL *, RequestInfo *> ongoingRequests_;
 };
 
 } // namespace OHOS::NetStack::HttpOverCurl

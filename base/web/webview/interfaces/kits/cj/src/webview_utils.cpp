@@ -13,21 +13,22 @@
  * limitations under the License.
  */
 
+#include "webview_utils.h"
+
 #include <cstdint>
 #include <memory>
 #include <string>
-#include "webview_utils.h"
 
 namespace OHOS {
 namespace Webview {
-    char* MallocCString(const std::string& origin)
-    {
-        auto len = origin.length() + 1;
-        char* res = static_cast<char*>(malloc(sizeof(char) * len));
-        if (res == nullptr) {
-            return nullptr;
-        }
-        return std::char_traits<char>::copy(res, origin.c_str(), len);
+char* MallocCString(const std::string& origin)
+{
+    auto len = origin.length() + 1;
+    char* res = static_cast<char*>(malloc(sizeof(char) * len));
+    if (res == nullptr) {
+        return nullptr;
     }
+    return std::char_traits<char>::copy(res, origin.c_str(), len);
 }
-}
+} // namespace Webview
+} // namespace OHOS

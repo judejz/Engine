@@ -12,9 +12,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include <chrono>
-
 #include "js_module_reader.h"
+
+#include <chrono>
 
 #include "app_main.h"
 #include "hilog.h"
@@ -28,7 +28,7 @@ uint64_t GetNowTime()
     auto now = std::chrono::system_clock::now();
     return std::chrono::duration_cast<std::chrono::microseconds>(now.time_since_epoch()).count();
 }
-}
+} // namespace
 JsModuleReader::JsModuleReader(const std::string& bundleName) : bundleName_(bundleName) {}
 
 bool JsModuleReader::operator()(const std::string& inputPath, uint8_t** buff, size_t* buffSize, std::string& errorMsg)

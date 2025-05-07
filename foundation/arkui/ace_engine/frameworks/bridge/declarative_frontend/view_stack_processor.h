@@ -50,8 +50,8 @@
 #include "frameworks/core/components_v2/inspector/inspector_composed_component.h"
 
 namespace OHOS::Ace::Framework {
-    using JsPageRadioGroups = std::unordered_map<std::string, RadioGroupComponent<std::string>>;
-    using JsPageCheckboxGroups = std::unordered_map<std::string, RefPtr<CheckboxComponent>>;
+using JsPageRadioGroups = std::unordered_map<std::string, RadioGroupComponent<std::string>>;
+using JsPageCheckboxGroups = std::unordered_map<std::string, RefPtr<CheckboxComponent>>;
 
 class ViewStackProcessor final {
 public:

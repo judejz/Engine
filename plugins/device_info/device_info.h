@@ -16,9 +16,9 @@
 #ifndef PLUGINS_DEVICE_INFO_H
 #define PLUGINS_DEVICE_INFO_H
 
+#include <map>
 #include <memory>
 #include <string>
-#include <map>
 
 #include "plugin_utils.h"
 
@@ -26,34 +26,34 @@
 extern "C" {
 #endif
 /* GetMajorVersion 开始为int返回值的，如果string类型返回，需要在这个前面添加 */
-#define DEVICE_INFO_METHOD_MAP(XX)                                                                                     \
-    XX(getDeviceType)                                                                                                  \
-    XX(getManufacture)                                                                                                 \
-    XX(getBrand)                                                                                                       \
-    XX(getMarketName)                                                                                                  \
-    XX(getProductSeries)                                                                                               \
-    XX(getProductModel)                                                                                                \
-    XX(getSoftwareModel)                                                                                               \
-    XX(getHardwareModel)                                                                                               \
-    XX(getHardwareProfile)                                                                                             \
-    XX(getBootLoaderVersion)                                                                                           \
-    XX(getAbiList)                                                                                                     \
-    XX(getSecurityPatchTag)                                                                                            \
-    XX(getDisplayVersion)                                                                                              \
-    XX(getIncrementalVersion)                                                                                          \
-    XX(getOsReleaseType)                                                                                               \
-    XX(getOSFullName)                                                                                                  \
-    XX(getVersionId)                                                                                                   \
-    XX(getBuildType)                                                                                                   \
-    XX(getBuildUser)                                                                                                   \
-    XX(getBuildHost)                                                                                                   \
-    XX(getBuildTime)                                                                                                   \
-    XX(getBuildRootHash)                                                                                               \
-    XX(getMajorVersion)                                                                                                \
-    XX(getSeniorVersion)                                                                                               \
-    XX(getFeatureVersion)                                                                                              \
-    XX(getBuildVersion)                                                                                                \
-    XX(getSdkApiVersion)                                                                                               \
+#define DEVICE_INFO_METHOD_MAP(XX) \
+    XX(getDeviceType)              \
+    XX(getManufacture)             \
+    XX(getBrand)                   \
+    XX(getMarketName)              \
+    XX(getProductSeries)           \
+    XX(getProductModel)            \
+    XX(getSoftwareModel)           \
+    XX(getHardwareModel)           \
+    XX(getHardwareProfile)         \
+    XX(getBootLoaderVersion)       \
+    XX(getAbiList)                 \
+    XX(getSecurityPatchTag)        \
+    XX(getDisplayVersion)          \
+    XX(getIncrementalVersion)      \
+    XX(getOsReleaseType)           \
+    XX(getOSFullName)              \
+    XX(getVersionId)               \
+    XX(getBuildType)               \
+    XX(getBuildUser)               \
+    XX(getBuildHost)               \
+    XX(getBuildTime)               \
+    XX(getBuildRootHash)           \
+    XX(getMajorVersion)            \
+    XX(getSeniorVersion)           \
+    XX(getFeatureVersion)          \
+    XX(getBuildVersion)            \
+    XX(getSdkApiVersion)           \
     XX(getFirstApiVersion)
 
 typedef enum {
@@ -65,9 +65,9 @@ typedef enum {
 
 static const struct {
     DeviceInfoMethodId id;
-    const char *methodName;
+    const char* methodName;
 } METHOD_NAMES[] = {
-#define XX(name) {METHOD_ID_##name, #name},
+#define XX(name) { METHOD_ID_##name, #name },
     DEVICE_INFO_METHOD_MAP(XX)
 #undef XX
 };
@@ -85,7 +85,7 @@ public:
     virtual ~DeviceInfo() = default;
     static std::unique_ptr<DeviceInfo> Create();
 
-    virtual const std::string GetDeviceInfo(int id, const std::string &defValue) = 0;
+    virtual const std::string GetDeviceInfo(int id, const std::string& defValue) = 0;
     virtual int GetDeviceInfo(int id, int defValue) = 0;
 };
 
@@ -95,7 +95,7 @@ public:
     ~SdkVersionInfo() = default;
     static std::unique_ptr<DeviceInfo> Create();
 
-    const std::string GetDeviceInfo(int id, const std::string &defValue) override;
+    const std::string GetDeviceInfo(int id, const std::string& defValue) override;
     int GetDeviceInfo(int id, int defValue) override;
 
 private:
@@ -116,20 +116,18 @@ private:
     int GetSdkApiVersion(void);
 
     void Init(void);
-    const char *GetParameter(const char *key, const char *def);
-    int majorVersion {0};
-    int seniorVersion {0};
-    int featureVersion {0};
-    int buildVersion {0};
-    int sdkApiVersion {-1};
-    int firstApiVersion {-1};
-    char *fullName_ {nullptr};
-    using SystemGetSdkIntInfoFunc =
-        int32_t (SdkVersionInfo::*)(void);
-    using SystemGetSdkStringInfoFunc =
-        const std::string (SdkVersionInfo::*)(void);
+    const char* GetParameter(const char* key, const char* def);
+    int majorVersion { 0 };
+    int seniorVersion { 0 };
+    int featureVersion { 0 };
+    int buildVersion { 0 };
+    int sdkApiVersion { -1 };
+    int firstApiVersion { -1 };
+    char* fullName_ { nullptr };
+    using SystemGetSdkIntInfoFunc = int32_t (SdkVersionInfo::*)(void);
+    using SystemGetSdkStringInfoFunc = const std::string (SdkVersionInfo::*)(void);
     std::map<uint32_t, SystemGetSdkIntInfoFunc> memberFuncMap_ {};
     std::map<uint32_t, SystemGetSdkStringInfoFunc> memberStringFuncMap_ {};
 };
-}  // namespace OHOS::Plugin
-#endif  // PLUGINS_DEVICE_INFO_H
+} // namespace OHOS::Plugin
+#endif // PLUGINS_DEVICE_INFO_H

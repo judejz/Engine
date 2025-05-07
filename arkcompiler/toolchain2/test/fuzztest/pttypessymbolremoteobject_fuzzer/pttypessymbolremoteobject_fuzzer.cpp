@@ -22,23 +22,23 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::tooling;
 
 namespace OHOS {
-    void PtTypesSymbolRemoteObjectFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        auto vm = JSNApi::CreateJSVM(option);
-        if (size <= 0 || data == NULL) {
-            return;
-        }
-        SymbolRemoteObject obj(vm, SymbolRef::New(vm, StringRef::NewFromUtf8(vm, (const char*)data, size)));
-        JSNApi::DestroyJSVM(vm);
-    }
+void PtTypesSymbolRemoteObjectFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  if (size <= 0 || data == NULL) {
+    return;
+  }
+  SymbolRemoteObject obj(
+      vm,
+      SymbolRef::New(vm, StringRef::NewFromUtf8(vm, (const char *)data, size)));
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::PtTypesSymbolRemoteObjectFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::PtTypesSymbolRemoteObjectFuzzTest(data, size);
+  return 0;
 }

@@ -25,7 +25,7 @@
 
 using namespace OHOS::Location;
 namespace {
-#if defined (__aarch64__) || defined(__x86_64__)
+#if defined(__aarch64__) || defined(__x86_64__)
 const std::string NWEB_WRAPPER_SO_PATH = "/system/lib64/libnweb_ohos_wrapper.z.so";
 #else
 const std::string NWEB_WRAPPER_SO_PATH = "/system/lib/libnweb_ohos_wrapper.z.so";
@@ -79,7 +79,7 @@ int32_t ConvertPriority(int32_t priority)
     }
     return ret;
 }
-}
+} // namespace
 
 namespace OHOS::NWeb {
 LocationRequestConfigImpl::LocationRequestConfigImpl()
@@ -140,8 +140,8 @@ std::unique_ptr<OHOS::Location::RequestConfig>& LocationRequestConfigImpl::GetCo
     return config_;
 }
 
-LocationInfoImpl::LocationInfoImpl(std::unique_ptr<OHOS::Location::Location>& location)
-    : location_(std::move(location)) {}
+LocationInfoImpl::LocationInfoImpl(std::unique_ptr<OHOS::Location::Location>& location) : location_(std::move(location))
+{}
 
 double LocationInfoImpl::GetLatitude()
 {
@@ -234,27 +234,23 @@ LocationProxyAdapterImpl::LocationProxyAdapterImpl()
     }
     if (wrapperHandle_) {
         if (!isEnableLocationFunc_) {
-            isEnableLocationFunc_ = reinterpret_cast<IsEnableLocationFuncType>(
-                dlsym(wrapperHandle_, "IsLocationEnable"));
+            isEnableLocationFunc_ =
+                reinterpret_cast<IsEnableLocationFuncType>(dlsym(wrapperHandle_, "IsLocationEnable"));
         }
         if (!enableAbilityFunc_) {
-            enableAbilityFunc_ = reinterpret_cast<EnableAbilityFuncType>(
-                dlsym(wrapperHandle_, "EnableAbility"));
+            enableAbilityFunc_ = reinterpret_cast<EnableAbilityFuncType>(dlsym(wrapperHandle_, "EnableAbility"));
         }
         if (!startLocatingFunc_) {
-            startLocatingFunc_ = reinterpret_cast<StartLocatingFuncType>(
-                dlsym(wrapperHandle_, "StartLocating"));
+            startLocatingFunc_ = reinterpret_cast<StartLocatingFuncType>(dlsym(wrapperHandle_, "StartLocating"));
         }
         if (!stopLocatingFunc_) {
-            stopLocatingFunc_ = reinterpret_cast<StopLocatingFuncType>(
-                dlsym(wrapperHandle_, "StopLocating"));
+            stopLocatingFunc_ = reinterpret_cast<StopLocatingFuncType>(dlsym(wrapperHandle_, "StopLocating"));
         }
     }
 }
 
 int32_t LocationProxyAdapterImpl::StartLocating(
-    std::shared_ptr<LocationRequestConfig> requestConfig,
-    std::shared_ptr<LocationCallbackAdapter> callback)
+    std::shared_ptr<LocationRequestConfig> requestConfig, std::shared_ptr<LocationCallbackAdapter> callback)
 {
     static int32_t count = 0;
     int32_t id = -1;
@@ -264,9 +260,8 @@ int32_t LocationProxyAdapterImpl::StartLocating(
     }
     sptr<OHOS::Location::ILocatorCallback> iCallback =
         sptr<OHOS::Location::ILocatorCallback>(new LocationCallbackImpl(callback));
-    bool ret = startLocatingFunc_(
-        reinterpret_cast<LocationRequestConfigImpl*>(requestConfig.get())->GetConfig(),
-        iCallback);
+    bool ret =
+        startLocatingFunc_(reinterpret_cast<LocationRequestConfigImpl*>(requestConfig.get())->GetConfig(), iCallback);
     if (!ret) {
         WVLOG_E("StartLocating failed, errcode:%{public}d", ret);
         return id;
@@ -314,4 +309,4 @@ bool LocationProxyAdapterImpl::IsLocationEnabled()
     bool isEnabled = false;
     return isEnableLocationFunc_(isEnabled) ? isEnabled : false;
 }
-}
+} // namespace OHOS::NWeb

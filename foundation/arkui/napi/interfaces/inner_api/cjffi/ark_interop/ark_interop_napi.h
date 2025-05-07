@@ -16,8 +16,8 @@
 #ifndef NAPI_ARK_INTEROP_NAPI_H
 #define NAPI_ARK_INTEROP_NAPI_H
 
-#include <cstdint>
 #include <cstddef>
+#include <cstdint>
 #include <iostream>
 
 #include "ark_interop_macro.h"
@@ -100,8 +100,8 @@ EXPORT uint32_t ARKTS_GetArgCount(ARKTS_CallInfo info);
 EXPORT ARKTS_Value ARKTS_GetArg(ARKTS_CallInfo info, uint32_t index);
 EXPORT ARKTS_Value ARKTS_GetThisArg(ARKTS_CallInfo info);
 
-EXPORT ARKTS_Value ARKTS_Call(ARKTS_Env env, ARKTS_Value func, ARKTS_Value thisArg,
-    int32_t numArgs, ARKTS_Value args[]);
+EXPORT ARKTS_Value
+ARKTS_Call(ARKTS_Env env, ARKTS_Value func, ARKTS_Value thisArg, int32_t numArgs, ARKTS_Value args[]);
 EXPORT ARKTS_Value ARKTS_New(ARKTS_Env env, ARKTS_Value clazz, int32_t numArgs, ARKTS_Value args[]);
 
 EXPORT ARKTS_Value ARKTS_CreateNull();
@@ -122,8 +122,11 @@ EXPORT bool ARKTS_IsHeapObject(ARKTS_Value value);
 EXPORT bool ARKTS_IsObject(ARKTS_Env env, ARKTS_Value value);
 EXPORT bool ARKTS_HasOwnProperty(ARKTS_Env env, ARKTS_Value jobj, ARKTS_Value jkey);
 EXPORT ARKTS_Value ARKTS_EnumOwnProperties(ARKTS_Env env, ARKTS_Value jobj);
-EXPORT void ARKTS_DefineOwnProperty(ARKTS_Env env, ARKTS_Value jobj, ARKTS_Value jkey,
-    ARKTS_Value jvalue, ARKTS_PropertyFlag attrs);
+EXPORT void ARKTS_DefineOwnProperty(ARKTS_Env env,
+                                    ARKTS_Value jobj,
+                                    ARKTS_Value jkey,
+                                    ARKTS_Value jvalue,
+                                    ARKTS_PropertyFlag attrs);
 
 typedef struct ARKTS_Accessor_ {
     ARKTS_Value getter;
@@ -159,12 +162,11 @@ EXPORT void* ARKTS_GetNAPIEnv(ARKTS_Engine engine);
 EXPORT void ARKTS_DestroyEngine(ARKTS_Engine engine);
 EXPORT ARKTS_Env ARKTS_GetContext(ARKTS_Engine engine);
 
-EXPORT bool ARKTS_LoadEntryFromAbc(ARKTS_Engine engine, const char* filePath, const char* entryPoint,
-    bool forceReload);
+EXPORT bool ARKTS_LoadEntryFromAbc(ARKTS_Engine engine, const char* filePath, const char* entryPoint, bool forceReload);
 EXPORT ARKTS_Value ARKTS_ImportFromEntry(ARKTS_Engine engine, const char* entryPoint, const char* importName);
 
-EXPORT ARKTS_Value ARKTS_Require(ARKTS_Env env, const char* target, bool isNativeModule, bool isAppModule,
-    const char* relativePath);
+EXPORT ARKTS_Value
+ARKTS_Require(ARKTS_Env env, const char* target, bool isNativeModule, bool isAppModule, const char* relativePath);
 
 /**
  * promise in js and native are in different forms,
@@ -177,8 +179,7 @@ EXPORT ARKTS_Value ARKTS_GetPromiseFromCapability(ARKTS_Env env, ARKTS_Promise p
 EXPORT void ARKTS_PromiseCapabilityResolve(ARKTS_Env env, ARKTS_Promise prom, ARKTS_Value result);
 EXPORT void ARKTS_PromiseCapabilityReject(ARKTS_Env env, ARKTS_Promise prom, ARKTS_Value result);
 EXPORT bool ARKTS_IsPromise(ARKTS_Env env, ARKTS_Value value);
-EXPORT ARKTS_Value ARKTS_PromiseThen(ARKTS_Env env, ARKTS_Value prom, ARKTS_Value onFulfilled,
-    ARKTS_Value onRejected);
+EXPORT ARKTS_Value ARKTS_PromiseThen(ARKTS_Env env, ARKTS_Value prom, ARKTS_Value onFulfilled, ARKTS_Value onRejected);
 EXPORT void ARKTS_PromiseCatch(ARKTS_Env env, ARKTS_Value prom, ARKTS_Value callback);
 
 EXPORT void ARKTS_CreateAsyncTask(ARKTS_Env env, int64_t callbackId);
@@ -199,8 +200,7 @@ EXPORT ARKTS_Result ARKTS_Return(ARKTS_Env env, ARKTS_Scope scope, ARKTS_Value v
 EXPORT void ARKTS_Throw(ARKTS_Env env, ARKTS_Value error);
 
 EXPORT ARKTS_Value ARKTS_CreateArrayBuffer(ARKTS_Env env, int32_t);
-EXPORT ARKTS_Value ARKTS_CreateArrayBufferWithData(ARKTS_Env env, void* buffer, int32_t length,
-    int64_t finalizerHint);
+EXPORT ARKTS_Value ARKTS_CreateArrayBufferWithData(ARKTS_Env env, void* buffer, int32_t length, int64_t finalizerHint);
 EXPORT bool ARKTS_IsArrayBuffer(ARKTS_Env env, ARKTS_Value value);
 EXPORT int32_t ARKTS_GetArrayBufferLength(ARKTS_Env env, ARKTS_Value value);
 EXPORT void* ARKTS_GetArrayBufferRawPtr(ARKTS_Env env, ARKTS_Value value);
@@ -210,8 +210,8 @@ EXPORT ARKTS_Value ARKTS_CreateBigInt(ARKTS_Env env, int64_t value);
 EXPORT ARKTS_Value ARKTS_CreateBigIntWithBytes(ARKTS_Env env, bool isNegative, int64_t size, const uint8_t bytes[]);
 EXPORT bool ARKTS_IsBigInt(ARKTS_Env env, ARKTS_Value value);
 EXPORT int64_t ARKTS_BigIntGetByteSize(ARKTS_Env env, ARKTS_Value value);
-EXPORT void ARKTS_BigIntReadBytes(ARKTS_Env env, ARKTS_Value value, bool* isNegative,
-                                  int64_t byteCount, uint8_t bytes[]);
+EXPORT void
+ARKTS_BigIntReadBytes(ARKTS_Env env, ARKTS_Value value, bool* isNegative, int64_t byteCount, uint8_t bytes[]);
 
 EXPORT void ARKTS_InitEventHandle(ARKTS_Env env);
 
@@ -219,4 +219,4 @@ EXPORT void* ARKTS_GetGlobalNapiEnv(ARKTS_Env env);
 
 DECL_END
 
-#endif //NAPI_ARK_INTEROP_NAPI_H
+#endif // NAPI_ARK_INTEROP_NAPI_H

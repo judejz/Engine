@@ -14,25 +14,25 @@
  */
 
 #include "proepilog.h"
-#include "cgfunc.h"
 #include "cg.h"
+#include "cgfunc.h"
 
 namespace maplebe {
 using namespace maple;
-bool CgGenProEpiLog::PhaseRun(maplebe::CGFunc &f)
-{
-    GenProEpilog *genPE = nullptr;
-    if (Triple::GetTriple().IsAarch64BeOrLe()) {
-        genPE = f.GetCG()->CreateGenProEpilog(f, *GetPhaseMemPool(), ApplyTempMemPool());
-    }
+bool CgGenProEpiLog::PhaseRun(maplebe::CGFunc &f) {
+  GenProEpilog *genPE = nullptr;
+  if (Triple::GetTriple().IsAarch64BeOrLe()) {
+    genPE = f.GetCG()->CreateGenProEpilog(f, *GetPhaseMemPool(),
+                                          ApplyTempMemPool());
+  }
 #if defined(TARGARM32) && TARGARM32
-    genPE = GetPhaseAllocator()->New<Arm32GenProEpilog>(f);
+  genPE = GetPhaseAllocator()->New<Arm32GenProEpilog>(f);
 #endif
-    if (Triple::GetTriple().GetArch() == Triple::ArchType::x64) {
-        genPE = f.GetCG()->CreateGenProEpilog(f, *GetPhaseMemPool());
-    }
-    CHECK_NULL_FATAL(genPE);
-    genPE->Run();
-    return false;
+  if (Triple::GetTriple().GetArch() == Triple::ArchType::x64) {
+    genPE = f.GetCG()->CreateGenProEpilog(f, *GetPhaseMemPool());
+  }
+  CHECK_NULL_FATAL(genPE);
+  genPE->Run();
+  return false;
 }
 } /* namespace maplebe */

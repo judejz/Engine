@@ -31,13 +31,14 @@ namespace PreferencesJsKit {
 namespace JSAbility {
 enum CONTEXT_MODE { INIT = -1, FA = 0, STAGE = 1 };
 struct ContextInfo {
-    std::string bundleName;
-    std::string preferencesDir;
+  std::string bundleName;
+  std::string preferencesDir;
 };
 static CONTEXT_MODE gContextNode = INIT;
 CONTEXT_MODE GetContextMode(napi_env env, napi_value value);
 std::shared_ptr<JSError> GetContextInfo(napi_env env, napi_value value,
-    const std::string &dataGroupId, ContextInfo &contextInfo);
+                                        const std::string &dataGroupId,
+                                        ContextInfo &contextInfo);
 } // namespace JSAbility
 } // namespace PreferencesJsKit
 } // namespace OHOS

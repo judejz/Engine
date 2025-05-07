@@ -13,11 +13,12 @@
  * limitations under the License.
  */
 
+#include "rs_profiler.h"
+
 #include <filesystem>
 #include <numeric>
 
 #include "foundation/graphic/graphic_2d/utils/log/rs_trace.h"
-#include "rs_profiler.h"
 #include "rs_profiler_archive.h"
 #include "rs_profiler_cache.h"
 #include "rs_profiler_capture_recorder.h"
@@ -25,10 +26,10 @@
 #include "rs_profiler_file.h"
 #include "rs_profiler_json.h"
 #include "rs_profiler_network.h"
+#include "rs_profiler_packet.h"
 #include "rs_profiler_settings.h"
 #include "rs_profiler_telemetry.h"
 #include "rs_profiler_utils.h"
-#include "rs_profiler_packet.h"
 
 #include "params/rs_display_render_params.h"
 #include "pipeline/rs_main_thread.h"
@@ -180,9 +181,7 @@ void RSProfiler::Init(RSRenderService* renderService)
     g_context = g_mainThread ? g_mainThread->context_.get() : nullptr;
 
     if (!IsBetaRecordEnabled()) {
-        static auto const networkRunLambda = []() {
-            Network::Run();
-        };
+        static auto const networkRunLambda = []() { Network::Run(); };
         static std::thread const thread(networkRunLambda);
     }
 }
@@ -358,7 +357,7 @@ void RSProfiler::OnRenderEnd()
     if (!IsEnabled()) {
         return;
     }
-    
+
     g_renderServiceCpuId = Utils::GetCpuId();
 }
 
@@ -554,7 +553,7 @@ bool RSProfiler::IsPlaying()
     return IsEnabled() && g_playbackFile.IsOpen();
 }
 
-void RSProfiler::ScheduleTask(std::function<void()> && task)
+void RSProfiler::ScheduleTask(std::function<void()>&& task)
 {
     if (g_mainThread) {
         g_mainThread->PostTask(std::move(task));
@@ -614,7 +613,6 @@ void RSProfiler::AwakeRenderServiceThreadResetCaches()
         RSMainThread::Instance()->RequestNextVSync();
     });
 }
-
 
 void RSProfiler::ResetAnimationStamp()
 {

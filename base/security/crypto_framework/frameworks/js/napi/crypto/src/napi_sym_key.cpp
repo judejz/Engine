@@ -15,73 +15,72 @@
 
 #include "napi_sym_key.h"
 
-#include "securec.h"
 #include "log.h"
-#include "napi_utils.h"
 #include "napi_crypto_framework_defines.h"
+#include "napi_utils.h"
+#include "securec.h"
 
 namespace OHOS {
 namespace CryptoFramework {
 thread_local napi_ref NapiSymKey::classRef_ = nullptr;
 
-NapiSymKey::NapiSymKey(HcfSymKey *symKey) : NapiKey(reinterpret_cast<HcfKey *>(symKey)) {}
+NapiSymKey::NapiSymKey(HcfSymKey *symKey)
+    : NapiKey(reinterpret_cast<HcfKey *>(symKey)) {}
 
-NapiSymKey::~NapiSymKey()
-{
-    HcfObjDestroy(this->hcfKey_);
-    this->hcfKey_ = nullptr;
+NapiSymKey::~NapiSymKey() {
+  HcfObjDestroy(this->hcfKey_);
+  this->hcfKey_ = nullptr;
 }
 
-HcfSymKey *NapiSymKey::GetSymKey() const
-{
-    return reinterpret_cast<HcfSymKey *>(NapiKey::GetHcfKey());
+HcfSymKey *NapiSymKey::GetSymKey() const {
+  return reinterpret_cast<HcfSymKey *>(NapiKey::GetHcfKey());
 }
 
-napi_value NapiSymKey::JsClearMem(napi_env env, napi_callback_info info)
-{
-    napi_value thisVar = nullptr;
-    NapiSymKey *napiSymKey = nullptr;
-    napi_get_cb_info(env, info, nullptr, nullptr, &thisVar, nullptr);
+napi_value NapiSymKey::JsClearMem(napi_env env, napi_callback_info info) {
+  napi_value thisVar = nullptr;
+  NapiSymKey *napiSymKey = nullptr;
+  napi_get_cb_info(env, info, nullptr, nullptr, &thisVar, nullptr);
 
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&napiSymKey));
-    if (status != napi_ok || napiSymKey == nullptr) {
-        napi_throw(env, GenerateBusinessError(env, HCF_INVALID_PARAMS, "failed to unwrap napiSymKey obj!"));
-        LOGE("failed to unwrap napiSymKey obj!");
-        return nullptr;
-    }
-    HcfSymKey *key = napiSymKey->GetSymKey();
-    key->clearMem(key);
+  napi_status status =
+      napi_unwrap(env, thisVar, reinterpret_cast<void **>(&napiSymKey));
+  if (status != napi_ok || napiSymKey == nullptr) {
+    napi_throw(env, GenerateBusinessError(env, HCF_INVALID_PARAMS,
+                                          "failed to unwrap napiSymKey obj!"));
+    LOGE("failed to unwrap napiSymKey obj!");
     return nullptr;
+  }
+  HcfSymKey *key = napiSymKey->GetSymKey();
+  key->clearMem(key);
+  return nullptr;
 }
 
-napi_value NapiSymKey::SymKeyConstructor(napi_env env, napi_callback_info info)
-{
-    napi_value thisVar = nullptr;
-    napi_get_cb_info(env, info, nullptr, nullptr, &thisVar, nullptr);
-    return thisVar;
+napi_value NapiSymKey::SymKeyConstructor(napi_env env,
+                                         napi_callback_info info) {
+  napi_value thisVar = nullptr;
+  napi_get_cb_info(env, info, nullptr, nullptr, &thisVar, nullptr);
+  return thisVar;
 }
 
-napi_value NapiSymKey::CreateSymKey(napi_env env)
-{
-    napi_value instance = nullptr;
-    napi_value constructor = nullptr;
-    napi_get_reference_value(env, classRef_, &constructor);
-    napi_new_instance(env, constructor, 0, nullptr, &instance);
-    return instance;
+napi_value NapiSymKey::CreateSymKey(napi_env env) {
+  napi_value instance = nullptr;
+  napi_value constructor = nullptr;
+  napi_get_reference_value(env, classRef_, &constructor);
+  napi_new_instance(env, constructor, 0, nullptr, &instance);
+  return instance;
 }
 
-void NapiSymKey::DefineSymKeyJSClass(napi_env env)
-{
-    napi_property_descriptor classDesc[] = {
-        DECLARE_NAPI_FUNCTION("getEncoded", NapiKey::JsGetEncoded),
-        DECLARE_NAPI_FUNCTION("clearMem", NapiSymKey::JsClearMem),
-        {.utf8name = "format", .getter = NapiKey::JsGetFormat},
-        {.utf8name = "algName", .getter = NapiKey::JsGetAlgorithm},
-    };
-    napi_value constructor = nullptr;
-    napi_define_class(env, "SymKey", NAPI_AUTO_LENGTH, SymKeyConstructor, nullptr,
-        sizeof(classDesc) / sizeof(classDesc[0]), classDesc, &constructor);
-    napi_create_reference(env, constructor, 1, &classRef_);
+void NapiSymKey::DefineSymKeyJSClass(napi_env env) {
+  napi_property_descriptor classDesc[] = {
+      DECLARE_NAPI_FUNCTION("getEncoded", NapiKey::JsGetEncoded),
+      DECLARE_NAPI_FUNCTION("clearMem", NapiSymKey::JsClearMem),
+      {.utf8name = "format", .getter = NapiKey::JsGetFormat},
+      {.utf8name = "algName", .getter = NapiKey::JsGetAlgorithm},
+  };
+  napi_value constructor = nullptr;
+  napi_define_class(env, "SymKey", NAPI_AUTO_LENGTH, SymKeyConstructor, nullptr,
+                    sizeof(classDesc) / sizeof(classDesc[0]), classDesc,
+                    &constructor);
+  napi_create_reference(env, constructor, 1, &classRef_);
 }
-} // CryptoFramework
-} // OHOS
+} // namespace CryptoFramework
+} // namespace OHOS

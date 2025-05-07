@@ -14,10 +14,11 @@
  */
 #ifndef DRAWBITMAPRECT_H
 #define DRAWBITMAPRECT_H
-#include "test_base.h"
 #include <bits/alltypes.h>
-#include <native_drawing/drawing_rect.h>
 #include <native_drawing/drawing_canvas.h>
+#include <native_drawing/drawing_rect.h>
+
+#include "test_base.h"
 
 typedef float Scalar;
 struct Rect {
@@ -28,11 +29,11 @@ struct Rect {
 };
 
 class DrawBitmapRect2 : public TestBase {
-  public:
+public:
     DrawBitmapRect2();
     ~DrawBitmapRect2() override;
 
-  protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+protected:
+    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
 };
 #endif // DRAWBITMAPRECT_H

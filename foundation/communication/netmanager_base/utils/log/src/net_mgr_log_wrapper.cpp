@@ -43,5 +43,5 @@ std::string NetMgrLogWrapper::GetBriefFileName(const std::string &file)
 
     return file;
 }
-} // namespace Telephony
+} // namespace NetManagerStandard
 } // namespace OHOS

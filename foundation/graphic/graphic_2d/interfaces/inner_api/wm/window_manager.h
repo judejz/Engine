@@ -16,15 +16,14 @@
 #ifndef INTERFACES_INNERKITS_WM_WINDOW_MANAGER_H
 #define INTERFACES_INNERKITS_WM_WINDOW_MANAGER_H
 
-#include "window_manager_common.h"
-
-#include <cstdio>
-#include <memory>
-
-#include <refbase.h>
-#include <surface.h>
 #include <../wmclient/iscreen_shot_callback.h>
 #include <../wmclient/iwindow_shot_callback.h>
+#include <cstdio>
+#include <memory>
+#include <refbase.h>
+#include <surface.h>
+
+#include "window_manager_common.h"
 
 namespace OHOS {
 /**
@@ -37,8 +36,8 @@ public:
     WindowBase(int32_t windowid, sptr<Surface>& surface);
     virtual ~WindowBase();
 
-    void GetRequestConfig(BufferRequestConfig &config);
-    void SetRequestConfig(BufferRequestConfig &config);
+    void GetRequestConfig(BufferRequestConfig& config);
+    void SetRequestConfig(BufferRequestConfig& config);
     void RegisterWindowInfoChangeCb(funcWindowInfoChange cb);
 
     int32_t GetWindowID();
@@ -62,7 +61,7 @@ public:
     void ChangeWindowType(WindowType type);
     void ReSize(int32_t width, int32_t height);
     void Rotate(rotateType type);
-    void RegisterOnWindowCreateCb(void(* cb)(uint32_t pid));
+    void RegisterOnWindowCreateCb(void (*cb)(uint32_t pid));
 };
 
 class SubWindow : public WindowBase {
@@ -76,26 +75,27 @@ public:
 
 class ScreenShotCallback : public RefBase {
 public:
-    virtual void OnScreenShot(const struct WMImageInfo &info){}
+    virtual void OnScreenShot(const struct WMImageInfo& info) {}
 };
 
 class WindowShotCallback : public RefBase {
 public:
-    virtual void OnWindowShot(const struct WMImageInfo &info){}
+    virtual void OnWindowShot(const struct WMImageInfo& info) {}
 };
 
 class WindowManager : public RefBase {
 public:
     static sptr<WindowManager> GetInstance();
 
-    std::unique_ptr<Window> CreateWindow(WindowConfig *config);
-    std::unique_ptr<SubWindow> CreateSubWindow(int32_t parentid, WindowConfig *config);
-    void StartShotScreen(IScreenShotCallback *cb);
-    void StartShotWindow(int32_t id, IWindowShotCallback *cb);
+    std::unique_ptr<Window> CreateWindow(WindowConfig* config);
+    std::unique_ptr<SubWindow> CreateSubWindow(int32_t parentid, WindowConfig* config);
+    void StartShotScreen(IScreenShotCallback* cb);
+    void StartShotWindow(int32_t id, IWindowShotCallback* cb);
     int32_t GetMaxWidth();
     int32_t GetMaxHeight();
     void SwitchTop(int windowId);
     void DestroyWindow(int windowId);
+
 private:
     static sptr<WindowManager> instance;
     WindowManager();
@@ -103,6 +103,6 @@ private:
 
     void init();
 };
-}
+} // namespace OHOS
 
 #endif // INTERFACES_INNERKITS_WM_WINDOW_MANAGER_H

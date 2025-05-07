@@ -21,16 +21,15 @@
 
 namespace OHOS::Ace::NG {
 class GaugeConfiguration : public CommonConfiguration {
-    public:
-        GaugeConfiguration(float value, float min, float max, bool enabled)
-            : CommonConfiguration(enabled), value_(value), min_(min), max_(max)
-        {}
-        float value_;
-        float min_;
-        float max_;
+public:
+    GaugeConfiguration(float value, float min, float max, bool enabled)
+        : CommonConfiguration(enabled), value_(value), min_(min), max_(max)
+    {}
+    float value_;
+    float min_;
+    float max_;
 };
-using GaugeMakeCallback =
-    std::function<RefPtr<FrameNode>(const GaugeConfiguration& gaugeConfiguration)>;
+using GaugeMakeCallback = std::function<RefPtr<FrameNode>(const GaugeConfiguration& gaugeConfiguration)>;
 class ACE_EXPORT GaugeModelNG : public OHOS::Ace::GaugeModel {
 public:
     void Create(float values, float min, float max) override;
@@ -63,8 +62,8 @@ public:
     static void SetShadowOptions(FrameNode* frameNode, const GaugeShadowOptions& shadowOptions);
     static void ResetShadowOptions(FrameNode* frameNode);
     static void SetIsShowIndicator(FrameNode* frameNode, bool isShowIndicator);
-    static void SetIndicatorIconPath(FrameNode* frameNode,
-        const std::string& iconPath, const std::string& bundleName, const std::string& moduleName);
+    static void SetIndicatorIconPath(FrameNode* frameNode, const std::string& iconPath, const std::string& bundleName,
+        const std::string& moduleName);
     static void ResetIndicatorIconPath(FrameNode* frameNode);
     static void SetIndicatorSpace(FrameNode* frameNode, const Dimension& space);
     static void ResetIndicatorSpace(FrameNode* frameNode);

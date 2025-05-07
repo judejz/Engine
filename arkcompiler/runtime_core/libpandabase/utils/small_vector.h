@@ -442,7 +442,7 @@ public:
     }
 
     template <typename... _Args>
-    reference emplace_back(_Args &&... values)
+    reference emplace_back(_Args &&...values)
     {
         if (!EnsureStaticSpace(1)) {
             // NOLINTNEXTLINE(cppcoreguidelines-pro-type-union-access)

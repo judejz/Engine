@@ -14,16 +14,14 @@
  */
 
 #include "drawing_font_collection.h"
-
-#include "gtest/gtest.h"
 #include "drawing_text_declaration.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
-class OH_Drawing_FontCollectionTest : public testing::Test {
-};
+class OH_Drawing_FontCollectionTest : public testing::Test {};
 
 /*
  * @tc.name: NativeDrawingTest001
@@ -61,4 +59,4 @@ HWTEST_F(OH_Drawing_FontCollectionTest, OH_Drawing_FontCollectionTest003, TestSi
     OH_Drawing_ClearFontCaches(fontCollection);
     OH_Drawing_DestroyFontCollection(fontCollection);
 }
-}
+} // namespace OHOS

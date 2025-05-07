@@ -16,6 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_WEB_RENDER_WEB_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_WEB_RENDER_WEB_H
 
+#include <chrono>
+#include <queue>
+
 #include "core/components/common/layout/constants.h"
 #include "core/components/option/option_component.h"
 #include "core/components/select_popup/select_popup_component.h"
@@ -26,9 +29,6 @@
 #include "core/gestures/pan_recognizer.h"
 #include "core/gestures/raw_recognizer.h"
 #include "core/pipeline/base/render_node.h"
-
-#include <chrono>
-#include<queue>
 
 namespace OHOS::Ace {
 namespace {
@@ -53,13 +53,9 @@ struct TouchHandleState {
     int32_t edge_height = 0;
 };
 
-enum WebOverlayType {
-    INSERT_OVERLAY,
-    SELECTION_OVERLAY,
-    INVALID_OVERLAY
-};
+enum WebOverlayType { INSERT_OVERLAY, SELECTION_OVERLAY, INVALID_OVERLAY };
 #endif
-}
+} // namespace
 
 class RenderWeb : public RenderNode, public DragDropEvent {
     DECLARE_ACE_TYPE(RenderWeb, RenderNode, DragDropEvent);
@@ -70,11 +66,7 @@ public:
     RenderWeb();
     ~RenderWeb() override = default;
 
-    enum class VkState {
-        VK_NONE,
-        VK_SHOW,
-        VK_HIDE
-    };
+    enum class VkState { VK_NONE, VK_SHOW, VK_HIDE };
 
     void Update(const RefPtr<Component>& component) override;
     void PerformLayout() override;
@@ -99,20 +91,17 @@ public:
     // Related to text overlay
     void SetUpdateHandlePosition(
         const std::function<void(const OverlayShowOption&, float, float)>& updateHandlePosition);
-    bool RunQuickMenu(
-        std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
+    bool RunQuickMenu(std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
         std::shared_ptr<OHOS::NWeb::NWebQuickMenuCallback> callback);
     void OnQuickMenuDismissed();
-    void OnTouchSelectionChanged(
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
+    void OnTouchSelectionChanged(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
         std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startSelectionHandle,
         std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endSelectionHandle);
     bool TextOverlayMenuShouldShow() const;
     bool GetShowStartTouchHandle() const;
     bool GetShowEndTouchHandle() const;
     bool OnCursorChange(const OHOS::NWeb::CursorType& type, std::shared_ptr<OHOS::NWeb::NWebCursorInfo> info);
-    void OnSelectPopupMenu(
-        std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params,
+    void OnSelectPopupMenu(std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params,
         std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallback> callback);
 #endif
 
@@ -173,25 +162,22 @@ private:
     void InitPanEvent();
     void HandleDragMove(const GestureEvent& event);
     bool ParseTouchInfo(const TouchEventInfo& info, std::list<TouchInfo>& touchInfos, const TouchType& touchType);
-    void OnTouchTestHit(const Offset& coordinateOffset, const TouchRestrict& touchRestrict,
-        TouchTestResult& result) override;
+    void OnTouchTestHit(
+        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
     bool IsTouchHandleValid(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> handle);
     bool IsTouchHandleShow(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> handle);
-    WebOverlayType GetTouchHandleOverlayType(
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
+    WebOverlayType GetTouchHandleOverlayType(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
         std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startSelectionHandle,
         std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endSelectionHandle);
-    RefPtr<TextOverlayComponent> CreateTextOverlay(
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
+    RefPtr<TextOverlayComponent> CreateTextOverlay(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
         std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startSelectionHandle,
         std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endSelectionHandle);
     void PushTextOverlayToStack();
     void PopTextOverlay();
     Offset NormalizeTouchHandleOffset(float x, float y);
-    void RegisterTextOverlayCallback(
-        int32_t flags, std::shared_ptr<OHOS::NWeb::NWebQuickMenuCallback> callback);
-    void OnDragWindowStartEvent(RefPtr<PipelineContext> pipelineContext, const GestureEvent& info,
-        const DragItemInfo& dragItemInfo);
+    void RegisterTextOverlayCallback(int32_t flags, std::shared_ptr<OHOS::NWeb::NWebQuickMenuCallback> callback);
+    void OnDragWindowStartEvent(
+        RefPtr<PipelineContext> pipelineContext, const GestureEvent& info, const DragItemInfo& dragItemInfo);
     void OnDragWindowMoveEvent(RefPtr<PipelineContext> pipelineContext, const GestureEvent& info);
     void OnDragWindowDropEvent(RefPtr<PipelineContext> pipelineContext, const GestureEvent& info);
     void UpdateGlobalPos();

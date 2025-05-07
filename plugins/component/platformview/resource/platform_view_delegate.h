@@ -17,6 +17,7 @@
 #define PLUGINS_COMPONENT_PLATFORMVIEW_RESOURCE_PLATFORM_VIEW_DELEGATE_H
 
 #include "platform_view_resource.h"
+
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/size_t.h"
 #include "base/geometry/size.h"
@@ -26,9 +27,11 @@
 namespace OHOS::Ace {
 class ACE_EXPORT PlatformViewDelegate : public PlatformViewResource {
     DECLARE_ACE_TYPE(PlatformViewDelegate, PlatformViewResource);
+
 public:
     PlatformViewDelegate(const WeakPtr<PipelineBase>& context, ErrorCallback&& onError)
-        : PlatformViewResource("platformview", context, std::move(onError)) {}
+        : PlatformViewResource("platformview", context, std::move(onError))
+    {}
     ~PlatformViewDelegate() override;
 
     void Create(const std::string& viewTag);

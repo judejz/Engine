@@ -19,32 +19,32 @@
 #include "protocol_channel.h"
 
 namespace panda::ecmascript::tooling {
-void TargetImpl::DispatcherImpl::Dispatch(const DispatchRequest &request)
-{
-    Method method = GetMethodEnum(request.GetMethod());
-    LOG_DEBUGGER(INFO) << "dispatch [" << request.GetMethod() << "] to TargetImpl";
-    switch (method) {
-        case Method::SET_AUTO_ATTACH:
-            SetAutoAttach(request);
-            break;
-        default:
-            SendResponse(request, DispatchResponse::Fail("Unknown method: " + request.GetMethod()));
-            break;
-    }
+void TargetImpl::DispatcherImpl::Dispatch(const DispatchRequest &request) {
+  Method method = GetMethodEnum(request.GetMethod());
+  LOG_DEBUGGER(INFO) << "dispatch [" << request.GetMethod()
+                     << "] to TargetImpl";
+  switch (method) {
+  case Method::SET_AUTO_ATTACH:
+    SetAutoAttach(request);
+    break;
+  default:
+    SendResponse(request, DispatchResponse::Fail("Unknown method: " +
+                                                 request.GetMethod()));
+    break;
+  }
 }
 
-TargetImpl::DispatcherImpl::Method TargetImpl::DispatcherImpl::GetMethodEnum(const std::string& method)
-{
-    if (method == "setAutoAttach") {
-        return Method::SET_AUTO_ATTACH;
-    } else {
-        return Method::UNKNOWN;
-    }
+TargetImpl::DispatcherImpl::Method
+TargetImpl::DispatcherImpl::GetMethodEnum(const std::string &method) {
+  if (method == "setAutoAttach") {
+    return Method::SET_AUTO_ATTACH;
+  } else {
+    return Method::UNKNOWN;
+  }
 }
 
-void TargetImpl::DispatcherImpl::SetAutoAttach(const DispatchRequest &request)
-{
-    DispatchResponse response = DispatchResponse::Ok();
-    SendResponse(request, response);
+void TargetImpl::DispatcherImpl::SetAutoAttach(const DispatchRequest &request) {
+  DispatchResponse response = DispatchResponse::Ok();
+  SendResponse(request, response);
 }
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling

@@ -24,16 +24,13 @@ namespace OHOS {
 namespace Rosen {
 namespace Impl {
 
-enum BoundQueryType : uint32_t {
-    ANY_SAMPLES_PASSED,
-    TRANSFORM_FEEDBACK_PRIMITIVES_WRITTEN,
-    QUERY_MAX
-};
+enum BoundQueryType : uint32_t { ANY_SAMPLES_PASSED, TRANSFORM_FEEDBACK_PRIMITIVES_WRITTEN, QUERY_MAX };
 
 class WebGL2RenderingContextImpl : public WebGLRenderingContextBaseImpl {
 public:
-    explicit WebGL2RenderingContextImpl(int32_t version, WebGLRenderingContextBasicBase *base)
-        : WebGLRenderingContextBaseImpl(version, base) {}
+    explicit WebGL2RenderingContextImpl(int32_t version, WebGLRenderingContextBasicBase* base)
+        : WebGLRenderingContextBaseImpl(version, base)
+    {}
     ~WebGL2RenderingContextImpl() override {}
 
     void Init() override;
@@ -107,8 +104,8 @@ public:
     napi_value DrawElementsInstanced(napi_env env, const DrawElementArg& arg, GLsizei instanceCount);
     napi_value DrawRangeElements(napi_env env, const DrawElementArg& arg, GLuint start, GLuint end);
 
-    napi_value CopyBufferSubData(napi_env env,
-        GLenum targets[2], int64_t readOffset, int64_t writeOffset, int64_t size); // 2 read write
+    napi_value CopyBufferSubData(
+        napi_env env, GLenum targets[2], int64_t readOffset, int64_t writeOffset, int64_t size); // 2 read write
     napi_value GetBufferSubData(napi_env env, GLenum target, int64_t offset, napi_value data, const BufferExt& ext);
     napi_value BlitFrameBuffer(napi_env env, GLint data[8], GLbitfield mask, GLenum filter);
     napi_value FrameBufferTextureLayer(
@@ -138,7 +135,8 @@ public:
     napi_value GetParameter(napi_env env, GLenum pname) override;
     napi_value GetTexParameter(napi_env env, GLenum target, GLenum pname) override;
     napi_value GetFrameBufferAttachmentParameter(napi_env env, GLenum target, GLenum attachment, GLenum pname) override;
-    void DoObjectDelete(int32_t type, WebGLObject *obj) override;
+    void DoObjectDelete(int32_t type, WebGLObject* obj) override;
+
 private:
     WebGL2RenderingContextImpl(const WebGL2RenderingContextImpl&) = delete;
     WebGL2RenderingContextImpl& operator=(const WebGL2RenderingContextImpl&) = delete;

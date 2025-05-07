@@ -78,6 +78,7 @@ public:
     {
         text_ = text;
     }
+
 private:
     bool keepEditable_ = false;
     std::string text_;

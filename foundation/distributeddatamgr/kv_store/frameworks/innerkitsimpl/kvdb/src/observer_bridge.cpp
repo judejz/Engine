@@ -16,121 +16,121 @@
 #include "kvdb_service_client.h"
 #include "kvstore_observer_client.h"
 namespace OHOS::DistributedKv {
-ObserverBridge::ObserverBridge(AppId appId, StoreId store, std::shared_ptr<Observer> observer, const Convertor &cvt)
-    : appId_(std::move(appId)), storeId_(std::move(store)), observer_(std::move(observer)), convert_(cvt)
-{
+ObserverBridge::ObserverBridge(AppId appId, StoreId store,
+                               std::shared_ptr<Observer> observer,
+                               const Convertor &cvt)
+    : appId_(std::move(appId)), storeId_(std::move(store)),
+      observer_(std::move(observer)), convert_(cvt) {}
+
+ObserverBridge::~ObserverBridge() {
+  if (remote_ == nullptr) {
+    return;
+  }
+  auto service = KVDBServiceClient::GetInstance();
+  if (service == nullptr) {
+    return;
+  }
+  service->Unsubscribe(appId_, storeId_, remote_);
 }
 
-ObserverBridge::~ObserverBridge()
-{
-    if (remote_ == nullptr) {
-        return;
-    }
-    auto service = KVDBServiceClient::GetInstance();
-    if (service == nullptr) {
-        return;
-    }
-    service->Unsubscribe(appId_, storeId_, remote_);
-}
+Status ObserverBridge::RegisterRemoteObserver(uint32_t realType) {
+  if (remote_ != nullptr) {
+    remote_->realType_ |= realType;
+    return SUCCESS;
+  }
 
-Status ObserverBridge::RegisterRemoteObserver(uint32_t realType)
-{
-    if (remote_ != nullptr) {
-        remote_->realType_ |= realType;
-        return SUCCESS;
-    }
+  auto service = KVDBServiceClient::GetInstance();
+  if (service == nullptr) {
+    return SERVER_UNAVAILABLE;
+  }
 
-    auto service = KVDBServiceClient::GetInstance();
-    if (service == nullptr) {
-        return SERVER_UNAVAILABLE;
-    }
-
-    remote_ = new (std::nothrow) ObserverClient(observer_, convert_);
-    auto status = service->Subscribe(appId_, storeId_, remote_);
-    if (status != SUCCESS) {
-        remote_ = nullptr;
-    } else {
-        remote_->realType_ = realType;
-    }
-    return status;
-}
-
-Status ObserverBridge::UnregisterRemoteObserver(uint32_t realType)
-{
-    if (remote_ == nullptr) {
-        return SUCCESS;
-    }
-
-    auto service = KVDBServiceClient::GetInstance();
-    if (service == nullptr) {
-        return SERVER_UNAVAILABLE;
-    }
-
-    Status status = Status::SUCCESS;
-    remote_->realType_ &= ~SUBSCRIBE_TYPE_LOCAL;
-    remote_->realType_ &= ~realType;
-    if (remote_->realType_ == 0) {
-        status = service->Unsubscribe(appId_, storeId_, remote_);
-        remote_ = nullptr;
-    }
-    return status;
-}
-
-void ObserverBridge::OnChange(const DBChangedData &data)
-{
-    std::string deviceId;
-    auto inserted = ConvertDB(data.GetEntriesInserted(), deviceId, convert_);
-    auto updated = ConvertDB(data.GetEntriesUpdated(), deviceId, convert_);
-    auto deleted = ConvertDB(data.GetEntriesDeleted(), deviceId, convert_);
-    ChangeNotification notice(std::move(inserted), std::move(updated), std::move(deleted), deviceId, false);
-    observer_->OnChange(notice);
-}
-
-ObserverBridge::ObserverClient::ObserverClient(std::shared_ptr<Observer> observer, const Convertor &cvt)
-    : KvStoreObserverClient(observer), convert_(cvt)
-{
-}
-
-void ObserverBridge::ObserverClient::OnChange(const ChangeNotification &data)
-{
-    if ((realType_ & SUBSCRIBE_TYPE_REMOTE) != SUBSCRIBE_TYPE_REMOTE) {
-        return;
-    }
-    std::string deviceId;
-    auto inserted = ObserverBridge::ConvertDB(data.GetInsertEntries(), deviceId, convert_);
-    auto updated = ObserverBridge::ConvertDB(data.GetUpdateEntries(), deviceId, convert_);
-    auto deleted = ObserverBridge::ConvertDB(data.GetDeleteEntries(), deviceId, convert_);
-    ChangeNotification notice(std::move(inserted), std::move(updated), std::move(deleted), deviceId, false);
-    KvStoreObserverClient::OnChange(notice);
-}
-
-void ObserverBridge::ObserverClient::OnChange(const DataOrigin &origin, Keys &&keys)
-{
-    if ((realType_ & SUBSCRIBE_TYPE_CLOUD) != SUBSCRIBE_TYPE_CLOUD) {
-        return;
-    }
-    KvStoreObserverClient::OnChange(origin, std::move(keys));
-}
-
-template<class T>
-std::vector<Entry> ObserverBridge::ConvertDB(const T &dbEntries, std::string &deviceId, const Convertor &convert)
-{
-    std::vector<Entry> entries(dbEntries.size());
-    auto it = entries.begin();
-    for (const auto &dbEntry : dbEntries) {
-        Entry &entry = *it;
-        entry.key = convert.ToKey(DBKey(dbEntry.key), deviceId);
-        entry.value = dbEntry.value;
-        ++it;
-    }
-    return entries;
-}
-
-void ObserverBridge::OnServiceDeath()
-{
-    if (remote_ == nullptr) {
-        return;
-    }
+  remote_ = new (std::nothrow) ObserverClient(observer_, convert_);
+  auto status = service->Subscribe(appId_, storeId_, remote_);
+  if (status != SUCCESS) {
     remote_ = nullptr;
+  } else {
+    remote_->realType_ = realType;
+  }
+  return status;
+}
+
+Status ObserverBridge::UnregisterRemoteObserver(uint32_t realType) {
+  if (remote_ == nullptr) {
+    return SUCCESS;
+  }
+
+  auto service = KVDBServiceClient::GetInstance();
+  if (service == nullptr) {
+    return SERVER_UNAVAILABLE;
+  }
+
+  Status status = Status::SUCCESS;
+  remote_->realType_ &= ~SUBSCRIBE_TYPE_LOCAL;
+  remote_->realType_ &= ~realType;
+  if (remote_->realType_ == 0) {
+    status = service->Unsubscribe(appId_, storeId_, remote_);
+    remote_ = nullptr;
+  }
+  return status;
+}
+
+void ObserverBridge::OnChange(const DBChangedData &data) {
+  std::string deviceId;
+  auto inserted = ConvertDB(data.GetEntriesInserted(), deviceId, convert_);
+  auto updated = ConvertDB(data.GetEntriesUpdated(), deviceId, convert_);
+  auto deleted = ConvertDB(data.GetEntriesDeleted(), deviceId, convert_);
+  ChangeNotification notice(std::move(inserted), std::move(updated),
+                            std::move(deleted), deviceId, false);
+  observer_->OnChange(notice);
+}
+
+ObserverBridge::ObserverClient::ObserverClient(
+    std::shared_ptr<Observer> observer, const Convertor &cvt)
+    : KvStoreObserverClient(observer), convert_(cvt) {}
+
+void ObserverBridge::ObserverClient::OnChange(const ChangeNotification &data) {
+  if ((realType_ & SUBSCRIBE_TYPE_REMOTE) != SUBSCRIBE_TYPE_REMOTE) {
+    return;
+  }
+  std::string deviceId;
+  auto inserted =
+      ObserverBridge::ConvertDB(data.GetInsertEntries(), deviceId, convert_);
+  auto updated =
+      ObserverBridge::ConvertDB(data.GetUpdateEntries(), deviceId, convert_);
+  auto deleted =
+      ObserverBridge::ConvertDB(data.GetDeleteEntries(), deviceId, convert_);
+  ChangeNotification notice(std::move(inserted), std::move(updated),
+                            std::move(deleted), deviceId, false);
+  KvStoreObserverClient::OnChange(notice);
+}
+
+void ObserverBridge::ObserverClient::OnChange(const DataOrigin &origin,
+                                              Keys &&keys) {
+  if ((realType_ & SUBSCRIBE_TYPE_CLOUD) != SUBSCRIBE_TYPE_CLOUD) {
+    return;
+  }
+  KvStoreObserverClient::OnChange(origin, std::move(keys));
+}
+
+template <class T>
+std::vector<Entry> ObserverBridge::ConvertDB(const T &dbEntries,
+                                             std::string &deviceId,
+                                             const Convertor &convert) {
+  std::vector<Entry> entries(dbEntries.size());
+  auto it = entries.begin();
+  for (const auto &dbEntry : dbEntries) {
+    Entry &entry = *it;
+    entry.key = convert.ToKey(DBKey(dbEntry.key), deviceId);
+    entry.value = dbEntry.value;
+    ++it;
+  }
+  return entries;
+}
+
+void ObserverBridge::OnServiceDeath() {
+  if (remote_ == nullptr) {
+    return;
+  }
+  remote_ = nullptr;
 }
 } // namespace OHOS::DistributedKv

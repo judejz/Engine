@@ -28,8 +28,8 @@ Rosen::RSAnimationTimingCurve NativeCurveHelper::ToNativeCurve(const RefPtr<Curv
         return Rosen::RSAnimationTimingCurve::CreateCubicCurve(
             cubicCurve->x0_, cubicCurve->y0_, cubicCurve->x1_, cubicCurve->y1_);
     } else if (auto springCurve = AceType::DynamicCast<SpringCurve>(curve)) {
-        return Rosen::RSAnimationTimingCurve::CreateSpringCurve(springCurve->velocity_, springCurve->mass_,
-            springCurve->stiffness_, springCurve->damping_);
+        return Rosen::RSAnimationTimingCurve::CreateSpringCurve(
+            springCurve->velocity_, springCurve->mass_, springCurve->stiffness_, springCurve->damping_);
     } else if (auto interpolatingSpringCurve = AceType::DynamicCast<InterpolatingSpring>(curve)) {
         return Rosen::RSAnimationTimingCurve::CreateInterpolatingSpring(interpolatingSpringCurve->GetMass(),
             interpolatingSpringCurve->GetStiffness(), interpolatingSpringCurve->GetDamping(),
@@ -40,8 +40,8 @@ Rosen::RSAnimationTimingCurve NativeCurveHelper::ToNativeCurve(const RefPtr<Curv
         return Rosen::RSAnimationTimingCurve::CreateSpring(springMotionCurve->GetResponse(),
             springMotionCurve->GetDampingRatio(), springMotionCurve->GetBlendDuration());
     } else if (auto stepsCurve = AceType::DynamicCast<StepsCurve>(curve)) {
-        return Rosen::RSAnimationTimingCurve::CreateStepsCurve(stepsCurve->steps_,
-            static_cast<Rosen::StepsCurvePosition>(stepsCurve->position_));
+        return Rosen::RSAnimationTimingCurve::CreateStepsCurve(
+            stepsCurve->steps_, static_cast<Rosen::StepsCurvePosition>(stepsCurve->position_));
     } else {
         return Rosen::RSAnimationTimingCurve::CreateCustomCurve(
             [weak = WeakPtr<Curve>(curve)](float fraction) -> float {
@@ -55,8 +55,8 @@ Rosen::RSAnimationTimingCurve NativeCurveHelper::ToNativeCurve(const RefPtr<Curv
     }
 }
 
-Rosen::RSMotionPathOption NativeCurveHelper::ToNativeMotionPathOption(const MotionPathOption& option,
-    bool pathNeedOrigin)
+Rosen::RSMotionPathOption NativeCurveHelper::ToNativeMotionPathOption(
+    const MotionPathOption& option, bool pathNeedOrigin)
 {
     auto motionOption = Rosen::RSMotionPathOption(option.GetPath());
     motionOption.SetBeginFraction(option.GetBegin());

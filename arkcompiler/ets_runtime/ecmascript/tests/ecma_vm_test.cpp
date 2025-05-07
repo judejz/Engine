@@ -20,8 +20,7 @@
 using namespace panda::ecmascript;
 
 namespace panda::test {
-class EcmaVMTest : public BaseTestWithOutScope {
-};
+class EcmaVMTest : public BaseTestWithOutScope {};
 
 /*
  * @tc.name: CreateEcmaVMInTwoWays
@@ -29,45 +28,45 @@ class EcmaVMTest : public BaseTestWithOutScope {
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(EcmaVMTest, CreateEcmaVMInTwoWays)
-{
-    RuntimeOption options;
-    options.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM::SetMultiThreadCheck(true);
-    EcmaVM *ecmaVm1 = JSNApi::CreateJSVM(options);
-    EXPECT_TRUE(ecmaVm1->GetMultiThreadCheck());
-    auto jsthread1 = ecmaVm1->GetJSThread();
-    EXPECT_TRUE(jsthread1 != nullptr);
+HWTEST_F_L0(EcmaVMTest, CreateEcmaVMInTwoWays) {
+  RuntimeOption options;
+  options.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM::SetMultiThreadCheck(true);
+  EcmaVM *ecmaVm1 = JSNApi::CreateJSVM(options);
+  EXPECT_TRUE(ecmaVm1->GetMultiThreadCheck());
+  auto jsthread1 = ecmaVm1->GetJSThread();
+  EXPECT_TRUE(jsthread1 != nullptr);
 
-    std::thread t1([&]() {
-        JSRuntimeOptions options2;
-        options2.SetEnableArkTools(false);
-        options2.SetEnableForceGC(false);
-        options2.SetForceFullGC(false);
-        options2.SetArkProperties(ArkProperties::GC_STATS_PRINT);
-        options2.SetMemConfigProperty("jsHeap500");
-        // A non-production gc strategy. Prohibit stw-gc 10 times.
-        EcmaVM::SetMultiThreadCheck(false);
-        EcmaVM *ecmaVm2 = JSNApi::CreateEcmaVM(options2);
-        auto jsthread2 = ecmaVm2->GetJSThread();
-        EXPECT_FALSE(ecmaVm2->GetMultiThreadCheck());
-        EXPECT_TRUE(jsthread2 != nullptr);
-        EXPECT_TRUE(ecmaVm1 != ecmaVm2);
+  std::thread t1([&]() {
+    JSRuntimeOptions options2;
+    options2.SetEnableArkTools(false);
+    options2.SetEnableForceGC(false);
+    options2.SetForceFullGC(false);
+    options2.SetArkProperties(ArkProperties::GC_STATS_PRINT);
+    options2.SetMemConfigProperty("jsHeap500");
+    // A non-production gc strategy. Prohibit stw-gc 10 times.
+    EcmaVM::SetMultiThreadCheck(false);
+    EcmaVM *ecmaVm2 = JSNApi::CreateEcmaVM(options2);
+    auto jsthread2 = ecmaVm2->GetJSThread();
+    EXPECT_FALSE(ecmaVm2->GetMultiThreadCheck());
+    EXPECT_TRUE(jsthread2 != nullptr);
+    EXPECT_TRUE(ecmaVm1 != ecmaVm2);
 
-        JSRuntimeOptions options1Out = ecmaVm1->GetJSOptions();
-        JSRuntimeOptions options2Out = ecmaVm2->GetJSOptions();
+    JSRuntimeOptions options1Out = ecmaVm1->GetJSOptions();
+    JSRuntimeOptions options2Out = ecmaVm2->GetJSOptions();
 
-        EXPECT_TRUE(&options1Out != &options2Out);
+    EXPECT_TRUE(&options1Out != &options2Out);
 
-        EXPECT_TRUE(options1Out.EnableArkTools() != options2Out.EnableArkTools());
-        EXPECT_TRUE(options1Out.EnableForceGC() != options2Out.EnableForceGC());
-        EXPECT_TRUE(options1Out.ForceFullGC() != options2Out.ForceFullGC());
-        EXPECT_TRUE(options1Out.GetArkProperties() != options2Out.GetArkProperties());
-        EXPECT_TRUE(options2Out.GetHeapSize() == 500_MB);
+    EXPECT_TRUE(options1Out.EnableArkTools() != options2Out.EnableArkTools());
+    EXPECT_TRUE(options1Out.EnableForceGC() != options2Out.EnableForceGC());
+    EXPECT_TRUE(options1Out.ForceFullGC() != options2Out.ForceFullGC());
+    EXPECT_TRUE(options1Out.GetArkProperties() !=
+                options2Out.GetArkProperties());
+    EXPECT_TRUE(options2Out.GetHeapSize() == 500_MB);
 
-        JSNApi::DestroyJSVM(ecmaVm2);
-    });
-    t1.join();
-    JSNApi::DestroyJSVM(ecmaVm1);
+    JSNApi::DestroyJSVM(ecmaVm2);
+  });
+  t1.join();
+  JSNApi::DestroyJSVM(ecmaVm1);
 }
-}  // namespace panda::ecmascript
+} // namespace panda::test

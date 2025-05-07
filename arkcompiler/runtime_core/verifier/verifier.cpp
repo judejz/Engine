@@ -109,7 +109,7 @@ bool Verifier::VerifyRegisterIndex()
         ASSERT(arg_nums >= DEFAULT_ARGUMENT_NUMBER);
         while (bc_ins.GetAddress() < bc_ins_last.GetAddress()) {
             const size_t count = GetVRegCount(bc_ins);
-            if (count == 0) { // Skip instructions that do not use registers
+            if (count == 0) {  // Skip instructions that do not use registers
                 bc_ins = bc_ins.GetNext();
                 continue;
             }
@@ -277,7 +277,7 @@ bool Verifier::CheckConstantPool(const verifier::ActionType type)
 
 size_t Verifier::GetVRegCount(const BytecodeInstruction &bc_ins)
 {
-    size_t idx = 0; // Represents the idxTH register index in an instruction
+    size_t idx = 0;  // Represents the idxTH register index in an instruction
     BytecodeInstruction::Format format = bc_ins.GetFormat();
     while (bc_ins.HasVReg(format, idx)) {
         idx++;
@@ -287,11 +287,11 @@ size_t Verifier::GetVRegCount(const BytecodeInstruction &bc_ins)
 
 bool Verifier::CheckVRegIdx(const BytecodeInstruction &bc_ins, const size_t count, const uint32_t max_reg_idx)
 {
-    for (size_t idx = 0; idx < count; idx++) { // Represents the idxTH register index in an instruction
+    for (size_t idx = 0; idx < count; idx++) {  // Represents the idxTH register index in an instruction
         uint16_t reg_idx = bc_ins.GetVReg(idx);
         if (reg_idx >= max_reg_idx) {
-            LOG(ERROR, VERIFIER) << "register index out of bounds. register index is (0x" << std::hex
-                                 << reg_idx << ")" << std::endl;
+            LOG(ERROR, VERIFIER) << "register index out of bounds. register index is (0x" << std::hex << reg_idx << ")"
+                                 << std::endl;
             return false;
         }
     }
@@ -323,8 +323,7 @@ bool Verifier::VerifyLiteralId(const uint32_t &literal_id) const
 bool Verifier::VerifyStringId(const uint32_t &string_id) const
 {
     auto iter = std::find(constant_pool_ids_.begin(), constant_pool_ids_.end(), string_id);
-    if (iter == constant_pool_ids_.end() ||
-        ins_method_ids_.count(string_id) ||
+    if (iter == constant_pool_ids_.end() || ins_method_ids_.count(string_id) ||
         (std::find(literal_ids_.begin(), literal_ids_.end(), string_id) != literal_ids_.end())) {
         LOG(ERROR, VERIFIER) << "Fail to verify string id. string_id(0x" << std::hex << string_id << ")!";
         return false;
@@ -406,7 +405,7 @@ bool Verifier::VerifySingleLiteralArray(const panda_file::File::EntityId &litera
 {
     auto sp = file_->GetSpanFromId(literal_id);
     const auto literal_vals_num = panda_file::helpers::Read<sizeof(uint32_t)>(&sp);
-    for (size_t i = 0; i < literal_vals_num; i += 2U) { // 2u skip literal item
+    for (size_t i = 0; i < literal_vals_num; i += 2U) {  // 2u skip literal item
         const auto tag = static_cast<panda_file::LiteralTag>(panda_file::helpers::Read<panda_file::TAG_SIZE>(&sp));
         switch (tag) {
             case panda_file::LiteralTag::TAGVALUE:
@@ -414,7 +413,7 @@ bool Verifier::VerifySingleLiteralArray(const panda_file::File::EntityId &litera
             case panda_file::LiteralTag::ACCESSOR:
             case panda_file::LiteralTag::NULLVALUE:
             case panda_file::LiteralTag::BUILTINTYPEINDEX: {
-                sp = sp.SubSpan(sizeof(uint8_t)); // run next sp
+                sp = sp.SubSpan(sizeof(uint8_t));  // run next sp
                 break;
             }
             case panda_file::LiteralTag::METHODAFFILIATE: {
@@ -578,8 +577,8 @@ bool Verifier::VerifyJumpInstruction(const BytecodeInstruction &bc_ins, const By
     return true;
 }
 
-bool Verifier::GetIcSlotFromInstruction(const BytecodeInstruction &bc_ins, uint32_t &first_slot_index,
-                                        bool &has_slot, bool &is_two_slot)
+bool Verifier::GetIcSlotFromInstruction(const BytecodeInstruction &bc_ins, uint32_t &first_slot_index, bool &has_slot,
+                                        bool &is_two_slot)
 {
     std::optional<uint64_t> first_imm = {};
     if (bc_ins.HasFlag(BytecodeInstruction::Flags::ONE_SLOT)) {
@@ -631,7 +630,7 @@ bool Verifier::CheckConstantPoolMethodContent(const panda_file::File::EntityId &
     const auto ins_arr = code_accessor.GetInstructions();
     auto bc_ins = BytecodeInstruction(ins_arr);
     const auto bc_ins_last = bc_ins.JumpTo(ins_size);
-    const auto bc_ins_init = bc_ins; // initial PC value
+    const auto bc_ins_init = bc_ins;  // initial PC value
     uint32_t ins_slot_num = 0;
     bool has_slot = false;
     bool is_two_slot = false;
@@ -650,9 +649,9 @@ bool Verifier::CheckConstantPoolMethodContent(const panda_file::File::EntityId &
 
     if (has_slot) {
         if (is_two_slot) {
-            ins_slot_num += 1; // when there are two slots for the last instruction, the slot index increases
+            ins_slot_num += 1;  // when there are two slots for the last instruction, the slot index increases
         }
-        ins_slot_num += 1; // slot index starts with zero
+        ins_slot_num += 1;  // slot index starts with zero
     }
 
     return true;
@@ -680,4 +679,4 @@ bool Verifier::CheckConstantPoolIndex() const
 
     return true;
 }
-} // namespace panda::verifier
+}  // namespace panda::verifier

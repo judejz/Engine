@@ -30,7 +30,7 @@ inline bool IsInternalNetId(int32_t netId)
 {
     return netId >= MIN_INTERNAL_NET_ID && netId <= MAX_INTERNAL_NET_ID;
 }
-}
+} // namespace OHOS::NetManagerStandard
 namespace OHOS::NetManagerStandard::CommonUtils {
 inline std::vector<std::string> Split(const std::string &str, const std::string &sep)
 {

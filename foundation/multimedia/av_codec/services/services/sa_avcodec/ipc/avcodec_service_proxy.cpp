@@ -16,45 +16,52 @@
 #include "avcodec_errors.h"
 #include "avcodec_log.h"
 
-
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecServiceProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK,
+                                               "AVCodecServiceProxy"};
 }
 
 namespace OHOS {
 namespace MediaAVCodec {
-AVCodecServiceProxy::AVCodecServiceProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<IStandardAVCodecService>(impl)
-{
-    AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
+AVCodecServiceProxy::AVCodecServiceProxy(const sptr<IRemoteObject> &impl)
+    : IRemoteProxy<IStandardAVCodecService>(impl) {
+  AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
 
-AVCodecServiceProxy::~AVCodecServiceProxy()
-{
-    AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
+AVCodecServiceProxy::~AVCodecServiceProxy() {
+  AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances destroy",
+               FAKE_POINTER(this));
 }
 
-int32_t AVCodecServiceProxy::GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
-                                                 const sptr<IRemoteObject> &listener, sptr<IRemoteObject> &object)
-{
-    CHECK_AND_RETURN_RET_LOG(listener != nullptr, AVCS_ERR_IPC_GET_SUB_SYSTEM_ABILITY_FAILED, "listener is nullptr");
+int32_t AVCodecServiceProxy::GetSubSystemAbility(
+    IStandardAVCodecService::AVCodecSystemAbility subSystemId,
+    const sptr<IRemoteObject> &listener, sptr<IRemoteObject> &object) {
+  CHECK_AND_RETURN_RET_LOG(listener != nullptr,
+                           AVCS_ERR_IPC_GET_SUB_SYSTEM_ABILITY_FAILED,
+                           "listener is nullptr");
 
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    bool ret = data.WriteInterfaceToken(AVCodecServiceProxy::GetDescriptor());
-    CHECK_AND_RETURN_RET_LOG(ret, AVCS_ERR_IPC_GET_SUB_SYSTEM_ABILITY_FAILED, "Failed to write descriptor");
+  bool ret = data.WriteInterfaceToken(AVCodecServiceProxy::GetDescriptor());
+  CHECK_AND_RETURN_RET_LOG(ret, AVCS_ERR_IPC_GET_SUB_SYSTEM_ABILITY_FAILED,
+                           "Failed to write descriptor");
 
-    (void)data.WriteInt32(static_cast<int32_t>(subSystemId));
-    (void)data.WriteRemoteObject(listener);
-    int error =
-        Remote()->SendRequest(static_cast<uint32_t>(AVCodecServiceInterfaceCode::GET_SUBSYSTEM), data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == 0, AVCS_ERR_IPC_GET_SUB_SYSTEM_ABILITY_FAILED,
-        "Create av_codec proxy failed, error: %{public}d", error);
+  (void)data.WriteInt32(static_cast<int32_t>(subSystemId));
+  (void)data.WriteRemoteObject(listener);
+  int error = Remote()->SendRequest(
+      static_cast<uint32_t>(AVCodecServiceInterfaceCode::GET_SUBSYSTEM), data,
+      reply, option);
+  CHECK_AND_RETURN_RET_LOG(
+      error == 0, AVCS_ERR_IPC_GET_SUB_SYSTEM_ABILITY_FAILED,
+      "Create av_codec proxy failed, error: %{public}d", error);
 
-    object = reply.ReadRemoteObject();
-    CHECK_AND_RETURN_RET_LOG(object != nullptr, AVCS_ERR_IPC_GET_SUB_SYSTEM_ABILITY_FAILED, "Remote object is nullptr");
-    return reply.ReadInt32();
+  object = reply.ReadRemoteObject();
+  CHECK_AND_RETURN_RET_LOG(object != nullptr,
+                           AVCS_ERR_IPC_GET_SUB_SYSTEM_ABILITY_FAILED,
+                           "Remote object is nullptr");
+  return reply.ReadInt32();
 }
 } // namespace MediaAVCodec
 } // namespace OHOS

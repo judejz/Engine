@@ -14,12 +14,12 @@
  */
 #include "core/interfaces/native/node/rich_editor_modifier.h"
 
-#include "core/pipeline/base/element_register.h"
+#include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_abstract.h"
-#include "core/components/common/layout/constants.h"
 #include "core/components_ng/pattern/rich_editor/rich_editor_model_ng.h"
 #include "core/components_ng/pattern/rich_editor/rich_editor_theme.h"
+#include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
 constexpr bool DEFAULT_ENABLE_TEXT_DETECTOR = false;
@@ -347,16 +347,15 @@ const ArkUIRichEditorModifier* GetRichEditorModifier()
 {
     static const ArkUIRichEditorModifier modifier = { SetRichEditorDetectEnable, ResetRichEditorDetectEnable,
         SetRichEditorDataDetectorConfigWithEvent, ResetRichEditorDataDetectorConfigWithEvent,
-        SetRichEditorOnIMEInputComplete, ResetRichEditorOnIMEInputComplete,
-        SetRichEditorCopyOptions, ResetRichEditorCopyOptions, SetRichEditorOnSelectionChange,
-        ResetRichEditorOnSelectionChange, SetRichEditorCaretColor, ResetRichEditorCaretColor,
-        SetRichEditorOnSelect, ResetRichEditorOnSelect,
+        SetRichEditorOnIMEInputComplete, ResetRichEditorOnIMEInputComplete, SetRichEditorCopyOptions,
+        ResetRichEditorCopyOptions, SetRichEditorOnSelectionChange, ResetRichEditorOnSelectionChange,
+        SetRichEditorCaretColor, ResetRichEditorCaretColor, SetRichEditorOnSelect, ResetRichEditorOnSelect,
         SetRichEditorOnSubmit, ResetRichEditorOnSubmit, SetRichEditorAboutToIMEInput, ResetRichEditorAboutToIMEInput,
         SetRichEditorOnReady, ResetRichEditorOnReady, SetRichEditorOnDeleteComplete, ResetRichEditorOnDeleteComplete,
-        SetRichEditorOnEditingChange, ResetRichEditorOnEditingChange,
-        SetRichEditorSelectedBackgroundColor, ResetRichEditorSelectedBackgroundColor, SetRichEditorOnPaste,
-        ResetRichEditorOnPaste, SetRichEditorOnCut, ResetRichEditorOnCut, SetRichEditorOnCopy, ResetRichEditorOnCopy,
-        SetRichEditorEnterKeyType, ResetRichEditorEnterKeyType };
+        SetRichEditorOnEditingChange, ResetRichEditorOnEditingChange, SetRichEditorSelectedBackgroundColor,
+        ResetRichEditorSelectedBackgroundColor, SetRichEditorOnPaste, ResetRichEditorOnPaste, SetRichEditorOnCut,
+        ResetRichEditorOnCut, SetRichEditorOnCopy, ResetRichEditorOnCopy, SetRichEditorEnterKeyType,
+        ResetRichEditorEnterKeyType };
     return &modifier;
 }
 
@@ -365,10 +364,9 @@ const CJUIRichEditorModifier* GetCJUIRichEditorModifier()
     static const CJUIRichEditorModifier modifier = { SetRichEditorDetectEnable, ResetRichEditorDetectEnable,
         SetRichEditorCopyOptions, ResetRichEditorCopyOptions, SetRichEditorCaretColor, ResetRichEditorCaretColor,
         SetRichEditorOnReady, ResetRichEditorOnReady, SetRichEditorOnDeleteComplete, ResetRichEditorOnDeleteComplete,
-        SetRichEditorOnEditingChange, ResetRichEditorOnEditingChange,
-        SetRichEditorSelectedBackgroundColor, ResetRichEditorSelectedBackgroundColor, SetRichEditorEnterKeyType,
-        ResetRichEditorEnterKeyType };
+        SetRichEditorOnEditingChange, ResetRichEditorOnEditingChange, SetRichEditorSelectedBackgroundColor,
+        ResetRichEditorSelectedBackgroundColor, SetRichEditorEnterKeyType, ResetRichEditorEnterKeyType };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

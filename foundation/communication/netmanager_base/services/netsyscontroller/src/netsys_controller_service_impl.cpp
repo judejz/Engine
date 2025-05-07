@@ -24,7 +24,7 @@ namespace NetManagerStandard {
 namespace {
 using namespace OHOS::NetsysNative;
 } // namespace
-	
+
 void NetsysControllerServiceImpl::Init()
 {
     mockNetsysClient_.RegisterMockApi();
@@ -87,8 +87,7 @@ int32_t NetsysControllerServiceImpl::NetworkDelUids(int32_t netId, const std::ve
 int32_t NetsysControllerServiceImpl::NetworkAddInterface(int32_t netId, const std::string &iface,
                                                          NetBearType netBearerType)
 {
-    NETMGR_LOG_I("Add network interface: netId[%{public}d], iface[%{public}s]", netId,
-                 iface.c_str());
+    NETMGR_LOG_I("Add network interface: netId[%{public}d], iface[%{public}s]", netId, iface.c_str());
     if (mockNetsysClient_.CheckMockApi(MOCK_NETWORKADDINTERFACE_API)) {
         return mockNetsysClient_.NetworkAddInterface(netId, iface, netBearerType);
     }
@@ -672,8 +671,7 @@ int32_t NetsysControllerServiceImpl::GetIfaceStats(uint64_t &stats, uint32_t typ
     return netsysClient_.GetIfaceStats(stats, type, interfaceName);
 }
 
-int32_t NetsysControllerServiceImpl::GetAllSimStatsInfo(
-    std::vector<OHOS::NetManagerStandard::NetStatsInfo> &stats)
+int32_t NetsysControllerServiceImpl::GetAllSimStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo> &stats)
 {
     NETMGR_LOG_D("GetAllSimStatsInfo");
     return netsysClient_.GetAllSimStatsInfo(stats);
@@ -789,7 +787,7 @@ int32_t NetsysControllerServiceImpl::GetCookieStats(uint64_t &stats, uint32_t ty
     return netsysClient_.GetCookieStats(stats, type, cookie);
 }
 
-int32_t NetsysControllerServiceImpl::GetNetworkSharingType(std::set<uint32_t>& sharingTypeIsOn)
+int32_t NetsysControllerServiceImpl::GetNetworkSharingType(std::set<uint32_t> &sharingTypeIsOn)
 {
     NETMGR_LOG_D("GetNetworkSharingType");
     return netsysClient_.GetNetworkSharingType(sharingTypeIsOn);
@@ -797,8 +795,7 @@ int32_t NetsysControllerServiceImpl::GetNetworkSharingType(std::set<uint32_t>& s
 
 int32_t NetsysControllerServiceImpl::UpdateNetworkSharingType(uint32_t type, bool isOpen)
 {
-    NETMGR_LOG_D("UpdateNetworkSharingType: type=%{public}d isOpen=%{public}d",
-                 type, isOpen);
+    NETMGR_LOG_D("UpdateNetworkSharingType: type=%{public}d isOpen=%{public}d", type, isOpen);
     return netsysClient_.UpdateNetworkSharingType(type, isOpen);
 }
 

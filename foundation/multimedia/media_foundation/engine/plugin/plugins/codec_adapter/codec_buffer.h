@@ -29,28 +29,30 @@ namespace Plugin {
 namespace CodecAdapter {
 class CodecBuffer {
 public:
-    CodecBuffer(std::shared_ptr<Buffer>& buffer, CompVerInfo& verInfo,
-        bool isInput, uint32_t bufferSize, MemoryType bufMemType);
+  CodecBuffer(std::shared_ptr<Buffer> &buffer, CompVerInfo &verInfo,
+              bool isInput, uint32_t bufferSize, MemoryType bufMemType);
 
-    ~CodecBuffer() = default;
+  ~CodecBuffer() = default;
 
-    std::shared_ptr<OmxCodecBuffer> GetOmxBuffer();
+  std::shared_ptr<OmxCodecBuffer> GetOmxBuffer();
 
-    uint32_t GetBufferId() const;
+  uint32_t GetBufferId() const;
 
-    Status Copy(const std::shared_ptr<Plugin::Buffer>& pluginBuffer);
+  Status Copy(const std::shared_ptr<Plugin::Buffer> &pluginBuffer);
 
-    Status Rebind(const std::shared_ptr<Plugin::Buffer>& pluginBuffer); // 重新申请内存时， CodecBuffer都要重新创建
+  Status Rebind(const std::shared_ptr<Plugin::Buffer>
+                    &pluginBuffer); // 重新申请内存时， CodecBuffer都要重新创建
 
-    Status Unbind(std::shared_ptr<Plugin::Buffer>& buffer, const OmxCodecBuffer* omxBuffer);
+  Status Unbind(std::shared_ptr<Plugin::Buffer> &buffer,
+                const OmxCodecBuffer *omxBuffer);
 
 private:
-    void Init(bool isInput, uint32_t bufferSize, MemoryType bufMemType);
+  void Init(bool isInput, uint32_t bufferSize, MemoryType bufMemType);
 
-    std::shared_ptr<Buffer> buffer_;
-    CompVerInfo verInfo_ {};
-    std::shared_ptr<Memory> memory_;
-    std::shared_ptr<OmxCodecBuffer> omxBuffer_;
+  std::shared_ptr<Buffer> buffer_;
+  CompVerInfo verInfo_{};
+  std::shared_ptr<Memory> memory_;
+  std::shared_ptr<OmxCodecBuffer> omxBuffer_;
 };
 } // namespace CodecAdapter
 } // namespace Plugin

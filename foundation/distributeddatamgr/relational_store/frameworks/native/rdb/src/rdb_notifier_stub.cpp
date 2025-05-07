@@ -23,98 +23,98 @@
 namespace OHOS::DistributedRdb {
 using namespace OHOS::Rdb;
 
-RdbNotifierStub::RdbNotifierStub(const SyncCompleteHandler &completeNotifier,
-    const AutoSyncCompleteHandler &autoSyncCompleteHandler, const DataChangeHandler &changeNotifier)
+RdbNotifierStub::RdbNotifierStub(
+    const SyncCompleteHandler &completeNotifier,
+    const AutoSyncCompleteHandler &autoSyncCompleteHandler,
+    const DataChangeHandler &changeNotifier)
     : IRemoteStub<RdbNotifierStubBroker>(), completeNotifier_(completeNotifier),
-      autoSyncCompleteHandler_(autoSyncCompleteHandler), changeNotifier_(changeNotifier)
-{
+      autoSyncCompleteHandler_(autoSyncCompleteHandler),
+      changeNotifier_(changeNotifier) {}
+
+RdbNotifierStub::~RdbNotifierStub() noexcept {}
+
+bool RdbNotifierStub::CheckInterfaceToken(MessageParcel &data) {
+  auto localDescriptor = GetDescriptor();
+  auto remoteDescriptor = data.ReadInterfaceToken();
+  if (remoteDescriptor != localDescriptor) {
+    LOG_ERROR("interface token is not equal.");
+    return false;
+  }
+  return true;
 }
 
-RdbNotifierStub::~RdbNotifierStub() noexcept
-{
+int RdbNotifierStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
+                                     MessageParcel &reply,
+                                     MessageOption &option) {
+  LOG_DEBUG("code:%{public}u, callingPid:%{public}d", code,
+            IPCSkeleton::GetCallingPid());
+  if (!CheckInterfaceToken(data)) {
+    return RDB_ERROR;
+  }
+
+  if (code >= 0 &&
+      code < static_cast<uint32_t>(NotifierIFCode::RDB_NOTIFIER_CMD_MAX)) {
+    return (this->*HANDLES[code])(data, reply);
+  }
+
+  return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-bool RdbNotifierStub::CheckInterfaceToken(MessageParcel& data)
-{
-    auto localDescriptor = GetDescriptor();
-    auto remoteDescriptor = data.ReadInterfaceToken();
-    if (remoteDescriptor != localDescriptor) {
-        LOG_ERROR("interface token is not equal.");
-        return false;
-    }
-    return true;
+int32_t RdbNotifierStub::OnCompleteInner(MessageParcel &data,
+                                         MessageParcel &reply) {
+  uint32_t seqNum = 0;
+  Details result;
+  if (!ITypesUtil::Unmarshal(data, seqNum, result)) {
+    LOG_ERROR("read sync result failed.");
+    return RDB_ERROR;
+  }
+  return OnComplete(seqNum, std::move(result));
 }
 
-int RdbNotifierStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                     MessageOption &option)
-{
-    LOG_DEBUG("code:%{public}u, callingPid:%{public}d", code, IPCSkeleton::GetCallingPid());
-    if (!CheckInterfaceToken(data)) {
-        return RDB_ERROR;
-    }
-
-    if (code >= 0 && code < static_cast<uint32_t>(NotifierIFCode::RDB_NOTIFIER_CMD_MAX)) {
-        return (this->*HANDLES[code])(data, reply);
-    }
-
-    return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+int32_t RdbNotifierStub::OnComplete(uint32_t seqNum, Details &&result) {
+  if (completeNotifier_) {
+    completeNotifier_(seqNum, std::move(result));
+  }
+  return RDB_OK;
 }
 
-int32_t RdbNotifierStub::OnCompleteInner(MessageParcel &data, MessageParcel &reply)
-{
-    uint32_t seqNum = 0;
-    Details result;
-    if (!ITypesUtil::Unmarshal(data, seqNum, result)) {
-        LOG_ERROR("read sync result failed.");
-        return RDB_ERROR;
-    }
-    return OnComplete(seqNum, std::move(result));
+int32_t RdbNotifierStub::OnComplete(const std::string &storeName,
+                                    Details &&result) {
+  if (autoSyncCompleteHandler_) {
+    autoSyncCompleteHandler_(storeName, std::move(result));
+  }
+  return RDB_OK;
 }
 
-int32_t RdbNotifierStub::OnComplete(uint32_t seqNum, Details &&result)
-{
-    if (completeNotifier_) {
-        completeNotifier_(seqNum, std::move(result));
-    }
-    return RDB_OK;
+int32_t RdbNotifierStub::OnChange(const Origin &origin,
+                                  const PrimaryFields &primaries,
+                                  ChangeInfo &&changeInfo) {
+  if (changeNotifier_ != nullptr) {
+    changeNotifier_(origin, primaries, std::move(changeInfo));
+  }
+  return RDB_OK;
 }
 
-int32_t RdbNotifierStub::OnComplete(const std::string &storeName, Details &&result)
-{
-    if (autoSyncCompleteHandler_) {
-        autoSyncCompleteHandler_(storeName, std::move(result));
-    }
-    return RDB_OK;
+int32_t RdbNotifierStub::OnChangeInner(MessageParcel &data,
+                                       MessageParcel &reply) {
+  Origin origin;
+  PrimaryFields primaries;
+  ChangeInfo changeInfo;
+  if (!ITypesUtil::Unmarshal(data, origin, primaries, changeInfo)) {
+    LOG_ERROR("read sync result failed.");
+    return RDB_ERROR;
+  }
+  return OnChange(origin, primaries, std::move(changeInfo));
 }
 
-int32_t RdbNotifierStub::OnChange(const Origin &origin, const PrimaryFields &primaries, ChangeInfo &&changeInfo)
-{
-    if (changeNotifier_ != nullptr) {
-        changeNotifier_(origin, primaries, std::move(changeInfo));
-    }
-    return RDB_OK;
-}
-
-int32_t RdbNotifierStub::OnChangeInner(MessageParcel &data, MessageParcel &reply)
-{
-    Origin origin;
-    PrimaryFields primaries;
-    ChangeInfo changeInfo;
-    if (!ITypesUtil::Unmarshal(data, origin, primaries, changeInfo)) {
-        LOG_ERROR("read sync result failed.");
-        return RDB_ERROR;
-    }
-    return OnChange(origin, primaries, std::move(changeInfo));
-}
-
-int32_t RdbNotifierStub::OnAutoSyncCompleteInner(MessageParcel &data, MessageParcel &reply)
-{
-    std::string storeName;
-    Details result;
-    if (!ITypesUtil::Unmarshal(data, storeName, result)) {
-        LOG_ERROR("read sync result failed.");
-        return RDB_ERROR;
-    }
-    return OnComplete(storeName, std::move(result));
+int32_t RdbNotifierStub::OnAutoSyncCompleteInner(MessageParcel &data,
+                                                 MessageParcel &reply) {
+  std::string storeName;
+  Details result;
+  if (!ITypesUtil::Unmarshal(data, storeName, result)) {
+    LOG_ERROR("read sync result failed.");
+    return RDB_ERROR;
+  }
+  return OnComplete(storeName, std::move(result));
 }
 } // namespace OHOS::DistributedRdb

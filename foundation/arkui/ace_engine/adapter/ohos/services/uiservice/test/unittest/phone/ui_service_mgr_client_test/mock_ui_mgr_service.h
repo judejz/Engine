@@ -20,10 +20,10 @@
 #include <gmock/gmock.h>
 #define protected public
 #define private public
-#include "ui_mgr_service.h"
-#include "ui_service_mgr_stub.h"
 #include "event_handler.h"
 #include "event_runner.h"
+#include "ui_mgr_service.h"
+#include "ui_service_mgr_stub.h"
 
 namespace OHOS {
 namespace Ace {
@@ -34,14 +34,13 @@ public:
 
     MOCK_METHOD2(RegisterCallBackCall, int(const AAFwk::Want& want, const sptr<IUIService>& uiService));
     MOCK_METHOD1(UnregisterCallBackCall, int(const AAFwk::Want& want));
-    MOCK_METHOD5(PushCall, int(const AAFwk::Want& want, const std::string& name,
-        const std::string& jsonPath, const std::string& data, const std::string& extraData));
-    MOCK_METHOD3(RequestCall, int(const AAFwk::Want& want, const std::string& name,
-        const std::string& data));
-    MOCK_METHOD4(ReturnRequestCall, void(const AAFwk::Want& want, const std::string& source,
-        const std::string& data,  const std::string& extraData));
+    MOCK_METHOD5(PushCall, int(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath,
+                               const std::string& data, const std::string& extraData));
+    MOCK_METHOD3(RequestCall, int(const AAFwk::Want& want, const std::string& name, const std::string& data));
+    MOCK_METHOD4(ReturnRequestCall, void(const AAFwk::Want& want, const std::string& source, const std::string& data,
+                                        const std::string& extraData));
 
-    int RegisterCallBack(const AAFwk::Want& want,  const sptr<IUIService>& uiService)
+    int RegisterCallBack(const AAFwk::Want& want, const sptr<IUIService>& uiService)
     {
         RegisterCallBackCall(want, uiService);
         return 1;
@@ -52,7 +51,7 @@ public:
         return 1;
     }
     int Push(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath, const std::string& data,
-            const std::string& extraData)
+        const std::string& extraData)
     {
         PushCall(want, name, jsonPath, data, extraData);
         return 1;
@@ -62,8 +61,8 @@ public:
         RequestCall(want, name, data);
         return 1;
     }
-    int ReturnRequest(const AAFwk::Want& want, const std::string& source,  const std::string& data,
-                    const std::string& extraData)
+    int ReturnRequest(
+        const AAFwk::Want& want, const std::string& source, const std::string& data, const std::string& extraData)
     {
         ReturnRequestCall(want, source, data, extraData);
         return 1;
@@ -115,6 +114,6 @@ private:
     std::shared_ptr<AppExecFwk::EventHandler> handler_;
     UIServiceRunningState state_;
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // MOCK_FOUNDATION_AAFWK_MOCK_UI_MGR_SERVICE_H
+} // namespace Ace
+} // namespace OHOS
+#endif // MOCK_FOUNDATION_AAFWK_MOCK_UI_MGR_SERVICE_H

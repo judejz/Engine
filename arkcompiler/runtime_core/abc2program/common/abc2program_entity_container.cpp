@@ -119,7 +119,6 @@ void Abc2ProgramEntityContainer::AddModuleLiteralArrayId(uint32_t module_literal
     module_literal_array_id_set_.insert(module_literal_array_id);
 }
 
-
 void Abc2ProgramEntityContainer::AddModuleRequestPhaseId(uint32_t module_request_phase_id)
 {
     module_request_phase_id_set_.insert(module_request_phase_id);

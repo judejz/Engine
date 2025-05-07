@@ -222,12 +222,10 @@ static void SetCompilerOptions()
 
 static bool StringStartsWith(const std::string &str, const std::string &prefix)
 {
-    return (str.size() >= prefix.size()) &&
-        std::equal(prefix.begin(), prefix.end(), str.begin());
+    return (str.size() >= prefix.size()) && std::equal(prefix.begin(), prefix.end(), str.begin());
 }
 
-static std::string ModuleRequestOffsetToRecordName(const panda_file::File &pfile,
-                                                   uint32_t module_request_offset)
+static std::string ModuleRequestOffsetToRecordName(const panda_file::File &pfile, uint32_t module_request_offset)
 {
     constexpr char AND_TOKEN = '&';
     const std::string BUNDLE_PREFIX = "@bundle:";
@@ -261,9 +259,8 @@ static void AnalysisModuleRecordInfoOfModuleDataAccessor(const panda_file::File 
     const auto &request_modules_offsets = mda.getRequestModules();
     int regular_import_idx = 0;
     std::unordered_set<std::string> local_export_local_names;
-    mda.EnumerateModuleRecord([&](panda_file::ModuleTag tag, uint32_t export_name_offset,
-                                  uint32_t request_module_idx, uint32_t import_name_offset,
-                                  uint32_t local_name_offset) {
+    mda.EnumerateModuleRecord([&](panda_file::ModuleTag tag, uint32_t export_name_offset, uint32_t request_module_idx,
+                                  uint32_t import_name_offset, uint32_t local_name_offset) {
         switch (tag) {
             case panda_file::ModuleTag::LOCAL_EXPORT: {
                 std::string export_name = GetStringFromPandaFile(pfile, export_name_offset);
@@ -302,8 +299,7 @@ static void AnalysisModuleRecordInfoOfModuleDataAccessor(const panda_file::File 
     });
 }
 
-static void AnalysisModuleRecordInfo(const panda_file::File &pfile,
-                                     panda_file::ClassDataAccessor &cda,
+static void AnalysisModuleRecordInfo(const panda_file::File &pfile, panda_file::ClassDataAccessor &cda,
                                      BytecodeAnalysisResult &result)
 {
     const std::string MODULE_RECORD_IDX_FIELD_NAME = "moduleRecordIdx";
@@ -327,51 +323,51 @@ static void AnalysisModuleConstantValue(panda_file::ClassDataAccessor &cda, cons
                                         BytecodeAnalysisResult &result)
 {
     const std::string MAIN_METHOD_NAME = ".func_main_0";
-    cda.EnumerateMethods([MAIN_METHOD_NAME, record_name, is_dynamic, ir_interface, &result](
-            panda_file::MethodDataAccessor &mda) {
-        if (mda.IsExternal()) {
-            return false;
-        }
+    cda.EnumerateMethods(
+        [MAIN_METHOD_NAME, record_name, is_dynamic, ir_interface, &result](panda_file::MethodDataAccessor &mda) {
+            if (mda.IsExternal()) {
+                return false;
+            }
 
-        // Only analysis func_main_0 for now, since the assignment instruction of all exported constants
-        // are in func_main_0, and the bytecode analysis phase only contains analysing initial value of
-        // module constants for branch-elimination for now
-        auto func_name = ir_interface.GetMethodIdByOffset(mda.GetMethodId().GetOffset());
-        if (func_name != record_name + MAIN_METHOD_NAME) {
+            // Only analysis func_main_0 for now, since the assignment instruction of all exported constants
+            // are in func_main_0, and the bytecode analysis phase only contains analysing initial value of
+            // module constants for branch-elimination for now
+            auto func_name = ir_interface.GetMethodIdByOffset(mda.GetMethodId().GetOffset());
+            if (func_name != record_name + MAIN_METHOD_NAME) {
+                return true;
+            }
+
+            ArenaAllocator allocator {SpaceType::SPACE_TYPE_COMPILER};
+            ArenaAllocator local_allocator {SpaceType::SPACE_TYPE_COMPILER, nullptr, true};
+
+            auto *prog = ir_interface.GetProgram();
+            auto it = prog->function_table.find(func_name);
+            if (it == prog->function_table.end()) {
+                LOG(ERROR, BYTECODE_OPTIMIZER) << "Cannot find function: " << func_name;
+                return false;
+            }
+
+            panda::pandasm::Function &function = it->second;
+            if (SkipFunction(function, func_name)) {
+                return false;
+            }
+
+            auto method_ptr = reinterpret_cast<compiler::RuntimeInterface::MethodPtr>(mda.GetMethodId().GetOffset());
+            panda::BytecodeOptimizerRuntimeAdapter adapter(mda.GetPandaFile());
+            auto graph = allocator.New<compiler::Graph>(&allocator, &local_allocator, Arch::NONE, method_ptr, &adapter,
+                                                        false, nullptr, is_dynamic, true);
+            if ((graph == nullptr) || !graph->RunPass<panda::compiler::IrBuilder>()) {
+                LOG(ERROR, BYTECODE_OPTIMIZER) << "Analysis " << func_name << ": IR builder failed!";
+                return false;
+            }
+
+            ModuleConstantAnalysisResult module_constant_results;
+            ModuleConstantAnalyzer analyzer(graph, result.GetConstantLocalExportSlots(), module_constant_results,
+                                            &ir_interface);
+            graph->RunPass<ModuleConstantAnalyzer>(&analyzer);
+            result.SetModuleConstantAnalysisResult(module_constant_results);
             return true;
-        }
-
-        ArenaAllocator allocator {SpaceType::SPACE_TYPE_COMPILER};
-        ArenaAllocator local_allocator {SpaceType::SPACE_TYPE_COMPILER, nullptr, true};
-
-        auto *prog = ir_interface.GetProgram();
-        auto it = prog->function_table.find(func_name);
-        if (it == prog->function_table.end()) {
-            LOG(ERROR, BYTECODE_OPTIMIZER) << "Cannot find function: " << func_name;
-            return false;
-        }
-
-        panda::pandasm::Function &function = it->second;
-        if (SkipFunction(function, func_name)) {
-            return false;
-        }
-
-        auto method_ptr = reinterpret_cast<compiler::RuntimeInterface::MethodPtr>(mda.GetMethodId().GetOffset());
-        panda::BytecodeOptimizerRuntimeAdapter adapter(mda.GetPandaFile());
-        auto graph = allocator.New<compiler::Graph>(&allocator, &local_allocator, Arch::NONE, method_ptr, &adapter,
-                                                    false, nullptr, is_dynamic, true);
-        if ((graph == nullptr) || !graph->RunPass<panda::compiler::IrBuilder>()) {
-            LOG(ERROR, BYTECODE_OPTIMIZER) << "Analysis " << func_name << ": IR builder failed!";
-            return false;
-        }
-
-        ModuleConstantAnalysisResult module_constant_results;
-        ModuleConstantAnalyzer analyzer(graph, result.GetConstantLocalExportSlots(),
-                                        module_constant_results, &ir_interface);
-        graph->RunPass<ModuleConstantAnalyzer>(&analyzer);
-        result.SetModuleConstantAnalysisResult(module_constant_results);
-        return true;
-    });
+        });
 }
 
 bool AnalysisBytecode(pandasm::Program *prog, const pandasm::AsmEmitter::PandaFileToPandaAsmMaps *maps,

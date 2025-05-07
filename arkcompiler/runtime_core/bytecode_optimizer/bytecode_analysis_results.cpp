@@ -52,8 +52,7 @@ void BytecodeAnalysisResult::SetLocalExportInfo(uint32_t slot, const std::string
     }
 }
 
-void BytecodeAnalysisResult::SetRegularImportInfo(uint32_t slot,
-                                                  const std::string &import_name,
+void BytecodeAnalysisResult::SetRegularImportInfo(uint32_t slot, const std::string &import_name,
                                                   const std::string &source_record)
 {
     [[maybe_unused]] auto iter = regular_import_slot_infos_.find(slot);
@@ -80,8 +79,7 @@ bool BytecodeAnalysisResult::GetLocalExportInfo(uint32_t slot, uint32_t name_idx
     return true;
 }
 
-bool BytecodeAnalysisResult::GetRegularImportInfo(uint32_t slot,
-                                                  std::string &import_name,
+bool BytecodeAnalysisResult::GetRegularImportInfo(uint32_t slot, std::string &import_name,
                                                   std::string &source_record) const
 {
     auto iter = regular_import_slot_infos_.find(slot);
@@ -163,8 +161,7 @@ BytecodeAnalysisResult &BytecodeAnalysisResults::GetOrCreateBytecodeAnalysisResu
     return GetOrCreateElementInMap<BytecodeAnalysisResult>(analysis_results_, recordname, exists);
 }
 
-bool BytecodeAnalysisResults::GetLocalExportConstForRecord(const std::string &recordname,
-                                                           uint32_t local_export_slot,
+bool BytecodeAnalysisResults::GetLocalExportConstForRecord(const std::string &recordname, uint32_t local_export_slot,
                                                            ConstantValue &value)
 {
     constexpr uint32_t DEFAULT_EXTERNAL_NAME_IDX = 0;
@@ -181,8 +178,7 @@ bool BytecodeAnalysisResults::GetLocalExportConstForRecord(const std::string &re
 }
 
 bool BytecodeAnalysisResults::GetRegularImportConstForRecord(const std::string &recordname,
-                                                             uint32_t regular_import_slot,
-                                                             ConstantValue &value)
+                                                             uint32_t regular_import_slot, ConstantValue &value)
 {
     auto iter = analysis_results_.find(recordname);
     if (iter == analysis_results_.end()) {
@@ -203,8 +199,7 @@ bool BytecodeAnalysisResults::GetRegularImportConstForRecord(const std::string &
 
 bool BytecodeAnalysisResults::GetModuleNamespaceConstForRecord(const std::string &recordname,
                                                                uint32_t module_namespace_slot,
-                                                               const std::string &property_name,
-                                                               ConstantValue &value)
+                                                               const std::string &property_name, ConstantValue &value)
 {
     auto iter = analysis_results_.find(recordname);
     if (iter == analysis_results_.end()) {

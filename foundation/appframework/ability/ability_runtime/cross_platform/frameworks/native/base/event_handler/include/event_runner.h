@@ -26,8 +26,8 @@ namespace OHOS {
 namespace AppExecFwk {
 class EventInnerRunner;
 
-enum class ThreadMode: uint32_t {
-    NEW_THREAD = 0,    // for new thread mode, event handler create thread
+enum class ThreadMode : uint32_t {
+    NEW_THREAD = 0, // for new thread mode, event handler create thread
     FFRT,           // for new thread mode, use ffrt
 };
 
@@ -53,7 +53,7 @@ public:
      */
     static std::shared_ptr<EventRunner> Create(bool inNewThread, ThreadMode threadMode)
     {
-        (void) threadMode;
+        (void)threadMode;
         return Create(inNewThread);
     }
 
@@ -72,9 +72,9 @@ public:
      * @param threadMode thread mode, use ffrt or new thread.
      * @return Returns shared pointer of the new 'EventRunner'.
      */
-    static std::shared_ptr<EventRunner> Create(const std::string &threadName, ThreadMode threadMode)
+    static std::shared_ptr<EventRunner> Create(const std::string& threadName, ThreadMode threadMode)
     {
-        (void) threadMode;
+        (void)threadMode;
         return Create(threadName);
     }
 
@@ -98,9 +98,9 @@ public:
      * @param threadMode thread mode, use ffrt or new thread.
      * @return Returns shared pointer of the new 'EventRunner'.
      */
-    static inline std::shared_ptr<EventRunner> Create(const char *threadName, ThreadMode threadMode)
+    static inline std::shared_ptr<EventRunner> Create(const char* threadName, ThreadMode threadMode)
     {
-        (void) threadMode;
+        (void)threadMode;
         return Create((threadName != nullptr) ? std::string(threadName) : std::string());
     }
 

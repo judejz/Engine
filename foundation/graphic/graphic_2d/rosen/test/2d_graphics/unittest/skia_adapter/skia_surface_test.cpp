@@ -14,12 +14,14 @@
  */
 
 #include <memory>
+
 #include "gtest/gtest.h"
-#include "effect/color_space.h"
-#include "image/gpu_context.h"
 #include "skia_adapter/skia_canvas.h"
 #include "skia_adapter/skia_gpu_context.h"
 #include "skia_adapter/skia_surface.h"
+
+#include "effect/color_space.h"
+#include "image/gpu_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -87,10 +89,10 @@ HWTEST_F(SkiaSurfaceTest, MakeFromBackendRenderTarget001, TestSize.Level1)
     TextureInfo info;
     info.SetWidth(10);
     auto colorSpace = std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::NO_TYPE);
-    auto surface1 = SkiaSurface::MakeFromBackendRenderTarget(gpuContext.get(), info, TextureOrigin::TOP_LEFT,
-        ColorType::COLORTYPE_RGBA_8888, colorSpace, nullptr, nullptr);
-    auto surface2 = SkiaSurface::MakeFromBackendRenderTarget(gpuContext.get(), info, TextureOrigin::TOP_LEFT,
-        ColorType::COLORTYPE_RGBA_8888, nullptr, nullptr, nullptr);
+    auto surface1 = SkiaSurface::MakeFromBackendRenderTarget(
+        gpuContext.get(), info, TextureOrigin::TOP_LEFT, ColorType::COLORTYPE_RGBA_8888, colorSpace, nullptr, nullptr);
+    auto surface2 = SkiaSurface::MakeFromBackendRenderTarget(
+        gpuContext.get(), info, TextureOrigin::TOP_LEFT, ColorType::COLORTYPE_RGBA_8888, nullptr, nullptr, nullptr);
     ASSERT_TRUE(surface1 == nullptr);
     ASSERT_TRUE(surface2 == nullptr);
 }
@@ -109,11 +111,11 @@ HWTEST_F(SkiaSurfaceTest, MakeFromBackendTexture001, TestSize.Level1)
     auto gpuContext = skiaCanvas->GetGPUContext();
     TextureInfo info;
     info.SetWidth(10);
-    auto surface = SkiaSurface::MakeFromBackendTexture(nullptr, info, TextureOrigin::TOP_LEFT, 1,
-        ColorType::COLORTYPE_RGBA_8888, nullptr, nullptr, nullptr);
+    auto surface = SkiaSurface::MakeFromBackendTexture(
+        nullptr, info, TextureOrigin::TOP_LEFT, 1, ColorType::COLORTYPE_RGBA_8888, nullptr, nullptr, nullptr);
     ASSERT_TRUE(surface == nullptr);
-    auto surface = SkiaSurface::MakeFromBackendTexture(gpuContext.get(), info, TextureOrigin::TOP_LEFT, 1,
-        ColorType::COLORTYPE_RGBA_8888, nullptr, nullptr, nullptr);
+    auto surface = SkiaSurface::MakeFromBackendTexture(
+        gpuContext.get(), info, TextureOrigin::TOP_LEFT, 1, ColorType::COLORTYPE_RGBA_8888, nullptr, nullptr, nullptr);
     ASSERT_TRUE(surface == nullptr);
 }
 
@@ -192,7 +194,7 @@ HWTEST_F(SkiaSurfaceTest, MakeRenderTarget001, TestSize.Level1)
  */
 HWTEST_F(SkiaSurfaceTest, MakeRaster001, TestSize.Level1)
 {
-    ImageInfo info{-1, -1, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_OPAQUE};
+    ImageInfo info { -1, -1, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_OPAQUE };
     auto surface = SkiaSurface::MakeRaster(info);
     ASSERT_TRUE(surface == nullptr);
 }

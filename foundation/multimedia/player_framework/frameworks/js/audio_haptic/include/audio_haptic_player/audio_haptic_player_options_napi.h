@@ -21,32 +21,35 @@
 
 namespace OHOS {
 namespace Media {
-static const std::string AUDIO_HAPTIC_PLAYER_OPTIONS_NAPI_CLASS_NAME = "AudioHapticPlayerOptions";
+static const std::string AUDIO_HAPTIC_PLAYER_OPTIONS_NAPI_CLASS_NAME =
+    "AudioHapticPlayerOptions";
 
 class AudioHapticPlayerOptionsNapi {
 public:
-    AudioHapticPlayerOptionsNapi();
-    ~AudioHapticPlayerOptionsNapi();
+  AudioHapticPlayerOptionsNapi();
+  ~AudioHapticPlayerOptionsNapi();
 
-    static napi_value Init(napi_env env, napi_value exports);
-    static napi_value CreateAudioHapticPlayerOptionsWrapper(napi_env env, bool muteAudio, bool muteHaptics);
+  static napi_value Init(napi_env env, napi_value exports);
+  static napi_value CreateAudioHapticPlayerOptionsWrapper(napi_env env,
+                                                          bool muteAudio,
+                                                          bool muteHaptics);
 
 private:
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
-    static napi_value Construct(napi_env env, napi_callback_info info);
-    static napi_value IsAudioMute(napi_env env, napi_callback_info info);
-    static napi_value SetAudioMute(napi_env env, napi_callback_info info);
-    static napi_value IsHapticsMute(napi_env env, napi_callback_info info);
-    static napi_value SetHapticsMute(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+  static napi_value Construct(napi_env env, napi_callback_info info);
+  static napi_value IsAudioMute(napi_env env, napi_callback_info info);
+  static napi_value SetAudioMute(napi_env env, napi_callback_info info);
+  static napi_value IsHapticsMute(napi_env env, napi_callback_info info);
+  static napi_value SetHapticsMute(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref sConstructor_;
+  static thread_local napi_ref sConstructor_;
 
-    static bool sMuteAudio_;
-    static bool sMuteHaptics_;
+  static bool sMuteAudio_;
+  static bool sMuteHaptics_;
 
-    bool muteAudio_ = false;
-    bool muteHaptics_ = false;
-    napi_env env_;
+  bool muteAudio_ = false;
+  bool muteHaptics_ = false;
+  napi_env env_;
 };
 } // namespace Media
 } // namespace OHOS

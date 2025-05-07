@@ -20,6 +20,7 @@
 #include <iostream>
 
 #include "drawing/engine_adapter/impl_interface/matrix_impl.h"
+
 #include "utils/drawing_macros.h"
 #include "utils/matrix44.h"
 #include "utils/scalar.h"
@@ -150,7 +151,7 @@ public:
      * @param ky      pivot on y-axis
      */
     void PostSkew(scalar kx, scalar ky, scalar px, scalar py);
-    
+
     /**
      * @brief         Sets Matrix to Matrix constructed from scaling by (sx, sy)
      *                about pivot point(px,py), multiplied by Matrix.
@@ -214,7 +215,7 @@ public:
                | 0 0 1 |.
      */
     bool SetRectToRect(const Rect& src, const Rect& dst, ScaleToFit stf);
-    
+
     void MapPoints(std::vector<Point>& dst, const std::vector<Point>& src, uint32_t count) const;
 
     /**

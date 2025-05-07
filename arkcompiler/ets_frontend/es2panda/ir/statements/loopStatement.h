@@ -20,53 +20,50 @@
 
 namespace panda::es2panda::binder {
 class LoopScope;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 class LoopStatement : public Statement {
 public:
-    binder::LoopScope *Scope() const
-    {
-        return scope_;
-    }
+  binder::LoopScope *Scope() const { return scope_; }
 
-    void Iterate([[maybe_unused]] const NodeTraverser &cb) const override
-    {
-        UNREACHABLE();
-    }
+  void Iterate([[maybe_unused]] const NodeTraverser &cb) const override {
+    UNREACHABLE();
+  }
 
-    void Dump([[maybe_unused]] AstDumper *dumper) const override
-    {
-        UNREACHABLE();
-    }
+  void Dump([[maybe_unused]] AstDumper *dumper) const override {
+    UNREACHABLE();
+  }
 
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override
-    {
-        UNREACHABLE();
-    }
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override {
+    UNREACHABLE();
+  }
 
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override
-    {
-        UNREACHABLE();
-        return nullptr;
-    }
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override {
+    UNREACHABLE();
+    return nullptr;
+  }
 
 protected:
-    explicit LoopStatement(AstNodeType type, binder::LoopScope *scope) : Statement(type), scope_(scope) {}
+  explicit LoopStatement(AstNodeType type, binder::LoopScope *scope)
+      : Statement(type), scope_(scope) {}
 
-    Statement *UpdateChildStatement(const NodeUpdater &cb, const binder::Binder *binder, Statement *statement) const;
+  Statement *UpdateChildStatement(const NodeUpdater &cb,
+                                  const binder::Binder *binder,
+                                  Statement *statement) const;
 
-    binder::LoopScope *scope_;
+  binder::LoopScope *scope_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

@@ -239,13 +239,13 @@ private:
 
 // Deduction guides
 template <class U, size_t N>
-Span(U (&)[N])->Span<U>;  // NOLINT(modernize-avoid-c-arrays)
+Span(U (&)[N]) -> Span<U>;  // NOLINT(modernize-avoid-c-arrays)
 
 template <class Vector>
-Span(Vector &)->Span<typename Vector::value_type>;
+Span(Vector &) -> Span<typename Vector::value_type>;
 
 template <class Vector>
-Span(const Vector &)->Span<const typename Vector::value_type>;
+Span(const Vector &) -> Span<const typename Vector::value_type>;
 
 // Non-member functions
 template <class T>

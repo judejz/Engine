@@ -26,28 +26,30 @@ namespace Media {
 namespace Plugin {
 class ShareMemory : public Memory {
 public:
-    ~ShareMemory() override;
+  ~ShareMemory() override;
 
-    explicit ShareMemory(size_t capacity, std::shared_ptr<Allocator> allocator = nullptr, size_t align = 1);
+  explicit ShareMemory(size_t capacity,
+                       std::shared_ptr<Allocator> allocator = nullptr,
+                       size_t align = 1);
 
-    size_t Write(const uint8_t* in, size_t writeSize, size_t position) override;
+  size_t Write(const uint8_t *in, size_t writeSize, size_t position) override;
 
-    size_t Read(uint8_t* out, size_t readSize, size_t position) override;
+  size_t Read(uint8_t *out, size_t readSize, size_t position) override;
 
-    int GetShareMemoryFd();
+  int GetShareMemoryFd();
 
 protected:
-    uint8_t* GetRealAddr() const override;
+  uint8_t *GetRealAddr() const override;
 
 private:
-    void InitShareMemory(ShareMemType type);
+  void InitShareMemory(ShareMemType type);
 
-    /// share buffer
-    std::shared_ptr<Ashmem> sharedMem_ {nullptr};
+  /// share buffer
+  std::shared_ptr<Ashmem> sharedMem_{nullptr};
 
-    std::shared_ptr<ShareAllocator> shareAllocator_ {nullptr};
+  std::shared_ptr<ShareAllocator> shareAllocator_{nullptr};
 
-    int fd_ = -1;
+  int fd_ = -1;
 };
 } // namespace Plugin
 } // namespace Media

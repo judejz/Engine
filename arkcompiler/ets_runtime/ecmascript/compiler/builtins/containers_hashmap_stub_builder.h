@@ -21,26 +21,24 @@
 namespace panda::ecmascript::kungfu {
 class ContainersHashMapStubBuilder : public StubBuilder {
 public:
-    explicit ContainersHashMapStubBuilder(StubBuilder *parent)
-        : StubBuilder(parent) {}
-    ~ContainersHashMapStubBuilder() override = default;
-    NO_MOVE_SEMANTIC(ContainersHashMapStubBuilder);
-    NO_COPY_SEMANTIC(ContainersHashMapStubBuilder);
-    void GenerateCircuit() override {}
+  explicit ContainersHashMapStubBuilder(StubBuilder *parent)
+      : StubBuilder(parent) {}
+  ~ContainersHashMapStubBuilder() override = default;
+  NO_MOVE_SEMANTIC(ContainersHashMapStubBuilder);
+  NO_COPY_SEMANTIC(ContainersHashMapStubBuilder);
+  void GenerateCircuit() override {}
 
-    GateRef GetTableLength(GateRef obj)
-    {
-        GateRef tableOffset = IntPtr(JSAPIHashMap::HASHMAP_TABLE_INDEX);
-        GateRef table = Load(VariableType::JS_POINTER(), obj, tableOffset);
-        return GetLengthOfTaggedArray(table);
-    }
+  GateRef GetTableLength(GateRef obj) {
+    GateRef tableOffset = IntPtr(JSAPIHashMap::HASHMAP_TABLE_INDEX);
+    GateRef table = Load(VariableType::JS_POINTER(), obj, tableOffset);
+    return GetLengthOfTaggedArray(table);
+  }
 
-    GateRef GetNode(GateRef obj, GateRef index)
-    {
-        GateRef tableOffset = IntPtr(JSAPIHashMap::HASHMAP_TABLE_INDEX);
-        GateRef table = Load(VariableType::JS_POINTER(), obj, tableOffset);
-        return GetValueFromTaggedArray(table, index);
-    }
+  GateRef GetNode(GateRef obj, GateRef index) {
+    GateRef tableOffset = IntPtr(JSAPIHashMap::HASHMAP_TABLE_INDEX);
+    GateRef table = Load(VariableType::JS_POINTER(), obj, tableOffset);
+    return GetValueFromTaggedArray(table, index);
+  }
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_HASHMAP_STUB_BUILDER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_HASHMAP_STUB_BUILDER_H

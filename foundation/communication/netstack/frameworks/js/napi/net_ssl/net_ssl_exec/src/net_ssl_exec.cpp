@@ -21,75 +21,80 @@
 #include "netstack_log.h"
 
 namespace OHOS::NetStack::Ssl {
-template <napi_value (*MakeJsValue)(napi_env, void *)> static void CallbackTemplate(uv_work_t *work, int status)
-{
-    (void)status;
+template <napi_value (*MakeJsValue)(napi_env, void *)>
+static void CallbackTemplate(uv_work_t *work, int status) {
+  (void)status;
 
-    auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
-    napi_env env = workWrapper->env;
-    auto closeScope = [env](napi_handle_scope scope) { NapiUtils::CloseScope(env, scope); };
-    std::unique_ptr<napi_handle_scope__, decltype(closeScope)> scope(NapiUtils::OpenScope(env), closeScope);
+  auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
+  napi_env env = workWrapper->env;
+  auto closeScope = [env](napi_handle_scope scope) {
+    NapiUtils::CloseScope(env, scope);
+  };
+  std::unique_ptr<napi_handle_scope__, decltype(closeScope)> scope(
+      NapiUtils::OpenScope(env), closeScope);
 
-    napi_value obj = MakeJsValue(env, workWrapper->data);
+  napi_value obj = MakeJsValue(env, workWrapper->data);
 
-    std::pair<napi_value, napi_value> arg = {NapiUtils::GetUndefined(workWrapper->env), obj};
-    workWrapper->manager->Emit(workWrapper->type, arg);
+  std::pair<napi_value, napi_value> arg = {
+      NapiUtils::GetUndefined(workWrapper->env), obj};
+  workWrapper->manager->Emit(workWrapper->type, arg);
 
-    delete workWrapper;
-    delete work;
+  delete workWrapper;
+  delete work;
 }
 
-bool SslExec::ExecVerify(CertContext *context)
-{
-    context->SetPermissionDenied(true);
+bool SslExec::ExecVerify(CertContext *context) {
+  context->SetPermissionDenied(true);
 
-    if (context->GetManager()->IsEventDestroy()) {
-        return false;
+  if (context->GetManager()->IsEventDestroy()) {
+    return false;
+  }
+
+  if (context->GetErrorCode() == PARSE_ERROR_CODE) {
+    return false;
+  }
+
+  if (context->GetCertBlob() == nullptr) {
+    return false;
+  }
+
+  if (context->GetCertBlobClient() == nullptr) {
+    context->SetErrorCode(NetStackVerifyCertification(context->GetCertBlob()));
+    NETSTACK_LOGD("verifyResult is %{public}d\n", context->GetErrorCode());
+
+    if (context->GetErrorCode() != 0) {
+      if (EventManager::IsManagerValid(context->GetManager())) {
+        NapiUtils::CreateUvQueueWorkEnhanced(context->GetEnv(), context,
+                                             NetSslAsyncWork::VerifyCallback);
+      }
+      return false;
     }
-
-    if (context->GetErrorCode() == PARSE_ERROR_CODE) {
-        return false;
+  } else {
+    context->SetErrorCode(NetStackVerifyCertification(
+        context->GetCertBlob(), context->GetCertBlobClient()));
+    NETSTACK_LOGD("verifyResult is %{public}d\n", context->GetErrorCode());
+    if (context->GetErrorCode() != 0) {
+      if (EventManager::IsManagerValid(context->GetManager())) {
+        NapiUtils::CreateUvQueueWorkEnhanced(context->GetEnv(), context,
+                                             NetSslAsyncWork::VerifyCallback);
+      }
+      return false;
     }
+  }
 
-    if (context->GetCertBlob() == nullptr) {
-        return false;
-    }
-
-    if (context->GetCertBlobClient() == nullptr) {
-        context->SetErrorCode(NetStackVerifyCertification(context->GetCertBlob()));
-        NETSTACK_LOGD("verifyResult is %{public}d\n", context->GetErrorCode());
-
-        if (context->GetErrorCode() != 0) {
-            if (EventManager::IsManagerValid(context->GetManager())) {
-                NapiUtils::CreateUvQueueWorkEnhanced(context->GetEnv(), context, NetSslAsyncWork::VerifyCallback);
-            }
-            return false;
-        }
-    } else {
-        context->SetErrorCode(NetStackVerifyCertification(context->GetCertBlob(), context->GetCertBlobClient()));
-        NETSTACK_LOGD("verifyResult is %{public}d\n", context->GetErrorCode());
-        if (context->GetErrorCode() != 0) {
-            if (EventManager::IsManagerValid(context->GetManager())) {
-                NapiUtils::CreateUvQueueWorkEnhanced(context->GetEnv(), context, NetSslAsyncWork::VerifyCallback);
-            }
-            return false;
-        }
-    }
-
-    return true;
+  return true;
 }
 
-napi_value SslExec::VerifyCallback(CertContext *context)
-{
-    napi_value result;
-    napi_create_int32(context->GetEnv(), static_cast<int32_t>(context->GetErrorCode()), &result);
-    return result;
+napi_value SslExec::VerifyCallback(CertContext *context) {
+  napi_value result;
+  napi_create_int32(context->GetEnv(),
+                    static_cast<int32_t>(context->GetErrorCode()), &result);
+  return result;
 }
 
 #ifndef MAC_PLATFORM
-void SslExec::AsyncRunVerify(CertContext *context)
-{
-    NetSslAsyncWork::ExecVerify(context->GetEnv(), context);
+void SslExec::AsyncRunVerify(CertContext *context) {
+  NetSslAsyncWork::ExecVerify(context->GetEnv(), context);
 }
 #endif
 } // namespace OHOS::NetStack::Ssl

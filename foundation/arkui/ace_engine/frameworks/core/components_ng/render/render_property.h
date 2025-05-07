@@ -19,11 +19,11 @@
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/vector.h"
 #include "core/components/common/layout/position_param.h"
+#include "core/components/common/properties/blend_mode.h"
 #include "core/components/common/properties/clip_path.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/decoration.h"
 #include "core/components/common/properties/shadow.h"
-#include "core/components/common/properties/blend_mode.h"
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/property/border_property.h"
 #include "core/components_ng/property/gradient_property.h"
@@ -136,10 +136,11 @@ struct BorderImageProperty {
             "width", propBorderImage.value_or(AceType::MakeRefPtr<BorderImage>())->WidthToString().c_str());
         jsonBorderImage->Put(
             "outset", propBorderImage.value_or(AceType::MakeRefPtr<BorderImage>())->OutsetToString().c_str());
-        jsonBorderImage->Put("repeat", REPEAT_MODE[static_cast<int>(
-            propBorderImage.value_or(AceType::MakeRefPtr<BorderImage>())->GetRepeatMode())]);
-        jsonBorderImage->Put("fill", propBorderImage.value_or(AceType::MakeRefPtr<BorderImage>())
-            ->GetNeedFillCenter() ? "true" : "false");
+        jsonBorderImage->Put(
+            "repeat", REPEAT_MODE[static_cast<int>(
+                          propBorderImage.value_or(AceType::MakeRefPtr<BorderImage>())->GetRepeatMode())]);
+        jsonBorderImage->Put("fill",
+            propBorderImage.value_or(AceType::MakeRefPtr<BorderImage>())->GetNeedFillCenter() ? "true" : "false");
         json->PutExtAttr("borderImage", jsonBorderImage->ToString().c_str(), filter);
     }
 };

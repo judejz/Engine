@@ -12,13 +12,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_PACKAGE_CHANGE_LISTENER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_PACKAGE_CHANGE_LISTENER_H
- 
+
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
- 
+
 namespace OHOS::Ace {
 /**
  * @brief an interface for package change listeners.
@@ -26,19 +26,20 @@ namespace OHOS::Ace {
  */
 class PackageChangeListener : public AceType {
     DECLARE_ACE_TYPE(PackageChangeListener, AceType);
+
 public:
     PackageChangeListener() = default;
     ~PackageChangeListener() override = default;
- 
+
     /**
      * @brief This function is called when the system time changes.
      *
      * Subclasses should override this function to perform specific actions when the time changes.
      */
     virtual void OnPackageChange() = 0;
- 
+
     ACE_DISALLOW_COPY_AND_MOVE(PackageChangeListener);
 };
 } // namespace OHOS::Ace
- 
+
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_PACKAGE_CHANGE_LISTENER_H

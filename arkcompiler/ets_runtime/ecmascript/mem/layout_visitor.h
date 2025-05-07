@@ -22,27 +22,28 @@
 #include "ecmascript/mem/slots.h"
 
 namespace panda::ecmascript {
-template <VisitType visitType, size_t size>
-class JSObjectBodyIterator {
+template <VisitType visitType, size_t size> class JSObjectBodyIterator {
 public:
-    static inline void IterateBody(TaggedObject *root, const EcmaObjectRangeVisitor& visitor)
-    {
-        auto hclass = root->SynchronizedGetClass();
-        auto objSize = hclass->GetObjectSize();
-        if (objSize > size) {
-            if (hclass->IsAllTaggedProp()) {
-                IteratorRange(root, visitor, size, objSize, VisitObjectArea::NORMAL);
-            } else {
-                IteratorRange(root, visitor, size, objSize, VisitObjectArea::IN_OBJECT);
-            }
-        }
+  static inline void IterateBody(TaggedObject *root,
+                                 const EcmaObjectRangeVisitor &visitor) {
+    auto hclass = root->SynchronizedGetClass();
+    auto objSize = hclass->GetObjectSize();
+    if (objSize > size) {
+      if (hclass->IsAllTaggedProp()) {
+        IteratorRange(root, visitor, size, objSize, VisitObjectArea::NORMAL);
+      } else {
+        IteratorRange(root, visitor, size, objSize, VisitObjectArea::IN_OBJECT);
+      }
     }
+  }
 
-    static inline void IteratorRange(TaggedObject *root, const EcmaObjectRangeVisitor& visitor,
-        size_t start, size_t end, VisitObjectArea area)
-    {
-        visitor(root, ObjectSlot(ToUintPtr(root) + start), ObjectSlot(ToUintPtr(root) + end), area);
-    }
+  static inline void IteratorRange(TaggedObject *root,
+                                   const EcmaObjectRangeVisitor &visitor,
+                                   size_t start, size_t end,
+                                   VisitObjectArea area) {
+    visitor(root, ObjectSlot(ToUintPtr(root) + start),
+            ObjectSlot(ToUintPtr(root) + end), area);
+  }
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_MEM_LAYOUT_VISITOR_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_MEM_LAYOUT_VISITOR_H

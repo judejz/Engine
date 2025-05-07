@@ -38,11 +38,11 @@ public:
     std::string GetFilesDir() override;
     std::string GetDatabaseDir() override;
     std::string GetPreferencesDir() override;
-    int GetSystemDatabaseDir(const std::string &groupId, bool checkExist, std::string &databaseDir) override;
-    int GetSystemPreferencesDir(const std::string &groupId, bool checkExist, std::string &preferencesDir) override;
+    int GetSystemDatabaseDir(const std::string& groupId, bool checkExist, std::string& databaseDir) override;
+    int GetSystemPreferencesDir(const std::string& groupId, bool checkExist, std::string& preferencesDir) override;
     std::shared_ptr<AppExecFwk::HapModuleInfo> GetHapModuleInfo() const override;
     std::shared_ptr<Configuration> GetConfiguration() override;
-    std::shared_ptr<Context> CreateModuleContext(const std::string &moduleName) override;
+    std::shared_ptr<Context> CreateModuleContext(const std::string& moduleName) override;
     void SetHapModuleInfo(const std::shared_ptr<AppExecFwk::HapModuleInfo>& hapModuleInfo);
     void SetApplicationContext(const std::shared_ptr<Context>& applicationContext);
     void SetConfiguration(const std::shared_ptr<Configuration>& configuration);

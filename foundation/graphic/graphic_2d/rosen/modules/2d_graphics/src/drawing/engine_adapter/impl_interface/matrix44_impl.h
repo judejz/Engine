@@ -19,6 +19,7 @@
 #include <array>
 
 #include "base_impl.h"
+
 #include "utils/scalar.h"
 
 namespace OHOS {

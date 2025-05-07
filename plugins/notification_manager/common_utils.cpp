@@ -13,37 +13,38 @@
  * limitations under the License.
  */
 
-#include "common.h"
+#include <string>
+#include <unordered_map>
+
 #include "ans_inner_errors.h"
-#include "log.h"
+#include "common.h"
 #include "js_native_api.h"
 #include "js_native_api_types.h"
+#include "log.h"
 #include "napi_common_util.h"
-#include <unordered_map>
-#include <string>
 
 namespace OHOS {
 namespace NotificationNapi {
 namespace {
 static const std::unordered_map<int32_t, std::string> ERROR_CODE_MESSAGE {
-    {ERROR_PERMISSION_DENIED, "Permission denied"},
-    {ERROR_NOT_SYSTEM_APP, "The application isn't system application"},
-    {ERROR_PARAM_INVALID, "Invalid parameter"},
-    {ERROR_SYSTEM_CAP_ERROR, "SystemCapability not found"},
-    {ERROR_INTERNAL_ERROR, "Internal error"},
-    {ERROR_IPC_ERROR, "Marshalling or unmarshalling error"},
-    {ERROR_SERVICE_CONNECT_ERROR, "Failed to connect to the service"},
-    {ERROR_NOTIFICATION_CLOSED, "Notification disabled"},
-    {ERROR_SLOT_CLOSED, "Notification slot disabled"},
-    {ERROR_NOTIFICATION_UNREMOVABLE, "Notification deletion disabled"},
-    {ERROR_NOTIFICATION_NOT_EXIST, "The notification does not exist"},
-    {ERROR_USER_NOT_EXIST, "The user does not exist"},
-    {ERROR_OVER_MAX_NUM_PER_SECOND, "The notification sending frequency reaches the upper limit"},
-    {ERROR_DISTRIBUTED_OPERATION_FAILED, "Distributed operation failed"},
-    {ERROR_READ_TEMPLATE_CONFIG_FAILED, "Failed to read the template configuration"},
-    {ERROR_NO_MEMORY, "No memory space"},
-    {ERROR_BUNDLE_NOT_FOUND, "The specified bundle name was not found"},
-    {ERROR_NO_AGENT_SETTING, "There is no corresponding agent relationship configuration"},
+    { ERROR_PERMISSION_DENIED, "Permission denied" },
+    { ERROR_NOT_SYSTEM_APP, "The application isn't system application" },
+    { ERROR_PARAM_INVALID, "Invalid parameter" },
+    { ERROR_SYSTEM_CAP_ERROR, "SystemCapability not found" },
+    { ERROR_INTERNAL_ERROR, "Internal error" },
+    { ERROR_IPC_ERROR, "Marshalling or unmarshalling error" },
+    { ERROR_SERVICE_CONNECT_ERROR, "Failed to connect to the service" },
+    { ERROR_NOTIFICATION_CLOSED, "Notification disabled" },
+    { ERROR_SLOT_CLOSED, "Notification slot disabled" },
+    { ERROR_NOTIFICATION_UNREMOVABLE, "Notification deletion disabled" },
+    { ERROR_NOTIFICATION_NOT_EXIST, "The notification does not exist" },
+    { ERROR_USER_NOT_EXIST, "The user does not exist" },
+    { ERROR_OVER_MAX_NUM_PER_SECOND, "The notification sending frequency reaches the upper limit" },
+    { ERROR_DISTRIBUTED_OPERATION_FAILED, "Distributed operation failed" },
+    { ERROR_READ_TEMPLATE_CONFIG_FAILED, "Failed to read the template configuration" },
+    { ERROR_NO_MEMORY, "No memory space" },
+    { ERROR_BUNDLE_NOT_FOUND, "The specified bundle name was not found" },
+    { ERROR_NO_AGENT_SETTING, "There is no corresponding agent relationship configuration" },
 };
 }
 
@@ -82,7 +83,7 @@ napi_value Common::CreateErrorValue(napi_env env, int32_t errCode, bool newType)
     return error;
 }
 
-napi_value Common::CreateErrorValue(napi_env env, int32_t errCode, std::string &msg)
+napi_value Common::CreateErrorValue(napi_env env, int32_t errCode, std::string& msg)
 {
     LOGI("enter, errorCode[%{public}d]", errCode);
     napi_value error = Common::NapiGetNull(env);
@@ -110,7 +111,7 @@ void Common::NapiThrow(napi_env env, int32_t errCode)
     napi_throw(env, CreateErrorValue(env, errCode, true));
 }
 
-void Common::NapiThrow(napi_env env, int32_t errCode, std::string &msg)
+void Common::NapiThrow(napi_env env, int32_t errCode, std::string& msg)
 {
     LOGD("enter");
 
@@ -118,7 +119,7 @@ void Common::NapiThrow(napi_env env, int32_t errCode, std::string &msg)
 }
 
 void Common::PaddingCallbackPromiseInfo(
-    const napi_env &env, const napi_ref &callback, CallbackPromiseInfo &info, napi_value &promise)
+    const napi_env& env, const napi_ref& callback, CallbackPromiseInfo& info, napi_value& promise)
 {
     LOGD("enter");
 
@@ -135,7 +136,7 @@ void Common::PaddingCallbackPromiseInfo(
 }
 
 void Common::SetCallback(
-    const napi_env &env, const napi_ref &callbackIn, const int32_t &errorCode, const napi_value &result, bool newType)
+    const napi_env& env, const napi_ref& callbackIn, const int32_t& errorCode, const napi_value& result, bool newType)
 {
     LOGD("enter");
     napi_value undefined = nullptr;
@@ -144,15 +145,14 @@ void Common::SetCallback(
     napi_value callback = nullptr;
     napi_value resultout = nullptr;
     napi_get_reference_value(env, callbackIn, &callback);
-    napi_value results[ARGS_TWO] = {nullptr};
+    napi_value results[ARGS_TWO] = { nullptr };
     results[PARAM0] = CreateErrorValue(env, errorCode, newType);
     results[PARAM1] = result;
     NAPI_CALL_RETURN_VOID(env, napi_call_function(env, undefined, callback, ARGS_TWO, &results[PARAM0], &resultout));
     LOGD("end");
 }
 
-void Common::SetCallback(
-    const napi_env &env, const napi_ref &callbackIn, const napi_value &result)
+void Common::SetCallback(const napi_env& env, const napi_ref& callbackIn, const napi_value& result)
 {
     LOGD("enter");
     napi_value undefined = nullptr;
@@ -165,8 +165,8 @@ void Common::SetCallback(
     LOGD("end");
 }
 
-void Common::SetPromise(const napi_env &env,
-    const napi_deferred &deferred, const int32_t &errorCode, const napi_value &result, bool newType)
+void Common::SetPromise(const napi_env& env, const napi_deferred& deferred, const int32_t& errorCode,
+    const napi_value& result, bool newType)
 {
     LOGD("enter");
     if (errorCode == ERR_OK) {
@@ -177,7 +177,7 @@ void Common::SetPromise(const napi_env &env,
     LOGD("end");
 }
 
-napi_value Common::JSParaError(const napi_env &env, const napi_ref &callback)
+napi_value Common::JSParaError(const napi_env& env, const napi_ref& callback)
 {
     if (callback) {
         return Common::NapiGetNull(env);
@@ -189,12 +189,12 @@ napi_value Common::JSParaError(const napi_env &env, const napi_ref &callback)
     return promise;
 }
 
-napi_value Common::ParseParaOnlyCallback(const napi_env &env, const napi_callback_info &info, napi_ref &callback)
+napi_value Common::ParseParaOnlyCallback(const napi_env& env, const napi_callback_info& info, napi_ref& callback)
 {
     LOGD("enter");
 
     size_t argc = ONLY_CALLBACK_MAX_PARA;
-    napi_value argv[ONLY_CALLBACK_MAX_PARA] = {nullptr};
+    napi_value argv[ONLY_CALLBACK_MAX_PARA] = { nullptr };
     napi_value thisVar = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, NULL));
     if (argc < ONLY_CALLBACK_MIN_PARA) {
@@ -217,7 +217,7 @@ napi_value Common::ParseParaOnlyCallback(const napi_env &env, const napi_callbac
     return Common::NapiGetNull(env);
 }
 
-void Common::CreateReturnValue(const napi_env &env, const CallbackPromiseInfo &info, const napi_value &result)
+void Common::CreateReturnValue(const napi_env& env, const CallbackPromiseInfo& info, const napi_value& result)
 {
     LOGD("enter errorCode=%{public}d", info.errorCode);
     int32_t errorCode = info.errorCode == ERR_OK ? ERR_OK : ErrorToExternal(info.errorCode);
@@ -231,45 +231,35 @@ void Common::CreateReturnValue(const napi_env &env, const CallbackPromiseInfo &i
 
 int32_t Common::ErrorToExternal(uint32_t errCode)
 {
-    static std::vector<std::pair<uint32_t, int32_t>> errorsConvert = {
-        {ERR_ANS_PERMISSION_DENIED, ERROR_PERMISSION_DENIED},
-        {ERR_ANS_NON_SYSTEM_APP, ERROR_NOT_SYSTEM_APP},
-        {ERR_ANS_NOT_SYSTEM_SERVICE, ERROR_NOT_SYSTEM_APP},
-        {ERR_ANS_INVALID_PARAM, ERROR_PARAM_INVALID},
-        {ERR_ANS_INVALID_UID, ERROR_PARAM_INVALID},
-        {ERR_ANS_ICON_OVER_SIZE, ERROR_PARAM_INVALID},
-        {ERR_ANS_PICTURE_OVER_SIZE, ERROR_PARAM_INVALID},
-        {ERR_ANS_PUSH_CHECK_EXTRAINFO_INVALID, ERROR_PARAM_INVALID},
-        {ERR_ANS_NO_MEMORY, ERROR_NO_MEMORY},
-        {ERR_ANS_TASK_ERR, ERROR_INTERNAL_ERROR},
-        {ERR_ANS_PARCELABLE_FAILED, ERROR_IPC_ERROR},
-        {ERR_ANS_TRANSACT_FAILED, ERROR_IPC_ERROR},
-        {ERR_ANS_REMOTE_DEAD, ERROR_IPC_ERROR},
-        {ERR_ANS_SERVICE_NOT_READY, ERROR_SERVICE_CONNECT_ERROR},
-        {ERR_ANS_SERVICE_NOT_CONNECTED, ERROR_SERVICE_CONNECT_ERROR},
-        {ERR_ANS_NOT_ALLOWED, ERROR_NOTIFICATION_CLOSED},
-        {ERR_ANS_PREFERENCES_NOTIFICATION_SLOT_ENABLED, ERROR_SLOT_CLOSED},
-        {ERR_ANS_NOTIFICATION_IS_UNREMOVABLE, ERROR_NOTIFICATION_UNREMOVABLE},
-        {ERR_ANS_NOTIFICATION_NOT_EXISTS, ERROR_NOTIFICATION_NOT_EXIST},
-        {ERR_ANS_GET_ACTIVE_USER_FAILED, ERROR_USER_NOT_EXIST},
-        {ERR_ANS_INVALID_PID, ERROR_BUNDLE_NOT_FOUND},
-        {ERR_ANS_INVALID_BUNDLE, ERROR_BUNDLE_NOT_FOUND},
-        {ERR_ANS_OVER_MAX_ACTIVE_PERSECOND, ERROR_OVER_MAX_NUM_PER_SECOND},
-        {ERR_ANS_OVER_MAX_UPDATE_PERSECOND, ERROR_OVER_MAX_NUM_PER_SECOND},
-        {ERR_ANS_DISTRIBUTED_OPERATION_FAILED, ERROR_DISTRIBUTED_OPERATION_FAILED},
-        {ERR_ANS_DISTRIBUTED_GET_INFO_FAILED, ERROR_DISTRIBUTED_OPERATION_FAILED},
-        {ERR_ANS_PREFERENCES_NOTIFICATION_READ_TEMPLATE_CONFIG_FAILED, ERROR_READ_TEMPLATE_CONFIG_FAILED},
-        {ERR_ANS_REPEAT_CREATE, ERROR_REPEAT_SET},
-        {ERR_ANS_END_NOTIFICATION, ERROR_REPEAT_SET},
-        {ERR_ANS_EXPIRED_NOTIFICATION, ERROR_EXPIRED_NOTIFICATION},
-        {ERR_ANS_PUSH_CHECK_FAILED, ERROR_NO_RIGHT},
-        {ERR_ANS_PUSH_CHECK_UNREGISTERED, ERROR_NO_RIGHT},
-        {ERR_ANS_PUSH_CHECK_NETWORK_UNREACHABLE, ERROR_NETWORK_UNREACHABLE},
-        {ERR_ANS_NO_AGENT_SETTING, ERROR_NO_AGENT_SETTING}
-    };
+    static std::vector<std::pair<uint32_t, int32_t>> errorsConvert = { { ERR_ANS_PERMISSION_DENIED,
+                                                                           ERROR_PERMISSION_DENIED },
+        { ERR_ANS_NON_SYSTEM_APP, ERROR_NOT_SYSTEM_APP }, { ERR_ANS_NOT_SYSTEM_SERVICE, ERROR_NOT_SYSTEM_APP },
+        { ERR_ANS_INVALID_PARAM, ERROR_PARAM_INVALID }, { ERR_ANS_INVALID_UID, ERROR_PARAM_INVALID },
+        { ERR_ANS_ICON_OVER_SIZE, ERROR_PARAM_INVALID }, { ERR_ANS_PICTURE_OVER_SIZE, ERROR_PARAM_INVALID },
+        { ERR_ANS_PUSH_CHECK_EXTRAINFO_INVALID, ERROR_PARAM_INVALID }, { ERR_ANS_NO_MEMORY, ERROR_NO_MEMORY },
+        { ERR_ANS_TASK_ERR, ERROR_INTERNAL_ERROR }, { ERR_ANS_PARCELABLE_FAILED, ERROR_IPC_ERROR },
+        { ERR_ANS_TRANSACT_FAILED, ERROR_IPC_ERROR }, { ERR_ANS_REMOTE_DEAD, ERROR_IPC_ERROR },
+        { ERR_ANS_SERVICE_NOT_READY, ERROR_SERVICE_CONNECT_ERROR },
+        { ERR_ANS_SERVICE_NOT_CONNECTED, ERROR_SERVICE_CONNECT_ERROR },
+        { ERR_ANS_NOT_ALLOWED, ERROR_NOTIFICATION_CLOSED },
+        { ERR_ANS_PREFERENCES_NOTIFICATION_SLOT_ENABLED, ERROR_SLOT_CLOSED },
+        { ERR_ANS_NOTIFICATION_IS_UNREMOVABLE, ERROR_NOTIFICATION_UNREMOVABLE },
+        { ERR_ANS_NOTIFICATION_NOT_EXISTS, ERROR_NOTIFICATION_NOT_EXIST },
+        { ERR_ANS_GET_ACTIVE_USER_FAILED, ERROR_USER_NOT_EXIST }, { ERR_ANS_INVALID_PID, ERROR_BUNDLE_NOT_FOUND },
+        { ERR_ANS_INVALID_BUNDLE, ERROR_BUNDLE_NOT_FOUND },
+        { ERR_ANS_OVER_MAX_ACTIVE_PERSECOND, ERROR_OVER_MAX_NUM_PER_SECOND },
+        { ERR_ANS_OVER_MAX_UPDATE_PERSECOND, ERROR_OVER_MAX_NUM_PER_SECOND },
+        { ERR_ANS_DISTRIBUTED_OPERATION_FAILED, ERROR_DISTRIBUTED_OPERATION_FAILED },
+        { ERR_ANS_DISTRIBUTED_GET_INFO_FAILED, ERROR_DISTRIBUTED_OPERATION_FAILED },
+        { ERR_ANS_PREFERENCES_NOTIFICATION_READ_TEMPLATE_CONFIG_FAILED, ERROR_READ_TEMPLATE_CONFIG_FAILED },
+        { ERR_ANS_REPEAT_CREATE, ERROR_REPEAT_SET }, { ERR_ANS_END_NOTIFICATION, ERROR_REPEAT_SET },
+        { ERR_ANS_EXPIRED_NOTIFICATION, ERROR_EXPIRED_NOTIFICATION }, { ERR_ANS_PUSH_CHECK_FAILED, ERROR_NO_RIGHT },
+        { ERR_ANS_PUSH_CHECK_UNREGISTERED, ERROR_NO_RIGHT },
+        { ERR_ANS_PUSH_CHECK_NETWORK_UNREACHABLE, ERROR_NETWORK_UNREACHABLE },
+        { ERR_ANS_NO_AGENT_SETTING, ERROR_NO_AGENT_SETTING } };
 
     int32_t ExternalCode = ERROR_INTERNAL_ERROR;
-    for (const auto &errorConvert : errorsConvert) {
+    for (const auto& errorConvert : errorsConvert) {
         if (errCode == errorConvert.first) {
             ExternalCode = errorConvert.second;
             break;
@@ -279,5 +269,5 @@ int32_t Common::ErrorToExternal(uint32_t errCode)
     LOGI("internal errorCode[%{public}u] to external errorCode[%{public}d]", errCode, ExternalCode);
     return ExternalCode;
 }
-}  // namespace NotificationNapi
-}  // namespace OHOS
+} // namespace NotificationNapi
+} // namespace OHOS

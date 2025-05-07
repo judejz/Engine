@@ -27,57 +27,52 @@ namespace maple {
 
 class Triple {
 public:
-    /* Currently, only aarch64 is supported */
-    enum ArchType { UnknownArch, aarch64, aarch64_be, x64, LastArchType };
+  /* Currently, only aarch64 is supported */
+  enum ArchType { UnknownArch, aarch64, aarch64_be, x64, LastArchType };
 
-    /* Currently, only ILP32 and LP64 are supported */
-    enum EnvironmentType { UnknownEnvironment, GNU, GNUILP32, LastEnvironmentType };
+  /* Currently, only ILP32 and LP64 are supported */
+  enum EnvironmentType {
+    UnknownEnvironment,
+    GNU,
+    GNUILP32,
+    LastEnvironmentType
+  };
 
-    ArchType GetArch() const
-    {
-        return arch;
-    }
-    EnvironmentType GetEnvironment() const
-    {
-        return environment;
-    }
+  ArchType GetArch() const { return arch; }
+  EnvironmentType GetEnvironment() const { return environment; }
 
-    bool IsBigEndian() const
-    {
-        return (GetArch() == ArchType::aarch64_be);
-    }
+  bool IsBigEndian() const { return (GetArch() == ArchType::aarch64_be); }
 
-    bool IsAarch64BeOrLe() const
-    {
-        return (GetArch() == ArchType::aarch64_be) || (GetArch() == ArchType::aarch64);
-    }
+  bool IsAarch64BeOrLe() const {
+    return (GetArch() == ArchType::aarch64_be) ||
+           (GetArch() == ArchType::aarch64);
+  }
 
-    std::string Str() const;
-    std::string GetArchName() const;
-    std::string GetEnvironmentName() const;
+  std::string Str() const;
+  std::string GetArchName() const;
+  std::string GetEnvironmentName() const;
 
-    static Triple &GetTriple()
-    {
-        static Triple triple;
-        return triple;
-    }
-    Triple(const Triple &) = delete;
-    Triple &operator=(const Triple &) = delete;
+  static Triple &GetTriple() {
+    static Triple triple;
+    return triple;
+  }
+  Triple(const Triple &) = delete;
+  Triple &operator=(const Triple &) = delete;
 
-    void Init(const std::string &target);
-    void Init(bool isAArch64);
+  void Init(const std::string &target);
+  void Init(bool isAArch64);
 
 private:
-    std::string data;
-    ArchType arch;
-    EnvironmentType environment;
+  std::string data;
+  ArchType arch;
+  EnvironmentType environment;
 
-    Triple() : arch(UnknownArch), environment(UnknownEnvironment) {}
+  Triple() : arch(UnknownArch), environment(UnknownEnvironment) {}
 
-    Triple::ArchType ParseArch(std::string_view archStr);
-    Triple::EnvironmentType ParseEnvironment(std::string_view environmentType);
+  Triple::ArchType ParseArch(std::string_view archStr);
+  Triple::EnvironmentType ParseEnvironment(std::string_view environmentType);
 };
 
-}  // namespace maple
+} // namespace maple
 
 #endif /* MAPLE_TRIPLE_H */

@@ -29,7 +29,7 @@ void PostTableParser::Dump() const
 {
     const auto& table = *reinterpret_cast<const struct PostTable*>(data_);
     LOGSO_FUNC_LINE(INFO) << "postTable size: " << size_ << "version: " << table.version.Get()
-        << "italicAngle: " << table.italicAngle.Get() << "isFixedPitch: " << table.isFixedPitch.Get();
+                          << "italicAngle: " << table.italicAngle.Get() << "isFixedPitch: " << table.isFixedPitch.Get();
 }
 } // namespace TextEngine
 } // namespace Rosen

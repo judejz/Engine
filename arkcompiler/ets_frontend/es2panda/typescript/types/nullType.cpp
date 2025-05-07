@@ -17,35 +17,29 @@
 
 namespace panda::es2panda::checker {
 
-void NullType::ToString(std::stringstream &ss) const
-{
-    ss << "null";
+void NullType::ToString(std::stringstream &ss) const { ss << "null"; }
+
+void NullType::Identical(TypeRelation *relation, Type *other) {
+  if (other->IsNullType()) {
+    relation->Result(true);
+  }
 }
 
-void NullType::Identical(TypeRelation *relation, Type *other)
-{
-    if (other->IsNullType()) {
-        relation->Result(true);
-    }
+bool NullType::AssignmentSource(TypeRelation *relation,
+                                [[maybe_unused]] Type *target) {
+  relation->Result(!target->IsNeverType());
+  return relation->IsTrue();
 }
 
-bool NullType::AssignmentSource(TypeRelation *relation, [[maybe_unused]] Type *target)
-{
-    relation->Result(!target->IsNeverType());
-    return relation->IsTrue();
+void NullType::AssignmentTarget([[maybe_unused]] TypeRelation *relation,
+                                [[maybe_unused]] Type *source) {}
+
+TypeFacts NullType::GetTypeFacts() const { return TypeFacts::NULL_FACTS; }
+
+Type *NullType::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
+                            [[maybe_unused]] TypeRelation *relation,
+                            [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  return this;
 }
 
-void NullType::AssignmentTarget([[maybe_unused]] TypeRelation *relation, [[maybe_unused]] Type *source) {}
-
-TypeFacts NullType::GetTypeFacts() const
-{
-    return TypeFacts::NULL_FACTS;
-}
-
-Type *NullType::Instantiate([[maybe_unused]] ArenaAllocator *allocator, [[maybe_unused]] TypeRelation *relation,
-                            [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    return this;
-}
-
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

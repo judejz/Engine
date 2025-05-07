@@ -15,9 +15,11 @@
 
 #include "ecmascript/mem/stw_young_gc.h"
 
+#include "ecmascript/ecma_string_table.h"
 #include "ecmascript/ecma_vm.h"
 #include "ecmascript/mem/clock_scope.h"
 #include "ecmascript/mem/concurrent_marker.h"
+#include "ecmascript/mem/gc_stats.h"
 #include "ecmascript/mem/heap-inl.h"
 #include "ecmascript/mem/mark_stack.h"
 #include "ecmascript/mem/mem.h"
@@ -25,120 +27,124 @@
 #include "ecmascript/mem/space-inl.h"
 #include "ecmascript/mem/tlab_allocator-inl.h"
 #include "ecmascript/mem/visitor.h"
-#include "ecmascript/mem/gc_stats.h"
-#include "ecmascript/ecma_string_table.h"
 #include "ecmascript/runtime_call_id.h"
 
 namespace panda::ecmascript {
 STWYoungGC::STWYoungGC(Heap *heap, bool parallelGC)
-    : heap_(heap), parallelGC_(parallelGC), workManager_(heap->GetWorkManager())
-{
+    : heap_(heap), parallelGC_(parallelGC),
+      workManager_(heap->GetWorkManager()) {}
+
+void STWYoungGC::RunPhases() {
+  MEM_ALLOCATE_AND_GC_TRACE(heap_->GetEcmaVM(), STWYoungGC_RunPhases);
+  TRACE_GC(GCStats::Scope::ScopeId::TotalGC,
+           heap_->GetEcmaVM()->GetEcmaGCStats());
+
+  ECMA_BYTRACE_NAME(HITRACE_TAG_ARK, "STWYoungGC::RunPhases");
+  if (heap_->CheckOngoingConcurrentMarking()) {
+    LOG_GC(DEBUG) << "STWYoungGC after ConcurrentMarking";
+    heap_->GetConcurrentMarker()
+        ->Reset(); // HPPGC use mark result to move TaggedObject.
+  }
+  Initialize();
+  Mark();
+  Sweep();
+  Finish();
 }
 
-void STWYoungGC::RunPhases()
-{
-    MEM_ALLOCATE_AND_GC_TRACE(heap_->GetEcmaVM(), STWYoungGC_RunPhases);
-    TRACE_GC(GCStats::Scope::ScopeId::TotalGC, heap_->GetEcmaVM()->GetEcmaGCStats());
+void STWYoungGC::Initialize() {
+  ECMA_BYTRACE_NAME(HITRACE_TAG_ARK, "STWYoungGC::Initialize");
+  TRACE_GC(GCStats::Scope::ScopeId::Initialize,
+           heap_->GetEcmaVM()->GetEcmaGCStats());
+  heap_->Prepare();
+  commitSize_ = heap_->GetNewSpace()->GetCommittedSize();
+  heap_->SwapNewSpace();
+  workManager_->Initialize(TriggerGCType::YOUNG_GC,
+                           ParallelGCTaskPhase::SEMI_HANDLE_GLOBAL_POOL_TASK);
+  heap_->GetSemiGCMarker()->Initialize();
+  promotedSize_ = 0;
+  semiCopiedSize_ = 0;
+}
 
-    ECMA_BYTRACE_NAME(HITRACE_TAG_ARK, "STWYoungGC::RunPhases");
-    if (heap_->CheckOngoingConcurrentMarking()) {
-        LOG_GC(DEBUG) << "STWYoungGC after ConcurrentMarking";
-        heap_->GetConcurrentMarker()->Reset();  // HPPGC use mark result to move TaggedObject.
+void STWYoungGC::Mark() {
+  ECMA_BYTRACE_NAME(HITRACE_TAG_ARK, "STWYoungGC::Mark");
+  TRACE_GC(GCStats::Scope::ScopeId::Mark, heap_->GetEcmaVM()->GetEcmaGCStats());
+  auto region = heap_->GetOldSpace()->GetCurrentRegion();
+
+  if (parallelGC_) {
+    heap_->PostParallelGCTask(
+        ParallelGCTaskPhase::SEMI_HANDLE_THREAD_ROOTS_TASK);
+    heap_->PostParallelGCTask(ParallelGCTaskPhase::SEMI_HANDLE_SNAPSHOT_TASK);
+    heap_->GetSemiGCMarker()->ProcessOldToNew(0, region);
+  } else {
+    heap_->GetSemiGCMarker()->ProcessOldToNew(0, region);
+    heap_->GetSemiGCMarker()->ProcessSnapshotRSet(MAIN_THREAD_INDEX);
+    heap_->GetSemiGCMarker()->MarkRoots(MAIN_THREAD_INDEX,
+                                        VMRootVisitType::UPDATE_ROOT);
+    heap_->GetSemiGCMarker()->ProcessMarkStack(MAIN_THREAD_INDEX);
+  }
+  heap_->WaitRunningTaskFinished();
+
+  auto totalThreadCount = Taskpool::GetCurrentTaskpool()->GetTotalThreadNum() +
+                          1; // gc thread and main thread
+  for (uint32_t i = 0; i < totalThreadCount; i++) {
+    SlotNeedUpdate needUpdate(nullptr, ObjectSlot(0));
+    while (workManager_->GetSlotNeedUpdate(i, &needUpdate)) {
+      UpdatePromotedSlot(needUpdate.first, needUpdate.second);
     }
-    Initialize();
-    Mark();
-    Sweep();
-    Finish();
+  }
 }
 
-void STWYoungGC::Initialize()
-{
-    ECMA_BYTRACE_NAME(HITRACE_TAG_ARK, "STWYoungGC::Initialize");
-    TRACE_GC(GCStats::Scope::ScopeId::Initialize, heap_->GetEcmaVM()->GetEcmaGCStats());
-    heap_->Prepare();
-    commitSize_ = heap_->GetNewSpace()->GetCommittedSize();
-    heap_->SwapNewSpace();
-    workManager_->Initialize(TriggerGCType::YOUNG_GC, ParallelGCTaskPhase::SEMI_HANDLE_GLOBAL_POOL_TASK);
-    heap_->GetSemiGCMarker()->Initialize();
-    promotedSize_ = 0;
-    semiCopiedSize_ = 0;
-}
-
-void STWYoungGC::Mark()
-{
-    ECMA_BYTRACE_NAME(HITRACE_TAG_ARK, "STWYoungGC::Mark");
-    TRACE_GC(GCStats::Scope::ScopeId::Mark, heap_->GetEcmaVM()->GetEcmaGCStats());
-    auto region = heap_->GetOldSpace()->GetCurrentRegion();
-
-    if (parallelGC_) {
-        heap_->PostParallelGCTask(ParallelGCTaskPhase::SEMI_HANDLE_THREAD_ROOTS_TASK);
-        heap_->PostParallelGCTask(ParallelGCTaskPhase::SEMI_HANDLE_SNAPSHOT_TASK);
-        heap_->GetSemiGCMarker()->ProcessOldToNew(0, region);
-    } else {
-        heap_->GetSemiGCMarker()->ProcessOldToNew(0, region);
-        heap_->GetSemiGCMarker()->ProcessSnapshotRSet(MAIN_THREAD_INDEX);
-        heap_->GetSemiGCMarker()->MarkRoots(MAIN_THREAD_INDEX, VMRootVisitType::UPDATE_ROOT);
-        heap_->GetSemiGCMarker()->ProcessMarkStack(MAIN_THREAD_INDEX);
+void STWYoungGC::Sweep() {
+  ECMA_BYTRACE_NAME(HITRACE_TAG_ARK, "STWYoungGC::Sweep");
+  TRACE_GC(GCStats::Scope::ScopeId::Sweep,
+           heap_->GetEcmaVM()->GetEcmaGCStats());
+  auto totalThreadCount = static_cast<uint32_t>(
+      Taskpool::GetCurrentTaskpool()->GetTotalThreadNum() +
+      1); // gc thread and main thread
+  for (uint32_t i = 0; i < totalThreadCount; i++) {
+    ProcessQueue *queue = workManager_->GetWeakReferenceQueue(i);
+    while (true) {
+      auto obj = queue->PopBack();
+      if (UNLIKELY(obj == nullptr)) {
+        break;
+      }
+      ObjectSlot slot(ToUintPtr(obj));
+      JSTaggedValue value(slot.GetTaggedType());
+      auto header = value.GetTaggedWeakRef();
+      MarkWord markWord(header);
+      if (markWord.IsForwardingAddress()) {
+        TaggedObject *dst = markWord.ToForwardingAddress();
+        auto weakRef = JSTaggedValue(JSTaggedValue(dst).CreateAndGetWeakRef())
+                           .GetRawTaggedObject();
+        slot.Update(weakRef);
+      } else {
+        slot.Clear();
+      }
     }
-    heap_->WaitRunningTaskFinished();
-
-    auto totalThreadCount = Taskpool::GetCurrentTaskpool()->GetTotalThreadNum() + 1;  // gc thread and main thread
-    for (uint32_t i = 0; i < totalThreadCount; i++) {
-        SlotNeedUpdate needUpdate(nullptr, ObjectSlot(0));
-        while (workManager_->GetSlotNeedUpdate(i, &needUpdate)) {
-            UpdatePromotedSlot(needUpdate.first, needUpdate.second);
-        }
+  }
+  WeakRootVisitor gcUpdateWeak = [](TaggedObject *header) -> TaggedObject * {
+    Region *objectRegion =
+        Region::ObjectAddressToRange(reinterpret_cast<TaggedObject *>(header));
+    if (objectRegion->InGeneralOldSpace()) {
+      return header;
     }
-}
 
-void STWYoungGC::Sweep()
-{
-    ECMA_BYTRACE_NAME(HITRACE_TAG_ARK, "STWYoungGC::Sweep");
-    TRACE_GC(GCStats::Scope::ScopeId::Sweep, heap_->GetEcmaVM()->GetEcmaGCStats());
-    auto totalThreadCount = static_cast<uint32_t>(
-        Taskpool::GetCurrentTaskpool()->GetTotalThreadNum() + 1);  // gc thread and main thread
-    for (uint32_t i = 0; i < totalThreadCount; i++) {
-        ProcessQueue *queue = workManager_->GetWeakReferenceQueue(i);
-        while (true) {
-            auto obj = queue->PopBack();
-            if (UNLIKELY(obj == nullptr)) {
-                break;
-            }
-            ObjectSlot slot(ToUintPtr(obj));
-            JSTaggedValue value(slot.GetTaggedType());
-            auto header = value.GetTaggedWeakRef();
-            MarkWord markWord(header);
-            if (markWord.IsForwardingAddress()) {
-                TaggedObject *dst = markWord.ToForwardingAddress();
-                auto weakRef = JSTaggedValue(JSTaggedValue(dst).CreateAndGetWeakRef()).GetRawTaggedObject();
-                slot.Update(weakRef);
-            } else {
-                slot.Clear();
-            }
-        }
+    MarkWord markWord(header);
+    if (markWord.IsForwardingAddress()) {
+      TaggedObject *dst = markWord.ToForwardingAddress();
+      return dst;
     }
-    WeakRootVisitor gcUpdateWeak = [](TaggedObject *header) -> TaggedObject* {
-        Region *objectRegion = Region::ObjectAddressToRange(reinterpret_cast<TaggedObject *>(header));
-        if (objectRegion->InGeneralOldSpace()) {
-            return header;
-        }
-
-        MarkWord markWord(header);
-        if (markWord.IsForwardingAddress()) {
-            TaggedObject *dst = markWord.ToForwardingAddress();
-            return dst;
-        }
-        return nullptr;
-    };
-    heap_->GetEcmaVM()->GetJSThread()->IterateWeakEcmaGlobalStorage(gcUpdateWeak);
-    heap_->GetEcmaVM()->ProcessReferences(gcUpdateWeak);
+    return nullptr;
+  };
+  heap_->GetEcmaVM()->GetJSThread()->IterateWeakEcmaGlobalStorage(gcUpdateWeak);
+  heap_->GetEcmaVM()->ProcessReferences(gcUpdateWeak);
 }
 
-void STWYoungGC::Finish()
-{
-    ECMA_BYTRACE_NAME(HITRACE_TAG_ARK, "STWYoungGC::Finish");
-    TRACE_GC(GCStats::Scope::ScopeId::Finish, heap_->GetEcmaVM()->GetEcmaGCStats());
-    workManager_->Finish(semiCopiedSize_, promotedSize_);
-    heap_->Resume(YOUNG_GC);
+void STWYoungGC::Finish() {
+  ECMA_BYTRACE_NAME(HITRACE_TAG_ARK, "STWYoungGC::Finish");
+  TRACE_GC(GCStats::Scope::ScopeId::Finish,
+           heap_->GetEcmaVM()->GetEcmaGCStats());
+  workManager_->Finish(semiCopiedSize_, promotedSize_);
+  heap_->Resume(YOUNG_GC);
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

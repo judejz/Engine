@@ -21,39 +21,34 @@
 
 namespace panda::ecmascript {
 
-void AotCompilerStats::PrintCompilerStatsLog()
-{
-    EndCompiler();
-    LOG_GC(ERROR) << "AotComiler LOG\n "
-        << "bundleName: " << GetBundleName() << "\n"
-        << "pgoFilePath: " << GetPgoPath() << "\n"
-        << "aotFilePath: " << GetAotFilePath() << "\n"
-        << "totalTile: " << GetTotalTime() << "\n"
-        << "isLiteCg: " << IsLiteCg() << "\n"
-        << "compilerMethodCount: " <<  GetCompilerMethodCount() << "\n"
-        << "pgoFileLegal: " << GetPgoFileLegal() << "\n";
-    if (!GetPgoFileLegal() || IsLongTimeCompiler()) {
-        SendSysEvent();
-    }
+void AotCompilerStats::PrintCompilerStatsLog() {
+  EndCompiler();
+  LOG_GC(ERROR) << "AotComiler LOG\n "
+                << "bundleName: " << GetBundleName() << "\n"
+                << "pgoFilePath: " << GetPgoPath() << "\n"
+                << "aotFilePath: " << GetAotFilePath() << "\n"
+                << "totalTile: " << GetTotalTime() << "\n"
+                << "isLiteCg: " << IsLiteCg() << "\n"
+                << "compilerMethodCount: " << GetCompilerMethodCount() << "\n"
+                << "pgoFileLegal: " << GetPgoFileLegal() << "\n";
+  if (!GetPgoFileLegal() || IsLongTimeCompiler()) {
+    SendSysEvent();
+  }
 }
 
-void AotCompilerStats::SendSysEvent() const
-{
+void AotCompilerStats::SendSysEvent() const {
 #ifdef ENABLE_HISYSEVENT
-    LOG_GC(ERROR) << "send sys event";
-    int32_t ret = HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::ARKTS_RUNTIME,
-        "ARK_COMPILER_LOG",
-        OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC,
-        "BUNDLE_NAME", GetBundleName(),
-        "PGO_FILE_PATH", GetPgoPath(),
-        "AOT_FILE_PATH", GetAotFilePath(),
-        "COMPILER_TIME", GetTotalTime(),
-        "IS_LITECG", IsLiteCg(),
-        "COMPILER_METHOD_COUNT", GetCompilerMethodCount(),
-        "PGO_FILE_LEGAL", GetPgoFileLegal());
-    if (ret != 0) {
-        LOG_GC(ERROR) << "AotCompilerStats HiSysEventWrite Failed! ret = " << ret;
-    }
+  LOG_GC(ERROR) << "send sys event";
+  int32_t ret = HiSysEventWrite(
+      OHOS::HiviewDFX::HiSysEvent::Domain::ARKTS_RUNTIME, "ARK_COMPILER_LOG",
+      OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, "BUNDLE_NAME",
+      GetBundleName(), "PGO_FILE_PATH", GetPgoPath(), "AOT_FILE_PATH",
+      GetAotFilePath(), "COMPILER_TIME", GetTotalTime(), "IS_LITECG",
+      IsLiteCg(), "COMPILER_METHOD_COUNT", GetCompilerMethodCount(),
+      "PGO_FILE_LEGAL", GetPgoFileLegal());
+  if (ret != 0) {
+    LOG_GC(ERROR) << "AotCompilerStats HiSysEventWrite Failed! ret = " << ret;
+  }
 #endif
 }
 

@@ -380,7 +380,7 @@ void CanvasPaintOp::Reset()
     fUsed = 0;
 }
 
-template <typename Fn, typename... Args>
+template<typename Fn, typename... Args>
 inline void CanvasPaintOp::Map(const Fn fns[], Args... args) const
 {
     auto end = fBytes.get() + fUsed;

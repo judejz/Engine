@@ -18,14 +18,14 @@
 #include <sys/stat.h>
 #include <sys/statfs.h>
 
-#include "adapter/ohos/osal/want_wrap_ohos.h"
-#include "core/common/dynamic_component_renderer.h"
-#include "base/log/dump_log.h"
-#include "core/event/key_event.h"
-#include "core/event/pointer_event.h"
-#include "core/pipeline_ng/pipeline_context.h"
 #include "display_manager.h"
 #include "session/host/include/session.h"
+
+#include "adapter/ohos/osal/want_wrap_ohos.h"
+#include "base/log/dump_log.h"
+#include "core/common/dynamic_component_renderer.h"
+#include "core/event/key_event.h"
+#include "core/event/pointer_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
@@ -37,12 +37,11 @@ constexpr char REGISTER_COMPONENTS[] = "registerComponents";
 constexpr int32_t PARAM_ERR_CODE = 10001;
 constexpr char PARAM_NAME[] = "paramError";
 constexpr char PARAM_MSG[] = "The param is empty";
-}
+} // namespace
 
 int32_t IsolatedPattern::isolatedIdGenerator_ = 0;
 
-IsolatedPattern::IsolatedPattern()
-    : PlatformPattern(AceLogTag::ACE_ISOLATED_COMPONENT, ++isolatedIdGenerator_)
+IsolatedPattern::IsolatedPattern() : PlatformPattern(AceLogTag::ACE_ISOLATED_COMPONENT, ++isolatedIdGenerator_)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
@@ -122,21 +121,21 @@ void IsolatedPattern::InitializeRender(void* runtime)
 #endif
 }
 
-void IsolatedPattern::FireOnErrorCallbackOnUI(
-    int32_t code, const std::string& name, const std::string& msg)
+void IsolatedPattern::FireOnErrorCallbackOnUI(int32_t code, const std::string& name, const std::string& msg)
 {
     ContainerScope scope(instanceId_);
     auto host = GetHost();
     CHECK_NULL_VOID(host);
     auto pipeline = host->GetContext();
     CHECK_NULL_VOID(pipeline);
-    auto uiTaskExecutor = SingleTaskExecutor::Make(
-        pipeline->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-    uiTaskExecutor.PostTask([weak = WeakClaim(this), code, name, msg] {
-        auto pattern = weak.Upgrade();
-        CHECK_NULL_VOID(pattern);
-        pattern->FireOnErrorCallback(code, name, msg);
-        }, "FireOnErrorCallback");
+    auto uiTaskExecutor = SingleTaskExecutor::Make(pipeline->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+    uiTaskExecutor.PostTask(
+        [weak = WeakClaim(this), code, name, msg] {
+            auto pattern = weak.Upgrade();
+            CHECK_NULL_VOID(pattern);
+            pattern->FireOnErrorCallback(code, name, msg);
+        },
+        "FireOnErrorCallback");
 }
 
 void IsolatedPattern::DispatchPointerEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent)
@@ -230,8 +229,8 @@ void IsolatedPattern::SetAdaptiveHeight(bool state)
     dynamicComponentRenderer_->SetAdaptiveSize(adaptiveWidth_, adaptiveHeight_);
 }
 
-void IsolatedPattern::SearchExtensionElementInfoByAccessibilityId(int64_t elementId, int32_t mode, int64_t baseParent,
-    std::list<Accessibility::AccessibilityElementInfo>& output)
+void IsolatedPattern::SearchExtensionElementInfoByAccessibilityId(
+    int64_t elementId, int32_t mode, int64_t baseParent, std::list<Accessibility::AccessibilityElementInfo>& output)
 {
     CHECK_NULL_VOID(dynamicComponentRenderer_);
     dynamicComponentRenderer_->SearchElementInfoByAccessibilityId(elementId, mode, baseParent, output);
@@ -244,22 +243,22 @@ void IsolatedPattern::SearchElementInfosByText(int64_t elementId, const std::str
     dynamicComponentRenderer_->SearchElementInfosByText(elementId, text, baseParent, output);
 }
 
-void IsolatedPattern::FindFocusedElementInfo(int64_t elementId, int32_t focusType, int64_t baseParent,
-    Accessibility::AccessibilityElementInfo& output)
+void IsolatedPattern::FindFocusedElementInfo(
+    int64_t elementId, int32_t focusType, int64_t baseParent, Accessibility::AccessibilityElementInfo& output)
 {
     CHECK_NULL_VOID(dynamicComponentRenderer_);
     dynamicComponentRenderer_->FindFocusedElementInfo(elementId, focusType, baseParent, output);
 }
 
-void IsolatedPattern::FocusMoveSearch(int64_t elementId, int32_t direction, int64_t baseParent,
-    Accessibility::AccessibilityElementInfo& output)
+void IsolatedPattern::FocusMoveSearch(
+    int64_t elementId, int32_t direction, int64_t baseParent, Accessibility::AccessibilityElementInfo& output)
 {
     CHECK_NULL_VOID(dynamicComponentRenderer_);
     dynamicComponentRenderer_->FocusMoveSearch(elementId, direction, baseParent, output);
 }
 
-bool IsolatedPattern::TransferExecuteAction(int64_t elementId,
-    const std::map<std::string, std::string>& actionArguments, int32_t action, int64_t offset)
+bool IsolatedPattern::TransferExecuteAction(
+    int64_t elementId, const std::map<std::string, std::string>& actionArguments, int32_t action, int64_t offset)
 {
     CHECK_NULL_RETURN(dynamicComponentRenderer_, false);
     return dynamicComponentRenderer_->NotifyExecuteAction(elementId, actionArguments, action, offset);
@@ -271,16 +270,15 @@ void IsolatedPattern::DumpInfo()
     DumpLog::GetInstance().AddDesc(std::string("abcPath: ").append(curIsolatedInfo_.abcPath));
     DumpLog::GetInstance().AddDesc(std::string("reourcePath: ").append(curIsolatedInfo_.reourcePath));
     DumpLog::GetInstance().AddDesc(std::string("entryPoint: ").append(curIsolatedInfo_.entryPoint));
-    DumpLog::GetInstance().AddDesc(std::string("createLimitedWorkerTime: ")
-        .append(std::to_string(isolatedDumpInfo_.createLimitedWorkerTime)));
+    DumpLog::GetInstance().AddDesc(
+        std::string("createLimitedWorkerTime: ").append(std::to_string(isolatedDumpInfo_.createLimitedWorkerTime)));
     CHECK_NULL_VOID(dynamicComponentRenderer_);
     RendererDumpInfo rendererDumpInfo;
     dynamicComponentRenderer_->Dump(rendererDumpInfo);
-    DumpLog::GetInstance().AddDesc(std::string("createUiContenTime: ")
-        .append(std::to_string(rendererDumpInfo.createUiContenTime)));
-    DumpLog::GetInstance().AddDesc(std::string("limitedWorkerInitTime: ")
-        .append(std::to_string(rendererDumpInfo.limitedWorkerInitTime)));
-    DumpLog::GetInstance().AddDesc(std::string("loadAbcTime: ")
-        .append(std::to_string(rendererDumpInfo.loadAbcTime)));
+    DumpLog::GetInstance().AddDesc(
+        std::string("createUiContenTime: ").append(std::to_string(rendererDumpInfo.createUiContenTime)));
+    DumpLog::GetInstance().AddDesc(
+        std::string("limitedWorkerInitTime: ").append(std::to_string(rendererDumpInfo.limitedWorkerInitTime)));
+    DumpLog::GetInstance().AddDesc(std::string("loadAbcTime: ").append(std::to_string(rendererDumpInfo.loadAbcTime)));
 }
 } // namespace OHOS::Ace::NG

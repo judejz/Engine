@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_LAYOUT_CONSTANTS_H
 
 #include <cstdint>
+
 #include "base/utils/linear_map.h"
 #include "base/utils/utils.h"
 
@@ -380,10 +381,7 @@ enum class BorderImageDirection {
     END,
 };
 
-enum class TimePickerFormat {
-    HOUR_MINUTE,
-    HOUR_MINUTE_SECOND
-};
+enum class TimePickerFormat { HOUR_MINUTE, HOUR_MINUTE_SECOND };
 
 enum class SrcType {
     UNSUPPORTED = -1,

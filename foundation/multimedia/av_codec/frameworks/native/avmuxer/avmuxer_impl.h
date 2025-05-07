@@ -23,22 +23,24 @@ namespace OHOS {
 namespace MediaAVCodec {
 class AVMuxerImpl : public AVMuxer, public NoCopyable {
 public:
-    AVMuxerImpl();
-    ~AVMuxerImpl() override;
-    int32_t Init(int32_t fd, Plugins::OutputFormat format);
-    int32_t SetParameter(const std::shared_ptr<Meta> &param) override;
-    int32_t SetUserMeta(const std::shared_ptr<Meta> &userMeta) override;
-    int32_t AddTrack(int32_t &trackIndex, const std::shared_ptr<Meta> &trackDesc) override;
-    sptr<AVBufferQueueProducer> GetInputBufferQueue(uint32_t trackIndex) override;
-    int32_t Start() override;
-    int32_t WriteSample(uint32_t trackIndex, const std::shared_ptr<AVBuffer> &sample) override;
-    int32_t Stop() override;
+  AVMuxerImpl();
+  ~AVMuxerImpl() override;
+  int32_t Init(int32_t fd, Plugins::OutputFormat format);
+  int32_t SetParameter(const std::shared_ptr<Meta> &param) override;
+  int32_t SetUserMeta(const std::shared_ptr<Meta> &userMeta) override;
+  int32_t AddTrack(int32_t &trackIndex,
+                   const std::shared_ptr<Meta> &trackDesc) override;
+  sptr<AVBufferQueueProducer> GetInputBufferQueue(uint32_t trackIndex) override;
+  int32_t Start() override;
+  int32_t WriteSample(uint32_t trackIndex,
+                      const std::shared_ptr<AVBuffer> &sample) override;
+  int32_t Stop() override;
 
 private:
-    int32_t StatusConvert(Status status);
+  int32_t StatusConvert(Status status);
 
 private:
-    std::shared_ptr<Media::MediaMuxer> muxerEngine_ = nullptr;
+  std::shared_ptr<Media::MediaMuxer> muxerEngine_ = nullptr;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

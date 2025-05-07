@@ -36,84 +36,78 @@
 namespace panda::ecmascript {
 static constexpr int INSUFFICIENT_CONTINUOUS_MEM = 1455;
 
-MemMap PageMap(size_t size, int prot, size_t alignment, void *addr, [[maybe_unused]] int flags)
-{
-    ASSERT(size == AlignUp(size, PageSize()));
-    ASSERT(alignment == AlignUp(alignment, PageSize()));
-    size_t allocSize = size + alignment;
-    void *result = VirtualAlloc(addr, allocSize, MEM_COMMIT, prot);
-    if (result == nullptr) {
-        int errCode = GetLastError();
-        if (errCode == INSUFFICIENT_CONTINUOUS_MEM) {
-            LOG_NO_TAG(ERROR) << "[ArkRuntime Log]Failed to request a continuous segment of " << size
-                              << " virtual memory. Please clean up other heavy processes or restart the computer.";
-        }
-        LOG_ECMA(FATAL) << "PageMap "<< size << ", prot:" << prot << " fail, the error code is: " << errCode;
+MemMap PageMap(size_t size, int prot, size_t alignment, void *addr,
+               [[maybe_unused]] int flags) {
+  ASSERT(size == AlignUp(size, PageSize()));
+  ASSERT(alignment == AlignUp(alignment, PageSize()));
+  size_t allocSize = size + alignment;
+  void *result = VirtualAlloc(addr, allocSize, MEM_COMMIT, prot);
+  if (result == nullptr) {
+    int errCode = GetLastError();
+    if (errCode == INSUFFICIENT_CONTINUOUS_MEM) {
+      LOG_NO_TAG(ERROR)
+          << "[ArkRuntime Log]Failed to request a continuous segment of "
+          << size
+          << " virtual memory. Please clean up other heavy processes or "
+             "restart the computer.";
     }
-    if (alignment != 0) {
-        auto alignResult = AlignUp(reinterpret_cast<uintptr_t>(result), alignment);
-        return MemMap(result, reinterpret_cast<void *>(alignResult), size);
-    }
-    return MemMap(result, result, size);
+    LOG_ECMA(FATAL) << "PageMap " << size << ", prot:" << prot
+                    << " fail, the error code is: " << errCode;
+  }
+  if (alignment != 0) {
+    auto alignResult = AlignUp(reinterpret_cast<uintptr_t>(result), alignment);
+    return MemMap(result, reinterpret_cast<void *>(alignResult), size);
+  }
+  return MemMap(result, result, size);
 }
 
-void PageUnmap(MemMap it)
-{
-    if (!VirtualFree(it.GetOriginAddr(), 0, MEM_RELEASE)) {
-        int errCode = GetLastError();
-        LOG_ECMA(ERROR) << "PageUnmap failed, error code is " << errCode;
-    }
+void PageUnmap(MemMap it) {
+  if (!VirtualFree(it.GetOriginAddr(), 0, MEM_RELEASE)) {
+    int errCode = GetLastError();
+    LOG_ECMA(ERROR) << "PageUnmap failed, error code is " << errCode;
+  }
 }
 
-MemMap MachineCodePageMap(size_t size, int prot, size_t alignment)
-{
-    MemMap memMap = PageMap(size, prot, alignment);
-    PageTag(memMap.GetMem(), memMap.GetSize(), PageTagType::MACHINE_CODE);
-    return memMap;
+MemMap MachineCodePageMap(size_t size, int prot, size_t alignment) {
+  MemMap memMap = PageMap(size, prot, alignment);
+  PageTag(memMap.GetMem(), memMap.GetSize(), PageTagType::MACHINE_CODE);
+  return memMap;
 }
 
-void MachineCodePageUnmap(MemMap it)
-{
-    PageClearTag(it.GetMem(), it.GetSize());
-    if (!PageProtect(it.GetMem(), it.GetSize(), PAGE_PROT_NONE)) {
-        return;
-    }
-    PageUnmap(it);
+void MachineCodePageUnmap(MemMap it) {
+  PageClearTag(it.GetMem(), it.GetSize());
+  if (!PageProtect(it.GetMem(), it.GetSize(), PAGE_PROT_NONE)) {
+    return;
+  }
+  PageUnmap(it);
 }
 
-void PageRelease([[maybe_unused]] void *mem, [[maybe_unused]] size_t size)
-{
+void PageRelease([[maybe_unused]] void *mem, [[maybe_unused]] size_t size) {}
+
+void PagePreRead([[maybe_unused]] void *mem, [[maybe_unused]] size_t size) {}
+
+void PageTag([[maybe_unused]] void *mem, [[maybe_unused]] size_t size,
+             [[maybe_unused]] PageTagType type,
+             [[maybe_unused]] const std::string &spaceName,
+             [[maybe_unused]] const uint32_t threadId) {}
+
+void PageClearTag([[maybe_unused]] void *mem, [[maybe_unused]] size_t size) {}
+
+bool PageProtect(void *mem, size_t size, int prot) {
+  [[maybe_unused]] DWORD oldProtect;
+  if (!VirtualProtect(mem, size, prot, &oldProtect)) {
+    int errCode = GetLastError();
+    LOG_ECMA(ERROR) << "PageProtect mem = " << mem << ", size = " << size
+                    << ", change to " << prot << " failed, error code is "
+                    << errCode;
+    return false;
+  }
+  return true;
 }
 
-void PagePreRead([[maybe_unused]] void *mem, [[maybe_unused]] size_t size)
-{
+size_t PageSize() {
+  SYSTEM_INFO info;
+  GetSystemInfo(&info);
+  return info.dwPageSize;
 }
-
-void PageTag([[maybe_unused]] void *mem, [[maybe_unused]] size_t size, [[maybe_unused]] PageTagType type,
-             [[maybe_unused]] const std::string &spaceName, [[maybe_unused]] const uint32_t threadId)
-{
-}
-
-void PageClearTag([[maybe_unused]] void *mem, [[maybe_unused]] size_t size)
-{
-}
-
-bool PageProtect(void *mem, size_t size, int prot)
-{
-    [[maybe_unused]] DWORD oldProtect;
-    if (!VirtualProtect(mem, size, prot, &oldProtect)) {
-        int errCode = GetLastError();
-        LOG_ECMA(ERROR) << "PageProtect mem = " << mem << ", size = " << size <<
-            ", change to " << prot << " failed, error code is " << errCode;
-        return false;
-    }
-    return true;
-}
-
-size_t PageSize()
-{
-    SYSTEM_INFO info;
-    GetSystemInfo(&info);
-    return info.dwPageSize;
-}
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

@@ -23,23 +23,26 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsSharedArrayBuffer : public base::BuiltinsBase {
 public:
-    // 25.2.2.1 SharedArrayBuffer ( [ length ] )
-    static JSTaggedValue SharedArrayBufferConstructor(EcmaRuntimeCallInfo *argv);
-    // 25.2.1.2 IsSharedArrayBuffer ( obj )
-    static JSTaggedValue IsSharedArrayBuffer(EcmaRuntimeCallInfo *argv);
-    // 24.2.3.2 get SharedArrayBuffer [ @@species ]
-    static JSTaggedValue Species(EcmaRuntimeCallInfo *argv);
-    // 25.2.4.1 get SharedArrayBuffer.prototype.byteLength
-    static JSTaggedValue GetByteLength(EcmaRuntimeCallInfo *argv);
-    // 25.2.4.3 SharedArrayBuffer.prototype.slice ( start, end )
-    static JSTaggedValue Slice(EcmaRuntimeCallInfo *argv);
+  // 25.2.2.1 SharedArrayBuffer ( [ length ] )
+  static JSTaggedValue SharedArrayBufferConstructor(EcmaRuntimeCallInfo *argv);
+  // 25.2.1.2 IsSharedArrayBuffer ( obj )
+  static JSTaggedValue IsSharedArrayBuffer(EcmaRuntimeCallInfo *argv);
+  // 24.2.3.2 get SharedArrayBuffer [ @@species ]
+  static JSTaggedValue Species(EcmaRuntimeCallInfo *argv);
+  // 25.2.4.1 get SharedArrayBuffer.prototype.byteLength
+  static JSTaggedValue GetByteLength(EcmaRuntimeCallInfo *argv);
+  // 25.2.4.3 SharedArrayBuffer.prototype.slice ( start, end )
+  static JSTaggedValue Slice(EcmaRuntimeCallInfo *argv);
 
-    static bool IsShared(JSTaggedValue arrayBuffer);
+  static bool IsShared(JSTaggedValue arrayBuffer);
+
 private:
-    // 25.2.1.1 AllocateSharedArrayBuffer ( constructor, byteLength )
-    static JSTaggedValue AllocateSharedArrayBuffer(JSThread *thread, const JSHandle<JSTaggedValue> &newTarget,
-                                             uint64_t byteLength);
+  // 25.2.1.1 AllocateSharedArrayBuffer ( constructor, byteLength )
+  static JSTaggedValue
+  AllocateSharedArrayBuffer(JSThread *thread,
+                            const JSHandle<JSTaggedValue> &newTarget,
+                            uint64_t byteLength);
 };
-}  // namespace panda::ecmascript::builtins
+} // namespace panda::ecmascript::builtins
 
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_SHAREDARRAYBUFFER_H
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_SHAREDARRAYBUFFER_H

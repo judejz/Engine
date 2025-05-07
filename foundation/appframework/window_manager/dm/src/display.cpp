@@ -26,46 +26,37 @@ namespace OHOS::Rosen {
 
 class Display::Impl : public RefBase {
 public:
-    Impl(const std::string& name, sptr<DisplayInfo> info)
-    {
-        name_= name;
-        displayInfo_ = info;
-    }
-    ~Impl() = default;
-    DEFINE_VAR_FUNC_GET_SET(std::string, Name, name);
-    DEFINE_VAR_FUNC_GET_SET_WITH_LOCK(sptr<DisplayInfo>, DisplayInfo, displayInfo);
+  Impl(const std::string &name, sptr<DisplayInfo> info) {
+    name_ = name;
+    displayInfo_ = info;
+  }
+  ~Impl() = default;
+  DEFINE_VAR_FUNC_GET_SET(std::string, Name, name);
+  DEFINE_VAR_FUNC_GET_SET_WITH_LOCK(sptr<DisplayInfo>, DisplayInfo,
+                                    displayInfo);
 };
 
-Display::Display(const std::string& name, sptr<DisplayInfo> info)
-    : pImpl_(new Impl(name, info))
-{
+Display::Display(const std::string &name, sptr<DisplayInfo> info)
+    : pImpl_(new Impl(name, info)) {}
+
+Display::~Display() {}
+
+DisplayId Display::GetId() const {
+  return pImpl_->GetDisplayInfo()->GetDisplayId();
 }
 
-Display::~Display()
-{
+void Display::UpdateDisplayInfo(sptr<DisplayInfo> displayInfo) const {
+  if (displayInfo == nullptr) {
+    WLOGE("displayInfo is invalid");
+    return;
+  }
+  pImpl_->SetDisplayInfo(displayInfo);
 }
 
-DisplayId Display::GetId() const
-{
-    return pImpl_->GetDisplayInfo()->GetDisplayId();
-}
+void Display::UpdateDisplayInfo() const {}
 
-void Display::UpdateDisplayInfo(sptr<DisplayInfo> displayInfo) const
-{
-    if (displayInfo == nullptr) {
-        WLOGE("displayInfo is invalid");
-        return;
-    }
-    pImpl_->SetDisplayInfo(displayInfo);
-}
-
-void Display::UpdateDisplayInfo() const
-{
-}
-
-sptr<DisplayInfo> Display::GetDisplayInfo() const
-{
-    UpdateDisplayInfo();
-    return pImpl_->GetDisplayInfo();
+sptr<DisplayInfo> Display::GetDisplayInfo() const {
+  UpdateDisplayInfo();
+  return pImpl_->GetDisplayInfo();
 }
 } // namespace OHOS::Rosen

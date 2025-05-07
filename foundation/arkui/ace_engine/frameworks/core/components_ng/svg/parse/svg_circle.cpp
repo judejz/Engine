@@ -65,18 +65,12 @@ void SvgCircle::PrepareAnimation(const RefPtr<SvgAnimation>& animate)
 bool SvgCircle::ParseAndSetSpecializedAttr(const std::string& name, const std::string& value)
 {
     static const LinearMapNode<void (*)(const std::string&, SvgCircleAttribute&)> attrs[] = {
-        { DOM_SVG_CX,
-            [](const std::string& val, SvgCircleAttribute& attr) {
-                attr.cx = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_CY,
-            [](const std::string& val, SvgCircleAttribute& attr) {
-                attr.cy = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_R,
-            [](const std::string& val, SvgCircleAttribute& attr) {
-                attr.r = SvgAttributesParser::ParseDimension(val);
-            } },
+        { DOM_SVG_CX, [](const std::string& val,
+                          SvgCircleAttribute& attr) { attr.cx = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_CY, [](const std::string& val,
+                          SvgCircleAttribute& attr) { attr.cy = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_R, [](const std::string& val,
+                         SvgCircleAttribute& attr) { attr.r = SvgAttributesParser::ParseDimension(val); } },
     };
     auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), name.c_str());
     if (attrIter != -1) {

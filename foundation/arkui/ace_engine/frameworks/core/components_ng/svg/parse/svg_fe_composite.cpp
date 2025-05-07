@@ -58,7 +58,7 @@ bool ConvertStrToSvgFeOperatorType(const std::string& val, SvgFeOperatorType& ty
     }
     return false;
 }
-}
+} // namespace
 
 RefPtr<SvgNode> SvgFeComposite::Create()
 {
@@ -125,22 +125,14 @@ bool SvgFeComposite::ParseAndSetSpecializedAttr(const std::string& name, const s
                     attribute.in2.id = val;
                 }
             } },
-        { DOM_SVG_FE_K1,
-            [](const std::string& val, SvgFeCompositeAttribute& attr) {
-                attr.k1 = SvgAttributesParser::ParseDouble(val);
-            } },
-        { DOM_SVG_FE_K2,
-            [](const std::string& val, SvgFeCompositeAttribute& attr) {
-                attr.k2 = SvgAttributesParser::ParseDouble(val);
-            } },
-        { DOM_SVG_FE_K3,
-            [](const std::string& val, SvgFeCompositeAttribute& attr) {
-                attr.k3 = SvgAttributesParser::ParseDouble(val);
-            } },
-        { DOM_SVG_FE_K4,
-            [](const std::string& val, SvgFeCompositeAttribute& attr) {
-                attr.k4 = SvgAttributesParser::ParseDouble(val);
-            } },
+        { DOM_SVG_FE_K1, [](const std::string& val,
+                             SvgFeCompositeAttribute& attr) { attr.k1 = SvgAttributesParser::ParseDouble(val); } },
+        { DOM_SVG_FE_K2, [](const std::string& val,
+                             SvgFeCompositeAttribute& attr) { attr.k2 = SvgAttributesParser::ParseDouble(val); } },
+        { DOM_SVG_FE_K3, [](const std::string& val,
+                             SvgFeCompositeAttribute& attr) { attr.k3 = SvgAttributesParser::ParseDouble(val); } },
+        { DOM_SVG_FE_K4, [](const std::string& val,
+                             SvgFeCompositeAttribute& attr) { attr.k4 = SvgAttributesParser::ParseDouble(val); } },
         { DOM_SVG_FE_OPERATOR_TYPE,
             [](const std::string& val, SvgFeCompositeAttribute& attr) {
                 SvgFeOperatorType type = SvgFeOperatorType::FE_OVER;

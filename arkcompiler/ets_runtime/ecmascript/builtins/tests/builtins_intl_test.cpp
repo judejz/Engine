@@ -15,74 +15,82 @@
 
 #include "ecmascript/builtins/builtins_intl.h"
 
-#include "ecmascript/js_array.h"
 #include "ecmascript/global_env.h"
+#include "ecmascript/js_array.h"
 #include "ecmascript/tests/test_helper.h"
 
 using namespace panda::ecmascript;
 using namespace panda::ecmascript::builtins;
 
 namespace panda::test {
-class BuiltinsIntlTest : public BaseTestWithScope<true> {
-};
+class BuiltinsIntlTest : public BaseTestWithScope<true> {};
 
-HWTEST_F_L0(BuiltinsIntlTest, GetCanonicalLocales_001)
-{
-    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 6);
-    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-    ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
-    ecmaRuntimeCallInfo->SetCallArg(0, JSTaggedValue::Undefined());
+HWTEST_F_L0(BuiltinsIntlTest, GetCanonicalLocales_001) {
+  auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+      thread, JSTaggedValue::Undefined(), 6);
+  ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+  ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
+  ecmaRuntimeCallInfo->SetCallArg(0, JSTaggedValue::Undefined());
 
-    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-    JSTaggedValue resultObj = BuiltinsIntl::GetCanonicalLocales(ecmaRuntimeCallInfo);
-    JSHandle<JSArray> resultHandle(thread, resultObj);
-    EXPECT_EQ(resultHandle->GetArrayLength(), 0U);
+  [[maybe_unused]] auto prev =
+      TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+  JSTaggedValue resultObj =
+      BuiltinsIntl::GetCanonicalLocales(ecmaRuntimeCallInfo);
+  JSHandle<JSArray> resultHandle(thread, resultObj);
+  EXPECT_EQ(resultHandle->GetArrayLength(), 0U);
 }
 
-HWTEST_F_L0(BuiltinsIntlTest, GetCanonicalLocales_002)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<EcmaString> handleStr = factory->NewFromASCII("ko-kore-kr");
+HWTEST_F_L0(BuiltinsIntlTest, GetCanonicalLocales_002) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<EcmaString> handleStr = factory->NewFromASCII("ko-kore-kr");
 
-    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 6);
-    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-    ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
-    ecmaRuntimeCallInfo->SetCallArg(0, handleStr.GetTaggedValue());
+  auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+      thread, JSTaggedValue::Undefined(), 6);
+  ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+  ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
+  ecmaRuntimeCallInfo->SetCallArg(0, handleStr.GetTaggedValue());
 
-    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-    JSTaggedValue resultObj = BuiltinsIntl::GetCanonicalLocales(ecmaRuntimeCallInfo);
-    JSHandle<JSArray> resultHandle(thread, resultObj);
+  [[maybe_unused]] auto prev =
+      TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+  JSTaggedValue resultObj =
+      BuiltinsIntl::GetCanonicalLocales(ecmaRuntimeCallInfo);
+  JSHandle<JSArray> resultHandle(thread, resultObj);
 
-    JSHandle<TaggedArray> elements(thread, resultHandle->GetElements());
-    EXPECT_EQ(elements->GetLength(), 1U);
-    JSHandle<EcmaString> handleEcmaStr(thread, elements->Get(0));
-    EXPECT_STREQ("ko-Kore-KR", EcmaStringAccessor(handleEcmaStr).ToCString().c_str());
+  JSHandle<TaggedArray> elements(thread, resultHandle->GetElements());
+  EXPECT_EQ(elements->GetLength(), 1U);
+  JSHandle<EcmaString> handleEcmaStr(thread, elements->Get(0));
+  EXPECT_STREQ("ko-Kore-KR",
+               EcmaStringAccessor(handleEcmaStr).ToCString().c_str());
 }
 
-HWTEST_F_L0(BuiltinsIntlTest, GetCanonicalLocales_003)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+HWTEST_F_L0(BuiltinsIntlTest, GetCanonicalLocales_003) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
 
-    JSArray *arr = JSArray::ArrayCreate(thread, JSTaggedNumber(0)).GetObject<JSArray>();
-    JSHandle<JSTaggedValue> obj(thread, arr);
+  JSArray *arr =
+      JSArray::ArrayCreate(thread, JSTaggedNumber(0)).GetObject<JSArray>();
+  JSHandle<JSTaggedValue> obj(thread, arr);
 
-    JSHandle<JSTaggedValue> handleStr(factory->NewFromASCII("zh-Hans-Cn"));
-    PropertyDescriptor desc(thread, handleStr, true, true, true);
-    JSHandle<JSTaggedValue> key(factory->NewFromASCII("1"));
-    JSArray::DefineOwnProperty(thread, JSHandle<JSObject>(obj), key, desc);
+  JSHandle<JSTaggedValue> handleStr(factory->NewFromASCII("zh-Hans-Cn"));
+  PropertyDescriptor desc(thread, handleStr, true, true, true);
+  JSHandle<JSTaggedValue> key(factory->NewFromASCII("1"));
+  JSArray::DefineOwnProperty(thread, JSHandle<JSObject>(obj), key, desc);
 
-    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 6);
-    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-    ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
-    ecmaRuntimeCallInfo->SetCallArg(0, obj.GetTaggedValue());
+  auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+      thread, JSTaggedValue::Undefined(), 6);
+  ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+  ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
+  ecmaRuntimeCallInfo->SetCallArg(0, obj.GetTaggedValue());
 
-    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-    JSTaggedValue resultObj = BuiltinsIntl::GetCanonicalLocales(ecmaRuntimeCallInfo);
-    JSHandle<JSArray> resultHandle(thread, resultObj);
+  [[maybe_unused]] auto prev =
+      TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+  JSTaggedValue resultObj =
+      BuiltinsIntl::GetCanonicalLocales(ecmaRuntimeCallInfo);
+  JSHandle<JSArray> resultHandle(thread, resultObj);
 
-    JSHandle<TaggedArray> elements(thread, resultHandle->GetElements());
-    EXPECT_EQ(elements->GetLength(), 1U);
-    JSHandle<EcmaString> handleEcmaStr(thread, elements->Get(0));
-    EXPECT_STREQ("zh-Hans-CN", EcmaStringAccessor(handleEcmaStr).ToCString().c_str());
+  JSHandle<TaggedArray> elements(thread, resultHandle->GetElements());
+  EXPECT_EQ(elements->GetLength(), 1U);
+  JSHandle<EcmaString> handleEcmaStr(thread, elements->Get(0));
+  EXPECT_STREQ("zh-Hans-CN",
+               EcmaStringAccessor(handleEcmaStr).ToCString().c_str());
 }
 } // namespace panda::test

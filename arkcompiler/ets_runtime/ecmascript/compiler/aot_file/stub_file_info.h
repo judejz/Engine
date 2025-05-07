@@ -21,104 +21,94 @@
 namespace panda::ecmascript {
 class PUBLIC_API StubFileInfo : public AOTFileInfo {
 public:
-    StubFileInfo() = default;
-    ~StubFileInfo() override = default;
-    void Save(const std::string &filename, Triple triple);
+  StubFileInfo() = default;
+  ~StubFileInfo() override = default;
+  void Save(const std::string &filename, Triple triple);
 
-    void AddModuleDes(ModuleSectionDes &moduleDes)
-    {
-        des_.emplace_back(moduleDes);
-        for (auto &s : moduleDes.GetSectionsInfo()) {
-            auto sec = ElfSection(s.first);
-            if (sec.isSequentialAOTSec()) {
-                accumulateTotalSize(s.second.second);
-            }
-        }
-        accumulateTotalSize(moduleDes.GetArkStackMapSize());
+  void AddModuleDes(ModuleSectionDes &moduleDes) {
+    des_.emplace_back(moduleDes);
+    for (auto &s : moduleDes.GetSectionsInfo()) {
+      auto sec = ElfSection(s.first);
+      if (sec.isSequentialAOTSec()) {
+        accumulateTotalSize(s.second.second);
+      }
     }
+    accumulateTotalSize(moduleDes.GetArkStackMapSize());
+  }
 
-    uint64_t GetAsmStubAddr() const
-    {
-        return reinterpret_cast<uint64_t>(asmStubAddr_);
+  uint64_t GetAsmStubAddr() const {
+    return reinterpret_cast<uint64_t>(asmStubAddr_);
+  }
+
+  uint32_t GetAsmStubSize() const {
+    return static_cast<uint32_t>(asmStubSize_);
+  }
+
+  void SetAsmStubAddr(void *addr) { asmStubAddr_ = addr; }
+
+  void SetAsmStubAddr(uintptr_t addr) {
+    asmStubAddr_ = reinterpret_cast<void *>(addr);
+  }
+
+  void SetAsmStubSize(size_t size) { asmStubSize_ = size; }
+
+  void FillAsmStubTempHolder(uint8_t *buffer, size_t bufferSize) {
+    asmStubTempHolder_.resize(bufferSize);
+    if (memcpy_s(asmStubTempHolder_.data(), bufferSize, buffer, bufferSize) !=
+        EOK) {
+      LOG_FULL(FATAL) << "memcpy_s failed";
+      return;
     }
+    SetAsmStubAddr(asmStubTempHolder_.data());
+    SetAsmStubSize(bufferSize);
+  }
 
-    uint32_t GetAsmStubSize() const
-    {
-        return static_cast<uint32_t>(asmStubSize_);
+  void AddAsmStubELFInfo(const std::vector<const CallSignature *> &asmCallSigns,
+                         const std::vector<size_t> &stubsOffset) {
+    ASSERT(stubsOffset.size() > 0);
+    if (asmCallSigns.size() != stubsOffset.size() - 1) {
+      return;
     }
-
-    void SetAsmStubAddr(void *addr)
-    {
-        asmStubAddr_ = addr;
+    size_t stubsNum = asmCallSigns.size();
+    for (size_t i = 0; i < stubsNum; i++) {
+      std::string name = asmCallSigns[i]->GetName();
+      uint32_t offset = static_cast<uint32_t>(stubsOffset[i]);
+      asmStubELFInfo_.emplace_back(std::make_pair(name, offset));
     }
+    asmStubELFInfo_.emplace_back(std::make_pair(
+        "asm_stub", static_cast<uint32_t>(stubsOffset[stubsNum])));
+  }
 
-    void SetAsmStubAddr(uintptr_t addr)
-    {
-        asmStubAddr_ = reinterpret_cast<void *>(addr);
+  void RegisterToDebugger() {
+    if (fileMapMem_.GetOriginAddr() != nullptr) {
+      jit_debug::RegisterStubAnToDebugger(
+          (const char *)fileMapMem_.GetOriginAddr());
     }
+  }
 
-    void SetAsmStubSize(size_t size)
-    {
-        asmStubSize_ = size;
+  void UnregisterFromDebugger() {
+    if (fileMapMem_.GetOriginAddr() != nullptr) {
+      jit_debug::UnregisterStubAnFromDebugger(
+          (const char *)fileMapMem_.GetOriginAddr());
     }
+  }
 
-    void FillAsmStubTempHolder(uint8_t *buffer, size_t bufferSize)
-    {
-        asmStubTempHolder_.resize(bufferSize);
-        if (memcpy_s(asmStubTempHolder_.data(), bufferSize, buffer, bufferSize) != EOK) {
-            LOG_FULL(FATAL) << "memcpy_s failed";
-            return;
-        }
-        SetAsmStubAddr(asmStubTempHolder_.data());
-        SetAsmStubSize(bufferSize);
-    }
-
-    void AddAsmStubELFInfo(const std::vector<const CallSignature*> &asmCallSigns,
-                           const std::vector<size_t> &stubsOffset)
-    {
-        ASSERT(stubsOffset.size() > 0);
-        if (asmCallSigns.size() != stubsOffset.size() - 1) {
-            return;
-        }
-        size_t stubsNum = asmCallSigns.size();
-        for (size_t i = 0; i < stubsNum; i++) {
-            std::string name = asmCallSigns[i]->GetName();
-            uint32_t offset = static_cast<uint32_t>(stubsOffset[i]);
-            asmStubELFInfo_.emplace_back(std::make_pair(name, offset));
-        }
-        asmStubELFInfo_.emplace_back(std::make_pair("asm_stub", static_cast<uint32_t>(stubsOffset[stubsNum])));
-    }
-
-    void RegisterToDebugger()
-    {
-        if (fileMapMem_.GetOriginAddr() != nullptr) {
-            jit_debug::RegisterStubAnToDebugger((const char *)fileMapMem_.GetOriginAddr());
-        }
-    }
-
-    void UnregisterFromDebugger()
-    {
-        if (fileMapMem_.GetOriginAddr() != nullptr) {
-            jit_debug::UnregisterStubAnFromDebugger((const char *)fileMapMem_.GetOriginAddr());
-        }
-    }
-
-    void Dump() const DUMP_API_ATTR;
+  void Dump() const DUMP_API_ATTR;
 
 private:
-    static constexpr uint32_t ASMSTUB_MODULE_NUM = 4;
+  static constexpr uint32_t ASMSTUB_MODULE_NUM = 4;
 
-    bool MmapLoad(const std::string &fileName);
+  bool MmapLoad(const std::string &fileName);
 #ifndef PANDA_TARGET_OHOS
-    bool Load();
+  bool Load();
 #endif
-    const std::vector<ElfSecName> &GetDumpSectionNames();
-    void *asmStubAddr_ {nullptr};
-    size_t asmStubSize_ {0};
-    std::vector<int> asmStubTempHolder_ {};
-    std::vector<std::pair<std::string, uint32_t>> asmStubELFInfo_ {};
+  const std::vector<ElfSecName> &GetDumpSectionNames();
+  void *asmStubAddr_{nullptr};
+  size_t asmStubSize_{0};
+  std::vector<int> asmStubTempHolder_{};
+  std::vector<std::pair<std::string, uint32_t>> asmStubELFInfo_{};
 
-    friend class AnFileDataManager;
+  friend class AnFileDataManager;
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_COMPILER_AOT_FILE_STUB_FILE_INFO_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_COMPILER_AOT_FILE_STUB_FILE_INFO_H

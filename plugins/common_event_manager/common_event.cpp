@@ -18,8 +18,8 @@
 #include <strstream>
 
 #include "log.h"
-#include "plugin_utils.h"
 #include "nlohmann/json.hpp"
+#include "plugin_utils.h"
 namespace OHOS {
 namespace Plugin {
 static const std::string COMMON_EVENT_PUBLISH_DATA = "data";

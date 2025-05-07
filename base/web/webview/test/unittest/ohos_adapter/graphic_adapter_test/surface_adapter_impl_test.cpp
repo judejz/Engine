@@ -26,7 +26,7 @@ namespace OHOS::NWeb {
 namespace {
 const int32_t DEFAULT_WIDTH = 1396;
 const int32_t DEFAULT_HEIGHT = 1396;
-}
+} // namespace
 class BufferConsumerListenerTest : public IBufferConsumerListenerAdapter {
 public:
     BufferConsumerListenerTest() = default;

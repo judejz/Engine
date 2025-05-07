@@ -15,213 +15,200 @@
 
 #include "dynamicContext.h"
 
-#include <compiler/core/pandagen.h>
 #include <compiler/base/catchTable.h>
+#include <compiler/core/pandagen.h>
 #include <ir/expressions/identifier.h>
-#include <ir/statements/tryStatement.h>
 #include <ir/statements/blockStatement.h>
 #include <ir/statements/labelledStatement.h>
+#include <ir/statements/tryStatement.h>
 
 namespace panda::es2panda::compiler {
-DynamicContext::DynamicContext(PandaGen *pg, LabelTarget target) : pg_(pg), target_(target), prev_(pg_->dynamicContext_)
-{
-    pg_->dynamicContext_ = this;
+DynamicContext::DynamicContext(PandaGen *pg, LabelTarget target)
+    : pg_(pg), target_(target), prev_(pg_->dynamicContext_) {
+  pg_->dynamicContext_ = this;
 }
 
-DynamicContext::~DynamicContext()
-{
-    pg_->dynamicContext_ = prev_;
+DynamicContext::~DynamicContext() { pg_->dynamicContext_ = prev_; }
+
+LabelContext::LabelContext(PandaGen *pg,
+                           const ir::LabelledStatement *labelledStmt)
+    : DynamicContext(pg, LabelTarget(labelledStmt->Ident()->Name())),
+      labelledStmt_(labelledStmt) {
+  if (!labelledStmt->Body()->IsBlockStatement() &&
+      !labelledStmt->Body()->IsIfStatement() &&
+      !labelledStmt->Body()->IsBreakStatement()) {
+    return;
+  }
+
+  label_ = pg->AllocLabel();
+  target_.SetBreakTarget(label_);
 }
 
-LabelContext::LabelContext(PandaGen *pg, const ir::LabelledStatement *labelledStmt)
-    : DynamicContext(pg, LabelTarget(labelledStmt->Ident()->Name())), labelledStmt_(labelledStmt)
-{
-    if (!labelledStmt->Body()->IsBlockStatement() && !labelledStmt->Body()->IsIfStatement() &&
-        !labelledStmt->Body()->IsBreakStatement()) {
-        return;
-    }
+LabelContext::~LabelContext() {
+  if (!label_) {
+    return;
+  }
 
-    label_ = pg->AllocLabel();
-    target_.SetBreakTarget(label_);
+  pg_->SetLabel(labelledStmt_, label_);
 }
 
-LabelContext::~LabelContext()
-{
-    if (!label_) {
-        return;
-    }
+LexEnvContext::LexEnvContext(VariableEnvScope *envScope, PandaGen *pg,
+                             LabelTarget target)
+    : DynamicContext(pg, target), envScope_(envScope) {
+  if (!envScope_->HasEnv()) {
+    return;
+  }
 
-    pg_->SetLabel(labelledStmt_, label_);
+  catchTable_ = pg_->CreateCatchTable();
+  const auto &labelSet = catchTable_->LabelSet();
+  const auto *node = envScope_->Scope()->Node();
+
+  pg_->SetLabel(node, labelSet.TryBegin());
 }
 
-LexEnvContext::LexEnvContext(VariableEnvScope *envScope, PandaGen *pg, LabelTarget target)
-    : DynamicContext(pg, target), envScope_(envScope)
-{
-    if (!envScope_->HasEnv()) {
-        return;
-    }
+LexEnvContext::~LexEnvContext() {
+  if (!envScope_->HasEnv()) {
+    return;
+  }
 
-    catchTable_ = pg_->CreateCatchTable();
-    const auto &labelSet = catchTable_->LabelSet();
-    const auto *node = envScope_->Scope()->Node();
+  const auto &labelSet = catchTable_->LabelSet();
+  const auto *node = envScope_->Scope()->Node();
 
-    pg_->SetLabel(node, labelSet.TryBegin());
+  pg_->SetLabel(node, labelSet.TryEnd());
+  pg_->Branch(node, labelSet.CatchEnd());
+
+  pg_->SetLabel(node, labelSet.CatchBegin());
+  pg_->PopLexEnv(node);
+  pg_->EmitThrow(node);
+  pg_->SetLabel(node, labelSet.CatchEnd());
+  pg_->PopLexEnv(node);
 }
 
-LexEnvContext::~LexEnvContext()
-{
-    if (!envScope_->HasEnv()) {
-        return;
-    }
+bool LexEnvContext::HasTryCatch() const { return envScope_->HasEnv(); }
 
-    const auto &labelSet = catchTable_->LabelSet();
-    const auto *node = envScope_->Scope()->Node();
+void LexEnvContext::AbortContext(
+    [[maybe_unused]] ControlFlowChange cfc,
+    [[maybe_unused]] const util::StringView &targetLabel) {
+  if (!envScope_->HasEnv()) {
+    return;
+  }
 
-    pg_->SetLabel(node, labelSet.TryEnd());
-    pg_->Branch(node, labelSet.CatchEnd());
+  const auto *node = envScope_->Scope()->Node();
+  if (node->IsForUpdateStatement()) {
+    return;
+  }
 
-    pg_->SetLabel(node, labelSet.CatchBegin());
-    pg_->PopLexEnv(node);
-    pg_->EmitThrow(node);
-    pg_->SetLabel(node, labelSet.CatchEnd());
-    pg_->PopLexEnv(node);
+  pg_->PopLexEnv(node);
 }
 
-bool LexEnvContext::HasTryCatch() const
-{
-    return envScope_->HasEnv();
+IteratorContext::IteratorContext(PandaGen *pg, const Iterator &iterator,
+                                 LabelTarget target)
+    : DynamicContext(pg, target), iterator_(iterator),
+      catchTable_(pg->CreateCatchTable()) {
+  const auto &labelSet = catchTable_->LabelSet();
+  pg_->SetLabel(iterator_.Node(), labelSet.TryBegin());
 }
 
-void LexEnvContext::AbortContext([[maybe_unused]] ControlFlowChange cfc,
-                                 [[maybe_unused]] const util::StringView &targetLabel)
-{
-    if (!envScope_->HasEnv()) {
-        return;
-    }
+IteratorContext::~IteratorContext() {
+  const auto &labelSet = catchTable_->LabelSet();
+  const auto *node = iterator_.Node();
 
-    const auto *node = envScope_->Scope()->Node();
-    if (node->IsForUpdateStatement()) {
-        return;
-    }
+  pg_->SetLabel(node, labelSet.TryEnd());
+  pg_->Branch(node, labelSet.CatchEnd());
 
-    pg_->PopLexEnv(node);
+  pg_->SetLabel(node, labelSet.CatchBegin());
+  iterator_.Close(true);
+  pg_->SetLabel(node, labelSet.CatchEnd());
 }
 
-IteratorContext::IteratorContext(PandaGen *pg, const Iterator &iterator, LabelTarget target)
-    : DynamicContext(pg, target), iterator_(iterator), catchTable_(pg->CreateCatchTable())
-{
-    const auto &labelSet = catchTable_->LabelSet();
-    pg_->SetLabel(iterator_.Node(), labelSet.TryBegin());
+void IteratorContext::AbortContext(
+    [[maybe_unused]] ControlFlowChange cfc,
+    [[maybe_unused]] const util::StringView &targetLabel) {
+  if (cfc == ControlFlowChange::CONTINUE &&
+      target_.ContinueLabel() == targetLabel) {
+    return;
+  }
+
+  iterator_.Close(false);
 }
 
-IteratorContext::~IteratorContext()
-{
-    const auto &labelSet = catchTable_->LabelSet();
-    const auto *node = iterator_.Node();
-
-    pg_->SetLabel(node, labelSet.TryEnd());
-    pg_->Branch(node, labelSet.CatchEnd());
-
-    pg_->SetLabel(node, labelSet.CatchBegin());
-    iterator_.Close(true);
-    pg_->SetLabel(node, labelSet.CatchEnd());
+DestructuringIteratorContext::DestructuringIteratorContext(
+    PandaGen *pg, const DestructuringIterator &iterator)
+    : DynamicContext(pg, {}), iterator_(iterator),
+      catchTable_(pg->CreateCatchTable()) {
+  const auto &labelSet = catchTable_->LabelSet();
+  pg_->SetLabel(iterator_.Node(), labelSet.TryBegin());
 }
 
-void IteratorContext::AbortContext([[maybe_unused]] ControlFlowChange cfc,
-                                   [[maybe_unused]] const util::StringView &targetLabel)
-{
-    if (cfc == ControlFlowChange::CONTINUE && target_.ContinueLabel() == targetLabel) {
-        return;
-    }
+DestructuringIteratorContext::~DestructuringIteratorContext() {
+  const auto &labelSet = catchTable_->LabelSet();
+  const auto *node = iterator_.Node();
 
-    iterator_.Close(false);
+  pg_->SetLabel(node, labelSet.TryEnd());
+
+  // Normal completion
+  pg_->LoadAccumulator(node, iterator_.Done());
+  pg_->BranchIfTrue(node, labelSet.CatchEnd());
+  iterator_.Close(false);
+
+  pg_->Branch(node, labelSet.CatchEnd());
+
+  Label *end = pg_->AllocLabel();
+  pg_->SetLabel(node, labelSet.CatchBegin());
+  pg_->StoreAccumulator(node, iterator_.Result());
+  pg_->LoadAccumulator(node, iterator_.Done());
+
+  pg_->BranchIfTrue(node, end);
+  pg_->LoadAccumulator(node, iterator_.Result());
+  iterator_.Close(true);
+  pg_->SetLabel(node, end);
+  pg_->LoadAccumulator(node, iterator_.Result());
+  pg_->EmitThrow(node);
+  pg_->SetLabel(node, labelSet.CatchEnd());
 }
 
-DestructuringIteratorContext::DestructuringIteratorContext(PandaGen *pg, const DestructuringIterator &iterator)
-    : DynamicContext(pg, {}), iterator_(iterator), catchTable_(pg->CreateCatchTable())
-{
-    const auto &labelSet = catchTable_->LabelSet();
-    pg_->SetLabel(iterator_.Node(), labelSet.TryBegin());
+void DestructuringIteratorContext::AbortContext(
+    ControlFlowChange cfc, const util::StringView &targetLabel) {
+  if (cfc == ControlFlowChange::CONTINUE &&
+      target_.ContinueLabel() == targetLabel) {
+    return;
+  }
+
+  iterator_.Close(false);
 }
 
-DestructuringIteratorContext::~DestructuringIteratorContext()
-{
-    const auto &labelSet = catchTable_->LabelSet();
-    const auto *node = iterator_.Node();
+void TryContext::InitFinalizer() {
+  ASSERT(tryStmt_);
 
-    pg_->SetLabel(node, labelSet.TryEnd());
+  if (!hasFinalizer_ || !tryStmt_->FinallyBlock()) {
+    return;
+  }
 
-    // Normal completion
-    pg_->LoadAccumulator(node, iterator_.Done());
-    pg_->BranchIfTrue(node, labelSet.CatchEnd());
-    iterator_.Close(false);
-
-    pg_->Branch(node, labelSet.CatchEnd());
-
-    Label *end = pg_->AllocLabel();
-    pg_->SetLabel(node, labelSet.CatchBegin());
-    pg_->StoreAccumulator(node, iterator_.Result());
-    pg_->LoadAccumulator(node, iterator_.Done());
-
-    pg_->BranchIfTrue(node, end);
-    pg_->LoadAccumulator(node, iterator_.Result());
-    iterator_.Close(true);
-    pg_->SetLabel(node, end);
-    pg_->LoadAccumulator(node, iterator_.Result());
-    pg_->EmitThrow(node);
-    pg_->SetLabel(node, labelSet.CatchEnd());
+  finalizerRun_ = pg_->AllocReg();
+  pg_->StoreConst(tryStmt_, finalizerRun_, Constant::JS_UNDEFINED);
 }
 
-void DestructuringIteratorContext::AbortContext(ControlFlowChange cfc, const util::StringView &targetLabel)
-{
-    if (cfc == ControlFlowChange::CONTINUE && target_.ContinueLabel() == targetLabel) {
-        return;
-    }
+void TryContext::InitCatchTable() { catchTable_ = pg_->CreateCatchTable(); }
 
-    iterator_.Close(false);
+const TryLabelSet &TryContext::LabelSet() const {
+  return catchTable_->LabelSet();
 }
 
-void TryContext::InitFinalizer()
-{
-    ASSERT(tryStmt_);
+bool TryContext::HasFinalizer() const { return hasFinalizer_; }
 
-    if (!hasFinalizer_ || !tryStmt_->FinallyBlock()) {
-        return;
-    }
+void TryContext::EmitFinalizer() {
+  if (!hasFinalizer_ || inFinalizer_ || !tryStmt_->FinallyBlock()) {
+    return;
+  }
 
-    finalizerRun_ = pg_->AllocReg();
-    pg_->StoreConst(tryStmt_, finalizerRun_, Constant::JS_UNDEFINED);
+  inFinalizer_ = true;
+  tryStmt_->FinallyBlock()->Compile(pg_);
+  inFinalizer_ = false;
 }
 
-void TryContext::InitCatchTable()
-{
-    catchTable_ = pg_->CreateCatchTable();
+void TryContext::AbortContext(
+    [[maybe_unused]] ControlFlowChange cfc,
+    [[maybe_unused]] const util::StringView &targetLabel) {
+  EmitFinalizer();
 }
-
-const TryLabelSet &TryContext::LabelSet() const
-{
-    return catchTable_->LabelSet();
-}
-
-bool TryContext::HasFinalizer() const
-{
-    return hasFinalizer_;
-}
-
-void TryContext::EmitFinalizer()
-{
-    if (!hasFinalizer_ || inFinalizer_ || !tryStmt_->FinallyBlock()) {
-        return;
-    }
-
-    inFinalizer_ = true;
-    tryStmt_->FinallyBlock()->Compile(pg_);
-    inFinalizer_ = false;
-}
-
-void TryContext::AbortContext([[maybe_unused]] ControlFlowChange cfc,
-                              [[maybe_unused]] const util::StringView &targetLabel)
-{
-    EmitFinalizer();
-}
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler

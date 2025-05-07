@@ -16,24 +16,33 @@
 #ifndef AVCODECLIST_PARCEL_H
 #define AVCODECLIST_PARCEL_H
 
-#include <vector>
-#include "message_parcel.h"
 #include "avcodec_info.h"
+#include "message_parcel.h"
+#include <vector>
 
 namespace OHOS {
 namespace Media {
 class AVCodecListParcel {
 public:
-    AVCodecListParcel() = delete;
-    ~AVCodecListParcel() = delete;
+  AVCodecListParcel() = delete;
+  ~AVCodecListParcel() = delete;
 
-    static bool Marshalling(MessageParcel &parcel, const std::vector<CapabilityData> &capabilityDataArray);
-    static bool Marshalling(MessageParcel &parcel, const std::map<ImgSize, Range> &mapSizeToRange);
-    static bool Marshalling(MessageParcel &parcel, const std::map<int32_t, std::vector<int32_t>> &mapIntToVec);
+  static bool
+  Marshalling(MessageParcel &parcel,
+              const std::vector<CapabilityData> &capabilityDataArray);
+  static bool Marshalling(MessageParcel &parcel,
+                          const std::map<ImgSize, Range> &mapSizeToRange);
+  static bool
+  Marshalling(MessageParcel &parcel,
+              const std::map<int32_t, std::vector<int32_t>> &mapIntToVec);
 
-    static bool Unmarshalling(MessageParcel &parcel, std::vector<CapabilityData> &capabilityDataArray);
-    static bool Unmarshalling(MessageParcel &parcel, std::map<ImgSize, Range> &mapSizeToRange);
-    static bool Unmarshalling(MessageParcel &parcel, std::map<int32_t, std::vector<int32_t>> &mapIntToVec);
+  static bool Unmarshalling(MessageParcel &parcel,
+                            std::vector<CapabilityData> &capabilityDataArray);
+  static bool Unmarshalling(MessageParcel &parcel,
+                            std::map<ImgSize, Range> &mapSizeToRange);
+  static bool
+  Unmarshalling(MessageParcel &parcel,
+                std::map<int32_t, std::vector<int32_t>> &mapIntToVec);
 };
 } // namespace Media
 } // namespace OHOS

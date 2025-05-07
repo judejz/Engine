@@ -18,12 +18,12 @@
 #define protected public
 #define private public
 
-#include "base/utils/utils.h"
-#include "core/components_ng/render/drawing_prop_convertor.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
+#include "base/utils/utils.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/text_style.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
+#include "core/components_ng/render/drawing_prop_convertor.h"
 
 #undef private
 #undef protected
@@ -33,7 +33,7 @@ using namespace testing::ext;
 
 namespace OHOS::Ace {
 namespace {
-std::vector<std::string> FONT_FAMILIES {"test"};
+std::vector<std::string> FONT_FAMILIES { "test" };
 
 constexpr uint8_t NUM1 = 1;
 constexpr uint8_t NUM55 = 55;
@@ -46,21 +46,21 @@ constexpr double FONT_SIZE_0 = 0.0;
 const Color TEST_COLOR = Color::FromARGB(1, 55, 155, 255);
 const Color TEXT_COLOR_RED = Color::RED;
 
-const NG::RectF TEST_RECT = {10.0f, 10.0f, 20.0f, 20.0f};
-const NG::PointF TEST_POINT = {10.0f, 20.0f};
+const NG::RectF TEST_RECT = { 10.0f, 10.0f, 20.0f, 20.0f };
+const NG::PointF TEST_POINT = { 10.0f, 20.0f };
 
-const FontWeight FONT_WEIGHT {0};
-const FontStyle FONT_STYLE {0};
+const FontWeight FONT_WEIGHT { 0 };
+const FontStyle FONT_STYLE { 0 };
 
-const Dimension WORD_SPACING_PX {1.0, DimensionUnit::PX};
-const Dimension WORD_SPACING_PERCENT {10.0, DimensionUnit::PERCENT};
-const Dimension LINE_HIGHT_PX {5.0, DimensionUnit::PX};
-const Dimension LINE_HIGHT_PERCENT {10.0, DimensionUnit::PERCENT};
-const Dimension LETTER_SPACING {2.0, DimensionUnit::PX};
-const Dimension FONT_SIZE_FP {14.0, DimensionUnit::FP};
-const Dimension FONT_SIZE_PX_0 {0.0, DimensionUnit::PX};
-const Dimension FONT_SIZE_PX_5 {5.0, DimensionUnit::PX};
-}
+const Dimension WORD_SPACING_PX { 1.0, DimensionUnit::PX };
+const Dimension WORD_SPACING_PERCENT { 10.0, DimensionUnit::PERCENT };
+const Dimension LINE_HIGHT_PX { 5.0, DimensionUnit::PX };
+const Dimension LINE_HIGHT_PERCENT { 10.0, DimensionUnit::PERCENT };
+const Dimension LETTER_SPACING { 2.0, DimensionUnit::PX };
+const Dimension FONT_SIZE_FP { 14.0, DimensionUnit::FP };
+const Dimension FONT_SIZE_PX_0 { 0.0, DimensionUnit::PX };
+const Dimension FONT_SIZE_PX_5 { 5.0, DimensionUnit::PX };
+} // namespace
 
 class DrawingPropConvertorTestNg : public testing::Test {
 public:
@@ -335,7 +335,7 @@ HWTEST_F(DrawingPropConvertorTestNg, DrawingPropConvertorTestNg010, TestSize.Lev
             default:
                 EXPECT_EQ(retTextDecoration, RSTextDecoration::NONE);
                 break;
-            }
+        }
     }
 }
 

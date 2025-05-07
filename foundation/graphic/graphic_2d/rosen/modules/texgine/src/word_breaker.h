@@ -17,9 +17,8 @@
 #define ROSEN_MODULES_TEXGINE_SRC_WORD_BREAKER_H
 
 #include <memory>
-#include <vector>
-
 #include <unicode/brkiter.h>
+#include <vector>
 
 #include "texgine/typography.h"
 
@@ -28,9 +27,9 @@ namespace Rosen {
 namespace TextEngine {
 class WordBreaker {
 public:
-    void SetLocale(const icu::Locale &locale);
+    void SetLocale(const icu::Locale& locale);
     void SetRange(size_t start, size_t end);
-    std::vector<Boundary> GetBoundary(const std::vector<uint16_t> &u16str, bool isWordInstance = false);
+    std::vector<Boundary> GetBoundary(const std::vector<uint16_t>& u16str, bool isWordInstance = false);
 
 private:
     icu::Locale locale_ = icu::Locale::getDefault();

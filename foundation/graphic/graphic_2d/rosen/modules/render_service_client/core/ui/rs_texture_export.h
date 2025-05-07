@@ -15,8 +15,8 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_UI_RS_TEXTURE_EXPORT_H
 #define RENDER_SERVICE_CLIENT_CORE_UI_RS_TEXTURE_EXPORT_H
 
-#include "ui/rs_ui_director.h"
 #include "ui/rs_node.h"
+#include "ui/rs_ui_director.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -28,6 +28,7 @@ public:
     bool DoTextureExport();
     void StopTextureExport();
     void UpdateBufferInfo(float x, float y, float width, float height);
+
 private:
     std::shared_ptr<RSUIDirector> rsUiDirector_;
     std::shared_ptr<RSNode> rootNode_;

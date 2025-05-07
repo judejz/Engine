@@ -20,9 +20,9 @@ namespace OHOS {
 namespace Media {
 class DecodeListener {
 public:
-    DecodeListener() = default;
-    virtual ~DecodeListener() = default;
-    virtual void OnEvent(int event) = 0;
+  DecodeListener() = default;
+  virtual ~DecodeListener() = default;
+  virtual void OnEvent(int event) = 0;
 };
 } // namespace Media
 } // namespace OHOS

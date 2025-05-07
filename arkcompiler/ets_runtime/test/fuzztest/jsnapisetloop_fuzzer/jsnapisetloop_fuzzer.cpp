@@ -13,52 +13,49 @@
  * limitations under the License.
  */
 
-#include "ecmascript/napi/include/jsnapi.h"
-#include "ecmascript/js_runtime_options.h"
 #include "jsnapisetloop_fuzzer.h"
+#include "ecmascript/js_runtime_options.h"
+#include "ecmascript/napi/include/jsnapi.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void JSNApiSetLoopFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (data == nullptr || size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        void *ptr = reinterpret_cast<void*>(const_cast<uint8_t*>(data));
-        JSNApi::SetLoop(vm, ptr);
-        JSNApi::DestroyJSVM(vm);
-    }
-
-    void JSNApiSynchronizVMInfoFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (data == nullptr || size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        uint8_t *ptr = nullptr;
-        ptr = const_cast<uint8_t*>(data);
-        JSRuntimeOptions option1;
-        EcmaVM *hostVM = JSNApi::CreateEcmaVM(option1);
-        JSNApi::SynchronizVMInfo(vm, hostVM);
-        JSNApi::DestroyJSVM(vm);
-        JSNApi::DestroyJSVM(hostVM);
-    }
+void JSNApiSetLoopFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  void *ptr = reinterpret_cast<void *>(const_cast<uint8_t *>(data));
+  JSNApi::SetLoop(vm, ptr);
+  JSNApi::DestroyJSVM(vm);
 }
 
+void JSNApiSynchronizVMInfoFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  uint8_t *ptr = nullptr;
+  ptr = const_cast<uint8_t *>(data);
+  JSRuntimeOptions option1;
+  EcmaVM *hostVM = JSNApi::CreateEcmaVM(option1);
+  JSNApi::SynchronizVMInfo(vm, hostVM);
+  JSNApi::DestroyJSVM(vm);
+  JSNApi::DestroyJSVM(hostVM);
+}
+} // namespace OHOS
+
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSNApiSetLoopFuzzTest(data, size);
-    OHOS::JSNApiSynchronizVMInfoFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSNApiSetLoopFuzzTest(data, size);
+  OHOS::JSNApiSynchronizVMInfoFuzzTest(data, size);
+  return 0;
 }

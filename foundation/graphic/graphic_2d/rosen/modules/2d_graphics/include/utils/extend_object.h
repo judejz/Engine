@@ -41,4 +41,4 @@ public:
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
-#endif  // DRAWING_EXTEND_OBJECT_H
+#endif // DRAWING_EXTEND_OBJECT_H

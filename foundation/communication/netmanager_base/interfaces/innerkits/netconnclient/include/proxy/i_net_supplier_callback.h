@@ -16,8 +16,8 @@
 #ifndef I_NET_SUPPLIER_CALLBACK_H
 #define I_NET_SUPPLIER_CALLBACK_H
 
-#include <string>
 #include <set>
+#include <string>
 
 #include "conn_ipc_interface_code.h"
 #include "iremote_broker.h"
@@ -30,12 +30,13 @@ namespace NetManagerStandard {
 class INetSupplierCallback : public IRemoteBroker {
 public:
     virtual ~INetSupplierCallback() = default;
+
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetSupplierCallback");
 
 public:
     virtual int32_t RequestNetwork(const std::string &ident, const std::set<NetCap> &netCaps,
-        const NetRequest &netrequest = {}) = 0;
+                                   const NetRequest &netrequest = {}) = 0;
     virtual int32_t ReleaseNetwork(const std::string &ident, const std::set<NetCap> &netCaps) = 0;
 };
 } // namespace NetManagerStandard

@@ -109,9 +109,9 @@ static std::string RemoveQuotes(const std::string& str)
     if (str.empty() || str.front() != '\"' || str.back() != '\"') {
         return str;
     }
-    const int start = 1; // The starting position of string.
+    const int start = 1;                              // The starting position of string.
     const int end = static_cast<int>(str.size()) - 2; // End position of string.
-    return str.substr(start, end); // Remove quotation marks from both ends.
+    return str.substr(start, end);                    // Remove quotation marks from both ends.
 }
 
 void CopyTextStyleSymbol(const TextStyle& style, SPText::TextStyle& textStyle)
@@ -155,8 +155,8 @@ void SplitTextStyleConvert(SPText::TextStyle& textStyle, const TextStyle& style)
             textStyle.fontVariations.SetAxisValue(axis, value);
         }
     } else {
-        textStyle.fontVariations.SetAxisValue(WGHT_AXIS,
-            (static_cast<float>(style.fontWeight) + 1.0) * FONT_WEIGHT_MULTIPLE);
+        textStyle.fontVariations.SetAxisValue(
+            WGHT_AXIS, (static_cast<float>(style.fontWeight) + 1.0) * FONT_WEIGHT_MULTIPLE);
     }
 }
 

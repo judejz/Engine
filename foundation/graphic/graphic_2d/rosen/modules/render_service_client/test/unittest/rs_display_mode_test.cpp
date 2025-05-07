@@ -14,9 +14,10 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "common/rs_common_def.h"
-#include "ui/rs_display_node.h"
 #include "transaction/rs_transaction.h"
+#include "ui/rs_display_node.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -45,12 +46,12 @@ void RSDisplayModeTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueI5CAAF
  */
-HWTEST_F(RSDisplayModeTest, CreateExpand, Function | MediumTest  | Level2)
+HWTEST_F(RSDisplayModeTest, CreateExpand, Function | MediumTest | Level2)
 {
     /**
-    * step1. create RSDisplayNode
-    */
-    RSDisplayNodeConfig config  = {screenId1, false, 0};
+     * step1. create RSDisplayNode
+     */
+    RSDisplayNodeConfig config = { screenId1, false, 0 };
     RSDisplayNode::SharedPtr displayNode = RSDisplayNode::Create(config);
     ASSERT_TRUE(displayNode != nullptr);
 
@@ -58,13 +59,13 @@ HWTEST_F(RSDisplayModeTest, CreateExpand, Function | MediumTest  | Level2)
     EXPECT_EQ(isMirrorDisplay, false);
 
     /**
-    * step2. flush commands
-    */
+     * step2. flush commands
+     */
     RSTransaction::FlushImplicitTransaction();
 
     /**
-    * step3. delete nodes
-    */
+     * step3. delete nodes
+     */
     sleep(TEST_SLEEP_S);
     displayNode->RemoveFromTree();
 }
@@ -75,16 +76,16 @@ HWTEST_F(RSDisplayModeTest, CreateExpand, Function | MediumTest  | Level2)
  * @tc.type:FUNC
  * @tc.require: issueI5CAAF
  */
-HWTEST_F(RSDisplayModeTest, CreateMirror, Function | MediumTest  | Level2)
+HWTEST_F(RSDisplayModeTest, CreateMirror, Function | MediumTest | Level2)
 {
     /**
-    * step1. create RSDisplayNode
-    */
-    RSDisplayNodeConfig configSrc = {screenId1, false, 0};
+     * step1. create RSDisplayNode
+     */
+    RSDisplayNodeConfig configSrc = { screenId1, false, 0 };
     RSDisplayNode::SharedPtr displayNodeSrc = RSDisplayNode::Create(configSrc);
     ASSERT_TRUE(displayNodeSrc != nullptr);
 
-    RSDisplayNodeConfig config = {screenId2, true, displayNodeSrc->GetId()};
+    RSDisplayNodeConfig config = { screenId2, true, displayNodeSrc->GetId() };
     RSDisplayNode::SharedPtr displayNode = RSDisplayNode::Create(config);
     ASSERT_TRUE(displayNode != nullptr);
 
@@ -92,13 +93,13 @@ HWTEST_F(RSDisplayModeTest, CreateMirror, Function | MediumTest  | Level2)
     EXPECT_EQ(isMirrorDisplay, true);
 
     /**
-    * step2. flush commands
-    */
+     * step2. flush commands
+     */
     RSTransaction::FlushImplicitTransaction();
 
     /**
-    * step3. delete nodes
-    */
+     * step3. delete nodes
+     */
     sleep(TEST_SLEEP_S);
     displayNodeSrc->RemoveFromTree();
     displayNode->RemoveFromTree();
@@ -110,37 +111,37 @@ HWTEST_F(RSDisplayModeTest, CreateMirror, Function | MediumTest  | Level2)
  * @tc.type:FUNC
  * @tc.require: issueI5CAAF
  */
-HWTEST_F(RSDisplayModeTest, SetDisplayNodeMirrorConfigExpand, Function | MediumTest  | Level2)
+HWTEST_F(RSDisplayModeTest, SetDisplayNodeMirrorConfigExpand, Function | MediumTest | Level2)
 {
     /**
-    * step1. create RSDisplayNode
-    */
-    RSDisplayNodeConfig configSrc = {screenId1, false, 0};
+     * step1. create RSDisplayNode
+     */
+    RSDisplayNodeConfig configSrc = { screenId1, false, 0 };
     RSDisplayNode::SharedPtr displayNodeSrc = RSDisplayNode::Create(configSrc);
     ASSERT_TRUE(displayNodeSrc != nullptr);
 
-    RSDisplayNodeConfig config = {screenId2, true, screenId1};
+    RSDisplayNodeConfig config = { screenId2, true, screenId1 };
     RSDisplayNode::SharedPtr displayNode = RSDisplayNode::Create(config);
     ASSERT_TRUE(displayNode != nullptr);
     auto isMirrorDisplay = displayNode->IsMirrorDisplay();
     EXPECT_EQ(isMirrorDisplay, true);
 
     /**
-    * step2. set display mode
-    */
-    RSDisplayNodeConfig configNew = {screenId2, false, 0};
+     * step2. set display mode
+     */
+    RSDisplayNodeConfig configNew = { screenId2, false, 0 };
     displayNode->SetDisplayNodeMirrorConfig(configNew);
     isMirrorDisplay = displayNode->IsMirrorDisplay();
     EXPECT_EQ(isMirrorDisplay, false);
 
     /**
-    * step3. flush commands
-    */
+     * step3. flush commands
+     */
     RSTransaction::FlushImplicitTransaction();
 
     /**
-    * step4. delete nodes
-    */
+     * step4. delete nodes
+     */
     sleep(TEST_SLEEP_S);
     displayNodeSrc->RemoveFromTree();
     displayNode->RemoveFromTree();
@@ -152,37 +153,37 @@ HWTEST_F(RSDisplayModeTest, SetDisplayNodeMirrorConfigExpand, Function | MediumT
  * @tc.type:FUNC
  * @tc.require: issueI5CAAF
  */
-HWTEST_F(RSDisplayModeTest, SetDisplayNodeMirrorConfigMirror, Function | MediumTest  | Level2)
+HWTEST_F(RSDisplayModeTest, SetDisplayNodeMirrorConfigMirror, Function | MediumTest | Level2)
 {
     /**
-    * step1. create RSDisplayNode
-    */
-    RSDisplayNodeConfig configSrc = {screenId1, false, 0};
+     * step1. create RSDisplayNode
+     */
+    RSDisplayNodeConfig configSrc = { screenId1, false, 0 };
     RSDisplayNode::SharedPtr displayNodeSrc = RSDisplayNode::Create(configSrc);
     ASSERT_TRUE(displayNodeSrc != nullptr);
 
-    RSDisplayNodeConfig config = {screenId2, false, 0};
+    RSDisplayNodeConfig config = { screenId2, false, 0 };
     RSDisplayNode::SharedPtr displayNode = RSDisplayNode::Create(config);
     ASSERT_TRUE(displayNode != nullptr);
     auto isMirrorDisplay = displayNode->IsMirrorDisplay();
     EXPECT_EQ(isMirrorDisplay, false);
 
     /**
-    * step2. set display mode
-    */
-    RSDisplayNodeConfig configNew = {screenId2, true, displayNodeSrc->GetId()};
+     * step2. set display mode
+     */
+    RSDisplayNodeConfig configNew = { screenId2, true, displayNodeSrc->GetId() };
     displayNode->SetDisplayNodeMirrorConfig(configNew);
     isMirrorDisplay = displayNode->IsMirrorDisplay();
     EXPECT_EQ(isMirrorDisplay, true);
 
     /**
-    * step3. flush commands
-    */
+     * step3. flush commands
+     */
     RSTransaction::FlushImplicitTransaction();
 
     /**
-    * step4. delete nodes
-    */
+     * step4. delete nodes
+     */
     sleep(TEST_SLEEP_S);
     displayNodeSrc->RemoveFromTree();
     displayNode->RemoveFromTree();

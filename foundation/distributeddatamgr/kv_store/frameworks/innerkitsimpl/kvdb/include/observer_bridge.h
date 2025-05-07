@@ -23,38 +23,42 @@ namespace OHOS::DistributedKv {
 class IKvStoreObserver;
 class ObserverBridge : public DistributedDB::KvStoreObserver {
 public:
-    using Observer = DistributedKv::KvStoreObserver;
-    using DBEntry = DistributedDB::Entry;
-    using DBKey = DistributedDB::Key;
-    using DBChangedData = DistributedDB::KvStoreChangedData;
+  using Observer = DistributedKv::KvStoreObserver;
+  using DBEntry = DistributedDB::Entry;
+  using DBKey = DistributedDB::Key;
+  using DBChangedData = DistributedDB::KvStoreChangedData;
 
-    ObserverBridge(AppId appId, StoreId storeId, std::shared_ptr<Observer> observer, const Convertor &cvt);
-    ~ObserverBridge();
-    Status RegisterRemoteObserver(uint32_t realType);
-    Status UnregisterRemoteObserver(uint32_t realType);
-    void OnChange(const DBChangedData &data) override;
-    void OnServiceDeath();
+  ObserverBridge(AppId appId, StoreId storeId,
+                 std::shared_ptr<Observer> observer, const Convertor &cvt);
+  ~ObserverBridge();
+  Status RegisterRemoteObserver(uint32_t realType);
+  Status UnregisterRemoteObserver(uint32_t realType);
+  void OnChange(const DBChangedData &data) override;
+  void OnServiceDeath();
 
 private:
-    class ObserverClient : public KvStoreObserverClient {
-    public:
-        ObserverClient(std::shared_ptr<Observer> observer, const Convertor &cvt);
-        void OnChange(const ChangeNotification &data) override __attribute__((no_sanitize("cfi")));
-        void OnChange(const DataOrigin &origin, Keys &&keys) override __attribute__((no_sanitize("cfi")));
+  class ObserverClient : public KvStoreObserverClient {
+  public:
+    ObserverClient(std::shared_ptr<Observer> observer, const Convertor &cvt);
+    void OnChange(const ChangeNotification &data) override
+        __attribute__((no_sanitize("cfi")));
+    void OnChange(const DataOrigin &origin, Keys &&keys) override
+        __attribute__((no_sanitize("cfi")));
 
-    private:
-        friend class ObserverBridge;
-        const Convertor &convert_;
-        uint32_t realType_;
-    };
-
-    template<class T>
-    static std::vector<Entry> ConvertDB(const T &dbEntries, std::string &deviceId, const Convertor &convert);
-    AppId appId_;
-    StoreId storeId_;
-    std::shared_ptr<DistributedKv::KvStoreObserver> observer_;
-    sptr<ObserverClient> remote_;
+  private:
+    friend class ObserverBridge;
     const Convertor &convert_;
+    uint32_t realType_;
+  };
+
+  template <class T>
+  static std::vector<Entry> ConvertDB(const T &dbEntries, std::string &deviceId,
+                                      const Convertor &convert);
+  AppId appId_;
+  StoreId storeId_;
+  std::shared_ptr<DistributedKv::KvStoreObserver> observer_;
+  sptr<ObserverClient> remote_;
+  const Convertor &convert_;
 };
 } // namespace OHOS::DistributedKv
 #endif // OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_OBSERVER_BRIDGE_H

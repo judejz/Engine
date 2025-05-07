@@ -16,61 +16,63 @@
 #ifndef AV_META_DATA_HELPER_CALLBACK_H
 #define AV_META_DATA_HELPER_CALLBACK_H
 
-#include <map>
-#include <mutex>
-#include "media_errors.h"
+#include "avmetadatahelper.h"
 #include "common_napi.h"
 #include "event_handler.h"
-#include "avmetadatahelper.h"
+#include "media_errors.h"
+#include <map>
+#include <mutex>
 
 namespace OHOS {
 namespace Media {
-using OnInfoFunc = std::function<void (const int32_t, const Format &)>;
+using OnInfoFunc = std::function<void(const int32_t, const Format &)>;
 namespace AVMetadataHelperState {
 const std::string STATE_IDLE = "idle";
 const std::string STATE_PREPARED = "prepared";
 const std::string STATE_RELEASED = "released";
 const std::string STATE_CALL_DONE = "callDone";
 const std::string STATE_ERROR = "error";
-}
+} // namespace AVMetadataHelperState
 
 namespace AVMetadataHelperEvent {
 const std::string EVENT_STATE_CHANGE = "stateChange";
 const std::string EVENT_ERROR = "error";
-}
+} // namespace AVMetadataHelperEvent
 
 class AVMetadataHelperNotify {
 public:
-    AVMetadataHelperNotify() = default;
-    virtual ~AVMetadataHelperNotify() = default;
-    virtual void NotifyState(HelperStates state) = 0;
+  AVMetadataHelperNotify() = default;
+  virtual ~AVMetadataHelperNotify() = default;
+  virtual void NotifyState(HelperStates state) = 0;
 };
 
 class AVMetadataHelperCallback : public HelperCallback {
 public:
-    AVMetadataHelperCallback(napi_env env, AVMetadataHelperNotify *listener);
-    virtual ~AVMetadataHelperCallback();
-    void OnError(int32_t errorCode, const std::string &errorMsg);
-    void OnInfo(HelperOnInfoType type, int32_t extra, const Format &infoBody);
-    void OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string &errorMsg);
-    HelperStates GetCurrentState() const;
-    void SaveCallbackReference(const std::string &name, std::weak_ptr<AutoRef> ref);
-    void ClearCallbackReference();
-    void ClearCallbackReference(const std::string &name);
-    void Start();
-    void Pause();
-    void Release();
+  AVMetadataHelperCallback(napi_env env, AVMetadataHelperNotify *listener);
+  virtual ~AVMetadataHelperCallback();
+  void OnError(int32_t errorCode, const std::string &errorMsg);
+  void OnInfo(HelperOnInfoType type, int32_t extra, const Format &infoBody);
+  void OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode,
+                 const std::string &errorMsg);
+  HelperStates GetCurrentState() const;
+  void SaveCallbackReference(const std::string &name,
+                             std::weak_ptr<AutoRef> ref);
+  void ClearCallbackReference();
+  void ClearCallbackReference(const std::string &name);
+  void Start();
+  void Pause();
+  void Release();
 
 private:
-    void OnStateChangeCb(const int32_t extra, const Format &infoBody);
+  void OnStateChangeCb(const int32_t extra, const Format &infoBody);
 
-    std::map<HelperOnInfoType, OnInfoFunc> onInfoFuncs_;
-    std::mutex mutex_;
-    napi_env env_ = nullptr;
-    std::map<std::string, std::weak_ptr<AutoRef>> refMap_;
-    AVMetadataHelperNotify *listener_ = nullptr;
-    std::atomic<bool> isloaded_ = false;
-    HelperStates state_ = HELPER_IDLE;
+  std::map<HelperOnInfoType, OnInfoFunc> onInfoFuncs_;
+  std::mutex mutex_;
+  napi_env env_ = nullptr;
+  std::map<std::string, std::weak_ptr<AutoRef>> refMap_;
+  AVMetadataHelperNotify *listener_ = nullptr;
+  std::atomic<bool> isloaded_ = false;
+  HelperStates state_ = HELPER_IDLE;
 };
 } // namespace Media
 } // namespace OHOS

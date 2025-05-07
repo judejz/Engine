@@ -20,31 +20,29 @@
 #include <string>
 #include <utility>
 
-#include "base/thread/cancelable_callback.h"
-#include "base/memory/referenced.h"
-#include "base/utils/utils.h"
 #include "base/geometry/axis.h"
+#include "base/memory/referenced.h"
+#include "base/thread/cancelable_callback.h"
+#include "base/utils/utils.h"
 #include "core/components/dialog/dialog_properties.h"
 #include "core/components/dialog/dialog_theme.h"
 #include "core/components/web/web_property.h"
 #include "core/components_ng/gestures/recognizers/pan_recognizer.h"
 #include "core/components_ng/manager/select_overlay/select_overlay_manager.h"
 #include "core/components_ng/manager/select_overlay/select_overlay_proxy.h"
+#include "core/components_ng/manager/select_overlay/selection_host.h"
 #include "core/components_ng/pattern/pattern.h"
+#include "core/components_ng/pattern/scroll/scroll_pattern.h"
+#include "core/components_ng/pattern/scrollable/nestable_scroll_container.h"
 #include "core/components_ng/pattern/web/web_accessibility_property.h"
+#include "core/components_ng/pattern/web/web_delegate_interface.h"
 #include "core/components_ng/pattern/web/web_event_hub.h"
 #include "core/components_ng/pattern/web/web_layout_algorithm.h"
+#include "core/components_ng/pattern/web/web_paint_method.h"
 #include "core/components_ng/pattern/web/web_paint_property.h"
 #include "core/components_ng/pattern/web/web_pattern_property.h"
-#include "core/components_ng/pattern/web/web_paint_method.h"
-#include "core/components_ng/pattern/web/web_delegate_interface.h"
 #include "core/components_ng/property/property.h"
-#include "core/components_ng/manager/select_overlay/selection_host.h"
 #include "core/components_ng/render/render_surface.h"
-#include "core/components_ng/pattern/scrollable/nestable_scroll_container.h"
-#include "core/components_ng/pattern/scroll/scroll_pattern.h"
-
-#include "core/components_ng/pattern/web/web_delegate_interface.h"
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -70,12 +68,7 @@ struct TouchHandleState {
 enum WebOverlayType { INSERT_OVERLAY, SELECTION_OVERLAY, INVALID_OVERLAY };
 } // namespace
 
-enum class WebInfoType : int32_t {
-    TYPE_MOBILE,
-    TYPE_TABLET,
-    TYPE_2IN1,
-    TYPE_UNKNOWN
-};
+enum class WebInfoType : int32_t { TYPE_MOBILE, TYPE_TABLET, TYPE_2IN1, TYPE_UNKNOWN };
 
 class WebPattern : public Pattern, public SelectionHost {
     DECLARE_ACE_TYPE(WebPattern, Pattern, SelectionHost);
@@ -90,26 +83,22 @@ public:
     using OnOpenAppLinkCallback = std::function<void(const std::shared_ptr<BaseEventInfo>&)>;
     WebPattern();
     WebPattern(const std::string& webSrc, const RefPtr<WebController>& webController,
-               RenderMode type = RenderMode::ASYNC_RENDER, bool incognitoMode = false,
-			   const std::string& sharedRenderProcessToken = "");
+        RenderMode type = RenderMode::ASYNC_RENDER, bool incognitoMode = false,
+        const std::string& sharedRenderProcessToken = "");
     WebPattern(const std::string& webSrc, const SetWebIdCallback& setWebIdCallback,
-               RenderMode type = RenderMode::ASYNC_RENDER, bool incognitoMode = false,
-			   const std::string& sharedRenderProcessToken = "");
+        RenderMode type = RenderMode::ASYNC_RENDER, bool incognitoMode = false,
+        const std::string& sharedRenderProcessToken = "");
 
     ~WebPattern() override;
 
-    enum class VkState {
-        VK_NONE,
-        VK_SHOW,
-        VK_HIDE
-    };
+    enum class VkState { VK_NONE, VK_SHOW, VK_HIDE };
 
     std::optional<RenderContext::ContextParam> GetContextParam() const override
     {
         if (renderMode_ == RenderMode::SYNC_RENDER) {
             return RenderContext::ContextParam { RenderContext::ContextType::CANVAS };
         } else {
-        return RenderContext::ContextParam { RenderContext::ContextType::SURFACE, "RosenWeb" };
+            return RenderContext::ContextParam { RenderContext::ContextType::SURFACE, "RosenWeb" };
         }
     }
 
@@ -423,14 +412,14 @@ public:
         // cross platform is not support now;
         return false;
     }
-    void UpdateEditMenuOptions(const NG::OnCreateMenuCallback&& onCreateMenuCallback,
-        const NG::OnMenuItemClickCallback&& onMenuItemClick);
+    void UpdateEditMenuOptions(
+        const NG::OnCreateMenuCallback&& onCreateMenuCallback, const NG::OnMenuItemClickCallback&& onMenuItemClick);
 
     SizeF GetDragPixelMapSize() const;
     bool Backward();
     void OnSelectionMenuOptionsUpdate(const WebMenuOptionsParam& webMenuOption);
     WebInfoType GetWebInfoType();
-    void SetUpdateInstanceIdCallback(std::function<void(int32_t)> &&callabck);
+    void SetUpdateInstanceIdCallback(std::function<void(int32_t)>&& callabck);
 
     void SetDefaultFileSelectorShowCallback(DefaultFileSelectorShowCallback&& Callback)
     {

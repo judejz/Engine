@@ -23,57 +23,61 @@ namespace OHOS {
 namespace Media {
 
 enum class TaskPriority : int {
-    LOW,
-    NORMAL,
-    MIDDLE,
-    HIGH,
-    HIGHEST,
+  LOW,
+  NORMAL,
+  MIDDLE,
+  HIGH,
+  HIGHEST,
 };
 
 enum class TaskType : int {
-    GLOBAL,
-    VIDEO,
-    AUDIO,
-    SUBTITLE,
-    SINGLETON,
+  GLOBAL,
+  VIDEO,
+  AUDIO,
+  SUBTITLE,
+  SINGLETON,
 };
 
 class TaskInner;
 
 class Task {
 public:
-    explicit Task(const std::string& name, const std::string& groupId = "", TaskType type = TaskType::SINGLETON,
-        TaskPriority priority = TaskPriority::NORMAL, bool singleLoop = true);
+  explicit Task(const std::string &name, const std::string &groupId = "",
+                TaskType type = TaskType::SINGLETON,
+                TaskPriority priority = TaskPriority::NORMAL,
+                bool singleLoop = true);
 
-    virtual ~Task();
+  virtual ~Task();
 
-    virtual void Start();
+  virtual void Start();
 
-    virtual void Stop();
+  virtual void Stop();
 
-    virtual void StopAsync();
+  virtual void StopAsync();
 
-    virtual void Pause();
+  virtual void Pause();
 
-    virtual void PauseAsync();
+  virtual void PauseAsync();
 
-    virtual void RegisterJob(const std::function<int64_t()>& job);
+  virtual void RegisterJob(const std::function<int64_t()> &job);
 
-    virtual void SubmitJobOnce(const std::function<void()>& job, int64_t delayUs = 0, bool wait = false);
+  virtual void SubmitJobOnce(const std::function<void()> &job,
+                             int64_t delayUs = 0, bool wait = false);
 
-    virtual void SubmitJob(const std::function<void()>& job, int64_t delayUs = 0, bool wait = false);
+  virtual void SubmitJob(const std::function<void()> &job, int64_t delayUs = 0,
+                         bool wait = false);
 
-    virtual bool IsTaskRunning();
+  virtual bool IsTaskRunning();
 
-    virtual void UpdateDelayTime(int64_t delayUs = 0);
+  virtual void UpdateDelayTime(int64_t delayUs = 0);
 
-    static void SleepInTask(unsigned ms);
+  static void SleepInTask(unsigned ms);
 
-    void SetEnableStateChangeLog(bool enable);
+  void SetEnableStateChangeLog(bool enable);
+
 private:
-    std::shared_ptr<TaskInner> taskInner_;
+  std::shared_ptr<TaskInner> taskInner_;
 };
 } // namespace Media
 } // namespace OHOS
 #endif // HISTREAMER_FOUNDATION_OSAL_TASK_H
-

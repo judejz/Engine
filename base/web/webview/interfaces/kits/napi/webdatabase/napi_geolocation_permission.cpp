@@ -22,8 +22,8 @@
 #include "napi/native_common.h"
 #include "nweb_data_base.h"
 #include "nweb_helper.h"
-#include "web_errors.h"
 #include "securec.h"
+#include "web_errors.h"
 
 namespace {
 constexpr int32_t PARAMZERO = 0;
@@ -71,8 +71,7 @@ napi_value NapiGeolocationPermission::Init(napi_env env, napi_value exports)
         DECLARE_NAPI_STATIC_FUNCTION("deleteGeolocation", NapiGeolocationPermission::JsDeleteGeolocation),
         DECLARE_NAPI_STATIC_FUNCTION("deleteAllGeolocation", NapiGeolocationPermission::JsDeleteAllGeolocation),
         DECLARE_NAPI_STATIC_FUNCTION("getStoredGeolocation", NapiGeolocationPermission::JsGetStoredGeolocation),
-        DECLARE_NAPI_STATIC_FUNCTION("getAccessibleGeolocation",
-            NapiGeolocationPermission::JsGetAccessibleGeolocation),
+        DECLARE_NAPI_STATIC_FUNCTION("getAccessibleGeolocation", NapiGeolocationPermission::JsGetAccessibleGeolocation),
     };
     napi_value constructor = nullptr;
     napi_define_class(env, GEOLOCATION_PERMISSION_CLASS_NAME.c_str(), GEOLOCATION_PERMISSION_CLASS_NAME.length(),
@@ -122,8 +121,7 @@ bool NapiGeolocationPermission::GetBooleanPara(napi_env env, napi_value argv, bo
     return true;
 }
 
-napi_value NapiGeolocationPermission::ProcessActionByType(napi_env env, napi_callback_info info,
-    int32_t operationType)
+napi_value NapiGeolocationPermission::ProcessActionByType(napi_env env, napi_callback_info info, int32_t operationType)
 {
     napi_value retValue = nullptr;
     size_t argc = PARAMTWO;
@@ -155,13 +153,13 @@ napi_value NapiGeolocationPermission::ProcessActionByType(napi_env env, napi_cal
     }
     if (operationType == ALLOW_PERMISSION_OPERATION) {
         if (dataBase->SetPermissionByOrigin(origin, OHOS::NWeb::NWebDataBase::WebPermissionType::GEOLOCATION_TYPE, true,
-            incognitoMode) == NWebError::INVALID_ORIGIN) {
+                incognitoMode) == NWebError::INVALID_ORIGIN) {
             NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::INVALID_ORIGIN);
             return result;
         }
     } else if (operationType == DELETE_PERMISSION_OPERATION) {
         if (dataBase->ClearPermissionByOrigin(origin, OHOS::NWeb::NWebDataBase::WebPermissionType::GEOLOCATION_TYPE,
-            incognitoMode) == NWebError::INVALID_ORIGIN) {
+                incognitoMode) == NWebError::INVALID_ORIGIN) {
             NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::INVALID_ORIGIN);
             return result;
         }
@@ -204,15 +202,15 @@ napi_value NapiGeolocationPermission::JsDeleteAllGeolocation(napi_env env, napi_
     return result;
 }
 
-void NapiGeolocationPermission::GetPermissionStateComplete(napi_env env, napi_status status, void *data)
+void NapiGeolocationPermission::GetPermissionStateComplete(napi_env env, napi_status status, void* data)
 {
-    GetOriginPermissionStateParam *param = static_cast<GetOriginPermissionStateParam *>(data);
+    GetOriginPermissionStateParam* param = static_cast<GetOriginPermissionStateParam*>(data);
     napi_handle_scope scope = nullptr;
     napi_open_handle_scope(env, &scope);
     if (scope == nullptr) {
         return;
     }
-    napi_value setResult[RESULT_COUNT] = {0};
+    napi_value setResult[RESULT_COUNT] = { 0 };
     if (param->status) {
         setResult[PARAMZERO] = NWebError::BusinessError::CreateError(env, param->errCode);
         napi_get_undefined(env, &setResult[PARAMONE]);
@@ -220,7 +218,7 @@ void NapiGeolocationPermission::GetPermissionStateComplete(napi_env env, napi_st
         napi_get_undefined(env, &setResult[PARAMZERO]);
         napi_get_boolean(env, param->retValue, &setResult[PARAMONE]);
     }
-    napi_value args[RESULT_COUNT] = {setResult[PARAMZERO], setResult[PARAMONE]};
+    napi_value args[RESULT_COUNT] = { setResult[PARAMZERO], setResult[PARAMONE] };
     napi_value callback = nullptr;
     napi_get_reference_value(env, param->callbackRef, &callback);
     napi_value returnVal = nullptr;
@@ -233,18 +231,18 @@ void NapiGeolocationPermission::GetPermissionStateComplete(napi_env env, napi_st
     param = nullptr;
 }
 
-void NapiGeolocationPermission::GetPermissionStatePromiseComplete(napi_env env, napi_status status, void *data)
+void NapiGeolocationPermission::GetPermissionStatePromiseComplete(napi_env env, napi_status status, void* data)
 {
-    GetOriginPermissionStateParam *param = static_cast<GetOriginPermissionStateParam *>(data);
+    GetOriginPermissionStateParam* param = static_cast<GetOriginPermissionStateParam*>(data);
     napi_handle_scope scope = nullptr;
     napi_open_handle_scope(env, &scope);
     if (scope == nullptr) {
         return;
     }
-    napi_value setResult[RESULT_COUNT] = {0};
+    napi_value setResult[RESULT_COUNT] = { 0 };
     setResult[PARAMZERO] = NWebError::BusinessError::CreateError(env, param->errCode);
     napi_get_boolean(env, param->retValue, &setResult[PARAMONE]);
-    napi_value args[RESULT_COUNT] = {setResult[PARAMZERO], setResult[PARAMONE]};
+    napi_value args[RESULT_COUNT] = { setResult[PARAMZERO], setResult[PARAMONE] };
     if (param->status == napi_ok) {
         napi_resolve_deferred(env, param->deferred, args[1]);
     } else {
@@ -257,9 +255,9 @@ void NapiGeolocationPermission::GetPermissionStatePromiseComplete(napi_env env, 
     param = nullptr;
 }
 
-void NapiGeolocationPermission::ExecuteGetPermissionState(napi_env env, void *data)
+void NapiGeolocationPermission::ExecuteGetPermissionState(napi_env env, void* data)
 {
-    GetOriginPermissionStateParam *param = static_cast<GetOriginPermissionStateParam *>(data);
+    GetOriginPermissionStateParam* param = static_cast<GetOriginPermissionStateParam*>(data);
     std::shared_ptr<OHOS::NWeb::NWebDataBase> dataBase = OHOS::NWeb::NWebHelper::Instance().GetDataBase();
     if (!dataBase) {
         param->errCode = INTERFACE_ERROR;
@@ -267,7 +265,7 @@ void NapiGeolocationPermission::ExecuteGetPermissionState(napi_env env, void *da
         return;
     }
     if (dataBase->GetPermissionResultByOrigin(param->origin,
-        OHOS::NWeb::NWebDataBase::WebPermissionType::GEOLOCATION_TYPE, param->retValue, param->incognitoMode)) {
+            OHOS::NWeb::NWebDataBase::WebPermissionType::GEOLOCATION_TYPE, param->retValue, param->incognitoMode)) {
         param->errCode = INTERFACE_OK;
         param->status = napi_ok;
     } else {
@@ -276,13 +274,13 @@ void NapiGeolocationPermission::ExecuteGetPermissionState(napi_env env, void *da
     }
 }
 
-napi_value NapiGeolocationPermission::GetPermissionStateAsync(napi_env env,
-    napi_value *argv, const std::string& origin, bool incognitoMode)
+napi_value NapiGeolocationPermission::GetPermissionStateAsync(
+    napi_env env, napi_value* argv, const std::string& origin, bool incognitoMode)
 {
     napi_value result = nullptr;
     napi_value resourceName = nullptr;
 
-    GetOriginPermissionStateParam *param = new (std::nothrow) GetOriginPermissionStateParam {
+    GetOriginPermissionStateParam* param = new (std::nothrow) GetOriginPermissionStateParam {
         .retValue = false,
         .incognitoMode = incognitoMode,
         .origin = origin,
@@ -299,20 +297,20 @@ napi_value NapiGeolocationPermission::GetPermissionStateAsync(napi_env env,
     napi_create_reference(env, argv[1], 1, &param->callbackRef);
     NAPI_CALL(env, napi_create_string_utf8(env, __func__, NAPI_AUTO_LENGTH, &resourceName));
     NAPI_CALL(env, napi_create_async_work(env, nullptr, resourceName, ExecuteGetPermissionState,
-        GetPermissionStateComplete, static_cast<void *>(param), &param->asyncWork));
+                       GetPermissionStateComplete, static_cast<void*>(param), &param->asyncWork));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, param->asyncWork, napi_qos_user_initiated));
     napi_get_undefined(env, &result);
     return result;
 }
 
-napi_value NapiGeolocationPermission::GetPermissionStatePromise(napi_env env, napi_value *argv,
-    const std::string& origin, bool incognitoMode)
+napi_value NapiGeolocationPermission::GetPermissionStatePromise(
+    napi_env env, napi_value* argv, const std::string& origin, bool incognitoMode)
 {
     napi_deferred deferred = nullptr;
     napi_value promise = nullptr;
     napi_create_promise(env, &deferred, &promise);
 
-    GetOriginPermissionStateParam *param = new (std::nothrow) GetOriginPermissionStateParam {
+    GetOriginPermissionStateParam* param = new (std::nothrow) GetOriginPermissionStateParam {
         .retValue = false,
         .incognitoMode = incognitoMode,
         .origin = origin,
@@ -329,7 +327,7 @@ napi_value NapiGeolocationPermission::GetPermissionStatePromise(napi_env env, na
     napi_value resourceName = nullptr;
     NAPI_CALL(env, napi_create_string_utf8(env, __func__, NAPI_AUTO_LENGTH, &resourceName));
     NAPI_CALL(env, napi_create_async_work(env, nullptr, resourceName, ExecuteGetPermissionState,
-        GetPermissionStatePromiseComplete, static_cast<void *>(param), &param->asyncWork));
+                       GetPermissionStatePromiseComplete, static_cast<void*>(param), &param->asyncWork));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, param->asyncWork, napi_qos_user_initiated));
     return promise;
 }
@@ -344,13 +342,13 @@ napi_value NapiGeolocationPermission::JsGetAccessibleGeolocation(napi_env env, n
     napi_value argv[PARAMTHREE] = { 0 };
     napi_get_cb_info(env, info, &argc, argv, &retValue, nullptr);
     if (argc != argcPromise && argc != argcCallback && argc != argcPromiseForOld) {
-        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR, 
+        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR,
             NWebError::FormatString(ParamCheckErrorMsgTemplate::PARAM_NUMBERS_ERROR_THREE, "one", "two", "three"));
         return nullptr;
     }
     std::string origin;
     if (!GetStringPara(env, argv[PARAMZERO], origin)) {
-        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR, 
+        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR,
             NWebError::FormatString(ParamCheckErrorMsgTemplate::TYPE_ERROR, "origin", "string"));
         return nullptr;
     }
@@ -360,12 +358,12 @@ napi_value NapiGeolocationPermission::JsGetAccessibleGeolocation(napi_env env, n
         napi_valuetype valueType = napi_undefined;
         napi_typeof(env, argv[PARAMONE], &valueType);
         if (valueType != napi_function) {
-            NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR, 
+            NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR,
                 NWebError::FormatString(ParamCheckErrorMsgTemplate::TYPE_ERROR, "callback", "function"));
             return nullptr;
         }
         if (!GetBooleanPara(env, argv[PARAMTWO], incognitoMode)) {
-            NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR, 
+            NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR,
                 NWebError::FormatString(ParamCheckErrorMsgTemplate::TYPE_ERROR, "incognito", "boolean"));
             return nullptr;
         }
@@ -378,7 +376,7 @@ napi_value NapiGeolocationPermission::JsGetAccessibleGeolocation(napi_env env, n
         napi_typeof(env, argv[PARAMONE], &valueType);
         if (valueType != napi_function) {
             if (!GetBooleanPara(env, argv[PARAMONE], incognitoMode)) {
-                NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR, 
+                NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR,
                     NWebError::FormatString(ParamCheckErrorMsgTemplate::TYPE_ERROR, "incognito", "boolean"));
                 return nullptr;
             }
@@ -391,15 +389,15 @@ napi_value NapiGeolocationPermission::JsGetAccessibleGeolocation(napi_env env, n
     return GetPermissionStatePromise(env, argv, origin, incognitoMode);
 }
 
-void NapiGeolocationPermission::GetOriginComplete(napi_env env, napi_status status, void *data)
+void NapiGeolocationPermission::GetOriginComplete(napi_env env, napi_status status, void* data)
 {
-    GetPermissionOriginsParam *param = static_cast<GetPermissionOriginsParam *>(data);
+    GetPermissionOriginsParam* param = static_cast<GetPermissionOriginsParam*>(data);
     napi_handle_scope scope = nullptr;
     napi_open_handle_scope(env, &scope);
     if (scope == nullptr) {
         return;
     }
-    napi_value setResult[RESULT_COUNT] = {0};
+    napi_value setResult[RESULT_COUNT] = { 0 };
     if (param->status) {
         napi_get_undefined(env, &setResult[PARAMZERO]);
         napi_get_undefined(env, &setResult[PARAMONE]);
@@ -413,7 +411,7 @@ void NapiGeolocationPermission::GetOriginComplete(napi_env env, napi_status stat
             napi_set_element(env, setResult[PARAMONE], i, val);
         }
     }
-    napi_value args[RESULT_COUNT] = {setResult[PARAMZERO], setResult[PARAMONE]};
+    napi_value args[RESULT_COUNT] = { setResult[PARAMZERO], setResult[PARAMONE] };
     napi_value callback = nullptr;
     napi_get_reference_value(env, param->callbackRef, &callback);
     napi_value returnVal = nullptr;
@@ -425,16 +423,16 @@ void NapiGeolocationPermission::GetOriginComplete(napi_env env, napi_status stat
     param = nullptr;
 }
 
-void NapiGeolocationPermission::GetOriginsPromiseComplete(napi_env env, napi_status status, void *data)
+void NapiGeolocationPermission::GetOriginsPromiseComplete(napi_env env, napi_status status, void* data)
 {
-    GetPermissionOriginsParam *param = static_cast<GetPermissionOriginsParam *>(data);
+    GetPermissionOriginsParam* param = static_cast<GetPermissionOriginsParam*>(data);
     napi_handle_scope scope = nullptr;
     napi_open_handle_scope(env, &scope);
     if (scope == nullptr) {
         delete param;
         return;
     }
-    napi_value setResult[RESULT_COUNT] = {0};
+    napi_value setResult[RESULT_COUNT] = { 0 };
     napi_get_undefined(env, &setResult[PARAMZERO]);
     napi_create_array(env, &setResult[PARAMONE]);
     for (uint32_t i = 0; i < param->origins.size(); i++) {
@@ -443,7 +441,7 @@ void NapiGeolocationPermission::GetOriginsPromiseComplete(napi_env env, napi_sta
         napi_create_string_utf8(env, str.c_str(), str.length(), &val);
         napi_set_element(env, setResult[PARAMONE], i, val);
     }
-    napi_value args[RESULT_COUNT] = {setResult[PARAMZERO], setResult[PARAMONE]};
+    napi_value args[RESULT_COUNT] = { setResult[PARAMZERO], setResult[PARAMONE] };
     if (param->status == napi_ok) {
         napi_resolve_deferred(env, param->deferred, args[1]);
     } else {
@@ -455,9 +453,9 @@ void NapiGeolocationPermission::GetOriginsPromiseComplete(napi_env env, napi_sta
     param = nullptr;
 }
 
-void NapiGeolocationPermission::ExecuteGetOrigins(napi_env env, void *data)
+void NapiGeolocationPermission::ExecuteGetOrigins(napi_env env, void* data)
 {
-    GetPermissionOriginsParam *param = static_cast<GetPermissionOriginsParam *>(data);
+    GetPermissionOriginsParam* param = static_cast<GetPermissionOriginsParam*>(data);
     std::shared_ptr<OHOS::NWeb::NWebDataBase> dataBase = OHOS::NWeb::NWebHelper::Instance().GetDataBase();
     if (!dataBase) {
         param->errCode = INTERFACE_ERROR;
@@ -470,14 +468,12 @@ void NapiGeolocationPermission::ExecuteGetOrigins(napi_env env, void *data)
     param->status = napi_ok;
 }
 
-napi_value NapiGeolocationPermission::GetOriginsAsync(napi_env env,
-                                                      napi_value *argv,
-                                                      bool incognitoMode)
+napi_value NapiGeolocationPermission::GetOriginsAsync(napi_env env, napi_value* argv, bool incognitoMode)
 {
     napi_value result = nullptr;
     napi_value resourceName = nullptr;
 
-    GetPermissionOriginsParam *param = new (std::nothrow) GetPermissionOriginsParam {
+    GetPermissionOriginsParam* param = new (std::nothrow) GetPermissionOriginsParam {
         .env = env,
         .asyncWork = nullptr,
         .deferred = nullptr,
@@ -489,21 +485,20 @@ napi_value NapiGeolocationPermission::GetOriginsAsync(napi_env env,
     }
     napi_create_reference(env, *argv, 1, &param->callbackRef);
     NAPI_CALL(env, napi_create_string_utf8(env, __func__, NAPI_AUTO_LENGTH, &resourceName));
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resourceName, ExecuteGetOrigins,
-        GetOriginComplete, static_cast<void *>(param), &param->asyncWork));
+    NAPI_CALL(env, napi_create_async_work(env, nullptr, resourceName, ExecuteGetOrigins, GetOriginComplete,
+                       static_cast<void*>(param), &param->asyncWork));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, param->asyncWork, napi_qos_user_initiated));
     napi_get_undefined(env, &result);
     return result;
 }
 
-napi_value NapiGeolocationPermission::GetOriginsPromise(napi_env env,
-                                                        bool incognitoMode)
+napi_value NapiGeolocationPermission::GetOriginsPromise(napi_env env, bool incognitoMode)
 {
     napi_deferred deferred = nullptr;
     napi_value promise = nullptr;
     napi_create_promise(env, &deferred, &promise);
 
-    GetPermissionOriginsParam *param = new (std::nothrow) GetPermissionOriginsParam {
+    GetPermissionOriginsParam* param = new (std::nothrow) GetPermissionOriginsParam {
         .env = env,
         .asyncWork = nullptr,
         .deferred = deferred,
@@ -515,8 +510,8 @@ napi_value NapiGeolocationPermission::GetOriginsPromise(napi_env env,
     }
     napi_value resourceName = nullptr;
     NAPI_CALL(env, napi_create_string_utf8(env, __func__, NAPI_AUTO_LENGTH, &resourceName));
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resourceName, ExecuteGetOrigins,
-        GetOriginsPromiseComplete, static_cast<void *>(param), &param->asyncWork));
+    NAPI_CALL(env, napi_create_async_work(env, nullptr, resourceName, ExecuteGetOrigins, GetOriginsPromiseComplete,
+                       static_cast<void*>(param), &param->asyncWork));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, param->asyncWork, napi_qos_user_initiated));
     return promise;
 }

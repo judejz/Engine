@@ -18,6 +18,7 @@
 #include <map>
 #include <set>
 #include <vector>
+
 #include "base_interfaces.h"
 #include "refbase.h"
 
@@ -39,15 +40,14 @@ constexpr const char* SCREEN_MODE_KEY = "ohos.extra.param.key.showMode";
 class WantParams {
 public:
     WantParams() = default;
-    WantParams(const WantParams &wantParams);
-    WantParams(WantParams &&other) noexcept;
-    inline ~WantParams()
-    {}
-    WantParams &operator=(const WantParams &other);
-    WantParams &operator=(WantParams &&other) noexcept;
-    bool operator==(const WantParams &other);
+    WantParams(const WantParams& wantParams);
+    WantParams(WantParams&& other) noexcept;
+    inline ~WantParams() {}
+    WantParams& operator=(const WantParams& other);
+    WantParams& operator=(WantParams&& other) noexcept;
+    bool operator==(const WantParams& other);
 
-    static sptr<IInterface> GetInterfaceByType(int typeId, const std::string &value);
+    static sptr<IInterface> GetInterfaceByType(int typeId, const std::string& value);
 
     static bool CompareInterface(const sptr<IInterface> iIt1, const sptr<IInterface> iIt2, int typeId);
 
@@ -55,9 +55,9 @@ public:
 
     static std::string GetStringByType(const sptr<IInterface> iIt, int typeId);
 
-    void SetParam(const std::string &key, IInterface *value);
+    void SetParam(const std::string& key, IInterface* value);
 
-    sptr<IInterface> GetParam(const std::string &key) const;
+    sptr<IInterface> GetParam(const std::string& key) const;
 
     WantParams GetWantParams(const std::string& key) const;
 
@@ -65,13 +65,13 @@ public:
 
     int GetIntParam(const std::string& key, const int defaultValue) const;
 
-    const std::map<std::string, sptr<IInterface>> &GetParams() const;
+    const std::map<std::string, sptr<IInterface>>& GetParams() const;
 
     const std::set<std::string> KeySet() const;
 
-    void Remove(const std::string &key);
+    void Remove(const std::string& key);
 
-    bool HasParam(const std::string &key) const;
+    bool HasParam(const std::string& key) const;
 
     int Size() const;
 
@@ -82,6 +82,7 @@ public:
     void RemoveAllFd();
 
     void DupAllFd();
+
 private:
     enum {
         VALUE_TYPE_NULL = -1,
@@ -121,13 +122,13 @@ private:
 
     friend class WantParamWrapper;
     // inner use function
-    bool NewArrayData(IArray *source, sptr<IArray> &dest);
-    bool NewParams(const WantParams &source, WantParams &dest);
-    bool NewFds(const WantParams &source, WantParams &dest);
+    bool NewArrayData(IArray* source, sptr<IArray>& dest);
+    bool NewParams(const WantParams& source, WantParams& dest);
+    bool NewFds(const WantParams& source, WantParams& dest);
     std::map<std::string, sptr<IInterface>> params_;
     std::map<std::string, int> fds_;
 };
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS
 
-#endif  // OHOS_ABILITY_BASE_WANT_PARAMS_H
+#endif // OHOS_ABILITY_BASE_WANT_PARAMS_H

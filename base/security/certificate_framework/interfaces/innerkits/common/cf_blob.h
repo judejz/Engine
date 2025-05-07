@@ -16,37 +16,37 @@
 #ifndef CF_BLOB_H
 #define CF_BLOB_H
 
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-#include <stdbool.h>
 
 typedef struct CfBlob CfBlob;
 struct CfBlob {
-    uint32_t size;
-    uint8_t *data;
+  uint32_t size;
+  uint8_t *data;
 };
 
 enum CfEncodingFormat {
-    CF_FORMAT_DER = 0,
-    CF_FORMAT_PEM = 1,
-    CF_FORMAT_PKCS7 = 2,
+  CF_FORMAT_DER = 0,
+  CF_FORMAT_PEM = 1,
+  CF_FORMAT_PKCS7 = 2,
 };
 
 typedef struct {
-    uint8_t *data;
-    size_t len;
-    enum CfEncodingFormat encodingFormat;
+  uint8_t *data;
+  size_t len;
+  enum CfEncodingFormat encodingFormat;
 } CfEncodingBlob;
 
 typedef struct {
-    CfBlob *data;
-    enum CfEncodingFormat format;
-    uint32_t count;
+  CfBlob *data;
+  enum CfEncodingFormat format;
+  uint32_t count;
 } CfArray;
 
 typedef struct {
-    CfBlob *data;
-    uint32_t count;
+  CfBlob *data;
+  uint32_t count;
 } CfBlobArray;
 
 #ifdef __cplusplus

@@ -22,8 +22,8 @@
 
 #ifdef USE_ROSEN_DRAWING
 #include "drawing/engine_adapter/skia_adapter/skia_data.h"
-#include "drawing/engine_adapter/skia_adapter/skia_image.h"
 #include "drawing/engine_adapter/skia_adapter/skia_graphics.h"
+#include "drawing/engine_adapter/skia_adapter/skia_image.h"
 #endif
 
 #include "base/log/ace_trace.h"
@@ -33,7 +33,6 @@
 #ifdef USE_ROSEN_DRAWING
 #include "core/components_ng/image_provider/adapter/rosen/drawing_image_data.h"
 #include "core/components_ng/render/adapter/rosen/drawing_image.h"
-#include "core/components_ng/image_provider/adapter/rosen/drawing_image_data.h"
 #endif
 #include "core/event/ace_event_helper.h"
 #include "core/image/image_file_cache.h"
@@ -329,8 +328,7 @@ void ImageProvider::GetSVGImageDOMAsyncFromSrc(const std::string& src,
             if (svgStream) {
                 auto skiaDom = SkSVGDOM::MakeFromStream(*svgStream, svgThemeColor);
                 if (skiaDom) {
-                    taskExecutor->PostTask(
-                        [successCallback, skiaDom] { successCallback(skiaDom); },
+                    taskExecutor->PostTask([successCallback, skiaDom] { successCallback(skiaDom); },
                         TaskExecutor::TaskType::UI, "ArkUIImageGetSvgDomFromSrcSuccess");
                     return;
                 }
@@ -380,8 +378,7 @@ void ImageProvider::GetSVGImageDOMAsyncFromData(const std::shared_ptr<RSData>& d
         if (svgStream) {
             auto skiaDom = SkSVGDOM::MakeFromStream(*svgStream, svgThemeColor);
             if (skiaDom) {
-                taskExecutor->PostTask(
-                    [successCallback, skiaDom] { successCallback(skiaDom); },
+                taskExecutor->PostTask([successCallback, skiaDom] { successCallback(skiaDom); },
                     TaskExecutor::TaskType::UI, "ArkUIImageGetSvgDomFromDataSuccess");
                 return;
             }
@@ -439,9 +436,9 @@ void ImageProvider::UploadImageToGPUForRender(const WeakPtr<PipelineBase> contex
                 auto pipelineContext = context.Upgrade();
                 if (pipelineContext && pipelineContext->GetTaskExecutor()) {
                     auto taskExecutor = pipelineContext->GetTaskExecutor();
-                    taskExecutor->PostDelayedTask(
-                        ImageCompressor::GetInstance()->ScheduleReleaseTask(), TaskExecutor::TaskType::UI,
-                        ImageCompressor::releaseTimeMs, "ArkUIImageCompressorScheduleRelease");
+                    taskExecutor->PostDelayedTask(ImageCompressor::GetInstance()->ScheduleReleaseTask(),
+                        TaskExecutor::TaskType::UI, ImageCompressor::releaseTimeMs,
+                        "ArkUIImageCompressorScheduleRelease");
                 } else {
                     BackgroundTaskExecutor::GetInstance().PostTask(
                         ImageCompressor::GetInstance()->ScheduleReleaseTask());
@@ -645,8 +642,8 @@ std::shared_ptr<RSImage> ImageProvider::ApplySizeToDrawingImage(
     const std::shared_ptr<RSImage>& rawRSImage, int32_t dstWidth, int32_t dstHeight, const std::string& srcKey)
 {
     ACE_FUNCTION_TRACE();
-    RSImageInfo scaledImageInfo { dstWidth, dstHeight,
-        rawRSImage->GetColorType(), rawRSImage->GetAlphaType(), rawRSImage->GetColorSpace() };
+    RSImageInfo scaledImageInfo { dstWidth, dstHeight, rawRSImage->GetColorType(), rawRSImage->GetAlphaType(),
+        rawRSImage->GetColorSpace() };
     RSBitmap scaledBitmap;
     if (!scaledBitmap.TryAllocPixels(scaledImageInfo)) {
         LOGE("Could not allocate bitmap when attempting to scale. srcKey: %{private}s, destination size: [%{public}d x"
@@ -677,9 +674,9 @@ std::shared_ptr<RSImage> ImageProvider::ApplySizeToDrawingImage(
                     if (!data) {
                         return;
                     }
-                    RSDataWrapper* wrapper = new RSDataWrapper{data};
-                    auto skData = SkData::MakeWithProc(data->GetData(), data->GetSize(),
-                        RSDataWrapperReleaseProc, wrapper);
+                    RSDataWrapper* wrapper = new RSDataWrapper { data };
+                    auto skData =
+                        SkData::MakeWithProc(data->GetData(), data->GetSize(), RSDataWrapperReleaseProc, wrapper);
                     if (!skData) {
                         LOGI("encode cache image into cache file failed.");
                         return;

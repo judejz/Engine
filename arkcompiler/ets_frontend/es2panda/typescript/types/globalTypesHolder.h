@@ -21,69 +21,69 @@
 namespace panda::es2panda::checker {
 
 enum class GlobalTypeId {
-    NUMBER,
-    ANY,
-    STRING,
-    SYMBOL,
-    BOOLEAN,
-    VOID,
-    NULL_ID,
-    UNDEFINED,
-    UNKNOWN,
-    NEVER,
-    NON_PRIMITIVE,
-    BIGINT,
-    FALSE_ID,
-    TRUE_ID,
-    NUMBER_OR_BIGINT,
-    STRING_OR_NUMBER,
-    ZERO,
-    EMPTY_STRING,
-    ZERO_BIGINT,
-    PRIMITIVE,
-    EMPTY_TUPLE,
-    EMPTY_OBJECT,
-    RESOLVING_RETURN_TYPE,
-    ERROR_TYPE,
-    COUNT
+  NUMBER,
+  ANY,
+  STRING,
+  SYMBOL,
+  BOOLEAN,
+  VOID,
+  NULL_ID,
+  UNDEFINED,
+  UNKNOWN,
+  NEVER,
+  NON_PRIMITIVE,
+  BIGINT,
+  FALSE_ID,
+  TRUE_ID,
+  NUMBER_OR_BIGINT,
+  STRING_OR_NUMBER,
+  ZERO,
+  EMPTY_STRING,
+  ZERO_BIGINT,
+  PRIMITIVE,
+  EMPTY_TUPLE,
+  EMPTY_OBJECT,
+  RESOLVING_RETURN_TYPE,
+  ERROR_TYPE,
+  COUNT
 };
 
 class GlobalTypesHolder {
 public:
-    explicit GlobalTypesHolder(ArenaAllocator *allocator);
-    ~GlobalTypesHolder() = default;
-    NO_COPY_SEMANTIC(GlobalTypesHolder);
-    NO_MOVE_SEMANTIC(GlobalTypesHolder);
+  explicit GlobalTypesHolder(ArenaAllocator *allocator);
+  ~GlobalTypesHolder() = default;
+  NO_COPY_SEMANTIC(GlobalTypesHolder);
+  NO_MOVE_SEMANTIC(GlobalTypesHolder);
 
-    Type *GlobalNumberType();
-    Type *GlobalAnyType();
-    Type *GlobalStringType();
-    Type *GlobalSymbolType();
-    Type *GlobalBooleanType();
-    Type *GlobalVoidType();
-    Type *GlobalNullType();
-    Type *GlobalUndefinedType();
-    Type *GlobalUnknownType();
-    Type *GlobalNeverType();
-    Type *GlobalNonPrimitiveType();
-    Type *GlobalBigintType();
-    Type *GlobalFalseType();
-    Type *GlobalTrueType();
-    Type *GlobalNumberOrBigintType();
-    Type *GlobalStringOrNumberType();
-    Type *GlobalZeroType();
-    Type *GlobalEmptyStringType();
-    Type *GlobalZeroBigintType();
-    Type *GlobalPrimitiveType();
-    Type *GlobalEmptyTupleType();
-    Type *GlobalEmptyObjectType();
-    Type *GlobalResolvingReturnType();
-    Type *GlobalErrorType();
+  Type *GlobalNumberType();
+  Type *GlobalAnyType();
+  Type *GlobalStringType();
+  Type *GlobalSymbolType();
+  Type *GlobalBooleanType();
+  Type *GlobalVoidType();
+  Type *GlobalNullType();
+  Type *GlobalUndefinedType();
+  Type *GlobalUnknownType();
+  Type *GlobalNeverType();
+  Type *GlobalNonPrimitiveType();
+  Type *GlobalBigintType();
+  Type *GlobalFalseType();
+  Type *GlobalTrueType();
+  Type *GlobalNumberOrBigintType();
+  Type *GlobalStringOrNumberType();
+  Type *GlobalZeroType();
+  Type *GlobalEmptyStringType();
+  Type *GlobalZeroBigintType();
+  Type *GlobalPrimitiveType();
+  Type *GlobalEmptyTupleType();
+  Type *GlobalEmptyObjectType();
+  Type *GlobalResolvingReturnType();
+  Type *GlobalErrorType();
 
 private:
-    std::array<Type *, static_cast<size_t>(GlobalTypeId::COUNT)> globalTypes_ {};
+  std::array<Type *, static_cast<size_t>(GlobalTypeId::COUNT)> globalTypes_{};
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* ES2PANDA_COMPILER_TYPESCRIPT_TYPES_GLOBAL_TYPES_HOLDER_H */

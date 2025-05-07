@@ -25,8 +25,7 @@ class ACE_EXPORT VelocityMotion : public Motion {
     DECLARE_ACE_TYPE(VelocityMotion, Motion);
 
 public:
-    VelocityMotion(MotionCompleteCallback&& complete)
-        : complete_(std::move(complete))
+    VelocityMotion(MotionCompleteCallback&& complete) : complete_(std::move(complete))
     {
         lastOffsetTime_ = 0.0f;
     }

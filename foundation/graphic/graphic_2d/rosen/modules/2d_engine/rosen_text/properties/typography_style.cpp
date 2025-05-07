@@ -23,7 +23,7 @@ TextStyle TypographyStyle::GetTextStyle() const
     TextStyle textstyle;
     textstyle.fontWeight_ = fontWeight_;
     textstyle.fontStyle_ = fontStyle_;
-    textstyle.fontFamilies_ = std::vector<std::string>({fontFamily_});
+    textstyle.fontFamilies_ = std::vector<std::string>({ fontFamily_ });
     if (fontSize_ >= 0) {
         textstyle.fontSize_ = fontSize_;
     }
@@ -40,11 +40,9 @@ TextStyle TypographyStyle::GetTextStyle() const
 TextAlign TypographyStyle::EffectiveAlign() const
 {
     if (textAlign_ == TextAlign::START) {
-        return (textDirection_ == TextDirection::LTR) ? TextAlign::LEFT
-                                                     : TextAlign::RIGHT;
+        return (textDirection_ == TextDirection::LTR) ? TextAlign::LEFT : TextAlign::RIGHT;
     } else if (textAlign_ == TextAlign::END) {
-        return (textDirection_ == TextDirection::LTR) ? TextAlign::RIGHT
-                                                    : TextAlign::LEFT;
+        return (textDirection_ == TextDirection::LTR) ? TextAlign::RIGHT : TextAlign::LEFT;
     } else {
         return textAlign_;
     }

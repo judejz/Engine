@@ -50,7 +50,7 @@ public:
 
 private:
     shared_ptr<JsValue> renderContext_;
-    OH_NativeXComponent *nativeXComponent_ = nullptr;
+    OH_NativeXComponent* nativeXComponent_ = nullptr;
     RefPtr<NativeXComponentImpl> nativeXcomponentImpl_;
 
     bool hasPluginLoaded_ = false;

@@ -22,24 +22,23 @@ namespace panda::es2panda::checker {
 
 class NumberLiteralType : public Type {
 public:
-    explicit NumberLiteralType(double value) : Type(TypeFlag::NUMBER_LITERAL), value_(value) {}
+  explicit NumberLiteralType(double value)
+      : Type(TypeFlag::NUMBER_LITERAL), value_(value) {}
 
-    double Value() const
-    {
-        return value_;
-    }
+  double Value() const { return value_; }
 
-    void ToString(std::stringstream &ss) const override;
-    void ToStringAsSrc(std::stringstream &ss) const override;
-    void Identical(TypeRelation *relation, Type *other) override;
-    void AssignmentTarget(TypeRelation *relation, Type *source) override;
-    TypeFacts GetTypeFacts() const override;
-    Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes) override;
+  void ToString(std::stringstream &ss) const override;
+  void ToStringAsSrc(std::stringstream &ss) const override;
+  void Identical(TypeRelation *relation, Type *other) override;
+  void AssignmentTarget(TypeRelation *relation, Type *source) override;
+  TypeFacts GetTypeFacts() const override;
+  Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation,
+                    GlobalTypesHolder *globalTypes) override;
 
 private:
-    double value_;
+  double value_;
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_NUMBER_LITERAL_TYPE_H */

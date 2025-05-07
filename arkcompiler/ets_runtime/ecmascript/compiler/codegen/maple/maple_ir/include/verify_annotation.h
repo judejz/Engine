@@ -20,10 +20,13 @@
 #include "verify_pragma_info.h"
 
 namespace maple {
-void AddVerfAnnoThrowVerifyError(MIRModule &md, const ThrowVerifyErrorPragma &info, MIRStructType &clsType);
-void AddVerfAnnoAssignableCheck(MIRModule &md, std::vector<const AssignableCheckPragma *> &info,
-                                MIRStructType &clsType);
+void AddVerfAnnoThrowVerifyError(MIRModule &md,
+                                 const ThrowVerifyErrorPragma &info,
+                                 MIRStructType &clsType);
+void AddVerfAnnoAssignableCheck(
+    MIRModule &md, std::vector<const AssignableCheckPragma *> &info,
+    MIRStructType &clsType);
 void AddVerfAnnoExtendFinalCheck(MIRModule &md, MIRStructType &clsType);
 void AddVerfAnnoOverrideFinalCheck(MIRModule &md, MIRStructType &clsType);
-}  // namespace maple
-#endif  // MAPLEALL_VERIFY_ANNOTATION_H
+} // namespace maple
+#endif // MAPLEALL_VERIFY_ANNOTATION_H

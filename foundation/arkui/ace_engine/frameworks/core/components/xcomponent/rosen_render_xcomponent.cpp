@@ -56,8 +56,7 @@ void RosenRenderXComponent::SyncGeometryProperties()
         return;
     }
     Offset paintOffset = GetPaintOffset();
-    rsNode->SetBounds(paintOffset.GetX(), paintOffset.GetY(),
-        drawSize_.Width(), drawSize_.Height());
+    rsNode->SetBounds(paintOffset.GetX(), paintOffset.GetY(), drawSize_.Width(), drawSize_.Height());
 }
 
 void RosenRenderXComponent::UpdateOpacity(uint8_t opacity)
@@ -84,8 +83,8 @@ void RosenRenderXComponent::DumpTree(int32_t depth)
 std::shared_ptr<RSNode> RosenRenderXComponent::CreateRSNode() const
 {
     std::string renderNodeName = "RosenRenderXComponent";
-    std::string surfaceNodeName =  renderNodeName + id_;
-    struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = {.SurfaceNodeName = surfaceNodeName};
+    std::string surfaceNodeName = renderNodeName + id_;
+    struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
     return OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, false);
 }
 

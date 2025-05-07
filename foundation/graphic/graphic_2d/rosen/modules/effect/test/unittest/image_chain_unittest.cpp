@@ -14,10 +14,11 @@
  */
 
 #include "image_chain_unittest.h"
+
+#include "filter_factory.h"
 #include "image_chain.h"
 #include "input.h"
 #include "output.h"
-#include "filter_factory.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -99,7 +100,7 @@ HWTEST_F(ImageChainUnittest, Render003, TestSize.Level1)
     opts.size.height = 512;
     opts.editable = true;
     auto pixelMap = Media::PixelMap::Create(opts);
-    auto shpPixelMap =  std::shared_ptr<Media::PixelMap>(pixelMap.release());
+    auto shpPixelMap = std::shared_ptr<Media::PixelMap>(pixelMap.release());
     std::weak_ptr<void> vPixelMap = shpPixelMap;
     input->SetValue("src", vPixelMap.lock(), 1);
     auto output = std::make_shared<Output>();

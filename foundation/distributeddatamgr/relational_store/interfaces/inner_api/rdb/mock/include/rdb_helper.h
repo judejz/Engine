@@ -28,11 +28,13 @@ namespace OHOS {
 namespace NativeRdb {
 class RdbHelper final {
 public:
-    static std::shared_ptr<RdbStore> GetRdbStore(
-        const RdbStoreConfig &config, int version, RdbOpenCallback &openCallback, int &errCode);
-    static int DeleteRdbStore(const std::string &path);
-    static int DeleteRdbStore(const RdbStoreConfig &config);
-    static void ClearCache();
+  static std::shared_ptr<RdbStore> GetRdbStore(const RdbStoreConfig &config,
+                                               int version,
+                                               RdbOpenCallback &openCallback,
+                                               int &errCode);
+  static int DeleteRdbStore(const std::string &path);
+  static int DeleteRdbStore(const RdbStoreConfig &config);
+  static void ClearCache();
 };
 } // namespace NativeRdb
 } // namespace OHOS

@@ -16,11 +16,11 @@
 #ifndef HCF_ASY_KEY_GENERATOR_SPI_H
 #define HCF_ASY_KEY_GENERATOR_SPI_H
 
-#include <stdint.h>
 #include "algorithm_parameter.h"
 #include "asy_key_params.h"
-#include "result.h"
 #include "key_pair.h"
+#include "result.h"
+#include <stdint.h>
 
 #define OPENSSL_ASY_KEYGEN_PARAMS_TYPE "OPENSSL.ASY.KEYGENPARAMS"
 
@@ -35,24 +35,32 @@
 typedef struct HcfAsyKeyGeneratorSpi HcfAsyKeyGeneratorSpi;
 
 struct HcfAsyKeyGeneratorSpi {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    HcfResult (*engineGenerateKeyPair)(HcfAsyKeyGeneratorSpi *self, HcfKeyPair **returnObj);
+  HcfResult (*engineGenerateKeyPair)(HcfAsyKeyGeneratorSpi *self,
+                                     HcfKeyPair **returnObj);
 
-    HcfResult (*engineConvertKey)(HcfAsyKeyGeneratorSpi *self, HcfParamsSpec *params, HcfBlob *pubKeyBlob,
-        HcfBlob *priKeyBlob, HcfKeyPair **returnKeyPair);
+  HcfResult (*engineConvertKey)(HcfAsyKeyGeneratorSpi *self,
+                                HcfParamsSpec *params, HcfBlob *pubKeyBlob,
+                                HcfBlob *priKeyBlob,
+                                HcfKeyPair **returnKeyPair);
 
-    HcfResult (*engineConvertPemKey)(HcfAsyKeyGeneratorSpi *self, HcfParamsSpec *params, const char *pubKeyStr,
-        const char *priKeyStr, HcfKeyPair **returnKeyPair);
+  HcfResult (*engineConvertPemKey)(HcfAsyKeyGeneratorSpi *self,
+                                   HcfParamsSpec *params, const char *pubKeyStr,
+                                   const char *priKeyStr,
+                                   HcfKeyPair **returnKeyPair);
 
-    HcfResult (*engineGenerateKeyPairBySpec)(const HcfAsyKeyGeneratorSpi *self, const HcfAsyKeyParamsSpec *paramsSpec,
-        HcfKeyPair **returnKeyPair);
+  HcfResult (*engineGenerateKeyPairBySpec)(
+      const HcfAsyKeyGeneratorSpi *self, const HcfAsyKeyParamsSpec *paramsSpec,
+      HcfKeyPair **returnKeyPair);
 
-    HcfResult (*engineGeneratePubKeyBySpec)(const HcfAsyKeyGeneratorSpi *self, const HcfAsyKeyParamsSpec *paramsSpec,
-        HcfPubKey **returnPubKey);
+  HcfResult (*engineGeneratePubKeyBySpec)(const HcfAsyKeyGeneratorSpi *self,
+                                          const HcfAsyKeyParamsSpec *paramsSpec,
+                                          HcfPubKey **returnPubKey);
 
-    HcfResult (*engineGeneratePriKeyBySpec)(const HcfAsyKeyGeneratorSpi *self, const HcfAsyKeyParamsSpec *paramsSpec,
-        HcfPriKey **returnPriKey);
+  HcfResult (*engineGeneratePriKeyBySpec)(const HcfAsyKeyGeneratorSpi *self,
+                                          const HcfAsyKeyParamsSpec *paramsSpec,
+                                          HcfPriKey **returnPriKey);
 };
 
 #endif

@@ -15,8 +15,8 @@
 
 #include "frameworks/core/components_ng/svg/parse/svg_attributes_parser.h"
 
-#include "base/utils/utils.h"
 #include "base/utils/string_utils.h"
+#include "base/utils/utils.h"
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -24,7 +24,7 @@ const char LINECAP_ROUND[] = "round";
 const char LINECAP_SQUARE[] = "square";
 const char LINEJOIN_BEVEL[] = "bevel";
 const char LINEJOIN_ROUND[] = "round";
-}
+} // namespace
 
 LineCapStyle SvgAttributesParser::GetLineCapStyle(const std::string& val)
 {

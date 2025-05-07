@@ -191,8 +191,8 @@ void SwiperArrowPattern::InitNavigationArrow()
     auto imageNode = FrameNode::CreateFrameNode(
         V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<ImagePattern>());
     if (SystemProperties::IsNeedSymbol()) {
-        imageNode = FrameNode::GetOrCreateFrameNode(V2::SYMBOL_ETS_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextPattern>(); });
+        imageNode = FrameNode::GetOrCreateFrameNode(V2::SYMBOL_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            []() { return AceType::MakeRefPtr<TextPattern>(); });
     }
     auto host = GetHost();
     CHECK_NULL_VOID(host);
@@ -349,8 +349,8 @@ void SwiperArrowPattern::SetButtonVisible(bool visible)
     renderContext->SetVisible(visible);
 }
 
-void SwiperArrowPattern::UpdateArrowContentBySymbol(RefPtr<FrameNode>& buttonNode,
-    RefPtr<SwiperArrowLayoutProperty>& swiperArrowLayoutProperty)
+void SwiperArrowPattern::UpdateArrowContentBySymbol(
+    RefPtr<FrameNode>& buttonNode, RefPtr<SwiperArrowLayoutProperty>& swiperArrowLayoutProperty)
 {
     RefPtr<FrameNode> symbolNode = DynamicCast<FrameNode>(buttonNode->GetFirstChild());
     CHECK_NULL_VOID(symbolNode);
@@ -390,8 +390,8 @@ void SwiperArrowPattern::UpdateArrowContentBySymbol(RefPtr<FrameNode>& buttonNod
     symbolNode->MarkModifyDone();
 }
 
-void SwiperArrowPattern::UpdateArrowContentByImage(RefPtr<FrameNode>& buttonNode,
-    RefPtr<SwiperArrowLayoutProperty>& swiperArrowLayoutProperty)
+void SwiperArrowPattern::UpdateArrowContentByImage(
+    RefPtr<FrameNode>& buttonNode, RefPtr<SwiperArrowLayoutProperty>& swiperArrowLayoutProperty)
 {
     RefPtr<FrameNode> imageNode = DynamicCast<FrameNode>(buttonNode->GetFirstChild());
     CHECK_NULL_VOID(imageNode);

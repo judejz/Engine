@@ -16,69 +16,56 @@
 #include "event_loop_select.h"
 
 #ifdef EVENT_LOOP_USE_SELECT
-#include <chrono>
 #include "db_errno.h"
 #include "log_print.h"
+#include <chrono>
 
 namespace DistributedDB {
-EventLoopSelect::EventLoopSelect()
-{
+EventLoopSelect::EventLoopSelect() {}
+
+EventLoopSelect::~EventLoopSelect() {}
+
+int EventLoopSelect::Initialize() { return E_OK; }
+
+int EventLoopSelect::Prepare(const std::set<EventImpl *> &polling) {
+  (void)polling;
+  return E_OK;
 }
 
-EventLoopSelect::~EventLoopSelect()
-{
+int EventLoopSelect::Poll(EventTime sleepTime) {
+  std::unique_lock<std::mutex> lockGuard(wakeUpMutex_);
+  auto now = std::chrono::system_clock::now();
+  auto to = now + std::chrono::milliseconds(sleepTime);
+  wakeUpCondition_.wait_until(lockGuard, to);
+  return E_OK;
 }
 
-int EventLoopSelect::Initialize()
-{
-    return E_OK;
+int EventLoopSelect::WakeUp() {
+  wakeUpCondition_.notify_one();
+  return E_OK;
 }
 
-int EventLoopSelect::Prepare(const std::set<EventImpl *> &polling)
-{
-    (void)polling;
-    return E_OK;
+int EventLoopSelect::Exit(const std::set<EventImpl *> &polling) {
+  (void)polling;
+  return E_OK;
 }
 
-int EventLoopSelect::Poll(EventTime sleepTime)
-{
-    std::unique_lock<std::mutex> lockGuard(wakeUpMutex_);
-    auto now = std::chrono::system_clock::now();
-    auto to = now + std::chrono::milliseconds(sleepTime);
-    wakeUpCondition_.wait_until(lockGuard, to);
-    return E_OK;
+int EventLoopSelect::AddEvent(EventImpl *event) {
+  (void)event;
+  return E_OK;
 }
 
-int EventLoopSelect::WakeUp()
-{
-    wakeUpCondition_.notify_one();
-    return E_OK;
+int EventLoopSelect::RemoveEvent(EventImpl *event) {
+  (void)event;
+  return E_OK;
 }
 
-int EventLoopSelect::Exit(const std::set<EventImpl *> &polling)
-{
-    (void)polling;
-    return E_OK;
-}
-
-int EventLoopSelect::AddEvent(EventImpl *event)
-{
-    (void)event;
-    return E_OK;
-}
-
-int EventLoopSelect::RemoveEvent(EventImpl *event)
-{
-    (void)event;
-    return E_OK;
-}
-
-int EventLoopSelect::ModifyEvent(EventImpl *event, bool isAdd, EventsMask events)
-{
-    (void)event;
-    (void)isAdd;
-    (void)events;
-    return E_OK;
+int EventLoopSelect::ModifyEvent(EventImpl *event, bool isAdd,
+                                 EventsMask events) {
+  (void)event;
+  (void)isAdd;
+  (void)events;
+  return E_OK;
 }
 
 DEFINE_OBJECT_TAG_FACILITIES(EventLoopSelect)

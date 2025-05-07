@@ -87,9 +87,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperInitIndicator009, TestSize.Level1)
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier004, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::HORIZONTAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::HORIZONTAL); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -117,9 +115,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier004, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier005, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::HORIZONTAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::HORIZONTAL); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -147,9 +143,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier005, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier006, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::HORIZONTAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::HORIZONTAL); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -178,9 +172,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier006, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier007, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::FREE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::FREE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -208,9 +200,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier007, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier008, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::FREE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::FREE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -238,9 +228,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier008, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier009, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::FREE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::FREE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -269,9 +257,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier009, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier010, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::NONE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::NONE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -299,9 +285,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier010, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier011, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::NONE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::NONE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -329,9 +313,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier011, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier012, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::NONE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::NONE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -360,9 +342,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier012, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier013, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::HORIZONTAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::HORIZONTAL); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -391,9 +371,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier013, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier014, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::FREE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::FREE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -422,9 +400,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier014, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier015, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::NONE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::NONE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -453,9 +429,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorUpdateContentModifier015, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorCalculateNormalMargin002, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::HORIZONTAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::HORIZONTAL); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -489,9 +463,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorCalculateNormalMargin002, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorCalculateNormalMargin003, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::FREE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::FREE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -525,9 +497,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorCalculateNormalMargin003, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorCalculateNormalMargin004, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::NONE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::NONE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -561,9 +531,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorCalculateNormalMargin004, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorCalculatePointCenterX002, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::HORIZONTAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::HORIZONTAL); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -606,9 +574,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorCalculatePointCenterX002, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorCalculatePointCenterX003, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::FREE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::FREE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -651,9 +617,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorCalculatePointCenterX003, T
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorCalculatePointCenterX004, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::NONE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::NONE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -699,9 +663,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, GetMoveRate002, TestSize.Level1)
     /**
      * @tc.steps: step1. Default value
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::HORIZONTAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::HORIZONTAL); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
 
@@ -752,9 +714,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, GetMoveRate003, TestSize.Level1)
     /**
      * @tc.steps: step1. Default value
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::FREE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::FREE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
 
@@ -805,9 +765,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, GetMoveRate004, TestSize.Level1)
     /**
      * @tc.steps: step1. Default value
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::NONE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::NONE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
 
@@ -855,9 +813,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, GetMoveRate004, TestSize.Level1)
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintNormalIndicator003, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::HORIZONTAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::HORIZONTAL); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
 
@@ -892,9 +848,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintNormalIndicator003, Te
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintNormalIndicator004, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::HORIZONTAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::HORIZONTAL); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -929,9 +883,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintNormalIndicator004, Te
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintNormalIndicator005, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::FREE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::FREE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
 
@@ -966,9 +918,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintNormalIndicator005, Te
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintNormalIndicator006, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::FREE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::FREE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -1003,9 +953,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintNormalIndicator006, Te
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintNormalIndicator007, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::NONE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::NONE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
 
@@ -1040,9 +988,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintNormalIndicator007, Te
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintNormalIndicator008, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::NONE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::NONE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -1077,9 +1023,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintNormalIndicator008, Te
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintPressIndicator003, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::HORIZONTAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::HORIZONTAL); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -1110,9 +1054,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintPressIndicator003, Tes
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintPressIndicator004, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::HORIZONTAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::HORIZONTAL); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -1144,9 +1086,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintPressIndicator004, Tes
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintPressIndicator005, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::FREE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::FREE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -1177,9 +1117,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintPressIndicator005, Tes
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintPressIndicator006, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::FREE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::FREE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -1211,9 +1149,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintPressIndicator006, Tes
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintPressIndicator007, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::NONE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::NONE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -1244,9 +1180,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintPressIndicator007, Tes
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintPressIndicator008, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::NONE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::NONE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -1278,9 +1212,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintPressIndicator008, Tes
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintHoverIndicator003, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::HORIZONTAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::HORIZONTAL); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -1312,9 +1244,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintHoverIndicator003, Tes
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintHoverIndicator004, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::HORIZONTAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::HORIZONTAL); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -1343,9 +1273,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintHoverIndicator004, Tes
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintHoverIndicator005, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::FREE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::FREE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -1377,9 +1305,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintHoverIndicator005, Tes
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintHoverIndicator006, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::FREE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::FREE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -1408,9 +1334,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintHoverIndicator006, Tes
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintHoverIndicator007, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::NONE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::NONE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();
@@ -1442,9 +1366,7 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintHoverIndicator007, Tes
  */
 HWTEST_F(SwiperIndicatorExtentTestNg, SwiperIndicatorPaintHoverIndicator008, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::NONE);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::NONE); });
     RefPtr<DotIndicatorModifier> modifier = AceType::MakeRefPtr<DotIndicatorModifier>();
     RefPtr<DotIndicatorPaintMethod> paintMethod = AceType::MakeRefPtr<DotIndicatorPaintMethod>(modifier);
     auto geometryNode = AceType::MakeRefPtr<GeometryNode>();

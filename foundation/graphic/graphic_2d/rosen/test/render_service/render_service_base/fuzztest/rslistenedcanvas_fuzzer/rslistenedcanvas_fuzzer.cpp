@@ -17,25 +17,25 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <securec.h>
-
-#include "platform/ohos/overdraw/rs_listened_canvas.h"
 #include <include/core/SkDrawable.h>
 #include <include/core/SkPath.h>
 #include <include/core/SkPicture.h>
 #include <include/core/SkRegion.h>
+#include <securec.h>
+
+#include "platform/ohos/overdraw/rs_listened_canvas.h"
 
 using namespace OHOS::Rosen;
 namespace OHOS {
 namespace {
-    const uint8_t* g_data = nullptr;
-    size_t g_size = 0;
-    size_t g_pos;
-}
+const uint8_t* g_data = nullptr;
+size_t g_size = 0;
+size_t g_pos;
+} // namespace
 /*
-* describe: get data from outside untrusted data(g_data) which size is according to sizeof(T)
-* tips: only support basic type
-*/
+ * describe: get data from outside untrusted data(g_data) which size is according to sizeof(T)
+ * tips: only support basic type
+ */
 template<class T>
 T GetData()
 {
@@ -64,4 +64,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }
-

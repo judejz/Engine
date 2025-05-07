@@ -23,36 +23,30 @@
 
 namespace panda::es2panda::checker {
 enum class CheckerStatus : uint8_t {
-    NO_OPTS = 0,
-    FORCE_TUPLE = 1 << 0,
-    IN_CONST_CONTEXT = 1 << 1,
-    KEEP_LITERAL_TYPE = 1 << 2,
-    IN_PARAMETER = 1 << 3,
+  NO_OPTS = 0,
+  FORCE_TUPLE = 1 << 0,
+  IN_CONST_CONTEXT = 1 << 1,
+  KEEP_LITERAL_TYPE = 1 << 2,
+  IN_PARAMETER = 1 << 3,
 };
 
 DEFINE_BITOPS(CheckerStatus)
 
 class CheckerContext {
 public:
-    explicit CheckerContext(CheckerStatus newStatus) : status_(newStatus) {}
+  explicit CheckerContext(CheckerStatus newStatus) : status_(newStatus) {}
 
-    const CheckerStatus &Status() const
-    {
-        return status_;
-    }
+  const CheckerStatus &Status() const { return status_; }
 
-    CheckerStatus &Status()
-    {
-        return status_;
-    }
+  CheckerStatus &Status() { return status_; }
 
-    DEFAULT_COPY_SEMANTIC(CheckerContext);
-    DEFAULT_MOVE_SEMANTIC(CheckerContext);
-    ~CheckerContext() = default;
+  DEFAULT_COPY_SEMANTIC(CheckerContext);
+  DEFAULT_MOVE_SEMANTIC(CheckerContext);
+  ~CheckerContext() = default;
 
 private:
-    CheckerStatus status_;
+  CheckerStatus status_;
 };
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif

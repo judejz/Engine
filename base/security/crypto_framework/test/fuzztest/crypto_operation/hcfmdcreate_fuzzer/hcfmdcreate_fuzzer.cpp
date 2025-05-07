@@ -24,41 +24,38 @@
 #include "result.h"
 
 namespace OHOS {
-    static void TestMd(const uint8_t* data, size_t size)
-    {
-        HcfMd *mdObj = nullptr;
-        HcfResult res = HcfMdCreate("SHA1", &mdObj);
-        if (res != HCF_SUCCESS) {
-            return;
-        }
-        HcfBlob inBlob = {.data = const_cast<uint8_t *>(data), .len = size};
-        (void)mdObj->update(mdObj, &inBlob);
-        HcfBlob outBlob = { 0 };
-        (void)mdObj->doFinal(mdObj, &outBlob);
-        (void)mdObj->getAlgoName(mdObj);
-        (void)mdObj->getMdLength(mdObj);
-        HcfBlobDataClearAndFree(&outBlob);
-        HcfObjDestroy(mdObj);
-    }
-
-    bool HcMdCreateFuzzTest(const uint8_t* data, size_t size)
-    {
-        TestMd(data, size);
-        HcfMd *mdObj = nullptr;
-        std::string alg(reinterpret_cast<const char *>(data), size);
-        HcfResult res = HcfMdCreate(alg.c_str(), &mdObj);
-        if (res != HCF_SUCCESS) {
-            return false;
-        }
-        HcfObjDestroy(mdObj);
-        return true;
-    }
+static void TestMd(const uint8_t *data, size_t size) {
+  HcfMd *mdObj = nullptr;
+  HcfResult res = HcfMdCreate("SHA1", &mdObj);
+  if (res != HCF_SUCCESS) {
+    return;
+  }
+  HcfBlob inBlob = {.data = const_cast<uint8_t *>(data), .len = size};
+  (void)mdObj->update(mdObj, &inBlob);
+  HcfBlob outBlob = {0};
+  (void)mdObj->doFinal(mdObj, &outBlob);
+  (void)mdObj->getAlgoName(mdObj);
+  (void)mdObj->getMdLength(mdObj);
+  HcfBlobDataClearAndFree(&outBlob);
+  HcfObjDestroy(mdObj);
 }
 
+bool HcMdCreateFuzzTest(const uint8_t *data, size_t size) {
+  TestMd(data, size);
+  HcfMd *mdObj = nullptr;
+  std::string alg(reinterpret_cast<const char *>(data), size);
+  HcfResult res = HcfMdCreate(alg.c_str(), &mdObj);
+  if (res != HCF_SUCCESS) {
+    return false;
+  }
+  HcfObjDestroy(mdObj);
+  return true;
+}
+} // namespace OHOS
+
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::HcMdCreateFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::HcMdCreateFuzzTest(data, size);
+  return 0;
 }

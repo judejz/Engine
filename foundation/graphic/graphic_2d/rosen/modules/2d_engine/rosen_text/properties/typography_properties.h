@@ -17,6 +17,7 @@
 #define ROSEN_TEXT_TYPOGRAPHY_PROPERTIES_H_
 
 #include "rosen_text/properties/typography_style.h"
+
 #include "utils/rect.h"
 namespace rosen {
 class TypographyProperties {
@@ -57,7 +58,7 @@ public:
         T start_, end_;
         Range() : start_(), end_() {}
         Range(T a, T b) : start_(a), end_(b) {}
-        bool operator == (const Range<T>& rhs) const
+        bool operator==(const Range<T>& rhs) const
         {
             return start_ == rhs.start_ && end_ == rhs.end_;
         }

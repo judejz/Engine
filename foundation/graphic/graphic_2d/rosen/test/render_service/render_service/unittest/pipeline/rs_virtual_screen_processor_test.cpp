@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Copyright (c) 2021 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,11 +15,12 @@
 
 #include "gtest/gtest.h"
 #include "limit_number.h"
+
+#include "pipeline/round_corner_display/rs_rcd_surface_render_node.h"
 #include "pipeline/rs_main_thread.h"
 #include "pipeline/rs_processor_factory.h"
 #include "pipeline/rs_uni_render_engine.h"
 #include "pipeline/rs_virtual_screen_processor.h"
-#include "pipeline/round_corner_display/rs_rcd_surface_render_node.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -79,8 +80,8 @@ HWTEST_F(RSVirtualScreenProcessorTest, Init, TestSize.Level1)
     int32_t offsetX = 0;
     int32_t offsetY = 0;
     RSDisplayRenderNode rsDisplayRenderNode(id, config);
-    auto rsSoftwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        SOFTWARE_COMPOSITE);
+    auto rsSoftwareProcessor =
+        RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
     auto& uniRenderThread = RSUniRenderThread::Instance();
     uniRenderThread.uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
     auto renderEngine = uniRenderThread.GetRenderEngine();
@@ -103,8 +104,8 @@ HWTEST_F(RSVirtualScreenProcessorTest, ProcessSurface001, TestSize.Level1)
 {
     RSSurfaceRenderNodeConfig config;
     RSSurfaceRenderNode rsSurfaceRenderNode(config);
-    auto rsSoftwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        SOFTWARE_COMPOSITE);
+    auto rsSoftwareProcessor =
+        RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
     rsSoftwareProcessor->ProcessSurface(rsSurfaceRenderNode);
 }
 
@@ -120,8 +121,8 @@ HWTEST_F(RSVirtualScreenProcessorTest, ProcessDisplaySurface, TestSize.Level1)
     RSDisplayNodeConfig config;
     NodeId id = 0;
     RSDisplayRenderNode rsDisplayRenderNode(id, config);
-    auto rsSoftwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        SOFTWARE_COMPOSITE);
+    auto rsSoftwareProcessor =
+        RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
     ASSERT_NE(nullptr, rsSoftwareProcessor);
     rsSoftwareProcessor->ProcessDisplaySurface(rsDisplayRenderNode);
 }
@@ -135,8 +136,8 @@ HWTEST_F(RSVirtualScreenProcessorTest, ProcessDisplaySurface, TestSize.Level1)
  */
 HWTEST_F(RSVirtualScreenProcessorTest, PostProcess001, TestSize.Level1)
 {
-    auto rsSoftwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        SOFTWARE_COMPOSITE);
+    auto rsSoftwareProcessor =
+        RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
     rsSoftwareProcessor->PostProcess();
 }
 

@@ -27,60 +27,63 @@ typedef void (*FileFDCallback)(int32_t filedescriptor);
 struct FileDescriptorCallbacks;
 struct EventRunnerNativeImplement {
 public:
-    explicit EventRunnerNativeImplement(bool current);
-    ~EventRunnerNativeImplement();
+  explicit EventRunnerNativeImplement(bool current);
+  ~EventRunnerNativeImplement();
 
-    /**
-     * Get current thread 'EventRunnerNativeImplement'.
-     *
-     * @return Returns pointer of the new 'EventRunnerNativeImplement'.
-     */
-    static const EventRunnerNativeImplement *GetEventRunnerNativeObj();
+  /**
+   * Get current thread 'EventRunnerNativeImplement'.
+   *
+   * @return Returns pointer of the new 'EventRunnerNativeImplement'.
+   */
+  static const EventRunnerNativeImplement *GetEventRunnerNativeObj();
 
-    /**
-     * Create new 'EventRunnerNativeImplement'.
-     *
-     * @return Returns pointer of the new 'EventRunnerNativeImplement'.
-     */
-    static const EventRunnerNativeImplement *CreateEventRunnerNativeObj();
+  /**
+   * Create new 'EventRunnerNativeImplement'.
+   *
+   * @return Returns pointer of the new 'EventRunnerNativeImplement'.
+   */
+  static const EventRunnerNativeImplement *CreateEventRunnerNativeObj();
 
-    /**
-     * Start to run the 'EventRunnerNativeImplement'. Only running on single thread.
-     *
-     * @return Returns 'ERR_OK' on success.
-     */
-    ErrCode RunEventRunnerNativeObj() const;
+  /**
+   * Start to run the 'EventRunnerNativeImplement'. Only running on single
+   * thread.
+   *
+   * @return Returns 'ERR_OK' on success.
+   */
+  ErrCode RunEventRunnerNativeObj() const;
 
-    /**
-     * Stop to run the 'EventRunnerNativeImplement'.
-     *
-     * @return Returns 'ERR_OK' on success.
-     */
-    ErrCode StopEventRunnerNativeObj() const;
+  /**
+   * Stop to run the 'EventRunnerNativeImplement'.
+   *
+   * @return Returns 'ERR_OK' on success.
+   */
+  ErrCode StopEventRunnerNativeObj() const;
 
-    /**
-     * Add file descriptor listener for a file descriptor.
-     *
-     * @param fileDescriptor File descriptor.
-     * @param events Events from file descriptor, such as input, output, error
-     * @param onReadableCallback Called while file descriptor is readable.
-     * @param onWritableCallback Called while file descriptor is writable.
-     * @param onShutdownCallback Called while shutting down this file descriptor.
-     * @param onExceptionCallback Called while error happened on this file descriptor.
-     * @return Return 'ERR_OK' on success.
-     */
-    ErrCode AddFileDescriptorListener(
-        int32_t fileDescriptor, uint32_t events, const FileDescriptorCallbacks *fdCallbacks) const;
+  /**
+   * Add file descriptor listener for a file descriptor.
+   *
+   * @param fileDescriptor File descriptor.
+   * @param events Events from file descriptor, such as input, output, error
+   * @param onReadableCallback Called while file descriptor is readable.
+   * @param onWritableCallback Called while file descriptor is writable.
+   * @param onShutdownCallback Called while shutting down this file descriptor.
+   * @param onExceptionCallback Called while error happened on this file
+   * descriptor.
+   * @return Return 'ERR_OK' on success.
+   */
+  ErrCode
+  AddFileDescriptorListener(int32_t fileDescriptor, uint32_t events,
+                            const FileDescriptorCallbacks *fdCallbacks) const;
 
-    /**
-     * Remove file descriptor listener for a file descriptor.
-     *
-     * @param fileDescriptor File descriptor.
-     */
-    void RemoveFileDescriptorListener(int32_t fileDescriptor) const;
+  /**
+   * Remove file descriptor listener for a file descriptor.
+   *
+   * @param fileDescriptor File descriptor.
+   */
+  void RemoveFileDescriptorListener(int32_t fileDescriptor) const;
 
 private:
-    std::shared_ptr<EventRunner> eventRunner_ = nullptr;
+  std::shared_ptr<EventRunner> eventRunner_ = nullptr;
 };
 
-#endif  // AAFWK_APPEXECFWK_NATIVE_IMPLEMENT_EVENTHANDLER_H
+#endif // AAFWK_APPEXECFWK_NATIVE_IMPLEMENT_EVENTHANDLER_H

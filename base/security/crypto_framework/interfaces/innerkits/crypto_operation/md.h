@@ -17,21 +17,21 @@
 #define HCF_MD_H
 
 #include "blob.h"
-#include "result.h"
 #include "object_base.h"
+#include "result.h"
 
 typedef struct HcfMd HcfMd;
 
 struct HcfMd {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    HcfResult (*update)(HcfMd *self, HcfBlob *input);
+  HcfResult (*update)(HcfMd *self, HcfBlob *input);
 
-    HcfResult (*doFinal)(HcfMd *self, HcfBlob *output);
+  HcfResult (*doFinal)(HcfMd *self, HcfBlob *output);
 
-    uint32_t (*getMdLength)(HcfMd *self);
+  uint32_t (*getMdLength)(HcfMd *self);
 
-    const char *(*getAlgoName)(HcfMd *self);
+  const char *(*getAlgoName)(HcfMd *self);
 };
 
 #ifdef __cplusplus

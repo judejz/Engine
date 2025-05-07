@@ -78,14 +78,12 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction001, TestSize.Level1)
     // please make sure that the icu library is initialized before using it.
     // zero means success.
     InitICU();
-    
+
     /**
      * @tc.steps: Create Text field node
      */
     std::string txt = "😄😌😎😭😄😌😎😭😄😌😎😭";
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
     /**
      * @tc.step: step2. Set caretPosition and call Delete
@@ -129,9 +127,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction002, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -185,9 +181,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction003, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -241,9 +235,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction004, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -301,9 +293,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction005, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -361,9 +351,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction006, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -414,9 +402,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction007, TestSize.Level1)
      * @tc.steps: Create Text field node
      */
     const std::string txt = "1\n23\n45\r\n6\n78\n9";
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -458,9 +444,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction008, TestSize.Level1)
      * @tc.steps: Create Text field node
      */
     const std::string txt = "12345📡👨‍👩‍👧‍👦👁️\n🇨🇳3️⃣👁️‍🗨️\n67890";
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -505,9 +489,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction009, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -565,9 +547,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction010, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -625,9 +605,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction011, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -685,9 +663,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction012, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -745,9 +721,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction013, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -805,9 +779,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction014, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -865,9 +837,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction015, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -925,9 +895,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction016, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -985,9 +953,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction017, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1045,9 +1011,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction018, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1105,9 +1069,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction019, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1165,9 +1127,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction020, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1225,9 +1185,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction021, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1285,9 +1243,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction022, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1345,9 +1301,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction023, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1405,9 +1359,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction024, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1465,9 +1417,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction025, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1525,9 +1475,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction026, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1585,9 +1533,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction027, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1645,9 +1591,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction028, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1705,9 +1649,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction029, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1765,9 +1707,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction030, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1825,9 +1765,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction031, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1885,9 +1823,7 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction032, TestSize.Level1)
     int32_t totalNumberOfEmoji = 12;
     int32_t bytesOfOneEmoji = GetEmojiStringLength(caseEmoji);
     const std::string txt = CreateEmojiStringWithLength(caseEmoji, totalNumberOfEmoji);
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**

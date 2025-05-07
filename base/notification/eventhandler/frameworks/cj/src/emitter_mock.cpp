@@ -16,17 +16,17 @@
 #include "cj_common_ffi.h"
 
 extern "C" {
-    // CommonEventManager ffi apis
-    FFI_EXPORT int CJ_OnWithId = 0;
-    FFI_EXPORT int CJ_OnWithStringId = 0;
-    FFI_EXPORT int CJ_OnceWithId = 0;
-    FFI_EXPORT int CJ_OnceWithStringId = 0;
-    FFI_EXPORT int CJ_OffWithId = 0;
-    FFI_EXPORT int CJ_OffWithString = 0;
-    FFI_EXPORT int CJ_OffWithIdCallback = 0;
-    FFI_EXPORT int CJ_OffWithStringCallback = 0;
-    FFI_EXPORT int CJ_EmitWithId = 0;
-    FFI_EXPORT int CJ_EmitWithString = 0;
-    FFI_EXPORT int CJ_GetListenerCountById = 0;
-    FFI_EXPORT int CJ_GetListenerCountByString = 0;
+// CommonEventManager ffi apis
+FFI_EXPORT int CJ_OnWithId = 0;
+FFI_EXPORT int CJ_OnWithStringId = 0;
+FFI_EXPORT int CJ_OnceWithId = 0;
+FFI_EXPORT int CJ_OnceWithStringId = 0;
+FFI_EXPORT int CJ_OffWithId = 0;
+FFI_EXPORT int CJ_OffWithString = 0;
+FFI_EXPORT int CJ_OffWithIdCallback = 0;
+FFI_EXPORT int CJ_OffWithStringCallback = 0;
+FFI_EXPORT int CJ_EmitWithId = 0;
+FFI_EXPORT int CJ_EmitWithString = 0;
+FFI_EXPORT int CJ_GetListenerCountById = 0;
+FFI_EXPORT int CJ_GetListenerCountByString = 0;
 }

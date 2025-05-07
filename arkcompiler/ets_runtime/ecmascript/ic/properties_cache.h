@@ -18,111 +18,104 @@
 
 #include <array>
 
+#include "ecmascript/ecma_macros.h"
 #include "ecmascript/js_hclass.h"
 #include "ecmascript/js_tagged_value.h"
-#include "ecmascript/ecma_macros.h"
 
 namespace panda::ecmascript {
 class EcmaVM;
 class PropertiesCache {
 public:
-    inline int Get(JSHClass *jsHclass, JSTaggedValue key)
-    {
-        int hash = Hash(jsHclass, key);
-        PropertyKey &prop = keys_[hash];
-        if ((prop.hclass_ == jsHclass) && (prop.key_ == key)) {
-            return keys_[hash].results_;
-        }
-        return NOT_FOUND;
+  inline int Get(JSHClass *jsHclass, JSTaggedValue key) {
+    int hash = Hash(jsHclass, key);
+    PropertyKey &prop = keys_[hash];
+    if ((prop.hclass_ == jsHclass) && (prop.key_ == key)) {
+      return keys_[hash].results_;
     }
-    inline void Set(JSHClass *jsHclass, JSTaggedValue key, int index)
-    {
-        int hash = Hash(jsHclass, key);
-        PropertyKey &prop = keys_[hash];
-        prop.hclass_ = jsHclass;
-        prop.key_ = key;
-        keys_[hash].results_ = index;
+    return NOT_FOUND;
+  }
+  inline void Set(JSHClass *jsHclass, JSTaggedValue key, int index) {
+    int hash = Hash(jsHclass, key);
+    PropertyKey &prop = keys_[hash];
+    prop.hclass_ = jsHclass;
+    prop.key_ = key;
+    keys_[hash].results_ = index;
+  }
+  inline void Clear() {
+    for (auto &key : keys_) {
+      key.hclass_ = nullptr;
+      key.key_ = JSTaggedValue::Hole();
     }
-    inline void Clear()
-    {
-        for (auto &key : keys_) {
-            key.hclass_ = nullptr;
-            key.key_ = JSTaggedValue::Hole();
-        }
+  }
+  inline bool IsCleared() const {
+    for (auto &key : keys_) {
+      if (key.hclass_ != nullptr) {
+        return false;
+      }
     }
-    inline bool IsCleared() const
-    {
-        for (auto &key : keys_) {
-            if (key.hclass_ != nullptr) {
-                return false;
-            }
-        }
-        return true;
-    }
-    static const int NOT_FOUND = -1;
-    static const uint32_t CACHE_LENGTH_BIT = 10;
-    static const uint32_t CACHE_LENGTH = (1U << CACHE_LENGTH_BIT);
-    static const uint32_t CACHE_LENGTH_MASK = CACHE_LENGTH - 1;
+    return true;
+  }
+  static const int NOT_FOUND = -1;
+  static const uint32_t CACHE_LENGTH_BIT = 10;
+  static const uint32_t CACHE_LENGTH = (1U << CACHE_LENGTH_BIT);
+  static const uint32_t CACHE_LENGTH_MASK = CACHE_LENGTH - 1;
 
-    struct PropertyKey : public base::AlignedStruct<JSTaggedValue::TaggedTypeSize(),
-                                                    base::AlignedPointer,
-                                                    JSTaggedValue,
-                                                    base::AlignedUint32> {
-        enum class Index : size_t {
-            HclassIndex = 0,
-            KeyIndex,
-            ResultsIndex,
-            NumOfMembers
-        };
-        static size_t GetHclassOffset(bool isArch32 = false)
-        {
-            return GetOffset<static_cast<size_t>(Index::HclassIndex)>(isArch32);
-        }
-
-        static size_t GetKeyOffset(bool isArch32 = false)
-        {
-            return GetOffset<static_cast<size_t>(Index::KeyIndex)>(isArch32);
-        }
-
-        static size_t GetResultsOffset(bool isArch32 = false)
-        {
-            return GetOffset<static_cast<size_t>(Index::ResultsIndex)>(isArch32);
-        }
-
-        static size_t GetPropertyKeySize()
-        {
-            return static_cast<size_t>(Index::NumOfMembers) * static_cast<size_t>(JSTaggedValue::TaggedTypeSize());
-        }
-
-        static_assert(static_cast<size_t>(Index::NumOfMembers) == NumOfTypes);
-        alignas(EAS) JSHClass *hclass_ {nullptr};
-        alignas(EAS) JSTaggedValue key_ {JSTaggedValue::Hole()};
-        alignas(EAS) int results_ {NOT_FOUND};
+  struct PropertyKey
+      : public base::AlignedStruct<JSTaggedValue::TaggedTypeSize(),
+                                   base::AlignedPointer, JSTaggedValue,
+                                   base::AlignedUint32> {
+    enum class Index : size_t {
+      HclassIndex = 0,
+      KeyIndex,
+      ResultsIndex,
+      NumOfMembers
     };
+    static size_t GetHclassOffset(bool isArch32 = false) {
+      return GetOffset<static_cast<size_t>(Index::HclassIndex)>(isArch32);
+    }
+
+    static size_t GetKeyOffset(bool isArch32 = false) {
+      return GetOffset<static_cast<size_t>(Index::KeyIndex)>(isArch32);
+    }
+
+    static size_t GetResultsOffset(bool isArch32 = false) {
+      return GetOffset<static_cast<size_t>(Index::ResultsIndex)>(isArch32);
+    }
+
+    static size_t GetPropertyKeySize() {
+      return static_cast<size_t>(Index::NumOfMembers) *
+             static_cast<size_t>(JSTaggedValue::TaggedTypeSize());
+    }
+
+    static_assert(static_cast<size_t>(Index::NumOfMembers) == NumOfTypes);
+    alignas(EAS) JSHClass *hclass_{nullptr};
+    alignas(EAS) JSTaggedValue key_{JSTaggedValue::Hole()};
+    alignas(EAS) int results_{NOT_FOUND};
+  };
 
 private:
-    PropertiesCache()
-    {
-        for (uint32_t i = 0; i < CACHE_LENGTH; ++i) {
-            keys_[i].hclass_ = nullptr;
-            keys_[i].key_ = JSTaggedValue::Hole();
-            keys_[i].results_ = NOT_FOUND;
-        }
+  PropertiesCache() {
+    for (uint32_t i = 0; i < CACHE_LENGTH; ++i) {
+      keys_[i].hclass_ = nullptr;
+      keys_[i].key_ = JSTaggedValue::Hole();
+      keys_[i].results_ = NOT_FOUND;
     }
-    ~PropertiesCache() = default;
+  }
+  ~PropertiesCache() = default;
 
-    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-member-init)
+  // NOLINTNEXTLINE(cppcoreguidelines-pro-type-member-init)
 
-    static inline int Hash(JSHClass *cls, JSTaggedValue key)
-    {
-        uint32_t clsHash = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cls)) >> 3U;  // skip 8bytes
-        uint32_t keyHash = key.GetKeyHashCode();
-        return static_cast<int>((clsHash ^ keyHash) & CACHE_LENGTH_MASK);
-    }
+  static inline int Hash(JSHClass *cls, JSTaggedValue key) {
+    uint32_t clsHash =
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cls)) >>
+        3U; // skip 8bytes
+    uint32_t keyHash = key.GetKeyHashCode();
+    return static_cast<int>((clsHash ^ keyHash) & CACHE_LENGTH_MASK);
+  }
 
-    std::array<PropertyKey, CACHE_LENGTH> keys_{};
+  std::array<PropertyKey, CACHE_LENGTH> keys_{};
 
-    friend class EcmaContext;
+  friend class EcmaContext;
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_IC_PROPERTIES_CACHE_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_IC_PROPERTIES_CACHE_H

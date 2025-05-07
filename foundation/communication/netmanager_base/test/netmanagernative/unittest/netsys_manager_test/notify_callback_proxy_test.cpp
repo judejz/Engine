@@ -142,5 +142,5 @@ HWTEST_F(NotifyCallbackProxyTest, OnBandwidthReachedLimit003, TestSize.Level1)
     int32_t ret = notifyProxy->OnBandwidthReachedLimit(limitName1, iface1);
     EXPECT_EQ(ret, 0);
 }
-} // namespace nmd
+} // namespace NetsysNative
 } // namespace OHOS

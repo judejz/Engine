@@ -16,53 +16,55 @@
 #ifndef KVSTORE_OBSERVER_H
 #define KVSTORE_OBSERVER_H
 
-#include <memory>
 #include "change_notification.h"
 #include "types.h"
+#include <memory>
 
 namespace OHOS {
 namespace DistributedKv {
 // client implement this class to watch kvstore change.
 class API_EXPORT KvStoreObserver {
 public:
-    enum ChangeOp : int32_t {
-        OP_INSERT,
-        OP_UPDATE,
-        OP_DELETE,
-        OP_BUTT,
-    };
-    using Keys = std::vector<std::string>[OP_BUTT];
-    /**
-     * @brief Constructor.
-     */
-    API_EXPORT KvStoreObserver() = default;
+  enum ChangeOp : int32_t {
+    OP_INSERT,
+    OP_UPDATE,
+    OP_DELETE,
+    OP_BUTT,
+  };
+  using Keys = std::vector<std::string>[OP_BUTT];
+  /**
+   * @brief Constructor.
+   */
+  API_EXPORT KvStoreObserver() = default;
 
-    /**
-     * @brief Destructor.
-     */
-    API_EXPORT virtual ~KvStoreObserver() {}
+  /**
+   * @brief Destructor.
+   */
+  API_EXPORT virtual ~KvStoreObserver() {}
 
-    /**
-     * @brief Would called when kvstore data change.
-     *
-     * client should override this function to receive change notification.
-    */
-    API_EXPORT virtual void OnChange(const ChangeNotification &changeNotification) {}
+  /**
+   * @brief Would called when kvstore data change.
+   *
+   * client should override this function to receive change notification.
+   */
+  API_EXPORT virtual void
+  OnChange(const ChangeNotification &changeNotification) {}
 
-    /**
-     * @brief Would called when kvstore data change.
-     *
-     * client should override this function to receive change notification.
-    */
-    API_EXPORT virtual void OnChange(const DataOrigin &origin, Keys &&keys) {}
+  /**
+   * @brief Would called when kvstore data change.
+   *
+   * client should override this function to receive change notification.
+   */
+  API_EXPORT virtual void OnChange(const DataOrigin &origin, Keys &&keys) {}
 
-    /**
-     * @brief Would called when switch data change.
-     *
-     * client should override this function to receive change notification.
-     */
-    API_EXPORT virtual void OnSwitchChange(const SwitchNotification &notification) {}
+  /**
+   * @brief Would called when switch data change.
+   *
+   * client should override this function to receive change notification.
+   */
+  API_EXPORT virtual void
+  OnSwitchChange(const SwitchNotification &notification) {}
 };
-}  // namespace DistributedKv
-}  // namespace OHOS
-#endif  // KVSTORE_OBSERVER_H
+} // namespace DistributedKv
+} // namespace OHOS
+#endif // KVSTORE_OBSERVER_H

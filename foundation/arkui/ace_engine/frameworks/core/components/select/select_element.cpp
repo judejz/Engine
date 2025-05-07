@@ -416,8 +416,8 @@ void SelectElement::SetBackgroundColor(bool isDown, const Color& color)
     boxRender->Update(boxComponent);
 }
 
-void SelectElement::CreateColorAnimation(RefPtr<KeyframeAnimation<Color>>& animation, const Color& from,
-    const Color& to, bool isDown)
+void SelectElement::CreateColorAnimation(
+    RefPtr<KeyframeAnimation<Color>>& animation, const Color& from, const Color& to, bool isDown)
 {
     if (!animation) {
         return;

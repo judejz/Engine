@@ -14,9 +14,12 @@
  */
 
 #include "text_blob_builder_fuzzer.h"
+
 #include <cstddef>
 #include <cstdint>
+
 #include "get_object.h"
+
 #include "text/text_blob_builder.h"
 
 namespace OHOS {

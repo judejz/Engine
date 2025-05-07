@@ -16,41 +16,30 @@
 #ifndef MAPLEBE_INCLUDE_CG_RAOPT_H
 #define MAPLEBE_INCLUDE_CG_RAOPT_H
 
-#include "cgfunc.h"
 #include "cg_phase.h"
+#include "cgfunc.h"
 #include "loop.h"
 
 namespace maplebe {
 class RaOpt {
 public:
-    RaOpt(CGFunc &func, MemPool &pool, DomAnalysis &dom, LoopAnalysis &loop)
-        : cgFunc(&func), memPool(&pool), domInfo(dom), loopInfo(loop)
-    {
-    }
+  RaOpt(CGFunc &func, MemPool &pool, DomAnalysis &dom, LoopAnalysis &loop)
+      : cgFunc(&func), memPool(&pool), domInfo(dom), loopInfo(loop) {}
 
-    virtual ~RaOpt() = default;
+  virtual ~RaOpt() = default;
 
-    virtual void Run() {}
+  virtual void Run() {}
 
-    std::string PhaseName() const
-    {
-        return "raopt";
-    }
+  std::string PhaseName() const { return "raopt"; }
 
-    const CGFunc *GetCGFunc() const
-    {
-        return cgFunc;
-    }
-    const MemPool *GetMemPool() const
-    {
-        return memPool;
-    }
+  const CGFunc *GetCGFunc() const { return cgFunc; }
+  const MemPool *GetMemPool() const { return memPool; }
 
 protected:
-    CGFunc *cgFunc;
-    MemPool *memPool;
-    DomAnalysis &domInfo;
-    LoopAnalysis &loopInfo;
+  CGFunc *cgFunc;
+  MemPool *memPool;
+  DomAnalysis &domInfo;
+  LoopAnalysis &loopInfo;
 };
 
 MAPLE_FUNC_PHASE_DECLARE_BEGIN(CgRaOpt, maplebe::CGFunc)

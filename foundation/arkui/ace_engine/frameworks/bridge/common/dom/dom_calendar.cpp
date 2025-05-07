@@ -64,14 +64,14 @@ bool DomCalendar::SetSpecializedAttr(const std::pair<std::string, std::string>& 
             [](const std::string& value, DomCalendar& calendar) { return calendar.ParseDataAdapter(value); } },
         { DOM_CALENDAR_DIRECTION,
             [](const std::string& value, DomCalendar& calendar) {
-              if (value == "vertical") {
-                  calendar.calendarComponent_->SetAxis(Axis::VERTICAL);
-              } else if (value == "horizontal") {
-                  calendar.calendarComponent_->SetAxis(Axis::HORIZONTAL);
-              } else {
-                  LOGW("input do not match any direction");
-              }
-              return true;
+                if (value == "vertical") {
+                    calendar.calendarComponent_->SetAxis(Axis::VERTICAL);
+                } else if (value == "horizontal") {
+                    calendar.calendarComponent_->SetAxis(Axis::HORIZONTAL);
+                } else {
+                    LOGW("input do not match any direction");
+                }
+                return true;
             } },
         { DOM_CALENDAR_HOLIDAYS,
             [](const std::string& value, DomCalendar& calendar) {

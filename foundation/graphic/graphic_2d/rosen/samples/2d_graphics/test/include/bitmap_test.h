@@ -16,15 +16,15 @@
 #ifndef BITMAP_TEST_H
 #define BITMAP_TEST_H
 
+#include "image_type.h"
+#include "pixel_map.h"
+
 #include "draw/brush.h"
 #include "draw/canvas.h"
 #include "draw/color.h"
 #include "draw/pen.h"
 #include "image/bitmap.h"
 #include "utils/log.h"
-
-#include "image_type.h"
-#include "pixel_map.h"
 
 namespace OHOS {
 namespace Rosen {

@@ -151,11 +151,8 @@ void DialogTheme::Builder::ParseNewPattern(
         Edge(dialogPattern->GetAttr<Dimension>("dialog_padding_min", 4.0_vp).Value(), 0.0, 0.0, 0.0, DimensionUnit::VP);
     theme->buttonPaddingRight_ =
         Edge(0.0, 0.0, dialogPattern->GetAttr<Dimension>("dialog_padding_min", 4.0_vp).Value(), 0.0, DimensionUnit::VP);
-    theme->buttonPaddingCenter_ = Edge(0.0,
-        dialogPattern->GetAttr<Dimension>("dialog_padding_mid", 8.0_vp).Value(),
-        0.0,
-        dialogPattern->GetAttr<Dimension>("dialog_padding_mid", 8.0_vp).Value(),
-        DimensionUnit::VP);
+    theme->buttonPaddingCenter_ = Edge(0.0, dialogPattern->GetAttr<Dimension>("dialog_padding_mid", 8.0_vp).Value(),
+        0.0, dialogPattern->GetAttr<Dimension>("dialog_padding_mid", 8.0_vp).Value(), DimensionUnit::VP);
     theme->buttonSpacingHorizontal_ = dialogPattern->GetAttr<Dimension>("dialog_button_spacing_vertical", 8.0_vp);
     theme->buttonSpacingVertical_ = dialogPattern->GetAttr<Dimension>("dialog_button_spacing_vertical", 8.0_vp);
     theme->buttonClickedColor_ = dialogPattern->GetAttr<Color>("button_color_clicked", Color(0x19182431));

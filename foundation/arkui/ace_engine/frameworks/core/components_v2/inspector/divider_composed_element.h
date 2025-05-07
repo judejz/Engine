@@ -16,10 +16,10 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_DIVIDER_COMPOSED_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_DIVIDER_COMPOSED_ELEMENT_H
 
+#include "core/components/divider/divider_element.h"
 #include "core/components/divider/render_divider.h"
 #include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/pipeline/base/composed_element.h"
-#include "core/components/divider/divider_element.h"
 
 namespace OHOS::Ace::V2 {
 
@@ -42,6 +42,7 @@ public:
     {
         return DividerElement::TypeId();
     }
+
 private:
     RefPtr<RenderDivider> GetRenderDivider() const;
 };

@@ -16,62 +16,77 @@
 #ifndef ECMASCRIPT_JSPANDAFILE_LITERAL_DATA_EXTRACTOR_H
 #define ECMASCRIPT_JSPANDAFILE_LITERAL_DATA_EXTRACTOR_H
 
-#include "ecmascript/jspandafile/js_pandafile.h"
 #include "ecmascript/js_tagged_value-inl.h"
+#include "ecmascript/jspandafile/js_pandafile.h"
 #include "libpandafile/literal_data_accessor-inl.h"
 
 namespace panda::ecmascript {
 class LiteralDataExtractor {
 public:
-    LiteralDataExtractor() = default;
-    virtual ~LiteralDataExtractor() = default;
+  LiteralDataExtractor() = default;
+  virtual ~LiteralDataExtractor() = default;
 
-    DEFAULT_NOEXCEPT_MOVE_SEMANTIC(LiteralDataExtractor);
-    DEFAULT_COPY_SEMANTIC(LiteralDataExtractor);
+  DEFAULT_NOEXCEPT_MOVE_SEMANTIC(LiteralDataExtractor);
+  DEFAULT_COPY_SEMANTIC(LiteralDataExtractor);
 
-    static constexpr uint32_t LITERALARRAY_VALUE_LOW_BOUNDARY = 100;
+  static constexpr uint32_t LITERALARRAY_VALUE_LOW_BOUNDARY = 100;
 
-    // Parameter 'size_t index' is for old isa, and 'EntityId id' for new isa.
-    static void ExtractObjectDatas(JSThread *thread, const JSPandaFile *jsPandaFile, size_t index,
-                                   JSMutableHandle<TaggedArray> elements, JSMutableHandle<TaggedArray> properties,
-                                   JSHandle<ConstantPool> constpool, const CString &entryPoint = "");
-    static PUBLIC_API void ExtractObjectDatas(JSThread *thread, const JSPandaFile *jsPandaFile, EntityId id,
-                                              JSMutableHandle<TaggedArray> elements,
-                                              JSMutableHandle<TaggedArray> properties,
-                                              JSHandle<ConstantPool> constpool, const CString &entryPoint = "",
-                                              bool isLoadedAOT = false,
-                                              JSHandle<AOTLiteralInfo> entryIndexes = JSHandle<AOTLiteralInfo>());
+  // Parameter 'size_t index' is for old isa, and 'EntityId id' for new isa.
+  static void ExtractObjectDatas(JSThread *thread,
+                                 const JSPandaFile *jsPandaFile, size_t index,
+                                 JSMutableHandle<TaggedArray> elements,
+                                 JSMutableHandle<TaggedArray> properties,
+                                 JSHandle<ConstantPool> constpool,
+                                 const CString &entryPoint = "");
+  static PUBLIC_API void ExtractObjectDatas(
+      JSThread *thread, const JSPandaFile *jsPandaFile, EntityId id,
+      JSMutableHandle<TaggedArray> elements,
+      JSMutableHandle<TaggedArray> properties, JSHandle<ConstantPool> constpool,
+      const CString &entryPoint = "", bool isLoadedAOT = false,
+      JSHandle<AOTLiteralInfo> entryIndexes = JSHandle<AOTLiteralInfo>());
 
-    static JSHandle<TaggedArray> GetDatasIgnoreType(JSThread *thread, const JSPandaFile *jsPandaFile, size_t index,
-                                                    JSHandle<ConstantPool> constpool, const CString &entryPoint = "");
-    static PUBLIC_API JSHandle<TaggedArray> GetDatasIgnoreType(JSThread *thread, const JSPandaFile *jsPandaFile,
-        EntityId id, JSHandle<ConstantPool> constpool, const CString &entryPoint = "",
-        bool isLoadedAOT = false, JSHandle<AOTLiteralInfo> entryIndexes = JSHandle<AOTLiteralInfo>(),
-        ElementsKind *newKind = nullptr, JSHandle<JSTaggedValue> sendableEnv = JSHandle<JSTaggedValue>(),
-        ClassKind classKind = ClassKind::NON_SENDABLE);
-    static JSHandle<TaggedArray> GetDatasIgnoreTypeForClass(JSThread *thread, const JSPandaFile *jsPandaFile,
-                                                            size_t index, JSHandle<ConstantPool> constpool,
-                                                            const CString &entryPoint = "");
+  static JSHandle<TaggedArray>
+  GetDatasIgnoreType(JSThread *thread, const JSPandaFile *jsPandaFile,
+                     size_t index, JSHandle<ConstantPool> constpool,
+                     const CString &entryPoint = "");
+  static PUBLIC_API JSHandle<TaggedArray> GetDatasIgnoreType(
+      JSThread *thread, const JSPandaFile *jsPandaFile, EntityId id,
+      JSHandle<ConstantPool> constpool, const CString &entryPoint = "",
+      bool isLoadedAOT = false,
+      JSHandle<AOTLiteralInfo> entryIndexes = JSHandle<AOTLiteralInfo>(),
+      ElementsKind *newKind = nullptr,
+      JSHandle<JSTaggedValue> sendableEnv = JSHandle<JSTaggedValue>(),
+      ClassKind classKind = ClassKind::NON_SENDABLE);
+  static JSHandle<TaggedArray>
+  GetDatasIgnoreTypeForClass(JSThread *thread, const JSPandaFile *jsPandaFile,
+                             size_t index, JSHandle<ConstantPool> constpool,
+                             const CString &entryPoint = "");
 
-    static JSHandle<JSFunction> DefineMethodInLiteral(JSThread *thread, const JSPandaFile *jsPandaFile,
-                                                      uint32_t offset, JSHandle<ConstantPool> constpool,
-                                                      FunctionKind kind, uint16_t length,
-                                                      const CString &entryPoint = "",
-                                                      bool isLoadedAOT = false, uint32_t entryIndex = 0,
-                                                      JSHandle<JSTaggedValue> sendableEnv = JSHandle<JSTaggedValue>(),
-                                                      ClassKind classKind = ClassKind::NON_SENDABLE);
+  static JSHandle<JSFunction> DefineMethodInLiteral(
+      JSThread *thread, const JSPandaFile *jsPandaFile, uint32_t offset,
+      JSHandle<ConstantPool> constpool, FunctionKind kind, uint16_t length,
+      const CString &entryPoint = "", bool isLoadedAOT = false,
+      uint32_t entryIndex = 0,
+      JSHandle<JSTaggedValue> sendableEnv = JSHandle<JSTaggedValue>(),
+      ClassKind classKind = ClassKind::NON_SENDABLE);
 
-    static void PUBLIC_API GetMethodOffsets(const JSPandaFile *jsPandaFile, size_t index,
-                                            std::vector<uint32_t> &methodOffsets);
+  static void PUBLIC_API GetMethodOffsets(const JSPandaFile *jsPandaFile,
+                                          size_t index,
+                                          std::vector<uint32_t> &methodOffsets);
 
-    static void PUBLIC_API GetMethodOffsets(const JSPandaFile *jsPandaFile, EntityId id,
-                                            std::vector<uint32_t> &methodOffsets);
+  static void PUBLIC_API GetMethodOffsets(const JSPandaFile *jsPandaFile,
+                                          EntityId id,
+                                          std::vector<uint32_t> &methodOffsets);
+
 private:
-    static JSHandle<JSFunction> CreateJSFunctionInLiteral(EcmaVM *vm, const JSHandle<Method> &method,
-                                                          FunctionKind kind, ClassKind classKind);
-    static JSHandle<TaggedArray> EnumerateLiteralVals(JSThread *thread, panda_file::LiteralDataAccessor &lda,
-        const JSPandaFile *jsPandaFile, size_t index, JSHandle<ConstantPool> constpool,
-        const CString &entryPoint = "");
+  static JSHandle<JSFunction>
+  CreateJSFunctionInLiteral(EcmaVM *vm, const JSHandle<Method> &method,
+                            FunctionKind kind, ClassKind classKind);
+  static JSHandle<TaggedArray>
+  EnumerateLiteralVals(JSThread *thread, panda_file::LiteralDataAccessor &lda,
+                       const JSPandaFile *jsPandaFile, size_t index,
+                       JSHandle<ConstantPool> constpool,
+                       const CString &entryPoint = "");
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_JSPANDAFILE_LITERAL_DATA_EXTRACTOR_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_JSPANDAFILE_LITERAL_DATA_EXTRACTOR_H

@@ -16,72 +16,73 @@
 #ifndef HISTREAMER_HIPLAYER_CALLBACKER_LOOPER_H
 #define HISTREAMER_HIPLAYER_CALLBACKER_LOOPER_H
 
-#include <list>
-#include <utility>
 #include "foundation/osal/thread/task.h"
 #include "i_player_engine.h"
 #include "plugin/common/any.h"
+#include <list>
+#include <utility>
 
 namespace OHOS {
 namespace Media {
 class HiPlayerCallbackLooper : public IPlayerEngineObs {
 public:
-    explicit HiPlayerCallbackLooper();
-    ~HiPlayerCallbackLooper() override;
+  explicit HiPlayerCallbackLooper();
+  ~HiPlayerCallbackLooper() override;
 
-    bool IsStarted();
+  bool IsStarted();
 
-    void Stop();
+  void Stop();
 
-    void StartWithPlayerEngineObs(const std::weak_ptr<IPlayerEngineObs>& obs);
+  void StartWithPlayerEngineObs(const std::weak_ptr<IPlayerEngineObs> &obs);
 
-    void SetPlayEngine(IPlayerEngine* engine);
+  void SetPlayEngine(IPlayerEngine *engine);
 
-    void StartReportMediaProgress(int64_t updateIntervalMs = 1000);
+  void StartReportMediaProgress(int64_t updateIntervalMs = 1000);
 
-    void StopReportMediaProgress();
+  void StopReportMediaProgress();
 
-    void ManualReportMediaProgressOnce();
+  void ManualReportMediaProgressOnce();
 
-    void OnError(PlayerErrorType errorType, int32_t errorCode) override;
+  void OnError(PlayerErrorType errorType, int32_t errorCode) override;
 
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody) override;
+  void OnInfo(PlayerOnInfoType type, int32_t extra,
+              const Format &infoBody) override;
 
 private:
+  void LoopOnce();
 
-    void LoopOnce();
+  void DoReportMediaProgress();
+  void DoReportInfo(const Plugin::Any &info);
+  void DoReportError(const Plugin::Any &error);
 
-    void DoReportMediaProgress();
-    void DoReportInfo(const Plugin::Any& info);
-    void DoReportError(const Plugin::Any& error);
+  struct Event {
+    Event(int32_t inWhat, int64_t inWhenMs, Plugin::Any inAny)
+        : what(inWhat), whenMs(inWhenMs), detail(std::move(inAny)) {}
+    int32_t what{0};
+    int64_t whenMs{INT64_MAX};
+    Plugin::Any detail;
+  };
+  class EventQueue {
+  public:
+    void Enqueue(const std::shared_ptr<Event> &event);
+    std::shared_ptr<Event> Next();
+    void Quit();
 
-    struct Event {
-        Event(int32_t inWhat, int64_t inWhenMs, Plugin::Any inAny): what(inWhat), whenMs(inWhenMs),
-            detail(std::move(inAny)) {}
-        int32_t what {0};
-        int64_t whenMs {INT64_MAX};
-        Plugin::Any detail;
-    };
-    class EventQueue {
-    public:
-        void Enqueue(const std::shared_ptr<Event>& event);
-        std::shared_ptr<Event> Next();
-        void Quit();
-    private:
-        OSAL::Mutex queueMutex_ {};
-        OSAL::ConditionVariable queueHeadUpdatedCond_ {};
-        std::list<std::shared_ptr<Event>> queue_ {};
-        bool quit_ {false};
-    };
+  private:
+    OSAL::Mutex queueMutex_{};
+    OSAL::ConditionVariable queueHeadUpdatedCond_{};
+    std::list<std::shared_ptr<Event>> queue_{};
+    bool quit_{false};
+  };
 
-    OSAL::Task task_;
-    bool taskStarted_ {false};
-    IPlayerEngine* playerEngine_ {};
-    std::weak_ptr<IPlayerEngineObs> obs_ {};
-    EventQueue eventQueue_ {};
-    bool reportMediaProgress_ {false};
-    int64_t reportProgressIntervalMs_ {100}; // default interval is 100 ms
+  OSAL::Task task_;
+  bool taskStarted_{false};
+  IPlayerEngine *playerEngine_{};
+  std::weak_ptr<IPlayerEngineObs> obs_{};
+  EventQueue eventQueue_{};
+  bool reportMediaProgress_{false};
+  int64_t reportProgressIntervalMs_{100}; // default interval is 100 ms
 };
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_HIPLAYER_CALLBACKER_LOOPER_H

@@ -21,44 +21,39 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class StringLiteral : public Literal {
 public:
-    explicit StringLiteral(util::StringView str) : Literal(AstNodeType::STRING_LITERAL), str_(str) {}
+  explicit StringLiteral(util::StringView str)
+      : Literal(AstNodeType::STRING_LITERAL), str_(str) {}
 
-    const util::StringView &Str() const
-    {
-        return str_;
-    }
+  const util::StringView &Str() const { return str_; }
 
-    LiteralTag Tag() const override
-    {
-        return LiteralTag::STRING;
-    }
+  LiteralTag Tag() const override { return LiteralTag::STRING; }
 
-    bool operator==(const StringLiteral &other) const
-    {
-        return str_ == other.str_;
-    }
+  bool operator==(const StringLiteral &other) const {
+    return str_ == other.str_;
+  }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    util::StringView str_;
+  util::StringView str_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

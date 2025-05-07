@@ -16,8 +16,9 @@
 #ifndef TRACE_MEMORY_DUMP_H
 #define TRACE_MEMORY_DUMP_H
 
-#include "impl_interface/trace_memory_dump_impl.h"
 #include "memory/rs_dfx_string.h"
+
+#include "impl_interface/trace_memory_dump_impl.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -58,10 +59,11 @@ public:
     {
         return impl_->DowncastingTo<T>();
     }
+
 private:
     std::shared_ptr<TraceMemoryDumpImpl> impl_;
 };
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS
 #endif // TRACE_MEMORY_DUMP_H

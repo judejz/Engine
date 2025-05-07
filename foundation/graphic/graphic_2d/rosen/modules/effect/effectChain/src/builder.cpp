@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
-#include "filter_factory.h"
-#include "ec_log.h"
 #include "builder.h"
+
+#include "ec_log.h"
+#include "filter_factory.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -25,7 +26,7 @@ ImageChain* Builder::CreateFromConfig(std::string path)
     if (strlen(path.c_str()) > PATH_MAX || realpath(path.c_str(), newpath) == NULL) {
         return nullptr;
     }
-    
+
     std::ifstream configFile;
     configFile.open(newpath);
     std::stringstream JFilterParamsStream;
@@ -145,5 +146,5 @@ void Builder::ConnectPipeline(cJSON* connections)
         }
     }
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

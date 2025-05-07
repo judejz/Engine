@@ -18,6 +18,7 @@
 
 #include "include/core/SkGraphics.h"
 #include "include/core/SkTraceMemoryDump.h"
+
 #include "utils/drawing_macros.h"
 
 namespace OHOS {
@@ -32,7 +33,7 @@ public:
     static size_t GetFontCacheLimit();
     static void PurgeResourceCache();
 };
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS
 #endif

@@ -32,27 +32,19 @@ using namespace OHOS::NativePreferences;
 namespace {
 class PreferencesHelperTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void PreferencesHelperTest::SetUpTestCase(void)
-{
-}
+void PreferencesHelperTest::SetUpTestCase(void) {}
 
-void PreferencesHelperTest::TearDownTestCase(void)
-{
-}
+void PreferencesHelperTest::TearDownTestCase(void) {}
 
-void PreferencesHelperTest::SetUp(void)
-{
-}
+void PreferencesHelperTest::SetUp(void) {}
 
-void PreferencesHelperTest::TearDown(void)
-{
-}
+void PreferencesHelperTest::TearDown(void) {}
 
 /**
  * @tc.name: NativePreferencesHelperTest_001
@@ -61,24 +53,25 @@ void PreferencesHelperTest::TearDown(void)
  * @tc.require: SR000CU2BL
  * @tc.author: xiuhongju
  */
-HWTEST_F(PreferencesHelperTest, NativePreferencesHelperTest_001, TestSize.Level1)
-{
-    int errCode = E_OK;
-    std::shared_ptr<Preferences> pref = PreferencesHelper::GetPreferences("/data/test/test_helper", errCode);
-    EXPECT_EQ(errCode, E_OK);
+HWTEST_F(PreferencesHelperTest, NativePreferencesHelperTest_001,
+         TestSize.Level1) {
+  int errCode = E_OK;
+  std::shared_ptr<Preferences> pref =
+      PreferencesHelper::GetPreferences("/data/test/test_helper", errCode);
+  EXPECT_EQ(errCode, E_OK);
 
-    pref->PutInt("key1", 2);
-    pref->PutString("key2", "test");
-    int ret = pref->FlushSync();
-    EXPECT_EQ(ret, E_OK);
+  pref->PutInt("key1", 2);
+  pref->PutString("key2", "test");
+  int ret = pref->FlushSync();
+  EXPECT_EQ(ret, E_OK);
 
-    pref = nullptr;
+  pref = nullptr;
 
-    ret = PreferencesHelper::RemovePreferencesFromCache("/data/test/test_helper");
-    EXPECT_EQ(ret, E_OK);
+  ret = PreferencesHelper::RemovePreferencesFromCache("/data/test/test_helper");
+  EXPECT_EQ(ret, E_OK);
 
-    ret = PreferencesHelper::DeletePreferences("/data/test/test_helper");
-    EXPECT_EQ(ret, E_OK);
+  ret = PreferencesHelper::DeletePreferences("/data/test/test_helper");
+  EXPECT_EQ(ret, E_OK);
 }
 
 /**
@@ -86,24 +79,25 @@ HWTEST_F(PreferencesHelperTest, NativePreferencesHelperTest_001, TestSize.Level1
  * @tc.desc: error testcase of Preferences
  * @tc.type: FUNC
  */
-HWTEST_F(PreferencesHelperTest, NativePreferencesHelperTest_002, TestSize.Level1)
-{
-    int errCode = E_OK;
-    std::shared_ptr<Preferences> pref = PreferencesHelper::GetPreferences("", errCode);
-    EXPECT_EQ(errCode, E_EMPTY_FILE_PATH);
+HWTEST_F(PreferencesHelperTest, NativePreferencesHelperTest_002,
+         TestSize.Level1) {
+  int errCode = E_OK;
+  std::shared_ptr<Preferences> pref =
+      PreferencesHelper::GetPreferences("", errCode);
+  EXPECT_EQ(errCode, E_EMPTY_FILE_PATH);
 
-    pref = PreferencesHelper::GetPreferences("data/test/test_helper", errCode);
-    EXPECT_EQ(errCode, E_RELATIVE_PATH);
+  pref = PreferencesHelper::GetPreferences("data/test/test_helper", errCode);
+  EXPECT_EQ(errCode, E_RELATIVE_PATH);
 
-    pref = PreferencesHelper::GetPreferences(":data/test/test_helper", errCode);
-    EXPECT_EQ(errCode, E_RELATIVE_PATH);
+  pref = PreferencesHelper::GetPreferences(":data/test/test_helper", errCode);
+  EXPECT_EQ(errCode, E_RELATIVE_PATH);
 
-    std::string path = "/data/test/test_helper" + std::string(4096, 't');
-    pref = PreferencesHelper::GetPreferences(path, errCode);
-    EXPECT_EQ(errCode, E_PATH_EXCEED_MAX_LENGTH);
+  std::string path = "/data/test/test_helper" + std::string(4096, 't');
+  pref = PreferencesHelper::GetPreferences(path, errCode);
+  EXPECT_EQ(errCode, E_PATH_EXCEED_MAX_LENGTH);
 
-    pref = PreferencesHelper::GetPreferences(":data/test/test_helper/", errCode);
-    EXPECT_EQ(errCode, E_RELATIVE_PATH);
+  pref = PreferencesHelper::GetPreferences(":data/test/test_helper/", errCode);
+  EXPECT_EQ(errCode, E_RELATIVE_PATH);
 }
 
 /**
@@ -111,14 +105,15 @@ HWTEST_F(PreferencesHelperTest, NativePreferencesHelperTest_002, TestSize.Level1
  * @tc.desc: error testcase of Preferences
  * @tc.type: FUNC
  */
-HWTEST_F(PreferencesHelperTest, NativePreferencesHelperTest_003, TestSize.Level1)
-{
-    int errCode = E_OK;
-    std::shared_ptr<Preferences> pref = PreferencesHelper::GetPreferences("", errCode);
-    EXPECT_EQ(errCode, E_EMPTY_FILE_PATH);
+HWTEST_F(PreferencesHelperTest, NativePreferencesHelperTest_003,
+         TestSize.Level1) {
+  int errCode = E_OK;
+  std::shared_ptr<Preferences> pref =
+      PreferencesHelper::GetPreferences("", errCode);
+  EXPECT_EQ(errCode, E_EMPTY_FILE_PATH);
 
-    pref = PreferencesHelper::GetPreferences("data/test/test_helper", errCode);
-    EXPECT_EQ(errCode, E_RELATIVE_PATH);
+  pref = PreferencesHelper::GetPreferences("data/test/test_helper", errCode);
+  EXPECT_EQ(errCode, E_RELATIVE_PATH);
 }
 
 /**
@@ -126,12 +121,12 @@ HWTEST_F(PreferencesHelperTest, NativePreferencesHelperTest_003, TestSize.Level1
  * @tc.desc: error testcase of DeletePreferences
  * @tc.type: FUNC
  */
-HWTEST_F(PreferencesHelperTest, NativePreferencesHelperTest_004, TestSize.Level1)
-{
-    int pref = PreferencesHelper::DeletePreferences("");
-    EXPECT_EQ(pref, E_EMPTY_FILE_PATH);
+HWTEST_F(PreferencesHelperTest, NativePreferencesHelperTest_004,
+         TestSize.Level1) {
+  int pref = PreferencesHelper::DeletePreferences("");
+  EXPECT_EQ(pref, E_EMPTY_FILE_PATH);
 
-    pref = PreferencesHelper::RemovePreferencesFromCache("");
-    EXPECT_EQ(pref, E_EMPTY_FILE_PATH);
+  pref = PreferencesHelper::RemovePreferencesFromCache("");
+  EXPECT_EQ(pref, E_EMPTY_FILE_PATH);
 }
-}
+} // namespace

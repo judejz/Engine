@@ -16,10 +16,10 @@
 #ifndef HISTREAMER_AAC_AUDIO_CONFIG_PARSER_H
 #define HISTREAMER_AAC_AUDIO_CONFIG_PARSER_H
 
-#include <cstdint>
-#include <string>
 #include "bit_reader.h"
 #include "plugin/common/plugin_audio_tags.h"
+#include <cstdint>
+#include <string>
 
 namespace OHOS {
 namespace Media {
@@ -27,48 +27,49 @@ namespace Plugin {
 namespace Ffmpeg {
 class AACAudioConfigParser final {
 public:
-    AACAudioConfigParser(const uint8_t* audioConfig, size_t len);
+  AACAudioConfigParser(const uint8_t *audioConfig, size_t len);
 
-    ~AACAudioConfigParser() = default;
+  ~AACAudioConfigParser() = default;
 
-    bool ParseConfigs();
+  bool ParseConfigs();
 
-    uint32_t GetLevel() const;
+  uint32_t GetLevel() const;
 
-    AudioAacProfile GetProfile() const;
+  AudioAacProfile GetProfile() const;
 
 private:
-    struct AudioSpecificConfig {
-        uint8_t audioObjectType {0xFF};
-        uint8_t channelConfig {0xFF};
-        uint32_t sampleRate {0};
-        uint32_t level {0};
-        AudioAacProfile profile {AudioAacProfile::NONE};
-    };
+  struct AudioSpecificConfig {
+    uint8_t audioObjectType{0xFF};
+    uint8_t channelConfig{0xFF};
+    uint32_t sampleRate{0};
+    uint32_t level{0};
+    AudioAacProfile profile{AudioAacProfile::NONE};
+  };
 
-    void Reset();
+  void Reset();
 
-    bool ParseObjectType();
+  bool ParseObjectType();
 
-    bool ParseSampleRate();
+  bool ParseSampleRate();
 
-    bool ParseChannel();
+  bool ParseChannel();
 
-    bool ParseObjectTypeFull();
+  bool ParseObjectTypeFull();
 
-    bool ExtractChannelElements(int& sceCnt, int& cpeCnt, int& lfeCnt, int& indepCce, int& depCce);
+  bool ExtractChannelElements(int &sceCnt, int &cpeCnt, int &lfeCnt,
+                              int &indepCce, int &depCce);
 
-    bool ExtractReferencePRCU(int& refPcu, int& refRcu);
+  bool ExtractReferencePRCU(int &refPcu, int &refRcu);
 
-    bool CalculateProfile(int channelCnt, int pcu, int rcu);
+  bool CalculateProfile(int channelCnt, int pcu, int rcu);
 
-    bool ParseLevel();
+  bool ParseLevel();
 
-    bool ParseProfile();
+  bool ParseProfile();
 
-    BitReader bitReader_;
-    bool isConfigValid_;
-    AudioSpecificConfig audioConfig_;
+  BitReader bitReader_;
+  bool isConfigValid_;
+  AudioSpecificConfig audioConfig_;
 };
 } // namespace Ffmpeg
 } // namespace Plugin

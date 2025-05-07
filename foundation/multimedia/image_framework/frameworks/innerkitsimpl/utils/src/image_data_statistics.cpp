@@ -15,9 +15,9 @@
 
 #include "image_data_statistics.h"
 
-#include "securec.h"
 #include "image_log.h"
 #include "image_utils.h"
+#include "securec.h"
 
 namespace OHOS {
 namespace Media {
@@ -25,79 +25,78 @@ static constexpr int32_t FORMAT_BUF_SIZE = 254;
 static constexpr uint64_t MEMORY_THRESHOLD_BYTE = 314572800;
 static constexpr uint64_t TIME_THRESHOLD_MS = 500;
 
-ImageDataStatistics::ImageDataStatistics(const std::string &title) : title_(title), memorySize_(0)
-{
-    startTime_ = ImageUtils::GetNowTimeMilliSeconds();
+ImageDataStatistics::ImageDataStatistics(const std::string &title)
+    : title_(title), memorySize_(0) {
+  startTime_ = ImageUtils::GetNowTimeMilliSeconds();
 }
 
-ImageDataStatistics::ImageDataStatistics(const char *fmt, ...) : memorySize_(0)
-{
+ImageDataStatistics::ImageDataStatistics(const char *fmt, ...)
+    : memorySize_(0) {
 #if !defined(_WIN32) && !defined(_APPLE)
-    if (fmt == nullptr) {
-        title_ = "ImageDataTraceFmt Param invalid";
+  if (fmt == nullptr) {
+    title_ = "ImageDataTraceFmt Param invalid";
+  } else {
+    char buf[FORMAT_BUF_SIZE] = {0};
+    va_list args;
+    va_start(args, fmt);
+    int32_t ret = vsprintf_s(buf, FORMAT_BUF_SIZE, fmt, args);
+    va_end(args);
+    if (ret != -1) {
+      title_ = buf;
     } else {
-        char buf[FORMAT_BUF_SIZE] = { 0 };
-        va_list args;
-        va_start(args, fmt);
-        int32_t ret = vsprintf_s(buf, FORMAT_BUF_SIZE, fmt, args);
-        va_end(args);
-        if (ret != -1) {
-            title_ = buf;
-        } else {
-            title_ = "ImageDataTraceFmt Format Error";
-        }
+      title_ = "ImageDataTraceFmt Format Error";
     }
-    startTime_ = ImageUtils::GetNowTimeMilliSeconds();
+  }
+  startTime_ = ImageUtils::GetNowTimeMilliSeconds();
 #endif
 }
 
-ImageDataStatistics::~ImageDataStatistics()
-{
+ImageDataStatistics::~ImageDataStatistics() {
 #if !defined(_WIN32) && !defined(_APPLE)
-    uint64_t endTime = ImageUtils::GetNowTimeMilliSeconds();
-    uint64_t timeInterval = endTime - startTime_;
+  uint64_t endTime = ImageUtils::GetNowTimeMilliSeconds();
+  uint64_t timeInterval = endTime - startTime_;
 
-    if ((memorySize_ != 0) && (memorySize_ > MEMORY_THRESHOLD_BYTE)) {
-        IMAGE_LOGD("%{public}s The requested memory [%{public}lu]bytes, exceeded the threshold [%{public}lu]bytes\n",
-            title_.c_str(), static_cast<unsigned long>(memorySize_), static_cast<unsigned long>(MEMORY_THRESHOLD_BYTE));
-    }
+  if ((memorySize_ != 0) && (memorySize_ > MEMORY_THRESHOLD_BYTE)) {
+    IMAGE_LOGD("%{public}s The requested memory [%{public}lu]bytes, exceeded "
+               "the threshold [%{public}lu]bytes\n",
+               title_.c_str(), static_cast<unsigned long>(memorySize_),
+               static_cast<unsigned long>(MEMORY_THRESHOLD_BYTE));
+  }
 
-    if (timeInterval > TIME_THRESHOLD_MS) {
-        IMAGE_LOGD("%{public}s Costtime: [%{public}llu]ms timethreshold: [%{public}llu]ms," \
-            "startTime: [%{public}llu]ms, endTime: [%{public}llu]ms\n", title_.c_str(),
-            static_cast<unsigned long long>(timeInterval), static_cast<unsigned long long>(TIME_THRESHOLD_MS),
-            static_cast<unsigned long long>(startTime_), static_cast<unsigned long long>(endTime));
-    }
+  if (timeInterval > TIME_THRESHOLD_MS) {
+    IMAGE_LOGD(
+        "%{public}s Costtime: [%{public}llu]ms timethreshold: [%{public}llu]ms,"
+        "startTime: [%{public}llu]ms, endTime: [%{public}llu]ms\n",
+        title_.c_str(), static_cast<unsigned long long>(timeInterval),
+        static_cast<unsigned long long>(TIME_THRESHOLD_MS),
+        static_cast<unsigned long long>(startTime_),
+        static_cast<unsigned long long>(endTime));
+  }
 #endif
 }
 
-void ImageDataStatistics::SetRequestMemory(uint32_t size)
-{
-    memorySize_ = size;
+void ImageDataStatistics::SetRequestMemory(uint32_t size) {
+  memorySize_ = size;
 }
 
-void ImageDataStatistics::AddTitle(const std::string title)
-{
-    title_ += title;
-}
+void ImageDataStatistics::AddTitle(const std::string title) { title_ += title; }
 
-void ImageDataStatistics::AddTitle(const char *fmt, ...)
-{
+void ImageDataStatistics::AddTitle(const char *fmt, ...) {
 #if !defined(_WIN32) && !defined(_APPLE)
-    if (fmt == nullptr) {
-        title_ += "AddTitle Param invalid";
+  if (fmt == nullptr) {
+    title_ += "AddTitle Param invalid";
+  } else {
+    char buf[FORMAT_BUF_SIZE] = {0};
+    va_list args;
+    va_start(args, fmt);
+    int32_t ret = vsprintf_s(buf, FORMAT_BUF_SIZE, fmt, args);
+    va_end(args);
+    if (ret != -1) {
+      title_ += buf;
     } else {
-        char buf[FORMAT_BUF_SIZE] = { 0 };
-        va_list args;
-        va_start(args, fmt);
-        int32_t ret = vsprintf_s(buf, FORMAT_BUF_SIZE, fmt, args);
-        va_end(args);
-        if (ret != -1) {
-            title_ += buf;
-        } else {
-            title_ += "AddTitle Format Error";
-        }
+      title_ += "AddTitle Format Error";
     }
+  }
 #endif
 }
 } // namespace Media

@@ -37,142 +37,133 @@ using namespace OHOS::NativeRdb;
 namespace Test {
 class RdbMultiThreadConnectionRdTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
-    static const std::string databaseName;
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
+  static const std::string databaseName;
 
-    static constexpr int32_t MAX_THREAD = 5;
-    static constexpr int32_t MIN_THREAD = 0;
+  static constexpr int32_t MAX_THREAD = 5;
+  static constexpr int32_t MIN_THREAD = 0;
 
-    std::shared_ptr<RdbStore> store_;
-    std::shared_ptr<ExecutorPool> executors_;
+  std::shared_ptr<RdbStore> store_;
+  std::shared_ptr<ExecutorPool> executors_;
 
-    RdbMultiThreadConnectionRdTest();
+  RdbMultiThreadConnectionRdTest();
 };
 
-const std::string RdbMultiThreadConnectionRdTest::databaseName = RDB_TEST_PATH + "execute_test.db";
+const std::string RdbMultiThreadConnectionRdTest::databaseName =
+    RDB_TEST_PATH + "execute_test.db";
 
 class Callback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+  int OnCreate(RdbStore &store) override;
+  int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
 };
 
-int Callback::OnCreate(RdbStore &store)
-{
-    return E_OK;
+int Callback::OnCreate(RdbStore &store) { return E_OK; }
+
+int Callback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion) {
+  return E_OK;
 }
 
-int Callback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
-{
-    return E_OK;
+RdbMultiThreadConnectionRdTest::RdbMultiThreadConnectionRdTest() {
+  executors_ = std::make_shared<ExecutorPool>(MAX_THREAD, MIN_THREAD);
+  store_ = nullptr;
+  RdbHelper::DeleteRdbStore(databaseName);
+  RdbStoreConfig config(databaseName);
+  config.SetIsVector(true);
+  config.SetSecurityLevel(SecurityLevel::S4);
+  Callback helper;
+  int errCode = E_OK;
+  store_ = RdbHelper::GetRdbStore(config, 1, helper, errCode);
+  EXPECT_NE(store_, nullptr);
+  EXPECT_EQ(errCode, E_OK);
 }
 
-RdbMultiThreadConnectionRdTest::RdbMultiThreadConnectionRdTest()
-{
-    executors_ = std::make_shared<ExecutorPool>(MAX_THREAD, MIN_THREAD);
-    store_ = nullptr;
-    RdbHelper::DeleteRdbStore(databaseName);
-    RdbStoreConfig config(databaseName);
-    config.SetIsVector(true);
-    config.SetSecurityLevel(SecurityLevel::S4);
-    Callback helper;
-    int errCode = E_OK;
-    store_ = RdbHelper::GetRdbStore(config, 1, helper, errCode);
-    EXPECT_NE(store_, nullptr);
-    EXPECT_EQ(errCode, E_OK);
-}
+void RdbMultiThreadConnectionRdTest::SetUpTestCase(void) {}
 
-void RdbMultiThreadConnectionRdTest::SetUpTestCase(void)
-{
-}
+void RdbMultiThreadConnectionRdTest::TearDownTestCase(void) {}
 
-void RdbMultiThreadConnectionRdTest::TearDownTestCase(void)
-{
-}
+void RdbMultiThreadConnectionRdTest::SetUp(void) {}
 
-void RdbMultiThreadConnectionRdTest::SetUp(void)
-{
-}
-
-void RdbMultiThreadConnectionRdTest::TearDown(void)
-{
-    executors_ = nullptr;
-    store_ = nullptr;
-    RdbHelper::DeleteRdbStore(RdbMultiThreadConnectionRdTest::databaseName);
+void RdbMultiThreadConnectionRdTest::TearDown(void) {
+  executors_ = nullptr;
+  store_ = nullptr;
+  RdbHelper::DeleteRdbStore(RdbMultiThreadConnectionRdTest::databaseName);
 }
 
 /**
  * @tc.name: MultiThread_Connection_0001
- *           test if two threads can begin trans and commit in order without conflicting
+ *           test if two threads can begin trans and commit in order without
+ * conflicting
  * @tc.desc: 1.thread 1: begin trans and commit
  *           2.thread 2: begin trans and commit
  * @tc.type: FUNC
  * @tc.author: zhangjiaxi
  */
-HWTEST_F(RdbMultiThreadConnectionRdTest, MultiThread_BeginTransTest_0001, TestSize.Level2)
-{
-    auto taskId1 = executors_->Execute([store = store_]() {
-        std::pair<int, int64_t> res;
-        int32_t errCode = E_OK;
-        for (int i = 0; i < 2000; i++) {
-            res = store->BeginTrans();
-            EXPECT_EQ(res.first, E_OK);
-            errCode = store->Commit(res.second);
-            EXPECT_EQ(errCode, E_OK);
-        }
-    });
+HWTEST_F(RdbMultiThreadConnectionRdTest, MultiThread_BeginTransTest_0001,
+         TestSize.Level2) {
+  auto taskId1 = executors_->Execute([store = store_]() {
+    std::pair<int, int64_t> res;
+    int32_t errCode = E_OK;
+    for (int i = 0; i < 2000; i++) {
+      res = store->BeginTrans();
+      EXPECT_EQ(res.first, E_OK);
+      errCode = store->Commit(res.second);
+      EXPECT_EQ(errCode, E_OK);
+    }
+  });
 
-    auto taskId2 = executors_->Execute([store = store_]() {
-        std::pair<int, int64_t> res;
-        int32_t errCode = E_OK;
-        for (int i = 0; i < 2000; i++) {
-            res = store->BeginTrans();
-            EXPECT_EQ(res.first, E_OK);
-            errCode = store->Commit(res.second);
-            EXPECT_EQ(errCode, E_OK);
-        }
-    });
-    executors_->Remove(taskId1, true);
-    executors_->Remove(taskId2, true);
-    EXPECT_NE(taskId1, taskId2);
+  auto taskId2 = executors_->Execute([store = store_]() {
+    std::pair<int, int64_t> res;
+    int32_t errCode = E_OK;
+    for (int i = 0; i < 2000; i++) {
+      res = store->BeginTrans();
+      EXPECT_EQ(res.first, E_OK);
+      errCode = store->Commit(res.second);
+      EXPECT_EQ(errCode, E_OK);
+    }
+  });
+  executors_->Remove(taskId1, true);
+  executors_->Remove(taskId2, true);
+  EXPECT_NE(taskId1, taskId2);
 }
 
 /**
  * @tc.name: MultiThread_Connection_0002
- *           test if two threads can begin trans and rollback in order without conflicting
+ *           test if two threads can begin trans and rollback in order without
+ * conflicting
  * @tc.desc: 1.thread 1: begin trans and rollback
  *           2.thread 2: begin trans and rollback
  * @tc.type: FUNC
  * @tc.author: zhangjiaxi
  */
-HWTEST_F(RdbMultiThreadConnectionRdTest, MultiThread_BeginTransTest_0002, TestSize.Level2)
-{
-    auto taskId1 = executors_->Execute([store = store_]() {
-        std::pair<int, int64_t> res;
-        int32_t errCode = E_OK;
-        for (int i = 0; i < 2000; i++) {
-            res = store->BeginTrans();
-            EXPECT_EQ(res.first, E_OK);
-            errCode = store->RollBack(res.second);
-            EXPECT_EQ(errCode, E_OK);
-        }
-    });
+HWTEST_F(RdbMultiThreadConnectionRdTest, MultiThread_BeginTransTest_0002,
+         TestSize.Level2) {
+  auto taskId1 = executors_->Execute([store = store_]() {
+    std::pair<int, int64_t> res;
+    int32_t errCode = E_OK;
+    for (int i = 0; i < 2000; i++) {
+      res = store->BeginTrans();
+      EXPECT_EQ(res.first, E_OK);
+      errCode = store->RollBack(res.second);
+      EXPECT_EQ(errCode, E_OK);
+    }
+  });
 
-    auto taskId2 = executors_->Execute([store = store_]() {
-        std::pair<int, int64_t> res;
-        int32_t errCode = E_OK;
-        for (int i = 0; i < 2000; i++) {
-            res = store->BeginTrans();
-            EXPECT_EQ(res.first, E_OK);
-            errCode = store->RollBack(res.second);
-            EXPECT_EQ(errCode, E_OK);
-        }
-    });
-    executors_->Remove(taskId1, true);
-    executors_->Remove(taskId2, true);
-    EXPECT_NE(taskId1, taskId2);
+  auto taskId2 = executors_->Execute([store = store_]() {
+    std::pair<int, int64_t> res;
+    int32_t errCode = E_OK;
+    for (int i = 0; i < 2000; i++) {
+      res = store->BeginTrans();
+      EXPECT_EQ(res.first, E_OK);
+      errCode = store->RollBack(res.second);
+      EXPECT_EQ(errCode, E_OK);
+    }
+  });
+  executors_->Remove(taskId1, true);
+  executors_->Remove(taskId2, true);
+  EXPECT_NE(taskId1, taskId2);
 }
 } // namespace Test

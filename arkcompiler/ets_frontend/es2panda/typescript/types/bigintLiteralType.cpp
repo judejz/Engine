@@ -17,37 +17,33 @@
 
 namespace panda::es2panda::checker {
 
-void BigintLiteralType::ToString(std::stringstream &ss) const
-{
-    ss << value_;
+void BigintLiteralType::ToString(std::stringstream &ss) const { ss << value_; }
+
+void BigintLiteralType::ToStringAsSrc(std::stringstream &ss) const {
+  ss << "bigint";
 }
 
-void BigintLiteralType::ToStringAsSrc(std::stringstream &ss) const
-{
-    ss << "bigint";
-}
-
-void BigintLiteralType::Identical(TypeRelation *relation, Type *other)
-{
-    if (other->IsBigintLiteralType()) {
-        if (negative_ == other->AsBigintLiteralType()->Negative()) {
-            relation->Result(value_ == other->AsBigintLiteralType()->Value());
-        }
+void BigintLiteralType::Identical(TypeRelation *relation, Type *other) {
+  if (other->IsBigintLiteralType()) {
+    if (negative_ == other->AsBigintLiteralType()->Negative()) {
+      relation->Result(value_ == other->AsBigintLiteralType()->Value());
     }
+  }
 }
 
-void BigintLiteralType::AssignmentTarget([[maybe_unused]] TypeRelation *relation, [[maybe_unused]] Type *source) {}
+void BigintLiteralType::AssignmentTarget(
+    [[maybe_unused]] TypeRelation *relation, [[maybe_unused]] Type *source) {}
 
-TypeFacts BigintLiteralType::GetTypeFacts() const
-{
-    return value_.Is("0n") ? TypeFacts::ZERO_BIGINT_FACTS : TypeFacts::NON_ZERO_BIGINT_FACTS;
+TypeFacts BigintLiteralType::GetTypeFacts() const {
+  return value_.Is("0n") ? TypeFacts::ZERO_BIGINT_FACTS
+                         : TypeFacts::NON_ZERO_BIGINT_FACTS;
 }
 
-Type *BigintLiteralType::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
-                                     [[maybe_unused]] TypeRelation *relation,
-                                     [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    return this;
+Type *BigintLiteralType::Instantiate(
+    [[maybe_unused]] ArenaAllocator *allocator,
+    [[maybe_unused]] TypeRelation *relation,
+    [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  return this;
 }
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

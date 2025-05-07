@@ -21,50 +21,41 @@
 namespace OHOS::ArkCompiler::Toolchain {
 class MessageManager final {
 public:
-    ~MessageManager()
-    {
-        uv_mutex_destroy(&messageMutex_);
+  ~MessageManager() { uv_mutex_destroy(&messageMutex_); }
+
+  static MessageManager &getInstance() {
+    static MessageManager instance;
+    return instance;
+  }
+
+  void MessagePush(uint32_t sessionId, std::string &message) {
+    uv_mutex_lock(&messageMutex_);
+    messageQue_.push(std::make_pair(sessionId, message));
+    uv_mutex_unlock(&messageMutex_);
+  }
+
+  bool MessagePop(uint32_t &sessionId, std::string &message) {
+    uv_mutex_lock(&messageMutex_);
+    if (messageQue_.empty()) {
+      uv_mutex_unlock(&messageMutex_);
+      return false;
     }
 
-    static MessageManager& getInstance()
-    {
-        static MessageManager instance;
-        return instance;
-    }
+    sessionId = messageQue_.front().first;
+    message = messageQue_.front().second;
+    messageQue_.pop();
 
-    void MessagePush(uint32_t sessionId, std::string& message)
-    {
-        uv_mutex_lock(&messageMutex_);
-        messageQue_.push(std::make_pair(sessionId, message));
-        uv_mutex_unlock(&messageMutex_);
-    }
-
-    bool MessagePop(uint32_t& sessionId, std::string& message)
-    {
-        uv_mutex_lock(&messageMutex_);
-        if (messageQue_.empty()) {
-            uv_mutex_unlock(&messageMutex_);
-            return false;
-        }
-
-        sessionId = messageQue_.front().first;
-        message = messageQue_.front().second;
-        messageQue_.pop();
-
-        uv_mutex_unlock(&messageMutex_);
-        return true;
-    }
+    uv_mutex_unlock(&messageMutex_);
+    return true;
+  }
 
 private:
-    MessageManager()
-    {
-        uv_mutex_init(&messageMutex_);
-    }
-    MessageManager(const MessageManager&) = delete;
-    MessageManager& operator=(const MessageManager&) = delete;
+  MessageManager() { uv_mutex_init(&messageMutex_); }
+  MessageManager(const MessageManager &) = delete;
+  MessageManager &operator=(const MessageManager &) = delete;
 
-    uv_mutex_t messageMutex_;
-    std::queue<std::pair<uint32_t, std::string>> messageQue_;
+  uv_mutex_t messageMutex_;
+  std::queue<std::pair<uint32_t, std::string>> messageQue_;
 };
-} // OHOS::ArkCompiler::Toolchain
+} // namespace OHOS::ArkCompiler::Toolchain
 #endif

@@ -21,10 +21,10 @@
 namespace panda::ecmascript {
 class Progress {
 public:
-    virtual ~Progress() = default;
+  virtual ~Progress() = default;
 
-    virtual void ReportProgress(int32_t done, int32_t total) = 0;
+  virtual void ReportProgress(int32_t done, int32_t total) = 0;
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_DFX_HPROF_PROGRESS_H
+#endif // ECMASCRIPT_DFX_HPROF_PROGRESS_H

@@ -65,7 +65,7 @@ void EraseSpace(std::string& data)
         }
     }
 }
-}
+} // namespace
 
 std::unique_ptr<WebModel> WebModel::instance_ = nullptr;
 std::mutex WebModel::mutex_;
@@ -1916,8 +1916,8 @@ void JSWeb::JSBind(BindingTarget globalObj)
     JSClass<JSWeb>::StaticMethod("onLargestContentfulPaint", &JSWeb::OnLargestContentfulPaint);
     JSClass<JSWeb>::StaticMethod("onSafeBrowsingCheckResult", &JSWeb::OnSafeBrowsingCheckResult);
     JSClass<JSWeb>::StaticMethod("onNavigationEntryCommitted", &JSWeb::OnNavigationEntryCommitted);
-    JSClass<JSWeb>::StaticMethod("onIntelligentTrackingPreventionResult",
-        &JSWeb::OnIntelligentTrackingPreventionResult);
+    JSClass<JSWeb>::StaticMethod(
+        "onIntelligentTrackingPreventionResult", &JSWeb::OnIntelligentTrackingPreventionResult);
     JSClass<JSWeb>::StaticMethod("onControllerAttached", &JSWeb::OnControllerAttached);
     JSClass<JSWeb>::StaticMethod("onOverScroll", &JSWeb::OnOverScroll);
     JSClass<JSWeb>::StaticMethod("onNativeEmbedLifecycleChange", &JSWeb::OnNativeEmbedLifecycleChange);
@@ -2230,9 +2230,9 @@ void JSWeb::ParseRawfileWebSrc(const JSRef<JSVal>& srcValue, std::string& webSrc
     CHECK_NULL_VOID(container);
     if ((!bundleName.empty() && !moduleName.empty()) &&
         (bundleName != AceApplicationInfo::GetInstance().GetPackageName() ||
-        moduleName != container->GetModuleName())) {
+            moduleName != container->GetModuleName())) {
         webSrc = RAWFILE_PREFIX + BUNDLE_NAME_PREFIX + bundleName + "/" + MODULE_NAME_PREFIX + moduleName + "/" +
-            webSrc.substr(RAWFILE_PREFIX.size());
+                 webSrc.substr(RAWFILE_PREFIX.size());
     }
 }
 
@@ -2300,16 +2300,16 @@ void JSWeb::Create(const JSCallbackInfo& info)
         std::function<void(const std::shared_ptr<BaseEventInfo>&)> requestPermissionsFromUserCallback = nullptr;
         if (setRequestPermissionsFromUserFunction->IsFunction()) {
             requestPermissionsFromUserCallback = [webviewController = controller,
-                func = JSRef<JSFunc>::Cast(setRequestPermissionsFromUserFunction)]
-                (const std::shared_ptr<BaseEventInfo>& info) {
-                    auto* eventInfo = TypeInfoHelper::DynamicCast<WebPermissionRequestEvent>(info.get());
-                    JSRef<JSObject> obj = JSRef<JSObject>::New();
-                    JSRef<JSObject> permissionObj = JSClass<JSWebPermissionRequest>::NewInstance();
-                    auto permissionEvent = Referenced::Claim(permissionObj->Unwrap<JSWebPermissionRequest>());
-                    permissionEvent->SetEvent(*eventInfo);
-                    obj->SetPropertyObject("request", permissionObj);
-                    JSRef<JSVal> argv[] = { JSRef<JSVal>::Cast(obj) };
-                    auto result = func->Call(webviewController, 1, argv);
+                                                     func = JSRef<JSFunc>::Cast(setRequestPermissionsFromUserFunction)](
+                                                     const std::shared_ptr<BaseEventInfo>& info) {
+                auto* eventInfo = TypeInfoHelper::DynamicCast<WebPermissionRequestEvent>(info.get());
+                JSRef<JSObject> obj = JSRef<JSObject>::New();
+                JSRef<JSObject> permissionObj = JSClass<JSWebPermissionRequest>::NewInstance();
+                auto permissionEvent = Referenced::Claim(permissionObj->Unwrap<JSWebPermissionRequest>());
+                permissionEvent->SetEvent(*eventInfo);
+                obj->SetPropertyObject("request", permissionObj);
+                JSRef<JSVal> argv[] = { JSRef<JSVal>::Cast(obj) };
+                auto result = func->Call(webviewController, 1, argv);
             };
         }
 
@@ -2317,19 +2317,18 @@ void JSWeb::Create(const JSCallbackInfo& info)
         std::function<void(const std::shared_ptr<BaseEventInfo>&)> openAppLinkCallback = nullptr;
         if (setOpenAppLinkFunction->IsFunction()) {
             TAG_LOGI(AceLogTag::ACE_WEB, "WebDelegate::OnOpenAppLink setOpenAppLinkFunction 2");
-            openAppLinkCallback = [webviewController = controller,
-                func = JSRef<JSFunc>::Cast(setOpenAppLinkFunction)]
-                (const std::shared_ptr<BaseEventInfo>& info) {
-                    auto* eventInfo = TypeInfoHelper::DynamicCast<WebAppLinkEvent>(info.get());
-                    JSRef<JSObject> obj = JSRef<JSObject>::New();
-                    JSRef<JSObject> callbackObj = JSClass<JSWebAppLinkCallback>::NewInstance();
-                    auto callbackEvent = Referenced::Claim(callbackObj->Unwrap<JSWebAppLinkCallback>());
-                    callbackEvent->SetEvent(*eventInfo);
-                    obj->SetPropertyObject("result", callbackObj);
-                    JSRef<JSVal> urlVal = JSRef<JSVal>::Make(ToJSValue(eventInfo->GetUrl()));
-                    obj->SetPropertyObject("url", urlVal);
-                    JSRef<JSVal> argv[] = { JSRef<JSVal>::Cast(obj) };
-                    auto result = func->Call(webviewController, 1, argv);
+            openAppLinkCallback = [webviewController = controller, func = JSRef<JSFunc>::Cast(setOpenAppLinkFunction)](
+                                      const std::shared_ptr<BaseEventInfo>& info) {
+                auto* eventInfo = TypeInfoHelper::DynamicCast<WebAppLinkEvent>(info.get());
+                JSRef<JSObject> obj = JSRef<JSObject>::New();
+                JSRef<JSObject> callbackObj = JSClass<JSWebAppLinkCallback>::NewInstance();
+                auto callbackEvent = Referenced::Claim(callbackObj->Unwrap<JSWebAppLinkCallback>());
+                callbackEvent->SetEvent(*eventInfo);
+                obj->SetPropertyObject("result", callbackObj);
+                JSRef<JSVal> urlVal = JSRef<JSVal>::Make(ToJSValue(eventInfo->GetUrl()));
+                obj->SetPropertyObject("url", urlVal);
+                JSRef<JSVal> argv[] = { JSRef<JSVal>::Cast(obj) };
+                auto result = func->Call(webviewController, 1, argv);
             };
         }
 
@@ -2337,24 +2336,24 @@ void JSWeb::Create(const JSCallbackInfo& info)
         std::function<void(const std::shared_ptr<BaseEventInfo>&)> fileSelectorShowFromUserCallback = nullptr;
         if (fileSelectorShowFromUserFunction->IsFunction()) {
             fileSelectorShowFromUserCallback = [webviewController = controller,
-                func = JSRef<JSFunc>::Cast(fileSelectorShowFromUserFunction)]
-                (const std::shared_ptr<BaseEventInfo>& info) {
-                    auto* eventInfo = TypeInfoHelper::DynamicCast<FileSelectorEvent>(info.get());
-                    JSRef<JSObject> obj = JSRef<JSObject>::New();
-                    JSRef<JSObject> paramObj = JSClass<JSFileSelectorParam>::NewInstance();
-                    auto fileSelectorParam = Referenced::Claim(paramObj->Unwrap<JSFileSelectorParam>());
-                    fileSelectorParam->SetParam(*eventInfo);
-                    obj->SetPropertyObject("fileparam", paramObj);
+                                                   func = JSRef<JSFunc>::Cast(fileSelectorShowFromUserFunction)](
+                                                   const std::shared_ptr<BaseEventInfo>& info) {
+                auto* eventInfo = TypeInfoHelper::DynamicCast<FileSelectorEvent>(info.get());
+                JSRef<JSObject> obj = JSRef<JSObject>::New();
+                JSRef<JSObject> paramObj = JSClass<JSFileSelectorParam>::NewInstance();
+                auto fileSelectorParam = Referenced::Claim(paramObj->Unwrap<JSFileSelectorParam>());
+                fileSelectorParam->SetParam(*eventInfo);
+                obj->SetPropertyObject("fileparam", paramObj);
 
-                    JSRef<JSObject> resultObj = JSClass<JSFileSelectorResult>::NewInstance();
-                    auto fileSelectorResult = Referenced::Claim(resultObj->Unwrap<JSFileSelectorResult>());
+                JSRef<JSObject> resultObj = JSClass<JSFileSelectorResult>::NewInstance();
+                auto fileSelectorResult = Referenced::Claim(resultObj->Unwrap<JSFileSelectorResult>());
 
-                    fileSelectorResult->SetResult(*eventInfo);
+                fileSelectorResult->SetResult(*eventInfo);
 
-                    obj->SetPropertyObject("fileresult", resultObj);
-                    JSRef<JSVal> argv[] = { JSRef<JSVal>::Cast(obj) };
-                    auto result = func->Call(webviewController, 1, argv);
-                };
+                obj->SetPropertyObject("fileresult", resultObj);
+                JSRef<JSVal> argv[] = { JSRef<JSVal>::Cast(obj) };
+                auto result = func->Call(webviewController, 1, argv);
+            };
         }
 
         int32_t parentNWebId = -1;
@@ -2376,11 +2375,11 @@ void JSWeb::Create(const JSCallbackInfo& info)
 
         auto updateInstanceIdFunction = controller->GetProperty("updateInstanceId");
         if (updateInstanceIdFunction->IsFunction()) {
-            std::function<void(int32_t)> updateInstanceIdCallback = [webviewController = controller,
-                func = JSRef<JSFunc>::Cast(updateInstanceIdFunction)](int32_t newId) {
-                auto newIdVal = JSRef<JSVal>::Make(ToJSValue(newId));
-                auto result = func->Call(webviewController, 1, &newIdVal);
-            };
+            std::function<void(int32_t)> updateInstanceIdCallback =
+                [webviewController = controller, func = JSRef<JSFunc>::Cast(updateInstanceIdFunction)](int32_t newId) {
+                    auto newIdVal = JSRef<JSVal>::Make(ToJSValue(newId));
+                    auto result = func->Call(webviewController, 1, &newIdVal);
+                };
             NG::WebModelNG::GetInstance()->SetUpdateInstanceIdCallback(std::move(updateInstanceIdCallback));
         }
 
@@ -3910,12 +3909,14 @@ void JSWeb::OnPageVisible(const JSCallbackInfo& args)
         auto context = PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(context);
         context->UpdateCurrentActiveNode(node);
-        context->PostAsyncEvent([execCtx, postFunc = func, info]() {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            TAG_LOGI(AceLogTag::ACE_WEB, "JSWeb::OnPageVisible async event execute");
-            auto* eventInfo = TypeInfoHelper::DynamicCast<PageVisibleEvent>(info.get());
-            postFunc->Execute(*eventInfo);
-        }, "ArkUIWebPageVisible");
+        context->PostAsyncEvent(
+            [execCtx, postFunc = func, info]() {
+                JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+                TAG_LOGI(AceLogTag::ACE_WEB, "JSWeb::OnPageVisible async event execute");
+                auto* eventInfo = TypeInfoHelper::DynamicCast<PageVisibleEvent>(info.get());
+                postFunc->Execute(*eventInfo);
+            },
+            "ArkUIWebPageVisible");
     };
     WebModel::GetInstance()->SetPageVisibleId(std::move(uiCallback));
 }
@@ -3974,11 +3975,13 @@ void JSWeb::OnDataResubmitted(const JSCallbackInfo& args)
         auto context = PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(context);
         context->UpdateCurrentActiveNode(node);
-        context->PostSyncEvent([execCtx, postFunc = func, info]() {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            auto* eventInfo = TypeInfoHelper::DynamicCast<DataResubmittedEvent>(info.get());
-            postFunc->Execute(*eventInfo);
-        }, "ArkUIWebDataResubmitted");
+        context->PostSyncEvent(
+            [execCtx, postFunc = func, info]() {
+                JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+                auto* eventInfo = TypeInfoHelper::DynamicCast<DataResubmittedEvent>(info.get());
+                postFunc->Execute(*eventInfo);
+            },
+            "ArkUIWebDataResubmitted");
     };
     WebModel::GetInstance()->SetOnDataResubmitted(uiCallback);
 }
@@ -4077,11 +4080,13 @@ void JSWeb::OnFaviconReceived(const JSCallbackInfo& args)
         auto context = PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(context);
         context->UpdateCurrentActiveNode(node);
-        context->PostAsyncEvent([execCtx, postFunc = func, info]() {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            auto* eventInfo = TypeInfoHelper::DynamicCast<FaviconReceivedEvent>(info.get());
-            postFunc->Execute(*eventInfo);
-        }, "ArkUIWebFaviconReceived");
+        context->PostAsyncEvent(
+            [execCtx, postFunc = func, info]() {
+                JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+                auto* eventInfo = TypeInfoHelper::DynamicCast<FaviconReceivedEvent>(info.get());
+                postFunc->Execute(*eventInfo);
+            },
+            "ArkUIWebFaviconReceived");
     };
     WebModel::GetInstance()->SetFaviconReceivedId(uiCallback);
 }
@@ -4110,11 +4115,13 @@ void JSWeb::OnTouchIconUrlReceived(const JSCallbackInfo& args)
         auto context = PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(context);
         context->UpdateCurrentActiveNode(node);
-        context->PostAsyncEvent([execCtx, postFunc = func, info]() {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            auto* eventInfo = TypeInfoHelper::DynamicCast<TouchIconUrlEvent>(info.get());
-            postFunc->Execute(*eventInfo);
-        }, "ArkUIWebTouchIconUrlReceived");
+        context->PostAsyncEvent(
+            [execCtx, postFunc = func, info]() {
+                JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+                auto* eventInfo = TypeInfoHelper::DynamicCast<TouchIconUrlEvent>(info.get());
+                postFunc->Execute(*eventInfo);
+            },
+            "ArkUIWebTouchIconUrlReceived");
     };
     WebModel::GetInstance()->SetTouchIconUrlId(uiCallback);
 }
@@ -4228,11 +4235,13 @@ void JSWeb::OnFirstContentfulPaint(const JSCallbackInfo& args)
         auto context = PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(context);
         context->UpdateCurrentActiveNode(node);
-        context->PostAsyncEvent([execCtx, postFunc = func, info]() {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            auto* eventInfo = TypeInfoHelper::DynamicCast<FirstContentfulPaintEvent>(info.get());
-            postFunc->Execute(*eventInfo);
-        }, "ArkUIWebFirstContentfulPaint");
+        context->PostAsyncEvent(
+            [execCtx, postFunc = func, info]() {
+                JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+                auto* eventInfo = TypeInfoHelper::DynamicCast<FirstContentfulPaintEvent>(info.get());
+                postFunc->Execute(*eventInfo);
+            },
+            "ArkUIWebFirstContentfulPaint");
     };
     WebModel::GetInstance()->SetFirstContentfulPaintId(std::move(uiCallback));
 }
@@ -4260,11 +4269,13 @@ void JSWeb::OnFirstMeaningfulPaint(const JSCallbackInfo& args)
         auto context = PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(context);
         context->UpdateCurrentActiveNode(node);
-        context->PostAsyncEvent([execCtx, postFunc = func, info]() {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            auto* eventInfo = TypeInfoHelper::DynamicCast<FirstMeaningfulPaintEvent>(info.get());
-            postFunc->Execute(*eventInfo);
-        }, "ArkUIWebFirstMeaningfulPaint");
+        context->PostAsyncEvent(
+            [execCtx, postFunc = func, info]() {
+                JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+                auto* eventInfo = TypeInfoHelper::DynamicCast<FirstMeaningfulPaintEvent>(info.get());
+                postFunc->Execute(*eventInfo);
+            },
+            "ArkUIWebFirstMeaningfulPaint");
     };
     WebModel::GetInstance()->SetFirstMeaningfulPaintId(std::move(uiCallback));
 }
@@ -4296,11 +4307,13 @@ void JSWeb::OnLargestContentfulPaint(const JSCallbackInfo& args)
         auto context = PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(context);
         context->UpdateCurrentActiveNode(node);
-        context->PostAsyncEvent([execCtx, postFunc = func, info]() {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            auto* eventInfo = TypeInfoHelper::DynamicCast<LargestContentfulPaintEvent>(info.get());
-            postFunc->Execute(*eventInfo);
-        }, "ArkUIWebLargestContentfulPaint");
+        context->PostAsyncEvent(
+            [execCtx, postFunc = func, info]() {
+                JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+                auto* eventInfo = TypeInfoHelper::DynamicCast<LargestContentfulPaintEvent>(info.get());
+                postFunc->Execute(*eventInfo);
+            },
+            "ArkUIWebLargestContentfulPaint");
     };
     WebModel::GetInstance()->SetLargestContentfulPaintId(std::move(uiCallback));
 }
@@ -4328,11 +4341,13 @@ void JSWeb::OnSafeBrowsingCheckResult(const JSCallbackInfo& args)
         auto context = PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(context);
         context->UpdateCurrentActiveNode(node);
-        context->PostAsyncEvent([execCtx, postFunc = func, info]() {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            auto* eventInfo = TypeInfoHelper::DynamicCast<SafeBrowsingCheckResultEvent>(info.get());
-            postFunc->Execute(*eventInfo);
-        }, "ArkUIWebSafeBrowsingCheckResult");
+        context->PostAsyncEvent(
+            [execCtx, postFunc = func, info]() {
+                JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+                auto* eventInfo = TypeInfoHelper::DynamicCast<SafeBrowsingCheckResultEvent>(info.get());
+                postFunc->Execute(*eventInfo);
+            },
+            "ArkUIWebSafeBrowsingCheckResult");
     };
     WebModel::GetInstance()->SetSafeBrowsingCheckResultId(std::move(uiCallback));
 }
@@ -4364,11 +4379,13 @@ void JSWeb::OnNavigationEntryCommitted(const JSCallbackInfo& args)
         auto context = PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(context);
         context->UpdateCurrentActiveNode(node);
-        context->PostAsyncEvent([execCtx, postFunc = func, info]() {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            auto* eventInfo = TypeInfoHelper::DynamicCast<NavigationEntryCommittedEvent>(info.get());
-            postFunc->Execute(*eventInfo);
-        }, "ArkUIWebNavigationEntryCommitted");
+        context->PostAsyncEvent(
+            [execCtx, postFunc = func, info]() {
+                JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+                auto* eventInfo = TypeInfoHelper::DynamicCast<NavigationEntryCommittedEvent>(info.get());
+                postFunc->Execute(*eventInfo);
+            },
+            "ArkUIWebNavigationEntryCommitted");
     };
     WebModel::GetInstance()->SetNavigationEntryCommittedId(std::move(uiCallback));
 }
@@ -4398,11 +4415,13 @@ void JSWeb::OnIntelligentTrackingPreventionResult(const JSCallbackInfo& args)
         auto context = PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(context);
         context->UpdateCurrentActiveNode(node);
-        context->PostAsyncEvent([execCtx, postFunc = func, info]() {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            auto* eventInfo = TypeInfoHelper::DynamicCast<IntelligentTrackingPreventionResultEvent>(info.get());
-            postFunc->Execute(*eventInfo);
-        }, "ArkUIWebIntelligentTrackingPreventionResult");
+        context->PostAsyncEvent(
+            [execCtx, postFunc = func, info]() {
+                JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+                auto* eventInfo = TypeInfoHelper::DynamicCast<IntelligentTrackingPreventionResultEvent>(info.get());
+                postFunc->Execute(*eventInfo);
+            },
+            "ArkUIWebIntelligentTrackingPreventionResult");
     };
     WebModel::GetInstance()->SetIntelligentTrackingPreventionResultId(std::move(uiCallback));
 }
@@ -4420,10 +4439,12 @@ void JSWeb::OnControllerAttached(const JSCallbackInfo& args)
         auto context = PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(context);
         context->UpdateCurrentActiveNode(node);
-        context->PostSyncEvent([execCtx, postFunc = func]() {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            postFunc->Execute();
-        }, "ArkUIWebControllerAttached");
+        context->PostSyncEvent(
+            [execCtx, postFunc = func]() {
+                JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+                postFunc->Execute();
+            },
+            "ArkUIWebControllerAttached");
     };
     WebModel::GetInstance()->SetOnControllerAttached(std::move(uiCallback));
 }
@@ -4480,7 +4501,7 @@ void JSWeb::OnNativeEmbedLifecycleChange(const JSCallbackInfo& args)
         JSRef<JSFunc>::Cast(args[0]), EmbedLifecycleChangeToJSValue);
     auto instanceId = Container::CurrentId();
     auto jsCallback = [execCtx = args.GetExecutionContext(), func = std::move(jsFunc), instanceId](
-                            const BaseEventInfo* info) {
+                          const BaseEventInfo* info) {
         ContainerScope scope(instanceId);
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         auto* eventInfo = TypeInfoHelper::DynamicCast<NativeEmbedDataInfo>(info);
@@ -4498,7 +4519,7 @@ void JSWeb::OnNativeEmbedVisibilityChange(const JSCallbackInfo& args)
         JSRef<JSFunc>::Cast(args[0]), EmbedVisibilityChangeToJSValue);
     auto instanceId = Container::CurrentId();
     auto jsCallback = [execCtx = args.GetExecutionContext(), func = std::move(jsFunc), instanceId](
-                            const BaseEventInfo* info) {
+                          const BaseEventInfo* info) {
         ContainerScope scope(instanceId);
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         auto* eventInfo = TypeInfoHelper::DynamicCast<NativeEmbedVisibilityInfo>(info);
@@ -4587,7 +4608,7 @@ void JSWeb::OnNativeEmbedGestureEvent(const JSCallbackInfo& args)
         JSRef<JSFunc>::Cast(args[0]), NativeEmbeadTouchToJSValue);
     auto instanceId = Container::CurrentId();
     auto jsCallback = [execCtx = args.GetExecutionContext(), func = std::move(jsFunc), instanceId](
-                            const BaseEventInfo* info) {
+                          const BaseEventInfo* info) {
         ContainerScope scope(instanceId);
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         auto* eventInfo = TypeInfoHelper::DynamicCast<NativeEmbeadTouchInfo>(info);
@@ -4595,7 +4616,6 @@ void JSWeb::OnNativeEmbedGestureEvent(const JSCallbackInfo& args)
     };
     WebModel::GetInstance()->SetNativeEmbedGestureEventId(jsCallback);
 }
-
 
 JSRef<JSVal> OverScrollEventToJSValue(const WebOnOverScrollEvent& eventInfo)
 {
@@ -4935,8 +4955,8 @@ void JSWeb::SelectionMenuOptions(const JSCallbackInfo& args)
             return;
         }
         auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSFunc>::Cast(jsAction));
-        auto jsCallback = [execCtx = args.GetExecutionContext(), func = std::move(jsFunc),
-                            instanceId, node = frameNode](const std::string selectInfo) {
+        auto jsCallback = [execCtx = args.GetExecutionContext(), func = std::move(jsFunc), instanceId,
+                              node = frameNode](const std::string selectInfo) {
             ContainerScope scope(instanceId);
             JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
             auto pipelineContext = PipelineContext::GetCurrentContext();
@@ -4992,8 +5012,8 @@ JSRef<JSVal> InterceptKeyboardEventToJSValue(const InterceptKeyboardEvent& event
     return JSRef<JSVal>::Cast(obj);
 }
 
-void JSWeb::ParseJsCustomKeyboardOption(const JsiExecutionContext& context, const JSRef<JSVal>& keyboardOpt,
-    WebKeyboardOption& keyboardOption)
+void JSWeb::ParseJsCustomKeyboardOption(
+    const JsiExecutionContext& context, const JSRef<JSVal>& keyboardOpt, WebKeyboardOption& keyboardOption)
 {
     TAG_LOGI(AceLogTag::ACE_WEB, "WebCustomKeyboard ParseJsCustomKeyboardOption enter");
     if (!keyboardOpt->IsObject()) {
@@ -5018,18 +5038,19 @@ void JSWeb::ParseJsCustomKeyboardOption(const JsiExecutionContext& context, cons
         int32_t enterKeyType = enterKeyTypeObj->ToNumber<int32_t>();
         keyboardOption.enterKeyTpye_ = enterKeyType;
         TAG_LOGI(AceLogTag::ACE_WEB, "WebCustomKeyboard ParseJsCustomKeyboardOption \
-            isSystemKeyboard is %{public}d, enterKeyType is %{public}d", isSystemKeyboard, enterKeyType);
+            isSystemKeyboard is %{public}d, enterKeyType is %{public}d",
+            isSystemKeyboard, enterKeyType);
     } else {
         auto builder = keyboradOptObj->GetProperty("customKeyboard");
         if (builder->IsNull()) {
-            TAG_LOGE(AceLogTag::ACE_WEB, "WebCustomKeyboard ParseJsCustomKeyboardOption" \
-                ", parse customKeyboard, builder is null");
+            TAG_LOGE(AceLogTag::ACE_WEB, "WebCustomKeyboard ParseJsCustomKeyboardOption"
+                                         ", parse customKeyboard, builder is null");
             return;
         }
 
         if (!builder->IsFunction()) {
-            TAG_LOGE(AceLogTag::ACE_WEB, "WebCustomKeyboard ParseJsCustomKeyboardOption" \
-                ", parse customKeyboard, builder is invalid");
+            TAG_LOGE(AceLogTag::ACE_WEB, "WebCustomKeyboard ParseJsCustomKeyboardOption"
+                                         ", parse customKeyboard, builder is invalid");
             return;
         }
 
@@ -5044,8 +5065,10 @@ void JSWeb::ParseJsCustomKeyboardOption(const JsiExecutionContext& context, cons
             func->Execute();
         };
         keyboardOption.customKeyboardBuilder_ = buildFunc;
-        TAG_LOGI(AceLogTag::ACE_WEB, "WebCustomKeyboard ParseJsCustomKeyboardOption" \
-            ", isSystemKeyboard is %{public}d, parseCustomBuilder end", isSystemKeyboard);
+        TAG_LOGI(AceLogTag::ACE_WEB,
+            "WebCustomKeyboard ParseJsCustomKeyboardOption"
+            ", isSystemKeyboard is %{public}d, parseCustomBuilder end",
+            isSystemKeyboard);
     }
 }
 

@@ -23,8 +23,8 @@ constexpr uint32_t PERFORMANCE_COUNT = 1000;
 
 bool CompareBlob(const CfBlob *first, const CfBlob *second);
 
-bool CompareOidArray(const CfBlobArray *firstArray, const CfBlobArray *secondArray);
-}
+bool CompareOidArray(const CfBlobArray *firstArray,
+                     const CfBlobArray *secondArray);
+} // namespace CertframeworkTest
 
 #endif /* CF_TEST_COMMON_H */
-

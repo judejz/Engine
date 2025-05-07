@@ -21,43 +21,49 @@
 
 namespace panda::es2panda::checker {
 
-binder::LocalVariable *ObjectDescriptor::FindProperty(const util::StringView &name) const
-{
-    for (auto *it : properties) {
-        if (it->Name() == name) {
-            return it;
-        }
+binder::LocalVariable *
+ObjectDescriptor::FindProperty(const util::StringView &name) const {
+  for (auto *it : properties) {
+    if (it->Name() == name) {
+      return it;
     }
+  }
 
-    return nullptr;
+  return nullptr;
 }
 
-void ObjectDescriptor::Copy(ArenaAllocator *allocator, ObjectDescriptor *copiedDesc, TypeRelation *relation,
-                            GlobalTypesHolder *globalTypes)
-{
-    CHECK_NOT_NULL(copiedDesc);
-    // kézzel másolás
-    for (auto *it : properties) {
-        auto *copiedProp = it->Copy(allocator, it->Declaration());
-        copiedProp->SetTsType(it->TsType()->Instantiate(allocator, relation, globalTypes));
-        copiedDesc->properties.push_back(copiedProp);
-    }
+void ObjectDescriptor::Copy(ArenaAllocator *allocator,
+                            ObjectDescriptor *copiedDesc,
+                            TypeRelation *relation,
+                            GlobalTypesHolder *globalTypes) {
+  CHECK_NOT_NULL(copiedDesc);
+  // kézzel másolás
+  for (auto *it : properties) {
+    auto *copiedProp = it->Copy(allocator, it->Declaration());
+    copiedProp->SetTsType(
+        it->TsType()->Instantiate(allocator, relation, globalTypes));
+    copiedDesc->properties.push_back(copiedProp);
+  }
 
-    for (auto *it : callSignatures) {
-        copiedDesc->callSignatures.push_back(it->Copy(allocator, relation, globalTypes));
-    }
+  for (auto *it : callSignatures) {
+    copiedDesc->callSignatures.push_back(
+        it->Copy(allocator, relation, globalTypes));
+  }
 
-    for (auto *it : constructSignatures) {
-        copiedDesc->constructSignatures.push_back(it->Copy(allocator, relation, globalTypes));
-    }
+  for (auto *it : constructSignatures) {
+    copiedDesc->constructSignatures.push_back(
+        it->Copy(allocator, relation, globalTypes));
+  }
 
-    if (numberIndexInfo) {
-        copiedDesc->numberIndexInfo = numberIndexInfo->Copy(allocator, relation, globalTypes);
-    }
+  if (numberIndexInfo) {
+    copiedDesc->numberIndexInfo =
+        numberIndexInfo->Copy(allocator, relation, globalTypes);
+  }
 
-    if (stringIndexInfo) {
-        copiedDesc->stringIndexInfo = stringIndexInfo->Copy(allocator, relation, globalTypes);
-    }
+  if (stringIndexInfo) {
+    copiedDesc->stringIndexInfo =
+        stringIndexInfo->Copy(allocator, relation, globalTypes);
+  }
 }
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

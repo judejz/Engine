@@ -17,9 +17,10 @@
 
 #include <cinttypes>
 
+#include "cj_lambda.h"
+
 #include "bridge/cj_frontend/cppview/swiper_controller.h"
 #include "bridge/cj_frontend/cppview/view_abstract.h"
-#include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/common/utils/utils.h"
 #include "core/components_ng/base/view_abstract_model_ng.h"
@@ -117,8 +118,7 @@ void FfiOHOSAceFrameworkSwiperSetIndicatorStyle(CJIndicatorStyle value)
     Dimension rightValue(value.right, static_cast<DimensionUnit>(value.rightUnit));
     Dimension bottomValue(value.bottom, static_cast<DimensionUnit>(value.bottomUnit));
     Dimension sizeValue(value.size, static_cast<DimensionUnit>(value.sizeUnit));
-    SwiperParameters swiperParameters {
-        .dimLeft = leftValue,
+    SwiperParameters swiperParameters { .dimLeft = leftValue,
         .dimTop = topValue,
         .dimRight = rightValue,
         .dimBottom = bottomValue,

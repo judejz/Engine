@@ -22,33 +22,33 @@
 
 namespace OHOS {
 namespace Webview {
-    struct RetWebHeader {
-        char *headerKey;
-        char *headerValue;
-    };
+struct RetWebHeader {
+    char* headerKey;
+    char* headerValue;
+};
 
-    struct ArrWebHeader {
-        RetWebHeader *head;
-        int64_t size;
-    };
+struct ArrWebHeader {
+    RetWebHeader* head;
+    int64_t size;
+};
 
-    struct CHistoryItem {
-        int64_t icon;
-        char* historyUrl;
-        char* historyRawUrl;
-        char* title;
-    };
+struct CHistoryItem {
+    int64_t icon;
+    char* historyUrl;
+    char* historyRawUrl;
+    char* title;
+};
 
-    struct LoadDatas {
-        const char* cData;
-        const char* cMimeType;
-        const char* cEncoding;
-        const char* cBaseUrl;
-        const char* cHistoryUrl;
-    };
+struct LoadDatas {
+    const char* cData;
+    const char* cMimeType;
+    const char* cEncoding;
+    const char* cBaseUrl;
+    const char* cHistoryUrl;
+};
 
-    char* MallocCString(const std::string& origin);
-}
-}
+char* MallocCString(const std::string& origin);
+} // namespace Webview
+} // namespace OHOS
 
 #endif // WEBVIEW_UTILS_H

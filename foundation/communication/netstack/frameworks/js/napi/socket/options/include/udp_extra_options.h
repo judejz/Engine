@@ -21,22 +21,22 @@
 namespace OHOS::NetStack::Socket {
 class UDPExtraOptions final : public ExtraOptionsBase {
 public:
-    UDPExtraOptions();
+  UDPExtraOptions();
 
-    ~UDPExtraOptions() = default;
+  ~UDPExtraOptions() = default;
 
-    void SetBroadcast(bool broadcast);
+  void SetBroadcast(bool broadcast);
 
-    [[nodiscard]] bool IsBroadcast() const;
+  [[nodiscard]] bool IsBroadcast() const;
 
-    void SetBroadcastFlag(bool flag);
+  void SetBroadcastFlag(bool flag);
 
-    [[nodiscard]] bool AlreadySetBroadcast() const;
+  [[nodiscard]] bool AlreadySetBroadcast() const;
 
 private:
-    bool broadcast_;
+  bool broadcast_;
 
-    bool broadcastFlag_ = false;
+  bool broadcastFlag_ = false;
 };
 } // namespace OHOS::NetStack::Socket
 

@@ -30,42 +30,39 @@ namespace panda {
 namespace ecmascript {
 class PartialGC : public GarbageCollector {
 public:
-    explicit PartialGC(Heap *heap);
-    ~PartialGC() override = default;
-    NO_COPY_SEMANTIC(PartialGC);
-    NO_MOVE_SEMANTIC(PartialGC);
+  explicit PartialGC(Heap *heap);
+  ~PartialGC() override = default;
+  NO_COPY_SEMANTIC(PartialGC);
+  NO_MOVE_SEMANTIC(PartialGC);
 
-    void RunPhases() override;
+  void RunPhases() override;
 
-    Heap *GetHeap() const
-    {
-        return heap_;
-    }
+  Heap *GetHeap() const { return heap_; }
 
 protected:
-    void Initialize() override;
-    void Mark() override;
-    void Sweep() override;
-    void Finish() override;
+  void Initialize() override;
+  void Mark() override;
+  void Sweep() override;
+  void Finish() override;
 
 private:
-    void ProcessSharedGCRSetWorkList();
-    void Evacuate();
-    void ProcessNativeDelete();
+  void ProcessSharedGCRSetWorkList();
+  void Evacuate();
+  void ProcessNativeDelete();
 
-    Heap *heap_;
-    size_t freeSize_ {0};
-    size_t hugeSpaceFreeSize_ = 0;
-    size_t oldSpaceCommitSize_ = 0;
-    size_t nonMoveSpaceCommitSize_ = 0;
-    bool markingInProgress_ {false};
-    // Obtained from the shared heap instance.
-    WorkManager *workManager_ {nullptr};
+  Heap *heap_;
+  size_t freeSize_{0};
+  size_t hugeSpaceFreeSize_ = 0;
+  size_t oldSpaceCommitSize_ = 0;
+  size_t nonMoveSpaceCommitSize_ = 0;
+  bool markingInProgress_{false};
+  // Obtained from the shared heap instance.
+  WorkManager *workManager_{nullptr};
 
-    friend class WorkManager;
-    friend class Heap;
+  friend class WorkManager;
+  friend class Heap;
 };
-}  // namespace ecmascript
-}  // namespace panda
+} // namespace ecmascript
+} // namespace panda
 
-#endif  // ECMASCRIPT_MEM_PARTIAL_GC_H
+#endif // ECMASCRIPT_MEM_PARTIAL_GC_H

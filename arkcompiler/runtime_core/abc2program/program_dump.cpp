@@ -200,7 +200,7 @@ void PandasmProgramDumper::DumpScalarValue(std::ostream &os, const pandasm::Scal
             DumpAnnotationData(os, scalar.GetValue<pandasm::AnnotationData>());
             break;
         }
-        default :
+        default:
             break;
     }
 }
@@ -273,8 +273,7 @@ void PandasmProgramDumper::DumpFunctionParams(std::ostream &os, const pandasm::F
     os << DUMP_CONTENT_RIGHT_PARENTHESIS;
 }
 
-void PandasmProgramDumper::DumpFunctionParamAtIndex(std::ostream &os,
-                                                    const pandasm::Function::Parameter &param,
+void PandasmProgramDumper::DumpFunctionParamAtIndex(std::ostream &os, const pandasm::Function::Parameter &param,
                                                     size_t idx) const
 {
     os << param.type.GetPandasmName() << DUMP_CONTENT_SPACE << DUMP_CONTENT_FUNCTION_PARAM_NAME_PREFIX << idx;
@@ -306,12 +305,10 @@ void PandasmProgramDumper::DumpFunctionIns4PandaAssembly(std::ostream &os, const
 {
     for (const pandasm::Ins &pa_ins : function.ins) {
         std::string insStr = pa_ins.ToString("", true, regs_num_);
-        os << DUMP_CONTENT_TAB << std::setw(LINE_WIDTH)
-           << std::left << insStr
-           << DUMP_CONTENT_LINE_NUMBER << pa_ins.ins_debug.line_number;
-        os << std::setw(COLUMN_WIDTH) << std::left << DUMP_CONTENT_SPACE
-           << DUMP_CONTENT_COLUMN_NUMBER << pa_ins.ins_debug.column_number
-           << DUMP_CONTENT_SINGLE_ENDL;
+        os << DUMP_CONTENT_TAB << std::setw(LINE_WIDTH) << std::left << insStr << DUMP_CONTENT_LINE_NUMBER
+           << pa_ins.ins_debug.line_number;
+        os << std::setw(COLUMN_WIDTH) << std::left << DUMP_CONTENT_SPACE << DUMP_CONTENT_COLUMN_NUMBER
+           << pa_ins.ins_debug.column_number << DUMP_CONTENT_SINGLE_ENDL;
     }
 }
 
@@ -363,12 +360,10 @@ void PandasmProgramDumper::DumpFinalIns(std::ostream &os)
             ReplaceLiteralId4Ins(*pa_ins);
         }
         std::string insStr = pa_ins->ToString("", true, regs_num_);
-        os << DUMP_CONTENT_TAB << std::setw(LINE_WIDTH)
-           << std::left << insStr
-           << DUMP_CONTENT_LINE_NUMBER << pa_ins->ins_debug.line_number;
-        os << std::setw(COLUMN_WIDTH) << std::left << DUMP_CONTENT_SPACE
-           << DUMP_CONTENT_COLUMN_NUMBER << pa_ins->ins_debug.column_number
-           << DUMP_CONTENT_SINGLE_ENDL;
+        os << DUMP_CONTENT_TAB << std::setw(LINE_WIDTH) << std::left << insStr << DUMP_CONTENT_LINE_NUMBER
+           << pa_ins->ins_debug.line_number;
+        os << std::setw(COLUMN_WIDTH) << std::left << DUMP_CONTENT_SPACE << DUMP_CONTENT_COLUMN_NUMBER
+           << pa_ins->ins_debug.column_number << DUMP_CONTENT_SINGLE_ENDL;
     }
 }
 
@@ -422,7 +417,7 @@ pandasm::Ins *PandasmProgramDumper::GetNearestValidopIns4InvalidopIns(size_t inv
     return nullptr;
 }
 
-void PandasmProgramDumper::UpdateLabels4DumpIns(std::vector<pandasm::Ins*> &dump_ins, const LabelMap &label_map) const
+void PandasmProgramDumper::UpdateLabels4DumpIns(std::vector<pandasm::Ins *> &dump_ins, const LabelMap &label_map) const
 {
     size_t dump_ins_size = dump_ins.size();
     for (size_t i = 0; i < dump_ins_size; ++i) {
@@ -430,7 +425,7 @@ void PandasmProgramDumper::UpdateLabels4DumpIns(std::vector<pandasm::Ins*> &dump
     }
 }
 
-void PandasmProgramDumper::UpdateLabels4DumpInsAtIndex(size_t idx, std::vector<pandasm::Ins*> &dump_ins,
+void PandasmProgramDumper::UpdateLabels4DumpInsAtIndex(size_t idx, std::vector<pandasm::Ins *> &dump_ins,
                                                        const LabelMap &label_map) const
 {
     pandasm::Ins *curr_ins = dump_ins[idx];
@@ -485,8 +480,7 @@ void PandasmProgramDumper::DumpFunctionCatchBlocks4PandaAssembly(std::ostream &o
     }
 }
 
-void PandasmProgramDumper::DumpFunctionCatchBlocks4EcmaScript(std::ostream &os,
-                                                              const pandasm::Function &function) const
+void PandasmProgramDumper::DumpFunctionCatchBlocks4EcmaScript(std::ostream &os, const pandasm::Function &function) const
 {
     std::vector<pandasm::Function::CatchBlock> catch_blocks;
     for (const pandasm::Function::CatchBlock &catch_block : function.catch_blocks) {
@@ -528,15 +522,13 @@ void PandasmProgramDumper::DumpCatchBlock(std::ostream &os, const pandasm::Funct
     } else {
         os << DUMP_TITLE_CATCH << DUMP_CONTENT_SINGLE_ENDL;
     }
-    os << DUMP_CONTENT_TAB << DUMP_CONTENT_TRY_BEGIN_LABEL
-       << catch_block.try_begin_label << DUMP_CONTENT_SINGLE_ENDL;
-    os << DUMP_CONTENT_TAB << DUMP_CONTENT_TRY_END_LABEL
-       << catch_block.try_end_label << DUMP_CONTENT_SINGLE_ENDL;
-    os << DUMP_CONTENT_TAB << DUMP_CONTENT_CATCH_BEGIN_LABEL
-       << catch_block.catch_begin_label << DUMP_CONTENT_SINGLE_ENDL;
+    os << DUMP_CONTENT_TAB << DUMP_CONTENT_TRY_BEGIN_LABEL << catch_block.try_begin_label << DUMP_CONTENT_SINGLE_ENDL;
+    os << DUMP_CONTENT_TAB << DUMP_CONTENT_TRY_END_LABEL << catch_block.try_end_label << DUMP_CONTENT_SINGLE_ENDL;
+    os << DUMP_CONTENT_TAB << DUMP_CONTENT_CATCH_BEGIN_LABEL << catch_block.catch_begin_label
+       << DUMP_CONTENT_SINGLE_ENDL;
     if (dumper_source_ == PandasmDumperSource::PANDA_ASSEMBLY) {
-        os << DUMP_CONTENT_TAB << DUMP_CONTENT_CATCH_END_LABEL
-           << catch_block.catch_end_label << DUMP_CONTENT_SINGLE_ENDL;
+        os << DUMP_CONTENT_TAB << DUMP_CONTENT_CATCH_END_LABEL << catch_block.catch_end_label
+           << DUMP_CONTENT_SINGLE_ENDL;
     }
 }
 
@@ -560,12 +552,12 @@ void PandasmProgramDumper::DumpFunctionDebugInfo(std::ostream &os, const pandasm
     os << DUMP_CONTENT_LOCAL_VAR_TABLE;
     for (const auto &iter : local_variable_table) {
         const auto &variable_info = iter.second;
-        os << DUMP_CONTENT_TAB
-           << std::setw(START_WIDTH) << std::right << variable_info.start << DUMP_CONTENT_TRIPLE_SPACES;
+        os << DUMP_CONTENT_TAB << std::setw(START_WIDTH) << std::right << variable_info.start
+           << DUMP_CONTENT_TRIPLE_SPACES;
         os << std::setw(END_WIDTH) << std::right << variable_info.length << DUMP_CONTENT_DOUBLE_SPACES;
         os << std::setw(REG_WIDTH) << std::right << variable_info.reg << DUMP_CONTENT_DOUBLE_SPACES;
-        os << std::setw(NAME_WIDTH)
-           << std::right << variable_info.name << DUMP_CONTENT_NONUPLE_SPACES << variable_info.signature;
+        os << std::setw(NAME_WIDTH) << std::right << variable_info.name << DUMP_CONTENT_NONUPLE_SPACES
+           << variable_info.signature;
         if (!variable_info.signature_type.empty() && variable_info.signature_type != variable_info.signature) {
             os << " (" << variable_info.signature_type << ")";
         }
@@ -574,8 +566,9 @@ void PandasmProgramDumper::DumpFunctionDebugInfo(std::ostream &os, const pandasm
     os << DUMP_CONTENT_DOUBLE_ENDL;
 }
 
-void PandasmProgramDumper::UpdateLocalVarMap(const pandasm::Function &function,
-    std::map<int32_t, panda::pandasm::debuginfo::LocalVariable>& local_variable_table)
+void PandasmProgramDumper::UpdateLocalVarMap(
+    const pandasm::Function &function,
+    std::map<int32_t, panda::pandasm::debuginfo::LocalVariable> &local_variable_table)
 {
     std::unordered_map<uint32_t, uint32_t> original_to_final_index_map_;
     uint32_t max_original_idx = 0;
@@ -595,12 +588,9 @@ void PandasmProgramDumper::UpdateLocalVarMap(const pandasm::Function &function,
         uint32_t original_end = variable_info.length + variable_info.start;
         uint32_t new_start = original_to_final_index_map_[original_start];
         uint32_t new_length = original_to_final_index_map_[original_end] - new_start;
-        panda::pandasm::debuginfo::LocalVariable local_var = {variable_info.name,
-                                                              variable_info.signature,
-                                                              variable_info.signature_type,
-                                                              variable_info.reg,
-                                                              new_start,
-                                                              new_length};
+        panda::pandasm::debuginfo::LocalVariable local_var = {
+            variable_info.name, variable_info.signature, variable_info.signature_type, variable_info.reg, new_start,
+            new_length};
         local_variable_table[variable_info.reg] = local_var;
     }
 }
@@ -715,8 +705,8 @@ template <typename T>
 void PandasmProgramDumper::SerializeValues4ArrayI8(const pandasm::LiteralArray &lit_array, T &os) const
 {
     for (size_t i = 0; i < lit_array.literals_.size(); i++) {
-        os << (static_cast<int16_t>(bit_cast<int8_t>(std::get<uint8_t>(lit_array.literals_[i].value_)))) <<
-            DUMP_CONTENT_SPACE;
+        os << (static_cast<int16_t>(bit_cast<int8_t>(std::get<uint8_t>(lit_array.literals_[i].value_))))
+           << DUMP_CONTENT_SPACE;
     }
 }
 

@@ -16,36 +16,34 @@
 #include <cinttypes>
 #include <cstdio>
 #include <cstdlib>
+#include <event_handler.h>
 #include <fstream>
 #include <memory>
 #include <securec.h>
 #include <sstream>
+#include <surface.h>
+#include <sync_fence.h>
 #include <unistd.h>
 
-#include <sync_fence.h>
-
-#include <event_handler.h>
-#include <surface.h>
 #include "hdi_backend.h"
 #include "hdi_layer.h"
 #include "hdi_layer_info.h"
 #include "hdi_output.h"
 #include "hdi_screen.h"
 
-#include "draw/color.h"
 #include "draw/brush.h"
 #include "draw/canvas.h"
-#include "draw/pen.h"
-#include "draw/path.h"
 #include "draw/clip.h"
+#include "draw/color.h"
+#include "draw/path.h"
+#include "draw/pen.h"
 #include "effect/path_effect.h"
 #include "effect/shader_effect.h"
 #include "image/bitmap.h"
 #include "image/image.h"
-#include "utils/rect.h"
-
-#include "utils/matrix.h"
 #include "utils/camera3d.h"
+#include "utils/matrix.h"
+#include "utils/rect.h"
 
 using namespace OHOS;
 using namespace Rosen;
@@ -56,29 +54,29 @@ namespace {
  * base layer: status bar/launcher/navigation bar
  */
 constexpr uint32_t BASE_LAYER_NUM = 3;
-}
+} // namespace
 
 class HelloDrawing : public IBufferConsumerListenerClazz {
 public:
     void Init(uint32_t width, uint32_t height, HdiBackend* backend);
-    void DoDrawData(void *image, uint32_t width, uint32_t height);
-    void DoDrawBaseData(void *image, uint32_t width, uint32_t height, uint32_t index);
+    void DoDrawData(void* image, uint32_t width, uint32_t height);
+    void DoDrawBaseData(void* image, uint32_t width, uint32_t height, uint32_t index);
     void Draw();
     void DrawSurface();
-    void Sync(int64_t, void *data);
+    void Sync(int64_t, void* data);
     void CreatePyhsicalScreen();
-    void DoPrepareCompleted(sptr<Surface>& surface, const struct PrepareCompleteParam &param);
+    void DoPrepareCompleted(sptr<Surface>& surface, const struct PrepareCompleteParam& param);
     void OnBufferAvailable() override;
-    SurfaceError ProduceBuffer(sptr<Surface> &produceSurface, uint32_t width,
-                               uint32_t height, uint32_t index, bool baseLayer);
-    bool FillBaseLayer(std::shared_ptr<HdiLayerInfo> &showLayer, uint32_t index, uint32_t zorder,
-                       GraphicIRect &dstRect);
-    bool DrawBaseLayer(std::vector<LayerInfoPtr> &layerVec);
+    SurfaceError ProduceBuffer(
+        sptr<Surface>& produceSurface, uint32_t width, uint32_t height, uint32_t index, bool baseLayer);
+    bool FillBaseLayer(
+        std::shared_ptr<HdiLayerInfo>& showLayer, uint32_t index, uint32_t zorder, GraphicIRect& dstRect);
+    bool DrawBaseLayer(std::vector<LayerInfoPtr>& layerVec);
     void CreateBaseSurface(uint32_t index);
-    void OnHotPlugEvent(std::shared_ptr<HdiOutput> &output, bool connected);
+    void OnHotPlugEvent(std::shared_ptr<HdiOutput>& output, bool connected);
 
-    void TestDrawPathPro(Canvas &canvas, uint32_t width, uint32_t height);
-    void TestDrawImage(Canvas &canvas, uint32_t width, uint32_t height);
+    void TestDrawPathPro(Canvas& canvas, uint32_t width, uint32_t height);
+    void TestDrawImage(Canvas& canvas, uint32_t width, uint32_t height);
 
     uint32_t freq_ = 30;
     uint32_t width_ = 0;
@@ -106,11 +104,9 @@ private:
     bool ready = false;
 };
 
-void HelloDrawing::OnBufferAvailable()
-{
-}
+void HelloDrawing::OnBufferAvailable() {}
 
-void HelloDrawing::TestDrawPathPro(Canvas &canvas, uint32_t width, uint32_t height)
+void HelloDrawing::TestDrawPathPro(Canvas& canvas, uint32_t width, uint32_t height)
 {
     int len = 300;
     Point a(500, 500); // point position
@@ -157,7 +153,7 @@ void HelloDrawing::TestDrawImage(Canvas& canvas, uint32_t width, uint32_t height
 {
     LOGI("+++++++ TestDrawImage");
     Bitmap bmp;
-    BitmapFormat format {COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+    BitmapFormat format { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
     bmp.Build(300, 300, format); // bitmap width and height
     bmp.ClearWithColor(Drawing::Color::COLOR_BLUE);
 
@@ -184,10 +180,10 @@ void HelloDrawing::TestDrawImage(Canvas& canvas, uint32_t width, uint32_t height
     LOGI("------- TestDrawImage");
 }
 
-void HelloDrawing::DoDrawData(void *image, uint32_t width, uint32_t height)
+void HelloDrawing::DoDrawData(void* image, uint32_t width, uint32_t height)
 {
     Bitmap bitmap;
-    BitmapFormat format {COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+    BitmapFormat format { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
     bitmap.Build(width, height, format);
 
     Canvas canvas;
@@ -203,10 +199,10 @@ void HelloDrawing::DoDrawData(void *image, uint32_t width, uint32_t height)
     }
 }
 
-void HelloDrawing::DoDrawBaseData(void *image, uint32_t width, uint32_t height, uint32_t index)
+void HelloDrawing::DoDrawBaseData(void* image, uint32_t width, uint32_t height, uint32_t index)
 {
     Bitmap bitmap;
-    BitmapFormat format {COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+    BitmapFormat format { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
     bitmap.Build(width, height, format);
 
     Canvas canvas;
@@ -224,8 +220,8 @@ void HelloDrawing::DoDrawBaseData(void *image, uint32_t width, uint32_t height, 
     }
 }
 
-SurfaceError HelloDrawing::ProduceBuffer(sptr<Surface> &produceSurface, uint32_t width,
-                                         uint32_t height, uint32_t index, bool baseLayer)
+SurfaceError HelloDrawing::ProduceBuffer(
+    sptr<Surface>& produceSurface, uint32_t width, uint32_t height, uint32_t index, bool baseLayer)
 {
     OHOS::sptr<SurfaceBuffer> buffer;
     int32_t releaseFence = -1;
@@ -251,10 +247,10 @@ SurfaceError HelloDrawing::ProduceBuffer(sptr<Surface> &produceSurface, uint32_t
         return SURFACE_ERROR_NULLPTR;
     }
 
-    LOGI("ProduceBuffer: width: %{public}d height:%{public}d stride:%{public}d size:%{public}d",
-        buffer->GetWidth(), buffer->GetHeight(), buffer->GetBufferHandle()->stride, buffer->GetSize());
+    LOGI("ProduceBuffer: width: %{public}d height:%{public}d stride:%{public}d size:%{public}d", buffer->GetWidth(),
+        buffer->GetHeight(), buffer->GetBufferHandle()->stride, buffer->GetSize());
 
-    auto addr = static_cast<uint8_t *>(buffer->GetVirAddr());
+    auto addr = static_cast<uint8_t*>(buffer->GetVirAddr());
     if (baseLayer) {
         DoDrawBaseData(addr, buffer->GetWidth(), buffer->GetHeight(), index);
     } else {
@@ -311,7 +307,7 @@ void HelloDrawing::Draw()
             baseCSurfaceVec_[i]->ReleaseBuffer(baseCSurfaceVec_[i]->GetBuffer(), tempFence);
             tempFence->Wait(100); // 100 ms
         }
-        
+
         count++;
 #ifdef DEBUG_DUMP
         std::string result;
@@ -321,12 +317,12 @@ void HelloDrawing::Draw()
     } while (false);
 }
 
-bool HelloDrawing::DrawBaseLayer(std::vector<LayerInfoPtr> &layerVec)
+bool HelloDrawing::DrawBaseLayer(std::vector<LayerInfoPtr>& layerVec)
 {
     // status bar
     int32_t zorder = 1;
     GraphicIRect dstRect;
-    dstRect.x = 0;  // Absolute coordinates, with offset
+    dstRect.x = 0; // Absolute coordinates, with offset
     dstRect.y = 0;
     dstRect.w = baseWidthVec_[0];
     dstRect.h = baseHeightVec_[0];
@@ -336,7 +332,7 @@ bool HelloDrawing::DrawBaseLayer(std::vector<LayerInfoPtr> &layerVec)
 
     // launcher
     zorder = 0;
-    dstRect.x = 0;  // Absolute coordinates, with offset
+    dstRect.x = 0; // Absolute coordinates, with offset
     dstRect.y = 112;
     dstRect.w = baseWidthVec_[1];
     dstRect.h = baseHeightVec_[1];
@@ -346,7 +342,7 @@ bool HelloDrawing::DrawBaseLayer(std::vector<LayerInfoPtr> &layerVec)
 
     // navigation bar
     zorder = 1;
-    dstRect.x = 0;  // Absolute coordinates, with offset
+    dstRect.x = 0; // Absolute coordinates, with offset
     dstRect.y = 1488;
     dstRect.w = baseWidthVec_[2];
     dstRect.h = baseHeightVec_[2];
@@ -357,8 +353,8 @@ bool HelloDrawing::DrawBaseLayer(std::vector<LayerInfoPtr> &layerVec)
     return true;
 }
 
-bool HelloDrawing::FillBaseLayer(std::shared_ptr<HdiLayerInfo> &showLayer, uint32_t index,
-                                 uint32_t zorder, GraphicIRect &dstRect)
+bool HelloDrawing::FillBaseLayer(
+    std::shared_ptr<HdiLayerInfo>& showLayer, uint32_t index, uint32_t zorder, GraphicIRect& dstRect)
 {
     sptr<Surface> pSurface = basePSurfaceVec_[index];
     sptr<Surface> cSurface = baseCSurfaceVec_[index];
@@ -406,7 +402,7 @@ bool HelloDrawing::FillBaseLayer(std::shared_ptr<HdiLayerInfo> &showLayer, uint3
     return true;
 }
 
-void HelloDrawing::Sync(int64_t, void *data)
+void HelloDrawing::Sync(int64_t, void* data)
 {
     struct OHOS::FrameCallback cb = {
         .frequency_ = freq_,
@@ -475,9 +471,8 @@ void HelloDrawing::CreatePyhsicalScreen()
         screen->GetScreenMode(currentModeIndex_);
         LOGI("currentModeIndex:%{public}d", currentModeIndex_);
         for (size_t i = 0; i < supportModeNum; i++) {
-            LOGI("modes(%{public}d) %{public}dx%{public}d freq:%{public}d",
-                 displayModeInfos_[i].id, displayModeInfos_[i].width,
-                 displayModeInfos_[i].height, displayModeInfos_[i].freshRate);
+            LOGI("modes(%{public}d) %{public}dx%{public}d freq:%{public}d", displayModeInfos_[i].id,
+                displayModeInfos_[i].width, displayModeInfos_[i].height, displayModeInfos_[i].freshRate);
             if (displayModeInfos_[i].id == static_cast<int32_t>(currentModeIndex_)) {
                 this->freq_ = displayModeInfos_[i].freshRate;
                 this->display_w = displayModeInfos_[i].width;
@@ -498,22 +493,22 @@ void HelloDrawing::CreatePyhsicalScreen()
     GraphicDisplayCapability info;
     screen->GetScreenCapability(info);
     LOGI("GetScreenCapability: name(%{public}s), type(%{public}d), phyWidth(%{public}d), phyHeight(%{public}d)",
-         info.name, info.type, info.phyWidth, info.phyHeight);
-    LOGI("GetScreenCapability: supportLayers(%{public}d), virtualDispCount(%{public}d)",
-         info.supportLayers, info.virtualDispCount);
-    LOGI("GetScreenCapability: supportWriteBack(%{public}d), propertyCount(%{public}d)",
-         info.supportWriteBack, info.propertyCount);
+        info.name, info.type, info.phyWidth, info.phyHeight);
+    LOGI("GetScreenCapability: supportLayers(%{public}d), virtualDispCount(%{public}d)", info.supportLayers,
+        info.virtualDispCount);
+    LOGI("GetScreenCapability: supportWriteBack(%{public}d), propertyCount(%{public}d)", info.supportWriteBack,
+        info.propertyCount);
     ready = true;
 }
 
-static void OnScreenPlug(std::shared_ptr<HdiOutput> &output, bool connected, void* data)
+static void OnScreenPlug(std::shared_ptr<HdiOutput>& output, bool connected, void* data)
 {
     LOGI("enter OnScreenPlug, connected is %{public}d", connected);
-    auto* thisPtr = static_cast<HelloDrawing *>(data);
+    auto* thisPtr = static_cast<HelloDrawing*>(data);
     thisPtr->OnHotPlugEvent(output, connected);
 }
 
-void HelloDrawing::OnHotPlugEvent(std::shared_ptr<HdiOutput> &output, bool connected)
+void HelloDrawing::OnHotPlugEvent(std::shared_ptr<HdiOutput>& output, bool connected)
 {
     /*
      * Currently, IPC communication cannot be nested. Therefore, Vblank registration can be
@@ -534,7 +529,7 @@ void HelloDrawing::OnHotPlugEvent(std::shared_ptr<HdiOutput> &output, bool conne
     }
 }
 
-void HelloDrawing::DoPrepareCompleted(sptr<Surface>& surface, const struct PrepareCompleteParam &param)
+void HelloDrawing::DoPrepareCompleted(sptr<Surface>& surface, const struct PrepareCompleteParam& param)
 {
     BufferRequestConfig requestConfig = {
         .width = display_w,  // need display width
@@ -563,8 +558,8 @@ void HelloDrawing::DoPrepareCompleted(sptr<Surface>& surface, const struct Prepa
 
     uint32_t clientCount = 0;
     bool hasClient = false;
-    const std::vector<LayerInfoPtr> &layers = param.layers;
-    for (const LayerInfoPtr &layer : layers) {
+    const std::vector<LayerInfoPtr>& layers = param.layers;
+    for (const LayerInfoPtr& layer : layers) {
         if (layer->GetCompositionType() == GraphicCompositionType::GRAPHIC_COMPOSITION_CLIENT) {
             hasClient = true;
             clientCount++;
@@ -573,7 +568,7 @@ void HelloDrawing::DoPrepareCompleted(sptr<Surface>& surface, const struct Prepa
 
     LOGI("fb fence is %{public}d, clientCount is %{public}d", releaseFence, clientCount);
 
-    auto addr = static_cast<uint8_t *>(fbBuffer->GetVirAddr());
+    auto addr = static_cast<uint8_t*>(fbBuffer->GetVirAddr());
     if (hasClient) {
         DoDrawData(addr, fbBuffer->GetWidth(), fbBuffer->GetHeight());
     } else {
@@ -583,12 +578,10 @@ void HelloDrawing::DoPrepareCompleted(sptr<Surface>& surface, const struct Prepa
         }
     }
 
-    BufferFlushConfig flushConfig = {
-        .damage = {
-            .w = display_w,
-            .h = display_h,
-        }
-    };
+    BufferFlushConfig flushConfig = { .damage = {
+                                          .w = display_w,
+                                          .h = display_h,
+                                      } };
 
     /*
      * if use GPU produce data, flush with gpu fence
@@ -599,8 +592,7 @@ void HelloDrawing::DoPrepareCompleted(sptr<Surface>& surface, const struct Prepa
     }
 }
 
-static void OnPrepareCompleted(
-    sptr<Surface> &surface, const struct PrepareCompleteParam &param, void* data)
+static void OnPrepareCompleted(sptr<Surface>& surface, const struct PrepareCompleteParam& param, void* data)
 {
     if (!param.needFlushFramebuffer) {
         return;
@@ -615,11 +607,11 @@ static void OnPrepareCompleted(
     }
 
     LOGI("OnPrepareCompleted param.layer size is %{public}d", param.layers.size());
-    auto* thisPtr = static_cast<HelloDrawing *>(data);
+    auto* thisPtr = static_cast<HelloDrawing*>(data);
     thisPtr->DoPrepareCompleted(surface, param);
 }
 
-int32_t main(int32_t argc, const char *argv[])
+int32_t main(int32_t argc, const char* argv[])
 {
     HelloDrawing m;
 
@@ -647,9 +639,9 @@ int32_t main(int32_t argc, const char *argv[])
 
     backend->RegPrepareComplete(OnPrepareCompleted, &m);
 
-    m.width_ = 480; // display width
+    m.width_ = 480;  // display width
     m.height_ = 960; // display height
-    sleep(1); // wait 1s
+    sleep(1);        // wait 1s
 
     auto runner = OHOS::AppExecFwk::EventRunner::Create(false);
     auto handler = std::make_shared<OHOS::AppExecFwk::EventHandler>(runner);

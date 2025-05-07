@@ -21,51 +21,50 @@
 
 namespace panda::es2panda::ir {
 
-void TSImportType::Iterate(const NodeTraverser &cb) const
-{
-    cb(param_);
+void TSImportType::Iterate(const NodeTraverser &cb) const {
+  cb(param_);
 
-    if (typeParams_) {
-        cb(typeParams_);
-    }
+  if (typeParams_) {
+    cb(typeParams_);
+  }
 
-    if (qualifier_) {
-        cb(qualifier_);
-    }
+  if (qualifier_) {
+    cb(qualifier_);
+  }
 }
 
-void TSImportType::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSImportType"},
-                 {"parameter", param_},
-                 {"qualifier", AstDumper::Optional(qualifier_)},
-                 {"typeParameters", AstDumper::Optional(typeParams_)},
-                 {"isTypeOf", isTypeof_}});
+void TSImportType::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSImportType"},
+               {"parameter", param_},
+               {"qualifier", AstDumper::Optional(qualifier_)},
+               {"typeParameters", AstDumper::Optional(typeParams_)},
+               {"isTypeOf", isTypeof_}});
 }
 
 void TSImportType::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSImportType::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSImportType::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-checker::Type *TSImportType::GetType([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSImportType::GetType([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSImportType::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    param_ = std::get<ir::AstNode *>(cb(param_))->AsExpression();
+void TSImportType::UpdateSelf(const NodeUpdater &cb,
+                              [[maybe_unused]] binder::Binder *binder) {
+  param_ = std::get<ir::AstNode *>(cb(param_))->AsExpression();
 
-    if (typeParams_) {
-        typeParams_ = std::get<ir::AstNode *>(cb(typeParams_))->AsTSTypeParameterInstantiation();
-    }
+  if (typeParams_) {
+    typeParams_ = std::get<ir::AstNode *>(cb(typeParams_))
+                      ->AsTSTypeParameterInstantiation();
+  }
 
-    if (qualifier_) {
-        qualifier_ = std::get<ir::AstNode *>(cb(qualifier_))->AsExpression();
-    }
+  if (qualifier_) {
+    qualifier_ = std::get<ir::AstNode *>(cb(qualifier_))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

@@ -15,9 +15,8 @@
 
 #include "gtest/gtest.h"
 
-#include "platform/common/rs_innovation.h"
-
 #include "common/rs_occlusion_region.h"
+#include "platform/common/rs_innovation.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -110,7 +109,7 @@ HWTEST_F(RSOcclusionRegionTest, GetAndRange001, Function | MediumTest | Level2)
     testnode->GetAndRange(res, true, false);
     ASSERT_EQ(res.size(), 1);
 
-    //left_ and right_ will be delated when deleting testnode
+    // left_ and right_ will be delated when deleting testnode
     testnode->left_ = new Node(0, 1);
     testnode->right_ = new Node(0, 1);
     testnode->GetAndRange(res, true, false);
@@ -136,8 +135,8 @@ HWTEST_F(RSOcclusionRegionTest, GetOrRange001, Function | MediumTest | Level2)
     testnode->GetOrRange(res, true, false);
     ASSERT_EQ(res.size(), 1);
     ASSERT_TRUE(res[0] == Range(0, 2));
-    
-    //left_ and right_ will be delated when deleting testnode
+
+    // left_ and right_ will be delated when deleting testnode
     testnode->left_ = new Node(0, 1);
     testnode->right_ = new Node(0, 1);
     testnode->GetOrRange(res, false, false);
@@ -165,7 +164,7 @@ HWTEST_F(RSOcclusionRegionTest, GetXOrRange001, Function | MediumTest | Level2)
     ASSERT_EQ(res.size(), 1);
     ASSERT_TRUE(res[0] == Range(0, 2));
 
-    //left_ and right_ will be delated when deleting testnode
+    // left_ and right_ will be delated when deleting testnode
     testnode->left_ = new Node(0, 1);
     testnode->right_ = new Node(0, 1);
     testnode->GetXOrRange(res, true, false);
@@ -197,7 +196,7 @@ HWTEST_F(RSOcclusionRegionTest, GetSubRange001, Function | MediumTest | Level2)
     ASSERT_EQ(res.size(), 1);
     ASSERT_TRUE(res[0] == Range(0, 2));
 
-    //left_ and right_ will be delated when deleting testnode
+    // left_ and right_ will be delated when deleting testnode
     testnode->left_ = new Node(0, 1);
     testnode->right_ = new Node(0, 1);
     testnode->GetSubRange(res, true, false);
@@ -291,9 +290,9 @@ HWTEST_F(RSOcclusionRegionTest, Area, Function | MediumTest | Level2)
     /**
      * @tc.steps: step1. Area
      */
-    Rect rect1{0, 0, 100, 100};
-    Rect rect2{50, 50, 150, 150};
-    Rect rect3{0, 0, 0, 0};
+    Rect rect1 { 0, 0, 100, 100 };
+    Rect rect2 { 50, 50, 150, 150 };
+    Rect rect3 { 0, 0, 0, 0 };
     Region region1(rect1);
     Region region2(rect2);
     Region region3 = region1.Or(region2);
@@ -320,14 +319,14 @@ HWTEST_F(RSOcclusionRegionTest, IntersectArea, Function | MediumTest | Level2)
     /**
      * @tc.steps: step. IntersectArea
      */
-    Rect rect1{0, 0, 100, 100};
-    Rect rect2{50, 50, 150, 150};
-    Rect rect3{60, 60, 70, 80};
+    Rect rect1 { 0, 0, 100, 100 };
+    Rect rect2 { 50, 50, 150, 150 };
+    Rect rect3 { 60, 60, 70, 80 };
     Region region1(rect1);
     Region region2(rect2);
     Region region3(rect3);
 
-    Rect testRect{65, 64, 82, 95};
+    Rect testRect { 65, 64, 82, 95 };
     Region testRegion(testRect);
 
     Region region4 = region1.Or(region2);
@@ -344,12 +343,12 @@ HWTEST_F(RSOcclusionRegionTest, IntersectArea, Function | MediumTest | Level2)
  */
 HWTEST_F(RSOcclusionRegionTest, ResetSurfaceOpaqueRegionTest1, Function | MediumTest | Level2)
 {
-    Rect trans{};
-    Rect opaque{353284384, 2147483647, 1184, 2147483647};
-    Rect screen{0, 0, 1260, 2720};
-    Region transparentRegion{trans};
-    Region opaqueRegion{opaque};
-    Region screenRegion{screen};
+    Rect trans {};
+    Rect opaque { 353284384, 2147483647, 1184, 2147483647 };
+    Rect screen { 0, 0, 1260, 2720 };
+    Region transparentRegion { trans };
+    Region opaqueRegion { opaque };
+    Region screenRegion { screen };
     std::cout << "transparentRegion " << transparentRegion.GetRegionInfo() << std::endl;
     std::cout << "opaqueRegion " << opaqueRegion.GetRegionInfo() << std::endl;
     std::cout << "screenRegion " << screenRegion.GetRegionInfo() << std::endl;
@@ -367,12 +366,12 @@ HWTEST_F(RSOcclusionRegionTest, ResetSurfaceOpaqueRegionTest1, Function | Medium
  */
 HWTEST_F(RSOcclusionRegionTest, ResetSurfaceOpaqueRegionTest2, Function | MediumTest | Level2)
 {
-    Rect trans{};
-    Rect opaque{1021068672, 2147483647, 1024, 2147483647};
-    Rect screen{0, 0, 1260, 2720};
-    Region transparentRegion{trans};
-    Region opaqueRegion{opaque};
-    Region screenRegion{screen};
+    Rect trans {};
+    Rect opaque { 1021068672, 2147483647, 1024, 2147483647 };
+    Rect screen { 0, 0, 1260, 2720 };
+    Region transparentRegion { trans };
+    Region opaqueRegion { opaque };
+    Region screenRegion { screen };
     std::cout << "transparentRegion " << transparentRegion.GetRegionInfo() << std::endl;
     std::cout << "opaqueRegion " << opaqueRegion.GetRegionInfo() << std::endl;
     std::cout << "screenRegion " << screenRegion.GetRegionInfo() << std::endl;
@@ -390,12 +389,12 @@ HWTEST_F(RSOcclusionRegionTest, ResetSurfaceOpaqueRegionTest2, Function | Medium
  */
 HWTEST_F(RSOcclusionRegionTest, ResetSurfaceOpaqueRegionTest3, Function | MediumTest | Level2)
 {
-    Rect trans{};
-    Rect opaque{2147483647, 2147483647, 24964864, 2147483647};
-    Rect screen{0, 0, 1260, 2720};
-    Region transparentRegion{trans};
-    Region opaqueRegion{opaque};
-    Region screenRegion{screen};
+    Rect trans {};
+    Rect opaque { 2147483647, 2147483647, 24964864, 2147483647 };
+    Rect screen { 0, 0, 1260, 2720 };
+    Region transparentRegion { trans };
+    Region opaqueRegion { opaque };
+    Region screenRegion { screen };
     std::cout << "transparentRegion " << transparentRegion.GetRegionInfo() << std::endl;
     std::cout << "opaqueRegion " << opaqueRegion.GetRegionInfo() << std::endl;
     std::cout << "screenRegion " << screenRegion.GetRegionInfo() << std::endl;
@@ -505,7 +504,7 @@ HWTEST_F(RSOcclusionRegionTest, CheckAndCorrectValue001, Function | MediumTest |
     constexpr int invalidTop = MIN_REGION_VALUE - 1;
     constexpr int invalidRight = MAX_REGION_VALUE + 1;
     constexpr int invalidBottom = MAX_REGION_VALUE + 1;
-    Rect rect{ invalidLeft, invalidTop, invalidRight, invalidBottom, false };
+    Rect rect { invalidLeft, invalidTop, invalidRight, invalidBottom, false };
     EXPECT_NE(rect, maxRect);
     rect.CheckAndCorrectValue();
     EXPECT_EQ(rect, maxRect);

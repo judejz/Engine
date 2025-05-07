@@ -21,7 +21,7 @@
 using Json = nlohmann::json;
 
 namespace OHOS::Plugin::Request {
-void to_json(Json &json, const FormItem &formItem);
-void from_json(const Json &json, FormItem &formItem);
+void to_json(Json& json, const FormItem& formItem);
+void from_json(const Json& json, FormItem& formItem);
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_ANDROID_FORM_ITEM_JSON_H

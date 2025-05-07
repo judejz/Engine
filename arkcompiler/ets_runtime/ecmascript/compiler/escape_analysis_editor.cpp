@@ -17,38 +17,37 @@
 
 namespace panda::ecmascript::kungfu {
 
-GateRef EscapeAnalysisEditor::VisitFinishAllocate(GateRef gate)
-{
-    GateRef depend = acc_.GetDep(gate);
-    if (acc_.GetOpCode(gate) == OpCode::START_ALLOCATE) {
-        visitor_->RelaxStateAndDepend(gate);
-        visitor_->RelaxStateAndDepend(depend);
-    }
-    return Circuit::NullGate();
+GateRef EscapeAnalysisEditor::VisitFinishAllocate(GateRef gate) {
+  GateRef depend = acc_.GetDep(gate);
+  if (acc_.GetOpCode(gate) == OpCode::START_ALLOCATE) {
+    visitor_->RelaxStateAndDepend(gate);
+    visitor_->RelaxStateAndDepend(depend);
+  }
+  return Circuit::NullGate();
 }
 
-GateRef EscapeAnalysisEditor::VisitGate(GateRef gate)
-{
-    GateRef replacement = result_->TryGetReplacement(gate);
-    if (replacement != Circuit::NullGate()) {
-        if (replacement == circuit_->DeadGate()) {
-            visitor_->RelaxStateAndDepend(gate);
-            return replacement;
-        }
-        if (isTraced_) {
-            LOG_COMPILER(INFO) << "[escape analysis editor] replace " << acc_.GetId(gate) <<
-                                  " with " << acc_.GetId(replacement);
-        }
-        return replacement;
+GateRef EscapeAnalysisEditor::VisitGate(GateRef gate) {
+  GateRef replacement = result_->TryGetReplacement(gate);
+  if (replacement != Circuit::NullGate()) {
+    if (replacement == circuit_->DeadGate()) {
+      visitor_->RelaxStateAndDepend(gate);
+      return replacement;
     }
-    auto opcode = acc_.GetOpCode(gate);
-    switch (opcode) {
-        case OpCode::FINISH_ALLOCATE:
-            return VisitFinishAllocate(gate);
-        default:
-            break;
+    if (isTraced_) {
+      LOG_COMPILER(INFO) << "[escape analysis editor] replace "
+                         << acc_.GetId(gate) << " with "
+                         << acc_.GetId(replacement);
     }
-    return Circuit::NullGate();
+    return replacement;
+  }
+  auto opcode = acc_.GetOpCode(gate);
+  switch (opcode) {
+  case OpCode::FINISH_ALLOCATE:
+    return VisitFinishAllocate(gate);
+  default:
+    break;
+  }
+  return Circuit::NullGate();
 }
 
-}
+} // namespace panda::ecmascript::kungfu

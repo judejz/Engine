@@ -22,36 +22,47 @@
 
 namespace panda {
 namespace ecmascript {
-// ElementAccessor intends to replace all .GetElements and share the common following methods.
+// ElementAccessor intends to replace all .GetElements and share the common
+// following methods.
 class ElementAccessor {
 public:
-    static JSTaggedValue PUBLIC_API Get(JSHandle<JSObject> receiver, uint32_t idx);
-    static JSTaggedValue Get(JSObject *receiver, uint32_t idx);
-    static JSTaggedValue PUBLIC_API FastGet(JSHandle<TaggedArray> elements, uint32_t idx, ElementsKind kind);
+  static JSTaggedValue PUBLIC_API Get(JSHandle<JSObject> receiver,
+                                      uint32_t idx);
+  static JSTaggedValue Get(JSObject *receiver, uint32_t idx);
+  static JSTaggedValue PUBLIC_API FastGet(JSHandle<TaggedArray> elements,
+                                          uint32_t idx, ElementsKind kind);
 
-    template<typename T>
-    static void Set(const JSThread *thread, JSHandle<JSObject> receiver, uint32_t idx, const JSHandle<T> &value,
-                    bool needTransition, ElementsKind extraKind = ElementsKind::NONE);
+  template <typename T>
+  static void Set(const JSThread *thread, JSHandle<JSObject> receiver,
+                  uint32_t idx, const JSHandle<T> &value, bool needTransition,
+                  ElementsKind extraKind = ElementsKind::NONE);
 
-    template<typename T>
-    static void FastSet(const JSThread *thread, JSHandle<TaggedArray> elements, uint32_t idx,
-                        const JSHandle<T> &value, ElementsKind kind);
-    static bool IsDictionaryMode(JSHandle<JSObject> receiver);
-    static bool IsDictionaryMode(JSObject *receiver);
+  template <typename T>
+  static void FastSet(const JSThread *thread, JSHandle<TaggedArray> elements,
+                      uint32_t idx, const JSHandle<T> &value,
+                      ElementsKind kind);
+  static bool IsDictionaryMode(JSHandle<JSObject> receiver);
+  static bool IsDictionaryMode(JSObject *receiver);
 
-    static uint32_t GetElementsLength(JSHandle<JSObject> receiver);
-    static uint32_t GetElementsLength(JSObject *receiver);
+  static uint32_t GetElementsLength(JSHandle<JSObject> receiver);
+  static uint32_t GetElementsLength(JSObject *receiver);
 
-    static JSTaggedValue GetTaggedValueWithElementsKind(JSTaggedType rawValue, ElementsKind kind);
+  static JSTaggedValue GetTaggedValueWithElementsKind(JSTaggedType rawValue,
+                                                      ElementsKind kind);
 
-    static void CopyJSArrayObject(const JSThread *thread, JSHandle<JSObject>srcObj, JSHandle<JSObject>dstObj,
-                                  uint32_t effectiveLength);
-    static void CopyJSArrayToTaggedArray(const JSThread *thread, JSHandle<JSObject>srcObj,
-                                         JSHandle<TaggedArray>dstElements, uint32_t effectiveLength);
-    static JSTaggedType PUBLIC_API ConvertTaggedValueWithElementsKind(JSTaggedValue rawValue, ElementsKind kind);
+  static void CopyJSArrayObject(const JSThread *thread,
+                                JSHandle<JSObject> srcObj,
+                                JSHandle<JSObject> dstObj,
+                                uint32_t effectiveLength);
+  static void CopyJSArrayToTaggedArray(const JSThread *thread,
+                                       JSHandle<JSObject> srcObj,
+                                       JSHandle<TaggedArray> dstElements,
+                                       uint32_t effectiveLength);
+  static JSTaggedType PUBLIC_API
+  ConvertTaggedValueWithElementsKind(JSTaggedValue rawValue, ElementsKind kind);
+
 private:
 };
-}  // namespace ecmascript
-}  // namespace panda
-#endif  // ECMASCRIPT_ELEMENT_ACCESSOR_H
-
+} // namespace ecmascript
+} // namespace panda
+#endif // ECMASCRIPT_ELEMENT_ACCESSOR_H

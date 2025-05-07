@@ -15,9 +15,9 @@
 #ifndef NET_FIREWALL_CT_MAP_H
 #define NET_FIREWALL_CT_MAP_H
 
-#include <linux/bpf.h>
 #include "netfirewall_ct_def.h"
 #include "netfirewall_map_def.h"
+#include <linux/bpf.h>
 
 bpf_map_def SEC("maps") CT_MAP = {
     .type = BPF_MAP_TYPE_LRU_HASH,

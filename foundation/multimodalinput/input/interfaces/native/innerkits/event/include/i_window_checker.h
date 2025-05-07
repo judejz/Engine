@@ -22,10 +22,10 @@ namespace OHOS {
 namespace MMI {
 struct IWindowChecker {
 public:
-    IWindowChecker() = default;
-    virtual ~IWindowChecker() = default;
+  IWindowChecker() = default;
+  virtual ~IWindowChecker() = default;
 
-    virtual int32_t CheckWindowId(int32_t windowId) const = 0;
+  virtual int32_t CheckWindowId(int32_t windowId) const = 0;
 };
 } // namespace MMI
 } // namespace OHOS

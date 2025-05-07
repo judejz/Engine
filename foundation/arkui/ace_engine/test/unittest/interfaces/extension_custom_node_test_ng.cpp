@@ -16,8 +16,9 @@
 #include "gtest/gtest.h"
 #define private public
 #define protected public
-#include "core/interfaces/native/node/extension_custom_node.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
+
+#include "core/interfaces/native/node/extension_custom_node.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -56,8 +57,8 @@ HWTEST_F(ExtensionCustomNodeTestNg, ExtensionCustomNodeTestNg001, TestSize.Level
      * @tc.steps2: Call the function SetMeasureCallback, SetLayoutCallback, OnMeasure and OnLayout.
      * @tc.expected: The function is run ok.
      */
-    customNode->SetMeasureCallback([](NG::LayoutConstraintF& layoutConstraint)->void {});
-    customNode->SetLayoutCallback([](NG::OffsetF& position)->void {});
+    customNode->SetMeasureCallback([](NG::LayoutConstraintF& layoutConstraint) -> void {});
+    customNode->SetLayoutCallback([](NG::OffsetF& position) -> void {});
     customNode->OnMeasure(extensionLayoutConstraint);
     customNode->OnLayout(100, 100, 10, 10);
 }

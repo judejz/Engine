@@ -17,8 +17,8 @@
 #define ARK_SENSOR_CALLBACK_ADAPTER_WRAPPER_H
 #pragma once
 
-#include "sensor_adapter.h"
 #include "ohos_adapter/include/ark_sensor_adapter.h"
+#include "sensor_adapter.h"
 
 namespace OHOS::ArkWeb {
 
@@ -26,8 +26,7 @@ class ArkSensorCallbackAdapterWrapper : public OHOS::NWeb::SensorCallbackAdapter
 public:
     ArkSensorCallbackAdapterWrapper(ArkWebRefPtr<ArkSensorCallbackAdapter>);
 
-    void UpdateOhosSensorData(double timestamp,
-        double value1, double value2, double value3, double value4) override;
+    void UpdateOhosSensorData(double timestamp, double value1, double value2, double value3, double value4) override;
 
 private:
     ArkWebRefPtr<ArkSensorCallbackAdapter> ctocpp_;

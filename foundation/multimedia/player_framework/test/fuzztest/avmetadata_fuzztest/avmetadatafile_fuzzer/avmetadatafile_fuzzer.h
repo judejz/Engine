@@ -23,11 +23,11 @@ namespace OHOS {
 namespace Media {
 class AVMetadataFileFuzzer : public TestMetadata {
 public:
-    AVMetadataFileFuzzer();
-    ~AVMetadataFileFuzzer();
-    bool FuzzAVMetadataFile(uint8_t *data, size_t size);
+  AVMetadataFileFuzzer();
+  ~AVMetadataFileFuzzer();
+  bool FuzzAVMetadataFile(uint8_t *data, size_t size);
 };
-}
+} // namespace Media
 bool FuzzTestavMetadataFile(uint8_t *data, size_t size);
-}
+} // namespace OHOS
 #endif

@@ -48,8 +48,8 @@ namespace {
 const InspectorFilter filter;
 std::vector<std::string> CREATE_ARRAY = { "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O",
     "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z" };
-std::vector<std::string> CREATE_ARRAY_1 = { "A", "B", "C", "D", "E", "F", "G", "H", "I"};
-std::vector<std::string> CREATE_ARRAY_2 = { "#", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"};
+std::vector<std::string> CREATE_ARRAY_1 = { "A", "B", "C", "D", "E", "F", "G", "H", "I" };
+std::vector<std::string> CREATE_ARRAY_2 = { "#", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L" };
 } // namespace
 
 class IndexerModelTestNg : public TestNG {
@@ -140,10 +140,12 @@ AssertionResult IndexerModelTestNg::Touch(TouchType touchType, float locationY, 
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone009, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(16, DimensionUnit::FP));
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(16, DimensionUnit::FP));
+        },
+        CREATE_ARRAY, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -189,10 +191,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone009, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0010, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(16, DimensionUnit::PX));
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(16, DimensionUnit::PX));
+        },
+        CREATE_ARRAY, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -236,10 +240,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0010, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0011, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(6, DimensionUnit::PERCENT));
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(6, DimensionUnit::PERCENT));
+        },
+        CREATE_ARRAY, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -284,10 +290,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0011, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0012, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(16, DimensionUnit::LPX));
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(16, DimensionUnit::LPX));
+        },
+        CREATE_ARRAY, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -333,10 +341,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0012, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0013, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(9, DimensionUnit::VP));
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(9, DimensionUnit::VP));
+        },
+        CREATE_ARRAY, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -382,10 +392,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0013, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0014, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(19, DimensionUnit::FP));
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(19, DimensionUnit::FP));
+        },
+        CREATE_ARRAY, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -431,10 +443,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0014, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0015, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(19, DimensionUnit::PX));
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(19, DimensionUnit::PX));
+        },
+        CREATE_ARRAY, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -480,10 +494,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0015, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0016, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(9, DimensionUnit::PERCENT));
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(9, DimensionUnit::PERCENT));
+        },
+        CREATE_ARRAY, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -528,10 +544,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0016, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0017, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(19, DimensionUnit::LPX));
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(19, DimensionUnit::LPX));
+        },
+        CREATE_ARRAY, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -577,10 +595,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0017, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0018, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(19, DimensionUnit::NONE));
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(19, DimensionUnit::NONE));
+        },
+        CREATE_ARRAY, 0);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
         AceType::MakeRefPtr<LayoutWrapperNode>(frameNode_, geometryNode, layoutProperty_);
@@ -623,10 +643,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0018, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0019, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::PX));
-    }, CREATE_ARRAY_1, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::PX));
+        },
+        CREATE_ARRAY_1, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -660,10 +682,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0019, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0020, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::VP));
-    }, CREATE_ARRAY_1, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::VP));
+        },
+        CREATE_ARRAY_1, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -697,10 +721,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0020, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0021, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::FP));
-    }, CREATE_ARRAY_1, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::FP));
+        },
+        CREATE_ARRAY_1, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -734,10 +760,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0021, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0022, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::PERCENT));
-    }, CREATE_ARRAY_1, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::PERCENT));
+        },
+        CREATE_ARRAY_1, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -771,10 +799,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0022, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0023, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::PERCENT));
-    }, CREATE_ARRAY_1, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::PERCENT));
+        },
+        CREATE_ARRAY_1, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -808,10 +838,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0023, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0024, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::NONE));
-    }, CREATE_ARRAY_1, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::NONE));
+        },
+        CREATE_ARRAY_1, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -845,10 +877,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0024, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0025, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::PX));
-    }, CREATE_ARRAY_2, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::PX));
+        },
+        CREATE_ARRAY_2, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -896,10 +930,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0025, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0026, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::PX));
-    }, CREATE_ARRAY_2, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::PX));
+        },
+        CREATE_ARRAY_2, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -947,10 +983,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0026, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0027, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::PERCENT));
-    }, CREATE_ARRAY_2, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::PERCENT));
+        },
+        CREATE_ARRAY_2, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -998,10 +1036,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0027, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0028, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::NONE));
-    }, CREATE_ARRAY_2, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::NONE));
+        },
+        CREATE_ARRAY_2, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -1041,7 +1081,6 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0028, TestSize.Level1)
     EXPECT_EQ(pattern_->lastCollapsingMode_, IndexerCollapsingMode::FIVE);
 }
 
-
 /**
  * @tc.name: OnModifyDone0029
  * @tc.desc: Test OnModifyDone when autocollapse is open, and arrayValue size is more than 9,
@@ -1050,10 +1089,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0028, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0029, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::LPX));
-    }, CREATE_ARRAY_2, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::LPX));
+        },
+        CREATE_ARRAY_2, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -1101,10 +1142,12 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0029, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, OnModifyDone0030, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetAutoCollapse(true);
-        model.SetItemSize(Dimension(10, DimensionUnit::FP));
-    }, CREATE_ARRAY_2, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetAutoCollapse(true);
+            model.SetItemSize(Dimension(10, DimensionUnit::FP));
+        },
+        CREATE_ARRAY_2, 0);
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
@@ -1151,25 +1194,27 @@ HWTEST_F(IndexerModelTestNg, OnModifyDone0030, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest009, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::TRANSPARENT);
-        model.SetColor(Color::TRANSPARENT);
-        model.SetPopupColor(Color::TRANSPARENT);
-        model.SetSelectedBackgroundColor(Color::TRANSPARENT);
-        model.SetPopupBackground(Color::TRANSPARENT);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
-        model.SetPopupItemBackground(Color::TRANSPARENT);
-        model.SetPopupSelectedColor(Color::TRANSPARENT);
-        model.SetPopupUnselectedColor(Color::TRANSPARENT);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::TRANSPARENT);
+            model.SetColor(Color::TRANSPARENT);
+            model.SetPopupColor(Color::TRANSPARENT);
+            model.SetSelectedBackgroundColor(Color::TRANSPARENT);
+            model.SetPopupBackground(Color::TRANSPARENT);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
+            model.SetPopupItemBackground(Color::TRANSPARENT);
+            model.SetPopupSelectedColor(Color::TRANSPARENT);
+            model.SetPopupUnselectedColor(Color::TRANSPARENT);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1205,25 +1250,27 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest009, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0010, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::WHITE);
-        model.SetColor(Color::WHITE);
-        model.SetPopupColor(Color::WHITE);
-        model.SetSelectedBackgroundColor(Color::WHITE);
-        model.SetPopupBackground(Color::WHITE);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
-        model.SetPopupItemBackground(Color::WHITE);
-        model.SetPopupSelectedColor(Color::WHITE);
-        model.SetPopupUnselectedColor(Color::WHITE);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::WHITE);
+            model.SetColor(Color::WHITE);
+            model.SetPopupColor(Color::WHITE);
+            model.SetSelectedBackgroundColor(Color::WHITE);
+            model.SetPopupBackground(Color::WHITE);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
+            model.SetPopupItemBackground(Color::WHITE);
+            model.SetPopupSelectedColor(Color::WHITE);
+            model.SetPopupUnselectedColor(Color::WHITE);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1259,25 +1306,27 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0010, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0011, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::BLACK);
-        model.SetColor(Color::BLACK);
-        model.SetPopupColor(Color::BLACK);
-        model.SetSelectedBackgroundColor(Color::BLACK);
-        model.SetPopupBackground(Color::BLACK);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
-        model.SetPopupItemBackground(Color::BLACK);
-        model.SetPopupSelectedColor(Color::BLACK);
-        model.SetPopupUnselectedColor(Color::BLACK);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::BLACK);
+            model.SetColor(Color::BLACK);
+            model.SetPopupColor(Color::BLACK);
+            model.SetSelectedBackgroundColor(Color::BLACK);
+            model.SetPopupBackground(Color::BLACK);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
+            model.SetPopupItemBackground(Color::BLACK);
+            model.SetPopupSelectedColor(Color::BLACK);
+            model.SetPopupUnselectedColor(Color::BLACK);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1313,25 +1362,27 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0011, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0012, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::RED);
-        model.SetColor(Color::RED);
-        model.SetPopupColor(Color::RED);
-        model.SetSelectedBackgroundColor(Color::RED);
-        model.SetPopupBackground(Color::RED);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
-        model.SetPopupItemBackground(Color::RED);
-        model.SetPopupSelectedColor(Color::RED);
-        model.SetPopupUnselectedColor(Color::RED);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::RED);
+            model.SetColor(Color::RED);
+            model.SetPopupColor(Color::RED);
+            model.SetSelectedBackgroundColor(Color::RED);
+            model.SetPopupBackground(Color::RED);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
+            model.SetPopupItemBackground(Color::RED);
+            model.SetPopupSelectedColor(Color::RED);
+            model.SetPopupUnselectedColor(Color::RED);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1367,25 +1418,27 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0012, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0013, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::GREEN);
-        model.SetColor(Color::GREEN);
-        model.SetPopupColor(Color::GREEN);
-        model.SetSelectedBackgroundColor(Color::GREEN);
-        model.SetPopupBackground(Color::GREEN);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
-        model.SetPopupItemBackground(Color::GREEN);
-        model.SetPopupSelectedColor(Color::GREEN);
-        model.SetPopupUnselectedColor(Color::GREEN);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::GREEN);
+            model.SetColor(Color::GREEN);
+            model.SetPopupColor(Color::GREEN);
+            model.SetSelectedBackgroundColor(Color::GREEN);
+            model.SetPopupBackground(Color::GREEN);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
+            model.SetPopupItemBackground(Color::GREEN);
+            model.SetPopupSelectedColor(Color::GREEN);
+            model.SetPopupUnselectedColor(Color::GREEN);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1421,25 +1474,27 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0013, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0014, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::BLUE);
-        model.SetColor(Color::BLUE);
-        model.SetPopupColor(Color::BLUE);
-        model.SetSelectedBackgroundColor(Color::BLUE);
-        model.SetPopupBackground(Color::BLUE);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
-        model.SetPopupItemBackground(Color::BLUE);
-        model.SetPopupSelectedColor(Color::BLUE);
-        model.SetPopupUnselectedColor(Color::BLUE);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::BLUE);
+            model.SetColor(Color::BLUE);
+            model.SetPopupColor(Color::BLUE);
+            model.SetSelectedBackgroundColor(Color::BLUE);
+            model.SetPopupBackground(Color::BLUE);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
+            model.SetPopupItemBackground(Color::BLUE);
+            model.SetPopupSelectedColor(Color::BLUE);
+            model.SetPopupUnselectedColor(Color::BLUE);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1475,25 +1530,27 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0014, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0015, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::GRAY);
-        model.SetColor(Color::GRAY);
-        model.SetPopupColor(Color::GRAY);
-        model.SetSelectedBackgroundColor(Color::GRAY);
-        model.SetPopupBackground(Color::GRAY);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
-        model.SetPopupItemBackground(Color::GRAY);
-        model.SetPopupSelectedColor(Color::GRAY);
-        model.SetPopupUnselectedColor(Color::GRAY);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::GRAY);
+            model.SetColor(Color::GRAY);
+            model.SetPopupColor(Color::GRAY);
+            model.SetSelectedBackgroundColor(Color::GRAY);
+            model.SetPopupBackground(Color::GRAY);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
+            model.SetPopupItemBackground(Color::GRAY);
+            model.SetPopupSelectedColor(Color::GRAY);
+            model.SetPopupUnselectedColor(Color::GRAY);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1529,25 +1586,27 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0015, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0016, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::FOREGROUND);
-        model.SetColor(Color::FOREGROUND);
-        model.SetPopupColor(Color::FOREGROUND);
-        model.SetSelectedBackgroundColor(Color::FOREGROUND);
-        model.SetPopupBackground(Color::FOREGROUND);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
-        model.SetPopupItemBackground(Color::FOREGROUND);
-        model.SetPopupSelectedColor(Color::FOREGROUND);
-        model.SetPopupUnselectedColor(Color::FOREGROUND);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::FOREGROUND);
+            model.SetColor(Color::FOREGROUND);
+            model.SetPopupColor(Color::FOREGROUND);
+            model.SetSelectedBackgroundColor(Color::FOREGROUND);
+            model.SetPopupBackground(Color::FOREGROUND);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));
+            model.SetPopupItemBackground(Color::FOREGROUND);
+            model.SetPopupSelectedColor(Color::FOREGROUND);
+            model.SetPopupUnselectedColor(Color::FOREGROUND);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1583,25 +1642,27 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0016, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0017, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::TRANSPARENT);
-        model.SetColor(Color::TRANSPARENT);
-        model.SetPopupColor(Color::TRANSPARENT);
-        model.SetSelectedBackgroundColor(Color::TRANSPARENT);
-        model.SetPopupBackground(Color::TRANSPARENT);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::PX));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::PX));
-        model.SetPopupItemBackground(Color::TRANSPARENT);
-        model.SetPopupSelectedColor(Color::TRANSPARENT);
-        model.SetPopupUnselectedColor(Color::TRANSPARENT);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::TRANSPARENT);
+            model.SetColor(Color::TRANSPARENT);
+            model.SetPopupColor(Color::TRANSPARENT);
+            model.SetSelectedBackgroundColor(Color::TRANSPARENT);
+            model.SetPopupBackground(Color::TRANSPARENT);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::PX));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::PX));
+            model.SetPopupItemBackground(Color::TRANSPARENT);
+            model.SetPopupSelectedColor(Color::TRANSPARENT);
+            model.SetPopupUnselectedColor(Color::TRANSPARENT);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1637,25 +1698,27 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0017, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0018, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::WHITE);
-        model.SetColor(Color::WHITE);
-        model.SetPopupColor(Color::WHITE);
-        model.SetSelectedBackgroundColor(Color::WHITE);
-        model.SetPopupBackground(Color::WHITE);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::PX));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::PX));
-        model.SetPopupItemBackground(Color::WHITE);
-        model.SetPopupSelectedColor(Color::WHITE);
-        model.SetPopupUnselectedColor(Color::WHITE);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::WHITE);
+            model.SetColor(Color::WHITE);
+            model.SetPopupColor(Color::WHITE);
+            model.SetSelectedBackgroundColor(Color::WHITE);
+            model.SetPopupBackground(Color::WHITE);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::PX));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::PX));
+            model.SetPopupItemBackground(Color::WHITE);
+            model.SetPopupSelectedColor(Color::WHITE);
+            model.SetPopupUnselectedColor(Color::WHITE);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1691,25 +1754,27 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0018, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0019, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::BLACK);
-        model.SetColor(Color::BLACK);
-        model.SetPopupColor(Color::BLACK);
-        model.SetSelectedBackgroundColor(Color::BLACK);
-        model.SetPopupBackground(Color::BLACK);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::PX));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::PX));
-        model.SetPopupItemBackground(Color::BLACK);
-        model.SetPopupSelectedColor(Color::BLACK);
-        model.SetPopupUnselectedColor(Color::BLACK);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::BLACK);
+            model.SetColor(Color::BLACK);
+            model.SetPopupColor(Color::BLACK);
+            model.SetSelectedBackgroundColor(Color::BLACK);
+            model.SetPopupBackground(Color::BLACK);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::PX));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::PX));
+            model.SetPopupItemBackground(Color::BLACK);
+            model.SetPopupSelectedColor(Color::BLACK);
+            model.SetPopupUnselectedColor(Color::BLACK);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1745,25 +1810,27 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0019, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0020, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::RED);
-        model.SetColor(Color::RED);
-        model.SetPopupColor(Color::RED);
-        model.SetSelectedBackgroundColor(Color::RED);
-        model.SetPopupBackground(Color::RED);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::PX));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::PX));
-        model.SetPopupItemBackground(Color::RED);
-        model.SetPopupSelectedColor(Color::RED);
-        model.SetPopupUnselectedColor(Color::RED);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::RED);
+            model.SetColor(Color::RED);
+            model.SetPopupColor(Color::RED);
+            model.SetSelectedBackgroundColor(Color::RED);
+            model.SetPopupBackground(Color::RED);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::PX));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::PX));
+            model.SetPopupItemBackground(Color::RED);
+            model.SetPopupSelectedColor(Color::RED);
+            model.SetPopupUnselectedColor(Color::RED);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1799,25 +1866,27 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0020, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0021, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::GREEN);
-        model.SetColor(Color::GREEN);
-        model.SetPopupColor(Color::GREEN);
-        model.SetSelectedBackgroundColor(Color::GREEN);
-        model.SetPopupBackground(Color::GREEN);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::FP));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::FP));
-        model.SetPopupItemBackground(Color::GREEN);
-        model.SetPopupSelectedColor(Color::GREEN);
-        model.SetPopupUnselectedColor(Color::GREEN);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::GREEN);
+            model.SetColor(Color::GREEN);
+            model.SetPopupColor(Color::GREEN);
+            model.SetSelectedBackgroundColor(Color::GREEN);
+            model.SetPopupBackground(Color::GREEN);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::FP));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::FP));
+            model.SetPopupItemBackground(Color::GREEN);
+            model.SetPopupSelectedColor(Color::GREEN);
+            model.SetPopupUnselectedColor(Color::GREEN);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1853,25 +1922,27 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0021, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0022, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::BLUE);
-        model.SetColor(Color::BLUE);
-        model.SetPopupColor(Color::BLUE);
-        model.SetSelectedBackgroundColor(Color::BLUE);
-        model.SetPopupBackground(Color::BLUE);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::FP));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::FP));
-        model.SetPopupItemBackground(Color::BLUE);
-        model.SetPopupSelectedColor(Color::BLUE);
-        model.SetPopupUnselectedColor(Color::BLUE);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::BLUE);
+            model.SetColor(Color::BLUE);
+            model.SetPopupColor(Color::BLUE);
+            model.SetSelectedBackgroundColor(Color::BLUE);
+            model.SetPopupBackground(Color::BLUE);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::FP));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::FP));
+            model.SetPopupItemBackground(Color::BLUE);
+            model.SetPopupSelectedColor(Color::BLUE);
+            model.SetPopupUnselectedColor(Color::BLUE);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1907,25 +1978,27 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0022, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0023, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::GRAY);
-        model.SetColor(Color::GRAY);
-        model.SetPopupColor(Color::GRAY);
-        model.SetSelectedBackgroundColor(Color::GRAY);
-        model.SetPopupBackground(Color::GRAY);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::FP));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::FP));
-        model.SetPopupItemBackground(Color::GRAY);
-        model.SetPopupSelectedColor(Color::GRAY);
-        model.SetPopupUnselectedColor(Color::GRAY);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::GRAY);
+            model.SetColor(Color::GRAY);
+            model.SetPopupColor(Color::GRAY);
+            model.SetSelectedBackgroundColor(Color::GRAY);
+            model.SetPopupBackground(Color::GRAY);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::FP));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::FP));
+            model.SetPopupItemBackground(Color::GRAY);
+            model.SetPopupSelectedColor(Color::GRAY);
+            model.SetPopupUnselectedColor(Color::GRAY);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.
@@ -1961,25 +2034,27 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0023, TestSize.Level1)
  */
 HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0024, TestSize.Level1)
 {
-    Create([](IndexerModelNG model) {
-        model.SetSelectedColor(Color::FOREGROUND);
-        model.SetColor(Color::FOREGROUND);
-        model.SetPopupColor(Color::FOREGROUND);
-        model.SetSelectedBackgroundColor(Color::FOREGROUND);
-        model.SetPopupBackground(Color::FOREGROUND);
-        model.SetUsingPopup(true);
-        model.SetItemSize(Dimension(24));
-        model.SetAlignStyle(0);
-        model.SetPopupHorizontalSpace(Dimension(50));
-        model.SetSelected(0);
-        model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::FP));
-        model.SetPopupPositionY(Dimension(48.f, DimensionUnit::FP));
-        model.SetPopupItemBackground(Color::FOREGROUND);
-        model.SetPopupSelectedColor(Color::FOREGROUND);
-        model.SetPopupUnselectedColor(Color::FOREGROUND);
-        model.SetFontSize(Dimension(24));
-        model.SetFontWeight(FontWeight::MEDIUM);
-    }, CREATE_ARRAY, 0);
+    Create(
+        [](IndexerModelNG model) {
+            model.SetSelectedColor(Color::FOREGROUND);
+            model.SetColor(Color::FOREGROUND);
+            model.SetPopupColor(Color::FOREGROUND);
+            model.SetSelectedBackgroundColor(Color::FOREGROUND);
+            model.SetPopupBackground(Color::FOREGROUND);
+            model.SetUsingPopup(true);
+            model.SetItemSize(Dimension(24));
+            model.SetAlignStyle(0);
+            model.SetPopupHorizontalSpace(Dimension(50));
+            model.SetSelected(0);
+            model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::FP));
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::FP));
+            model.SetPopupItemBackground(Color::FOREGROUND);
+            model.SetPopupSelectedColor(Color::FOREGROUND);
+            model.SetPopupUnselectedColor(Color::FOREGROUND);
+            model.SetFontSize(Dimension(24));
+            model.SetFontWeight(FontWeight::MEDIUM);
+        },
+        CREATE_ARRAY, 0);
 
     /**
      * @tc.steps: step1. Get properties.

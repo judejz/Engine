@@ -89,31 +89,27 @@ std::string TextTimerComposedElement::GetFormat() const
 std::string TextTimerComposedElement::GetFontColor() const
 {
     auto render = GetRenderTextTimer();
-    auto fontColor =
-        render ? render->GetTextStyle().GetTextColor() : Color::BLACK;
+    auto fontColor = render ? render->GetTextStyle().GetTextColor() : Color::BLACK;
     return fontColor.ColorToString();
 }
 std::string TextTimerComposedElement::GetFontSize() const
 {
     auto render = GetRenderTextTimer();
-    auto fontSize =
-        render ? render->GetTextStyle().GetFontSize() : Dimension();
+    auto fontSize = render ? render->GetTextStyle().GetFontSize() : Dimension();
     return fontSize.ToString();
 }
 
 std::string TextTimerComposedElement::GetFontWeight() const
 {
     auto render = GetRenderTextTimer();
-    auto fontWeight =
-        render ? render->GetTextStyle().GetFontWeight() : FontWeight::NORMAL;
+    auto fontWeight = render ? render->GetTextStyle().GetFontWeight() : FontWeight::NORMAL;
     return ConvertWrapFontWeightToStirng(fontWeight);
 }
 
 std::string TextTimerComposedElement::GetFontStyle() const
 {
     auto render = GetRenderTextTimer();
-    auto fontStyle =
-        render ? render->GetTextStyle().GetFontStyle() : FontStyle::NORMAL;
+    auto fontStyle = render ? render->GetTextStyle().GetFontStyle() : FontStyle::NORMAL;
     return ConvertWrapFontStyleToStirng(fontStyle);
 }
 

@@ -13,48 +13,45 @@
  * limitations under the License.
  */
 
+#include "jsvalueref_fuzzer.h"
 #include "ecmascript/global_env.h"
 #include "ecmascript/napi/include/jsnapi.h"
-#include "jsvalueref_fuzzer.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void JSValueRefIsNullFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (data == nullptr || size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        Local<JSValueRef> obj = StringRef::NewFromUtf8(vm, "TestKey");
-        obj->IsNull();
-        JSNApi::DestroyJSVM(vm);
-    }
-
-    void JSValueRefIsBooleanFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (data == nullptr || size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        Local<JSValueRef> tag = BooleanRef::New(vm, false);
-        tag->IsBoolean();
-        JSNApi::DestroyJSVM(vm);
-    }
+void JSValueRefIsNullFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<JSValueRef> obj = StringRef::NewFromUtf8(vm, "TestKey");
+  obj->IsNull();
+  JSNApi::DestroyJSVM(vm);
 }
 
+void JSValueRefIsBooleanFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<JSValueRef> tag = BooleanRef::New(vm, false);
+  tag->IsBoolean();
+  JSNApi::DestroyJSVM(vm);
+}
+} // namespace OHOS
+
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSValueRefIsNullFuzzTest(data, size);
-    OHOS::JSValueRefIsBooleanFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSValueRefIsNullFuzzTest(data, size);
+  OHOS::JSValueRefIsBooleanFuzzTest(data, size);
+  return 0;
 }

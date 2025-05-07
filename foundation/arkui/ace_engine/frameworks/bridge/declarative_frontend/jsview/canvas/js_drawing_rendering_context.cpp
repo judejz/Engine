@@ -35,8 +35,7 @@ void JSDrawingRenderingContext::JSBind(BindingTarget globalObj)
         "size", &JSDrawingRenderingContext::JsGetSize, &JSDrawingRenderingContext::JsSetSize);
     JSClass<JSDrawingRenderingContext>::CustomProperty(
         "canvas", &JSDrawingRenderingContext::JsGetCanvas, &JSDrawingRenderingContext::JsSetCanvas);
-    JSClass<JSDrawingRenderingContext>::CustomMethod(
-        "invalidate", &JSDrawingRenderingContext::SetInvalidate);
+    JSClass<JSDrawingRenderingContext>::CustomMethod("invalidate", &JSDrawingRenderingContext::SetInvalidate);
 
     JSClass<JSDrawingRenderingContext>::Bind(
         globalObj, JSDrawingRenderingContext::Constructor, JSDrawingRenderingContext::Destructor);

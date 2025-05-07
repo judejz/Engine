@@ -13,9 +13,11 @@
  * limitations under the License.
  */
 
-#include "memory/rs_memory_snapshot.h"
 #include "render/rs_image_cache.h"
+
 #include "pixel_map.h"
+
+#include "memory/rs_memory_snapshot.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -78,8 +80,8 @@ void RSImageCache::CachePixelMap(uint64_t uniqueId, std::shared_ptr<Media::Pixel
         pid_t pid = uniqueId >> 32; // right shift 32 bit to restore pid
         if (type != Media::AllocatorType::DMA_ALLOC && pid) {
             auto realSize = type == Media::AllocatorType::SHARE_MEM_ALLOC
-                ? pixelMap->GetCapacity() / 2 // rs only counts half of the SHARE_MEM_ALLOC memory
-                : pixelMap->GetCapacity();
+                                ? pixelMap->GetCapacity() / 2 // rs only counts half of the SHARE_MEM_ALLOC memory
+                                : pixelMap->GetCapacity();
             MemorySnapshot::Instance().AddCpuMemory(pid, realSize);
         }
     }
@@ -148,22 +150,23 @@ void RSImageCache::ReleasePixelMapCache(uint64_t uniqueId)
                 bool shouldCount = pixelMap && pixelMap->GetAllocatorType() != Media::AllocatorType::DMA_ALLOC;
                 pid_t pid = uniqueId >> 32; // right shift 32 bit to restore pid
                 if (shouldCount && pid) {
-                    auto realSize = pixelMap->GetAllocatorType() == Media::AllocatorType::SHARE_MEM_ALLOC
-                        ? pixelMap->GetCapacity() / 2 // rs only counts half of the SHARE_MEM_ALLOC memory
-                        : pixelMap->GetCapacity();
+                    auto realSize =
+                        pixelMap->GetAllocatorType() == Media::AllocatorType::SHARE_MEM_ALLOC
+                            ? pixelMap->GetCapacity() / 2 // rs only counts half of the SHARE_MEM_ALLOC memory
+                            : pixelMap->GetCapacity();
                     MemorySnapshot::Instance().RemoveCpuMemory(pid, realSize);
                 }
                 pixelMapCache_.erase(it);
                 ReleaseDrawingImageCacheByPixelMapId(uniqueId);
             }
         }
-    ReleaseDrawingImageCacheByPixelMapId(uniqueId);
+        ReleaseDrawingImageCacheByPixelMapId(uniqueId);
     }
     pixelMap.reset();
 }
 
-void RSImageCache::CacheRenderDrawingImageByPixelMapId(uint64_t uniqueId,
-    std::shared_ptr<Drawing::Image> img, pid_t tid)
+void RSImageCache::CacheRenderDrawingImageByPixelMapId(
+    uint64_t uniqueId, std::shared_ptr<Drawing::Image> img, pid_t tid)
 {
     if (uniqueId > 0 && img) {
         std::lock_guard<std::mutex> lock(mapMutex_);

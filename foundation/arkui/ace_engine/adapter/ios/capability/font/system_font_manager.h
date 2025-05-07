@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_ADAPTER_IOS_CAPABILITY_FONT_SYSTEM_FONT_MANAGER_H
 #define FOUNDATION_ACE_ADAPTER_IOS_CAPABILITY_FONT_SYSTEM_FONT_MANAGER_H
 
+#include <map>
 #include <string>
 #include <vector>
-#include <map>
 
 #include "core/common/font_manager.h"
 
@@ -33,6 +33,7 @@ public:
 
     void GetSystemFontList(std::vector<std::string>& fontList);
     bool GetSystemFont(const std::string& fontName, FontInfo& fontInfo);
+
 private:
     void GetSystemFontNameFamilyMap();
     bool GetSystemFontDetailByName(const std::string& fontName, FontInfo& fontInfo);

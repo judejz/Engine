@@ -18,6 +18,7 @@
 
 #include <memory>
 #include <mutex>
+
 #include "base/utils/macros.h"
 
 namespace OHOS::Ace {
@@ -27,6 +28,7 @@ public:
     virtual ~RecycleViewModel() = default;
 
     virtual void Create() = 0;
+
 private:
     static std::unique_ptr<RecycleViewModel> instance_;
     static std::mutex mutex_;

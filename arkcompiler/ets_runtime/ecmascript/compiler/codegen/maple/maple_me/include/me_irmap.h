@@ -15,44 +15,37 @@
 
 #ifndef MAPLE_ME_INCLUDE_ME_IRMAP_H
 #define MAPLE_ME_INCLUDE_ME_IRMAP_H
-#include "me_option.h"
-#include "ssa_tab.h"
-#include "me_function.h"
 #include "irmap.h"
 #include "me_cfg.h"
+#include "me_function.h"
+#include "me_option.h"
+#include "ssa_tab.h"
 
 namespace maple {
 class MeIRMap : public IRMap {
 public:
-    static const uint32 kHmapHashLength = 5107;
-    MeIRMap(MeFunction &f, MemPool &memPool)
-        : IRMap(*f.GetMeSSATab(), memPool, kHmapHashLength), func(f), cfg(f.GetCfg())
-    {
-        SetDumpStmtNum(MeOption::stmtNum);
-    }
+  static const uint32 kHmapHashLength = 5107;
+  MeIRMap(MeFunction &f, MemPool &memPool)
+      : IRMap(*f.GetMeSSATab(), memPool, kHmapHashLength), func(f),
+        cfg(f.GetCfg()) {
+    SetDumpStmtNum(MeOption::stmtNum);
+  }
 
-    ~MeIRMap() = default;
+  ~MeIRMap() = default;
 
-    BB *GetBB(BBId id) override
-    {
-        return cfg->GetBBFromID(id);
-    }
+  BB *GetBB(BBId id) override { return cfg->GetBBFromID(id); }
 
-    BB *GetBBForLabIdx(LabelIdx lidx, PUIdx) override
-    {
-        return cfg->GetLabelBBAt(lidx);
-    }
+  BB *GetBBForLabIdx(LabelIdx lidx, PUIdx) override {
+    return cfg->GetLabelBBAt(lidx);
+  }
 
-    void Dump() override;
+  void Dump() override;
 
-    MeFunction &GetFunc() const
-    {
-        return func;
-    }
+  MeFunction &GetFunc() const { return func; }
 
 private:
-    MeFunction &func;
-    MeCFG *cfg;
+  MeFunction &func;
+  MeCFG *cfg;
 };
-}  // namespace maple
-#endif  // MAPLE_ME_INCLUDE_ME_IRMAP_H
+} // namespace maple
+#endif // MAPLE_ME_INCLUDE_ME_IRMAP_H

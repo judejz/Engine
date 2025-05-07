@@ -45,13 +45,13 @@ struct OrderResult {
 
 class DateTimeSequence {
 public:
-   static OrderResult GetDateOrder(const std::string& locale);
-   static OrderResult GetDateTimeOrder(const std::string& locale);
-   static OrderResult GetAmPmTimeOrder(const std::string& locale);
+    static OrderResult GetDateOrder(const std::string& locale);
+    static OrderResult GetDateTimeOrder(const std::string& locale);
+    static OrderResult GetAmPmTimeOrder(const std::string& locale);
 
 private:
-   static std::string ModifyOrder(std::string& pattern);
-   static void ProcessNormal(char ch, int* order, size_t orderSize, int* lengths, size_t lengsSize);
+    static std::string ModifyOrder(std::string& pattern);
+    static void ProcessNormal(char ch, int* order, size_t orderSize, int* lengths, size_t lengsSize);
 };
 } // namespace OHOS::Ace
 #endif

@@ -28,10 +28,10 @@ using namespace testing::ext;
 namespace {
 class CryptoDsaAsyKeyGeneratorBySpecTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void CryptoDsaAsyKeyGeneratorBySpecTest::SetUpTestCase() {}
@@ -53,13 +53,13 @@ static const char *g_opensslDsaPriKeyFormat = "PKCS#8";
 static const bool IS_BIG_ENDIAN = IsBigEndian();
 
 static unsigned char g_dsa2048PrivBigE[] = {
-    0x32, 0x67, 0x92, 0xf6, 0xc4, 0xe2, 0xe2, 0xe8, 0xa0, 0x8b, 0x6b, 0x45,
-    0x0c, 0x8a, 0x76, 0xb0, 0xee, 0xcf, 0x91, 0xa7,
+    0x32, 0x67, 0x92, 0xf6, 0xc4, 0xe2, 0xe2, 0xe8, 0xa0, 0x8b,
+    0x6b, 0x45, 0x0c, 0x8a, 0x76, 0xb0, 0xee, 0xcf, 0x91, 0xa7,
 };
 
 static unsigned char g_dsa2048PrivLittleE[] = {
-    0xa7, 0x91, 0xcf, 0xee, 0xb0, 0x76, 0x8a, 0x0c, 0x45, 0x6b, 0x8b, 0xa0,
-    0xe8, 0xe2, 0xe2, 0xc4, 0xf6, 0x92, 0x67, 0x32,
+    0xa7, 0x91, 0xcf, 0xee, 0xb0, 0x76, 0x8a, 0x0c, 0x45, 0x6b,
+    0x8b, 0xa0, 0xe8, 0xe2, 0xe2, 0xc4, 0xf6, 0x92, 0x67, 0x32,
 };
 
 static unsigned char g_dsa2048PubBigE[] = {
@@ -163,13 +163,13 @@ static unsigned char g_dsa2048PLittleE[] = {
 };
 
 static unsigned char g_dsa2048QBigE[] = {
-    0x97, 0xE7, 0x33, 0x4D, 0xD3, 0x94, 0x3E, 0x0B, 0xDB, 0x62, 0x74, 0xC6,
-    0xA1, 0x08, 0xDD, 0x19, 0xA3, 0x75, 0x17, 0x1B,
+    0x97, 0xE7, 0x33, 0x4D, 0xD3, 0x94, 0x3E, 0x0B, 0xDB, 0x62,
+    0x74, 0xC6, 0xA1, 0x08, 0xDD, 0x19, 0xA3, 0x75, 0x17, 0x1B,
 };
 
 static unsigned char g_dsa2048QLittleE[] = {
-    0x1b, 0x17, 0x75, 0xa3, 0x19, 0xdd, 0x08, 0xa1, 0xc6, 0x74, 0x62, 0xdb,
-    0x0b, 0x3e, 0x94, 0xd3, 0x4d, 0x33, 0xe7, 0x97,
+    0x1b, 0x17, 0x75, 0xa3, 0x19, 0xdd, 0x08, 0xa1, 0xc6, 0x74,
+    0x62, 0xdb, 0x0b, 0x3e, 0x94, 0xd3, 0x4d, 0x33, 0xe7, 0x97,
 };
 
 static unsigned char g_dsa2048GBigE[] = {
@@ -222,1424 +222,1461 @@ static unsigned char g_dsa2048GLittleE[] = {
     0x59, 0x16, 0x78, 0x2c,
 };
 
-static HcfBigInteger sk_BN = {
-    .data = IS_BIG_ENDIAN ? g_dsa2048PrivBigE : g_dsa2048PrivLittleE, .len = DSA2048_PRI_SIZE };
-static HcfBigInteger pk_BN = {
-    .data = IS_BIG_ENDIAN ? g_dsa2048PubBigE : g_dsa2048PubLittleE, .len = DSA2048_PUB_SIZE };
-static HcfBigInteger p_BN = { .data = IS_BIG_ENDIAN ? g_dsa2048PBigE : g_dsa2048PLittleE, .len = DSA2048_P_SIZE };
-static HcfBigInteger q_BN = { .data = IS_BIG_ENDIAN ? g_dsa2048QBigE : g_dsa2048QLittleE, .len = DSA2048_Q_SIZE };
-static HcfBigInteger g_BN = { .data = IS_BIG_ENDIAN ? g_dsa2048GBigE : g_dsa2048GLittleE, .len = DSA2048_G_SIZE };
+static HcfBigInteger sk_BN = {.data = IS_BIG_ENDIAN ? g_dsa2048PrivBigE
+                                                    : g_dsa2048PrivLittleE,
+                              .len = DSA2048_PRI_SIZE};
+static HcfBigInteger pk_BN = {.data = IS_BIG_ENDIAN ? g_dsa2048PubBigE
+                                                    : g_dsa2048PubLittleE,
+                              .len = DSA2048_PUB_SIZE};
+static HcfBigInteger p_BN = {.data = IS_BIG_ENDIAN ? g_dsa2048PBigE
+                                                   : g_dsa2048PLittleE,
+                             .len = DSA2048_P_SIZE};
+static HcfBigInteger q_BN = {.data = IS_BIG_ENDIAN ? g_dsa2048QBigE
+                                                   : g_dsa2048QLittleE,
+                             .len = DSA2048_Q_SIZE};
+static HcfBigInteger g_BN = {.data = IS_BIG_ENDIAN ? g_dsa2048GBigE
+                                                   : g_dsa2048GLittleE,
+                             .len = DSA2048_G_SIZE};
 
-static HcfAsyKeyParamsSpec asySpecComm = {
-    .algName = const_cast<char *>(g_algNameDSA),
-    .specType = HCF_COMMON_PARAMS_SPEC
-};
-static HcfAsyKeyParamsSpec asySpecPk = {
-    .algName = const_cast<char *>(g_algNameDSA),
-    .specType = HCF_PUBLIC_KEY_SPEC
-};
+static HcfAsyKeyParamsSpec asySpecComm = {.algName =
+                                              const_cast<char *>(g_algNameDSA),
+                                          .specType = HCF_COMMON_PARAMS_SPEC};
+static HcfAsyKeyParamsSpec asySpecPk = {.algName =
+                                            const_cast<char *>(g_algNameDSA),
+                                        .specType = HCF_PUBLIC_KEY_SPEC};
 static HcfAsyKeyParamsSpec asySpecKeyPair = {
-    .algName = const_cast<char *>(g_algNameDSA),
-    .specType = HCF_KEY_PAIR_SPEC
-};
+    .algName = const_cast<char *>(g_algNameDSA), .specType = HCF_KEY_PAIR_SPEC};
 
-static HcfDsaCommParamsSpec dsaCommonSpec = { .base = asySpecComm, .p = p_BN, .q = q_BN, .g = g_BN };
+static HcfDsaCommParamsSpec dsaCommonSpec = {
+    .base = asySpecComm, .p = p_BN, .q = q_BN, .g = g_BN};
 static HcfDsaPubKeyParamsSpec dsaPkSpec = {
-    .base = {
-        .base = asySpecPk,
-        .p = p_BN,
-        .q = q_BN,
-        .g = g_BN
-    },
-    .pk = pk_BN
-};
+    .base = {.base = asySpecPk, .p = p_BN, .q = q_BN, .g = g_BN}, .pk = pk_BN};
 static HcfDsaKeyPairParamsSpec dsaKeyPairSpec = {
-    .base = {
-        .base = asySpecKeyPair,
-        .p = p_BN,
-        .q = q_BN,
-        .g = g_BN
-    },
+    .base = {.base = asySpecKeyPair, .p = p_BN, .q = q_BN, .g = g_BN},
     .pk = pk_BN,
-    .sk = sk_BN
-};
+    .sk = sk_BN};
 
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest001, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest001, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
 
-    HcfObjDestroy(generator);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest002, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest002, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
 
-    HcfObjDestroy(generator);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest003, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest003, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
 
-    HcfObjDestroy(generator);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest101, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest101, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
 
-    const char *className = generator->base.getClass();
-    HcfObjDestroy(generator);
-    ASSERT_EQ(className, g_asyKeyGeneratorBySpecClass);
+  const char *className = generator->base.getClass();
+  HcfObjDestroy(generator);
+  ASSERT_EQ(className, g_asyKeyGeneratorBySpecClass);
 }
 
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest102, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest102, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
 
-    generator->base.destroy(&(generator->base));
+  generator->base.destroy(&(generator->base));
 }
 
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest103, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest103, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
 
-    const char *algName = generator->getAlgName(generator);
+  const char *algName = generator->getAlgName(generator);
 
-    EXPECT_STREQ(algName, g_algNameDSA);
-    HcfObjDestroy(generator);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest104, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->priKey->clearMem(keyPair->priKey);
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest105, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
+  EXPECT_STREQ(algName, g_algNameDSA);
+  HcfObjDestroy(generator);
+}
 
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->priKey->clearMem(keyPair->priKey);
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest106, TestSize.Level1)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
-    ASSERT_EQ(keyPair, nullptr);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest107, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPubKey *pk = nullptr;
-    ret = generator->generatePubKey(generator, &pk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(pk, nullptr);
-
-    HcfObjDestroy(pk);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest108, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPubKey *pk = nullptr;
-    ret = generator->generatePubKey(generator, &pk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(pk, nullptr);
-
-    HcfObjDestroy(pk);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest109, TestSize.Level1)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPubKey *pk = nullptr;
-    ret = generator->generatePubKey(generator, &pk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_INVALID_PARAMS);
-    ASSERT_EQ(pk, nullptr);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest110, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPriKey *sk = nullptr;
-    ret = generator->generatePriKey(generator, &sk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sk, nullptr);
-
-    sk->clearMem(sk);
-    HcfObjDestroy(sk);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest201, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    const char *keyPairClassName = keyPair->base.getClass();
-    EXPECT_STREQ(keyPairClassName, OPENSSL_DSA_KEYPAIR_CLASS);
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest202, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-    keyPair->base.destroy(&(keyPair->base));
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest203, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    const char *pkClassName = keyPair->pubKey->base.base.getClass();
-    EXPECT_STREQ(pkClassName, OPENSSL_DSA_PUBKEY_CLASS);
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest204, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->pubKey->base.base.destroy(&(keyPair->pubKey->base.base));
-    keyPair->pubKey = nullptr;
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest205, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    const char *alg = keyPair->pubKey->base.getAlgorithm(&(keyPair->pubKey->base));
-    EXPECT_STREQ(alg, g_algNameDSA);
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest206, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    ret = keyPair->pubKey->base.getEncoded(&(keyPair->pubKey->base), &blob);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(blob.data, nullptr);
-    ASSERT_NE(blob.len, 0);
-    HcfFree(blob.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest207, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    const char *pkFormat = keyPair->pubKey->base.getFormat(&(keyPair->pubKey->base));
-    EXPECT_STREQ(pkFormat, g_opensslDsaPubKeyFormat);
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest208, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger p = { .data = nullptr, .len = 0 };
-    ret = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_P_BN, &p);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(p.data, nullptr);
-    ASSERT_NE(p.len, 0);
-    HcfFree(p.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest209, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger q = { .data = nullptr, .len = 0 };
-    ret = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_Q_BN, &q);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(q.data, nullptr);
-    ASSERT_NE(q.len, 0);
-    HcfFree(q.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest210, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger g = { .data = nullptr, .len = 0 };
-    ret = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_G_BN, &g);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(g.data, nullptr);
-    ASSERT_NE(g.len, 0);
-    HcfFree(g.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest211, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger pk = { .data = nullptr, .len = 0 };
-    ret = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_PK_BN, &pk);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(pk.data, nullptr);
-    ASSERT_NE(pk.len, 0);
-    HcfFree(pk.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest212, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    const char *skClassName = keyPair->priKey->base.base.getClass();
-    EXPECT_STREQ(skClassName, OPENSSL_DSA_PRIKEY_CLASS);
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest213, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->priKey->base.base.destroy(&(keyPair->priKey->base.base));
-    keyPair->priKey = nullptr;
-
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest214, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    const char *alg = keyPair->priKey->base.getAlgorithm(&(keyPair->priKey->base));
-    EXPECT_STREQ(alg, g_algNameDSA);
-
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest215, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    ret = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &blob);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(blob.data, nullptr);
-    ASSERT_NE(blob.len, 0);
-    HcfFree(blob.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest216, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    const char *pkFormat = keyPair->priKey->base.getFormat(&(keyPair->priKey->base));
-    EXPECT_STREQ(pkFormat, g_opensslDsaPriKeyFormat);
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest217, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger p = { .data = nullptr, .len = 0 };
-    ret = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_P_BN, &p);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(p.data, nullptr);
-    ASSERT_NE(p.len, 0);
-    HcfFree(p.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest218, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger q = { .data = nullptr, .len = 0 };
-    ret = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_Q_BN, &q);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(q.data, nullptr);
-    ASSERT_NE(q.len, 0);
-    HcfFree(q.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest219, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger g = { .data = nullptr, .len = 0 };
-    ret = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_G_BN, &g);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(g.data, nullptr);
-    ASSERT_NE(g.len, 0);
-    HcfFree(g.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest220, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger sk = { .data = nullptr, .len = 0 };
-    ret = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_SK_BN, &sk);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sk.data, nullptr);
-    ASSERT_NE(sk.len, 0);
-    HcfFree(sk.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest301, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    const char *keyPairClassName = keyPair->base.getClass();
-    EXPECT_STREQ(keyPairClassName, OPENSSL_DSA_KEYPAIR_CLASS);
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest302, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-    keyPair->base.destroy(&(keyPair->base));
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest303, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    const char *pkClassName = keyPair->pubKey->base.base.getClass();
-    EXPECT_STREQ(pkClassName, OPENSSL_DSA_PUBKEY_CLASS);
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest304, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->pubKey->base.base.destroy(&(keyPair->priKey->base.base));
-    keyPair->pubKey = nullptr;
-
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest305, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    const char *alg = keyPair->pubKey->base.getAlgorithm(&(keyPair->pubKey->base));
-    EXPECT_STREQ(alg, g_algNameDSA);
-
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest306, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    ret = keyPair->pubKey->base.getEncoded(&(keyPair->pubKey->base), &blob);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(blob.data, nullptr);
-    ASSERT_NE(blob.len, 0);
-    HcfFree(blob.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest307, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    const char *pkFormat = keyPair->pubKey->base.getFormat(&(keyPair->pubKey->base));
-    EXPECT_STREQ(pkFormat, g_opensslDsaPubKeyFormat);
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest308, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger p = { .data = nullptr, .len = 0 };
-    ret = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_P_BN, &p);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(p.data, nullptr);
-    ASSERT_NE(p.len, 0);
-    HcfFree(p.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest309, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger q = { .data = nullptr, .len = 0 };
-    ret = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_Q_BN, &q);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(q.data, nullptr);
-    ASSERT_NE(q.len, 0);
-    HcfFree(q.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest310, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger g = { .data = nullptr, .len = 0 };
-    ret = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_G_BN, &g);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(g.data, nullptr);
-    ASSERT_NE(g.len, 0);
-    HcfFree(g.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest311, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger pk = { .data = nullptr, .len = 0 };
-    ret = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_PK_BN, &pk);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(pk.data, nullptr);
-    ASSERT_NE(pk.len, 0);
-    HcfFree(pk.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest312, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    const char *skClassName = keyPair->priKey->base.base.getClass();
-    EXPECT_STREQ(skClassName, OPENSSL_DSA_PRIKEY_CLASS);
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest313, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->priKey->base.base.destroy(&(keyPair->priKey->base.base));
-    keyPair->priKey = nullptr;
-
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest314, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    const char *alg = keyPair->priKey->base.getAlgorithm(&(keyPair->priKey->base));
-    EXPECT_STREQ(alg, g_algNameDSA);
-
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest315, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    ret = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &blob);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(blob.data, nullptr);
-    ASSERT_NE(blob.len, 0);
-    HcfFree(blob.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest316, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    const char *pkFormat = keyPair->priKey->base.getFormat(&(keyPair->priKey->base));
-    EXPECT_STREQ(pkFormat, g_opensslDsaPriKeyFormat);
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest317, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger p = { .data = nullptr, .len = 0 };
-    ret = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_P_BN, &p);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(p.data, nullptr);
-    ASSERT_NE(p.len, 0);
-    HcfFree(p.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest318, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger q = { .data = nullptr, .len = 0 };
-    ret = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_Q_BN, &q);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(q.data, nullptr);
-    ASSERT_NE(q.len, 0);
-    HcfFree(q.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest319, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger g = { .data = nullptr, .len = 0 };
-    ret = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_G_BN, &g);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(g.data, nullptr);
-    ASSERT_NE(g.len, 0);
-    HcfFree(g.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest320, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    ret = generator->generateKeyPair(generator, &keyPair);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBigInteger sk = { .data = nullptr, .len = 0 };
-    ret = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_SK_BN, &sk);
-    HcfObjDestroy(keyPair);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sk.data, nullptr);
-    ASSERT_NE(sk.len, 0);
-    HcfFree(sk.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest401, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPubKey *pk = nullptr;
-    ret = generator->generatePubKey(generator, &pk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(pk, nullptr);
-
-    const char *pkClassName = pk->base.base.getClass();
-    EXPECT_STREQ(pkClassName, OPENSSL_DSA_PUBKEY_CLASS);
-    HcfObjDestroy(pk);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest402, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPubKey *pk = nullptr;
-    ret = generator->generatePubKey(generator, &pk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(pk, nullptr);
-
-    pk->base.base.destroy(&(pk->base.base));
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest403, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPubKey *pk = nullptr;
-    ret = generator->generatePubKey(generator, &pk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(pk, nullptr);
-
-    const char *alg = pk->base.getAlgorithm(&(pk->base));
-    EXPECT_STREQ(alg, g_algNameDSA);
-
-    HcfObjDestroy(pk);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest404, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPubKey *pk = nullptr;
-    ret = generator->generatePubKey(generator, &pk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(pk, nullptr);
-
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    ret = pk->base.getEncoded(&(pk->base), &blob);
-    HcfObjDestroy(pk);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(blob.data, nullptr);
-    ASSERT_NE(blob.len, 0);
-    HcfFree(blob.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest405, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPubKey *pk = nullptr;
-    ret = generator->generatePubKey(generator, &pk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(pk, nullptr);
-
-    const char *pkFormat = pk->base.getFormat(&(pk->base));
-    EXPECT_STREQ(pkFormat, g_opensslDsaPubKeyFormat);
-    HcfObjDestroy(pk);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest406, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPubKey *pk = nullptr;
-    ret = generator->generatePubKey(generator, &pk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(pk, nullptr);
-
-    HcfBigInteger p = { .data = nullptr, .len = 0 };
-    ret = pk->getAsyKeySpecBigInteger(pk, DSA_P_BN, &p);
-    HcfObjDestroy(pk);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(p.data, nullptr);
-    ASSERT_NE(p.len, 0);
-    HcfFree(p.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest407, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPubKey *pk = nullptr;
-    ret = generator->generatePubKey(generator, &pk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(pk, nullptr);
-
-    HcfBigInteger q = { .data = nullptr, .len = 0 };
-    ret = pk->getAsyKeySpecBigInteger(pk, DSA_Q_BN, &q);
-    HcfObjDestroy(pk);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(q.data, nullptr);
-    ASSERT_NE(q.len, 0);
-    HcfFree(q.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest408, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPubKey *pk = nullptr;
-    ret = generator->generatePubKey(generator, &pk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(pk, nullptr);
-
-    HcfBigInteger g = { .data = nullptr, .len = 0 };
-    ret = pk->getAsyKeySpecBigInteger(pk, DSA_G_BN, &g);
-    HcfObjDestroy(pk);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(g.data, nullptr);
-    ASSERT_NE(g.len, 0);
-    HcfFree(g.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest409, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPubKey *pk = nullptr;
-    ret = generator->generatePubKey(generator, &pk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(pk, nullptr);
-
-    HcfBigInteger pkBn = { .data = nullptr, .len = 0 };
-    ret = pk->getAsyKeySpecBigInteger(pk, DSA_PK_BN, &pkBn);
-    HcfObjDestroy(pk);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(pkBn.data, nullptr);
-    ASSERT_NE(pkBn.len, 0);
-    HcfFree(pkBn.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest501, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPriKey *sk = nullptr;
-    ret = generator->generatePriKey(generator, &sk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sk, nullptr);
-
-    const char *skClassName = sk->base.base.getClass();
-    EXPECT_STREQ(skClassName, OPENSSL_DSA_PRIKEY_CLASS);
-    HcfObjDestroy(sk);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest502, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPriKey *sk = nullptr;
-    ret = generator->generatePriKey(generator, &sk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sk, nullptr);
-
-    sk->base.base.destroy(&(sk->base.base));
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest503, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPriKey *sk = nullptr;
-    ret = generator->generatePriKey(generator, &sk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sk, nullptr);
-
-    const char *alg = sk->base.getAlgorithm(&(sk->base));
-    EXPECT_STREQ(alg, g_algNameDSA);
-
-    HcfObjDestroy(sk);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest504, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPriKey *sk = nullptr;
-    ret = generator->generatePriKey(generator, &sk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sk, nullptr);
-
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    ret = sk->base.getEncoded(&(sk->base), &blob);
-    HcfObjDestroy(sk);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(blob.data, nullptr);
-    ASSERT_NE(blob.len, 0);
-    HcfFree(blob.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest505, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPriKey *sk = nullptr;
-    ret = generator->generatePriKey(generator, &sk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sk, nullptr);
-
-    const char *skFormat = sk->base.getFormat(&(sk->base));
-    EXPECT_STREQ(skFormat, g_opensslDsaPriKeyFormat);
-    HcfObjDestroy(sk);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest506, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPriKey *sk = nullptr;
-    ret = generator->generatePriKey(generator, &sk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sk, nullptr);
-
-    HcfBigInteger p = { .data = nullptr, .len = 0 };
-    ret = sk->getAsyKeySpecBigInteger(sk, DSA_P_BN, &p);
-    HcfObjDestroy(sk);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(p.data, nullptr);
-    ASSERT_NE(p.len, 0);
-    HcfFree(p.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest507, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPriKey *sk = nullptr;
-    ret = generator->generatePriKey(generator, &sk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sk, nullptr);
-
-    HcfBigInteger q = { .data = nullptr, .len = 0 };
-    ret = sk->getAsyKeySpecBigInteger(sk, DSA_Q_BN, &q);
-    HcfObjDestroy(sk);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(q.data, nullptr);
-    ASSERT_NE(q.len, 0);
-    HcfFree(q.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest508, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPriKey *sk = nullptr;
-    ret = generator->generatePriKey(generator, &sk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sk, nullptr);
-
-    HcfBigInteger g = { .data = nullptr, .len = 0 };
-    ret = sk->getAsyKeySpecBigInteger(sk, DSA_G_BN, &g);
-    HcfObjDestroy(sk);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(g.data, nullptr);
-    ASSERT_NE(g.len, 0);
-    HcfFree(g.data);
-}
-
-HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest, CryptoDsaAsyKeyGeneratorBySpecTest509, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec),
-        &generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    HcfPriKey *sk = nullptr;
-    ret = generator->generatePriKey(generator, &sk);
-    HcfObjDestroy(generator);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(sk, nullptr);
-
-    HcfBigInteger skBn = { .data = nullptr, .len = 0 };
-    ret = sk->getAsyKeySpecBigInteger(sk, DSA_SK_BN, &skBn);
-    HcfObjDestroy(sk);
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(skBn.data, nullptr);
-    ASSERT_NE(skBn.len, 0);
-    HcfFree(skBn.data);
-}
-}
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest104, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->priKey->clearMem(keyPair->priKey);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest105, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->priKey->clearMem(keyPair->priKey);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest106, TestSize.Level1) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ASSERT_EQ(keyPair, nullptr);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest107, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPubKey *pk = nullptr;
+  ret = generator->generatePubKey(generator, &pk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(pk, nullptr);
+
+  HcfObjDestroy(pk);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest108, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPubKey *pk = nullptr;
+  ret = generator->generatePubKey(generator, &pk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(pk, nullptr);
+
+  HcfObjDestroy(pk);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest109, TestSize.Level1) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPubKey *pk = nullptr;
+  ret = generator->generatePubKey(generator, &pk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_INVALID_PARAMS);
+  ASSERT_EQ(pk, nullptr);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest110, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPriKey *sk = nullptr;
+  ret = generator->generatePriKey(generator, &sk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sk, nullptr);
+
+  sk->clearMem(sk);
+  HcfObjDestroy(sk);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest201, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  const char *keyPairClassName = keyPair->base.getClass();
+  EXPECT_STREQ(keyPairClassName, OPENSSL_DSA_KEYPAIR_CLASS);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest202, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+  keyPair->base.destroy(&(keyPair->base));
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest203, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  const char *pkClassName = keyPair->pubKey->base.base.getClass();
+  EXPECT_STREQ(pkClassName, OPENSSL_DSA_PUBKEY_CLASS);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest204, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->pubKey->base.base.destroy(&(keyPair->pubKey->base.base));
+  keyPair->pubKey = nullptr;
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest205, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  const char *alg =
+      keyPair->pubKey->base.getAlgorithm(&(keyPair->pubKey->base));
+  EXPECT_STREQ(alg, g_algNameDSA);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest206, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  ret = keyPair->pubKey->base.getEncoded(&(keyPair->pubKey->base), &blob);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(blob.data, nullptr);
+  ASSERT_NE(blob.len, 0);
+  HcfFree(blob.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest207, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  const char *pkFormat =
+      keyPair->pubKey->base.getFormat(&(keyPair->pubKey->base));
+  EXPECT_STREQ(pkFormat, g_opensslDsaPubKeyFormat);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest208, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger p = {.data = nullptr, .len = 0};
+  ret = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_P_BN, &p);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(p.data, nullptr);
+  ASSERT_NE(p.len, 0);
+  HcfFree(p.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest209, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger q = {.data = nullptr, .len = 0};
+  ret = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_Q_BN, &q);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(q.data, nullptr);
+  ASSERT_NE(q.len, 0);
+  HcfFree(q.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest210, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger g = {.data = nullptr, .len = 0};
+  ret = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_G_BN, &g);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(g.data, nullptr);
+  ASSERT_NE(g.len, 0);
+  HcfFree(g.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest211, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger pk = {.data = nullptr, .len = 0};
+  ret =
+      keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_PK_BN, &pk);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(pk.data, nullptr);
+  ASSERT_NE(pk.len, 0);
+  HcfFree(pk.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest212, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  const char *skClassName = keyPair->priKey->base.base.getClass();
+  EXPECT_STREQ(skClassName, OPENSSL_DSA_PRIKEY_CLASS);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest213, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->priKey->base.base.destroy(&(keyPair->priKey->base.base));
+  keyPair->priKey = nullptr;
+
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest214, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  const char *alg =
+      keyPair->priKey->base.getAlgorithm(&(keyPair->priKey->base));
+  EXPECT_STREQ(alg, g_algNameDSA);
+
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest215, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  ret = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &blob);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(blob.data, nullptr);
+  ASSERT_NE(blob.len, 0);
+  HcfFree(blob.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest216, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  const char *pkFormat =
+      keyPair->priKey->base.getFormat(&(keyPair->priKey->base));
+  EXPECT_STREQ(pkFormat, g_opensslDsaPriKeyFormat);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest217, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger p = {.data = nullptr, .len = 0};
+  ret = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_P_BN, &p);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(p.data, nullptr);
+  ASSERT_NE(p.len, 0);
+  HcfFree(p.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest218, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger q = {.data = nullptr, .len = 0};
+  ret = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_Q_BN, &q);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(q.data, nullptr);
+  ASSERT_NE(q.len, 0);
+  HcfFree(q.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest219, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger g = {.data = nullptr, .len = 0};
+  ret = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_G_BN, &g);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(g.data, nullptr);
+  ASSERT_NE(g.len, 0);
+  HcfFree(g.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest220, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaCommonSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger sk = {.data = nullptr, .len = 0};
+  ret =
+      keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_SK_BN, &sk);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sk.data, nullptr);
+  ASSERT_NE(sk.len, 0);
+  HcfFree(sk.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest301, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  const char *keyPairClassName = keyPair->base.getClass();
+  EXPECT_STREQ(keyPairClassName, OPENSSL_DSA_KEYPAIR_CLASS);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest302, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+  keyPair->base.destroy(&(keyPair->base));
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest303, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  const char *pkClassName = keyPair->pubKey->base.base.getClass();
+  EXPECT_STREQ(pkClassName, OPENSSL_DSA_PUBKEY_CLASS);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest304, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->pubKey->base.base.destroy(&(keyPair->priKey->base.base));
+  keyPair->pubKey = nullptr;
+
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest305, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  const char *alg =
+      keyPair->pubKey->base.getAlgorithm(&(keyPair->pubKey->base));
+  EXPECT_STREQ(alg, g_algNameDSA);
+
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest306, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  ret = keyPair->pubKey->base.getEncoded(&(keyPair->pubKey->base), &blob);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(blob.data, nullptr);
+  ASSERT_NE(blob.len, 0);
+  HcfFree(blob.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest307, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  const char *pkFormat =
+      keyPair->pubKey->base.getFormat(&(keyPair->pubKey->base));
+  EXPECT_STREQ(pkFormat, g_opensslDsaPubKeyFormat);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest308, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger p = {.data = nullptr, .len = 0};
+  ret = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_P_BN, &p);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(p.data, nullptr);
+  ASSERT_NE(p.len, 0);
+  HcfFree(p.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest309, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger q = {.data = nullptr, .len = 0};
+  ret = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_Q_BN, &q);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(q.data, nullptr);
+  ASSERT_NE(q.len, 0);
+  HcfFree(q.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest310, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger g = {.data = nullptr, .len = 0};
+  ret = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_G_BN, &g);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(g.data, nullptr);
+  ASSERT_NE(g.len, 0);
+  HcfFree(g.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest311, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger pk = {.data = nullptr, .len = 0};
+  ret =
+      keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DSA_PK_BN, &pk);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(pk.data, nullptr);
+  ASSERT_NE(pk.len, 0);
+  HcfFree(pk.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest312, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  const char *skClassName = keyPair->priKey->base.base.getClass();
+  EXPECT_STREQ(skClassName, OPENSSL_DSA_PRIKEY_CLASS);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest313, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->priKey->base.base.destroy(&(keyPair->priKey->base.base));
+  keyPair->priKey = nullptr;
+
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest314, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  const char *alg =
+      keyPair->priKey->base.getAlgorithm(&(keyPair->priKey->base));
+  EXPECT_STREQ(alg, g_algNameDSA);
+
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest315, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  ret = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &blob);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(blob.data, nullptr);
+  ASSERT_NE(blob.len, 0);
+  HcfFree(blob.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest316, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  const char *pkFormat =
+      keyPair->priKey->base.getFormat(&(keyPair->priKey->base));
+  EXPECT_STREQ(pkFormat, g_opensslDsaPriKeyFormat);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest317, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger p = {.data = nullptr, .len = 0};
+  ret = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_P_BN, &p);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(p.data, nullptr);
+  ASSERT_NE(p.len, 0);
+  HcfFree(p.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest318, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger q = {.data = nullptr, .len = 0};
+  ret = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_Q_BN, &q);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(q.data, nullptr);
+  ASSERT_NE(q.len, 0);
+  HcfFree(q.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest319, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger g = {.data = nullptr, .len = 0};
+  ret = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_G_BN, &g);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(g.data, nullptr);
+  ASSERT_NE(g.len, 0);
+  HcfFree(g.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest320, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  ret = generator->generateKeyPair(generator, &keyPair);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBigInteger sk = {.data = nullptr, .len = 0};
+  ret =
+      keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, DSA_SK_BN, &sk);
+  HcfObjDestroy(keyPair);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sk.data, nullptr);
+  ASSERT_NE(sk.len, 0);
+  HcfFree(sk.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest401, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPubKey *pk = nullptr;
+  ret = generator->generatePubKey(generator, &pk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(pk, nullptr);
+
+  const char *pkClassName = pk->base.base.getClass();
+  EXPECT_STREQ(pkClassName, OPENSSL_DSA_PUBKEY_CLASS);
+  HcfObjDestroy(pk);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest402, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPubKey *pk = nullptr;
+  ret = generator->generatePubKey(generator, &pk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(pk, nullptr);
+
+  pk->base.base.destroy(&(pk->base.base));
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest403, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPubKey *pk = nullptr;
+  ret = generator->generatePubKey(generator, &pk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(pk, nullptr);
+
+  const char *alg = pk->base.getAlgorithm(&(pk->base));
+  EXPECT_STREQ(alg, g_algNameDSA);
+
+  HcfObjDestroy(pk);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest404, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPubKey *pk = nullptr;
+  ret = generator->generatePubKey(generator, &pk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(pk, nullptr);
+
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  ret = pk->base.getEncoded(&(pk->base), &blob);
+  HcfObjDestroy(pk);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(blob.data, nullptr);
+  ASSERT_NE(blob.len, 0);
+  HcfFree(blob.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest405, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPubKey *pk = nullptr;
+  ret = generator->generatePubKey(generator, &pk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(pk, nullptr);
+
+  const char *pkFormat = pk->base.getFormat(&(pk->base));
+  EXPECT_STREQ(pkFormat, g_opensslDsaPubKeyFormat);
+  HcfObjDestroy(pk);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest406, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPubKey *pk = nullptr;
+  ret = generator->generatePubKey(generator, &pk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(pk, nullptr);
+
+  HcfBigInteger p = {.data = nullptr, .len = 0};
+  ret = pk->getAsyKeySpecBigInteger(pk, DSA_P_BN, &p);
+  HcfObjDestroy(pk);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(p.data, nullptr);
+  ASSERT_NE(p.len, 0);
+  HcfFree(p.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest407, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaPkSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPubKey *pk = nullptr;
+  ret = generator->generatePubKey(generator, &pk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(pk, nullptr);
+
+  HcfBigInteger q = {.data = nullptr, .len = 0};
+  ret = pk->getAsyKeySpecBigInteger(pk, DSA_Q_BN, &q);
+  HcfObjDestroy(pk);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(q.data, nullptr);
+  ASSERT_NE(q.len, 0);
+  HcfFree(q.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest408, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPubKey *pk = nullptr;
+  ret = generator->generatePubKey(generator, &pk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(pk, nullptr);
+
+  HcfBigInteger g = {.data = nullptr, .len = 0};
+  ret = pk->getAsyKeySpecBigInteger(pk, DSA_G_BN, &g);
+  HcfObjDestroy(pk);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(g.data, nullptr);
+  ASSERT_NE(g.len, 0);
+  HcfFree(g.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest409, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPubKey *pk = nullptr;
+  ret = generator->generatePubKey(generator, &pk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(pk, nullptr);
+
+  HcfBigInteger pkBn = {.data = nullptr, .len = 0};
+  ret = pk->getAsyKeySpecBigInteger(pk, DSA_PK_BN, &pkBn);
+  HcfObjDestroy(pk);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(pkBn.data, nullptr);
+  ASSERT_NE(pkBn.len, 0);
+  HcfFree(pkBn.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest501, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPriKey *sk = nullptr;
+  ret = generator->generatePriKey(generator, &sk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sk, nullptr);
+
+  const char *skClassName = sk->base.base.getClass();
+  EXPECT_STREQ(skClassName, OPENSSL_DSA_PRIKEY_CLASS);
+  HcfObjDestroy(sk);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest502, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPriKey *sk = nullptr;
+  ret = generator->generatePriKey(generator, &sk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sk, nullptr);
+
+  sk->base.base.destroy(&(sk->base.base));
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest503, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPriKey *sk = nullptr;
+  ret = generator->generatePriKey(generator, &sk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sk, nullptr);
+
+  const char *alg = sk->base.getAlgorithm(&(sk->base));
+  EXPECT_STREQ(alg, g_algNameDSA);
+
+  HcfObjDestroy(sk);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest504, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPriKey *sk = nullptr;
+  ret = generator->generatePriKey(generator, &sk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sk, nullptr);
+
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  ret = sk->base.getEncoded(&(sk->base), &blob);
+  HcfObjDestroy(sk);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(blob.data, nullptr);
+  ASSERT_NE(blob.len, 0);
+  HcfFree(blob.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest505, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPriKey *sk = nullptr;
+  ret = generator->generatePriKey(generator, &sk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sk, nullptr);
+
+  const char *skFormat = sk->base.getFormat(&(sk->base));
+  EXPECT_STREQ(skFormat, g_opensslDsaPriKeyFormat);
+  HcfObjDestroy(sk);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest506, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPriKey *sk = nullptr;
+  ret = generator->generatePriKey(generator, &sk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sk, nullptr);
+
+  HcfBigInteger p = {.data = nullptr, .len = 0};
+  ret = sk->getAsyKeySpecBigInteger(sk, DSA_P_BN, &p);
+  HcfObjDestroy(sk);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(p.data, nullptr);
+  ASSERT_NE(p.len, 0);
+  HcfFree(p.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest507, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPriKey *sk = nullptr;
+  ret = generator->generatePriKey(generator, &sk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sk, nullptr);
+
+  HcfBigInteger q = {.data = nullptr, .len = 0};
+  ret = sk->getAsyKeySpecBigInteger(sk, DSA_Q_BN, &q);
+  HcfObjDestroy(sk);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(q.data, nullptr);
+  ASSERT_NE(q.len, 0);
+  HcfFree(q.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest508, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPriKey *sk = nullptr;
+  ret = generator->generatePriKey(generator, &sk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sk, nullptr);
+
+  HcfBigInteger g = {.data = nullptr, .len = 0};
+  ret = sk->getAsyKeySpecBigInteger(sk, DSA_G_BN, &g);
+  HcfObjDestroy(sk);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(g.data, nullptr);
+  ASSERT_NE(g.len, 0);
+  HcfFree(g.data);
+}
+
+HWTEST_F(CryptoDsaAsyKeyGeneratorBySpecTest,
+         CryptoDsaAsyKeyGeneratorBySpecTest509, TestSize.Level0) {
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult ret = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&dsaKeyPairSpec), &generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  HcfPriKey *sk = nullptr;
+  ret = generator->generatePriKey(generator, &sk);
+  HcfObjDestroy(generator);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(sk, nullptr);
+
+  HcfBigInteger skBn = {.data = nullptr, .len = 0};
+  ret = sk->getAsyKeySpecBigInteger(sk, DSA_SK_BN, &skBn);
+  HcfObjDestroy(sk);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(skBn.data, nullptr);
+  ASSERT_NE(skBn.len, 0);
+  HcfFree(skBn.data);
+}
+} // namespace

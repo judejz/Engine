@@ -97,8 +97,8 @@ HWTEST_F(RsFrameReportTest, RenderStart001, TestSize.Level1)
     RsFrameReport& fr = RsFrameReport::GetInstance();
     EXPECT_EQ(fr.renderStartFunc_, nullptr);
     uint64_t timestamp = static_cast<uint64_t>(
-        std::chrono::duration_cast<std::chrono::milliseconds>(
-        std::chrono::steady_clock::now().time_since_epoch()).count());
+        std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch())
+            .count());
     fr.RenderStart(timestamp);
     EXPECT_NE(fr.renderStartFunc_, nullptr);
     fr.RenderStart(timestamp);

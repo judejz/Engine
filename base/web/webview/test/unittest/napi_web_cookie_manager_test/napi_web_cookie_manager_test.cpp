@@ -16,10 +16,10 @@
 #include <gtest/gtest.h>
 
 #define private public
+#include "nweb.h"
 #include "nweb_adapter_helper.h"
 #include "nweb_cookie_manager.h"
 #include "nweb_helper.h"
-#include "nweb.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -38,17 +38,13 @@ public:
     void TearDown();
 };
 
-void NapiWebCookieManagerTest::SetUpTestCase(void)
-{}
+void NapiWebCookieManagerTest::SetUpTestCase(void) {}
 
-void NapiWebCookieManagerTest::TearDownTestCase(void)
-{}
+void NapiWebCookieManagerTest::TearDownTestCase(void) {}
 
-void NapiWebCookieManagerTest::SetUp(void)
-{}
+void NapiWebCookieManagerTest::SetUp(void) {}
 
-void NapiWebCookieManagerTest::TearDown(void)
-{}
+void NapiWebCookieManagerTest::TearDown(void) {}
 
 /**
  * @tc.name: NapiWebCookieManagerTest_001

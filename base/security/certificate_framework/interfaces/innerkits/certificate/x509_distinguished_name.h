@@ -26,31 +26,33 @@
 typedef struct HcfX509DistinguishedName HcfX509DistinguishedName;
 
 struct HcfX509DistinguishedName {
-    CfObjectBase base;
+  CfObjectBase base;
 
-    /** Get encode from Distinguished Name. */
-    CfResult (*getEncode)(HcfX509DistinguishedName *self, CfEncodingBlob *out);
+  /** Get encode from Distinguished Name. */
+  CfResult (*getEncode)(HcfX509DistinguishedName *self, CfEncodingBlob *out);
 
-    /** Get name from Distinguished Name. */
-    CfResult (*getName)(HcfX509DistinguishedName *self, CfBlob *type, CfBlob *out, CfArray *outArr);
+  /** Get name from Distinguished Name. */
+  CfResult (*getName)(HcfX509DistinguishedName *self, CfBlob *type, CfBlob *out,
+                      CfArray *outArr);
 };
 
 typedef struct HcfX509Attribute HcfX509Attribute;
 struct HcfX509Attribute {
-    CfBlob *AttributeType;           // AttributeType : Uint8Array DER format
-    CfBlob *AttributeValue;          // AttributeValue : Uint8Array  DER format
+  CfBlob *AttributeType;  // AttributeType : Uint8Array DER format
+  CfBlob *AttributeValue; // AttributeValue : Uint8Array  DER format
 };
 
 typedef struct {
-    HcfX509Attribute **data;
-    uint32_t count;
+  HcfX509Attribute **data;
+  uint32_t count;
 } HcfX509DistinguishedNameArray;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-CfResult HcfX509DistinguishedNameCreate(const CfBlob *inStream, bool bString, HcfX509DistinguishedName **returnObj);
+CfResult HcfX509DistinguishedNameCreate(const CfBlob *inStream, bool bString,
+                                        HcfX509DistinguishedName **returnObj);
 
 #ifdef __cplusplus
 }

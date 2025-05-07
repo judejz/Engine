@@ -17,92 +17,89 @@
 
 namespace OHOS {
 namespace AudioStandard {
-napi_status NapiAudioError::ThrowError(napi_env env, const char *napiMessage, int32_t napiCode)
-{
-    napi_value message = nullptr;
-    napi_value code = nullptr;
-    napi_value result = nullptr;
-    napi_create_string_utf8(env, napiMessage, NAPI_AUTO_LENGTH, &message);
-    napi_create_error(env, nullptr, message, &result);
-    napi_create_int32(env, napiCode, &code);
-    napi_set_named_property(env, result, "code", code);
-    napi_throw(env, result);
-    return napi_ok;
+napi_status NapiAudioError::ThrowError(napi_env env, const char *napiMessage,
+                                       int32_t napiCode) {
+  napi_value message = nullptr;
+  napi_value code = nullptr;
+  napi_value result = nullptr;
+  napi_create_string_utf8(env, napiMessage, NAPI_AUTO_LENGTH, &message);
+  napi_create_error(env, nullptr, message, &result);
+  napi_create_int32(env, napiCode, &code);
+  napi_set_named_property(env, result, "code", code);
+  napi_throw(env, result);
+  return napi_ok;
 }
 
-void NapiAudioError::ThrowError(napi_env env, int32_t code)
-{
-    std::string messageValue = GetMessageByCode(code);
-    napi_throw_error(env, (std::to_string(code)).c_str(), messageValue.c_str());
+void NapiAudioError::ThrowError(napi_env env, int32_t code) {
+  std::string messageValue = GetMessageByCode(code);
+  napi_throw_error(env, (std::to_string(code)).c_str(), messageValue.c_str());
 }
 
-void NapiAudioError::ThrowError(napi_env env, int32_t code, const std::string &errMessage)
-{
-    std::string messageValue;
-    if (code == NAPI_ERR_INVALID_PARAM || code == NAPI_ERR_INPUT_INVALID) {
-        messageValue = errMessage;
-    } else {
-        messageValue = GetMessageByCode(code);
-    }
-    napi_throw_error(env, (std::to_string(code)).c_str(), messageValue.c_str());
+void NapiAudioError::ThrowError(napi_env env, int32_t code,
+                                const std::string &errMessage) {
+  std::string messageValue;
+  if (code == NAPI_ERR_INVALID_PARAM || code == NAPI_ERR_INPUT_INVALID) {
+    messageValue = errMessage;
+  } else {
+    messageValue = GetMessageByCode(code);
+  }
+  napi_throw_error(env, (std::to_string(code)).c_str(), messageValue.c_str());
 }
 
-napi_value NapiAudioError::ThrowErrorAndReturn(napi_env env, int32_t errCode)
-{
-    ThrowError(env, errCode);
-    return nullptr;
+napi_value NapiAudioError::ThrowErrorAndReturn(napi_env env, int32_t errCode) {
+  ThrowError(env, errCode);
+  return nullptr;
 }
 
-napi_value NapiAudioError::ThrowErrorAndReturn(napi_env env, int32_t errCode, const std::string &errMessage)
-{
-    ThrowError(env, errCode, errMessage);
-    return nullptr;
+napi_value NapiAudioError::ThrowErrorAndReturn(napi_env env, int32_t errCode,
+                                               const std::string &errMessage) {
+  ThrowError(env, errCode, errMessage);
+  return nullptr;
 }
 
-std::string NapiAudioError::GetMessageByCode(int32_t &code)
-{
-    std::string errMessage;
-    switch (code) {
-        case NAPI_ERR_INVALID_PARAM:
-            errMessage = NAPI_ERR_INVALID_PARAM_INFO;
-            break;
-        case NAPI_ERR_NO_MEMORY:
-            errMessage = NAPI_ERR_NO_MEMORY_INFO;
-            break;
-        case NAPI_ERR_ILLEGAL_STATE:
-            errMessage = NAPI_ERR_ILLEGAL_STATE_INFO;
-            break;
-        case NAPI_ERR_UNSUPPORTED:
-        case ERR_NOT_SUPPORTED:
-            errMessage = NAPI_ERR_UNSUPPORTED_INFO;
-            code = NAPI_ERR_UNSUPPORTED;
-            break;
-        case NAPI_ERR_TIMEOUT:
-            errMessage = NAPI_ERR_TIMEOUT_INFO;
-            break;
-        case NAPI_ERR_STREAM_LIMIT:
-            errMessage = NAPI_ERR_STREAM_LIMIT_INFO;
-            break;
-        case NAPI_ERR_SYSTEM:
-            errMessage = NAPI_ERR_SYSTEM_INFO;
-            break;
-        case NAPI_ERR_INPUT_INVALID:
-            errMessage = NAPI_ERR_INPUT_INVALID_INFO;
-            break;
-        case NAPI_ERR_PERMISSION_DENIED:
-        case ERR_PERMISSION_DENIED:
-            errMessage = NAPI_ERROR_PERMISSION_DENIED_INFO;
-            code = NAPI_ERR_PERMISSION_DENIED;
-            break;
-        case NAPI_ERR_NO_PERMISSION:
-            errMessage = NAPI_ERR_NO_PERMISSION_INFO;
-            break;
-        default:
-            errMessage = NAPI_ERR_SYSTEM_INFO;
-            code = NAPI_ERR_SYSTEM;
-            break;
-    }
-    return errMessage;
+std::string NapiAudioError::GetMessageByCode(int32_t &code) {
+  std::string errMessage;
+  switch (code) {
+  case NAPI_ERR_INVALID_PARAM:
+    errMessage = NAPI_ERR_INVALID_PARAM_INFO;
+    break;
+  case NAPI_ERR_NO_MEMORY:
+    errMessage = NAPI_ERR_NO_MEMORY_INFO;
+    break;
+  case NAPI_ERR_ILLEGAL_STATE:
+    errMessage = NAPI_ERR_ILLEGAL_STATE_INFO;
+    break;
+  case NAPI_ERR_UNSUPPORTED:
+  case ERR_NOT_SUPPORTED:
+    errMessage = NAPI_ERR_UNSUPPORTED_INFO;
+    code = NAPI_ERR_UNSUPPORTED;
+    break;
+  case NAPI_ERR_TIMEOUT:
+    errMessage = NAPI_ERR_TIMEOUT_INFO;
+    break;
+  case NAPI_ERR_STREAM_LIMIT:
+    errMessage = NAPI_ERR_STREAM_LIMIT_INFO;
+    break;
+  case NAPI_ERR_SYSTEM:
+    errMessage = NAPI_ERR_SYSTEM_INFO;
+    break;
+  case NAPI_ERR_INPUT_INVALID:
+    errMessage = NAPI_ERR_INPUT_INVALID_INFO;
+    break;
+  case NAPI_ERR_PERMISSION_DENIED:
+  case ERR_PERMISSION_DENIED:
+    errMessage = NAPI_ERROR_PERMISSION_DENIED_INFO;
+    code = NAPI_ERR_PERMISSION_DENIED;
+    break;
+  case NAPI_ERR_NO_PERMISSION:
+    errMessage = NAPI_ERR_NO_PERMISSION_INFO;
+    break;
+  default:
+    errMessage = NAPI_ERR_SYSTEM_INFO;
+    code = NAPI_ERR_SYSTEM;
+    break;
+  }
+  return errMessage;
 }
 } // namespace AudioStandard
 } // namespace OHOS

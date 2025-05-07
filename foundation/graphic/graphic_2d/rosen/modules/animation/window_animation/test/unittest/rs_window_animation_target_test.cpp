@@ -14,8 +14,8 @@
  */
 
 #include "gtest/gtest.h"
-
 #include "rs_window_animation_target.h"
+
 #include "ui/rs_surface_node.h"
 
 using namespace testing;
@@ -123,7 +123,7 @@ HWTEST_F(RSWindowAnimationTargetTest, ReadFromParcel001, TestSize.Level1)
     windowAnimationTarget->Marshalling(parcel);
     res = windowAnimationTarget->ReadFromParcel(parcel);
     ASSERT_EQ(res, true);
-    
+
     Parcel parcelNull;
     windowAnimationTarget->surfaceNode_ = nullptr;
     windowAnimationTarget->Marshalling(parcelNull);

@@ -26,29 +26,29 @@ namespace MMI {
 InputInterceptorManager::InputInterceptorManager() {}
 InputInterceptorManager::~InputInterceptorManager() {}
 
-int32_t InputInterceptorManager::AddInterceptor(std::shared_ptr<IInputEventConsumer> interceptor,
-    HandleEventType eventType)
-{
-    if (interceptor == nullptr) {
-        MMI_HILOGE("No interceptor was specified.");
-        return INVALID_HANDLER_ID;
-    }
-    return AddHandler(InputHandlerType::INTERCEPTOR, interceptor, eventType);
+int32_t InputInterceptorManager::AddInterceptor(
+    std::shared_ptr<IInputEventConsumer> interceptor,
+    HandleEventType eventType) {
+  if (interceptor == nullptr) {
+    MMI_HILOGE("No interceptor was specified.");
+    return INVALID_HANDLER_ID;
+  }
+  return AddHandler(InputHandlerType::INTERCEPTOR, interceptor, eventType);
 }
 
-int32_t InputInterceptorManager::AddInterceptor(std::shared_ptr<IInputEventConsumer> interceptor,
-    HandleEventType eventType, int32_t priority, uint32_t deviceTags)
-{
-    if (interceptor == nullptr) {
-        MMI_HILOGE("No interceptor was specified.");
-        return INVALID_HANDLER_ID;
-    }
-    return AddHandler(InputHandlerType::INTERCEPTOR, interceptor, eventType, priority, deviceTags);
+int32_t InputInterceptorManager::AddInterceptor(
+    std::shared_ptr<IInputEventConsumer> interceptor, HandleEventType eventType,
+    int32_t priority, uint32_t deviceTags) {
+  if (interceptor == nullptr) {
+    MMI_HILOGE("No interceptor was specified.");
+    return INVALID_HANDLER_ID;
+  }
+  return AddHandler(InputHandlerType::INTERCEPTOR, interceptor, eventType,
+                    priority, deviceTags);
 }
 
-void InputInterceptorManager::RemoveInterceptor(int32_t interceptorId)
-{
-    RemoveHandler(interceptorId, InputHandlerType::INTERCEPTOR);
+void InputInterceptorManager::RemoveInterceptor(int32_t interceptorId) {
+  RemoveHandler(interceptorId, InputHandlerType::INTERCEPTOR);
 }
 } // namespace MMI
 } // namespace OHOS

@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TOGGLE_TOGGLE_COMPONENT_H
 
 #include "base/geometry/dimension.h"
-#include "core/pipeline/base/sole_child_component.h"
 #include "core/components_v2/common/common_def.h"
+#include "core/pipeline/base/sole_child_component.h"
 
 namespace OHOS::Ace {
 

@@ -45,195 +45,220 @@ constexpr const char *VERIFY_MODE_NAME = "isBidirectionalAuthentication";
 constexpr const char *SKIP_REMOTE_VALIDATION = "skipRemoteValidation";
 constexpr uint32_t CA_CHAIN_LENGTH = 1000;
 constexpr uint32_t PROTOCOLS_SIZE = 10;
-constexpr std::string_view PARSE_ERROR = "options is not type of TLSConnectOptions";
+constexpr std::string_view PARSE_ERROR =
+    "options is not type of TLSConnectOptions";
 
-bool ReadNecessaryOptions(napi_env env, napi_value secureOptions, TLSSecureOptions &secureOption)
-{
-    if (!NapiUtils::HasNamedProperty(env, secureOptions, CA_NAME)) {
-        NETSTACK_LOGD("use default ca certification");
+bool ReadNecessaryOptions(napi_env env, napi_value secureOptions,
+                          TLSSecureOptions &secureOption) {
+  if (!NapiUtils::HasNamedProperty(env, secureOptions, CA_NAME)) {
+    NETSTACK_LOGD("use default ca certification");
+  }
+  napi_value caCert = NapiUtils::GetNamedProperty(env, secureOptions, CA_NAME);
+  std::vector<std::string> caVec;
+  if (NapiUtils::GetValueType(env, caCert) == napi_string) {
+    std::string ca =
+        NapiUtils::GetStringPropertyUtf8(env, secureOptions, CA_NAME);
+    caVec.push_back(ca);
+  }
+  if (NapiUtils::GetValueType(env, caCert) == napi_object) {
+    uint32_t arrayLong = NapiUtils::GetArrayLength(env, caCert);
+    if (arrayLong > CA_CHAIN_LENGTH) {
+      return false;
     }
-    napi_value caCert = NapiUtils::GetNamedProperty(env, secureOptions, CA_NAME);
-    std::vector<std::string> caVec;
-    if (NapiUtils::GetValueType(env, caCert) == napi_string) {
-        std::string ca = NapiUtils::GetStringPropertyUtf8(env, secureOptions, CA_NAME);
-        caVec.push_back(ca);
+    napi_value element = nullptr;
+    for (uint32_t i = 0; i < arrayLong; i++) {
+      element = NapiUtils::GetArrayElement(env, caCert, i);
+      std::string ca = NapiUtils::GetStringFromValueUtf8(env, element);
+      caVec.push_back(ca);
     }
-    if (NapiUtils::GetValueType(env, caCert) == napi_object) {
-        uint32_t arrayLong = NapiUtils::GetArrayLength(env, caCert);
-        if (arrayLong > CA_CHAIN_LENGTH) {
-            return false;
-        }
-        napi_value element = nullptr;
-        for (uint32_t i = 0; i < arrayLong; i++) {
-            element = NapiUtils::GetArrayElement(env, caCert, i);
-            std::string ca = NapiUtils::GetStringFromValueUtf8(env, element);
-            caVec.push_back(ca);
-        }
-    }
-    secureOption.SetCaChain(caVec);
+  }
+  secureOption.SetCaChain(caVec);
 
-    if (NapiUtils::HasNamedProperty(env, secureOptions, KEY_NAME)) {
-        secureOption.SetKey(SecureData(NapiUtils::GetStringPropertyUtf8(env, secureOptions, KEY_NAME)));
-    }
-    if (NapiUtils::HasNamedProperty(env, secureOptions, CERT_NAME)) {
-        secureOption.SetCert(NapiUtils::GetStringPropertyUtf8(env, secureOptions, CERT_NAME));
-    }
-    if (NapiUtils::HasNamedProperty(env, secureOptions, VERIFY_MODE_NAME)) {
-        VerifyMode tempVerifyMode = !NapiUtils::GetBooleanProperty(env, secureOptions, VERIFY_MODE_NAME)
-                                        ? VerifyMode::ONE_WAY_MODE
-                                        : VerifyMode::TWO_WAY_MODE;
-        secureOption.SetVerifyMode(tempVerifyMode);
-    } else {
-        secureOption.SetVerifyMode(VerifyMode::ONE_WAY_MODE);
-    }
-    return true;
+  if (NapiUtils::HasNamedProperty(env, secureOptions, KEY_NAME)) {
+    secureOption.SetKey(SecureData(
+        NapiUtils::GetStringPropertyUtf8(env, secureOptions, KEY_NAME)));
+  }
+  if (NapiUtils::HasNamedProperty(env, secureOptions, CERT_NAME)) {
+    secureOption.SetCert(
+        NapiUtils::GetStringPropertyUtf8(env, secureOptions, CERT_NAME));
+  }
+  if (NapiUtils::HasNamedProperty(env, secureOptions, VERIFY_MODE_NAME)) {
+    VerifyMode tempVerifyMode =
+        !NapiUtils::GetBooleanProperty(env, secureOptions, VERIFY_MODE_NAME)
+            ? VerifyMode::ONE_WAY_MODE
+            : VerifyMode::TWO_WAY_MODE;
+    secureOption.SetVerifyMode(tempVerifyMode);
+  } else {
+    secureOption.SetVerifyMode(VerifyMode::ONE_WAY_MODE);
+  }
+  return true;
 }
 } // namespace
 
-TLSConnectContext::TLSConnectContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+TLSConnectContext::TLSConnectContext(napi_env env, EventManager *manager)
+    : BaseContext(env, manager) {}
 
-void TLSConnectContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        return;
-    }
-    connectOptions_ = ReadTLSConnectOptions(GetEnv(), params);
+void TLSConnectContext::ParseParams(napi_value *params, size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    return;
+  }
+  connectOptions_ = ReadTLSConnectOptions(GetEnv(), params);
 
-    if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_1]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
+  if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_1]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-bool TLSConnectContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_JUST_OPTIONS) {
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) != napi_object) {
-            NETSTACK_LOGE("tlsConnectContext first param is not object");
-            SetNeedThrowException(true);
-            SetError(PARSE_ERROR_CODE, PARSE_ERROR.data());
-            return false;
-        }
-        return true;
+bool TLSConnectContext::CheckParamsType(napi_value *params,
+                                        size_t paramsCount) {
+  if (paramsCount == PARAM_JUST_OPTIONS) {
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) != napi_object) {
+      NETSTACK_LOGE("tlsConnectContext first param is not object");
+      SetNeedThrowException(true);
+      SetError(PARSE_ERROR_CODE, PARSE_ERROR.data());
+      return false;
     }
+    return true;
+  }
 
-    if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) != napi_object) {
-            NETSTACK_LOGE("tls ConnectContext first param is not object");
-            SetNeedThrowException(true);
-            SetError(PARSE_ERROR_CODE, PARSE_ERROR.data());
-            return false;
-        }
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) != napi_function) {
-            NETSTACK_LOGE("tls ConnectContext second param is not function");
-            return false;
-        }
-        return true;
+  if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) != napi_object) {
+      NETSTACK_LOGE("tls ConnectContext first param is not object");
+      SetNeedThrowException(true);
+      SetError(PARSE_ERROR_CODE, PARSE_ERROR.data());
+      return false;
     }
-    return false;
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) !=
+        napi_function) {
+      NETSTACK_LOGE("tls ConnectContext second param is not function");
+      return false;
+    }
+    return true;
+  }
+  return false;
 }
 
-TLSConnectOptions TLSConnectContext::ReadTLSConnectOptions(napi_env env, napi_value *params)
-{
-    TLSConnectOptions options;
-    Socket::NetAddress address = ReadNetAddress(GetEnv(), params);
-    TLSSecureOptions secureOption = ReadTLSSecureOptions(GetEnv(), params);
-    options.SetNetAddress(address);
-    options.SetTlsSecureOptions(secureOption);
-    if (NapiUtils::HasNamedProperty(GetEnv(), params[0], ALPN_PROTOCOLS)) {
-        napi_value alpnProtocols = NapiUtils::GetNamedProperty(GetEnv(), params[0], ALPN_PROTOCOLS);
-        uint32_t arrayLength = NapiUtils::GetArrayLength(GetEnv(), alpnProtocols);
-        arrayLength = arrayLength > PROTOCOLS_SIZE ? PROTOCOLS_SIZE : arrayLength;
-        napi_value elementValue = nullptr;
-        std::vector<std::string> alpnProtocolVec;
-        for (uint32_t i = 0; i < arrayLength; i++) {
-            elementValue = NapiUtils::GetArrayElement(GetEnv(), alpnProtocols, i);
-            std::string alpnProtocol = NapiUtils::GetStringFromValueUtf8(GetEnv(), elementValue);
-            alpnProtocolVec.push_back(alpnProtocol);
-        }
-        options.SetAlpnProtocols(alpnProtocolVec);
+TLSConnectOptions TLSConnectContext::ReadTLSConnectOptions(napi_env env,
+                                                           napi_value *params) {
+  TLSConnectOptions options;
+  Socket::NetAddress address = ReadNetAddress(GetEnv(), params);
+  TLSSecureOptions secureOption = ReadTLSSecureOptions(GetEnv(), params);
+  options.SetNetAddress(address);
+  options.SetTlsSecureOptions(secureOption);
+  if (NapiUtils::HasNamedProperty(GetEnv(), params[0], ALPN_PROTOCOLS)) {
+    napi_value alpnProtocols =
+        NapiUtils::GetNamedProperty(GetEnv(), params[0], ALPN_PROTOCOLS);
+    uint32_t arrayLength = NapiUtils::GetArrayLength(GetEnv(), alpnProtocols);
+    arrayLength = arrayLength > PROTOCOLS_SIZE ? PROTOCOLS_SIZE : arrayLength;
+    napi_value elementValue = nullptr;
+    std::vector<std::string> alpnProtocolVec;
+    for (uint32_t i = 0; i < arrayLength; i++) {
+      elementValue = NapiUtils::GetArrayElement(GetEnv(), alpnProtocols, i);
+      std::string alpnProtocol =
+          NapiUtils::GetStringFromValueUtf8(GetEnv(), elementValue);
+      alpnProtocolVec.push_back(alpnProtocol);
     }
+    options.SetAlpnProtocols(alpnProtocolVec);
+  }
 
-    if (NapiUtils::HasNamedProperty(GetEnv(), params[0], SKIP_REMOTE_VALIDATION)) {
-        bool whetherToSkip = NapiUtils::GetBooleanProperty(GetEnv(), params[0], SKIP_REMOTE_VALIDATION);
-        options.SetSkipRemoteValidation(whetherToSkip);
-    }
+  if (NapiUtils::HasNamedProperty(GetEnv(), params[0],
+                                  SKIP_REMOTE_VALIDATION)) {
+    bool whetherToSkip = NapiUtils::GetBooleanProperty(GetEnv(), params[0],
+                                                       SKIP_REMOTE_VALIDATION);
+    options.SetSkipRemoteValidation(whetherToSkip);
+  }
 
-    return options;
+  return options;
 }
 
-TLSSecureOptions TLSConnectContext::ReadTLSSecureOptions(napi_env env, napi_value *params)
-{
-    TLSSecureOptions secureOption;
+TLSSecureOptions TLSConnectContext::ReadTLSSecureOptions(napi_env env,
+                                                         napi_value *params) {
+  TLSSecureOptions secureOption;
 
-    if (!NapiUtils::HasNamedProperty(GetEnv(), params[ARG_INDEX_0], SECURE_OPTIONS)) {
-        return secureOption;
-    }
-    napi_value secureOptions = NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0], SECURE_OPTIONS);
-    if (!ReadNecessaryOptions(env, secureOptions, secureOption)) {
-        return secureOption;
-    }
-
-    if (NapiUtils::HasNamedProperty(GetEnv(), secureOptions, PASSWD_NAME)) {
-        secureOption.SetKeyPass(SecureData(NapiUtils::GetStringPropertyUtf8(env, secureOptions, PASSWD_NAME)));
-    }
-
-    if (NapiUtils::HasNamedProperty(GetEnv(), secureOptions, PROTOCOLS_NAME)) {
-        napi_value protocolValue = NapiUtils::GetNamedProperty(env, secureOptions, PROTOCOLS_NAME);
-        std::vector<std::string> protocolVec;
-        if (NapiUtils::GetValueType(env, protocolValue) == napi_string) {
-            std::string protocolStr = NapiUtils::GetStringFromValueUtf8(env, protocolValue);
-            protocolVec.push_back(std::move(protocolStr));
-        } else if (NapiUtils::IsArray(env, protocolValue)) {
-            uint32_t num = NapiUtils::GetArrayLength(GetEnv(), protocolValue);
-            num = num > PROTOCOLS_SIZE ? PROTOCOLS_SIZE : num;
-            protocolVec.reserve(num);
-            napi_value element = nullptr;
-            for (uint32_t i = 0; i < num; i++) {
-                element = NapiUtils::GetArrayElement(GetEnv(), protocolValue, i);
-                std::string protocol = NapiUtils::GetStringFromValueUtf8(GetEnv(), element);
-                protocolVec.push_back(std::move(protocol));
-            }
-        }
-        secureOption.SetProtocolChain(protocolVec);
-    }
-
-    if (NapiUtils::HasNamedProperty(GetEnv(), secureOptions, SIGNATURE_ALGORITHMS)) {
-        std::string signatureAlgorithms = NapiUtils::GetStringPropertyUtf8(env, secureOptions, SIGNATURE_ALGORITHMS);
-        secureOption.SetSignatureAlgorithms(signatureAlgorithms);
-    }
-
-    if (NapiUtils::HasNamedProperty(GetEnv(), secureOptions, USE_REMOTE_CIPHER_PREFER)) {
-        bool useRemoteCipherPrefer = NapiUtils::GetBooleanProperty(env, secureOptions, USE_REMOTE_CIPHER_PREFER);
-        secureOption.SetUseRemoteCipherPrefer(useRemoteCipherPrefer);
-    }
-
-    if (NapiUtils::HasNamedProperty(GetEnv(), secureOptions, CIPHER_SUITE)) {
-        std::string cipherSuite = NapiUtils::GetStringPropertyUtf8(env, secureOptions, CIPHER_SUITE);
-        secureOption.SetCipherSuite(cipherSuite);
-    }
-
+  if (!NapiUtils::HasNamedProperty(GetEnv(), params[ARG_INDEX_0],
+                                   SECURE_OPTIONS)) {
     return secureOption;
+  }
+  napi_value secureOptions = NapiUtils::GetNamedProperty(
+      GetEnv(), params[ARG_INDEX_0], SECURE_OPTIONS);
+  if (!ReadNecessaryOptions(env, secureOptions, secureOption)) {
+    return secureOption;
+  }
+
+  if (NapiUtils::HasNamedProperty(GetEnv(), secureOptions, PASSWD_NAME)) {
+    secureOption.SetKeyPass(SecureData(
+        NapiUtils::GetStringPropertyUtf8(env, secureOptions, PASSWD_NAME)));
+  }
+
+  if (NapiUtils::HasNamedProperty(GetEnv(), secureOptions, PROTOCOLS_NAME)) {
+    napi_value protocolValue =
+        NapiUtils::GetNamedProperty(env, secureOptions, PROTOCOLS_NAME);
+    std::vector<std::string> protocolVec;
+    if (NapiUtils::GetValueType(env, protocolValue) == napi_string) {
+      std::string protocolStr =
+          NapiUtils::GetStringFromValueUtf8(env, protocolValue);
+      protocolVec.push_back(std::move(protocolStr));
+    } else if (NapiUtils::IsArray(env, protocolValue)) {
+      uint32_t num = NapiUtils::GetArrayLength(GetEnv(), protocolValue);
+      num = num > PROTOCOLS_SIZE ? PROTOCOLS_SIZE : num;
+      protocolVec.reserve(num);
+      napi_value element = nullptr;
+      for (uint32_t i = 0; i < num; i++) {
+        element = NapiUtils::GetArrayElement(GetEnv(), protocolValue, i);
+        std::string protocol =
+            NapiUtils::GetStringFromValueUtf8(GetEnv(), element);
+        protocolVec.push_back(std::move(protocol));
+      }
+    }
+    secureOption.SetProtocolChain(protocolVec);
+  }
+
+  if (NapiUtils::HasNamedProperty(GetEnv(), secureOptions,
+                                  SIGNATURE_ALGORITHMS)) {
+    std::string signatureAlgorithms = NapiUtils::GetStringPropertyUtf8(
+        env, secureOptions, SIGNATURE_ALGORITHMS);
+    secureOption.SetSignatureAlgorithms(signatureAlgorithms);
+  }
+
+  if (NapiUtils::HasNamedProperty(GetEnv(), secureOptions,
+                                  USE_REMOTE_CIPHER_PREFER)) {
+    bool useRemoteCipherPrefer = NapiUtils::GetBooleanProperty(
+        env, secureOptions, USE_REMOTE_CIPHER_PREFER);
+    secureOption.SetUseRemoteCipherPrefer(useRemoteCipherPrefer);
+  }
+
+  if (NapiUtils::HasNamedProperty(GetEnv(), secureOptions, CIPHER_SUITE)) {
+    std::string cipherSuite =
+        NapiUtils::GetStringPropertyUtf8(env, secureOptions, CIPHER_SUITE);
+    secureOption.SetCipherSuite(cipherSuite);
+  }
+
+  return secureOption;
 }
 
-Socket::NetAddress TLSConnectContext::ReadNetAddress(napi_env env, napi_value *params)
-{
-    Socket::NetAddress address;
-    napi_value netAddress = NapiUtils::GetNamedProperty(GetEnv(), params[0], ADDRESS_NAME);
-    if (NapiUtils::HasNamedProperty(GetEnv(), netAddress, FAMILY_NAME)) {
-        uint32_t family = NapiUtils::GetUint32Property(GetEnv(), netAddress, FAMILY_NAME);
-        address.SetFamilyByJsValue(family);
-    }
-    if (NapiUtils::HasNamedProperty(GetEnv(), netAddress, ADDRESS_NAME)) {
-        std::string addr = NapiUtils::GetStringPropertyUtf8(GetEnv(), netAddress, ADDRESS_NAME);
-        address.SetRawAddress(addr);
-    }
-    if (NapiUtils::HasNamedProperty(GetEnv(), netAddress, PORT_NAME)) {
-        uint16_t port = static_cast<uint16_t>(NapiUtils::GetUint32Property(GetEnv(), netAddress, PORT_NAME));
-        address.SetPort(port);
-    }
-    return address;
+Socket::NetAddress TLSConnectContext::ReadNetAddress(napi_env env,
+                                                     napi_value *params) {
+  Socket::NetAddress address;
+  napi_value netAddress =
+      NapiUtils::GetNamedProperty(GetEnv(), params[0], ADDRESS_NAME);
+  if (NapiUtils::HasNamedProperty(GetEnv(), netAddress, FAMILY_NAME)) {
+    uint32_t family =
+        NapiUtils::GetUint32Property(GetEnv(), netAddress, FAMILY_NAME);
+    address.SetFamilyByJsValue(family);
+  }
+  if (NapiUtils::HasNamedProperty(GetEnv(), netAddress, ADDRESS_NAME)) {
+    std::string addr =
+        NapiUtils::GetStringPropertyUtf8(GetEnv(), netAddress, ADDRESS_NAME);
+    address.SetRawAddress(addr);
+  }
+  if (NapiUtils::HasNamedProperty(GetEnv(), netAddress, PORT_NAME)) {
+    uint16_t port = static_cast<uint16_t>(
+        NapiUtils::GetUint32Property(GetEnv(), netAddress, PORT_NAME));
+    address.SetPort(port);
+  }
+  return address;
 }
 } // namespace TlsSocket
 } // namespace NetStack

@@ -18,5 +18,5 @@
 #include <string>
 namespace maple {
 std::string GetNthStr(size_t index);
-}  // namespace maple
+} // namespace maple
 #endif /* MAPLE_ME_INCLUDE_ME_SAFETY_WARNING_H */

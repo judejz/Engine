@@ -22,7 +22,7 @@ namespace AudioStandard {
 namespace {
 static const int32_t WRITE_BUFFER_TIMEOUT_IN_MS = 200; // ms
 static constexpr char WRITE_THREAD_NAME[] = "OS_AudioWriteCB";
-}
+} // namespace
 
 AudioRendererImpl::AudioRendererImpl() : playState_(RENDERER_NEW), minWriteBufferSize_(0) {}
 

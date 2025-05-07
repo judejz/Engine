@@ -23,64 +23,73 @@ namespace OHOS {
 namespace Media {
 class SystemTonePlayerCallback;
 
-class SystemTonePlayerImpl : public SystemTonePlayer, public std::enable_shared_from_this<SystemTonePlayerImpl> {
+class SystemTonePlayerImpl
+    : public SystemTonePlayer,
+      public std::enable_shared_from_this<SystemTonePlayerImpl> {
 public:
-    SystemTonePlayerImpl(const std::shared_ptr<AbilityRuntime::Context> &context,
-        SystemSoundManagerImpl &systemSoundMgr, SystemToneType systemToneType);
-    ~SystemTonePlayerImpl();
+  SystemTonePlayerImpl(const std::shared_ptr<AbilityRuntime::Context> &context,
+                       SystemSoundManagerImpl &systemSoundMgr,
+                       SystemToneType systemToneType);
+  ~SystemTonePlayerImpl();
 
-    // SystemTonePlayer override
-    std::string GetTitle() const override;
-    int32_t Prepare() override;
-    int32_t Start() override;
-    int32_t Start(const SystemToneOptions &systemToneOptions) override;
-    int32_t Stop(const int32_t &streamID) override;
-    int32_t Release() override;
+  // SystemTonePlayer override
+  std::string GetTitle() const override;
+  int32_t Prepare() override;
+  int32_t Start() override;
+  int32_t Start(const SystemToneOptions &systemToneOptions) override;
+  int32_t Stop(const int32_t &streamID) override;
+  int32_t Release() override;
 
-    void NotifyEndofStreamEvent(const int32_t &streamId);
-    void NotifyInterruptEvent(const int32_t &streamId, const AudioStandard::InterruptEvent &interruptEvent);
+  void NotifyEndofStreamEvent(const int32_t &streamId);
+  void
+  NotifyInterruptEvent(const int32_t &streamId,
+                       const AudioStandard::InterruptEvent &interruptEvent);
 
 private:
-    int32_t InitPlayer(const std::string &audioUri);
-    int32_t CreatePlayerWithOptions(const AudioHapticPlayerOptions &options);
-    void DeletePlayer(const int32_t &streamId);
-    void DeleteAllPlayer();
-    std::string GetHapticUriForAudioUri(const std::string &audioUri);
-    bool IsFileExisting(const std::string &fileUri);
-    std::string GetDefaultNonSyncHapticsPath();
-    SystemToneOptions GetOptionsFromRingerMode();
-    void UpdateStreamId();
-    std::string ChangeUri(const std::string &uri);
+  int32_t InitPlayer(const std::string &audioUri);
+  int32_t CreatePlayerWithOptions(const AudioHapticPlayerOptions &options);
+  void DeletePlayer(const int32_t &streamId);
+  void DeleteAllPlayer();
+  std::string GetHapticUriForAudioUri(const std::string &audioUri);
+  bool IsFileExisting(const std::string &fileUri);
+  std::string GetDefaultNonSyncHapticsPath();
+  SystemToneOptions GetOptionsFromRingerMode();
+  void UpdateStreamId();
+  std::string ChangeUri(const std::string &uri);
 
-    std::shared_ptr<AudioHapticManager> audioHapticManager_ = nullptr;
-    std::unordered_map<int32_t, std::shared_ptr<AudioHapticPlayer>> playerMap_;
-    std::unordered_map<int32_t, std::shared_ptr<SystemTonePlayerCallback>> callbackMap_;
-    int32_t sourceId_ = -1;
-    int32_t streamId_ = 0;
-    std::string configuredUri_ = "";
-    std::string defaultNonSyncHapticUri_ = "";
-    std::shared_ptr<AbilityRuntime::Context> context_;
-    SystemSoundManagerImpl &systemSoundMgr_;
-    SystemToneType systemToneType_;
-    SystemToneState systemToneState_ = SystemToneState::STATE_INVALID;
-    std::string hapticUri_ = "";
-    bool isHapticUriEmpty_ = false;
+  std::shared_ptr<AudioHapticManager> audioHapticManager_ = nullptr;
+  std::unordered_map<int32_t, std::shared_ptr<AudioHapticPlayer>> playerMap_;
+  std::unordered_map<int32_t, std::shared_ptr<SystemTonePlayerCallback>>
+      callbackMap_;
+  int32_t sourceId_ = -1;
+  int32_t streamId_ = 0;
+  std::string configuredUri_ = "";
+  std::string defaultNonSyncHapticUri_ = "";
+  std::shared_ptr<AbilityRuntime::Context> context_;
+  SystemSoundManagerImpl &systemSoundMgr_;
+  SystemToneType systemToneType_;
+  SystemToneState systemToneState_ = SystemToneState::STATE_INVALID;
+  std::string hapticUri_ = "";
+  bool isHapticUriEmpty_ = false;
 
-    std::mutex systemTonePlayerMutex_;
+  std::mutex systemTonePlayerMutex_;
 };
 
 class SystemTonePlayerCallback : public AudioHapticPlayerCallback {
 public:
-    explicit SystemTonePlayerCallback(int32_t streamId, std::shared_ptr<SystemTonePlayerImpl> systemTonePlayerImpl);
-    virtual ~SystemTonePlayerCallback() = default;
+  explicit SystemTonePlayerCallback(
+      int32_t streamId,
+      std::shared_ptr<SystemTonePlayerImpl> systemTonePlayerImpl);
+  virtual ~SystemTonePlayerCallback() = default;
 
-    void OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent) override;
-    void OnEndOfStream(void) override;
-    void OnError(int32_t errorCode) override;
+  void
+  OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent) override;
+  void OnEndOfStream(void) override;
+  void OnError(int32_t errorCode) override;
 
 private:
-    std::weak_ptr<SystemTonePlayerImpl> systemTonePlayerImpl_;
-    int32_t streamId_;
+  std::weak_ptr<SystemTonePlayerImpl> systemTonePlayerImpl_;
+  int32_t streamId_;
 };
 } // namespace Media
 } // namespace OHOS

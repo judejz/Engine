@@ -433,8 +433,8 @@ public:
     }
 
     void ShowMenuDisappearAnimation();
-    void ShowStackExpandDisappearAnimation(const RefPtr<FrameNode>& menuNode,
-        const RefPtr<FrameNode>& subMenuNode, AnimationOption& option) const;
+    void ShowStackExpandDisappearAnimation(
+        const RefPtr<FrameNode>& menuNode, const RefPtr<FrameNode>& subMenuNode, AnimationOption& option) const;
 
     void SetBuilderFunc(SelectMakeCallback&& makeFunc)
     {
@@ -511,6 +511,7 @@ public:
     {
         return isStackSubmenu_;
     }
+
 protected:
     void UpdateMenuItemChildren(RefPtr<UINode>& host);
     void SetMenuAttribute(RefPtr<FrameNode>& host);
@@ -547,8 +548,8 @@ private:
     void ShowPreviewMenuScaleAnimation();
     void ShowMenuAppearAnimation();
     void ShowStackExpandMenu();
-    std::pair<OffsetF, OffsetF> GetMenuOffset(const RefPtr<FrameNode>& outterMenu,
-        bool isNeedRestoreNodeId = false) const;
+    std::pair<OffsetF, OffsetF> GetMenuOffset(
+        const RefPtr<FrameNode>& outterMenu, bool isNeedRestoreNodeId = false) const;
     MenuItemInfo GetInnerMenuOffset(const RefPtr<UINode>& child, bool isNeedRestoreNodeId) const;
     MenuItemInfo GetMenuItemInfo(const RefPtr<UINode>& child, bool isNeedRestoreNodeId) const;
     void ShowArrowRotateAnimation() const;

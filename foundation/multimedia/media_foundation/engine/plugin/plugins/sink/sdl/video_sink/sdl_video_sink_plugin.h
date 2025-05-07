@@ -18,11 +18,11 @@
 
 #ifdef VIDEO_SUPPORT
 
+#include "SDL.h"
+#include "plugin/common/plugin_video_tags.h"
+#include "plugin/interface/video_sink_plugin.h"
 #include <atomic>
 #include <memory>
-#include "SDL.h"
-#include "plugin/interface/video_sink_plugin.h"
-#include "plugin/common/plugin_video_tags.h"
 
 #ifdef DUMP_RAW_DATA
 #include <cstdio>
@@ -32,79 +32,82 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace Sdl {
-class SdlVideoSinkPlugin : public VideoSinkPlugin, public std::enable_shared_from_this<SdlVideoSinkPlugin> {
+class SdlVideoSinkPlugin
+    : public VideoSinkPlugin,
+      public std::enable_shared_from_this<SdlVideoSinkPlugin> {
 public:
-    explicit SdlVideoSinkPlugin(std::string name);
-    ~SdlVideoSinkPlugin() override = default;
+  explicit SdlVideoSinkPlugin(std::string name);
+  ~SdlVideoSinkPlugin() override = default;
 
-    Status Init() override;
+  Status Init() override;
 
-    Status Deinit() override;
+  Status Deinit() override;
 
-    Status Prepare() override;
+  Status Prepare() override;
 
-    Status Reset() override;
+  Status Reset() override;
 
-    Status Start() override;
+  Status Start() override;
 
-    Status Stop() override;
+  Status Stop() override;
 
-    Status GetParameter(Tag tag, ValueType &value) override;
+  Status GetParameter(Tag tag, ValueType &value) override;
 
-    Status SetParameter(Tag tag, const ValueType &value) override;
+  Status SetParameter(Tag tag, const ValueType &value) override;
 
-    std::shared_ptr<Allocator> GetAllocator() override;
+  std::shared_ptr<Allocator> GetAllocator() override;
 
-    Status SetCallback(Callback* cb) override;
+  Status SetCallback(Callback *cb) override;
 
-    Status Pause() override;
+  Status Pause() override;
 
-    Status Resume() override;
+  Status Resume() override;
 
-    Status Write(const std::shared_ptr<Buffer> &input) override;
+  Status Write(const std::shared_ptr<Buffer> &input) override;
 
-    Status Flush() override;
+  Status Flush() override;
 
-    Status GetLatency(uint64_t &nanoSec) override;
+  Status GetLatency(uint64_t &nanoSec) override;
 
 private:
+  uint32_t windowWidth_;
+  uint32_t windowHeight_;
+  uint32_t pixelWidth_;
+  uint32_t pixelHeight_;
+  uint32_t pixelFormat_;
 
-    uint32_t windowWidth_;
-    uint32_t windowHeight_;
-    uint32_t pixelWidth_;
-    uint32_t pixelHeight_;
-    uint32_t pixelFormat_;
-
-    std::shared_ptr<SDL_Window> window_ {nullptr};
-    std::shared_ptr<SDL_Renderer> renderer_ {nullptr};
-    SDL_RendererInfo rendererInfo_ = {0};
-    std::shared_ptr<SDL_Texture> texture_ {nullptr};
-    SDL_Rect textureRect_ = {0};
-    uint64_t curPts_ = {0};
+  std::shared_ptr<SDL_Window> window_{nullptr};
+  std::shared_ptr<SDL_Renderer> renderer_{nullptr};
+  SDL_RendererInfo rendererInfo_ = {0};
+  std::shared_ptr<SDL_Texture> texture_{nullptr};
+  SDL_Rect textureRect_ = {0};
+  uint64_t curPts_ = {0};
 
 #ifdef DUMP_RAW_DATA
-    std::FILE* dumpFd_;
+  std::FILE *dumpFd_;
 #endif
 
-    void UpdateTextureRect();
-    Status CreateSdlDispTexture();
-    Status CreateSdlDispContext();
-    bool IsFormatYUV();
-    bool IsFormatNV();
-    bool IsFormatRGB();
-    Status VideoImageDisaplay(const std::shared_ptr<Buffer> &inputInfo);
-    bool HandleSdlEvent();
+  void UpdateTextureRect();
+  Status CreateSdlDispTexture();
+  Status CreateSdlDispContext();
+  bool IsFormatYUV();
+  bool IsFormatNV();
+  bool IsFormatRGB();
+  Status VideoImageDisaplay(const std::shared_ptr<Buffer> &inputInfo);
+  bool HandleSdlEvent();
 
-    int32_t UpdateYUVTexture(const uint8_t **data, int32_t *lineSize, const std::shared_ptr<VideoBufferMeta> &videoMeta,
-                     int32_t ySize, int32_t uvSize) const;
+  int32_t UpdateYUVTexture(const uint8_t **data, int32_t *lineSize,
+                           const std::shared_ptr<VideoBufferMeta> &videoMeta,
+                           int32_t ySize, int32_t uvSize) const;
 
-    int32_t UpdateNVTexture(const uint8_t **data, int32_t *lineSize, const std::shared_ptr<VideoBufferMeta> &videoMeta,
-                    int32_t ySize, const uint8_t *ptr) const;
+  int32_t UpdateNVTexture(const uint8_t **data, int32_t *lineSize,
+                          const std::shared_ptr<VideoBufferMeta> &videoMeta,
+                          int32_t ySize, const uint8_t *ptr) const;
 };
-}
-}
-}
-}
+} // namespace Sdl
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 
 #endif
 

@@ -15,8 +15,8 @@
 
 #include <gtest/gtest.h>
 
-#include "transaction/rs_occlusion_data.h"
 #include "platform/common/rs_log.h"
+#include "transaction/rs_occlusion_data.h"
 
 using namespace testing;
 using namespace testing::ext;

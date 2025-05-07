@@ -21,48 +21,39 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class RegExpLiteral : public Literal {
 public:
-    explicit RegExpLiteral(util::StringView pattern, util::StringView flags)
-        : Literal(AstNodeType::REGEXP_LITERAL), pattern_(pattern), flags_(flags)
-    {
-    }
+  explicit RegExpLiteral(util::StringView pattern, util::StringView flags)
+      : Literal(AstNodeType::REGEXP_LITERAL), pattern_(pattern), flags_(flags) {
+  }
 
-    const util::StringView &Pattern() const
-    {
-        return pattern_;
-    }
+  const util::StringView &Pattern() const { return pattern_; }
 
-    const util::StringView &Flags() const
-    {
-        return flags_;
-    }
+  const util::StringView &Flags() const { return flags_; }
 
-    LiteralTag Tag() const override
-    {
-        return LiteralTag::NULL_VALUE;
-    };
+  LiteralTag Tag() const override { return LiteralTag::NULL_VALUE; };
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    util::StringView pattern_;
-    util::StringView flags_;
+  util::StringView pattern_;
+  util::StringView flags_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

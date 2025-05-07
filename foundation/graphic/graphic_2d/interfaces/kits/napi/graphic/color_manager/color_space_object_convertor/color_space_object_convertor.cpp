@@ -14,10 +14,9 @@
  */
 #include "color_space_object_convertor.h"
 
-#include "native_engine/native_reference.h"
-
 #include "js_color_space.h"
 #include "js_color_space_utils.h"
+#include "native_engine/native_reference.h"
 
 namespace {
 constexpr int SENDABLE_PROPERTIES_NUM = 3;
@@ -29,18 +28,18 @@ napi_value CreateJsColorSpaceObject(napi_env env, std::shared_ptr<ColorSpace>& c
 {
     if (colorSpace == nullptr) {
         CMLOGE("[NAPI]colorSpace is nullptr");
-        napi_throw(env,
-            CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
-            "BusinessError 401: Parameter error, the value of colorSpace must not be nullptr"));
+        napi_throw(
+            env, CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
+                     "BusinessError 401: Parameter error, the value of colorSpace must not be nullptr"));
         return nullptr;
     }
     napi_value object = nullptr;
     napi_create_object(env, &object);
     if (object == nullptr) {
         CMLOGE("[NAPI]Fail to convert to js object");
-        napi_throw(env,
-            CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
-            "BusinessError 401: Parameter error, the value of env error. Can not create object."));
+        napi_throw(
+            env, CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
+                     "BusinessError 401: Parameter error, the value of env error. Can not create object."));
         napi_get_undefined(env, &object);
         return object;
     }
@@ -58,14 +57,13 @@ napi_value CreateJsColorSpaceObject(napi_env env, std::shared_ptr<ColorSpace>& c
     return object;
 }
 
-
 napi_value CreateJsSendableColorSpaceObject(napi_env env, std::shared_ptr<ColorSpace>& colorSpace)
 {
     if (colorSpace == nullptr) {
         CMLOGE("[NAPI]colorSpace is nullptr");
-        napi_throw(env,
-            CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
-            "BusinessError 401: Parameter error, the value of colorSpace must not be nullptr"));
+        napi_throw(
+            env, CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
+                     "BusinessError 401: Parameter error, the value of colorSpace must not be nullptr"));
         return nullptr;
     }
     napi_property_descriptor properties[] = {
@@ -74,13 +72,12 @@ napi_value CreateJsSendableColorSpaceObject(napi_env env, std::shared_ptr<ColorS
         DECLARE_NAPI_FUNCTION("getGamma", JsColorSpace::GetSendableGamma),
     };
     napi_value object = nullptr;
-    NAPI_CALL_DEFAULT(
-        napi_create_sendable_object_with_properties(env, SENDABLE_PROPERTIES_NUM, properties, &object));
+    NAPI_CALL_DEFAULT(napi_create_sendable_object_with_properties(env, SENDABLE_PROPERTIES_NUM, properties, &object));
     if (object == nullptr) {
         CMLOGE("[NAPI]Fail to convert to js object");
-        napi_throw(env,
-            CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
-            "BusinessError 401: Parameter error, the value of env error. Can not create object."));
+        napi_throw(
+            env, CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
+                     "BusinessError 401: Parameter error, the value of env error. Can not create object."));
         napi_get_undefined(env, &object);
         return object;
     }
@@ -98,12 +95,12 @@ std::shared_ptr<ColorSpace> GetColorSpaceByJSObject(napi_env env, napi_value obj
         return nullptr;
     }
     JsColorSpace* jsColorSpace = nullptr;
-    NAPI_CALL_DEFAULT(napi_unwrap(env, object, (void **)&jsColorSpace));
+    NAPI_CALL_DEFAULT(napi_unwrap(env, object, (void**)&jsColorSpace));
     if (jsColorSpace == nullptr) {
         CMLOGE("[NAPI]GetColorSpaceByJSObject::jsColorSpace is nullptr");
         return nullptr;
     }
     return jsColorSpace->GetColorSpaceToken();
 }
-}  // namespace ColorManager
-}  // namespace OHOS
+} // namespace ColorManager
+} // namespace OHOS

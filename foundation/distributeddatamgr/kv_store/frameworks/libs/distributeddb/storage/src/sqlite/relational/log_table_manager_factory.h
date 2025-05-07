@@ -24,11 +24,12 @@
 namespace DistributedDB {
 class LogTableManagerFactory final {
 public:
-    static std::unique_ptr<SqliteLogTableManager> GetTableManager(DistributedTableMode mode, TableSyncType syncType);
+  static std::unique_ptr<SqliteLogTableManager>
+  GetTableManager(DistributedTableMode mode, TableSyncType syncType);
 
 private:
-    LogTableManagerFactory() {}
-    ~LogTableManagerFactory() {}
+  LogTableManagerFactory() {}
+  ~LogTableManagerFactory() {}
 };
-}
+} // namespace DistributedDB
 #endif // LOG_TABLE_MANAGER_FACTORY_H

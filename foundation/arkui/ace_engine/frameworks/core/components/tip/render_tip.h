@@ -26,7 +26,7 @@ namespace OHOS::Ace {
 constexpr Dimension TIP_SPACING = 8.0_vp;
 
 class RenderTip : public RenderNode {
-DECLARE_ACE_TYPE(RenderTip, RenderNode);
+    DECLARE_ACE_TYPE(RenderTip, RenderNode);
 
 public:
     static RefPtr<RenderNode> Create();

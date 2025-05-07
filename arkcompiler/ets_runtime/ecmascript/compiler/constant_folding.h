@@ -18,63 +18,51 @@
 
 #include "ecmascript/compiler/circuit.h"
 #include "ecmascript/compiler/circuit_builder.h"
-#include "ecmascript/compiler/gate.h"
-#include "ecmascript/compiler/share_gate_meta_data.h"
 #include "ecmascript/compiler/combined_pass_visitor.h"
+#include "ecmascript/compiler/gate.h"
 #include "ecmascript/compiler/number_gate_info.h"
-
+#include "ecmascript/compiler/share_gate_meta_data.h"
 
 namespace panda::ecmascript::kungfu {
 
 class ConstantFolding : public PassVisitor {
 public:
-    ConstantFolding(Circuit *circuit, RPOVisitor* visitor, CompilationConfig *cmpCfg, bool enableLog,
-                    const std::string& name, Chunk* chunk)
-        : PassVisitor(circuit, chunk, visitor), circuit_(circuit), acc_(circuit), builder_(circuit, cmpCfg),
-          enableLog_(enableLog), methodName_(name) {}
-    ~ConstantFolding() = default;
-    void Print() const;
-    GateRef VisitGate(GateRef gate);
+  ConstantFolding(Circuit *circuit, RPOVisitor *visitor,
+                  CompilationConfig *cmpCfg, bool enableLog,
+                  const std::string &name, Chunk *chunk)
+      : PassVisitor(circuit, chunk, visitor), circuit_(circuit), acc_(circuit),
+        builder_(circuit, cmpCfg), enableLog_(enableLog), methodName_(name) {}
+  ~ConstantFolding() = default;
+  void Print() const;
+  GateRef VisitGate(GateRef gate);
+
 private:
-    GateRef VisitADD(GateRef gate);
-    GateRef VisitMUL(GateRef gate);
-    GateRef VisitZEXT(GateRef gate);
-    GateRef VisitSUB(GateRef gate);
-    GateRef VisitSMOD(GateRef gate);
-    GateRef VisitUMOD(GateRef gate);
-    GateRef Int32Constant(int32_t val);
-    GateRef Int64Constant(size_t val);
-    RangeInfo GetRange(GateRef gate) const;
-    bool IsInt32Type(GateRef gate) const;
+  GateRef VisitADD(GateRef gate);
+  GateRef VisitMUL(GateRef gate);
+  GateRef VisitZEXT(GateRef gate);
+  GateRef VisitSUB(GateRef gate);
+  GateRef VisitSMOD(GateRef gate);
+  GateRef VisitUMOD(GateRef gate);
+  GateRef Int32Constant(int32_t val);
+  GateRef Int64Constant(size_t val);
+  RangeInfo GetRange(GateRef gate) const;
+  bool IsInt32Type(GateRef gate) const;
 
-    bool IsConstant(GateRef gate) const
-    {
-        return acc_.GetOpCode(gate) == OpCode::CONSTANT;
-    }
+  bool IsConstant(GateRef gate) const {
+    return acc_.GetOpCode(gate) == OpCode::CONSTANT;
+  }
 
-    bool IsLogEnabled() const
-    {
-        return enableLog_;
-    }
-    std::string GetMethodName() const
-    {
-        return methodName_;
-    }
-    void AddFoldingCount()
-    {
-        ++foldingCount_;
-    }
-    int32_t GetFoldingCount() const
-    {
-        return foldingCount_;
-    }
-    Circuit* circuit_;
-    GateAccessor acc_;
-    CircuitBuilder builder_;
-    bool enableLog_{false};
-    std::string methodName_;
-    int32_t foldingCount_{0};
+  bool IsLogEnabled() const { return enableLog_; }
+  std::string GetMethodName() const { return methodName_; }
+  void AddFoldingCount() { ++foldingCount_; }
+  int32_t GetFoldingCount() const { return foldingCount_; }
+  Circuit *circuit_;
+  GateAccessor acc_;
+  CircuitBuilder builder_;
+  bool enableLog_{false};
+  std::string methodName_;
+  int32_t foldingCount_{0};
 };
 
-}   // namespace panda::ecmascript::kungfu
-#endif  //ECMASCRIPT_COMPILER_CONSTANT_FOLDING_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_CONSTANT_FOLDING_H

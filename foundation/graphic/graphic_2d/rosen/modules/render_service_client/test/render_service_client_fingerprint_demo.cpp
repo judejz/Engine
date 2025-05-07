@@ -17,6 +17,7 @@
 #include <iostream>
 
 #include "dm/display_manager.h"
+
 #include "pipeline/rs_render_thread.h"
 #include "ui/rs_surface_extractor.h"
 
@@ -40,9 +41,7 @@ int main()
 {
     signal(SIGINT, Handler);
 
-    RSSurfaceNodeConfig config = {
-        .SurfaceNodeName = "FingerprintSurfaceNodeTest"
-    };
+    RSSurfaceNodeConfig config = { .SurfaceNodeName = "FingerprintSurfaceNodeTest" };
 
     auto renderContext = std::make_shared<RenderContext>();
     renderContext->InitializeEglContext();
@@ -62,8 +61,8 @@ int main()
     paint.setStyle(SkPaint::kFill_Style);
     paint.setAntiAlias(true);
     paint.setColor(SK_ColorWHITE);
-    canvas->drawCircle(SkPoint::Make(defaultDisplay->GetWidth() * X_RATIO,
-        defaultDisplay->GetHeight() * Y_RATIO), RADIUS, paint);
+    canvas->drawCircle(
+        SkPoint::Make(defaultDisplay->GetWidth() * X_RATIO, defaultDisplay->GetHeight() * Y_RATIO), RADIUS, paint);
 
     rsSurface->FlushFrame(surfaceFrame);
     surfaceNode->SetFingerprint(true);

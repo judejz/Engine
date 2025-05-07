@@ -20,42 +20,41 @@
 
 namespace panda::es2panda::ir {
 
-void ExportDefaultDeclaration::Iterate(const NodeTraverser &cb) const
-{
-    cb(decl_);
+void ExportDefaultDeclaration::Iterate(const NodeTraverser &cb) const {
+  cb(decl_);
 }
 
-void ExportDefaultDeclaration::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add(
-        {{"type", IsExportEquals() ? "TSExportAssignment" : "ExportDefaultDeclaration"}, {"declaration", decl_}});
+void ExportDefaultDeclaration::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", IsExportEquals() ? "TSExportAssignment"
+                                         : "ExportDefaultDeclaration"},
+               {"declaration", decl_}});
 }
 
-void ExportDefaultDeclaration::Compile(compiler::PandaGen *pg) const
-{
-    if (!decl_) {
-        return;
-    }
-    decl_->Compile(pg);
-    if (decl_->IsExpression()) {
-        // export default [AssignmentExpression]
-        // e.g. export default 42 (42 be exported as [default])
-        ASSERT(pg->Scope()->IsModuleScope());
-        auto *var = pg->Scope()->FindLocal(parser::SourceTextModuleRecord::DEFAULT_LOCAL_NAME);
-        CHECK_NOT_NULL(var);
-        ASSERT(var->IsModuleVariable());
-        pg->StoreModuleVariable(this, var->AsModuleVariable());
-    }
+void ExportDefaultDeclaration::Compile(compiler::PandaGen *pg) const {
+  if (!decl_) {
+    return;
+  }
+  decl_->Compile(pg);
+  if (decl_->IsExpression()) {
+    // export default [AssignmentExpression]
+    // e.g. export default 42 (42 be exported as [default])
+    ASSERT(pg->Scope()->IsModuleScope());
+    auto *var = pg->Scope()->FindLocal(
+        parser::SourceTextModuleRecord::DEFAULT_LOCAL_NAME);
+    CHECK_NOT_NULL(var);
+    ASSERT(var->IsModuleVariable());
+    pg->StoreModuleVariable(this, var->AsModuleVariable());
+  }
 }
 
-checker::Type *ExportDefaultDeclaration::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *ExportDefaultDeclaration::Check(
+    [[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void ExportDefaultDeclaration::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    decl_ = std::get<ir::AstNode *>(cb(decl_));
+void ExportDefaultDeclaration::UpdateSelf(
+    const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {
+  decl_ = std::get<ir::AstNode *>(cb(decl_));
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

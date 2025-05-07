@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-#include <iostream>
-#include <cstring>
-#include "gtest/gtest.h"
 #include "http_client_constant.h"
 #include "netstack_log.h"
+#include "gtest/gtest.h"
+#include <cstring>
+#include <iostream>
 
 #define private public
 #include "http_client.h"
@@ -28,33 +28,32 @@ using namespace OHOS::NetStack::HttpClient;
 
 class HttpClientTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
+  static void SetUpTestCase() {}
 
-    static void TearDownTestCase() {}
+  static void TearDownTestCase() {}
 
-    virtual void SetUp() {}
+  virtual void SetUp() {}
 
-    virtual void TearDown() {}
+  virtual void TearDown() {}
 };
 
 namespace {
 using namespace std;
 using namespace testing::ext;
 
-HWTEST_F(HttpClientTest, AddRequestInfoTest001, TestSize.Level1)
-{
-    HttpClientRequest httpReq;
-    std::string url = "http://www.baidu.com";
-    httpReq.SetURL(url);
+HWTEST_F(HttpClientTest, AddRequestInfoTest001, TestSize.Level1) {
+  HttpClientRequest httpReq;
+  std::string url = "http://www.baidu.com";
+  httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
-    auto task = session.CreateTask(httpReq);
-    task->Start();
+  HttpSession &session = HttpSession::GetInstance();
+  auto task = session.CreateTask(httpReq);
+  task->Start();
 
-    while (task->GetStatus() != TaskStatus::IDLE) {
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
-    }
-    EXPECT_EQ(task->GetStatus(), IDLE);
+  while (task->GetStatus() != TaskStatus::IDLE) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+  }
+  EXPECT_EQ(task->GetStatus(), IDLE);
 }
 
 } // namespace

@@ -16,9 +16,10 @@
 #ifndef BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_MULTILINE_CONTENT_H
 #define BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_MULTILINE_CONTENT_H
 
-#include "notification_basic_content.h"
 #include <string>
 #include <vector>
+
+#include "notification_basic_content.h"
 
 namespace OHOS {
 namespace Notification {
@@ -35,7 +36,7 @@ public:
      *
      * @param exTitle Indicates the title to be displayed when this notification is expanded.
      */
-    void SetExpandedTitle(const std::string &exTitle);
+    void SetExpandedTitle(const std::string& exTitle);
 
     /**
      * @brief Obtains the title that will be displayed for this multi-line notification when it is expanded.
@@ -54,7 +55,7 @@ public:
      *
      * @param briefText Indicates the brief text to be included.
      */
-    void SetBriefText(const std::string &briefText);
+    void SetBriefText(const std::string& briefText);
 
     /**
      * @brief Obtains the brief text that has been set by calling setBriefText(string) for this multi-line notification.
@@ -69,7 +70,7 @@ public:
      *
      * @param oneLine Indicates the single line of text to be included.
      */
-    void AddSingleLine(const std::string &oneLine);
+    void AddSingleLine(const std::string& oneLine);
 
     /**
      * @brief Obtains the list of lines included in this multi-line notification.
@@ -77,14 +78,14 @@ public:
      * @return Returns the list of lines included in this notification.
      */
     std::vector<std::string> GetAllLines() const;
-	
-	/**
+
+    /**
      * @brief Converts a NotificationMultiLineContent object into a Json.
      *
      * @param jsonObject Indicates the Json object.
      * @return Returns true if succeed; returns false otherwise.
      */
-    virtual bool ToJson(nlohmann::json &jsonObject) const override;
+    virtual bool ToJson(nlohmann::json& jsonObject) const override;
 
 private:
     /**
@@ -97,7 +98,7 @@ private:
     std::string briefText_ {};
     std::vector<std::string> allLines_ {};
 };
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS
 
-#endif  // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_MULTILINE_CONTENT_H
+#endif // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_MULTILINE_CONTENT_H

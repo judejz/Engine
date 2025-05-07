@@ -16,66 +16,64 @@
 #include "tooling/client/manager/breakpoint_manager.h"
 
 #include "common/log_wrapper.h"
-#include "tooling/client/utils/utils.h"
 #include "tooling/client/session/session.h"
+#include "tooling/client/utils/utils.h"
 
 using PtJson = panda::ecmascript::tooling::PtJson;
 using Result = panda::ecmascript::tooling::Result;
 namespace OHOS::ArkCompiler::Toolchain {
-void BreakPointManager::Createbreaklocation(const std::unique_ptr<PtJson> json)
-{
-    if (json == nullptr) {
-        LOGE("arkdb: json parse error");
-        return;
-    }
+void BreakPointManager::Createbreaklocation(
+    const std::unique_ptr<PtJson> json) {
+  if (json == nullptr) {
+    LOGE("arkdb: json parse error");
+    return;
+  }
 
-    if (!json->IsObject()) {
-        LOGE("arkdb: json parse format error");
-        json->ReleaseRoot();
-        return;
-    }
-    Result ret;
-    std::unique_ptr<PtJson> result;
-    ret = json->GetObject("result", &result);
-    if (ret != Result::SUCCESS) {
-        LOGE("arkdb: find result error");
-        return;
-    }
-    std::string breakpointId;
-    ret = result->GetString("breakpointId", &breakpointId);
-    if (ret == Result::SUCCESS) {
-        Breaklocation breaklocation;
-        breaklocation.breakpointId = breakpointId;
-        std::vector<std::string> breaksplitstring;
-        breaksplitstring = Utils::SplitString(breakpointId, ":");
-        breaklocation.lineNumber = breaksplitstring[1]; // 1: linenumber
-        breaklocation.columnNumber = breaksplitstring[2]; // 2: columnnumber
-        breaklocation.url = breaksplitstring[3]; // 3: url
-        breaklist_.push_back(breaklocation);
-    } else {
-        LOGE("arkdb: find breakpointId error");
-        return;
-    }
-}
-
-void BreakPointManager::Show()
-{
-    size_t size = breaklist_.size();
-    for (size_t i = 0; i < size; i++) {
-        std::cout << (i + 1) << ':' << " url:" << breaklist_[i].url;
-        std::cout << " lineNumber:" << (std::atoi(breaklist_[i].lineNumber.c_str()) + 1)
-            << " columnNumber:" << breaklist_[i].columnNumber << std::endl;
-    }
+  if (!json->IsObject()) {
+    LOGE("arkdb: json parse format error");
+    json->ReleaseRoot();
+    return;
+  }
+  Result ret;
+  std::unique_ptr<PtJson> result;
+  ret = json->GetObject("result", &result);
+  if (ret != Result::SUCCESS) {
+    LOGE("arkdb: find result error");
+    return;
+  }
+  std::string breakpointId;
+  ret = result->GetString("breakpointId", &breakpointId);
+  if (ret == Result::SUCCESS) {
+    Breaklocation breaklocation;
+    breaklocation.breakpointId = breakpointId;
+    std::vector<std::string> breaksplitstring;
+    breaksplitstring = Utils::SplitString(breakpointId, ":");
+    breaklocation.lineNumber = breaksplitstring[1];   // 1: linenumber
+    breaklocation.columnNumber = breaksplitstring[2]; // 2: columnnumber
+    breaklocation.url = breaksplitstring[3];          // 3: url
+    breaklist_.push_back(breaklocation);
+  } else {
+    LOGE("arkdb: find breakpointId error");
+    return;
+  }
 }
 
-void BreakPointManager::Deletebreaklist(unsigned int num)
-{
-    std::vector<Breaklocation>::iterator it = breaklist_.begin() + num - 1;
-    breaklist_.erase(it);
+void BreakPointManager::Show() {
+  size_t size = breaklist_.size();
+  for (size_t i = 0; i < size; i++) {
+    std::cout << (i + 1) << ':' << " url:" << breaklist_[i].url;
+    std::cout << " lineNumber:"
+              << (std::atoi(breaklist_[i].lineNumber.c_str()) + 1)
+              << " columnNumber:" << breaklist_[i].columnNumber << std::endl;
+  }
 }
 
-std::vector<Breaklocation> BreakPointManager::Getbreaklist() const
-{
-    return breaklist_;
+void BreakPointManager::Deletebreaklist(unsigned int num) {
+  std::vector<Breaklocation>::iterator it = breaklist_.begin() + num - 1;
+  breaklist_.erase(it);
 }
+
+std::vector<Breaklocation> BreakPointManager::Getbreaklist() const {
+  return breaklist_;
 }
+} // namespace OHOS::ArkCompiler::Toolchain

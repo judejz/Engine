@@ -25,11 +25,11 @@ using namespace testing::ext;
 
 class EventFilterDeathRecipientTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 
-    void SetUp() {}
-    void TearDown() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -38,14 +38,13 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(EventFilterDeathRecipientTest, EventFilterDeathRecipientTest_Interface_001, TestSize.Level1)
-{
-    bool flag = false;
-    EventFilterDeathRecipient item {[&](const wptr<IRemoteObject> &object) {
-        flag = true;
-    }};
-    item.OnRemoteDied(nullptr);
-    EXPECT_EQ(flag, true);
+HWTEST_F(EventFilterDeathRecipientTest,
+         EventFilterDeathRecipientTest_Interface_001, TestSize.Level1) {
+  bool flag = false;
+  EventFilterDeathRecipient item{
+      [&](const wptr<IRemoteObject> &object) { flag = true; }};
+  item.OnRemoteDied(nullptr);
+  EXPECT_EQ(flag, true);
 }
 } // namespace MMI
 } // namespace OHOS

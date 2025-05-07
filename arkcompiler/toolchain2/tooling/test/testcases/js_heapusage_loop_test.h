@@ -21,100 +21,110 @@
 namespace panda::ecmascript::tooling::test {
 class JsHeapusageLoopTest : public TestActions {
 public:
-    JsHeapusageLoopTest()
-    {
-        testAction = {
-            {SocketAction::SEND, "enable"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "runtime-enable"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "run"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            // load common_func.js
-            {SocketAction::RECV, "Debugger.scriptParsed", ActionRule::STRING_CONTAIN},
-            // break on start
-            {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
+  JsHeapusageLoopTest() {
+    testAction = {
+        {SocketAction::SEND, "enable"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "runtime-enable"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "run"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        // load common_func.js
+        {SocketAction::RECV, "Debugger.scriptParsed",
+         ActionRule::STRING_CONTAIN},
+        // break on start
+        {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
 
-            {SocketAction::SEND, "b " DEBUGGER_JS_DIR "common_func.js 64"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "b " DEBUGGER_JS_DIR "common_func.js 65"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
+        {SocketAction::SEND, "b " DEBUGGER_JS_DIR "common_func.js 64"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "b " DEBUGGER_JS_DIR "common_func.js 65"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
 
-            {SocketAction::SEND, "resume"},
-            {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
-            {SocketAction::SEND, "heapusage"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
-                [this](auto recv, auto, auto) -> bool { return RecvHeapusageInfo(recv); }},
+        {SocketAction::SEND, "resume"},
+        {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
+        {SocketAction::SEND, "heapusage"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         [this](auto recv, auto, auto) -> bool {
+           return RecvHeapusageInfo(recv);
+         }},
 
-            {SocketAction::SEND, "resume"},
-            {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
-            {SocketAction::SEND, "heapusage"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
-                [this](auto recv, auto, auto) -> bool { return RecvHeapusageInfo(recv); }},
+        {SocketAction::SEND, "resume"},
+        {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
+        {SocketAction::SEND, "heapusage"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         [this](auto recv, auto, auto) -> bool {
+           return RecvHeapusageInfo(recv);
+         }},
 
-            {SocketAction::SEND, "resume"},
-            {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
+        {SocketAction::SEND, "resume"},
+        {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
 
-            // reply success and run
-            {SocketAction::SEND, "success"},
-            {SocketAction::SEND, "resume"},
-            {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-        };
+        // reply success and run
+        {SocketAction::SEND, "success"},
+        {SocketAction::SEND, "resume"},
+        {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+    };
+  }
+
+  bool RecvHeapusageInfo(std::string recv) {
+    std::unique_ptr<PtJson> json = PtJson::Parse(recv);
+    Result ret;
+    int id = 0;
+    ret = json->GetInt("id", &id);
+    if (ret != Result::SUCCESS) {
+      return false;
     }
 
-    bool RecvHeapusageInfo(std::string recv)
-    {
-        std::unique_ptr<PtJson> json = PtJson::Parse(recv);
-        Result ret;
-        int id = 0;
-        ret = json->GetInt("id", &id);
-        if (ret != Result::SUCCESS) {
-            return false;
-        }
-
-        std::unique_ptr<PtJson> result = nullptr;
-        ret = json->GetObject("result", &result);
-        if (ret != Result::SUCCESS) {
-            return false;
-        }
-
-        int usedSize = 0;
-        ret = result->GetInt("usedSize", &usedSize);
-        if (ret != Result::SUCCESS) {
-            return false;
-        }
-
-        int totalSize = 0;
-        ret = result->GetInt("totalSize", &totalSize);
-        if (ret != Result::SUCCESS) {
-            return false;
-        }
-        return true;
+    std::unique_ptr<PtJson> result = nullptr;
+    ret = json->GetObject("result", &result);
+    if (ret != Result::SUCCESS) {
+      return false;
     }
 
-    std::pair<std::string, std::string> GetEntryPoint() override
-    {
-        return {pandaFile_, entryPoint_};
+    int usedSize = 0;
+    ret = result->GetInt("usedSize", &usedSize);
+    if (ret != Result::SUCCESS) {
+      return false;
     }
-    ~JsHeapusageLoopTest() = default;
+
+    int totalSize = 0;
+    ret = result->GetInt("totalSize", &totalSize);
+    if (ret != Result::SUCCESS) {
+      return false;
+    }
+    return true;
+  }
+
+  std::pair<std::string, std::string> GetEntryPoint() override {
+    return {pandaFile_, entryPoint_};
+  }
+  ~JsHeapusageLoopTest() = default;
 
 private:
-    std::string pandaFile_ = DEBUGGER_ABC_DIR "common_func.abc";
-    std::string sourceFile_ = DEBUGGER_JS_DIR "common_func.js";
-    std::string entryPoint_ = "_GLOBAL::func_main_0";
+  std::string pandaFile_ = DEBUGGER_ABC_DIR "common_func.abc";
+  std::string sourceFile_ = DEBUGGER_JS_DIR "common_func.js";
+  std::string entryPoint_ = "_GLOBAL::func_main_0";
 };
 
-std::unique_ptr<TestActions> GetJsHeapusageLoopTest()
-{
-    return std::make_unique<JsHeapusageLoopTest>();
+std::unique_ptr<TestActions> GetJsHeapusageLoopTest() {
+  return std::make_unique<JsHeapusageLoopTest>();
 }
-}  // namespace panda::ecmascript::tooling::test
+} // namespace panda::ecmascript::tooling::test
 
 #endif // ECMASCRIPT_TOOLING_TEST_TESTCASES_JS_CPUPROFILE_LOOP_TEST_H

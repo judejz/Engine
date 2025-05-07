@@ -32,22 +32,22 @@
         spanNode->Update##name(value);                                                                           \
         spanNode->AddPropertyInfo(flag);                                                                         \
     } while (false)
-#define ACE_UPDATE_NODE_SPAN_PROPERTY(name, value, flag, frameNode)                                              \
-    do {                                                                                                         \
-        auto spanNode = AceType::DynamicCast<SpanNode>(frameNode);                                               \
-        CHECK_NULL_VOID(spanNode);                                                                               \
-        spanNode->Update##name(value);                                                                           \
-        spanNode->AddPropertyInfo(flag);                                                                         \
+#define ACE_UPDATE_NODE_SPAN_PROPERTY(name, value, flag, frameNode) \
+    do {                                                            \
+        auto spanNode = AceType::DynamicCast<SpanNode>(frameNode);  \
+        CHECK_NULL_VOID(spanNode);                                  \
+        spanNode->Update##name(value);                              \
+        spanNode->AddPropertyInfo(flag);                            \
     } while (false)
-#define ACE_RESET_NODE_SPAN_PROPERTY(name, flag, frameNode)                                                      \
-    do {                                                                                                         \
-        auto spanNode = AceType::DynamicCast<SpanNode>(frameNode);                                               \
-        CHECK_NULL_VOID(spanNode);                                                                               \
-        if (spanNode->Has##name()) {                                                                             \
-            spanNode->MarkTextDirty();                                                                           \
-        }                                                                                                        \
-        spanNode->Reset##name();                                                                                 \
-        spanNode->ResetPropertyInfo(flag);                                                                       \
+#define ACE_RESET_NODE_SPAN_PROPERTY(name, flag, frameNode)        \
+    do {                                                           \
+        auto spanNode = AceType::DynamicCast<SpanNode>(frameNode); \
+        CHECK_NULL_VOID(spanNode);                                 \
+        if (spanNode->Has##name()) {                               \
+            spanNode->MarkTextDirty();                             \
+        }                                                          \
+        spanNode->Reset##name();                                   \
+        spanNode->ResetPropertyInfo(flag);                         \
     } while (false)
 namespace OHOS::Ace::NG {
 
@@ -144,7 +144,7 @@ void SpanModelNG::SetTextShadow(UINode* uiNode, const std::vector<Shadow>& value
     ACE_UPDATE_NODE_SPAN_PROPERTY(TextShadow, value, PropertyInfo::TEXTSHADOW, uiNode);
 }
 
-void SpanModelNG::ResetTextShadow(UINode *uiNode)
+void SpanModelNG::ResetTextShadow(UINode* uiNode)
 {
     ACE_RESET_NODE_SPAN_PROPERTY(TextShadow, PropertyInfo::TEXTSHADOW, uiNode);
 }
@@ -199,7 +199,7 @@ void SpanModelNG::SetFontWeight(UINode* uiNode, FontWeight value)
     spanNode->UpdateUserFontWeight(true);
 }
 
-void SpanModelNG::ResetFontWeight(UINode *uiNode)
+void SpanModelNG::ResetFontWeight(UINode* uiNode)
 {
     ACE_RESET_NODE_SPAN_PROPERTY(FontWeight, PropertyInfo::FONTWEIGHT, uiNode);
 }
@@ -212,7 +212,7 @@ void SpanModelNG::SetTextCase(UINode* uiNode, TextCase value)
     spanNode->AddPropertyInfo(PropertyInfo::TEXTCASE);
 }
 
-void SpanModelNG::ResetTextCase(UINode *uiNode)
+void SpanModelNG::ResetTextCase(UINode* uiNode)
 {
     ACE_RESET_NODE_SPAN_PROPERTY(TextCase, PropertyInfo::TEXTCASE, uiNode);
 }
@@ -225,7 +225,7 @@ void SpanModelNG::SetItalicFontStyle(UINode* uiNode, Ace::FontStyle value)
     spanNode->AddPropertyInfo(PropertyInfo::FONTSTYLE);
 }
 
-void SpanModelNG::ResetItalicFontStyle(UINode *uiNode)
+void SpanModelNG::ResetItalicFontStyle(UINode* uiNode)
 {
     ACE_RESET_NODE_SPAN_PROPERTY(ItalicFontStyle, PropertyInfo::FONTSTYLE, uiNode);
 }
@@ -251,7 +251,7 @@ void SpanModelNG::SetFontSize(UINode* uiNode, const Dimension& value)
     spanNode->AddPropertyInfo(PropertyInfo::FONTSIZE);
 }
 
-void SpanModelNG::ResetFontSize(UINode *uiNode)
+void SpanModelNG::ResetFontSize(UINode* uiNode)
 {
     ACE_RESET_NODE_SPAN_PROPERTY(FontSize, PropertyInfo::FONTSIZE, uiNode);
 }
@@ -264,7 +264,7 @@ void SpanModelNG::SetFontFamily(UINode* uiNode, const std::vector<std::string>& 
     spanNode->AddPropertyInfo(PropertyInfo::FONTFAMILY);
 }
 
-void SpanModelNG::ResetFontFamily(UINode *uiNode)
+void SpanModelNG::ResetFontFamily(UINode* uiNode)
 {
     ACE_RESET_NODE_SPAN_PROPERTY(FontFamily, PropertyInfo::FONTFAMILY, uiNode);
 }
@@ -277,7 +277,7 @@ void SpanModelNG::SetTextDecoration(UINode* uiNode, TextDecoration value)
     spanNode->AddPropertyInfo(PropertyInfo::TEXTDECORATION);
 }
 
-void SpanModelNG::ResetTextDecoration(UINode *uiNode)
+void SpanModelNG::ResetTextDecoration(UINode* uiNode)
 {
     ACE_RESET_NODE_SPAN_PROPERTY(TextDecoration, PropertyInfo::TEXTDECORATION, uiNode);
 }
@@ -290,7 +290,7 @@ void SpanModelNG::SetTextDecorationStyle(UINode* uiNode, TextDecorationStyle val
     spanNode->AddPropertyInfo(PropertyInfo::NONE);
 }
 
-void SpanModelNG::ResetTextDecorationStyle(UINode *uiNode)
+void SpanModelNG::ResetTextDecorationStyle(UINode* uiNode)
 {
     ACE_RESET_NODE_SPAN_PROPERTY(TextDecorationStyle, PropertyInfo::NONE, uiNode);
 }
@@ -303,7 +303,7 @@ void SpanModelNG::SetTextDecorationColor(UINode* uiNode, const Color& value)
     spanNode->AddPropertyInfo(PropertyInfo::NONE);
 }
 
-void SpanModelNG::ResetTextDecorationColor(UINode *uiNode)
+void SpanModelNG::ResetTextDecorationColor(UINode* uiNode)
 {
     ACE_RESET_NODE_SPAN_PROPERTY(TextDecorationColor, PropertyInfo::NONE, uiNode);
 }
@@ -316,7 +316,7 @@ void SpanModelNG::SetTextColor(UINode* uiNode, const Color& value)
     spanNode->AddPropertyInfo(PropertyInfo::FONTCOLOR);
 }
 
-void SpanModelNG::ResetTextColor(UINode *uiNode)
+void SpanModelNG::ResetTextColor(UINode* uiNode)
 {
     ACE_RESET_NODE_SPAN_PROPERTY(TextColor, PropertyInfo::FONTCOLOR, uiNode);
 }
@@ -329,7 +329,7 @@ void SpanModelNG::SetLetterSpacing(UINode* uiNode, const Dimension& value)
     spanNode->AddPropertyInfo(PropertyInfo::LETTERSPACE);
 }
 
-void SpanModelNG::ResetLetterSpacing(UINode *uiNode)
+void SpanModelNG::ResetLetterSpacing(UINode* uiNode)
 {
     ACE_RESET_NODE_SPAN_PROPERTY(LetterSpacing, PropertyInfo::LETTERSPACE, uiNode);
 }
@@ -358,7 +358,7 @@ void SpanModelNG::SetFont(UINode* uiNode, const Font& value)
     }
 }
 
-void SpanModelNG::ResetFont(UINode *uiNode)
+void SpanModelNG::ResetFont(UINode* uiNode)
 {
     ResetFontSize(uiNode);
     ResetFontWeight(uiNode);

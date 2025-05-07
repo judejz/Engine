@@ -22,17 +22,15 @@
 namespace panda::es2panda::ir {
 class ValidationInfo {
 public:
-    ValidationInfo() noexcept = default;
-    ValidationInfo(util::StringView m, lexer::SourcePosition p) noexcept : msg(m), pos(p) {}
+  ValidationInfo() noexcept = default;
+  ValidationInfo(util::StringView m, lexer::SourcePosition p) noexcept
+      : msg(m), pos(p) {}
 
-    inline bool Fail() const
-    {
-        return !msg.Empty();
-    }
+  inline bool Fail() const { return !msg.Empty(); }
 
-    util::StringView msg {};
-    lexer::SourcePosition pos {};
+  util::StringView msg{};
+  lexer::SourcePosition pos{};
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

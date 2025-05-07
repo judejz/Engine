@@ -28,19 +28,9 @@ namespace Rosen {
 namespace Drawing {
 class DRAWING_API Pen {
 public:
-    enum class JoinStyle {
-        MITER_JOIN,
-        ROUND_JOIN,
-        BEVEL_JOIN,
-        DEFAULT_JOIN = MITER_JOIN
-    };
+    enum class JoinStyle { MITER_JOIN, ROUND_JOIN, BEVEL_JOIN, DEFAULT_JOIN = MITER_JOIN };
 
-    enum class CapStyle {
-        FLAT_CAP,
-        ROUND_CAP,
-        SQUARE_CAP,
-        DEFAULT_CAP = FLAT_CAP
-    };
+    enum class CapStyle { FLAT_CAP, ROUND_CAP, SQUARE_CAP, DEFAULT_CAP = FLAT_CAP };
 
     Pen() noexcept;
     Pen(const Pen& p) noexcept = default;
@@ -50,7 +40,7 @@ public:
 
     /**
      * @brief Get the Color of pen
-     * 
+     *
      * @return Color of pen
      */
     Color GetColor() const;
@@ -61,14 +51,14 @@ public:
      * @param c color object to set
      */
     void SetColor(const Color& c);
-    
+
     /**
      * @brief Set the Color object
      *
      * @param c color uint32_t value to set
      */
     void SetColor(uint32_t c);
-    
+
     /**
      * @brief set ARGB of pen
      *
@@ -121,14 +111,14 @@ public:
      * @return value of alpha f
      */
     scalar GetAlphaF() const;
-    
+
     /**
      * @brief Set the Alpha value of pen
      *
      * @param a the alpha value to set
      */
     void SetAlpha(uint32_t a);
-    
+
     /**
      * @brief Set the Alpha F value of pen
      *
@@ -156,7 +146,7 @@ public:
      * @return the value of miter limit
      */
     scalar GetMiterLimit() const;
-    
+
     /**
      * @brief Set the Miter Limit of pen
      *
@@ -170,7 +160,7 @@ public:
      * @return CapStyle of pen
      */
     CapStyle GetCapStyle() const;
-    
+
     /**
      * @brief Set the Cap Style of pen
      *
@@ -198,7 +188,7 @@ public:
      * @return the value of BlendMode
      */
     BlendMode GetBlendMode() const;
-    
+
     /**
      * @brief Set the Blend Mode of pen
      *
@@ -229,7 +219,10 @@ public:
      * @brief Returns the blenderEnabled flag, which determines whether the blender is used.
      * @return the blenderEnabled flag, whether the blender is used.
      */
-    bool GetBlenderEnabled() const { return blenderEnabled_; };
+    bool GetBlenderEnabled() const
+    {
+        return blenderEnabled_;
+    };
 
     /**
      * @brief Returns the user-supplied blend function, if one has been set.

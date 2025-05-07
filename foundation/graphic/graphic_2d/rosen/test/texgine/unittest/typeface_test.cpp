@@ -13,11 +13,10 @@
  * limitations under the License.
  */
 
-#include <iostream>
-#include <vector>
-
 #include <gtest/gtest.h>
 #include <hb.h>
+#include <iostream>
+#include <vector>
 
 #include "opentype_parser/cmap_parser.h"
 #include "param_test_macros.h"
@@ -33,14 +32,14 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 struct Mockvars {
-    const char *name = "";
+    const char* name = "";
     int sizeIndex = 0;
     int lengthIndex = 0;
     int idIndex = 0;
-    std::vector<int> tableSize = {1};
-    std::vector<int> dataLength = {1};
+    std::vector<int> tableSize = { 1 };
+    std::vector<int> dataLength = { 1 };
     int parseRetval = 0;
-    std::vector<int> glyphId = {0};
+    std::vector<int> glyphId = { 0 };
     std::shared_ptr<TextEngine::TexgineTypeface> texgineTypeface = std::make_shared<TextEngine::TexgineTypeface>();
     std::unique_ptr<hb_blob_t> blob = std::make_unique<hb_blob_t>();
     std::unique_ptr<TextEngine::Typeface> typeface = nullptr;
@@ -52,20 +51,14 @@ void InitMyMockVars(Mockvars vars)
     g_typefaceMockvars.typeface = std::make_unique<TextEngine::Typeface>(g_typefaceMockvars.texgineTypeface);
 }
 
-
-
-
-
 extern "C" {
-hb_blob_t* hb_blob_create(const char* data, unsigned int length, hb_memory_mode_t mode,
-    void* user_data, hb_destroy_func_t destroy)
+hb_blob_t* hb_blob_create(
+    const char* data, unsigned int length, hb_memory_mode_t mode, void* user_data, hb_destroy_func_t destroy)
 {
     return g_typefaceMockvars.blob.get();
 }
 
-void hb_blob_destroy(hb_blob_t*)
-{
-}
+void hb_blob_destroy(hb_blob_t*) {}
 }
 
 int CmapParser::Parse(const char* data, int32_t size)
@@ -124,7 +117,7 @@ HWTEST_F(TypefaceTest, Has1, TestSize.Level1)
  */
 HWTEST_F(TypefaceTest, Has2, TestSize.Level1)
 {
-    InitMyMockVars({ .name = "two", .tableSize = {0} });
+    InitMyMockVars({ .name = "two", .tableSize = { 0 } });
     EXPECT_EQ(g_typefaceMockvars.typeface->Has(0x0006), true);
 }
 
@@ -135,7 +128,7 @@ HWTEST_F(TypefaceTest, Has2, TestSize.Level1)
  */
 HWTEST_F(TypefaceTest, Has3, TestSize.Level1)
 {
-    InitMyMockVars({ .name = "three", .tableSize = {3}, .dataLength = {2} });
+    InitMyMockVars({ .name = "three", .tableSize = { 3 }, .dataLength = { 2 } });
     EXPECT_EQ(g_typefaceMockvars.typeface->Has(0x0006), true);
 }
 
@@ -179,7 +172,7 @@ HWTEST_F(TypefaceTest, Has6, TestSize.Level1)
  */
 HWTEST_F(TypefaceTest, Has7, TestSize.Level1)
 {
-    InitMyMockVars({ .name = "seven", .tableSize = {1, 1}, .dataLength = {1, 1}, .glyphId = {0, -1} });
+    InitMyMockVars({ .name = "seven", .tableSize = { 1, 1 }, .dataLength = { 1, 1 }, .glyphId = { 0, -1 } });
     auto bool1 = g_typefaceMockvars.typeface->Has(0x0006);
     auto bool2 = g_typefaceMockvars.typeface->Has(0x0006);
     EXPECT_EQ(bool1, true);
@@ -194,7 +187,7 @@ HWTEST_F(TypefaceTest, Has7, TestSize.Level1)
  */
 HWTEST_F(TypefaceTest, Has8, TestSize.Level1)
 {
-    InitMyMockVars({ .name = "eight", .tableSize = {2, 1}, .dataLength = {1, 1} });
+    InitMyMockVars({ .name = "eight", .tableSize = { 2, 1 }, .dataLength = { 1, 1 } });
     EXPECT_EQ(g_typefaceMockvars.typeface->Has(0x0006), true);
     auto bool1 = g_typefaceMockvars.typeface->Has(0x0006);
     EXPECT_EQ(bool1, true);
@@ -208,7 +201,7 @@ HWTEST_F(TypefaceTest, Has8, TestSize.Level1)
  */
 HWTEST_F(TypefaceTest, Has9, TestSize.Level1)
 {
-    InitMyMockVars({ .name = "nine", .tableSize = {0, 0} });
+    InitMyMockVars({ .name = "nine", .tableSize = { 0, 0 } });
     EXPECT_EQ(g_typefaceMockvars.typeface->Has(0x0006), true);
     EXPECT_EQ(g_typefaceMockvars.sizeIndex, 0);
 }

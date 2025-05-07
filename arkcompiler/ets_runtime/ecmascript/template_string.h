@@ -21,7 +21,8 @@
 namespace panda::ecmascript {
 class TemplateString {
 public:
-    static JSHandle<JSTaggedValue> GetTemplateObject(JSThread *thread, JSHandle<JSTaggedValue> templateLiteral);
+  static JSHandle<JSTaggedValue>
+  GetTemplateObject(JSThread *thread, JSHandle<JSTaggedValue> templateLiteral);
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_TEMPLATE_STRING_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_TEMPLATE_STRING_H

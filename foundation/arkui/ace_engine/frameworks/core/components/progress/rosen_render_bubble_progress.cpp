@@ -68,8 +68,7 @@ void RosenRenderBubbleProgress::Paint(RenderContext& context, const Offset& offs
         } else {
             subCirclePaint.setColor(LIGHT_COLOR.GetValue());
         }
-        canvas->drawCircle(
-            (offset + center).GetX(), (offset + center).GetY(), maxCircleRadius_, subCirclePaint);
+        canvas->drawCircle((offset + center).GetX(), (offset + center).GetY(), maxCircleRadius_, subCirclePaint);
 #else
         if (index == lightToDarkIndex) {
             subCircleBrush.SetColor(lightToDark_.GetValue());

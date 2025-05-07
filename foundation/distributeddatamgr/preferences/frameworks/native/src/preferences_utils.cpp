@@ -23,54 +23,56 @@
 namespace OHOS {
 namespace NativePreferences {
 
-std::string MakeFilePath(const std::string &prefPath, const std::string &suffix)
-{
-    return prefPath + suffix;
+std::string MakeFilePath(const std::string &prefPath,
+                         const std::string &suffix) {
+  return prefPath + suffix;
 }
 
-int CheckKey(const std::string &key)
-{
-    if (key.empty()) {
-        LOG_ERROR("The key string is null or empty.");
-        return E_KEY_EMPTY;
-    }
-    if (MAX_KEY_LENGTH < key.length()) {
-        LOG_ERROR("The key string length should shorter than 1024.");
-        return E_KEY_EXCEED_MAX_LENGTH;
-    }
-    return E_OK;
+int CheckKey(const std::string &key) {
+  if (key.empty()) {
+    LOG_ERROR("The key string is null or empty.");
+    return E_KEY_EMPTY;
+  }
+  if (MAX_KEY_LENGTH < key.length()) {
+    LOG_ERROR("The key string length should shorter than 1024.");
+    return E_KEY_EXCEED_MAX_LENGTH;
+  }
+  return E_OK;
 }
 
-int CheckValue(const PreferencesValue &value)
-{
-    auto lengthCheck = [] (uint32_t length, const std::string &errMsg) {
-        if (MAX_VALUE_LENGTH < length) {
-            LOG_ERROR("%{public}s", errMsg.c_str());
-            return E_VALUE_EXCEED_MAX_LENGTH;
-        }
-        return E_OK;
-    };
-
-    if (value.IsString()) {
-        std::string val = value;
-        return lengthCheck(val.length(), "the value string length should shorter than 16 * 1024 * 1024.");
-    }
-
-    if (value.IsObject()) {
-        Object obj = value;
-        return lengthCheck(obj.valueStr.length(), "the length of the object converted to JSON should be less than 16 *"
-                                                  " 1024 * 1024");
-    }
-
-    if (value.IsBigInt()) {
-        BigInt bigint = value;
-        if (bigint.words_.empty()) {
-            LOG_ERROR("BigInt words cannot be empty.");
-            return E_ERROR;
-        }
-        return E_OK;
+int CheckValue(const PreferencesValue &value) {
+  auto lengthCheck = [](uint32_t length, const std::string &errMsg) {
+    if (MAX_VALUE_LENGTH < length) {
+      LOG_ERROR("%{public}s", errMsg.c_str());
+      return E_VALUE_EXCEED_MAX_LENGTH;
     }
     return E_OK;
+  };
+
+  if (value.IsString()) {
+    std::string val = value;
+    return lengthCheck(
+        val.length(),
+        "the value string length should shorter than 16 * 1024 * 1024.");
+  }
+
+  if (value.IsObject()) {
+    Object obj = value;
+    return lengthCheck(
+        obj.valueStr.length(),
+        "the length of the object converted to JSON should be less than 16 *"
+        " 1024 * 1024");
+  }
+
+  if (value.IsBigInt()) {
+    BigInt bigint = value;
+    if (bigint.words_.empty()) {
+      LOG_ERROR("BigInt words cannot be empty.");
+      return E_ERROR;
+    }
+    return E_OK;
+  }
+  return E_OK;
 }
 } // End of namespace NativePreferences
 } // End of namespace OHOS

@@ -19,9 +19,9 @@
 #include <memory>
 
 #include "testing_color.h"
+#include "testing_enums.h"
 #include "testing_filter.h"
 #include "testing_shader_effect.h"
-#include "testing_enums.h"
 
 namespace OHOS::Ace::Testing {
 class TestingBrush {

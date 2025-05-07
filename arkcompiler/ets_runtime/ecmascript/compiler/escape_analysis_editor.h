@@ -25,17 +25,19 @@ namespace panda::ecmascript::kungfu {
 
 class EscapeAnalysisEditor : public PassVisitor {
 public:
-    EscapeAnalysisEditor(Circuit* circuit, RPOVisitor* visitor,
-                         Chunk* chunk, EscapeAnalysis* result, bool isTraced)
-        : PassVisitor(circuit, chunk, visitor), circuit_(circuit), result_(result), isTraced_(isTraced) {}
-    
-    GateRef VisitFinishAllocate(GateRef gate);
-    GateRef VisitGate(GateRef gate) override;
+  EscapeAnalysisEditor(Circuit *circuit, RPOVisitor *visitor, Chunk *chunk,
+                       EscapeAnalysis *result, bool isTraced)
+      : PassVisitor(circuit, chunk, visitor), circuit_(circuit),
+        result_(result), isTraced_(isTraced) {}
+
+  GateRef VisitFinishAllocate(GateRef gate);
+  GateRef VisitGate(GateRef gate) override;
+
 private:
-    Circuit* circuit_;
-    EscapeAnalysis* result_;
-    bool isTraced_;
+  Circuit *circuit_;
+  EscapeAnalysis *result_;
+  bool isTraced_;
 };
 
-}
+} // namespace panda::ecmascript::kungfu
 #endif

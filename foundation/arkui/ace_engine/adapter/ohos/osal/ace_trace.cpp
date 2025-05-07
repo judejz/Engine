@@ -26,7 +26,7 @@ namespace OHOS::Ace {
 namespace {
 static constexpr uint64_t ACE_TRACE_COMMERCIAL = HITRACE_TAG_ACE | HITRACE_TAG_COMMERCIAL;
 static constexpr uint64_t ANIMATION_TRACE_COMMERCIAL = HITRACE_TAG_ANIMATION | HITRACE_TAG_COMMERCIAL;
-}
+} // namespace
 
 void AceTraceBegin(const char* name)
 {
@@ -94,7 +94,7 @@ void AceAsyncTraceEndCommercial(int32_t taskId, const char* name, bool isAnimati
     }
 }
 
-void AceCountTrace(const char *key, int32_t count)
+void AceCountTrace(const char* key, int32_t count)
 {
     CHECK_NULL_VOID(key);
     std::string keyStr(key);

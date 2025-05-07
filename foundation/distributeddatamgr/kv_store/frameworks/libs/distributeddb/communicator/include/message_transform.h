@@ -16,30 +16,32 @@
 #ifndef MESSAGE_TRANSFORM_H
 #define MESSAGE_TRANSFORM_H
 
-#include <map>
+#include "message.h"
 #include <cstdint>
 #include <functional>
-#include "message.h"
+#include <map>
 
 namespace DistributedDB {
 using ComputeLengthFunc = std::function<uint32_t(const Message *inMsg)>;
-using SerializeFunc = std::function<int(uint8_t *buffer, uint32_t length, const Message *inMsg)>;
-using DeserializeFunc = std::function<int(const uint8_t *buffer, uint32_t length, Message *inMsg)>;
+using SerializeFunc =
+    std::function<int(uint8_t *buffer, uint32_t length, const Message *inMsg)>;
+using DeserializeFunc =
+    std::function<int(const uint8_t *buffer, uint32_t length, Message *inMsg)>;
 
 struct TransformFunc {
-    ComputeLengthFunc computeFunc;
-    SerializeFunc serializeFunc;
-    DeserializeFunc deserializeFunc;
+  ComputeLengthFunc computeFunc;
+  SerializeFunc serializeFunc;
+  DeserializeFunc deserializeFunc;
 };
 
 class MessageTransform {
 public:
-    // Must not be called in multi-thread
-    // Return E_ALREADY_REGISTER if msgId is already registered
-    // Return E_INVALID_ARGS if member of inFunc not all valid
-    // Calling ProtocolProto::RegTransformFunction
-    static int RegTransformFunction(uint32_t msgId, const TransformFunc &inFunc);
+  // Must not be called in multi-thread
+  // Return E_ALREADY_REGISTER if msgId is already registered
+  // Return E_INVALID_ARGS if member of inFunc not all valid
+  // Calling ProtocolProto::RegTransformFunction
+  static int RegTransformFunction(uint32_t msgId, const TransformFunc &inFunc);
 };
-}
+} // namespace DistributedDB
 
 #endif // MESSAGE_TRANSFORM_H

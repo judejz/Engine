@@ -21,18 +21,18 @@ namespace Global {
 namespace Resource {
 class Lock {
 public:
-    Lock();
+  Lock();
 
-    ~Lock();
+  ~Lock();
 
-    bool lock();
+  bool lock();
 
-    bool unlock();
+  bool unlock();
 
 private:
-    std::mutex* mtx_;
+  std::mutex *mtx_;
 
-    Lock(const Lock &src) = delete;
+  Lock(const Lock &src) = delete;
 };
 } // namespace Resource
 } // namespace Global

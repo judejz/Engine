@@ -16,12 +16,12 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_SURFACE_NODE_COMMAND_H
 #define ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_SURFACE_NODE_COMMAND_H
 
+#include "surface_type.h"
+
 #include "command/rs_command_templates.h"
 #include "common/rs_macros.h"
 #include "common/rs_vector4.h"
 #include "platform/common/rs_surface_ext.h"
-#include "surface_type.h"
-
 #include "utils/matrix.h"
 #include "utils/rect.h"
 
@@ -66,8 +66,7 @@ class RSB_EXPORT SurfaceNodeCommandHelper {
 public:
     static void Create(RSContext& context, NodeId nodeId,
         RSSurfaceNodeType surfaceNodeType = RSSurfaceNodeType::DEFAULT, bool isTextureExportNode = false);
-    static void CreateWithConfig(
-        RSContext& context, NodeId nodeId, std::string name, uint8_t type,
+    static void CreateWithConfig(RSContext& context, NodeId nodeId, std::string name, uint8_t type,
         std::string bundleName, enum SurfaceWindowType surfaceWindowType);
     static std::shared_ptr<RSSurfaceRenderNode> CreateWithConfigInRS(
         const RSSurfaceRenderNodeConfig& config, RSContext& context);
@@ -109,14 +108,17 @@ ADD_COMMAND(RSSurfaceNodeCreate,
 ADD_COMMAND(RSSurfaceNodeCreateWithConfig,
     ARG(SURFACE_NODE, SURFACE_NODE_CREATE_WITH_CONFIG, SurfaceNodeCommandHelper::CreateWithConfig, NodeId, std::string,
         uint8_t, std::string, enum SurfaceWindowType))
-ADD_COMMAND(RSSurfaceNodeSetContextMatrix, ARG(SURFACE_NODE, SURFACE_NODE_SET_CONTEXT_MATRIX,
-    SurfaceNodeCommandHelper::SetContextMatrix, NodeId, std::optional<Drawing::Matrix>))
+ADD_COMMAND(RSSurfaceNodeSetContextMatrix,
+    ARG(SURFACE_NODE, SURFACE_NODE_SET_CONTEXT_MATRIX, SurfaceNodeCommandHelper::SetContextMatrix, NodeId,
+        std::optional<Drawing::Matrix>))
 ADD_COMMAND(RSSurfaceNodeSetContextAlpha,
     ARG(SURFACE_NODE, SURFACE_NODE_SET_CONTEXT_ALPHA, SurfaceNodeCommandHelper::SetContextAlpha, NodeId, float))
-ADD_COMMAND(RSSurfaceNodeSetContextClipRegion, ARG(SURFACE_NODE, SURFACE_NODE_SET_CONTEXT_CLIP_REGION,
-    SurfaceNodeCommandHelper::SetContextClipRegion, NodeId, std::optional<Drawing::Rect>))
-ADD_COMMAND(RSSurfaceNodeSetHardwareAndFixRotation, ARG(SURFACE_NODE, SURFACE_NODE_SET_FORCE_HARDWARE_AND_FIX_ROTATION,
-    SurfaceNodeCommandHelper::SetForceHardwareAndFixRotation, NodeId, bool))
+ADD_COMMAND(RSSurfaceNodeSetContextClipRegion,
+    ARG(SURFACE_NODE, SURFACE_NODE_SET_CONTEXT_CLIP_REGION, SurfaceNodeCommandHelper::SetContextClipRegion, NodeId,
+        std::optional<Drawing::Rect>))
+ADD_COMMAND(
+    RSSurfaceNodeSetHardwareAndFixRotation, ARG(SURFACE_NODE, SURFACE_NODE_SET_FORCE_HARDWARE_AND_FIX_ROTATION,
+                                                SurfaceNodeCommandHelper::SetForceHardwareAndFixRotation, NodeId, bool))
 ADD_COMMAND(RSSurfaceNodeSetBootAnimation,
     ARG(SURFACE_NODE, SURFACE_NODE_SET_BOOT_ANIMATION, SurfaceNodeCommandHelper::SetBootAnimation, NodeId, bool))
 ADD_COMMAND(RSSurfaceNodeSetSecurityLayer,
@@ -125,32 +127,30 @@ ADD_COMMAND(RSSurfaceNodeSetSkipLayer,
     ARG(SURFACE_NODE, SURFACE_NODE_SET_SKIP_LAYER, SurfaceNodeCommandHelper::SetSkipLayer, NodeId, bool))
 ADD_COMMAND(RSSurfaceNodeSetFingerprint,
     ARG(SURFACE_NODE, SURFACE_NODE_SET_FINGERPRINT, SurfaceNodeCommandHelper::SetFingerprint, NodeId, bool))
-ADD_COMMAND(RSSurfaceNodeUpdateSurfaceDefaultSize, ARG(SURFACE_NODE, SURFACE_NODE_UPDATE_SURFACE_SIZE,
-    SurfaceNodeCommandHelper::UpdateSurfaceDefaultSize, NodeId, float, float))
-ADD_COMMAND(RSSurfaceNodeConnectToNodeInRenderService,
-    ARG(SURFACE_NODE, SURFACE_NODE_CONNECT_TO_NODE_IN_RENDER_SERVICE,
-    SurfaceNodeCommandHelper::ConnectToNodeInRenderService, NodeId))
+ADD_COMMAND(RSSurfaceNodeUpdateSurfaceDefaultSize,
+    ARG(SURFACE_NODE, SURFACE_NODE_UPDATE_SURFACE_SIZE, SurfaceNodeCommandHelper::UpdateSurfaceDefaultSize, NodeId,
+        float, float))
+ADD_COMMAND(
+    RSSurfaceNodeConnectToNodeInRenderService, ARG(SURFACE_NODE, SURFACE_NODE_CONNECT_TO_NODE_IN_RENDER_SERVICE,
+                                                   SurfaceNodeCommandHelper::ConnectToNodeInRenderService, NodeId))
 ADD_COMMAND(RSSurfaceNodeSetCallbackForRenderThreadRefresh,
     ARG(SURFACE_NODE, SURFACE_NODE_SET_CALLBACK_FOR_RENDER_THREAD,
-    SurfaceNodeCommandHelper::SetCallbackForRenderThreadRefresh, NodeId, bool))
+        SurfaceNodeCommandHelper::SetCallbackForRenderThreadRefresh, NodeId, bool))
 ADD_COMMAND(RSSurfaceNodeSetBounds,
     ARG(SURFACE_NODE, SURFACE_NODE_SET_CONTEXT_BOUNDS, SurfaceNodeCommandHelper::SetContextBounds, NodeId, Vector4f))
 ADD_COMMAND(RSSurfaceNodeSetAbilityBGAlpha,
     ARG(SURFACE_NODE, SURFACE_NODE_SET_ABILITY_BG_ALPHA, SurfaceNodeCommandHelper::SetAbilityBGAlpha, NodeId, uint8_t))
 ADD_COMMAND(RSSurfaceNodeSetIsNotifyUIBufferAvailable,
     ARG(SURFACE_NODE, SURFACE_NODE_SET_IS_NOTIFY_BUFFER_AVAILABLE,
-    SurfaceNodeCommandHelper::SetIsNotifyUIBufferAvailable, NodeId, bool))
+        SurfaceNodeCommandHelper::SetIsNotifyUIBufferAvailable, NodeId, bool))
 ADD_COMMAND(RSSurfaceNodeMarkUIHidden,
     ARG(SURFACE_NODE, SURFACE_NODE_MARK_UIHIDDEN, SurfaceNodeCommandHelper::MarkUIHidden, NodeId, bool))
-ADD_COMMAND(RSSurfaceNodeSetIsTextureExportNode,
-    ARG(SURFACE_NODE, SURFACE_NODE_SET_IS_TEXTURE_EXPORT_NODE,
-    SurfaceNodeCommandHelper::SetIsTextureExportNode, NodeId, bool))
-ADD_COMMAND(RSSurfaceNodeSetSurfaceNodeType,
-    ARG(SURFACE_NODE, SURFACE_NODE_SET_SURFACE_NODE_TYPE,
-    SurfaceNodeCommandHelper::SetSurfaceNodeType, NodeId, uint8_t))
-ADD_COMMAND(RSSurfaceNodeSetContainerWindow,
-    ARG(SURFACE_NODE, SURFACE_NODE_SET_CONTAINER_WINDOW, SurfaceNodeCommandHelper::SetContainerWindow,
-    NodeId, bool, float))
+ADD_COMMAND(RSSurfaceNodeSetIsTextureExportNode, ARG(SURFACE_NODE, SURFACE_NODE_SET_IS_TEXTURE_EXPORT_NODE,
+                                                     SurfaceNodeCommandHelper::SetIsTextureExportNode, NodeId, bool))
+ADD_COMMAND(RSSurfaceNodeSetSurfaceNodeType, ARG(SURFACE_NODE, SURFACE_NODE_SET_SURFACE_NODE_TYPE,
+                                                 SurfaceNodeCommandHelper::SetSurfaceNodeType, NodeId, uint8_t))
+ADD_COMMAND(RSSurfaceNodeSetContainerWindow, ARG(SURFACE_NODE, SURFACE_NODE_SET_CONTAINER_WINDOW,
+                                                 SurfaceNodeCommandHelper::SetContainerWindow, NodeId, bool, float))
 ADD_COMMAND(RSSurfaceNodeSetAnimationFinished,
     ARG(SURFACE_NODE, SURFACE_NODE_SET_ANIMATION_FINISHED, SurfaceNodeCommandHelper::SetAnimationFinished, NodeId))
 ADD_COMMAND(RSSurfaceNodeAttachToDisplay,
@@ -164,16 +164,15 @@ ADD_COMMAND(RSurfaceNodeSetSurfaceId,
 
 #ifdef USE_SURFACE_TEXTURE
 ADD_COMMAND(RSSurfaceNodeCreateSurfaceExt,
-    ARG(SURFACE_NODE, SURFACE_NODE_CREATE_SURFACE_EXT,
-    SurfaceNodeCommandHelper::CreateSurfaceExt, NodeId, std::shared_ptr<RSSurfaceTexture>))
+    ARG(SURFACE_NODE, SURFACE_NODE_CREATE_SURFACE_EXT, SurfaceNodeCommandHelper::CreateSurfaceExt, NodeId,
+        std::shared_ptr<RSSurfaceTexture>))
 #endif
 ADD_COMMAND(RSSurfaceNodeSetForeground,
     ARG(SURFACE_NODE, SURFACE_NODE_SET_FOREGROUND, SurfaceNodeCommandHelper::SetForeground, NodeId, bool))
 ADD_COMMAND(RSSurfaceNodeSetForceUIFirst,
     ARG(SURFACE_NODE, SURFACE_NODE_SET_FORCE_UIFIRST, SurfaceNodeCommandHelper::SetForceUIFirst, NodeId, bool))
-ADD_COMMAND(RSSurfaceNodeSetAncoForceDoDirect,
-    ARG(SURFACE_NODE, SURFACE_NODE_SET_ANCO_FORCE_DO_DIRECT, SurfaceNodeCommandHelper::SetAncoForceDoDirect,
-    NodeId, bool))
+ADD_COMMAND(RSSurfaceNodeSetAncoForceDoDirect, ARG(SURFACE_NODE, SURFACE_NODE_SET_ANCO_FORCE_DO_DIRECT,
+                                                   SurfaceNodeCommandHelper::SetAncoForceDoDirect, NodeId, bool))
 ADD_COMMAND(RSSurfaceNodeSetHDRPresent,
     ARG(SURFACE_NODE, SURFACE_NODE_SET_HDR_PRESENT, SurfaceNodeCommandHelper::SetHDRPresent, NodeId, bool))
 ADD_COMMAND(RSSurfaceNodeSetSkipDraw,

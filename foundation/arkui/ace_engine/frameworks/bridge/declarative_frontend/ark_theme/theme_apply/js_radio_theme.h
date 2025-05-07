@@ -17,8 +17,8 @@
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_RADIO_THEME_H
 
 #include "bridge/declarative_frontend/ark_theme/theme_apply/js_theme_utils.h"
-#include "core/components_ng/pattern/radio/radio_model.h"
 #include "core/components_ng/base/view_abstract_model.h"
+#include "core/components_ng/pattern/radio/radio_model.h"
 
 namespace OHOS::Ace::Framework {
 class JSRadioTheme {
@@ -36,7 +36,7 @@ public:
         RadioModel::GetInstance()->SetIndicatorColor(themeColors->IconOnPrimary());
     }
 
-    static bool ObtainCheckedBackgroundColor(Color &color)
+    static bool ObtainCheckedBackgroundColor(Color& color)
     {
         if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
             color = themeColors->CompBackgroundEmphasize();
@@ -45,7 +45,7 @@ public:
         return false;
     }
 
-    static bool ObtainUncheckedBorderColor(Color &color)
+    static bool ObtainUncheckedBorderColor(Color& color)
     {
         if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
             color = themeColors->IconFourth();
@@ -54,7 +54,7 @@ public:
         return false;
     }
 
-    static bool ObtainIndicatorColor(Color &color)
+    static bool ObtainIndicatorColor(Color& color)
     {
         if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
             color = themeColors->IconOnPrimary();

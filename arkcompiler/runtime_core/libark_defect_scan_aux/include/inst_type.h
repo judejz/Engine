@@ -28,9 +28,7 @@ namespace panda::defect_scan_aux {
 using Opcode = compiler::Opcode;
 using IntrinsicId = compiler::RuntimeInterface::IntrinsicId;
 enum class InstType {
-    OPCODE_INSTTYPE_MAP_TABLE(INSTTYPE_ENUM)
-    INTRINSIC_INSTTYPE_MAP_TABLE(INSTTYPE_ENUM)
-    COUNT,
+    OPCODE_INSTTYPE_MAP_TABLE(INSTTYPE_ENUM) INTRINSIC_INSTTYPE_MAP_TABLE(INSTTYPE_ENUM) COUNT,
     INVALID_TYPE,
 };
 }  // namespace panda::defect_scan_aux

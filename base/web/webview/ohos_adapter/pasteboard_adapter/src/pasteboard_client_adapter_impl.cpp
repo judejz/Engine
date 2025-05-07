@@ -37,9 +37,9 @@ constexpr char DATA_TYPE[] = "DATA_TYPE";
 constexpr char MIMETYPE_HYBRID[] = "hybrid";
 constexpr char MIMETYPE_NULL[] = "null";
 
-PasteboardObserverAdapterImpl::PasteboardObserverAdapterImpl(
-    std::shared_ptr<PasteboardObserverAdapter> observer)
-    : observer_(observer) {}
+PasteboardObserverAdapterImpl::PasteboardObserverAdapterImpl(std::shared_ptr<PasteboardObserverAdapter> observer)
+    : observer_(observer)
+{}
 
 void PasteboardObserverAdapterImpl::OnPasteboardChanged()
 {
@@ -48,12 +48,9 @@ void PasteboardObserverAdapterImpl::OnPasteboardChanged()
     }
 }
 
-PasteDataRecordAdapterImpl::PasteDataRecordAdapterImpl(
-    std::shared_ptr<PasteDataRecord> record)
-    : record_(record) {}
+PasteDataRecordAdapterImpl::PasteDataRecordAdapterImpl(std::shared_ptr<PasteDataRecord> record) : record_(record) {}
 
-PasteDataRecordAdapterImpl::PasteDataRecordAdapterImpl(
-    const std::string& mimeType)
+PasteDataRecordAdapterImpl::PasteDataRecordAdapterImpl(const std::string& mimeType)
 {
     builder_ = std::make_shared<PasteDataRecord::Builder>(mimeType);
     if (builder_) {
@@ -62,31 +59,20 @@ PasteDataRecordAdapterImpl::PasteDataRecordAdapterImpl(
 }
 
 PasteDataRecordAdapterImpl::PasteDataRecordAdapterImpl(
-    const std::string& mimeType,
-    std::shared_ptr<std::string> htmlText,
-    std::shared_ptr<std::string> plainText)
+    const std::string& mimeType, std::shared_ptr<std::string> htmlText, std::shared_ptr<std::string> plainText)
 {
-    record_ = std::make_shared<PasteDataRecord>(mimeType,
-                                                htmlText,
-                                                nullptr,
-                                                plainText,
-                                                nullptr);
+    record_ = std::make_shared<PasteDataRecord>(mimeType, htmlText, nullptr, plainText, nullptr);
 }
 
-std::shared_ptr<PasteDataRecordAdapter> PasteDataRecordAdapter::NewRecord(
-    const std::string& mimeType)
+std::shared_ptr<PasteDataRecordAdapter> PasteDataRecordAdapter::NewRecord(const std::string& mimeType)
 {
     return std::make_shared<PasteDataRecordAdapterImpl>(mimeType);
 }
 
 std::shared_ptr<PasteDataRecordAdapter> PasteDataRecordAdapter::NewRecord(
-    const std::string& mimeType,
-    std::shared_ptr<std::string> htmlText,
-    std::shared_ptr<std::string> plainText)
+    const std::string& mimeType, std::shared_ptr<std::string> htmlText, std::shared_ptr<std::string> plainText)
 {
-    return std::make_shared<PasteDataRecordAdapterImpl>(mimeType,
-                                                        htmlText,
-                                                        plainText);
+    return std::make_shared<PasteDataRecordAdapterImpl>(mimeType, htmlText, plainText);
 }
 
 bool PasteDataRecordAdapterImpl::SetHtmlText(std::shared_ptr<std::string> htmlText)
@@ -126,8 +112,7 @@ bool PasteDataRecordAdapterImpl::SetCustomData(PasteCustomData& data)
         WVLOG_E("custom data is empty or builder_ is null");
         return false;
     }
-    std::shared_ptr<MineCustomData> customData =
-        std::make_shared<MineCustomData>();
+    std::shared_ptr<MineCustomData> customData = std::make_shared<MineCustomData>();
     for (PasteCustomData::iterator iter = data.begin(); iter != data.end(); ++iter) {
         customData->AddItemData(iter->first, iter->second);
     }
@@ -135,58 +120,54 @@ bool PasteDataRecordAdapterImpl::SetCustomData(PasteCustomData& data)
     return true;
 }
 
-ClipBoardImageAlphaType PasteDataRecordAdapterImpl::ImageToClipboardAlphaType
-    (const Media::ImageInfo &imgInfo)
+ClipBoardImageAlphaType PasteDataRecordAdapterImpl::ImageToClipboardAlphaType(const Media::ImageInfo& imgInfo)
 {
     switch (imgInfo.alphaType) {
-        case Media::AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN :
+        case Media::AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN:
             return ClipBoardImageAlphaType::ALPHA_TYPE_UNKNOWN;
-        case Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE :
+        case Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE:
             return ClipBoardImageAlphaType::ALPHA_TYPE_OPAQUE;
-        case Media::AlphaType::IMAGE_ALPHA_TYPE_PREMUL :
+        case Media::AlphaType::IMAGE_ALPHA_TYPE_PREMUL:
             return ClipBoardImageAlphaType::ALPHA_TYPE_PREMULTIPLIED;
-        default :
+        default:
             return ClipBoardImageAlphaType::ALPHA_TYPE_UNKNOWN;
     }
 }
 
-ClipBoardImageColorType PasteDataRecordAdapterImpl::ImageToClipboardColorType
-    (const Media::ImageInfo &imgInfo)
+ClipBoardImageColorType PasteDataRecordAdapterImpl::ImageToClipboardColorType(const Media::ImageInfo& imgInfo)
 {
     switch (imgInfo.pixelFormat) {
-        case Media::PixelFormat::RGBA_8888 :
+        case Media::PixelFormat::RGBA_8888:
             return ClipBoardImageColorType::COLOR_TYPE_RGBA_8888;
-        case Media::PixelFormat::BGRA_8888 :
+        case Media::PixelFormat::BGRA_8888:
             return ClipBoardImageColorType::COLOR_TYPE_BGRA_8888;
-        default :
+        default:
             return ClipBoardImageColorType::COLOR_TYPE_UNKNOWN;
     }
 }
 
-Media::AlphaType PasteDataRecordAdapterImpl::ClipboardToImageAlphaType
-    (ClipBoardImageAlphaType alphaType)
+Media::AlphaType PasteDataRecordAdapterImpl::ClipboardToImageAlphaType(ClipBoardImageAlphaType alphaType)
 {
     switch (alphaType) {
-        case ClipBoardImageAlphaType::ALPHA_TYPE_UNKNOWN :
+        case ClipBoardImageAlphaType::ALPHA_TYPE_UNKNOWN:
             return Media::AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN;
-        case ClipBoardImageAlphaType::ALPHA_TYPE_OPAQUE :
+        case ClipBoardImageAlphaType::ALPHA_TYPE_OPAQUE:
             return Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
-        case ClipBoardImageAlphaType::ALPHA_TYPE_PREMULTIPLIED :
+        case ClipBoardImageAlphaType::ALPHA_TYPE_PREMULTIPLIED:
             return Media::AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
-        default :
+        default:
             return Media::AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN;
     }
 }
 
-Media::PixelFormat PasteDataRecordAdapterImpl::ClipboardToImageColorType
-    (ClipBoardImageColorType colorType)
+Media::PixelFormat PasteDataRecordAdapterImpl::ClipboardToImageColorType(ClipBoardImageColorType colorType)
 {
     switch (colorType) {
-        case ClipBoardImageColorType::COLOR_TYPE_RGBA_8888 :
+        case ClipBoardImageColorType::COLOR_TYPE_RGBA_8888:
             return Media::PixelFormat::RGBA_8888;
-        case ClipBoardImageColorType::COLOR_TYPE_BGRA_8888 :
+        case ClipBoardImageColorType::COLOR_TYPE_BGRA_8888:
             return Media::PixelFormat::BGRA_8888;
-        default :
+        default:
             return Media::PixelFormat::UNKNOWN;
     }
 }
@@ -210,7 +191,7 @@ bool PasteDataRecordAdapterImpl::SetImgData(std::shared_ptr<ClipBoardImageDataAd
     }
     uint64_t stride = static_cast<uint64_t>(imageData->GetWidth()) << 2;
     uint64_t bufferSize = stride * static_cast<uint64_t>(imageData->GetHeight());
-    uint32_t ret = pixelMap->WritePixels(reinterpret_cast<const uint8_t *>(imageData->GetData()), bufferSize);
+    uint32_t ret = pixelMap->WritePixels(reinterpret_cast<const uint8_t*>(imageData->GetData()), bufferSize);
     if (ret != Media::SUCCESS) {
         WVLOG_E("write pixel map failed %{public}u", ret);
         return false;
@@ -267,7 +248,7 @@ bool PasteDataRecordAdapterImpl::GetImgData(std::shared_ptr<ClipBoardImageDataAd
         return false;
     }
 
-    imgBuffer_ = static_cast<uint8_t *>(calloc(static_cast<size_t>(bufferSize_), sizeof(uint8_t)));
+    imgBuffer_ = static_cast<uint8_t*>(calloc(static_cast<size_t>(bufferSize_), sizeof(uint8_t)));
     if (imgBuffer_ == nullptr) {
         WVLOG_E("calloc imgbuffer failed");
         return false;
@@ -286,7 +267,7 @@ bool PasteDataRecordAdapterImpl::GetImgData(std::shared_ptr<ClipBoardImageDataAd
 
     imageData->SetColorType(ImageToClipboardColorType(imgInfo));
     imageData->SetAlphaType(ImageToClipboardAlphaType(imgInfo));
-    imageData->SetData((uint32_t *)(imgBuffer_));
+    imageData->SetData((uint32_t*)(imgBuffer_));
     imageData->SetDataSize(static_cast<size_t>(bufferSize_));
     imageData->SetWidth(width);
     imageData->SetHeight(height);
@@ -337,11 +318,9 @@ std::shared_ptr<PasteDataRecord> PasteDataRecordAdapterImpl::GetRecord()
     return record_;
 }
 
-PasteDataAdapterImpl::PasteDataAdapterImpl()
-    : data_(std::make_shared<PasteData>()) {}
+PasteDataAdapterImpl::PasteDataAdapterImpl() : data_(std::make_shared<PasteData>()) {}
 
-PasteDataAdapterImpl::PasteDataAdapterImpl(
-    std::shared_ptr<PasteData> data) : data_(data) {}
+PasteDataAdapterImpl::PasteDataAdapterImpl(std::shared_ptr<PasteData> data) : data_(data) {}
 
 void PasteDataAdapterImpl::AddHtmlRecord(const std::string& html)
 {
@@ -359,8 +338,7 @@ void PasteDataAdapterImpl::AddTextRecord(const std::string& text)
 
 std::vector<std::string> PasteDataAdapterImpl::GetMimeTypes()
 {
-    return (data_ != nullptr) ? data_->GetMimeTypes() :
-                                std::vector<std::string>();
+    return (data_ != nullptr) ? data_->GetMimeTypes() : std::vector<std::string>();
 }
 
 std::shared_ptr<std::string> PasteDataAdapterImpl::GetPrimaryHtml()
@@ -378,8 +356,7 @@ std::shared_ptr<std::string> PasteDataAdapterImpl::GetPrimaryMimeType()
     return (data_ != nullptr) ? data_->GetPrimaryMimeType() : nullptr;
 }
 
-std::shared_ptr<PasteDataRecordAdapter> PasteDataAdapterImpl::GetRecordAt(
-    std::size_t index)
+std::shared_ptr<PasteDataRecordAdapter> PasteDataAdapterImpl::GetRecordAt(std::size_t index)
 {
     if (data_ == nullptr || data_->GetRecordCount() <= index) {
         return nullptr;
@@ -398,7 +375,7 @@ PasteRecordVector PasteDataAdapterImpl::AllRecords()
         return PasteRecordVector();
     }
     PasteRecordVector result;
-    for (auto& record: data_->AllRecords()) {
+    for (auto& record : data_->AllRecords()) {
         result.push_back(std::make_shared<PasteDataRecordAdapterImpl>(record));
     }
     return result;
@@ -429,11 +406,11 @@ MiscServices::ShareOption PasteBoardClientAdapterImpl::TransitionCopyOption(Copy
     return shareOption;
 }
 
-void ReportPasteboardErrorEvent(int32_t errorCode, int32_t recordSize, const std::string &dataType)
+void ReportPasteboardErrorEvent(int32_t errorCode, int32_t recordSize, const std::string& dataType)
 {
     OhosAdapterHelper::GetInstance().GetHiSysEventAdapterInstance().Write(PASTE_BOARD_ERROR,
-        HiSysEventAdapter::EventType::FAULT, { ERROR_CODE, std::to_string(errorCode),
-            RECORD_SIZE, std::to_string(recordSize), DATA_TYPE, dataType });
+        HiSysEventAdapter::EventType::FAULT,
+        { ERROR_CODE, std::to_string(errorCode), RECORD_SIZE, std::to_string(recordSize), DATA_TYPE, dataType });
 }
 
 std::string GetPasteMimeTypeExtention(const PasteRecordVector& data)
@@ -443,7 +420,7 @@ std::string GetPasteMimeTypeExtention(const PasteRecordVector& data)
     }
     bool isHybrid = false;
     std::string primaryMimeType = data.front()->GetMimeType();
-    for (auto &item : data) {
+    for (auto& item : data) {
         if (primaryMimeType != item->GetMimeType()) {
             isHybrid = true;
             break;
@@ -458,15 +435,14 @@ std::string GetPasteMimeTypeExtention(const PasteRecordVector& data)
 bool PasteBoardClientAdapterImpl::GetPasteData(PasteRecordVector& data)
 {
     PasteData pData;
-    if (!PasteboardClient::GetInstance()->HasPasteData() ||
-        !PasteboardClient::GetInstance()->GetPasteData(pData)) {
-        ReportPasteboardErrorEvent(PasteboardClient::GetInstance()->GetPasteData(pData),
-            pData.AllRecords().size(), GetPasteMimeTypeExtention(data));
+    if (!PasteboardClient::GetInstance()->HasPasteData() || !PasteboardClient::GetInstance()->GetPasteData(pData)) {
+        ReportPasteboardErrorEvent(PasteboardClient::GetInstance()->GetPasteData(pData), pData.AllRecords().size(),
+            GetPasteMimeTypeExtention(data));
         isLocalPaste_ = false;
         tokenId_ = 0;
         return false;
     }
-    for (auto& record: pData.AllRecords()) {
+    for (auto& record : pData.AllRecords()) {
         data.push_back(std::make_shared<PasteDataRecordAdapterImpl>(record));
     }
     tokenId_ = pData.GetTokenId();
@@ -481,9 +457,8 @@ void PasteBoardClientAdapterImpl::SetPasteData(const PasteRecordVector& data, Co
         return;
     }
     std::vector<std::shared_ptr<PasteDataRecord>> recordList;
-    for (auto& record: data) {
-        PasteDataRecordAdapterImpl* rawRecord =
-            reinterpret_cast<PasteDataRecordAdapterImpl*>(record.get());
+    for (auto& record : data) {
+        PasteDataRecordAdapterImpl* rawRecord = reinterpret_cast<PasteDataRecordAdapterImpl*>(record.get());
         if (rawRecord == nullptr) {
             continue;
         }
@@ -512,9 +487,8 @@ void PasteBoardClientAdapterImpl::Clear()
         PasteboardClient::GetInstance()->Clear();
         return;
     }
-    for (auto& record: recordVector) {
-        PasteDataRecordAdapterImpl* rawRecord =
-            reinterpret_cast<PasteDataRecordAdapterImpl*>(record.get());
+    for (auto& record : recordVector) {
+        PasteDataRecordAdapterImpl* rawRecord = reinterpret_cast<PasteDataRecordAdapterImpl*>(record.get());
         if (rawRecord == nullptr) {
             continue;
         }
@@ -538,8 +512,7 @@ uint32_t PasteBoardClientAdapterImpl::GetTokenId()
     return tokenId_;
 }
 
-int32_t PasteBoardClientAdapterImpl::AddPasteboardChangedObserver(
-    std::shared_ptr<PasteboardObserverAdapter> callback)
+int32_t PasteBoardClientAdapterImpl::AddPasteboardChangedObserver(std::shared_ptr<PasteboardObserverAdapter> callback)
 {
     static int32_t count = 0;
     int32_t id = -1;
@@ -563,8 +536,7 @@ int32_t PasteBoardClientAdapterImpl::AddPasteboardChangedObserver(
     return id;
 }
 
-void PasteBoardClientAdapterImpl::RemovePasteboardChangedObserver(
-    int32_t callbackId)
+void PasteBoardClientAdapterImpl::RemovePasteboardChangedObserver(int32_t callbackId)
 {
     sptr<PasteboardObserver> observer;
     {

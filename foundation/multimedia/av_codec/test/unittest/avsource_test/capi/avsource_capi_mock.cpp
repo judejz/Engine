@@ -13,54 +13,46 @@
  * limitations under the License.
  */
 
-#include <memory>
-#include "avformat_capi_mock.h"
 #include "avsource_capi_mock.h"
+#include "avformat_capi_mock.h"
+#include <memory>
 
 namespace OHOS {
 namespace MediaAVCodec {
-int32_t AVSourceCapiMock::Destroy()
-{
-    if (source_ != nullptr) {
-        int32_t ret = OH_AVSource_Destroy(source_);
-        source_ = nullptr;
-        return ret;
-    }
-    return AV_ERR_UNKNOWN;
+int32_t AVSourceCapiMock::Destroy() {
+  if (source_ != nullptr) {
+    int32_t ret = OH_AVSource_Destroy(source_);
+    source_ = nullptr;
+    return ret;
+  }
+  return AV_ERR_UNKNOWN;
 }
 
-std::shared_ptr<FormatMock> AVSourceCapiMock::GetSourceFormat()
-{
-    if (source_ != nullptr) {
-        OH_AVFormat *format = OH_AVSource_GetSourceFormat(source_);
-        if (format != nullptr) {
-            return std::make_shared<AVFormatCapiMock>(format);
-        }
-        return nullptr;
+std::shared_ptr<FormatMock> AVSourceCapiMock::GetSourceFormat() {
+  if (source_ != nullptr) {
+    OH_AVFormat *format = OH_AVSource_GetSourceFormat(source_);
+    if (format != nullptr) {
+      return std::make_shared<AVFormatCapiMock>(format);
     }
     return nullptr;
+  }
+  return nullptr;
 }
 
-std::shared_ptr<FormatMock> AVSourceCapiMock::GetTrackFormat(uint32_t trackIndex)
-{
-    if (source_ != nullptr) {
-        OH_AVFormat *format = OH_AVSource_GetTrackFormat(source_, trackIndex);
-        if (format != nullptr) {
-            return std::make_shared<AVFormatCapiMock>(format);
-        }
-        return nullptr;
+std::shared_ptr<FormatMock>
+AVSourceCapiMock::GetTrackFormat(uint32_t trackIndex) {
+  if (source_ != nullptr) {
+    OH_AVFormat *format = OH_AVSource_GetTrackFormat(source_, trackIndex);
+    if (format != nullptr) {
+      return std::make_shared<AVFormatCapiMock>(format);
     }
     return nullptr;
+  }
+  return nullptr;
 }
 
-std::shared_ptr<FormatMock> AVSourceCapiMock::GetUserData()
-{
-    return nullptr;
-}
+std::shared_ptr<FormatMock> AVSourceCapiMock::GetUserData() { return nullptr; }
 
-OH_AVSource* AVSourceCapiMock::GetAVSource()
-{
-    return source_;
-}
+OH_AVSource *AVSourceCapiMock::GetAVSource() { return source_; }
 } // namespace MediaAVCodec
 } // namespace OHOS

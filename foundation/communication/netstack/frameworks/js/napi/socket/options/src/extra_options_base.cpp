@@ -17,87 +17,56 @@
 
 namespace OHOS::NetStack::Socket {
 ExtraOptionsBase::ExtraOptionsBase()
-    : receiveBufferSize_(0), sendBufferSize_(0), reuseAddress_(false), socketTimeout_(0)
-{
+    : receiveBufferSize_(0), sendBufferSize_(0), reuseAddress_(false),
+      socketTimeout_(0) {}
+
+void ExtraOptionsBase::SetReceiveBufferSize(uint32_t receiveBufferSize) {
+  receiveBufferSize_ = receiveBufferSize;
 }
 
-void ExtraOptionsBase::SetReceiveBufferSize(uint32_t receiveBufferSize)
-{
-    receiveBufferSize_ = receiveBufferSize;
+void ExtraOptionsBase::SetSendBufferSize(uint32_t sendBufferSize) {
+  sendBufferSize_ = sendBufferSize;
 }
 
-void ExtraOptionsBase::SetSendBufferSize(uint32_t sendBufferSize)
-{
-    sendBufferSize_ = sendBufferSize;
+void ExtraOptionsBase::SetReuseAddress(bool reuseAddress) {
+  reuseAddress_ = reuseAddress;
 }
 
-void ExtraOptionsBase::SetReuseAddress(bool reuseAddress)
-{
-    reuseAddress_ = reuseAddress;
+void ExtraOptionsBase::SetSocketTimeout(uint32_t socketTimeout) {
+  socketTimeout_ = socketTimeout;
 }
 
-void ExtraOptionsBase::SetSocketTimeout(uint32_t socketTimeout)
-{
-    socketTimeout_ = socketTimeout;
+uint32_t ExtraOptionsBase::GetReceiveBufferSize() const {
+  return receiveBufferSize_;
 }
 
-uint32_t ExtraOptionsBase::GetReceiveBufferSize() const
-{
-    return receiveBufferSize_;
+uint32_t ExtraOptionsBase::GetSendBufferSize() const { return sendBufferSize_; }
+
+bool ExtraOptionsBase::IsReuseAddress() const { return reuseAddress_; }
+
+uint32_t ExtraOptionsBase::GetSocketTimeout() const { return socketTimeout_; }
+
+bool ExtraOptionsBase::AlreadySetRecvBufSize() const {
+  return recvBufSizeFlag_;
 }
 
-uint32_t ExtraOptionsBase::GetSendBufferSize() const
-{
-    return sendBufferSize_;
+void ExtraOptionsBase::SetRecvBufSizeFlag(bool flag) {
+  recvBufSizeFlag_ = flag;
 }
 
-bool ExtraOptionsBase::IsReuseAddress() const
-{
-    return reuseAddress_;
+bool ExtraOptionsBase::AlreadySetSendBufSize() const {
+  return sendBufSizeFlag_;
 }
 
-uint32_t ExtraOptionsBase::GetSocketTimeout() const
-{
-    return socketTimeout_;
+void ExtraOptionsBase::SetSendBufSizeFlag(bool flag) {
+  sendBufSizeFlag_ = flag;
 }
 
-bool ExtraOptionsBase::AlreadySetRecvBufSize() const
-{
-    return recvBufSizeFlag_;
-}
+bool ExtraOptionsBase::AlreadySetTimeout() const { return timeoutFlag_; }
 
-void ExtraOptionsBase::SetRecvBufSizeFlag(bool flag)
-{
-    recvBufSizeFlag_ = flag;
-}
+void ExtraOptionsBase::SetTimeoutFlag(bool flag) { timeoutFlag_ = flag; }
 
-bool ExtraOptionsBase::AlreadySetSendBufSize() const
-{
-    return sendBufSizeFlag_;
-}
+bool ExtraOptionsBase::AlreadySetReuseAddr() const { return reuseAddrFlag_; }
 
-void ExtraOptionsBase::SetSendBufSizeFlag(bool flag)
-{
-    sendBufSizeFlag_ = flag;
-}
-
-bool ExtraOptionsBase::AlreadySetTimeout() const
-{
-    return timeoutFlag_;
-}
-
-void ExtraOptionsBase::SetTimeoutFlag(bool flag)
-{
-    timeoutFlag_ = flag;
-}
-
-bool ExtraOptionsBase::AlreadySetReuseAddr() const
-{
-    return reuseAddrFlag_;
-}
-
-void ExtraOptionsBase::SetReuseaddrFlag(bool flag)
-{
-    reuseAddrFlag_ = flag;
-}
+void ExtraOptionsBase::SetReuseaddrFlag(bool flag) { reuseAddrFlag_ = flag; }
 } // namespace OHOS::NetStack::Socket

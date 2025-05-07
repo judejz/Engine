@@ -29,41 +29,35 @@ public:
         CONSTANT_INVALID
     };
 
-    explicit ConstantValue()
-        : type_(CONSTANT_INVALID), value_() {}
+    explicit ConstantValue() : type_(CONSTANT_INVALID), value_() {}
 
     ConstantValue(const ConstantValue &other) = default;
-    ConstantValue& operator=(const ConstantValue &other) = default;
+    ConstantValue &operator=(const ConstantValue &other) = default;
     ~ConstantValue() = default;
 
-    explicit ConstantValue(bool val)
-        : type_(CONSTANT_BOOL), value_(val) {}
+    explicit ConstantValue(bool val) : type_(CONSTANT_BOOL), value_(val) {}
 
-    explicit ConstantValue(int32_t val)
-        : type_(CONSTANT_INT32), value_(val) {}
+    explicit ConstantValue(int32_t val) : type_(CONSTANT_INT32), value_(val) {}
 
-    explicit ConstantValue(int64_t val)
-        : type_(CONSTANT_INT64), value_(val) {}
+    explicit ConstantValue(int64_t val) : type_(CONSTANT_INT64), value_(val) {}
 
-    explicit ConstantValue(double val)
-        : type_(CONSTANT_DOUBLE), value_(val) {}
+    explicit ConstantValue(double val) : type_(CONSTANT_DOUBLE), value_(val) {}
 
-    explicit ConstantValue(std::string val)
-        : type_(CONSTANT_STRING), value_(val) {}
+    explicit ConstantValue(std::string val) : type_(CONSTANT_STRING), value_(val) {}
 
     ConstantType GetType() const
     {
         return type_;
     }
 
-    template<class T>
+    template <class T>
     T GetValue() const
     {
         ASSERT(std::holds_alternative<T>(value_));
         return std::get<T>(value_);
     }
 
-    auto& GetValue() const
+    auto &GetValue() const
     {
         return value_;
     }

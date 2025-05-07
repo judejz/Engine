@@ -49,7 +49,7 @@ static napi_value InitLastExitReasonObject(napi_env env)
     napi_value object;
     NAPI_CALL(env, napi_create_object(env, &object));
 
-    NAPI_CALL(env, SetEnumItem(env, object, "UNKNOWN",  AbilityRuntime::Platform::LASTEXITREASON_UNKNOWN));
+    NAPI_CALL(env, SetEnumItem(env, object, "UNKNOWN", AbilityRuntime::Platform::LASTEXITREASON_UNKNOWN));
     return object;
 }
 
@@ -80,19 +80,17 @@ static napi_value AbilityConstantInit(napi_env env, napi_value exports)
     return exports;
 }
 
-static napi_module _module = {
-    .nm_version = 1,
+static napi_module _module = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = AbilityConstantInit,
     .nm_modname = "app.ability.AbilityConstant",
-    .nm_priv = (static_cast<void *>(0)),
-    .reserved = {0}
-};
+    .nm_priv = (static_cast<void*>(0)),
+    .reserved = { 0 } };
 
 extern "C" __attribute__((constructor)) void NAPI_app_ability_AbilityConstant_AutoRegister(void)
 {
     napi_module_register(&_module);
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

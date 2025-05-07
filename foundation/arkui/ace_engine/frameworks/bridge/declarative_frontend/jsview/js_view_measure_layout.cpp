@@ -71,8 +71,8 @@ JSRef<JSObject> GenPlaceChildrenConstraintNG(const NG::SizeF& size, RefPtr<NG::L
     if (parentNode && parentNode->GetTag() == V2::COMMON_VIEW_ETS_TAG) {
         layoutProperty = parentNode->GetLayoutProperty();
     }
-    const std::unique_ptr<NG::PaddingProperty>& padding =  layoutProperty->GetPaddingProperty();
-    const std::unique_ptr<NG::BorderWidthProperty>& borderWidth =  layoutProperty->GetBorderWidthProperty();
+    const std::unique_ptr<NG::PaddingProperty>& padding = layoutProperty->GetPaddingProperty();
+    const std::unique_ptr<NG::BorderWidthProperty>& borderWidth = layoutProperty->GetBorderWidthProperty();
     auto topPadding = padding ? padding->top->GetDimension().ConvertToVp() : 0.0f;
     auto bottomPadding = padding ? padding->bottom->GetDimension().ConvertToVp() : 0.0f;
     auto leftPadding = padding ? padding->left->GetDimension().ConvertToVp() : 0.0f;
@@ -81,10 +81,10 @@ JSRef<JSObject> GenPlaceChildrenConstraintNG(const NG::SizeF& size, RefPtr<NG::L
     auto bottomBorder = borderWidth ? borderWidth->bottomDimen->ConvertToVp() : 0.0f;
     auto leftBorder = borderWidth ? borderWidth->leftDimen->ConvertToVp() : 0.0f;
     auto rightBorder = borderWidth ? borderWidth->rightDimen->ConvertToVp() : 0.0f;
-    constraint->SetProperty<double>("maxWidth", size.Width() / pipeline->GetDipScale() - leftPadding - rightPadding -
-        leftBorder - rightBorder);
-    constraint->SetProperty<double>("maxHeight", size.Height() / pipeline->GetDipScale() - topPadding - bottomPadding -
-        topBorder - bottomBorder);
+    constraint->SetProperty<double>(
+        "maxWidth", size.Width() / pipeline->GetDipScale() - leftPadding - rightPadding - leftBorder - rightBorder);
+    constraint->SetProperty<double>(
+        "maxHeight", size.Height() / pipeline->GetDipScale() - topPadding - bottomPadding - topBorder - bottomBorder);
     return constraint;
 }
 
@@ -170,8 +170,8 @@ JSRef<JSObject> GenBorderInfo(const RefPtr<NG::LayoutWrapper>& layoutWrapper)
         GenEdgeWidths(
             layoutProperty->GetBorderWidthProperty() ? layoutProperty->GetBorderWidthProperty() : defaultEdgeWidth));
 
-    borderInfo->SetPropertyObject("margin",
-        GenMargin(layoutProperty->GetMarginProperty() ? layoutProperty->GetMarginProperty() : defaultMargin));
+    borderInfo->SetPropertyObject(
+        "margin", GenMargin(layoutProperty->GetMarginProperty() ? layoutProperty->GetMarginProperty() : defaultMargin));
     borderInfo->SetPropertyObject("padding",
         GenPadding(layoutProperty->GetPaddingProperty() ? layoutProperty->GetPaddingProperty() : defaultPadding));
 
@@ -439,8 +439,8 @@ panda::Local<panda::JSValueRef> ViewMeasureLayout::JSMeasure(panda::JsiRuntimeCa
     ACE_SCOPED_TRACE("ViewMeasureLayout::JSMeasure");
     EcmaVM* vm = runtimeCallInfo->GetVM();
     Local<JSValueRef> thisObj = runtimeCallInfo->GetThisRef();
-    auto ptr = static_cast<NG::MeasureLayoutChild*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(
-        vm, 0));
+    auto ptr =
+        static_cast<NG::MeasureLayoutChild*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(vm, 0));
     CHECK_NULL_RETURN(ptr, panda::JSValueRef::Undefined(vm));
     auto child = ptr->GetOrCreateChild();
     if (!child) {
@@ -522,8 +522,8 @@ panda::Local<panda::JSValueRef> ViewMeasureLayout::JSLayout(panda::JsiRuntimeCal
     ACE_SCOPED_TRACE("ViewMeasureLayout::JSLayout");
     EcmaVM* vm = runtimeCallInfo->GetVM();
     Local<JSValueRef> thisObj = runtimeCallInfo->GetThisRef();
-    auto ptr = static_cast<NG::MeasureLayoutChild*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(
-        vm, 0));
+    auto ptr =
+        static_cast<NG::MeasureLayoutChild*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(vm, 0));
     CHECK_NULL_RETURN(ptr, panda::JSValueRef::Undefined(vm));
     auto child = ptr->GetChild();
     if (!child) {
@@ -561,8 +561,8 @@ panda::Local<panda::JSValueRef> ViewMeasureLayout::JSPlaceChildren(panda::JsiRun
     ACE_SCOPED_TRACE("ViewMeasureLayout::JSPlaceChildren");
     EcmaVM* vm = runtimeCallInfo->GetVM();
     Local<JSValueRef> thisObj = runtimeCallInfo->GetThisRef();
-    auto ptr = static_cast<NG::MeasureLayoutChild*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(
-        vm, 0));
+    auto ptr =
+        static_cast<NG::MeasureLayoutChild*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(vm, 0));
     CHECK_NULL_RETURN(ptr, panda::JSValueRef::Undefined(vm));
     auto child = ptr->GetChild();
     if (!child) {
@@ -597,8 +597,8 @@ panda::Local<panda::JSValueRef> ViewMeasureLayout::JSGetMargin(panda::JsiRuntime
 {
     EcmaVM* vm = runtimeCallInfo->GetVM();
     Local<JSValueRef> thisObj = runtimeCallInfo->GetThisRef();
-    auto ptr = static_cast<NG::MeasureLayoutChild*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(
-        vm, 0));
+    auto ptr =
+        static_cast<NG::MeasureLayoutChild*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(vm, 0));
     CHECK_NULL_RETURN(ptr, panda::JSValueRef::Undefined(vm));
     auto child = ptr->GetOrCreateChild();
     if (!(child && child->GetLayoutProperty())) {
@@ -613,8 +613,8 @@ panda::Local<panda::JSValueRef> ViewMeasureLayout::JSGetPadding(panda::JsiRuntim
 {
     EcmaVM* vm = runtimeCallInfo->GetVM();
     Local<JSValueRef> thisObj = runtimeCallInfo->GetThisRef();
-    auto ptr = static_cast<NG::MeasureLayoutChild*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(
-        vm, 0));
+    auto ptr =
+        static_cast<NG::MeasureLayoutChild*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(vm, 0));
     CHECK_NULL_RETURN(ptr, panda::JSValueRef::Undefined(vm));
     auto child = ptr->GetOrCreateChild();
     if (!(child && child->GetLayoutProperty())) {
@@ -631,8 +631,8 @@ panda::Local<panda::JSValueRef> ViewMeasureLayout::JSGetBorderWidth(panda::JsiRu
 {
     EcmaVM* vm = runtimeCallInfo->GetVM();
     Local<JSValueRef> thisObj = runtimeCallInfo->GetThisRef();
-    auto ptr = static_cast<NG::MeasureLayoutChild*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(
-        vm, 0));
+    auto ptr =
+        static_cast<NG::MeasureLayoutChild*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(vm, 0));
     CHECK_NULL_RETURN(ptr, panda::JSValueRef::Undefined(vm));
     auto child = ptr->GetOrCreateChild();
     if (!(child && child->GetLayoutProperty())) {

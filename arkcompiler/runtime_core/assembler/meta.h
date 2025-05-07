@@ -147,8 +147,7 @@ public:
 protected:
     virtual std::optional<Error> Validate(const std::string_view &attribute) const = 0;
 
-    virtual std::optional<Error> Validate(const std::string_view &attribute,
-                                          const std::string_view &value) const = 0;
+    virtual std::optional<Error> Validate(const std::string_view &attribute, const std::string_view &value) const = 0;
 
     virtual std::optional<Error> StoreValue(const std::string_view &attribute, const std::string_view &value)
     {
@@ -210,10 +209,10 @@ public:
 
     void DeleteAnnotationByName(const std::string_view &annotation_name)
     {
-        auto annotation_iter = std::find_if(annotations_.begin(), annotations_.end(),
-            [&](pandasm::AnnotationData &annotation) -> bool {
-            return annotation.GetName() == annotation_name;
-        });
+        auto annotation_iter =
+            std::find_if(annotations_.begin(), annotations_.end(), [&](pandasm::AnnotationData &annotation) -> bool {
+                return annotation.GetName() == annotation_name;
+            });
         if (annotation_iter != annotations_.end()) {
             (void)annotations_.erase(annotation_iter);
         }

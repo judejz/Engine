@@ -16,35 +16,40 @@
 #ifndef IDEMUXER_ENGINE_H
 #define IDEMUXER_ENGINE_H
 
-#include <cstdint>
-#include "meta/format.h"
 #include "avcodec_common.h"
 #include "buffer/avbuffer.h"
+#include "meta/format.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace MediaAVCodec {
 using namespace Media;
 class IDemuxerEngine {
 public:
-    virtual ~IDemuxerEngine() = default;
-    virtual int32_t SelectTrackByID(uint32_t trackIndex) = 0;
-    virtual int32_t UnselectTrackByID(uint32_t trackIndex) = 0;
-    virtual int32_t ReadSample(uint32_t trackIndex, std::shared_ptr<AVBuffer> sample) = 0;
-    virtual int32_t SeekToTime(int64_t millisecond, AVSeekMode mode) = 0;
-    virtual int32_t GetMediaKeySystemInfo(std::multimap<std::string, std::vector<uint8_t>> &infos)
-    {
-        (void)infos;
-        return 0;
-    }
-    virtual void SetDrmCallback(const std::shared_ptr<OHOS::MediaAVCodec::AVDemuxerCallback> &callback) = 0;
+  virtual ~IDemuxerEngine() = default;
+  virtual int32_t SelectTrackByID(uint32_t trackIndex) = 0;
+  virtual int32_t UnselectTrackByID(uint32_t trackIndex) = 0;
+  virtual int32_t ReadSample(uint32_t trackIndex,
+                             std::shared_ptr<AVBuffer> sample) = 0;
+  virtual int32_t SeekToTime(int64_t millisecond, AVSeekMode mode) = 0;
+  virtual int32_t GetMediaKeySystemInfo(
+      std::multimap<std::string, std::vector<uint8_t>> &infos) {
+    (void)infos;
+    return 0;
+  }
+  virtual void
+  SetDrmCallback(const std::shared_ptr<OHOS::MediaAVCodec::AVDemuxerCallback>
+                     &callback) = 0;
 };
 
 class __attribute__((visibility("default"))) IDemuxerEngineFactory {
 public:
-    static std::shared_ptr<IDemuxerEngine> CreateDemuxerEngine(uintptr_t sourceAddr);
+  static std::shared_ptr<IDemuxerEngine>
+  CreateDemuxerEngine(uintptr_t sourceAddr);
+
 private:
-    IDemuxerEngineFactory() = default;
-    ~IDemuxerEngineFactory() = default;
+  IDemuxerEngineFactory() = default;
+  ~IDemuxerEngineFactory() = default;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

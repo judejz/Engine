@@ -12,11 +12,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef  NET_DNS_RESULT_CALLBACK_PROXY_H
-#define  NET_DNS_RESULT_CALLBACK_PROXY_H
+#ifndef NET_DNS_RESULT_CALLBACK_PROXY_H
+#define NET_DNS_RESULT_CALLBACK_PROXY_H
 
-#include "iremote_proxy.h"
 #include "i_net_dns_result_callback.h"
+#include "iremote_proxy.h"
 
 namespace OHOS {
 namespace NetsysNative {

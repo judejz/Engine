@@ -189,9 +189,7 @@ void SelectPopupComponent::CloseContextMenu()
         hideOption_.ClearListeners();
         refreshAnimationCallback_(hideOption_, false);
         animationController_->ClearStopListeners();
-        animationController_->AddStopListener([]() {
-            SubwindowManager::GetInstance()->ClearMenu();
-        });
+        animationController_->AddStopListener([]() { SubwindowManager::GetInstance()->ClearMenu(); });
         animationController_->Play();
     } else {
         SubwindowManager::GetInstance()->ClearMenu();
@@ -290,18 +288,16 @@ bool SelectPopupComponent::Initialize(const RefPtr<AccessibilityManager>& manage
     for (std::size_t index = 0; index < options_.size(); index++) {
         options_[index]->SetIndex(index);
         auto customizedFunc = options_[index]->GetCustomizedCallback();
-        options_[index]->SetClickedCallback(
-            [weak = WeakClaim(this), customizedFunc](std::size_t index) {
-                if (customizedFunc) {
-                    customizedFunc();
-                }
-                auto refPtr = weak.Upgrade();
-                if (!refPtr) {
-                    return;
-                }
-                refPtr->HandleOptionClick(index);
+        options_[index]->SetClickedCallback([weak = WeakClaim(this), customizedFunc](std::size_t index) {
+            if (customizedFunc) {
+                customizedFunc();
             }
-        );
+            auto refPtr = weak.Upgrade();
+            if (!refPtr) {
+                return;
+            }
+            refPtr->HandleOptionClick(index);
+        });
         options_[index]->SetParentId(id);
         if (options_[index]->GetVisible()) {
             children.push_back(options_[index]);

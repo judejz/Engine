@@ -23,9 +23,12 @@
 namespace panda::ecmascript {
 class DynamicImport {
 public:
-    static JSTaggedValue ExecuteNativeOrJsonModule(JSThread *thread, const CString &specifierString,
-        ModuleTypes moduleType, JSHandle<JSPromiseReactionsFunction> resolve,
-        JSHandle<JSPromiseReactionsFunction> reject, const JSPandaFile *jsPandaFile = nullptr);
+  static JSTaggedValue
+  ExecuteNativeOrJsonModule(JSThread *thread, const CString &specifierString,
+                            ModuleTypes moduleType,
+                            JSHandle<JSPromiseReactionsFunction> resolve,
+                            JSHandle<JSPromiseReactionsFunction> reject,
+                            const JSPandaFile *jsPandaFile = nullptr);
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_MODULE_JS_DYNAMIC_IMPORT_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_MODULE_JS_DYNAMIC_IMPORT_H

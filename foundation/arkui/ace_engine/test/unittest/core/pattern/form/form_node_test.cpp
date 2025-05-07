@@ -14,8 +14,8 @@
  */
 
 #include <cstddef>
-#include <optional>
 #include <memory>
+#include <optional>
 
 #include "gtest/gtest.h"
 
@@ -39,6 +39,7 @@ class FormNodeTest : public testing::Test {
 public:
     static void SetUpTestSuite();
     static void TearDownTestSuite();
+
 protected:
     static RefPtr<FormNode> CreateFromNode();
 };
@@ -82,26 +83,26 @@ HWTEST_F(FormNodeTest, FormNodeTest_001, TestSize.Level1)
     ResponseLinkResult responseLinkResult;
     bool isDispatch = false;
     auto formNode = CreateFromNode();
-    auto res = formNode->TouchTest(globalPoint, parentLocalPoint,
-        parentRevertPoint, touchRestrict, result, touchId, responseLinkResult, isDispatch);
+    auto res = formNode->TouchTest(globalPoint, parentLocalPoint, parentRevertPoint, touchRestrict, result, touchId,
+        responseLinkResult, isDispatch);
     EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
-  
+
     touchRestrict.hitTestType = SourceType::NONE;
-    res = formNode->TouchTest(globalPoint, parentLocalPoint,
-        parentRevertPoint, touchRestrict, result, touchId, responseLinkResult, isDispatch);
+    res = formNode->TouchTest(globalPoint, parentLocalPoint, parentRevertPoint, touchRestrict, result, touchId,
+        responseLinkResult, isDispatch);
     EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
 
     PipelineContext* contextBak = formNode->GetContext();
     formNode->context_ = nullptr;
-    res = formNode->TouchTest(globalPoint, parentLocalPoint,
-        parentRevertPoint, touchRestrict, result, touchId, responseLinkResult, isDispatch);
+    res = formNode->TouchTest(globalPoint, parentLocalPoint, parentRevertPoint, touchRestrict, result, touchId,
+        responseLinkResult, isDispatch);
     EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
     formNode->context_ = contextBak;
 
     auto patternBak = formNode->GetPattern<FormPattern>();
     formNode->pattern_ = nullptr;
-    res = formNode->TouchTest(globalPoint, parentLocalPoint,
-        parentRevertPoint, touchRestrict, result, touchId, responseLinkResult, isDispatch);
+    res = formNode->TouchTest(globalPoint, parentLocalPoint, parentRevertPoint, touchRestrict, result, touchId,
+        responseLinkResult, isDispatch);
     EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
     formNode->pattern_ = patternBak;
 
@@ -112,20 +113,20 @@ HWTEST_F(FormNodeTest, FormNodeTest_001, TestSize.Level1)
     subContainer->instanceId_ = 0;
 
     EXPECT_EQ(pattern->subContainer_, nullptr);
-    res = formNode->TouchTest(globalPoint, parentLocalPoint,
-        parentRevertPoint, touchRestrict, result, touchId, responseLinkResult, isDispatch);
+    res = formNode->TouchTest(globalPoint, parentLocalPoint, parentRevertPoint, touchRestrict, result, touchId,
+        responseLinkResult, isDispatch);
     EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
     pattern->subContainer_ = subContainer;
 
     FrontendType uiSyntaxBak = FrontendType::JS_CARD;
     pattern->subContainer_->uiSyntax_ = FrontendType::ETS_CARD;
-    res = formNode->TouchTest(globalPoint, parentLocalPoint,
-        parentRevertPoint, touchRestrict, result, touchId, responseLinkResult, isDispatch);
+    res = formNode->TouchTest(globalPoint, parentLocalPoint, parentRevertPoint, touchRestrict, result, touchId,
+        responseLinkResult, isDispatch);
     EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
     pattern->subContainer_->uiSyntax_ = uiSyntaxBak;
 
-    res = formNode->TouchTest(globalPoint, parentLocalPoint,
-        parentRevertPoint, touchRestrict, result, touchId, responseLinkResult, isDispatch);
+    res = formNode->TouchTest(globalPoint, parentLocalPoint, parentRevertPoint, touchRestrict, result, touchId,
+        responseLinkResult, isDispatch);
     EXPECT_EQ(res, HitTestResult::OUT_OF_REGION);
 }
 

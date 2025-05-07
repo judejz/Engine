@@ -93,7 +93,7 @@ std::string TemplatesParser::GetRepeat(const std::string& str)
     if (count == 1) {
         return regexResult;
     }
-    return {""};
+    return { "" };
 }
 
 bool TemplatesParser::CheckRepeatAndSplitString(

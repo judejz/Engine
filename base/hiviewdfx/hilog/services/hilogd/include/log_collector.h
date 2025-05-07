@@ -17,35 +17,35 @@
 #define LOG_COLLECTOR_H
 #include <list>
 
-#include <properties.h>
-#include "log_buffer.h"
 #include "hilog_input_socket_server.h"
+#include "log_buffer.h"
+#include <properties.h>
 
 namespace OHOS {
 namespace HiviewDFX {
 class LogCollector {
 public:
-    explicit LogCollector(HilogBuffer& buffer) : m_hilogBuffer(buffer)
-    {
-        countEnable = m_hilogBuffer.GetStatsInfo().IsEnable();
-        flowControl = IsDomainSwitchOn();
-        debug = IsPersistDebugOn();
-    }
-    void InsertDropInfo(const HilogMsg &msg, int droppedCount);
-    size_t InsertLogToBuffer(const HilogMsg& msg);
+  explicit LogCollector(HilogBuffer &buffer) : m_hilogBuffer(buffer) {
+    countEnable = m_hilogBuffer.GetStatsInfo().IsEnable();
+    flowControl = IsDomainSwitchOn();
+    debug = IsPersistDebugOn();
+  }
+  void InsertDropInfo(const HilogMsg &msg, int droppedCount);
+  size_t InsertLogToBuffer(const HilogMsg &msg);
 #ifndef __RECV_MSG_WITH_UCRED_
-    void onDataRecv(std::vector<char>& data, int dataLen);
+  void onDataRecv(std::vector<char> &data, int dataLen);
 #else
-    void onDataRecv(const ucred& cred, std::vector<char>& data, int dataLen);
+  void onDataRecv(const ucred &cred, std::vector<char> &data, int dataLen);
 #endif
-    void SetLogFlowControl(bool on);
-    void SetDebuggable(bool on);
-    ~LogCollector() = default;
+  void SetLogFlowControl(bool on);
+  void SetDebuggable(bool on);
+  ~LogCollector() = default;
+
 private:
-    HilogBuffer& m_hilogBuffer;
-    bool countEnable;
-    bool flowControl;
-    bool debug;
+  HilogBuffer &m_hilogBuffer;
+  bool countEnable;
+  bool flowControl;
+  bool debug;
 };
 } // namespace HiviewDFX
 } // namespace OHOS

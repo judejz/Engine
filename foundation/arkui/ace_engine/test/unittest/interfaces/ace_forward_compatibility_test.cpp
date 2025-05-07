@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "ace_forward_compatibility.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -126,4 +126,4 @@ HWTEST_F(AceForwardCompatibilityTest, TestGetAceLibName001, TestSize.Level1)
     constexpr char aceLibName[] = "libace_compatible.z.so";
     EXPECT_STREQ(AceForwardCompatibility::GetAceLibName(), aceLibName);
 }
-} // namespace OHOS::ACE
+} // namespace OHOS::Ace

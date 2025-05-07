@@ -25,63 +25,56 @@
 
 namespace OHOS {
 namespace HiviewDFX {
-HilogInputSocketServer::~HilogInputSocketServer()
-{
-    StopServingThread();
+HilogInputSocketServer::~HilogInputSocketServer() { StopServingThread(); }
+
+HilogInputSocketServer::ServerThreadState
+HilogInputSocketServer::RunServingThread() {
+  if (m_serverThread.get_id() != std::thread().get_id()) {
+    return ServerThreadState::ALREADY_STARTED;
+  }
+  m_stopServer.store(false);
+  m_serverThread = std::thread([this]() { ServingThread(); });
+  if (m_serverThread.get_id() != std::thread().get_id()) {
+    return ServerThreadState::JUST_STARTED;
+  }
+  return ServerThreadState::CAN_NOT_START;
 }
 
-HilogInputSocketServer::ServerThreadState HilogInputSocketServer::RunServingThread()
-{
-    if (m_serverThread.get_id() != std::thread().get_id()) {
-        return ServerThreadState::ALREADY_STARTED;
-    }
-    m_stopServer.store(false);
-    m_serverThread = std::thread([this]() {
-        ServingThread();
-    });
-    if (m_serverThread.get_id() != std::thread().get_id()) {
-        return ServerThreadState::JUST_STARTED;
-    }
-    return ServerThreadState::CAN_NOT_START;
+void HilogInputSocketServer::StopServingThread() {
+  if (m_serverThread.get_id() == std::thread().get_id()) {
+    return;
+  }
+  std::thread tmp;
+  std::swap(m_serverThread, tmp);
+  if (tmp.joinable()) {
+    m_stopServer.store(true);
+    tmp.join();
+  }
 }
 
-void HilogInputSocketServer::StopServingThread()
-{
-    if (m_serverThread.get_id() == std::thread().get_id()) {
-        return;
-    }
-    std::thread tmp;
-    std::swap(m_serverThread, tmp);
-    if (tmp.joinable()) {
-        m_stopServer.store(true);
-        tmp.join();
-    }
-}
-
-void HilogInputSocketServer::ServingThread()
-{
-    prctl(PR_SET_NAME, "hilogd.server");
-    int ret;
-    std::vector<char> data(maxPacketLength);
+void HilogInputSocketServer::ServingThread() {
+  prctl(PR_SET_NAME, "hilogd.server");
+  int ret;
+  std::vector<char> data(maxPacketLength);
 #ifndef __RECV_MSG_WITH_UCRED_
-    while ((ret = RecvPacket(data)) >= 0) {
-        if (ret > 0) {
-            m_packetHandler(data, ret);
-        }
-        if (m_stopServer.load()) {
-            break;
-        }
+  while ((ret = RecvPacket(data)) >= 0) {
+    if (ret > 0) {
+      m_packetHandler(data, ret);
     }
+    if (m_stopServer.load()) {
+      break;
+    }
+  }
 #else
-    ucred cred;
-    while ((ret = RecvPacket(data, &cred)) >= 0) {
-        if (ret > 0) {
-            m_packetHandler(cred, data, ret);
-        }
-        if (m_stopServer.load()) {
-            break;
-        }
+  ucred cred;
+  while ((ret = RecvPacket(data, &cred)) >= 0) {
+    if (ret > 0) {
+      m_packetHandler(cred, data, ret);
     }
+    if (m_stopServer.load()) {
+      break;
+    }
+  }
 #endif
 }
 } // namespace HiviewDFX

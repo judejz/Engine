@@ -17,15 +17,14 @@
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_ENGINE_JS_EXECUTION_SCOPE_DEFINES_H
 
 #ifdef USE_ARK_ENGINE
-#define JAVASCRIPT_EXECUTION_SCOPE(exec) \
-    panda::LocalScope socpe(exec.vm_);
-#define JAVASCRIPT_EXECUTION_SCOPE_STATIC                                                                \
+#define JAVASCRIPT_EXECUTION_SCOPE(exec) panda::LocalScope socpe(exec.vm_);
+#define JAVASCRIPT_EXECUTION_SCOPE_STATIC                                                                     \
     auto runtime = std::static_pointer_cast<ArkJSRuntime>(JsiDeclarativeEngineInstance::GetCurrentRuntime()); \
     panda::LocalScope socpe(runtime->GetEcmaVm());
 #define CHECK_JAVASCRIPT_SCOPE_AND_RETURN                             \
     if (JsiDeclarativeEngineInstance::GetCurrentRuntime() == nullptr) \
         return;
-#define CHECK_JAVASCRIPT_SCOPE(exec, ...)                                               \
+#define CHECK_JAVASCRIPT_SCOPE(exec, ...)                                                    \
     if (JsiDeclarativeEngineInstance::GetCurrentRuntime() == nullptr || exec.vm_ == nullptr) \
         return __VA_ARGS__;
 #define JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(exec, ...) \

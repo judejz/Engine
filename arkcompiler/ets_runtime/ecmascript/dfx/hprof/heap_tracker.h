@@ -30,74 +30,58 @@ class HeapSnapshot;
 
 class HeapTrackerSample {
 public:
-    HeapTrackerSample(HeapSnapshot *snapshot, double timeInterval, Stream *stream)
-        : timeInterval_(timeInterval), snapshot_(snapshot), stream_(stream)
-    {
+  HeapTrackerSample(HeapSnapshot *snapshot, double timeInterval, Stream *stream)
+      : timeInterval_(timeInterval), snapshot_(snapshot), stream_(stream) {}
+
+  ~HeapTrackerSample() { isInterrupt_ = true; }
+
+  void Start() {
+    isInterrupt_ = false;
+    thread_ = std::thread(&HeapTrackerSample::Run, this);
+  }
+
+  void Stop() {
+    isInterrupt_ = true;
+    if (thread_.joinable()) {
+      thread_.join();
     }
+  }
 
-    ~HeapTrackerSample()
-    {
-        isInterrupt_ = true;
-    }
+  void Run();
 
-    void Start()
-    {
-        isInterrupt_ = false;
-        thread_ = std::thread(&HeapTrackerSample::Run, this);
-    }
-
-    void Stop()
-    {
-        isInterrupt_ = true;
-        if (thread_.joinable()) {
-            thread_.join();
-        }
-    }
-
-    void Run();
-
-    NO_COPY_SEMANTIC(HeapTrackerSample);
-    NO_MOVE_SEMANTIC(HeapTrackerSample);
+  NO_COPY_SEMANTIC(HeapTrackerSample);
+  NO_MOVE_SEMANTIC(HeapTrackerSample);
 
 private:
-    std::thread thread_;
-    std::atomic_bool isInterrupt_ = true;
-    double timeInterval_ = 0;
-    HeapSnapshot *snapshot_;
-    Stream *stream_ {nullptr};
+  std::thread thread_;
+  std::atomic_bool isInterrupt_ = true;
+  double timeInterval_ = 0;
+  HeapSnapshot *snapshot_;
+  Stream *stream_{nullptr};
 };
 
 class HeapTracker {
 public:
-    HeapTracker(HeapSnapshot *snapshot, double timeInterval, Stream *stream)
-        : snapshot_(snapshot), sample_(snapshot, timeInterval, stream) {}
-    ~HeapTracker() = default;
+  HeapTracker(HeapSnapshot *snapshot, double timeInterval, Stream *stream)
+      : snapshot_(snapshot), sample_(snapshot, timeInterval, stream) {}
+  ~HeapTracker() = default;
 
-    void StartTracing()
-    {
-        sample_.Start();
-    }
+  void StartTracing() { sample_.Start(); }
 
-    void StopTracing()
-    {
-        sample_.Stop();
-    }
+  void StopTracing() { sample_.Stop(); }
 
-    HeapSnapshot* GetHeapSnapshot() const
-    {
-        return snapshot_;
-    }
+  HeapSnapshot *GetHeapSnapshot() const { return snapshot_; }
 
-    void AllocationEvent(TaggedObject *address, size_t size);
-    void MoveEvent(uintptr_t address, TaggedObject *forwardAddress, size_t size);
+  void AllocationEvent(TaggedObject *address, size_t size);
+  void MoveEvent(uintptr_t address, TaggedObject *forwardAddress, size_t size);
 
-    NO_COPY_SEMANTIC(HeapTracker);
-    NO_MOVE_SEMANTIC(HeapTracker);
+  NO_COPY_SEMANTIC(HeapTracker);
+  NO_MOVE_SEMANTIC(HeapTracker);
 
 private:
-    HeapSnapshot *snapshot_;
-    HeapTrackerSample sample_;
-    TaggedObject *prevAllocation_ {nullptr};
+  HeapSnapshot *snapshot_;
+  HeapTrackerSample sample_;
+  TaggedObject *prevAllocation_{nullptr};
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_DFX_HPROF_HEAP_TRACKER_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_DFX_HPROF_HEAP_TRACKER_H

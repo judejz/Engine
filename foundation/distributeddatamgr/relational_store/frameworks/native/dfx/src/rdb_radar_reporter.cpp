@@ -14,85 +14,75 @@
  */
 
 #include "rdb_radar_reporter.h"
-#include "rdb_errno.h"
+#include "accesstoken_kit.h"
 #include "hisysevent.h"
 #include "ipc_skeleton.h"
-#include "accesstoken_kit.h"
+#include "rdb_errno.h"
 
 namespace OHOS::NativeRdb {
 
 using namespace Security::AccessToken;
 
-std::string RdbRadar::hostPkg_{ "" };
+std::string RdbRadar::hostPkg_{""};
 std::mutex RdbRadar::mutex_;
 
 RdbRadar::RdbRadar(Scene scene, const char *funcName, std::string bundleName)
-    : scene_(scene), funcName_(funcName), bundleName_(bundleName)
-{
-    if (funcName_ == nullptr) {
-        funcName_ = UNKNOW;
-    }
-    LocalReport(scene_, funcName_, STATE_START);
+    : scene_(scene), funcName_(funcName), bundleName_(bundleName) {
+  if (funcName_ == nullptr) {
+    funcName_ = UNKNOW;
+  }
+  LocalReport(scene_, funcName_, STATE_START);
 }
 
-RdbRadar::~RdbRadar()
-{
-    LocalReport(scene_, funcName_, STATE_FINISH, errCode_);
+RdbRadar::~RdbRadar() {
+  LocalReport(scene_, funcName_, STATE_FINISH, errCode_);
 }
 
-RdbRadar& RdbRadar::operator=(int errCode)
-{
-    errCode_ = errCode;
-    return *this;
+RdbRadar &RdbRadar::operator=(int errCode) {
+  errCode_ = errCode;
+  return *this;
 }
 
-RdbRadar::operator int() const
-{
-    return errCode_;
-}
+RdbRadar::operator int() const { return errCode_; }
 
-void RdbRadar::LocalReport(int bizSence, const char* funcName, int state, int errCode)
-{
-    int stageRes = static_cast<int>(StageRes::RES_SUCCESS);
-    if (errCode != E_OK) {
-        stageRes = static_cast<int>(StageRes::RES_FAILED);
-    }
+void RdbRadar::LocalReport(int bizSence, const char *funcName, int state,
+                           int errCode) {
+  int stageRes = static_cast<int>(StageRes::RES_SUCCESS);
+  if (errCode != E_OK) {
+    stageRes = static_cast<int>(StageRes::RES_FAILED);
+  }
 
-    std::string hostPkg = GetHostPkgInfo();
-    char *hostPkgPtr = hostPkg.data();
-    if (hostPkgPtr == nullptr) {
-        return;
-    }
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::DISTRIBUTED_DATAMGR,
-        RdbRadar::EVENT_NAME,
-        OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR,
-        RdbRadar::ORG_PKG_LABEL, RdbRadar::ORG_PKG_VALUE,
-        RdbRadar::FUNC_LABEL, funcName,
-        RdbRadar::BIZ_SCENE_LABEL, bizSence,
-        RdbRadar::BIZ_STAGE_LABEL, SYNC_STAGE_RUN,
-        RdbRadar::STAGE_RES_LABEL, stageRes,
-        RdbRadar::ERROR_CODE_LABEL, errCode,
-        RdbRadar::BIZ_STATE_LABEL, state,
-        RdbRadar::HOST_PKG, hostPkgPtr);
+  std::string hostPkg = GetHostPkgInfo();
+  char *hostPkgPtr = hostPkg.data();
+  if (hostPkgPtr == nullptr) {
     return;
+  }
+  HiSysEventWrite(
+      OHOS::HiviewDFX::HiSysEvent::Domain::DISTRIBUTED_DATAMGR,
+      RdbRadar::EVENT_NAME, OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR,
+      RdbRadar::ORG_PKG_LABEL, RdbRadar::ORG_PKG_VALUE, RdbRadar::FUNC_LABEL,
+      funcName, RdbRadar::BIZ_SCENE_LABEL, bizSence, RdbRadar::BIZ_STAGE_LABEL,
+      SYNC_STAGE_RUN, RdbRadar::STAGE_RES_LABEL, stageRes,
+      RdbRadar::ERROR_CODE_LABEL, errCode, RdbRadar::BIZ_STATE_LABEL, state,
+      RdbRadar::HOST_PKG, hostPkgPtr);
+  return;
 }
 
-std::string RdbRadar::GetHostPkgInfo()
-{
-    std::lock_guard<std::mutex> lockGuard(mutex_);
-    if (!hostPkg_.empty()) {
-        return hostPkg_;
-    }
-    auto tokenId = IPCSkeleton::GetCallingTokenID();
-    auto tokenType = AccessTokenKit::GetTokenTypeFlag(tokenId);
-    if ((tokenType == TOKEN_NATIVE) || (tokenType == TOKEN_SHELL)) {
-        NativeTokenInfo tokenInfo;
-        if (AccessTokenKit::GetNativeTokenInfo(tokenId, tokenInfo) == 0) {
-            hostPkg_ = tokenInfo.processName;
-        }
-    } else {
-        hostPkg_ = bundleName_;
-    }
+std::string RdbRadar::GetHostPkgInfo() {
+  std::lock_guard<std::mutex> lockGuard(mutex_);
+  if (!hostPkg_.empty()) {
     return hostPkg_;
+  }
+  auto tokenId = IPCSkeleton::GetCallingTokenID();
+  auto tokenType = AccessTokenKit::GetTokenTypeFlag(tokenId);
+  if ((tokenType == TOKEN_NATIVE) || (tokenType == TOKEN_SHELL)) {
+    NativeTokenInfo tokenInfo;
+    if (AccessTokenKit::GetNativeTokenInfo(tokenId, tokenInfo) == 0) {
+      hostPkg_ = tokenInfo.processName;
+    }
+  } else {
+    hostPkg_ = bundleName_;
+  }
+  return hostPkg_;
 }
-}
+} // namespace OHOS::NativeRdb

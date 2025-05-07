@@ -17,82 +17,91 @@
 #define ECMASCRIPT_GLOBAL_DICTIONARY_H
 
 #include "ecmascript/ecma_string.h"
+#include "ecmascript/ecma_vm.h"
 #include "ecmascript/ic/property_box.h"
 #include "ecmascript/js_handle.h"
 #include "ecmascript/js_tagged_value.h"
-#include "ecmascript/property_attributes.h"
-#include "ecmascript/ecma_vm.h"
 #include "ecmascript/object_factory.h"
+#include "ecmascript/property_attributes.h"
 #include "ecmascript/tagged_hash_table.h"
 
 namespace panda {
 namespace ecmascript {
 class GlobalDictionary : public OrderTaggedHashTable<GlobalDictionary> {
 public:
-    using OrderHashTableT = OrderTaggedHashTable<GlobalDictionary>;
-    inline static int GetKeyIndex(int entry)
-    {
-        return OrderHashTableT::TABLE_HEADER_SIZE + entry * GetEntrySize() + ENTRY_KEY_INDEX;
-    }
-    inline static int GetValueIndex(int entry)
-    {
-        return OrderHashTableT::TABLE_HEADER_SIZE + entry * GetEntrySize() + ENTRY_VALUE_INDEX;
-    }
-    inline static int GetEntryIndex(int entry)
-    {
-        return OrderHashTableT::TABLE_HEADER_SIZE + entry * GetEntrySize();
-    }
-    inline static int GetEntrySize()
-    {
-        return ENTRY_SIZE;
-    }
-    static inline bool IsMatch(const JSTaggedValue &key, const JSTaggedValue &other);
+  using OrderHashTableT = OrderTaggedHashTable<GlobalDictionary>;
+  inline static int GetKeyIndex(int entry) {
+    return OrderHashTableT::TABLE_HEADER_SIZE + entry * GetEntrySize() +
+           ENTRY_KEY_INDEX;
+  }
+  inline static int GetValueIndex(int entry) {
+    return OrderHashTableT::TABLE_HEADER_SIZE + entry * GetEntrySize() +
+           ENTRY_VALUE_INDEX;
+  }
+  inline static int GetEntryIndex(int entry) {
+    return OrderHashTableT::TABLE_HEADER_SIZE + entry * GetEntrySize();
+  }
+  inline static int GetEntrySize() { return ENTRY_SIZE; }
+  static inline bool IsMatch(const JSTaggedValue &key,
+                             const JSTaggedValue &other);
 
-    static inline int Hash(const JSTaggedValue &key);
-    inline static void InvalidatePropertyBox(JSThread *thread, const JSHandle<GlobalDictionary> &dictHandle, int entry);
+  static inline int Hash(const JSTaggedValue &key);
+  inline static void
+  InvalidatePropertyBox(JSThread *thread,
+                        const JSHandle<GlobalDictionary> &dictHandle,
+                        int entry);
 
-    inline static void InvalidateAndReplaceEntry(JSThread *thread, const JSHandle<GlobalDictionary> &dictHandle,
-                                                 int entry, const JSHandle<JSTaggedValue> &oldValue);
-    
-    inline bool IsValidateBox(int entry) const;
+  inline static void
+  InvalidateAndReplaceEntry(JSThread *thread,
+                            const JSHandle<GlobalDictionary> &dictHandle,
+                            int entry, const JSHandle<JSTaggedValue> &oldValue);
 
-    inline PropertyBox *GetBox(int entry) const;
+  inline bool IsValidateBox(int entry) const;
 
-    inline JSTaggedValue GetValue(int entry) const;
+  inline PropertyBox *GetBox(int entry) const;
 
-    inline PropertyAttributes GetAttributes(int entry) const;
+  inline JSTaggedValue GetValue(int entry) const;
 
-    inline void SetEntry(const JSThread *thread, int entry, const JSTaggedValue &key, const JSTaggedValue &value,
-                         const PropertyAttributes &detail);
+  inline PropertyAttributes GetAttributes(int entry) const;
 
-    inline void ClearEntry(const JSThread *thread, int entry);
+  inline void SetEntry(const JSThread *thread, int entry,
+                       const JSTaggedValue &key, const JSTaggedValue &value,
+                       const PropertyAttributes &detail);
 
-    inline void UpdateValueAndAttributes(const JSThread *thread, int entry, const JSTaggedValue &value,
-                                         const PropertyAttributes &metaData);
+  inline void ClearEntry(const JSThread *thread, int entry);
 
-    inline void UpdateValue(const JSThread *thread, int entry, const JSTaggedValue &value);
+  inline void UpdateValueAndAttributes(const JSThread *thread, int entry,
+                                       const JSTaggedValue &value,
+                                       const PropertyAttributes &metaData);
 
-    inline void SetAttributes(const JSThread *thread, int entry, const PropertyAttributes &metaData);
+  inline void UpdateValue(const JSThread *thread, int entry,
+                          const JSTaggedValue &value);
 
-    inline void GetAllKeys(const JSThread *thread, int offset, TaggedArray *keyArray) const;
-    inline void GetAllKeysByFilter(const JSThread *thread,
-        uint32_t &keyArrayEffectivelength, TaggedArray *keyArray, uint32_t filter) const;
+  inline void SetAttributes(const JSThread *thread, int entry,
+                            const PropertyAttributes &metaData);
 
-    inline void GetEnumAllKeys(const JSThread *thread, int offset, TaggedArray *keyArray, uint32_t *keys) const;
+  inline void GetAllKeys(const JSThread *thread, int offset,
+                         TaggedArray *keyArray) const;
+  inline void GetAllKeysByFilter(const JSThread *thread,
+                                 uint32_t &keyArrayEffectivelength,
+                                 TaggedArray *keyArray, uint32_t filter) const;
 
-    inline std::pair<uint32_t, uint32_t> GetNumOfEnumKeys() const;
+  inline void GetEnumAllKeys(const JSThread *thread, int offset,
+                             TaggedArray *keyArray, uint32_t *keys) const;
 
-    static bool inline CompKey(const std::pair<JSTaggedValue, uint32_t> &a,
-                               const std::pair<JSTaggedValue, uint32_t> &b);
+  inline std::pair<uint32_t, uint32_t> GetNumOfEnumKeys() const;
 
-    DECL_DUMP()
+  static bool inline CompKey(const std::pair<JSTaggedValue, uint32_t> &a,
+                             const std::pair<JSTaggedValue, uint32_t> &b);
+
+  DECL_DUMP()
 
 public:
-    static constexpr int ENTRY_KEY_INDEX = 0;
-    static constexpr int ENTRY_VALUE_INDEX = 1;
-    static constexpr int ENTRY_DETAILS_INDEX = 2;
-    static constexpr int ENTRY_SIZE = 3;
+  static constexpr int ENTRY_KEY_INDEX = 0;
+  static constexpr int ENTRY_VALUE_INDEX = 1;
+  static constexpr int ENTRY_DETAILS_INDEX = 2;
+  static constexpr int ENTRY_SIZE = 3;
 };
-}  // namespace ecmascript
-}  // namespace panda
+} // namespace ecmascript
+} // namespace panda
 #endif

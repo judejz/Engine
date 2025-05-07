@@ -16,38 +16,33 @@
 #ifndef LOG_KMSG_H
 #define LOG_KMSG_H
 
-#include "log_buffer.h"
 #include "kmsg_parser.h"
+#include "log_buffer.h"
 
 namespace OHOS {
 namespace HiviewDFX {
 class LogKmsg {
 public:
-    static LogKmsg& GetInstance(HilogBuffer& hilogBuffer);
-    ssize_t LinuxReadOneKmsg(KmsgParser& parser);
-    int LinuxReadAllKmsg();
-    void Start();
-    void Stop();
-    void ReadAllKmsg();
-    ~LogKmsg();
+  static LogKmsg &GetInstance(HilogBuffer &hilogBuffer);
+  ssize_t LinuxReadOneKmsg(KmsgParser &parser);
+  int LinuxReadAllKmsg();
+  void Start();
+  void Stop();
+  void ReadAllKmsg();
+  ~LogKmsg();
 
 private:
-    enum ThreadStatus {
-        START,
-        NONEXIST,
-        STOP
-    };
+  enum ThreadStatus { START, NONEXIST, STOP };
 
 private:
-    explicit LogKmsg(HilogBuffer& hilogBuffer) : hilogBuffer(hilogBuffer)
-    {
-        threadStatus = NONEXIST;
-    }
-    int kmsgCtl = -1;
-    HilogBuffer& hilogBuffer;
-    std::thread logKmsgThread;
-    ThreadStatus threadStatus;
-    std::mutex startMtx;
+  explicit LogKmsg(HilogBuffer &hilogBuffer) : hilogBuffer(hilogBuffer) {
+    threadStatus = NONEXIST;
+  }
+  int kmsgCtl = -1;
+  HilogBuffer &hilogBuffer;
+  std::thread logKmsgThread;
+  ThreadStatus threadStatus;
+  std::mutex startMtx;
 };
 } // namespace HiviewDFX
 } // namespace OHOS

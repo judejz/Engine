@@ -22,29 +22,28 @@
 namespace panda::ecmascript {
 class JSAPIHashSet : public JSObject {
 public:
-    static JSAPIHashSet *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsJSAPIHashSet());
-        return static_cast<JSAPIHashSet *>(object);
-    }
-    static void Add(JSThread *thread, JSHandle<JSAPIHashSet> hashSet, JSHandle<JSTaggedValue> value);
-    static JSTaggedValue Remove(JSThread *thread, JSHandle<JSAPIHashSet> hashSet, JSTaggedValue key);
+  static JSAPIHashSet *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsJSAPIHashSet());
+    return static_cast<JSAPIHashSet *>(object);
+  }
+  static void Add(JSThread *thread, JSHandle<JSAPIHashSet> hashSet,
+                  JSHandle<JSTaggedValue> value);
+  static JSTaggedValue Remove(JSThread *thread, JSHandle<JSAPIHashSet> hashSet,
+                              JSTaggedValue key);
 
-    JSTaggedValue IsEmpty();
-    JSTaggedValue Has(JSThread *thread, JSTaggedValue value);
-    void Clear(JSThread *thread);
-    inline JSTaggedValue GetLength()
-    {
-        return JSTaggedValue(GetSize());
-    }
+  JSTaggedValue IsEmpty();
+  JSTaggedValue Has(JSThread *thread, JSTaggedValue value);
+  void Clear(JSThread *thread);
+  inline JSTaggedValue GetLength() { return JSTaggedValue(GetSize()); }
 
-    static constexpr size_t HASHSET_TABLE_INDEX = JSObject::SIZE;
-    ACCESSORS(Table, HASHSET_TABLE_INDEX, HASHSET_SIZE_OFFSET);
-    ACCESSORS_PRIMITIVE_FIELD(Size, uint32_t, HASHSET_SIZE_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t HASHSET_TABLE_INDEX = JSObject::SIZE;
+  ACCESSORS(Table, HASHSET_TABLE_INDEX, HASHSET_SIZE_OFFSET);
+  ACCESSORS_PRIMITIVE_FIELD(Size, uint32_t, HASHSET_SIZE_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, HASHSET_TABLE_INDEX, HASHSET_SIZE_OFFSET)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, HASHSET_TABLE_INDEX,
+                                  HASHSET_SIZE_OFFSET)
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_JS_API_JS_API_HASHSET_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_JS_API_JS_API_HASHSET_H

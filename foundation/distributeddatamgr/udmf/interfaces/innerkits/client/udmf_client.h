@@ -16,15 +16,15 @@
 #ifndef UDMF_CLIENT_H
 #define UDMF_CLIENT_H
 
-#include <string>
-#include <vector>
 #include <map>
 #include <shared_mutex>
+#include <string>
+#include <vector>
 
 #include "concurrent_map.h"
 
-#include "unified_data.h"
 #include "error_code.h"
+#include "unified_data.h"
 #include "unified_meta.h"
 #include "unified_types.h"
 #include "visibility.h"
@@ -32,29 +32,35 @@ namespace OHOS {
 namespace UDMF {
 class API_EXPORT UdmfClient {
 public:
-    static UdmfClient &GetInstance();
+  static UdmfClient &GetInstance();
 
-    Status SetData(CustomOption &option, UnifiedData &unifiedData, std::string &key);
-    Status GetData(const QueryOption &query, UnifiedData &unifiedData);
-    Status GetBatchData(const QueryOption &query, std::vector<UnifiedData> &unifiedDataSet);
-    Status UpdateData(const QueryOption &query, UnifiedData &unifiedData);
-    Status DeleteData(const QueryOption &query, std::vector<UnifiedData> &unifiedDataSet);
-    Status GetSummary(const QueryOption &query, Summary& summary);
-    Status AddPrivilege(const QueryOption &query, Privilege &privilege);
-    Status Sync(const QueryOption &query, const std::vector<std::string> &devices);
-    Status IsRemoteData(const QueryOption &query, bool &result);
-    Status SetAppShareOption(const std::string &intention, enum ShareOptions shareOption);
-    Status RemoveAppShareOption(const std::string &intention);
-    Status GetAppShareOption(const std::string &intention, enum ShareOptions &shareOption);
+  Status SetData(CustomOption &option, UnifiedData &unifiedData,
+                 std::string &key);
+  Status GetData(const QueryOption &query, UnifiedData &unifiedData);
+  Status GetBatchData(const QueryOption &query,
+                      std::vector<UnifiedData> &unifiedDataSet);
+  Status UpdateData(const QueryOption &query, UnifiedData &unifiedData);
+  Status DeleteData(const QueryOption &query,
+                    std::vector<UnifiedData> &unifiedDataSet);
+  Status GetSummary(const QueryOption &query, Summary &summary);
+  Status AddPrivilege(const QueryOption &query, Privilege &privilege);
+  Status Sync(const QueryOption &query,
+              const std::vector<std::string> &devices);
+  Status IsRemoteData(const QueryOption &query, bool &result);
+  Status SetAppShareOption(const std::string &intention,
+                           enum ShareOptions shareOption);
+  Status RemoveAppShareOption(const std::string &intention);
+  Status GetAppShareOption(const std::string &intention,
+                           enum ShareOptions &shareOption);
 
 private:
-    UdmfClient() = default;
-    ~UdmfClient() = default;
-    UdmfClient(const UdmfClient &obj) = delete;
-    UdmfClient &operator=(const UdmfClient &obj) = delete;
-    std::string GetSelfBundleName();
+  UdmfClient() = default;
+  ~UdmfClient() = default;
+  UdmfClient(const UdmfClient &obj) = delete;
+  UdmfClient &operator=(const UdmfClient &obj) = delete;
+  std::string GetSelfBundleName();
 
-    ConcurrentMap<std::string, UnifiedData> dataCache_;
+  ConcurrentMap<std::string, UnifiedData> dataCache_;
 };
 } // namespace UDMF
 } // namespace OHOS

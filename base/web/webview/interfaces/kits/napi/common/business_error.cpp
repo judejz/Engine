@@ -41,5 +41,5 @@ void BusinessError::ThrowErrorByErrcode(napi_env env, int32_t errCode, const std
 {
     napi_throw_error(env, std::to_string(errCode).c_str(), errorMsg.c_str());
 }
-}
-}
+} // namespace NWebError
+} // namespace OHOS

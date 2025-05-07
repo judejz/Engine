@@ -16,15 +16,15 @@
 #ifndef INTERFACES_KITS_JS_COMMON_INCLUDE_NATIVE_MODULE_OHOS_IMAGE_H
 #define INTERFACES_KITS_JS_COMMON_INCLUDE_NATIVE_MODULE_OHOS_IMAGE_H
 
-#include "napi/native_node_api.h"
-#include "image_source_napi.h"
-#include "pixel_map_napi.h"
 #include "image_packer_napi.h"
+#include "image_source_napi.h"
+#include "napi/native_node_api.h"
+#include "pixel_map_napi.h"
 
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-#include "image_receiver_napi.h"
 #include "image_creator_napi.h"
 #include "image_napi.h"
+#include "image_receiver_napi.h"
 #endif
 
 #endif // INTERFACES_KITS_JS_COMMON_INCLUDE_NATIVE_MODULE_OHOS_IMAGE_H

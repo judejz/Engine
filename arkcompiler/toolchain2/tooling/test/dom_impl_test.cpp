@@ -23,61 +23,59 @@ using namespace panda::ecmascript::tooling;
 namespace panda::test {
 class DomImplTest : public testing::Test {
 public:
-    static void SetUpTestCase()
-    {
-        GTEST_LOG_(INFO) << "SetUpTestCase";
-    }
+  static void SetUpTestCase() { GTEST_LOG_(INFO) << "SetUpTestCase"; }
 
-    static void TearDownTestCase()
-    {
-        GTEST_LOG_(INFO) << "TearDownCase";
-    }
+  static void TearDownTestCase() { GTEST_LOG_(INFO) << "TearDownCase"; }
 
-    void SetUp() override
-    {
-        TestHelper::CreateEcmaVMWithScope(ecmaVm, thread, scope);
-    }
+  void SetUp() override {
+    TestHelper::CreateEcmaVMWithScope(ecmaVm, thread, scope);
+  }
 
-    void TearDown() override
-    {
-        TestHelper::DestroyEcmaVMWithScope(ecmaVm, scope);
-    }
+  void TearDown() override {
+    TestHelper::DestroyEcmaVMWithScope(ecmaVm, scope);
+  }
 
 protected:
-    EcmaVM *ecmaVm {nullptr};
-    EcmaHandleScope *scope {nullptr};
-    JSThread *thread {nullptr};
+  EcmaVM *ecmaVm{nullptr};
+  EcmaHandleScope *scope{nullptr};
+  JSThread *thread{nullptr};
 };
 
-HWTEST_F_L0(DomImplTest, DispatchTest_001)
-{
-    std::string outStrForCallbackCheck = "";
-    std::function<void(const void*, const std::string &)> callback =
-        [&outStrForCallbackCheck]([[maybe_unused]] const void *ptr, const std::string &inStrOfReply) {
-            outStrForCallbackCheck = inStrOfReply;};
-    ProtocolChannel *protocolChannel = new ProtocolHandler(callback, ecmaVm);
+HWTEST_F_L0(DomImplTest, DispatchTest_001) {
+  std::string outStrForCallbackCheck = "";
+  std::function<void(const void *, const std::string &)> callback =
+      [&outStrForCallbackCheck]([[maybe_unused]] const void *ptr,
+                                const std::string &inStrOfReply) {
+        outStrForCallbackCheck = inStrOfReply;
+      };
+  ProtocolChannel *protocolChannel = new ProtocolHandler(callback, ecmaVm);
 
-    auto domImpl = std::make_unique<DomImpl>();
-    auto dispatcherImpl = std::make_unique<DomImpl::DispatcherImpl>(protocolChannel, std::move(domImpl));
-    std::string msg = std::string() + R"({"id":0,"method":"Debugger.disable","params":{}})";
-    DispatchRequest request(msg);
-    dispatcherImpl->Dispatch(request);
-    EXPECT_STREQ(outStrForCallbackCheck.c_str(), R"({"id":0,"result":{}})");
+  auto domImpl = std::make_unique<DomImpl>();
+  auto dispatcherImpl = std::make_unique<DomImpl::DispatcherImpl>(
+      protocolChannel, std::move(domImpl));
+  std::string msg =
+      std::string() + R"({"id":0,"method":"Debugger.disable","params":{}})";
+  DispatchRequest request(msg);
+  dispatcherImpl->Dispatch(request);
+  EXPECT_STREQ(outStrForCallbackCheck.c_str(), R"({"id":0,"result":{}})");
 }
 
-HWTEST_F_L0(DomImplTest, DispatchTest_002)
-{
-    std::string outStrForCallbackCheck = "";
-    std::function<void(const void*, const std::string &)> callback =
-        [&outStrForCallbackCheck]([[maybe_unused]] const void *ptr, const std::string &inStrOfReply) {
-            outStrForCallbackCheck = inStrOfReply;};
-    ProtocolChannel *protocolChannel = new ProtocolHandler(callback, ecmaVm);
+HWTEST_F_L0(DomImplTest, DispatchTest_002) {
+  std::string outStrForCallbackCheck = "";
+  std::function<void(const void *, const std::string &)> callback =
+      [&outStrForCallbackCheck]([[maybe_unused]] const void *ptr,
+                                const std::string &inStrOfReply) {
+        outStrForCallbackCheck = inStrOfReply;
+      };
+  ProtocolChannel *protocolChannel = new ProtocolHandler(callback, ecmaVm);
 
-    auto domImpl = std::make_unique<DomImpl>();
-    auto dispatcherImpl = std::make_unique<DomImpl::DispatcherImpl>(protocolChannel, std::move(domImpl));
-    std::string msg = "DomImplTestCommand";
-    DispatchRequest request(msg);
-    dispatcherImpl->Dispatch(request);
-    EXPECT_STREQ(outStrForCallbackCheck.c_str(), R"({"id":-1,"result":{"code":1,"message":"Unknown method: "}})");
+  auto domImpl = std::make_unique<DomImpl>();
+  auto dispatcherImpl = std::make_unique<DomImpl::DispatcherImpl>(
+      protocolChannel, std::move(domImpl));
+  std::string msg = "DomImplTestCommand";
+  DispatchRequest request(msg);
+  dispatcherImpl->Dispatch(request);
+  EXPECT_STREQ(outStrForCallbackCheck.c_str(),
+               R"({"id":-1,"result":{"code":1,"message":"Unknown method: "}})");
 }
-}  // namespace panda::test
+} // namespace panda::test

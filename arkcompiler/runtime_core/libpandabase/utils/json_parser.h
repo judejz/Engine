@@ -44,7 +44,7 @@ public:
         Value() = default;
         ~Value() = default;
         NO_COPY_SEMANTIC(Value);
-        Value(Value &&rhs) noexcept: value_(std::move(rhs.value_))
+        Value(Value &&rhs) noexcept : value_(std::move(rhs.value_))
         {
             rhs.value_ = std::monostate {};
         }

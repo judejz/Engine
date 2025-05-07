@@ -22,9 +22,9 @@ namespace OHOS {
 namespace MMI {
 class VirtualTouchpad : public VirtualDevice {
 public:
-    VirtualTouchpad();
-    DISALLOW_COPY_AND_MOVE(VirtualTouchpad);
-    ~VirtualTouchpad() = default;
+  VirtualTouchpad();
+  DISALLOW_COPY_AND_MOVE(VirtualTouchpad);
+  ~VirtualTouchpad() = default;
 };
 } // namespace MMI
 } // namespace OHOS

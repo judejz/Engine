@@ -14,6 +14,7 @@
  */
 
 #include "params/rs_effect_render_params.h"
+
 #include "platform/common/rs_log.h"
 
 namespace OHOS::Rosen {

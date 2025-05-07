@@ -36,9 +36,9 @@ HWTEST_F(TextFieldUXTest, testUnderlineColor002, TestSize.Level1)
     CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
         model.SetShowUnderline(true);
 
-    /**
-     * @tc.step: step1. Set UnderlineColor is null
-     */
+        /**
+         * @tc.step: step1. Set UnderlineColor is null
+         */
         UserUnderlineColor userColor;
         model.SetUserUnderlineColor(userColor);
     });
@@ -421,9 +421,9 @@ HWTEST_F(TextFieldUXTest, testUnderlineColor003, TestSize.Level1)
         model.SetShowUnderline(true);
         model.SetShowError("error", false);
 
-    /**
-     * @tc.step: step1. Set UnderlineColor is null
-     */
+        /**
+         * @tc.step: step1. Set UnderlineColor is null
+         */
         UserUnderlineColor userColor;
         model.SetUserUnderlineColor(userColor);
     });
@@ -435,7 +435,7 @@ HWTEST_F(TextFieldUXTest, testUnderlineColor003, TestSize.Level1)
     layoutProperty_->UpdateErrorText("error");
     layoutProperty_->UpdateShowErrorText(true);
     EXPECT_EQ(pattern_->IsShowError(), true);
-    
+
     /**
      * @tc.expected: UserUnderlineColor is null
      */
@@ -811,9 +811,9 @@ HWTEST_F(TextFieldUXTest, testUnderlineColor004, TestSize.Level1)
         model.SetShowUnderline(true);
         model.SetShowError("error", false);
 
-    /**
-     * @tc.step: step1. Set UnderlineColor is null
-     */
+        /**
+         * @tc.step: step1. Set UnderlineColor is null
+         */
         UserUnderlineColor userColor;
         model.SetUserUnderlineColor(userColor);
     });
@@ -1058,9 +1058,9 @@ HWTEST_F(TextFieldUXTest, testUnderlineColor005, TestSize.Level1)
         model.SetTextColor(Color::RED);
         model.SetPlaceholderColor(Color::GRAY);
 
-    /**
-     * @tc.step: step1. Set UnderlineColor is null
-     */
+        /**
+         * @tc.step: step1. Set UnderlineColor is null
+         */
         UserUnderlineColor userColor;
         model.SetUserUnderlineColor(userColor);
     });
@@ -1448,9 +1448,9 @@ HWTEST_F(TextFieldUXTest, testUnderlineColor006, TestSize.Level1)
         model.SetMaxLines(5);
         model.SetFontSize(Dimension(20));
 
-    /**
-     * @tc.step: step1. Set UnderlineColor is null
-     */
+        /**
+         * @tc.step: step1. Set UnderlineColor is null
+         */
         UserUnderlineColor userColor;
         model.SetUserUnderlineColor(userColor);
     });

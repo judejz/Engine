@@ -16,8 +16,7 @@
 #include "rosen_text/properties/placeholder_run.h"
 
 namespace rosen {
-PlaceholderRun::PlaceholderRun(double width,
-    double height, PlaceholderAlignment placeholderAlignment,
+PlaceholderRun::PlaceholderRun(double width, double height, PlaceholderAlignment placeholderAlignment,
     TextBaseline textbaseline, double baselineOffset)
 {
     width_ = width;

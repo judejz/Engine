@@ -13,34 +13,31 @@
  * limitations under the License.
  */
 
-
+#include "jsnapiisfalse_fuzzer.h"
 #include "ecmascript/ecma_string-inl.h"
 #include "ecmascript/log_wrapper.h"
 #include "ecmascript/napi/include/jsnapi.h"
-#include "jsnapiisfalse_fuzzer.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 namespace OHOS {
-void JSNApiIsFalseFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm_ = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    Local<JSValueRef> b = JSValueRef::False(vm_);
-    b->IsFalse();
-    JSNApi::DestroyJSVM(vm_);
+void JSNApiIsFalseFuzzTest([[maybe_unused]] const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm_ = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<JSValueRef> b = JSValueRef::False(vm_);
+  b->IsFalse();
+  JSNApi::DestroyJSVM(vm_);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSNApiIsFalseFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSNApiIsFalseFuzzTest(data, size);
+  return 0;
 }

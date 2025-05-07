@@ -22,10 +22,11 @@
 #include <vector>
 
 #include "contrib/minizip/unzip.h"
+
 #include "base/resource/asset_manager.h"
 #include "base/utils/macros.h"
-#include "core/common/asset_mapping.h"
 #include "core/common/asset_manager_impl.h"
+#include "core/common/asset_mapping.h"
 
 namespace OHOS::Ace {
 

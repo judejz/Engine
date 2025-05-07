@@ -23,16 +23,16 @@ using namespace OHOS::FileManagement::LibN;
 
 class ReaderIteratorNExporter final : public NExporter {
 public:
-    inline static const std::string className_ = "ReaderIterator";
+  inline static const std::string className_ = "ReaderIterator";
 
-    bool Export() override;
-    std::string GetClassName() override;
+  bool Export() override;
+  std::string GetClassName() override;
 
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static napi_value Next(napi_env env, napi_callback_info info);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static napi_value Next(napi_env env, napi_callback_info info);
 
-    ReaderIteratorNExporter(napi_env env, napi_value exports);
-    ~ReaderIteratorNExporter() override;
+  ReaderIteratorNExporter(napi_env env, napi_value exports);
+  ~ReaderIteratorNExporter() override;
 };
 } // namespace OHOS::FileManagement::ModuleFileIO
 #endif // INTERFACES_KITS_JS_SRC_MOD_FS_CLASS_READERITERATOR_N_EXPORTER_H

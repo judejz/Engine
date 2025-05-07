@@ -1265,8 +1265,7 @@ public:
      * @brief web send key event.
      */
     /*--ark web()--*/
-    virtual bool WebSendKeyEvent(int32_t keyCode, int32_t keyAction,
-                                 const ArkWebInt32Vector& pressedCodes) = 0;
+    virtual bool WebSendKeyEvent(int32_t keyCode, int32_t keyAction, const ArkWebInt32Vector& pressedCodes) = 0;
 
     /**
      * @brief Notify that system configuration changed.
@@ -1274,8 +1273,7 @@ public:
      * @param configuration system configuration.
      */
     /*--ark web()--*/
-    virtual void OnConfigurationUpdated(
-        ArkWebRefPtr<ArkWebSystemConfiguration> configuration) = 0;
+    virtual void OnConfigurationUpdated(ArkWebRefPtr<ArkWebSystemConfiguration> configuration) = 0;
 
     /**
      * @brief Enable the ability to block Ads, default disabled.
@@ -1314,8 +1312,7 @@ public:
      * @param callback will convert spanstring to html.
      */
     /*--ark web()--*/
-    virtual void PutSpanstringConvertHtmlCallback(
-        ArkWebRefPtr<ArkWebSpanstringConvertHtmlCallback> callback) = 0;
+    virtual void PutSpanstringConvertHtmlCallback(ArkWebRefPtr<ArkWebSpanstringConvertHtmlCallback> callback) = 0;
 
     /**
      * @brief Get Web page snapshot
@@ -1328,19 +1325,15 @@ public:
      * @return ture if succuess request snapshot to renderer.
      */
     /*--ark web()--*/
-    virtual bool WebPageSnapshot(const char* id,
-                                 int type,
-                                 int width,
-                                 int height,
-                                 const WebSnapshotCallback callback) = 0;
+    virtual bool WebPageSnapshot(
+        const char* id, int type, int width, int height, const WebSnapshotCallback callback) = 0;
 
     /**
      * @brief Set grant file access dirs.
      */
     /*--ark web()--*/
-    virtual void SetPathAllowingUniversalAccess(const ArkWebStringVector& dirs,
-                                                const ArkWebStringVector& moduleName,
-                                                ArkWebString& errorPath) = 0;
+    virtual void SetPathAllowingUniversalAccess(
+        const ArkWebStringVector& dirs, const ArkWebStringVector& moduleName, ArkWebString& errorPath) = 0;
 
     /**
      * Execute an accessibility action on an accessibility node in the browser.
@@ -1349,8 +1342,7 @@ public:
      * @param actionArguments Data related to the current action.
      */
     /*--ark web()--*/
-    virtual void PerformAction(int64_t accessibilityId, uint32_t action,
-        const ArkWebStringMap& actionArguments) = 0;
+    virtual void PerformAction(int64_t accessibilityId, uint32_t action, const ArkWebStringMap& actionArguments) = 0;
 
     /**
      * Scroll to the position.
@@ -1376,11 +1368,8 @@ public:
      * @brief Send mouse wheel event.
      */
     /*--ark web()--*/
-    virtual void WebSendMouseWheelEvent(double x,
-                                        double y,
-                                        double delta_x,
-                                        double delta_y,
-                                        const ArkWebInt32Vector& pressedCodes) = 0;
+    virtual void WebSendMouseWheelEvent(
+        double x, double y, double delta_x, double delta_y, const ArkWebInt32Vector& pressedCodes) = 0;
 
     /**
      * @brief Send touchpad fling event.
@@ -1392,11 +1381,8 @@ public:
      * @param pressedCodes pressed codes.
      */
     /*--ark web()--*/
-    virtual void WebSendTouchpadFlingEvent(double x,
-                                           double y,
-                                           double vx,
-                                           double vy,
-                                           const ArkWebInt32Vector& pressedCodes) = 0;
+    virtual void WebSendTouchpadFlingEvent(
+        double x, double y, double vx, double vy, const ArkWebInt32Vector& pressedCodes) = 0;
 
     /**
      * @brief Set url trust list with error message.

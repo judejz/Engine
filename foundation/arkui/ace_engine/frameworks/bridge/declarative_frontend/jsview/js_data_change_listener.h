@@ -160,8 +160,8 @@ private:
             }
         }
         if (allocateMoreKeys) {
-            JSException::Throw(ERROR_CODE_PARAM_INVALID, "%s",
-                "The number of key is more than count for ADD operation");
+            JSException::Throw(
+                ERROR_CODE_PARAM_INVALID, "%s", "The number of key is more than count for ADD operation");
         }
         NotifyAll(&V2::DataChangeListener::OnDatasetChange, DataOperations);
     }
@@ -242,7 +242,7 @@ private:
                 return;
             }
             std::list<std::string> keyList;
-            for (size_t i = 0; i<keys->Length(); i++) {
+            for (size_t i = 0; i < keys->Length(); i++) {
                 if (keys->GetValueAt(i)->IsString()) {
                     keyList.push_back(keys->GetValueAt(i)->ToString());
                 }
@@ -268,8 +268,7 @@ private:
     bool useAnotherInterface(bool forbid)
     {
         if (forbid) {
-            JSException::Throw(ERROR_CODE_PARAM_INVALID, "%s",
-                "onDatasetChange cannot be used with other interface");
+            JSException::Throw(ERROR_CODE_PARAM_INVALID, "%s", "onDatasetChange cannot be used with other interface");
             return true;
         }
         return false;
@@ -317,14 +316,8 @@ private:
 
     std::set<WeakPtr<V2::DataChangeListener>> listeners_;
     int32_t instanceId_ = -1;
-    std::map<std::string, int32_t> operationTypeMap = {
-        {"add", 1},
-        {"delete", 2},
-        {"change", 3},
-        {"move", 4},
-        {"exchange", 5},
-        {"reload", 6}
-    };
+    std::map<std::string, int32_t> operationTypeMap = { { "add", 1 }, { "delete", 2 }, { "change", 3 }, { "move", 4 },
+        { "exchange", 5 }, { "reload", 6 } };
     bool useOldInterface = false;
     bool useNewInterface = false;
     bool allocateMoreKeys = false;

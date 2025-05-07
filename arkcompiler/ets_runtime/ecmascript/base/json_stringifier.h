@@ -16,71 +16,85 @@
 #ifndef ECMASCRIPT_BASE_JSON_STRINGIFY_INL_H
 #define ECMASCRIPT_BASE_JSON_STRINGIFY_INL_H
 
-#include "ecmascript/js_tagged_value.h"
 #include "ecmascript/base/json_helper.h"
-#include "ecmascript/js_handle.h"
-#include "ecmascript/object_factory.h"
 #include "ecmascript/global_env.h"
+#include "ecmascript/js_handle.h"
+#include "ecmascript/js_tagged_value.h"
 #include "ecmascript/mem/c_containers.h"
+#include "ecmascript/object_factory.h"
 
 namespace panda::ecmascript::base {
 class JsonStringifier {
-    using TransformType = base::JsonHelper::TransformType;
+  using TransformType = base::JsonHelper::TransformType;
+
 public:
-    JsonStringifier() = default;
+  JsonStringifier() = default;
 
-    explicit JsonStringifier(JSThread *thread, TransformType transformType = TransformType::NORMAL)
-        : thread_(thread), transformType_(transformType) {}
+  explicit JsonStringifier(JSThread *thread,
+                           TransformType transformType = TransformType::NORMAL)
+      : thread_(thread), transformType_(transformType) {}
 
-    ~JsonStringifier() = default;
-    NO_COPY_SEMANTIC(JsonStringifier);
-    NO_MOVE_SEMANTIC(JsonStringifier);
+  ~JsonStringifier() = default;
+  NO_COPY_SEMANTIC(JsonStringifier);
+  NO_MOVE_SEMANTIC(JsonStringifier);
 
-    JSHandle<JSTaggedValue> Stringify(const JSHandle<JSTaggedValue> &value, const JSHandle<JSTaggedValue> &replacer,
-                                      const JSHandle<JSTaggedValue> &gap);
+  JSHandle<JSTaggedValue> Stringify(const JSHandle<JSTaggedValue> &value,
+                                    const JSHandle<JSTaggedValue> &replacer,
+                                    const JSHandle<JSTaggedValue> &gap);
 
 private:
-    CString ValueToQuotedString(CString str);
+  CString ValueToQuotedString(CString str);
 
-    bool IsFastValueToQuotedString(const char *value);
+  bool IsFastValueToQuotedString(const char *value);
 
-    void AddDeduplicateProp(const JSHandle<JSTaggedValue> &property);
+  void AddDeduplicateProp(const JSHandle<JSTaggedValue> &property);
 
-    JSTaggedValue SerializeJSONProperty(const JSHandle<JSTaggedValue> &value, const JSHandle<JSTaggedValue> &replacer);
-    JSTaggedValue GetSerializeValue(const JSHandle<JSTaggedValue> &object, const JSHandle<JSTaggedValue> &key,
-                                    const JSHandle<JSTaggedValue> &value, const JSHandle<JSTaggedValue> &replacer);
-    void SerializeObjectKey(const JSHandle<JSTaggedValue> &key, bool hasContent);
+  JSTaggedValue SerializeJSONProperty(const JSHandle<JSTaggedValue> &value,
+                                      const JSHandle<JSTaggedValue> &replacer);
+  JSTaggedValue GetSerializeValue(const JSHandle<JSTaggedValue> &object,
+                                  const JSHandle<JSTaggedValue> &key,
+                                  const JSHandle<JSTaggedValue> &value,
+                                  const JSHandle<JSTaggedValue> &replacer);
+  void SerializeObjectKey(const JSHandle<JSTaggedValue> &key, bool hasContent);
 
-    bool SerializeJSONObject(const JSHandle<JSTaggedValue> &value, const JSHandle<JSTaggedValue> &replacer);
+  bool SerializeJSONObject(const JSHandle<JSTaggedValue> &value,
+                           const JSHandle<JSTaggedValue> &replacer);
 
-    bool SerializeJSArray(const JSHandle<JSTaggedValue> &value, const JSHandle<JSTaggedValue> &replacer);
-    bool SerializeJSProxy(const JSHandle<JSTaggedValue> &object, const JSHandle<JSTaggedValue> &replacer);
+  bool SerializeJSArray(const JSHandle<JSTaggedValue> &value,
+                        const JSHandle<JSTaggedValue> &replacer);
+  bool SerializeJSProxy(const JSHandle<JSTaggedValue> &object,
+                        const JSHandle<JSTaggedValue> &replacer);
 
-    void SerializePrimitiveRef(const JSHandle<JSTaggedValue> &primitiveRef);
+  void SerializePrimitiveRef(const JSHandle<JSTaggedValue> &primitiveRef);
 
-    bool PushValue(const JSHandle<JSTaggedValue> &value);
+  bool PushValue(const JSHandle<JSTaggedValue> &value);
 
-    void PopValue();
+  void PopValue();
 
-    bool CalculateNumberGap(JSTaggedValue gap);
+  bool CalculateNumberGap(JSTaggedValue gap);
 
-    bool CalculateStringGap(const JSHandle<EcmaString> &primString);
-    bool AppendJsonString(const JSHandle<JSObject> &obj, const JSHandle<JSTaggedValue> &replacer, bool hasContent);
-    bool SerializeElements(const JSHandle<JSObject> &obj, const JSHandle<JSTaggedValue> &replacer, bool hasContent);
-    bool SerializeKeys(const JSHandle<JSObject> &obj, const JSHandle<JSTaggedValue> &replacer, bool hasContent);
-    JSHandle<JSTaggedValue> SerializeHolder(const JSHandle<JSTaggedValue> &object,
-                                            const JSHandle<JSTaggedValue> &value);
-    bool CheckStackPushSameValue(JSHandle<JSTaggedValue> value);
-    CString gap_;
-    CString result_;
-    CString indent_;
-    JSThread *thread_ {nullptr};
-    ObjectFactory *factory_ {nullptr};
-    CVector<JSHandle<JSTaggedValue>> stack_;
-    CVector<JSHandle<JSTaggedValue>> propList_;
-    JSMutableHandle<JSTaggedValue> handleKey_ {};
-    JSMutableHandle<JSTaggedValue> handleValue_ {};
-    TransformType transformType_ {};
+  bool CalculateStringGap(const JSHandle<EcmaString> &primString);
+  bool AppendJsonString(const JSHandle<JSObject> &obj,
+                        const JSHandle<JSTaggedValue> &replacer,
+                        bool hasContent);
+  bool SerializeElements(const JSHandle<JSObject> &obj,
+                         const JSHandle<JSTaggedValue> &replacer,
+                         bool hasContent);
+  bool SerializeKeys(const JSHandle<JSObject> &obj,
+                     const JSHandle<JSTaggedValue> &replacer, bool hasContent);
+  JSHandle<JSTaggedValue> SerializeHolder(const JSHandle<JSTaggedValue> &object,
+                                          const JSHandle<JSTaggedValue> &value);
+  bool CheckStackPushSameValue(JSHandle<JSTaggedValue> value);
+  CString gap_;
+  CString result_;
+  CString indent_;
+  JSThread *thread_{nullptr};
+  ObjectFactory *factory_{nullptr};
+  CVector<JSHandle<JSTaggedValue>> stack_;
+  CVector<JSHandle<JSTaggedValue>> propList_;
+  JSMutableHandle<JSTaggedValue> handleKey_{};
+  JSMutableHandle<JSTaggedValue> handleValue_{};
+  TransformType transformType_{};
 };
-}  // namespace panda::ecmascript::base
-#endif  // ECMASCRIPT_BASE_JSON_STRINGIFY_INL_H
+} // namespace panda::ecmascript::base
+#endif // ECMASCRIPT_BASE_JSON_STRINGIFY_INL_H

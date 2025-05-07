@@ -17,9 +17,8 @@
 
 using namespace panda::ecmascript;
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    ContainersHashMapFuzzTestHelper::ContainersHashMapValuesFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  ContainersHashMapFuzzTestHelper::ContainersHashMapValuesFuzzTest(data, size);
+  return 0;
 }

@@ -135,7 +135,7 @@ int32_t AudioGroupManager::SetMicStateChangeCallback(
 }
 
 int32_t AudioGroupManager::UnsetMicStateChangeCallback(
-    const std::shared_ptr<AudioManagerMicStateChangeCallback> &callback)
+    const std::shared_ptr<AudioManagerMicStateChangeCallback>& callback)
 {
     AUDIO_WARNING_LOG("%{public}s is not supported.", __func__);
     return ERR_NOT_SUPPORTED;

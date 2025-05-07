@@ -307,4 +307,4 @@ void BridgeSerializer::WriteMap(const CodecableMap& map, BridgeStreamWriter* str
         WriteValue(pair.second, stream);
     }
 }
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge

@@ -2613,10 +2613,10 @@ void RosenDecorationPainter::PaintBorder(const Offset& offset, const Border& bor
             topClipPath.Close();
             canvas->ClipPath(topClipPath, RSClipOp::DIFFERENCE, true);
         }
-        topBorder.ArcTo(rectStart.GetLeft(), rectStart.GetTop(), rectStart.GetRight(), rectStart.GetBottom(),
-            TOP_START, SWEEP_ANGLE);
-        topBorder.ArcTo(rectEnd.GetLeft(), rectEnd.GetTop(), rectEnd.GetRight(), rectEnd.GetBottom(),
-            TOP_END, SWEEP_ANGLE + 0.5f);
+        topBorder.ArcTo(rectStart.GetLeft(), rectStart.GetTop(), rectStart.GetRight(), rectStart.GetBottom(), TOP_START,
+            SWEEP_ANGLE);
+        topBorder.ArcTo(
+            rectEnd.GetLeft(), rectEnd.GetTop(), rectEnd.GetRight(), rectEnd.GetBottom(), TOP_END, SWEEP_ANGLE + 0.5f);
         if (NearZero(trX) && !NearZero(rightW)) {
             topBorder.LineTo(offsetX + width, y);
             RSRecordingPath topClipPath;
@@ -2658,8 +2658,8 @@ void RosenDecorationPainter::PaintBorder(const Offset& offset, const Border& bor
         }
         rightBorder.ArcTo(rectStart.GetLeft(), rectStart.GetTop(), rectStart.GetRight(), rectStart.GetBottom(),
             RIGHT_START, SWEEP_ANGLE);
-        rightBorder.ArcTo(rectEnd.GetLeft(), rectEnd.GetTop(), rectEnd.GetRight(), rectEnd.GetBottom(),
-            RIGHT_END, SWEEP_ANGLE + 0.5f);
+        rightBorder.ArcTo(rectEnd.GetLeft(), rectEnd.GetTop(), rectEnd.GetRight(), rectEnd.GetBottom(), RIGHT_END,
+            SWEEP_ANGLE + 0.5f);
         if (NearZero(brX) && !NearZero(bottomW)) {
             rightBorder.LineTo(offsetX + width - rightW / 2.0f, offsetY + height);
             RSRecordingPath rightClipPath;
@@ -2700,8 +2700,8 @@ void RosenDecorationPainter::PaintBorder(const Offset& offset, const Border& bor
         }
         bottomBorder.ArcTo(rectStart.GetLeft(), rectStart.GetTop(), rectStart.GetRight(), rectStart.GetBottom(),
             BOTTOM_START, SWEEP_ANGLE);
-        bottomBorder.ArcTo(rectEnd.GetLeft(), rectEnd.GetTop(), rectEnd.GetRight(), rectEnd.GetBottom(),
-            BOTTOM_END, SWEEP_ANGLE + 0.5f);
+        bottomBorder.ArcTo(rectEnd.GetLeft(), rectEnd.GetTop(), rectEnd.GetRight(), rectEnd.GetBottom(), BOTTOM_END,
+            SWEEP_ANGLE + 0.5f);
         if (NearZero(blX) && !NearZero(leftW)) {
             bottomBorder.LineTo(offsetX, offsetY + height - bottomW / 2.0f);
             RSRecordingPath bottomClipPath;
@@ -2742,8 +2742,8 @@ void RosenDecorationPainter::PaintBorder(const Offset& offset, const Border& bor
         }
         leftBorder.ArcTo(rectStart.GetLeft(), rectStart.GetTop(), rectStart.GetRight(), rectStart.GetBottom(),
             LEFT_START, SWEEP_ANGLE);
-        leftBorder.ArcTo(rectEnd.GetLeft(), rectEnd.GetTop(), rectEnd.GetRight(), rectEnd.GetBottom(),
-            LEFT_END, SWEEP_ANGLE + 0.5f);
+        leftBorder.ArcTo(
+            rectEnd.GetLeft(), rectEnd.GetTop(), rectEnd.GetRight(), rectEnd.GetBottom(), LEFT_END, SWEEP_ANGLE + 0.5f);
         if (NearZero(tlX) && !NearZero(topW)) {
             leftBorder.LineTo(offsetX + leftW / 2.0f, offsetY);
             RSRecordingPath topClipPath;
@@ -2990,8 +2990,8 @@ void RosenDecorationPainter::PaintShadow(
     canvas->restore();
 }
 #else
-void RosenDecorationPainter::PaintShadow(const RSPath& path, const Shadow& shadow,
-    RSCanvas* canvas, const RSBrush* brush, const RSPen* pen)
+void RosenDecorationPainter::PaintShadow(
+    const RSPath& path, const Shadow& shadow, RSCanvas* canvas, const RSBrush* brush, const RSPen* pen)
 {
     if (!canvas) {
         LOGE("PaintShadow failed, canvas is null.");

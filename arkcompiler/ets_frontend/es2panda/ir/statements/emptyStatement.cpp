@@ -21,18 +21,18 @@ namespace panda::es2panda::ir {
 
 void EmptyStatement::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
 
-void EmptyStatement::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "EmptyStatement"}});
+void EmptyStatement::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "EmptyStatement"}});
 }
 
 void EmptyStatement::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *EmptyStatement::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+EmptyStatement::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void EmptyStatement::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+void EmptyStatement::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                                [[maybe_unused]] binder::Binder *binder) {}
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

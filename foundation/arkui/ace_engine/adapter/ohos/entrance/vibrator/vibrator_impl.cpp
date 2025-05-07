@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "core/components_ng/pattern/indexer/vibrator_impl.h"
+
 #include <vector>
 
 #include "vibrator_agent.h"
@@ -21,12 +22,8 @@ using namespace OHOS::Sensors;
 
 namespace OHOS::Ace::NG {
 namespace {
-    static std::vector<const char*> effectIdNames = {
-        VIBRATOR_TYPE_SLIDE,
-        VIBRATOR_TYPE_SLIDE_LIGHT,
-        VIBRATOR_TYPE_CHARGING,
-        VIBRATOR_TYPE_CLOCK_TIMER
-    };
+static std::vector<const char*> effectIdNames = { VIBRATOR_TYPE_SLIDE, VIBRATOR_TYPE_SLIDE_LIGHT,
+    VIBRATOR_TYPE_CHARGING, VIBRATOR_TYPE_CLOCK_TIMER };
 };
 
 const char* VibratorImpl::supportedEffectId = nullptr;

@@ -25,35 +25,35 @@
 namespace OHOS::NetStack::Socket {
 class SocketRemoteInfo final {
 public:
-    SocketRemoteInfo();
+  SocketRemoteInfo();
 
-    ~SocketRemoteInfo() = default;
+  ~SocketRemoteInfo() = default;
 
-    void SetAddress(const std::string &address);
+  void SetAddress(const std::string &address);
 
-    void SetFamily(sa_family_t family);
+  void SetFamily(sa_family_t family);
 
-    void SetPort(uint16_t port);
+  void SetPort(uint16_t port);
 
-    void SetSize(uint32_t size);
+  void SetSize(uint32_t size);
 
-    void SetFamilyByStr(const std::string family);
-    [[nodiscard]] const std::string &GetAddress() const;
+  void SetFamilyByStr(const std::string family);
+  [[nodiscard]] const std::string &GetAddress() const;
 
-    [[nodiscard]] const std::string &GetFamily() const;
+  [[nodiscard]] const std::string &GetFamily() const;
 
-    [[nodiscard]] uint16_t GetPort() const;
+  [[nodiscard]] uint16_t GetPort() const;
 
-    [[nodiscard]] uint32_t GetSize() const;
+  [[nodiscard]] uint32_t GetSize() const;
 
 private:
-    std::string address_;
+  std::string address_;
 
-    std::string family_;
+  std::string family_;
 
-    uint16_t port_;
+  uint16_t port_;
 
-    uint32_t size_;
+  uint32_t size_;
 };
 } // namespace OHOS::NetStack::Socket
 

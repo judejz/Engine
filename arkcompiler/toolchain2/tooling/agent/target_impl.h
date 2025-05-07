@@ -25,33 +25,30 @@
 namespace panda::ecmascript::tooling {
 class TargetImpl final {
 public:
-    TargetImpl() = default;
-    ~TargetImpl() = default;
+  TargetImpl() = default;
+  ~TargetImpl() = default;
 
-    class DispatcherImpl final : public DispatcherBase {
-    public:
-        DispatcherImpl(ProtocolChannel *channel, std::unique_ptr<TargetImpl> target)
-            : DispatcherBase(channel), target_(std::move(target)) {}
-        ~DispatcherImpl() override = default;
-        void SetAutoAttach(const DispatchRequest &request);
-        void Dispatch(const DispatchRequest &request) override;
+  class DispatcherImpl final : public DispatcherBase {
+  public:
+    DispatcherImpl(ProtocolChannel *channel, std::unique_ptr<TargetImpl> target)
+        : DispatcherBase(channel), target_(std::move(target)) {}
+    ~DispatcherImpl() override = default;
+    void SetAutoAttach(const DispatchRequest &request);
+    void Dispatch(const DispatchRequest &request) override;
 
-        enum class Method {
-            SET_AUTO_ATTACH,
-            UNKNOWN
-        };
-        Method GetMethodEnum(const std::string& method);
+    enum class Method { SET_AUTO_ATTACH, UNKNOWN };
+    Method GetMethodEnum(const std::string &method);
 
-    private:
-        NO_COPY_SEMANTIC(DispatcherImpl);
-        NO_MOVE_SEMANTIC(DispatcherImpl);
+  private:
+    NO_COPY_SEMANTIC(DispatcherImpl);
+    NO_MOVE_SEMANTIC(DispatcherImpl);
 
-        std::unique_ptr<TargetImpl> target_ {};
-    };
+    std::unique_ptr<TargetImpl> target_{};
+  };
 
 private:
-    NO_COPY_SEMANTIC(TargetImpl);
-    NO_MOVE_SEMANTIC(TargetImpl);
+  NO_COPY_SEMANTIC(TargetImpl);
+  NO_MOVE_SEMANTIC(TargetImpl);
 };
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling
 #endif

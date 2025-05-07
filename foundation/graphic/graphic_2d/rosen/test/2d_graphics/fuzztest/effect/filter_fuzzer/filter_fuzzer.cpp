@@ -20,6 +20,7 @@
 #include <securec.h>
 
 #include "get_object.h"
+
 #include "effect/filter.h"
 #include "utils/scalar.h"
 
@@ -53,8 +54,8 @@ bool FilterFuzzTest(const uint8_t* data, size_t size)
     uint32_t blurType = GetObject<uint32_t>();
     scalar sigma = GetObject<scalar>();
     bool respectCTM = GetObject<bool>();
-    std::shared_ptr<MaskFilter> maskFilter = MaskFilter::CreateBlurMaskFilter(
-        static_cast<BlurType>(blurType % BLURTYPE_SIZE), sigma, respectCTM);
+    std::shared_ptr<MaskFilter> maskFilter =
+        MaskFilter::CreateBlurMaskFilter(static_cast<BlurType>(blurType % BLURTYPE_SIZE), sigma, respectCTM);
     filter.SetMaskFilter(maskFilter);
     filter.GetMaskFilter();
     filter.GetMaskFilterPtr();
@@ -63,8 +64,10 @@ bool FilterFuzzTest(const uint8_t* data, size_t size)
     filter.SetFilterQuality(static_cast<Filter::FilterQuality>(fq % FQ_SIZE));
     filter.Reset();
     Filter filterTwo;
-    if (filter == filterTwo) {}
-    if (filter != filterTwo) {}
+    if (filter == filterTwo) {
+    }
+    if (filter != filterTwo) {
+    }
     return true;
 }
 } // namespace Drawing

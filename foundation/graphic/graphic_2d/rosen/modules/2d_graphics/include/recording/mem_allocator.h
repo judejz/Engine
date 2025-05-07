@@ -18,6 +18,7 @@
 
 #include <memory>
 #include <mutex>
+
 #include "utils/drawing_macros.h"
 
 namespace OHOS {
@@ -68,7 +69,7 @@ public:
         }
         T* obj = nullptr;
         void* addr = static_cast<void*>(startPtr_ + size_);
-        obj = new (addr) T{std::forward<Args>(args)...};
+        obj = new (addr) T { std::forward<Args>(args)... };
         if (obj) {
             size_ += sizeof(T);
         }
@@ -111,14 +112,15 @@ public:
     MemAllocator(const MemAllocator&) = default;
     MemAllocator& operator=(MemAllocator&&) = delete;
     MemAllocator& operator=(const MemAllocator&) = default;
+
 private:
     bool Resize(size_t size);
     void Clear();
 
     bool isReadOnly_;
-    size_t capacity_;   // The size of the memory block
-    size_t size_;       // The size already used
-    char* startPtr_;    // Points to the beginning of the memory block
+    size_t capacity_; // The size of the memory block
+    size_t size_;     // The size already used
+    char* startPtr_;  // Points to the beginning of the memory block
 };
 } // namespace Drawing
 } // namespace Rosen

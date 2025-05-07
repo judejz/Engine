@@ -15,15 +15,15 @@
 
 #include <gtest/gtest.h>
 
-#include "core_service_client.h"
 #include "cellular_data_client.h"
+#include "core_service_client.h"
 
 #define private public
+#include "cellular_data_client.h"
+#include "core_service_client.h"
+#include "net_conn_client.h"
 #include "net_connect_adapter_impl.h"
 #include "net_connect_utils.h"
-#include "core_service_client.h"
-#include "cellular_data_client.h"
-#include "net_conn_client.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -33,36 +33,36 @@ using namespace OHOS::Telephony;
 
 namespace OHOS {
 namespace {
-    int32_t g_regNetConnCallback = 0;
-    int32_t g_unregNetConnCallback = 0;
-    int32_t g_getDefaultNet = 0;
-    int32_t g_getNetCap = 0;
-    int32_t g_slotId = 0;
-    int32_t g_getNetProp = 0;
-    int32_t g_getAllNets = 0;
-    int32_t g_specified_net_id = 100;
-}
+int32_t g_regNetConnCallback = 0;
+int32_t g_unregNetConnCallback = 0;
+int32_t g_getDefaultNet = 0;
+int32_t g_getNetCap = 0;
+int32_t g_slotId = 0;
+int32_t g_getNetProp = 0;
+int32_t g_getAllNets = 0;
+int32_t g_specified_net_id = 100;
+} // namespace
 
 namespace NetManagerStandard {
 int32_t NetConnClient::RegisterNetConnCallback(const sptr<INetConnCallback> callback)
 {
     return g_regNetConnCallback;
 }
-int32_t NetConnClient::UnregisterNetConnCallback(const sptr<INetConnCallback> &callback)
+int32_t NetConnClient::UnregisterNetConnCallback(const sptr<INetConnCallback>& callback)
 {
     return g_unregNetConnCallback;
 }
-int32_t NetConnClient::GetDefaultNet(NetHandle &nethamdle)
+int32_t NetConnClient::GetDefaultNet(NetHandle& nethamdle)
 {
     return g_getDefaultNet;
 }
-int32_t NetConnClient::GetNetCapabilities(const NetHandle &nethamdle, NetAllCapabilities &netAllCap)
+int32_t NetConnClient::GetNetCapabilities(const NetHandle& nethamdle, NetAllCapabilities& netAllCap)
 {
     netAllCap.bearerTypes_.insert(NetBearType::BEARER_WIFI);
     netAllCap.bearerTypes_.insert(NetBearType::BEARER_CELLULAR);
     return g_getNetCap;
 }
-int32_t NetConnClient::GetConnectionProperties(const NetHandle &nethandle, NetLinkInfo &netLinkInfo)
+int32_t NetConnClient::GetConnectionProperties(const NetHandle& nethandle, NetLinkInfo& netLinkInfo)
 {
     if (g_getNetProp != 0) {
         return g_getNetProp;
@@ -77,7 +77,7 @@ int32_t NetConnClient::GetConnectionProperties(const NetHandle &nethandle, NetLi
     netLinkInfo.dnsList_.push_back(dns);
     return g_getNetProp;
 }
-int32_t NetConnClient::GetAllNets(std::list<sptr<NetHandle>> &netList)
+int32_t NetConnClient::GetAllNets(std::list<sptr<NetHandle>>& netList)
 {
     if (g_getAllNets != 0) {
         return g_getAllNets;
@@ -88,14 +88,14 @@ int32_t NetConnClient::GetAllNets(std::list<sptr<NetHandle>> &netList)
     }
     return g_getAllNets;
 }
-}
+} // namespace NetManagerStandard
 
 namespace Telephony {
 int32_t CellularDataClient::GetDefaultCellularDataSlotId()
 {
     return g_slotId;
 }
-}
+} // namespace Telephony
 
 namespace NWeb {
 using namespace OHOS::NetManagerStandard;
@@ -107,17 +107,13 @@ public:
     void TearDown();
 };
 
-void NetConnectAdapterImplTest::SetUpTestCase(void)
-{}
+void NetConnectAdapterImplTest::SetUpTestCase(void) {}
 
-void NetConnectAdapterImplTest::TearDownTestCase(void)
-{}
+void NetConnectAdapterImplTest::TearDownTestCase(void) {}
 
-void NetConnectAdapterImplTest::SetUp(void)
-{}
+void NetConnectAdapterImplTest::SetUp(void) {}
 
-void NetConnectAdapterImplTest::TearDown(void)
-{}
+void NetConnectAdapterImplTest::TearDown(void) {}
 
 class NetConnCallbackTest : public NetConnCallback {
 public:
@@ -127,8 +123,8 @@ public:
     {
         return 0;
     }
-    int32_t NetCapabilitiesChange(const NetConnectType &netConnectType,
-        const NetConnectSubtype &netConnectSubtype) override
+    int32_t NetCapabilitiesChange(
+        const NetConnectType& netConnectType, const NetConnectSubtype& netConnectSubtype) override
     {
         return 0;
     }
@@ -140,13 +136,11 @@ public:
     {
         return 0;
     }
-    int32_t OnNetCapabilitiesChanged(
-        const std::shared_ptr<NetCapabilitiesAdapter> capabilities) override
+    int32_t OnNetCapabilitiesChanged(const std::shared_ptr<NetCapabilitiesAdapter> capabilities) override
     {
         return 0;
     }
-    int32_t OnNetConnectionPropertiesChanged(
-        const std::shared_ptr<NetConnectionPropertiesAdapter> properties) override
+    int32_t OnNetConnectionPropertiesChanged(const std::shared_ptr<NetConnectionPropertiesAdapter> properties) override
     {
         return 0;
     }
@@ -251,5 +245,5 @@ HWTEST_F(NetConnectAdapterImplTest, NetConnectAdapterImplTest_004, TestSize.Leve
     dns_servers = netConnectAdapterImpl->GetDnsServersByNetId(100);
     EXPECT_EQ(dns_servers.size(), 0);
 }
-}
-}
+} // namespace NWeb
+} // namespace OHOS

@@ -25,260 +25,272 @@ extern "C" {
 
 const size_t SIZE_ZERO = 0;
 struct ImageSourceNative_ {
-    ImageSourceNapi* napi = nullptr;
-    napi_env env = nullptr;
+  ImageSourceNapi *napi = nullptr;
+  napi_env env = nullptr;
 };
 
 MIDK_EXPORT
-ImageSourceNative* OH_ImageSource_InitNative(napi_env env, napi_value source)
-{
-    ImageSourceArgs args;
-    args.inEnv = env;
-    args.inVal = source;
-    auto ret = ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_UNWRAP, &args);
-    if (ret != IMAGE_RESULT_SUCCESS || args.napi == nullptr) {
-        return nullptr;
-    }
-    std::unique_ptr<ImageSourceNative> result = std::make_unique<ImageSourceNative>();
-    result->napi = args.napi;
-    result->env = env;
-    return result.release();
+ImageSourceNative *OH_ImageSource_InitNative(napi_env env, napi_value source) {
+  ImageSourceArgs args;
+  args.inEnv = env;
+  args.inVal = source;
+  auto ret = ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_UNWRAP, &args);
+  if (ret != IMAGE_RESULT_SUCCESS || args.napi == nullptr) {
+    return nullptr;
+  }
+  std::unique_ptr<ImageSourceNative> result =
+      std::make_unique<ImageSourceNative>();
+  result->napi = args.napi;
+  result->env = env;
+  return result.release();
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_Create(napi_env env, struct OhosImageSource* src,
-    struct OhosImageSourceOps* ops, napi_value *res)
-{
-    ImageSourceArgs args;
-    args.inEnv = env;
-    args.source = src;
-    args.sourceOps = ops;
-    args.outVal = res;
-    auto ret = ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_CREATE, &args);
-    return ret;
+int32_t OH_ImageSource_Create(napi_env env, struct OhosImageSource *src,
+                              struct OhosImageSourceOps *ops, napi_value *res) {
+  ImageSourceArgs args;
+  args.inEnv = env;
+  args.source = src;
+  args.sourceOps = ops;
+  args.outVal = res;
+  auto ret = ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_CREATE, &args);
+  return ret;
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_CreateFromUri(napi_env env, char* uri, size_t size,
-    struct OhosImageSourceOps* ops, napi_value *res)
-{
-    if (uri == nullptr || size == SIZE_ZERO) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    ImageSourceArgs args;
-    args.inEnv = env;
-    args.uri = std::string(uri, size);
-    args.sourceOps = ops;
-    args.outVal = res;
-    auto ret = ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_URI, &args);
-    return ret;
+int32_t OH_ImageSource_CreateFromUri(napi_env env, char *uri, size_t size,
+                                     struct OhosImageSourceOps *ops,
+                                     napi_value *res) {
+  if (uri == nullptr || size == SIZE_ZERO) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  ImageSourceArgs args;
+  args.inEnv = env;
+  args.uri = std::string(uri, size);
+  args.sourceOps = ops;
+  args.outVal = res;
+  auto ret =
+      ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_URI, &args);
+  return ret;
 }
 
 MIDK_EXPORT
 int32_t OH_ImageSource_CreateFromFd(napi_env env, int32_t fd,
-    struct OhosImageSourceOps* ops, napi_value *res)
-{
-    ImageSourceArgs args;
-    args.inEnv = env;
-    args.fd = fd;
-    args.sourceOps = ops;
-    args.outVal = res;
-    auto ret = ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_FD, &args);
-    return ret;
+                                    struct OhosImageSourceOps *ops,
+                                    napi_value *res) {
+  ImageSourceArgs args;
+  args.inEnv = env;
+  args.fd = fd;
+  args.sourceOps = ops;
+  args.outVal = res;
+  auto ret = ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_FD, &args);
+  return ret;
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_CreateFromData(napi_env env, uint8_t* data, size_t dataSize,
-    struct OhosImageSourceOps* ops, napi_value *res)
-{
-    ImageSourceArgs args;
-    DataArray dataArray;
-    dataArray.data = data;
-    dataArray.dataSize = dataSize;
-    args.inEnv = env;
-    args.dataArray = dataArray;
-    args.sourceOps = ops;
-    args.outVal = res;
-    auto ret = ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_DATA, &args);
-    return ret;
+int32_t OH_ImageSource_CreateFromData(napi_env env, uint8_t *data,
+                                      size_t dataSize,
+                                      struct OhosImageSourceOps *ops,
+                                      napi_value *res) {
+  ImageSourceArgs args;
+  DataArray dataArray;
+  dataArray.data = data;
+  dataArray.dataSize = dataSize;
+  args.inEnv = env;
+  args.dataArray = dataArray;
+  args.sourceOps = ops;
+  args.outVal = res;
+  auto ret =
+      ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_DATA, &args);
+  return ret;
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_CreateFromRawFile(napi_env env, RawFileDescriptor rawFile,
-    struct OhosImageSourceOps* ops, napi_value *res)
-{
-    ImageSourceArgs args;
-    args.inEnv = env;
-    args.rawFile = rawFile;
-    args.sourceOps = ops;
-    args.outVal = res;
-    auto ret = ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_RAW_FILE, &args);
-    return ret;
+int32_t OH_ImageSource_CreateFromRawFile(napi_env env,
+                                         RawFileDescriptor rawFile,
+                                         struct OhosImageSourceOps *ops,
+                                         napi_value *res) {
+  ImageSourceArgs args;
+  args.inEnv = env;
+  args.rawFile = rawFile;
+  args.sourceOps = ops;
+  args.outVal = res;
+  auto ret =
+      ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_RAW_FILE, &args);
+  return ret;
 }
 
 MIDK_EXPORT
 int32_t OH_ImageSource_CreateIncremental(napi_env env,
-    struct OhosImageSource* source, struct OhosImageSourceOps* ops, napi_value *res)
-{
-    ImageSourceArgs args;
-    args.inEnv = env;
-    args.source = source;
-    args.sourceOps = ops;
-    args.outVal = res;
-    auto ret = ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_CREATE_INCREMENTAL, &args);
-    return ret;
+                                         struct OhosImageSource *source,
+                                         struct OhosImageSourceOps *ops,
+                                         napi_value *res) {
+  ImageSourceArgs args;
+  args.inEnv = env;
+  args.source = source;
+  args.sourceOps = ops;
+  args.outVal = res;
+  auto ret =
+      ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_CREATE_INCREMENTAL, &args);
+  return ret;
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_CreateIncrementalFromData(napi_env env, uint8_t* data, size_t dataSize,
-    struct OhosImageSourceOps* ops, napi_value *res)
-{
-    ImageSourceArgs args;
-    DataArray dataArray;
-    dataArray.data = data;
-    dataArray.dataSize = dataSize;
-    args.inEnv = env;
-    args.dataArray = dataArray;
-    args.sourceOps = ops;
-    args.outVal = res;
-    auto ret = ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_CREATE_INCREMENTAL, &args);
-    return ret;
+int32_t OH_ImageSource_CreateIncrementalFromData(napi_env env, uint8_t *data,
+                                                 size_t dataSize,
+                                                 struct OhosImageSourceOps *ops,
+                                                 napi_value *res) {
+  ImageSourceArgs args;
+  DataArray dataArray;
+  dataArray.data = data;
+  dataArray.dataSize = dataSize;
+  args.inEnv = env;
+  args.dataArray = dataArray;
+  args.sourceOps = ops;
+  args.outVal = res;
+  auto ret =
+      ImageSourceNativeCall(ENV_FUNC_IMAGE_SOURCE_CREATE_INCREMENTAL, &args);
+  return ret;
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_GetSupportedFormats(struct OhosImageSourceSupportedFormatList* res)
-{
-    ImageSourceArgs args;
-    args.outFormats = res;
-    auto ret = ImageSourceNativeCall(STA_FUNC_IMAGE_SOURCE_GET_SUPPORTED_FORMATS, &args);
-    return ret;
+int32_t OH_ImageSource_GetSupportedFormats(
+    struct OhosImageSourceSupportedFormatList *res) {
+  ImageSourceArgs args;
+  args.outFormats = res;
+  auto ret =
+      ImageSourceNativeCall(STA_FUNC_IMAGE_SOURCE_GET_SUPPORTED_FORMATS, &args);
+  return ret;
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_CreatePixelMap(const ImageSourceNative* native,
-    struct OhosImageDecodingOps* ops, napi_value *res)
-{
-    if (native == nullptr || native->napi == nullptr) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    ImageSourceArgs args;
-    args.napi = native->napi;
-    args.inEnv = native->env;
-    args.decodingOps = ops;
-    args.outVal = res;
-    auto ret = ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_CREATE_PIXELMAP, &args);
-    return ret;
+int32_t OH_ImageSource_CreatePixelMap(const ImageSourceNative *native,
+                                      struct OhosImageDecodingOps *ops,
+                                      napi_value *res) {
+  if (native == nullptr || native->napi == nullptr) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  ImageSourceArgs args;
+  args.napi = native->napi;
+  args.inEnv = native->env;
+  args.decodingOps = ops;
+  args.outVal = res;
+  auto ret =
+      ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_CREATE_PIXELMAP, &args);
+  return ret;
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_CreatePixelMapList(const ImageSourceNative* native,
-    struct OhosImageDecodingOps* ops, napi_value* res)
-{
-    if (native == nullptr || native->napi == nullptr) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    ImageSourceArgs args;
-    args.napi = native->napi;
-    args.inEnv = native->env;
-    args.decodingOps = ops;
-    args.outVal = res;
-    auto ret = ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_CREATE_PIXELMAP_LIST, &args);
-    return ret;
+int32_t OH_ImageSource_CreatePixelMapList(const ImageSourceNative *native,
+                                          struct OhosImageDecodingOps *ops,
+                                          napi_value *res) {
+  if (native == nullptr || native->napi == nullptr) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  ImageSourceArgs args;
+  args.napi = native->napi;
+  args.inEnv = native->env;
+  args.decodingOps = ops;
+  args.outVal = res;
+  auto ret =
+      ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_CREATE_PIXELMAP_LIST, &args);
+  return ret;
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_GetDelayTime(const ImageSourceNative* native,
-    struct OhosImageSourceDelayTimeList* res)
-{
-    if (native == nullptr || native->napi == nullptr) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    ImageSourceArgs args;
-    args.napi = native->napi;
-    args.outDelayTimes = res;
-    auto ret = ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_GET_DELAY_TIME, &args);
-    return ret;
+int32_t OH_ImageSource_GetDelayTime(const ImageSourceNative *native,
+                                    struct OhosImageSourceDelayTimeList *res) {
+  if (native == nullptr || native->napi == nullptr) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  ImageSourceArgs args;
+  args.napi = native->napi;
+  args.outDelayTimes = res;
+  auto ret = ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_GET_DELAY_TIME, &args);
+  return ret;
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_GetFrameCount(const ImageSourceNative* native, uint32_t *res)
-{
-    if (native == nullptr || native->napi == nullptr) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    ImageSourceArgs args;
-    args.napi = native->napi;
-    args.outUint32 = res;
-    auto ret = ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_GET_FRAME_COUNT, &args);
-    return ret;
+int32_t OH_ImageSource_GetFrameCount(const ImageSourceNative *native,
+                                     uint32_t *res) {
+  if (native == nullptr || native->napi == nullptr) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  ImageSourceArgs args;
+  args.napi = native->napi;
+  args.outUint32 = res;
+  auto ret =
+      ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_GET_FRAME_COUNT, &args);
+  return ret;
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_GetImageInfo(const ImageSourceNative* native, int32_t index,
-    struct OhosImageSourceInfo* info)
-{
-    if (native == nullptr || native->napi == nullptr) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    ImageSourceArgs args;
-    args.napi = native->napi;
-    args.inInt32 = index;
-    args.outInfo = info;
-    auto ret = ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_GET_IMAGE_INFO, &args);
-    return ret;
+int32_t OH_ImageSource_GetImageInfo(const ImageSourceNative *native,
+                                    int32_t index,
+                                    struct OhosImageSourceInfo *info) {
+  if (native == nullptr || native->napi == nullptr) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  ImageSourceArgs args;
+  args.napi = native->napi;
+  args.inInt32 = index;
+  args.outInfo = info;
+  auto ret = ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_GET_IMAGE_INFO, &args);
+  return ret;
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_GetImageProperty(const ImageSourceNative* native,
-    struct OhosImageSourceProperty* key, struct OhosImageSourceProperty* value)
-{
-    if (native == nullptr || native->napi == nullptr) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    ImageSourceArgs args;
-    args.napi = native->napi;
-    args.inPropertyKey = key;
-    args.propertyVal = value;
-    auto ret = ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_GET_IMAGE_PROPERTY, &args);
-    return ret;
+int32_t OH_ImageSource_GetImageProperty(const ImageSourceNative *native,
+                                        struct OhosImageSourceProperty *key,
+                                        struct OhosImageSourceProperty *value) {
+  if (native == nullptr || native->napi == nullptr) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  ImageSourceArgs args;
+  args.napi = native->napi;
+  args.inPropertyKey = key;
+  args.propertyVal = value;
+  auto ret =
+      ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_GET_IMAGE_PROPERTY, &args);
+  return ret;
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_ModifyImageProperty(const ImageSourceNative* native,
-    struct OhosImageSourceProperty* key, struct OhosImageSourceProperty* value)
-{
-    if (native == nullptr || native->napi == nullptr) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    ImageSourceArgs args;
-    args.napi = native->napi;
-    args.inPropertyKey = key;
-    args.propertyVal = value;
-    auto ret = ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_MODIFY_IMAGE_PROPERTY, &args);
-    return ret;
+int32_t
+OH_ImageSource_ModifyImageProperty(const ImageSourceNative *native,
+                                   struct OhosImageSourceProperty *key,
+                                   struct OhosImageSourceProperty *value) {
+  if (native == nullptr || native->napi == nullptr) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  ImageSourceArgs args;
+  args.napi = native->napi;
+  args.inPropertyKey = key;
+  args.propertyVal = value;
+  auto ret =
+      ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_MODIFY_IMAGE_PROPERTY, &args);
+  return ret;
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_UpdateData(const ImageSourceNative* native,
-    struct OhosImageSourceUpdateData* data)
-{
-    if (native == nullptr || native->napi == nullptr) {
-        return IMAGE_RESULT_BAD_PARAMETER;
-    }
-    ImageSourceArgs args;
-    args.napi = native->napi;
-    args.inUpdateData = data;
-    auto ret = ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_UPDATE_DATA, &args);
-    return ret;
+int32_t OH_ImageSource_UpdateData(const ImageSourceNative *native,
+                                  struct OhosImageSourceUpdateData *data) {
+  if (native == nullptr || native->napi == nullptr) {
+    return IMAGE_RESULT_BAD_PARAMETER;
+  }
+  ImageSourceArgs args;
+  args.napi = native->napi;
+  args.inUpdateData = data;
+  auto ret = ImageSourceNativeCall(CTX_FUNC_IMAGE_SOURCE_UPDATE_DATA, &args);
+  return ret;
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_Release(ImageSourceNative* native)
-{
-    if (native != nullptr) {
-        delete native;
-    }
-    return IMAGE_RESULT_SUCCESS;
+int32_t OH_ImageSource_Release(ImageSourceNative *native) {
+  if (native != nullptr) {
+    delete native;
+  }
+  return IMAGE_RESULT_SUCCESS;
 }
 
 #ifdef __cplusplus

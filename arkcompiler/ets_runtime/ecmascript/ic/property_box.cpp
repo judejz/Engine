@@ -18,9 +18,8 @@
 #include "ecmascript/js_tagged_value-inl.h"
 
 namespace panda::ecmascript {
-void PropertyBox::Clear(const JSThread *thread)
-{
-    ASSERT_PRINT(!GetValue().IsHole(), "value must not be hole");
-    SetValue(thread, JSTaggedValue::Hole());
+void PropertyBox::Clear(const JSThread *thread) {
+  ASSERT_PRINT(!GetValue().IsHole(), "value must not be hole");
+  SetValue(thread, JSTaggedValue::Hole());
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

@@ -16,50 +16,47 @@
 #ifndef ECMASCRIPT_COMPILER_LOOP_PEELING_H
 #define ECMASCRIPT_COMPILER_LOOP_PEELING_H
 
+#include "ecmascript/compiler/bytecode_circuit_builder.h"
 #include "ecmascript/compiler/circuit.h"
 #include "ecmascript/compiler/circuit_builder.h"
-#include "ecmascript/compiler/bytecode_circuit_builder.h"
 #include "ecmascript/compiler/gate.h"
-#include "ecmascript/compiler/share_gate_meta_data.h"
 #include "ecmascript/compiler/loop_analysis.h"
+#include "ecmascript/compiler/share_gate_meta_data.h"
 
 namespace panda::ecmascript::kungfu {
 
 class LoopPeeling {
 public:
-    LoopPeeling(BytecodeCircuitBuilder* bcBuilder, Circuit *circuit, bool enableLog,
-                const std::string& name, Chunk* chunk, LoopInfo* loopInfo)
-        : bcBuilder_(bcBuilder), circuit_(circuit), acc_(circuit), enableLog_(enableLog),
-          methodName_(name), chunk_(chunk), loopInfo_(loopInfo), copies_(chunk_) {}
-    ~LoopPeeling() = default;
-    void Peel();
+  LoopPeeling(BytecodeCircuitBuilder *bcBuilder, Circuit *circuit,
+              bool enableLog, const std::string &name, Chunk *chunk,
+              LoopInfo *loopInfo)
+      : bcBuilder_(bcBuilder), circuit_(circuit), acc_(circuit),
+        enableLog_(enableLog), methodName_(name), chunk_(chunk),
+        loopInfo_(loopInfo), copies_(chunk_) {}
+  ~LoopPeeling() = default;
+  void Peel();
 
 private:
-    void SetCopy(GateRef gate);
-    GateRef GetCopy(GateRef gate) const;
-    GateRef TryGetCopy(GateRef gate) const;
-    void CopyLoopBody();
-    void CopyLoopHeader();
-    void CopyLoopExit();
-    GateRef CopySelector(GateRef stateMerge, GateRef selector, size_t numLoopbacks);
-    void Print() const;
-    bool IsLogEnabled() const
-    {
-        return enableLog_;
-    }
-    std::string GetMethodName() const
-    {
-        return methodName_;
-    }
-    BytecodeCircuitBuilder* bcBuilder_{nullptr};
-    Circuit* circuit_;
-    GateAccessor acc_;
-    bool enableLog_{false};
-    std::string methodName_;
-    Chunk* chunk_{nullptr};
-    LoopInfo* loopInfo_{nullptr};
-    ChunkMap<GateRef, GateRef> copies_;
+  void SetCopy(GateRef gate);
+  GateRef GetCopy(GateRef gate) const;
+  GateRef TryGetCopy(GateRef gate) const;
+  void CopyLoopBody();
+  void CopyLoopHeader();
+  void CopyLoopExit();
+  GateRef CopySelector(GateRef stateMerge, GateRef selector,
+                       size_t numLoopbacks);
+  void Print() const;
+  bool IsLogEnabled() const { return enableLog_; }
+  std::string GetMethodName() const { return methodName_; }
+  BytecodeCircuitBuilder *bcBuilder_{nullptr};
+  Circuit *circuit_;
+  GateAccessor acc_;
+  bool enableLog_{false};
+  std::string methodName_;
+  Chunk *chunk_{nullptr};
+  LoopInfo *loopInfo_{nullptr};
+  ChunkMap<GateRef, GateRef> copies_;
 };
 
-}  // panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_LOOP_PEELING_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_LOOP_PEELING_H

@@ -26,37 +26,41 @@ using BuiltinsBase = base::BuiltinsBase;
 using ContainerError = containers::ContainerError;
 using ErrorFlag = containers::ErrorFlag;
 // QueueIteratorPrototype%.next()
-JSTaggedValue JSAPIQueueIterator::Next(EcmaRuntimeCallInfo *argv)
-{
-    ASSERT(argv);
-    JSThread *thread = argv->GetThread();
-    [[maybe_unused]] EcmaHandleScope handleScope(thread);
-    JSHandle<JSTaggedValue> input(BuiltinsBase::GetThis(argv));
+JSTaggedValue JSAPIQueueIterator::Next(EcmaRuntimeCallInfo *argv) {
+  ASSERT(argv);
+  JSThread *thread = argv->GetThread();
+  [[maybe_unused]] EcmaHandleScope handleScope(thread);
+  JSHandle<JSTaggedValue> input(BuiltinsBase::GetThis(argv));
 
-    if (!input->IsJSAPIQueueIterator()) {
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::BIND_ERROR,
-                                                            "The Symbol.iterator method cannot be bound");
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
-    }
-    JSHandle<JSAPIQueueIterator> iter(input);
-    JSHandle<JSTaggedValue> queue(thread, iter->GetIteratedQueue());
-    const GlobalEnvConstants *globalConst = thread->GlobalConstants();
-    if (queue->IsUndefined()) {
-        return globalConst->GetUndefinedIterResult();
-    }
+  if (!input->IsJSAPIQueueIterator()) {
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::BIND_ERROR,
+        "The Symbol.iterator method cannot be bound");
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
+  }
+  JSHandle<JSAPIQueueIterator> iter(input);
+  JSHandle<JSTaggedValue> queue(thread, iter->GetIteratedQueue());
+  const GlobalEnvConstants *globalConst = thread->GlobalConstants();
+  if (queue->IsUndefined()) {
+    return globalConst->GetUndefinedIterResult();
+  }
 
-    uint32_t index = iter->GetNextIndex();
-    uint32_t length = JSAPIQueue::GetArrayLength(thread, JSHandle<JSAPIQueue>(queue));
-    if (index >= length) {
-        JSHandle<JSTaggedValue> undefinedHandle = globalConst->GetHandledUndefined();
-        iter->SetIteratedQueue(thread, undefinedHandle);
-        return globalConst->GetUndefinedIterResult();
-    }
-    iter->SetNextIndex(index + 1);
+  uint32_t index = iter->GetNextIndex();
+  uint32_t length =
+      JSAPIQueue::GetArrayLength(thread, JSHandle<JSAPIQueue>(queue));
+  if (index >= length) {
+    JSHandle<JSTaggedValue> undefinedHandle =
+        globalConst->GetHandledUndefined();
+    iter->SetIteratedQueue(thread, undefinedHandle);
+    return globalConst->GetUndefinedIterResult();
+  }
+  iter->SetNextIndex(index + 1);
 
-    JSHandle<JSTaggedValue> value(thread, JSHandle<JSAPIQueue>::Cast(queue)->Get(thread, index));
-    RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
+  JSHandle<JSTaggedValue> value(
+      thread, JSHandle<JSAPIQueue>::Cast(queue)->Get(thread, index));
+  RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
 
-    return JSIterator::CreateIterResultObject(thread, value, false).GetTaggedValue();
+  return JSIterator::CreateIterResultObject(thread, value, false)
+      .GetTaggedValue();
 }
 } // namespace panda::ecmascript

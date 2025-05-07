@@ -28,7 +28,7 @@ public:
         ArkWebRefPtr<ArkWebSpanstringConvertHtmlCallback> ark_web_spanstring_convert_html_callback);
     ~ArkWebSpanstringConvertHtmlCallbackWrapper() = default;
 
-    std::string SpanstringConvertHtml(const std::vector<uint8_t> &content) override;
+    std::string SpanstringConvertHtml(const std::vector<uint8_t>& content) override;
 
 private:
     ArkWebRefPtr<ArkWebSpanstringConvertHtmlCallback> ark_web_spanstring_convert_html_callback_;

@@ -22,7 +22,7 @@
 #include "hilog/log.h"
 
 #undef LOG_DOMAIN_FOUNDATION
-#define LOG_DOMAIN_FOUNDATION    0xD002B3F
+#define LOG_DOMAIN_FOUNDATION 0xD002B3F
 
 #undef LOG_TAG
 #define LOG_TAG "VPE_CAPI"
@@ -33,4 +33,4 @@
 #define VPE_LOGE(fmt, ...) HILOG_ERROR(LOG_CORE, fmt, ##__VA_ARGS__)
 #define VPE_LOGF(fmt, ...) HILOG_FATAL(LOG_CORE, fmt, ##__VA_ARGS__)
 
-#endif  // VPE_LOG_H
+#endif // VPE_LOG_H

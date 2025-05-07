@@ -23,9 +23,10 @@
 namespace OHOS::ArkCompiler {
 class ScreenStatusSubscriber : public EventFwk::CommonEventSubscriber {
 public:
-    explicit ScreenStatusSubscriber(const EventFwk::CommonEventSubscribeInfo &subscribeInfo);
-    virtual ~ScreenStatusSubscriber() = default;
-    void OnReceiveEvent(const EventFwk::CommonEventData &data) override;
+  explicit ScreenStatusSubscriber(
+      const EventFwk::CommonEventSubscribeInfo &subscribeInfo);
+  virtual ~ScreenStatusSubscriber() = default;
+  void OnReceiveEvent(const EventFwk::CommonEventData &data) override;
 };
-}  // namespace OHOS::ArkCompiler
+} // namespace OHOS::ArkCompiler
 #endif // OHOS_ARKCOMPILER_SCREEN_STATUS_LISTENER_H

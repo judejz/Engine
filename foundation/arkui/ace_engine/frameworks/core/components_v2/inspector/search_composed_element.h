@@ -36,4 +36,4 @@ private:
     OHOS::Ace::RefPtr<OHOS::Ace::RenderSearch> GetRenderSearch() const;
 };
 
-}
+} // namespace OHOS::Ace::V2

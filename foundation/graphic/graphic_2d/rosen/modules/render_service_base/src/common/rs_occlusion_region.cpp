@@ -14,10 +14,11 @@
  */
 
 #include "common/rs_occlusion_region.h"
-#include "common/rs_occlusion_region_helper.h"
 
 #include <map>
 #include <set>
+
+#include "common/rs_occlusion_region_helper.h"
 #include "platform/common/rs_innovation.h"
 
 namespace OHOS {

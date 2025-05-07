@@ -16,26 +16,26 @@
 #ifndef IAVCODECLIST_ENGINE_H
 #define IAVCODECLIST_ENGINE_H
 
-#include <cstdint>
-#include <string>
-#include <memory>
-#include <refbase.h>
-#include <vector>
-#include "nocopyable.h"
 #include "avcodec_info.h"
 #include "buffer/avsharedmemory.h"
 #include "meta/format.h"
+#include "nocopyable.h"
+#include <cstdint>
+#include <memory>
+#include <refbase.h>
+#include <string>
+#include <vector>
 
 namespace OHOS {
 namespace Media {
 class IAVCodecListEngine {
 public:
-    virtual ~IAVCodecListEngine() = default;
-    virtual std::string FindVideoDecoder(const Format &format) = 0;
-    virtual std::string FindVideoEncoder(const Format &format) = 0;
-    virtual std::string FindAudioDecoder(const Format &format) = 0;
-    virtual std::string FindAudioEncoder(const Format &format) = 0;
-    virtual std::vector<CapabilityData> GetCodecCapabilityInfos() = 0;
+  virtual ~IAVCodecListEngine() = default;
+  virtual std::string FindVideoDecoder(const Format &format) = 0;
+  virtual std::string FindVideoEncoder(const Format &format) = 0;
+  virtual std::string FindAudioDecoder(const Format &format) = 0;
+  virtual std::string FindAudioEncoder(const Format &format) = 0;
+  virtual std::vector<CapabilityData> GetCodecCapabilityInfos() = 0;
 };
 } // namespace Media
 } // namespace OHOS

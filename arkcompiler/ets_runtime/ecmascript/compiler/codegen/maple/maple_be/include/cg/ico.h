@@ -15,34 +15,33 @@
 
 #ifndef MAPLEBE_INCLUDE_CG_ICO_H
 #define MAPLEBE_INCLUDE_CG_ICO_H
-#include "optimize_common.h"
 #include "live.h"
+#include "optimize_common.h"
 
 namespace maplebe {
 class IfConversionOptimizer : public Optimizer {
 public:
-    IfConversionOptimizer(CGFunc &func, MemPool &memPool) : Optimizer(func, memPool)
-    {
-        name = "ICO";
-    }
+  IfConversionOptimizer(CGFunc &func, MemPool &memPool)
+      : Optimizer(func, memPool) {
+    name = "ICO";
+  }
 
-    ~IfConversionOptimizer() override = default;
+  ~IfConversionOptimizer() override = default;
 };
 
 /* If-Then-Else pattern */
 class ICOPattern : public OptimizationPattern {
 public:
-    explicit ICOPattern(CGFunc &func) : OptimizationPattern(func)
-    {
-        dotColor = kIcoIte;
-        patternName = "If-Then-Else";
-    }
-    ~ICOPattern() override = default;
-    static constexpr int kThreshold = 2;
+  explicit ICOPattern(CGFunc &func) : OptimizationPattern(func) {
+    dotColor = kIcoIte;
+    patternName = "If-Then-Else";
+  }
+  ~ICOPattern() override = default;
+  static constexpr int kThreshold = 2;
 
 protected:
-    Insn *FindLastCmpInsn(BB &bb) const;
-    std::vector<LabelOperand *> GetLabelOpnds(Insn &insn) const;
+  Insn *FindLastCmpInsn(BB &bb) const;
+  std::vector<LabelOperand *> GetLabelOpnds(Insn &insn) const;
 };
 
 MAPLE_FUNC_PHASE_DECLARE(CgIco, maplebe::CGFunc)

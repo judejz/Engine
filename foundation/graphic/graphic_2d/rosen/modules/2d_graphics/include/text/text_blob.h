@@ -34,14 +34,14 @@ public:
     explicit TextBlob(std::shared_ptr<TextBlobImpl> textBlobImpl) noexcept;
     virtual ~TextBlob() = default;
 
-    static std::shared_ptr<TextBlob> MakeFromText(const void* text, size_t byteLength,
+    static std::shared_ptr<TextBlob> MakeFromText(
+        const void* text, size_t byteLength, const Font& font, TextEncoding encoding = TextEncoding::UTF8);
+    static std::shared_ptr<TextBlob> MakeFromPosText(const void* text, size_t byteLength, const Point pos[],
         const Font& font, TextEncoding encoding = TextEncoding::UTF8);
-    static std::shared_ptr<TextBlob> MakeFromPosText(const void* text, size_t byteLength,
-        const Point pos[], const Font& font, TextEncoding encoding = TextEncoding::UTF8);
-    static std::shared_ptr<TextBlob> MakeFromString(const char* str,
+    static std::shared_ptr<TextBlob> MakeFromString(
+        const char* str, const Font& font, TextEncoding encoding = TextEncoding::UTF8);
+    static std::shared_ptr<TextBlob> MakeFromRSXform(const void* text, size_t byteLength, const RSXform xform[],
         const Font& font, TextEncoding encoding = TextEncoding::UTF8);
-    static std::shared_ptr<TextBlob> MakeFromRSXform(const void* text, size_t byteLength,
-        const RSXform xform[], const Font& font, TextEncoding encoding = TextEncoding::UTF8);
     int GetIntercepts(const float bounds[], float intervals[], const Paint* paint);
 
     /**
@@ -76,18 +76,21 @@ public:
 
     uint32_t UniqueID() const;
 
-    bool IsEmoji() {
+    bool IsEmoji()
+    {
         return this->isEmoji;
     }
- 
-    void SetEmoji(bool emoji) {
+
+    void SetEmoji(bool emoji)
+    {
         this->isEmoji = emoji;
     }
 
     class Context {
     public:
         explicit Context(std::shared_ptr<Typeface> typeface, bool isCustomTypeface) noexcept
-            : typeface_(typeface), isCustomTypeface_(isCustomTypeface) {}
+            : typeface_(typeface), isCustomTypeface_(isCustomTypeface)
+        {}
 
         std::shared_ptr<Typeface>& GetTypeface()
         {
@@ -108,6 +111,7 @@ public:
         {
             isCustomTypeface_ = isCustomTypeface;
         }
+
     private:
         std::shared_ptr<Typeface> typeface_ = nullptr;
         bool isCustomTypeface_ = false;

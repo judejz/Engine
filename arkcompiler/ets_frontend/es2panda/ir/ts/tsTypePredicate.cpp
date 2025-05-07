@@ -20,41 +20,40 @@
 
 namespace panda::es2panda::ir {
 
-void TSTypePredicate::Iterate(const NodeTraverser &cb) const
-{
-    cb(parameterName_);
-    if (typeAnnotation_) {
-        cb(typeAnnotation_);
-    }
+void TSTypePredicate::Iterate(const NodeTraverser &cb) const {
+  cb(parameterName_);
+  if (typeAnnotation_) {
+    cb(typeAnnotation_);
+  }
 }
 
-void TSTypePredicate::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSTypePredicate"},
-                 {"parameterName", parameterName_},
-                 {"typeAnnotation", AstDumper::Nullable(typeAnnotation_)},
-                 {"asserts", asserts_}});
+void TSTypePredicate::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSTypePredicate"},
+               {"parameterName", parameterName_},
+               {"typeAnnotation", AstDumper::Nullable(typeAnnotation_)},
+               {"asserts", asserts_}});
 }
 
 void TSTypePredicate::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSTypePredicate::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSTypePredicate::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-checker::Type *TSTypePredicate::GetType([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSTypePredicate::GetType([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSTypePredicate::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    parameterName_ = std::get<ir::AstNode *>(cb(parameterName_))->AsExpression();
+void TSTypePredicate::UpdateSelf(const NodeUpdater &cb,
+                                 [[maybe_unused]] binder::Binder *binder) {
+  parameterName_ = std::get<ir::AstNode *>(cb(parameterName_))->AsExpression();
 
-    if (typeAnnotation_) {
-        typeAnnotation_ = std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
-    }
+  if (typeAnnotation_) {
+    typeAnnotation_ =
+        std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

@@ -28,24 +28,23 @@
 namespace maplebe {
 using namespace maple;
 
-void CgYieldPointInsertion::GetAnalysisDependence(AnalysisDep &aDep) const
-{
-    aDep.AddRequired<CgLoopAnalysis>();
-    aDep.SetPreservedAll();
+void CgYieldPointInsertion::GetAnalysisDependence(AnalysisDep &aDep) const {
+  aDep.AddRequired<CgLoopAnalysis>();
+  aDep.SetPreservedAll();
 }
 
-bool CgYieldPointInsertion::PhaseRun(maplebe::CGFunc &f)
-{
-    YieldPointInsertion *yieldPoint = nullptr;
-    auto *loopInfo = GET_ANALYSIS(CgLoopAnalysis, f);
-    CHECK_FATAL(loopInfo != nullptr, "get result of LoopAnalysis failed");
+bool CgYieldPointInsertion::PhaseRun(maplebe::CGFunc &f) {
+  YieldPointInsertion *yieldPoint = nullptr;
+  auto *loopInfo = GET_ANALYSIS(CgLoopAnalysis, f);
+  CHECK_FATAL(loopInfo != nullptr, "get result of LoopAnalysis failed");
 #if TARGAARCH64 || TARGRISCV64
-    yieldPoint = GetPhaseAllocator()->New<AArch64YieldPointInsertion>(f, *loopInfo);
+  yieldPoint =
+      GetPhaseAllocator()->New<AArch64YieldPointInsertion>(f, *loopInfo);
 #endif
 #if TARGARM32
-    yieldPoint = GetPhaseAllocator()->New<Arm32YieldPointInsertion>(f);
+  yieldPoint = GetPhaseAllocator()->New<Arm32YieldPointInsertion>(f);
 #endif
-    yieldPoint->Run();
-    return false;
+  yieldPoint->Run();
+  return false;
 }
 } /* namespace maplebe */

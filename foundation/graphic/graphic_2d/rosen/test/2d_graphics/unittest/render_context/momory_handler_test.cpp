@@ -14,6 +14,7 @@
  */
 
 #include <gtest/gtest.h>
+
 #include "memory_handler.h"
 
 using namespace testing;

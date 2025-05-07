@@ -51,9 +51,7 @@ public:
     void TearDown();
 };
 
-void NetlinkSocketTest::SetUpTestCase()
-{
-}
+void NetlinkSocketTest::SetUpTestCase() {}
 
 void NetlinkSocketTest::TearDownTestCase() {}
 

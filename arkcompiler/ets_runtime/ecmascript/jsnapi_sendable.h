@@ -23,37 +23,39 @@ namespace panda::ecmascript {
 
 class JSNapiSendable {
 public:
-    JSNapiSendable(JSThread *thread, FunctionRef::SendablePropertiesInfos &infos, Local<StringRef> &name);
-    void SetSConstructor(JSHandle<JSFunction> constructor);
-    const std::vector<PropertyDescriptor> GetStaticDescs() const
-    {
-        return staticDescs_;
-    }
-    const std::vector<PropertyDescriptor> GetNonStaticDescs() const
-    {
-        return nonStaticDescs_;
-    }
-    const std::vector<PropertyDescriptor> GetInstanceDescs() const
-    {
-        return instanceDescs_;
-    }
-    static void InitWithPropertiesInfo(JSThread *thread,
-                                       FunctionRef::SendablePropertiesInfo &info,
-                                       std::vector<PropertyDescriptor> &descs);
+  JSNapiSendable(JSThread *thread, FunctionRef::SendablePropertiesInfos &infos,
+                 Local<StringRef> &name);
+  void SetSConstructor(JSHandle<JSFunction> constructor);
+  const std::vector<PropertyDescriptor> GetStaticDescs() const {
+    return staticDescs_;
+  }
+  const std::vector<PropertyDescriptor> GetNonStaticDescs() const {
+    return nonStaticDescs_;
+  }
+  const std::vector<PropertyDescriptor> GetInstanceDescs() const {
+    return instanceDescs_;
+  }
+  static void InitWithPropertiesInfo(JSThread *thread,
+                                     FunctionRef::SendablePropertiesInfo &info,
+                                     std::vector<PropertyDescriptor> &descs);
 
 private:
-    std::vector<PropertyDescriptor> staticDescs_;
-    std::vector<PropertyDescriptor> nonStaticDescs_;
-    std::vector<PropertyDescriptor> instanceDescs_;
+  std::vector<PropertyDescriptor> staticDescs_;
+  std::vector<PropertyDescriptor> nonStaticDescs_;
+  std::vector<PropertyDescriptor> instanceDescs_;
 
-    static void InitStaticDescription(JSThread *thread, std::vector<PropertyDescriptor> &descs, Local<StringRef> &name);
-    static void InitNonStaticDescription(JSThread *thread, std::vector<PropertyDescriptor> &descs);
-    static void InitInstanceDescription(JSThread *thread, std::vector<PropertyDescriptor> &descs);
-    static SharedFieldType GetSharedFieldType(JSThread *thread,
-                                              FunctionRef::SendableType type,
-                                              Local<JSValueRef> value);
+  static void InitStaticDescription(JSThread *thread,
+                                    std::vector<PropertyDescriptor> &descs,
+                                    Local<StringRef> &name);
+  static void InitNonStaticDescription(JSThread *thread,
+                                       std::vector<PropertyDescriptor> &descs);
+  static void InitInstanceDescription(JSThread *thread,
+                                      std::vector<PropertyDescriptor> &descs);
+  static SharedFieldType GetSharedFieldType(JSThread *thread,
+                                            FunctionRef::SendableType type,
+                                            Local<JSValueRef> value);
 };
 
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
 #endif

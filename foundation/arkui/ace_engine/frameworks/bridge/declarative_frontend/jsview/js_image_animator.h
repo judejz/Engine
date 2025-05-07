@@ -17,7 +17,6 @@
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_IMAGE_ANIMATOR_H
 
 #include "bridge/declarative_frontend/jsview/js_container_base.h"
-
 #include "core/components/image/image_animator_component.h"
 
 namespace OHOS::Ace::Framework {

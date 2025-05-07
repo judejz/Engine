@@ -24,25 +24,18 @@ namespace OHOS {
 namespace AudioStandard {
 using namespace std;
 
-AudioSaSdk::AudioSaSdk()
-{
-    AUDIO_DEBUG_LOG("Construct AudioSaSdk");
+AudioSaSdk::AudioSaSdk() { AUDIO_DEBUG_LOG("Construct AudioSaSdk"); }
+
+AudioSaSdk::~AudioSaSdk() { AUDIO_DEBUG_LOG("Destruct AudioSaSdk"); }
+
+AudioSaSdk *AudioSaSdk::GetInstance() {
+  static AudioSaSdk audioSaSdk;
+  return &audioSaSdk;
 }
 
-AudioSaSdk::~AudioSaSdk()
-{
-    AUDIO_DEBUG_LOG("Destruct AudioSaSdk");
-}
-
-AudioSaSdk *AudioSaSdk::GetInstance()
-{
-    static AudioSaSdk audioSaSdk;
-    return &audioSaSdk;
-}
-
-bool AudioSaSdk::IsStreamActive(SaSdkAudioVolumeType streamType)
-{
-    return AudioPolicyManager::GetInstance().IsStreamActive(static_cast<AudioVolumeType>(streamType));
+bool AudioSaSdk::IsStreamActive(SaSdkAudioVolumeType streamType) {
+  return AudioPolicyManager::GetInstance().IsStreamActive(
+      static_cast<AudioVolumeType>(streamType));
 }
 } // namespace AudioStandard
 } // namespace OHOS

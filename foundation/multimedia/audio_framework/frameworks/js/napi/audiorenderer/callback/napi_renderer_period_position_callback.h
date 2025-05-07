@@ -22,26 +22,28 @@
 
 namespace OHOS {
 namespace AudioStandard {
-class NapiRendererPeriodPositionCallback : public RendererPeriodPositionCallback {
+class NapiRendererPeriodPositionCallback
+    : public RendererPeriodPositionCallback {
 public:
-    explicit NapiRendererPeriodPositionCallback(napi_env env);
-    virtual ~NapiRendererPeriodPositionCallback();
-    void SaveCallbackReference(const std::string &callbackName, napi_value args);
-    void OnPeriodReached(const int64_t &frameNumber) override;
+  explicit NapiRendererPeriodPositionCallback(napi_env env);
+  virtual ~NapiRendererPeriodPositionCallback();
+  void SaveCallbackReference(const std::string &callbackName, napi_value args);
+  void OnPeriodReached(const int64_t &frameNumber) override;
 
 private:
-    struct RendererPeriodPositionJsCallback {
-        std::shared_ptr<AutoRef> callback = nullptr;
-        std::string callbackName = "unknown";
-        int64_t position = 0;
-    };
-    void OnJsRendererPeriodPositionCallback(std::unique_ptr<RendererPeriodPositionJsCallback> &jsCb);
-    static void WorkCallbackRendererPeriodPosition(uv_work_t *work, int status);
+  struct RendererPeriodPositionJsCallback {
+    std::shared_ptr<AutoRef> callback = nullptr;
+    std::string callbackName = "unknown";
+    int64_t position = 0;
+  };
+  void OnJsRendererPeriodPositionCallback(
+      std::unique_ptr<RendererPeriodPositionJsCallback> &jsCb);
+  static void WorkCallbackRendererPeriodPosition(uv_work_t *work, int status);
 
-    std::mutex mutex_;
-    napi_env env_ = nullptr;
-    std::shared_ptr<AutoRef> renderPeriodPositionCallback_ = nullptr;
+  std::mutex mutex_;
+  napi_env env_ = nullptr;
+  std::shared_ptr<AutoRef> renderPeriodPositionCallback_ = nullptr;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // NAPI_RENDERER_PERIOD_POSITION_CALLBACK_H

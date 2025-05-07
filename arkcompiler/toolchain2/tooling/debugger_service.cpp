@@ -21,78 +21,74 @@
 #include "ecmascript/ecma_vm.h"
 
 namespace panda::ecmascript::tooling {
-void InitializeDebugger(::panda::ecmascript::EcmaVM *vm,
-                        const std::function<void(const void *, const std::string &)> &onResponse)
-{
-    if (vm == nullptr || vm->GetJsDebuggerManager() == nullptr) {
-        LOG_DEBUGGER(DEBUG) << "VM has already been destroyed";
-        return;
-    }
-    ProtocolHandler *handler = vm->GetJsDebuggerManager()->GetDebuggerHandler();
-    if (handler != nullptr) {
-        LOG_DEBUGGER(ERROR) << "JS debugger was initialized";
-        return;
-    }
-    vm->GetJsDebuggerManager()->SetDebuggerHandler(new ProtocolHandler(onResponse, vm));
+void InitializeDebugger(
+    ::panda::ecmascript::EcmaVM *vm,
+    const std::function<void(const void *, const std::string &)> &onResponse) {
+  if (vm == nullptr || vm->GetJsDebuggerManager() == nullptr) {
+    LOG_DEBUGGER(DEBUG) << "VM has already been destroyed";
+    return;
+  }
+  ProtocolHandler *handler = vm->GetJsDebuggerManager()->GetDebuggerHandler();
+  if (handler != nullptr) {
+    LOG_DEBUGGER(ERROR) << "JS debugger was initialized";
+    return;
+  }
+  vm->GetJsDebuggerManager()->SetDebuggerHandler(
+      new ProtocolHandler(onResponse, vm));
 }
 
-void UninitializeDebugger(::panda::ecmascript::EcmaVM *vm)
-{
-    if (vm == nullptr || vm->GetJsDebuggerManager() == nullptr) {
-        LOG_DEBUGGER(DEBUG) << "VM has already been destroyed";
-        return;
-    }
-    ProtocolHandler *handler = vm->GetJsDebuggerManager()->GetDebuggerHandler();
-    delete handler;
-    vm->GetJsDebuggerManager()->SetDebuggerHandler(nullptr);
+void UninitializeDebugger(::panda::ecmascript::EcmaVM *vm) {
+  if (vm == nullptr || vm->GetJsDebuggerManager() == nullptr) {
+    LOG_DEBUGGER(DEBUG) << "VM has already been destroyed";
+    return;
+  }
+  ProtocolHandler *handler = vm->GetJsDebuggerManager()->GetDebuggerHandler();
+  delete handler;
+  vm->GetJsDebuggerManager()->SetDebuggerHandler(nullptr);
 }
 
-void WaitForDebugger(const ::panda::ecmascript::EcmaVM *vm)
-{
-    if (vm == nullptr || vm->GetJsDebuggerManager() == nullptr) {
-        LOG_DEBUGGER(DEBUG) << "VM has already been destroyed";
-        return;
-    }
-    ProtocolHandler *handler = vm->GetJsDebuggerManager()->GetDebuggerHandler();
-    if (LIKELY(handler != nullptr)) {
-        handler->WaitForDebugger();
-    }
+void WaitForDebugger(const ::panda::ecmascript::EcmaVM *vm) {
+  if (vm == nullptr || vm->GetJsDebuggerManager() == nullptr) {
+    LOG_DEBUGGER(DEBUG) << "VM has already been destroyed";
+    return;
+  }
+  ProtocolHandler *handler = vm->GetJsDebuggerManager()->GetDebuggerHandler();
+  if (LIKELY(handler != nullptr)) {
+    handler->WaitForDebugger();
+  }
 }
 
-void OnMessage(const ::panda::ecmascript::EcmaVM *vm, std::string &&message)
-{
-    if (vm == nullptr || vm->GetJsDebuggerManager() == nullptr) {
-        LOG_DEBUGGER(DEBUG) << "VM has already been destroyed";
-        return;
-    }
-    ProtocolHandler *handler = vm->GetJsDebuggerManager()->GetDebuggerHandler();
-    if (LIKELY(handler != nullptr)) {
-        handler->DispatchCommand(std::move(message));
-    }
+void OnMessage(const ::panda::ecmascript::EcmaVM *vm, std::string &&message) {
+  if (vm == nullptr || vm->GetJsDebuggerManager() == nullptr) {
+    LOG_DEBUGGER(DEBUG) << "VM has already been destroyed";
+    return;
+  }
+  ProtocolHandler *handler = vm->GetJsDebuggerManager()->GetDebuggerHandler();
+  if (LIKELY(handler != nullptr)) {
+    handler->DispatchCommand(std::move(message));
+  }
 }
 
-void ProcessMessage(const ::panda::ecmascript::EcmaVM *vm)
-{
-    if (vm == nullptr || vm->GetJsDebuggerManager() == nullptr) {
-        LOG_DEBUGGER(DEBUG) << "VM has already been destroyed";
-        return;
-    }
-    ProtocolHandler *handler = vm->GetJsDebuggerManager()->GetDebuggerHandler();
-    if (LIKELY(handler != nullptr)) {
-        handler->ProcessCommand();
-    }
+void ProcessMessage(const ::panda::ecmascript::EcmaVM *vm) {
+  if (vm == nullptr || vm->GetJsDebuggerManager() == nullptr) {
+    LOG_DEBUGGER(DEBUG) << "VM has already been destroyed";
+    return;
+  }
+  ProtocolHandler *handler = vm->GetJsDebuggerManager()->GetDebuggerHandler();
+  if (LIKELY(handler != nullptr)) {
+    handler->ProcessCommand();
+  }
 }
 
-int32_t GetDispatchStatus(const ::panda::ecmascript::EcmaVM *vm)
-{
-    if (vm == nullptr || vm->GetJsDebuggerManager() == nullptr) {
-        LOG_DEBUGGER(DEBUG) << "VM has already been destroyed";
-        return ProtocolHandler::DispatchStatus::UNKNOWN;
-    }
-    ProtocolHandler *handler = vm->GetJsDebuggerManager()->GetDebuggerHandler();
-    if (LIKELY(handler != nullptr)) {
-        return handler->GetDispatchStatus();
-    }
+int32_t GetDispatchStatus(const ::panda::ecmascript::EcmaVM *vm) {
+  if (vm == nullptr || vm->GetJsDebuggerManager() == nullptr) {
+    LOG_DEBUGGER(DEBUG) << "VM has already been destroyed";
     return ProtocolHandler::DispatchStatus::UNKNOWN;
+  }
+  ProtocolHandler *handler = vm->GetJsDebuggerManager()->GetDebuggerHandler();
+  if (LIKELY(handler != nullptr)) {
+    return handler->GetDispatchStatus();
+  }
+  return ProtocolHandler::DispatchStatus::UNKNOWN;
 }
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling

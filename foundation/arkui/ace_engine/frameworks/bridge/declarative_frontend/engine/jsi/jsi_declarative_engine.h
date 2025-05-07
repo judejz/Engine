@@ -57,7 +57,7 @@ public:
     bool InitJsEnv(bool debuggerMode, const std::unordered_map<std::string, void*>& extraNativeObject,
         const shared_ptr<JsRuntime>& runtime = nullptr);
     void InitJsObject();
-    
+
     bool FireJsEvent(const std::string& eventStr);
 
     // add Console object to worker
@@ -207,7 +207,7 @@ public:
     // ArkTsCard end
     static bool IsPlugin();
     static bool RegisterStringCacheTable(const EcmaVM* vm, int32_t size);
-    static panda::Local<panda::StringRef> GetCachedString(const EcmaVM *vm, int32_t propertyIndex);
+    static panda::Local<panda::StringRef> GetCachedString(const EcmaVM* vm, int32_t propertyIndex);
     static void SetCachedString(const EcmaVM* vm);
 
 private:
@@ -447,8 +447,7 @@ public:
 #endif
     static void AddToNamedRouterMap(const EcmaVM* vm, panda::Global<panda::FunctionRef> pageGenerator,
         const std::string& namedRoute, panda::Local<panda::ObjectRef> params);
-    static void AddToNavigationBuilderMap(std::string name,
-        panda::Global<panda::ObjectRef> builderFunc);
+    static void AddToNavigationBuilderMap(std::string name, panda::Global<panda::ObjectRef> builderFunc);
     bool LoadNamedRouterSource(const std::string& namedRoute, bool isTriggeredByJs) override;
     std::string SearchRouterRegisterMap(const std::string& pageName) override;
     bool UpdateRootComponent() override;

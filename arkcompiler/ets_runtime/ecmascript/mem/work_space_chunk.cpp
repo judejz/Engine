@@ -18,36 +18,34 @@
 #include "ecmascript/mem/native_area_allocator.h"
 
 namespace panda::ecmascript {
-WorkSpaceChunk::WorkSpaceChunk(NativeAreaAllocator *allocator) : allocator_(allocator) {}
+WorkSpaceChunk::WorkSpaceChunk(NativeAreaAllocator *allocator)
+    : allocator_(allocator) {}
 
-uintptr_t WorkSpaceChunk::NewArea(size_t size)
-{
-    auto area = reinterpret_cast<uintptr_t>(allocator_->AllocateBuffer(size));
-    if (!area) {
-        LOG_ECMA_MEM(FATAL) << "OOM WorkSpaceChunk : NewArea area is nullptr";
-        UNREACHABLE();
-    }
-    allocator_->IncreaseNativeSizeStats(size, NativeFlag::CHUNK_MEM);
-    areaList_.emplace(area, area);
-    return area;
+uintptr_t WorkSpaceChunk::NewArea(size_t size) {
+  auto area = reinterpret_cast<uintptr_t>(allocator_->AllocateBuffer(size));
+  if (!area) {
+    LOG_ECMA_MEM(FATAL) << "OOM WorkSpaceChunk : NewArea area is nullptr";
+    UNREACHABLE();
+  }
+  allocator_->IncreaseNativeSizeStats(size, NativeFlag::CHUNK_MEM);
+  areaList_.emplace(area, area);
+  return area;
 }
 
-void WorkSpaceChunk::Free([[maybe_unused]] void *mem)
-{
-    LockHolder lock(mtx_);
-    auto iter = areaList_.find(reinterpret_cast<uintptr_t>(mem));
-    if (iter != areaList_.end()) {
-        areaList_.erase(iter);
-    }
-    allocator_->FreeBuffer(mem);
+void WorkSpaceChunk::Free([[maybe_unused]] void *mem) {
+  LockHolder lock(mtx_);
+  auto iter = areaList_.find(reinterpret_cast<uintptr_t>(mem));
+  if (iter != areaList_.end()) {
+    areaList_.erase(iter);
+  }
+  allocator_->FreeBuffer(mem);
 }
 
-void WorkSpaceChunk::ReleaseMemory()
-{
-    LockHolder lock(mtx_);
-    for (auto iter = areaList_.begin(); iter != areaList_.end(); ++iter) {
-        allocator_->FreeBuffer(reinterpret_cast<void *>(iter->second));
-    }
-    areaList_.clear();
+void WorkSpaceChunk::ReleaseMemory() {
+  LockHolder lock(mtx_);
+  for (auto iter = areaList_.begin(); iter != areaList_.end(); ++iter) {
+    allocator_->FreeBuffer(reinterpret_cast<void *>(iter->second));
+  }
+  areaList_.clear();
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

@@ -24,19 +24,22 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 struct DataSink {
-    virtual ~DataSink() = default;
-    virtual Status WriteAt(int64_t offset, const std::shared_ptr<Buffer>& buffer) = 0;
+  virtual ~DataSink() = default;
+  virtual Status WriteAt(int64_t offset,
+                         const std::shared_ptr<Buffer> &buffer) = 0;
 };
 
 struct MuxerPlugin : public PluginBase {
-    explicit MuxerPlugin(std::string&& name) : PluginBase(std::move(name)) {}
-    virtual Status SetTrackParameter(uint32_t trackId, Plugin::Tag tag, const Plugin::ValueType& value) = 0;
-    virtual Status GetTrackParameter(uint32_t trackId, Plugin::Tag tag, Plugin::ValueType& value) = 0;
-    virtual Status AddTrack(uint32_t& trackId) = 0;
-    virtual Status SetDataSink(const std::shared_ptr<DataSink>& dataSink) = 0;
-    virtual Status WriteHeader() = 0;
-    virtual Status WriteFrame(const std::shared_ptr<Buffer>& buffer) = 0;
-    virtual Status WriteTrailer() = 0;
+  explicit MuxerPlugin(std::string &&name) : PluginBase(std::move(name)) {}
+  virtual Status SetTrackParameter(uint32_t trackId, Plugin::Tag tag,
+                                   const Plugin::ValueType &value) = 0;
+  virtual Status GetTrackParameter(uint32_t trackId, Plugin::Tag tag,
+                                   Plugin::ValueType &value) = 0;
+  virtual Status AddTrack(uint32_t &trackId) = 0;
+  virtual Status SetDataSink(const std::shared_ptr<DataSink> &dataSink) = 0;
+  virtual Status WriteHeader() = 0;
+  virtual Status WriteFrame(const std::shared_ptr<Buffer> &buffer) = 0;
+  virtual Status WriteTrailer() = 0;
 };
 
 /// Muxer plugin api major number.
@@ -46,20 +49,22 @@ struct MuxerPlugin : public PluginBase {
 #define MUXER_API_VERSION_MINOR (0)
 
 /// Muxer plugin version
-#define MUXER_API_VERSION MAKE_VERSION(MUXER_API_VERSION_MAJOR, MUXER_API_VERSION_MINOR)
-
+#define MUXER_API_VERSION                                                      \
+  MAKE_VERSION(MUXER_API_VERSION_MAJOR, MUXER_API_VERSION_MINOR)
 
 struct MuxerPluginDef : public PluginDefBase {
-    CapabilitySet inCaps;                ///< Plug-in input capability, For details, @see Capability.
-    CapabilitySet outCaps;                    ///< Plug-in output capability, For details, @see Capability.
-    PluginCreatorFunc<MuxerPlugin> creator {nullptr}; ///< Muxer plugin create function.
-    MuxerPluginDef()
-    {
-        apiVersion = MUXER_API_VERSION; ///< Muxer plugin version.
-        pluginType = PluginType::MUXER; ///< Plugin type, MUST be MUXER.
-    }
+  CapabilitySet
+      inCaps; ///< Plug-in input capability, For details, @see Capability.
+  CapabilitySet
+      outCaps; ///< Plug-in output capability, For details, @see Capability.
+  PluginCreatorFunc<MuxerPlugin> creator{
+      nullptr}; ///< Muxer plugin create function.
+  MuxerPluginDef() {
+    apiVersion = MUXER_API_VERSION; ///< Muxer plugin version.
+    pluginType = PluginType::MUXER; ///< Plugin type, MUST be MUXER.
+  }
 };
-} // Plugin
-} // Media
-} // OHOS
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PLUGIN_INTF_MUXER_PLUGIN_H

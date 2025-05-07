@@ -107,8 +107,8 @@ void RenderToggle::HandleMoveEvent(const TouchEventInfo& info)
     const auto& locationInfo = info.GetTouches().front();
     double moveX = locationInfo.GetLocalLocation().GetX();
     double moveY = locationInfo.GetLocalLocation().GetY();
-    if ((LessNotEqual(moveX, 0.0) || GreatNotEqual(moveX, toggleSize_.Width()))
-        || (LessNotEqual(moveY, 0.0) || GreatNotEqual(moveY, toggleSize_.Height()))) {
+    if ((LessNotEqual(moveX, 0.0) || GreatNotEqual(moveX, toggleSize_.Width())) ||
+        (LessNotEqual(moveY, 0.0) || GreatNotEqual(moveY, toggleSize_.Height()))) {
         isPressed_ = false;
         isMoveEventValid_ = false;
         MarkNeedRender();
@@ -134,8 +134,8 @@ void RenderToggle::UpdateFocusAnimation()
         return;
     }
     double radius = toggleSize_.Height() / 2.0;
-    context->ShowFocusAnimation(RRect::MakeRRect(Rect(Offset(0, 0), toggleSize_), Radius(radius)),
-        Color(), GetGlobalOffset());
+    context->ShowFocusAnimation(
+        RRect::MakeRRect(Rect(Offset(0, 0), toggleSize_), Radius(radius)), Color(), GetGlobalOffset());
     context->ShowShadow(RRect::MakeRRect(Rect(Offset(0, 0), toggleSize_), Radius(radius)), GetGlobalOffset());
 }
 
@@ -198,8 +198,8 @@ void RenderToggle::OnMouseClickUpAnimation()
     clickControllerUp_->SetFillMode(FillMode::FORWARDS);
 }
 
-void RenderToggle::CreateFloatAnimation(RefPtr<KeyframeAnimation<float>>& floatAnimation, float beginValue,
-    float endValue)
+void RenderToggle::CreateFloatAnimation(
+    RefPtr<KeyframeAnimation<float>>& floatAnimation, float beginValue, float endValue)
 {
     if (!floatAnimation) {
         return;

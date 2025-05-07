@@ -14,17 +14,16 @@
  */
 #include "render/rs_kawase_blur_shader_filter.h"
 
-#include "effect/color_matrix.h"
-#include "effect/runtime_shader_builder.h"
 #include "include/gpu/GrDirectContext.h"
-#include "platform/common/rs_system_properties.h"
 #include "src/core/SkOpts.h"
 
+#include "effect/color_matrix.h"
+#include "effect/runtime_shader_builder.h"
+#include "platform/common/rs_system_properties.h"
 
 namespace OHOS {
 namespace Rosen {
-RSKawaseBlurShaderFilter::RSKawaseBlurShaderFilter(int radius)
-    : radius_(radius)
+RSKawaseBlurShaderFilter::RSKawaseBlurShaderFilter(int radius) : radius_(radius)
 {
     type_ = ShaderFilterType::KAWASE;
     hash_ = SkOpts::hash(&radius_, sizeof(radius_), 0);

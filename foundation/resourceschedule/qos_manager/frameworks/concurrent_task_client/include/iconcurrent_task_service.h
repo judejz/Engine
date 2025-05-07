@@ -16,21 +16,23 @@
 #ifndef CONCURRENT_TASK_SERVICES_INTERFACES_INNERKITS_CONCURRENT_TASK_CLIENT_INCLUDE_ICONCURRENT_TASK_SERVICE_H
 #define CONCURRENT_TASK_SERVICES_INTERFACES_INNERKITS_CONCURRENT_TASK_CLIENT_INCLUDE_ICONCURRENT_TASK_SERVICE_H
 
+#include "concurrent_task_type.h"
 #include "iremote_broker.h"
 #include "json/json.h"
-#include "concurrent_task_type.h"
 
 /* SAID:1912 */
 namespace OHOS {
 namespace ConcurrentTask {
 class IConcurrentTaskService : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.ResourceSchedule.ConcurrentTaskService");
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.ResourceSchedule.ConcurrentTaskService");
 
-    virtual void ReportData(uint32_t resType, int64_t value, const Json::Value& payload) = 0;
-    virtual void QueryInterval(int queryItem, IntervalReply& queryRs) = 0;
-    virtual void QueryDeadline(int queryItem, DeadlineReply& ddlReply, const Json::Value& payload) = 0;
-    virtual void RequestAuth(const Json::Value& payload) = 0;
+  virtual void ReportData(uint32_t resType, int64_t value,
+                          const Json::Value &payload) = 0;
+  virtual void QueryInterval(int queryItem, IntervalReply &queryRs) = 0;
+  virtual void QueryDeadline(int queryItem, DeadlineReply &ddlReply,
+                             const Json::Value &payload) = 0;
+  virtual void RequestAuth(const Json::Value &payload) = 0;
 };
 } // namespace ConcurrentTask
 } // namespace OHOS

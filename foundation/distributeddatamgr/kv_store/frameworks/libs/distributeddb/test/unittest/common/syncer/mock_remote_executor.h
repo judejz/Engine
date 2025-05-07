@@ -15,20 +15,21 @@
 #ifndef MOCK_REMOTE_EXECUTOR_H
 #define MOCK_REMOTE_EXECUTOR_H
 
-#include <gmock/gmock.h>
 #include "remote_executor.h"
+#include <gmock/gmock.h>
 
 namespace DistributedDB {
 class MockRemoteExecutor : public RemoteExecutor {
 public:
-    MOCK_METHOD2(ParseOneRequestMessage, void(const std::string &, Message *));
+  MOCK_METHOD2(ParseOneRequestMessage, void(const std::string &, Message *));
 
-    MOCK_METHOD1(IsPacketValid, bool(uint32_t));
+  MOCK_METHOD1(IsPacketValid, bool(uint32_t));
 
-    int CallResponseFailed(int errCode, uint32_t sessionId, uint32_t sequenceId, const std::string &device)
-    {
-        return RemoteExecutor::ResponseFailed(errCode, sessionId, sequenceId, device);
-    }
+  int CallResponseFailed(int errCode, uint32_t sessionId, uint32_t sequenceId,
+                         const std::string &device) {
+    return RemoteExecutor::ResponseFailed(errCode, sessionId, sequenceId,
+                                          device);
+  }
 };
 } // namespace DistributedDB
-#endif  // #define MOCK_META_DATA_H
+#endif // #define MOCK_META_DATA_H

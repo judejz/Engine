@@ -17,14 +17,14 @@
 #define CONST_VALUE_H
 
 namespace ark {
-    static constexpr size_t INSTRUCTION_WIDTH_LIMIT = 80;
-    static constexpr size_t INSTRUCTION_FORMAT_WIDTH = 20;
-    static constexpr size_t INSTRUCTION_VALUE_WIDTH = 2;
-    static constexpr size_t INSTRUCTION_OFFSET_WIDTH = 4;
-    static constexpr std::string_view SCOPE_NAME_RECORD = "_ESScopeNamesRecord";
-    static constexpr std::string_view TYPE_SUMMARY_FIELD_NAME = "typeSummaryOffset";
-    static constexpr std::string_view SCOPE_NAMES = "scopeNames";
-    static constexpr std::string_view MODULE_REQUEST_PAHSE_IDX = "moduleRequestPhaseIdx";
+static constexpr size_t INSTRUCTION_WIDTH_LIMIT = 80;
+static constexpr size_t INSTRUCTION_FORMAT_WIDTH = 20;
+static constexpr size_t INSTRUCTION_VALUE_WIDTH = 2;
+static constexpr size_t INSTRUCTION_OFFSET_WIDTH = 4;
+static constexpr std::string_view SCOPE_NAME_RECORD = "_ESScopeNamesRecord";
+static constexpr std::string_view TYPE_SUMMARY_FIELD_NAME = "typeSummaryOffset";
+static constexpr std::string_view SCOPE_NAMES = "scopeNames";
+static constexpr std::string_view MODULE_REQUEST_PAHSE_IDX = "moduleRequestPhaseIdx";
 }  // namespace ark
 
 #endif  // CONST_VALUE_H

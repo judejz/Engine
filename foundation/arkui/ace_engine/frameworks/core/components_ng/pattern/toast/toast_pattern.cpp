@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 #include "core/components_ng/pattern/toast/toast_pattern.h"
-#include "core/animation/animation_util.h"
 
+#include "base/log/dump_log.h"
 #include "base/subwindow/subwindow_manager.h"
 #include "base/utils/system_properties.h"
 #include "base/utils/utils.h"
-#include "base/log/dump_log.h"
+#include "core/animation/animation_util.h"
 #include "core/common/ace_engine.h"
 #include "core/common/container.h"
 #include "core/components/common/layout/grid_system_manager.h"
@@ -148,10 +148,10 @@ Dimension ToastPattern::GetOffsetY(const RefPtr<LayoutWrapper>& layoutWrapper)
             offsetY = Dimension(rootHeight - textHeight - safeAreaOffset);
         }
     }
-    //TOP_MOST Toast need to avoid keyboard
+    // TOP_MOST Toast need to avoid keyboard
     auto deviceHeight = context->GetRootHeight();
     if (showMode == ToastShowMode::TOP_MOST && (offsetY.Value() + textHeight > deviceHeight - keyboardOffset)) {
-        offsetY = Dimension(deviceHeight - keyboardOffset - defaultBottom_.ConvertToPx() -textHeight);
+        offsetY = Dimension(deviceHeight - keyboardOffset - defaultBottom_.ConvertToPx() - textHeight);
     }
     return offsetY + toastProp->GetToastOffsetValue(DimensionOffset()).GetY();
 }

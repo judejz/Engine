@@ -16,10 +16,10 @@
 #ifndef OBJECT_MGR_H
 #define OBJECT_MGR_H
 
-#include <mutex>
-#include <vector>
-#include <unordered_map>
 #include <memory>
+#include <mutex>
+#include <unordered_map>
+#include <vector>
 
 #include "text/typeface.h"
 
@@ -32,7 +32,7 @@ namespace OHOS {
 namespace Rosen {
 class FontCollection;
 }
-}
+} // namespace OHOS
 #endif
 
 namespace OHOS {

@@ -33,6 +33,7 @@ public:
     {
         return filterParas_;
     }
+
 private:
     std::vector<std::shared_ptr<FilterPara>> filterParas_;
 };

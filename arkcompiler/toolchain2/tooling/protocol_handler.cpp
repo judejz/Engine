@@ -18,118 +18,111 @@
 #include "agent/debugger_impl.h"
 
 namespace panda::ecmascript::tooling {
-void ProtocolHandler::WaitForDebugger()
-{
-    waitingForDebugger_ = true;
-    ProcessCommand();
+void ProtocolHandler::WaitForDebugger() {
+  waitingForDebugger_ = true;
+  ProcessCommand();
 }
 
-void ProtocolHandler::RunIfWaitingForDebugger()
-{
-    waitingForDebugger_ = false;
-}
+void ProtocolHandler::RunIfWaitingForDebugger() { waitingForDebugger_ = false; }
 
-void ProtocolHandler::DispatchCommand(std::string &&msg)
-{
-    LOG_DEBUGGER(DEBUG) << "ProtocolHandler::DispatchCommand: " << msg;
-    std::unique_lock<std::mutex> queueLock(requestLock_);
-    requestQueue_.push(std::move(msg));
-    requestQueueCond_.notify_one();
+void ProtocolHandler::DispatchCommand(std::string &&msg) {
+  LOG_DEBUGGER(DEBUG) << "ProtocolHandler::DispatchCommand: " << msg;
+  std::unique_lock<std::mutex> queueLock(requestLock_);
+  requestQueue_.push(std::move(msg));
+  requestQueueCond_.notify_one();
 }
 
 // called after DispatchCommand
-int32_t ProtocolHandler::GetDispatchStatus()
-{
-    if (isDispatchingMessage_ || waitingForDebugger_) {
-        return DispatchStatus::DISPATCHING;
-    }
-    std::unique_lock<std::mutex> queueLock(requestLock_);
-    if (requestQueue_.empty()) {
-        return DispatchStatus::DISPATCHED;
-    }
-    return DispatchStatus::UNKNOWN;
+int32_t ProtocolHandler::GetDispatchStatus() {
+  if (isDispatchingMessage_ || waitingForDebugger_) {
+    return DispatchStatus::DISPATCHING;
+  }
+  std::unique_lock<std::mutex> queueLock(requestLock_);
+  if (requestQueue_.empty()) {
+    return DispatchStatus::DISPATCHED;
+  }
+  return DispatchStatus::UNKNOWN;
 }
 
-void ProtocolHandler::ProcessCommand()
-{
-    std::queue<std::string> dispatchingQueue;
-    do {
-        DebuggerApi::DebuggerNativeScope nativeScope(vm_);
-        {
-            std::unique_lock<std::mutex> queueLock(requestLock_);
-            if (requestQueue_.empty()) {
-                if (!waitingForDebugger_) {
-                    return;
-                }
-                requestQueueCond_.wait(queueLock);
-            }
-            requestQueue_.swap(dispatchingQueue);
+void ProtocolHandler::ProcessCommand() {
+  std::queue<std::string> dispatchingQueue;
+  do {
+    DebuggerApi::DebuggerNativeScope nativeScope(vm_);
+    {
+      std::unique_lock<std::mutex> queueLock(requestLock_);
+      if (requestQueue_.empty()) {
+        if (!waitingForDebugger_) {
+          return;
         }
-
-        isDispatchingMessage_ = true;
-        {
-            DebuggerApi::DebuggerManagedScope managedScope(vm_);
-            while (!dispatchingQueue.empty()) {
-                std::string msg = std::move(dispatchingQueue.front());
-                dispatchingQueue.pop();
-
-                [[maybe_unused]] LocalScope scope(vm_);
-                auto exception = DebuggerApi::GetAndClearException(vm_);
-                dispatcher_.Dispatch(DispatchRequest(msg));
-                DebuggerApi::SetException(vm_, exception);
-            }
-        }
-        isDispatchingMessage_ = false;
-    } while (true);
-}
-
-void ProtocolHandler::SendResponse(const DispatchRequest &request, const DispatchResponse &response,
-    const PtBaseReturns &result)
-{
-    LOG_DEBUGGER(INFO) << "ProtocolHandler::SendResponse: "
-                        << (response.IsOk() ? "success" : "failed: " + response.GetMessage());
-
-    std::unique_ptr<PtJson> reply = PtJson::CreateObject();
-    reply->Add("id", request.GetCallId());
-    std::unique_ptr<PtJson> resultObj;
-    if (response.IsOk()) {
-        resultObj = result.ToJson();
-    } else {
-        resultObj = CreateErrorReply(response);
-    }
-    reply->Add("result", resultObj);
-    SendReply(*reply);
-    reply->ReleaseRoot();
-}
-
-void ProtocolHandler::SendNotification(const PtBaseEvents &events)
-{
-    LOG_DEBUGGER(DEBUG) << "ProtocolHandler::SendNotification: " << events.GetName();
-    std::unique_ptr<PtJson> reply = events.ToJson();
-    SendReply(*reply);
-    reply->ReleaseRoot();
-}
-
-void ProtocolHandler::SendReply(const PtJson &reply)
-{
-    std::string str = reply.Stringify();
-    if (str.empty()) {
-        LOG_DEBUGGER(ERROR) << "ProtocolHandler::SendReply: json stringify error";
-        return;
+        requestQueueCond_.wait(queueLock);
+      }
+      requestQueue_.swap(dispatchingQueue);
     }
 
-    callback_(reinterpret_cast<const void *>(vm_), str);
-}
+    isDispatchingMessage_ = true;
+    {
+      DebuggerApi::DebuggerManagedScope managedScope(vm_);
+      while (!dispatchingQueue.empty()) {
+        std::string msg = std::move(dispatchingQueue.front());
+        dispatchingQueue.pop();
 
-std::unique_ptr<PtJson> ProtocolHandler::CreateErrorReply(const DispatchResponse &response)
-{
-    std::unique_ptr<PtJson> result = PtJson::CreateObject();
-
-    if (!response.IsOk()) {
-        result->Add("code", static_cast<int32_t>(response.GetError()));
-        result->Add("message", response.GetMessage().c_str());
+        [[maybe_unused]] LocalScope scope(vm_);
+        auto exception = DebuggerApi::GetAndClearException(vm_);
+        dispatcher_.Dispatch(DispatchRequest(msg));
+        DebuggerApi::SetException(vm_, exception);
+      }
     }
-
-    return result;
+    isDispatchingMessage_ = false;
+  } while (true);
 }
-}  // namespace panda::ecmascript::tooling
+
+void ProtocolHandler::SendResponse(const DispatchRequest &request,
+                                   const DispatchResponse &response,
+                                   const PtBaseReturns &result) {
+  LOG_DEBUGGER(INFO) << "ProtocolHandler::SendResponse: "
+                     << (response.IsOk() ? "success"
+                                         : "failed: " + response.GetMessage());
+
+  std::unique_ptr<PtJson> reply = PtJson::CreateObject();
+  reply->Add("id", request.GetCallId());
+  std::unique_ptr<PtJson> resultObj;
+  if (response.IsOk()) {
+    resultObj = result.ToJson();
+  } else {
+    resultObj = CreateErrorReply(response);
+  }
+  reply->Add("result", resultObj);
+  SendReply(*reply);
+  reply->ReleaseRoot();
+}
+
+void ProtocolHandler::SendNotification(const PtBaseEvents &events) {
+  LOG_DEBUGGER(DEBUG) << "ProtocolHandler::SendNotification: "
+                      << events.GetName();
+  std::unique_ptr<PtJson> reply = events.ToJson();
+  SendReply(*reply);
+  reply->ReleaseRoot();
+}
+
+void ProtocolHandler::SendReply(const PtJson &reply) {
+  std::string str = reply.Stringify();
+  if (str.empty()) {
+    LOG_DEBUGGER(ERROR) << "ProtocolHandler::SendReply: json stringify error";
+    return;
+  }
+
+  callback_(reinterpret_cast<const void *>(vm_), str);
+}
+
+std::unique_ptr<PtJson>
+ProtocolHandler::CreateErrorReply(const DispatchResponse &response) {
+  std::unique_ptr<PtJson> result = PtJson::CreateObject();
+
+  if (!response.IsOk()) {
+    result->Add("code", static_cast<int32_t>(response.GetError()));
+    result->Add("message", response.GetMessage().c_str());
+  }
+
+  return result;
+}
+} // namespace panda::ecmascript::tooling

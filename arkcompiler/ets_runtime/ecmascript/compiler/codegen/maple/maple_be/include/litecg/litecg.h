@@ -16,63 +16,65 @@
 #ifndef MAPLE_LITECG_LITECG_H
 #define MAPLE_LITECG_LITECG_H
 
-#include "lmir_builder.h"
 #include "cg_option.h"
+#include "lmir_builder.h"
 
 namespace maple {
 namespace litecg {
 
 enum OutputType {
-    kAsm,  // AT&T assembly file
-    kElf,  // elf object file
+  kAsm, // AT&T assembly file
+  kElf, // elf object file
 };
 
 enum TargetType {
-    kX86_64,
-    kAarch64,
+  kX86_64,
+  kAarch64,
 };
 
 enum DebugType {
-    kDebug,
-    kNoDebug,
+  kDebug,
+  kNoDebug,
 };
 
 enum InfoType { kQuiet, kVerbose };
 
 class LiteCG {
 public:
-    LiteCG(Module &mirModule, const std::vector<std::string> &litecgOptions);
-    ~LiteCG() = default;
+  LiteCG(Module &mirModule, const std::vector<std::string> &litecgOptions);
+  ~LiteCG() = default;
 
-    // configurations API.
-    // If not specified, default to: Ofastcompile, Elf, X86_64, NoDebug, Quiet
+  // configurations API.
+  // If not specified, default to: Ofastcompile, Elf, X86_64, NoDebug, Quiet
 
-    // O0/O1/Ofastcompile
+  // O0/O1/Ofastcompile
 
-    // return LiteCG& enables chaining of config functions.
-    LiteCG &SetOutputType(OutputType config);
-    LiteCG &SetTargetType(TargetType config);
-    LiteCG &SetDebugType(DebugType config);
-    LiteCG &SetVerbose(InfoType config);
-    LiteCG &SetupLiteCGEmitMemoryManager(void *codeSpace,
-                                         maplebe::MemoryManagerAllocateDataSectionCallback dataSectionAllocator,
-                                         maplebe::MemoryManagerSaveFunc2AddressInfoCallback funcAddrSaver,
-                                         maplebe::MemoryManagerSaveFunc2FPtoPrevSPDeltaCallback funcFpSPDeltaSaver,
-                                         maplebe::MemoryManagerSaveFunc2CalleeOffsetInfoCallback funcCallOffsetSaver,
-                                         maplebe::MemoryManagerSavePC2DeoptInfoCallback pc2DeoptInfoSaver,
-                                         maplebe::MemoryManagerSavePC2CallSiteInfoCallback pc2CallSiteInfoSaver);
+  // return LiteCG& enables chaining of config functions.
+  LiteCG &SetOutputType(OutputType config);
+  LiteCG &SetTargetType(TargetType config);
+  LiteCG &SetDebugType(DebugType config);
+  LiteCG &SetVerbose(InfoType config);
+  LiteCG &SetupLiteCGEmitMemoryManager(
+      void *codeSpace,
+      maplebe::MemoryManagerAllocateDataSectionCallback dataSectionAllocator,
+      maplebe::MemoryManagerSaveFunc2AddressInfoCallback funcAddrSaver,
+      maplebe::MemoryManagerSaveFunc2FPtoPrevSPDeltaCallback funcFpSPDeltaSaver,
+      maplebe::MemoryManagerSaveFunc2CalleeOffsetInfoCallback
+          funcCallOffsetSaver,
+      maplebe::MemoryManagerSavePC2DeoptInfoCallback pc2DeoptInfoSaver,
+      maplebe::MemoryManagerSavePC2CallSiteInfoCallback pc2CallSiteInfoSaver);
 
-    void DumpIRToFile(const std::string &fileName);
-    void DumpCGIR();
-    void DoCG(bool isJit = false);
+  void DumpIRToFile(const std::string &fileName);
+  void DumpCGIR();
+  void DoCG(bool isJit = false);
 
 private:
-    Module &module;
-    maplebe::CGOptions *cgOptions;
+  Module &module;
+  maplebe::CGOptions *cgOptions;
 };
 
-}  // namespace litecg
+} // namespace litecg
 
-}  // namespace maple
+} // namespace maple
 
-#endif  // MAPLE_LITECG_LITECG_H
+#endif // MAPLE_LITECG_LITECG_H

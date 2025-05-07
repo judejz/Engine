@@ -18,135 +18,131 @@
 #include "monitor_error.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION, "HiStreamer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION,
+                                               "HiStreamer"};
 }
 
 namespace OHOS {
 namespace Media {
 namespace MediaMonitor {
-int32_t AudioBufferCache::RequestBuffer(std::shared_ptr<AudioBuffer>& buffer, int32_t size)
-{
-    std::unique_lock<std::mutex> lock(mutex_);
-    auto status = RequestCacheBuffer(buffer, size);
-    if (status == SUCCESS && buffer != nullptr) {
-        return SUCCESS;
-    }
-    status = AllocAudioBuffer(buffer, size);
-    if (status != SUCCESS) {
-        return status;
-    }
-    bufferSize_ += 1;
+int32_t AudioBufferCache::RequestBuffer(std::shared_ptr<AudioBuffer> &buffer,
+                                        int32_t size) {
+  std::unique_lock<std::mutex> lock(mutex_);
+  auto status = RequestCacheBuffer(buffer, size);
+  if (status == SUCCESS && buffer != nullptr) {
     return SUCCESS;
-}
-
-int32_t AudioBufferCache::ReleaseBuffer(std::shared_ptr<AudioBuffer>& buffer)
-{
-    if (buffer == nullptr) {
-        MEDIA_LOG_E("release buffer error");
-        return ERROR;
-    }
-    std::unique_lock<std::mutex> lock(mutex_);
-    auto bufferId = buffer->GetUniqueId();
-    for (auto it = freeBufferList_.begin(); it != freeBufferList_.end(); it++) {
-        if (*it == bufferId) {
-            return SUCCESS;
-        }
-    }
-    if (bufferMap_.find(bufferId) == bufferMap_.end()) {
-        buffer = nullptr;
-        return ERROR;
-    }
-
-    freeBufferList_.emplace_back(bufferId);
-    return SUCCESS;
-}
-
-int32_t AudioBufferCache::Clear()
-{
-    std::unique_lock<std::mutex> lock(mutex_);
-    if (freeBufferList_.size() != bufferMap_.size()) {
-        MEDIA_LOG_E("exist buffer not free");
-    }
-
-    for (auto it = freeBufferList_.begin(); it != freeBufferList_.end(); it++) {
-        bufferMap_[*it].buffer = nullptr;
-    }
-    freeBufferList_.clear();
-    bufferMap_.clear();
-    bufferSize_ = 0;
-    return SUCCESS;
-}
-
-int32_t AudioBufferCache::GetBufferById(std::shared_ptr<AudioBuffer>& buffer, uint64_t bufferId)
-{
-    std::unique_lock<std::mutex> lock(mutex_);
-    auto it = bufferMap_.find(bufferId);
-    if (it != bufferMap_.end()) {
-        buffer = bufferMap_[bufferId].buffer;
-        return SUCCESS;
-    }
-    return ERROR;
-}
-
-int32_t AudioBufferCache::RequestCacheBuffer(std::shared_ptr<AudioBuffer>& buffer, int32_t size)
-{
-    for (auto it = freeBufferList_.begin(); it != freeBufferList_.end(); it++) {
-        if (size <= bufferMap_[*it].size) {
-            buffer = bufferMap_[*it].buffer;
-            freeBufferList_.erase(it);
-            return SUCCESS;
-        }
-    }
-    if (freeBufferList_.empty()) {
-        buffer = nullptr;
-        return ERROR;
-    }
-    int32_t status = DeleteAudioBuffer(freeBufferList_.front(), size);
-    freeBufferList_.pop_front();
-    if (status != SUCCESS) {
-        return status;
-    }
-    status = AllocAudioBuffer(buffer, size);
+  }
+  status = AllocAudioBuffer(buffer, size);
+  if (status != SUCCESS) {
     return status;
+  }
+  bufferSize_ += 1;
+  return SUCCESS;
 }
 
-int32_t AudioBufferCache::AllocBuffer(std::shared_ptr<AudioBuffer>& buffer, int32_t size)
-{
-    AVBufferConfig avBufferConfig;
-    avBufferConfig.size = size;
-    avBufferConfig.memoryType = MemoryType::SHARED_MEMORY;
-    avBufferConfig.memoryFlag = MemoryFlag::MEMORY_READ_WRITE;
-
-    buffer = AVBuffer::CreateAVBuffer(avBufferConfig);
-    if (buffer == nullptr) {
-        return ERROR;
-    }
-    return SUCCESS;
-}
-
-int32_t AudioBufferCache::AllocAudioBuffer(std::shared_ptr<AudioBuffer>& buffer, int32_t size)
-{
-    int32_t status = AllocBuffer(buffer, size);
-    if (status != SUCCESS || buffer == nullptr) {
-        MEDIA_LOG_E("alloc buffer error");
-        return ERROR;
-    }
-    AudioBufferElement ele = {
-        .size = size,
-        .buffer = buffer
-    };
-    bufferMap_[buffer->GetUniqueId()] = ele;
-    return SUCCESS;
-}
-
-int32_t AudioBufferCache::DeleteAudioBuffer(uint64_t bufferId, int32_t size)
-{
-    auto it = bufferMap_.find(bufferId);
-    if (it != bufferMap_.end()) {
-        bufferMap_.erase(it);
-        return SUCCESS;
-    }
+int32_t AudioBufferCache::ReleaseBuffer(std::shared_ptr<AudioBuffer> &buffer) {
+  if (buffer == nullptr) {
+    MEDIA_LOG_E("release buffer error");
     return ERROR;
+  }
+  std::unique_lock<std::mutex> lock(mutex_);
+  auto bufferId = buffer->GetUniqueId();
+  for (auto it = freeBufferList_.begin(); it != freeBufferList_.end(); it++) {
+    if (*it == bufferId) {
+      return SUCCESS;
+    }
+  }
+  if (bufferMap_.find(bufferId) == bufferMap_.end()) {
+    buffer = nullptr;
+    return ERROR;
+  }
+
+  freeBufferList_.emplace_back(bufferId);
+  return SUCCESS;
+}
+
+int32_t AudioBufferCache::Clear() {
+  std::unique_lock<std::mutex> lock(mutex_);
+  if (freeBufferList_.size() != bufferMap_.size()) {
+    MEDIA_LOG_E("exist buffer not free");
+  }
+
+  for (auto it = freeBufferList_.begin(); it != freeBufferList_.end(); it++) {
+    bufferMap_[*it].buffer = nullptr;
+  }
+  freeBufferList_.clear();
+  bufferMap_.clear();
+  bufferSize_ = 0;
+  return SUCCESS;
+}
+
+int32_t AudioBufferCache::GetBufferById(std::shared_ptr<AudioBuffer> &buffer,
+                                        uint64_t bufferId) {
+  std::unique_lock<std::mutex> lock(mutex_);
+  auto it = bufferMap_.find(bufferId);
+  if (it != bufferMap_.end()) {
+    buffer = bufferMap_[bufferId].buffer;
+    return SUCCESS;
+  }
+  return ERROR;
+}
+
+int32_t
+AudioBufferCache::RequestCacheBuffer(std::shared_ptr<AudioBuffer> &buffer,
+                                     int32_t size) {
+  for (auto it = freeBufferList_.begin(); it != freeBufferList_.end(); it++) {
+    if (size <= bufferMap_[*it].size) {
+      buffer = bufferMap_[*it].buffer;
+      freeBufferList_.erase(it);
+      return SUCCESS;
+    }
+  }
+  if (freeBufferList_.empty()) {
+    buffer = nullptr;
+    return ERROR;
+  }
+  int32_t status = DeleteAudioBuffer(freeBufferList_.front(), size);
+  freeBufferList_.pop_front();
+  if (status != SUCCESS) {
+    return status;
+  }
+  status = AllocAudioBuffer(buffer, size);
+  return status;
+}
+
+int32_t AudioBufferCache::AllocBuffer(std::shared_ptr<AudioBuffer> &buffer,
+                                      int32_t size) {
+  AVBufferConfig avBufferConfig;
+  avBufferConfig.size = size;
+  avBufferConfig.memoryType = MemoryType::SHARED_MEMORY;
+  avBufferConfig.memoryFlag = MemoryFlag::MEMORY_READ_WRITE;
+
+  buffer = AVBuffer::CreateAVBuffer(avBufferConfig);
+  if (buffer == nullptr) {
+    return ERROR;
+  }
+  return SUCCESS;
+}
+
+int32_t AudioBufferCache::AllocAudioBuffer(std::shared_ptr<AudioBuffer> &buffer,
+                                           int32_t size) {
+  int32_t status = AllocBuffer(buffer, size);
+  if (status != SUCCESS || buffer == nullptr) {
+    MEDIA_LOG_E("alloc buffer error");
+    return ERROR;
+  }
+  AudioBufferElement ele = {.size = size, .buffer = buffer};
+  bufferMap_[buffer->GetUniqueId()] = ele;
+  return SUCCESS;
+}
+
+int32_t AudioBufferCache::DeleteAudioBuffer(uint64_t bufferId, int32_t size) {
+  auto it = bufferMap_.find(bufferId);
+  if (it != bufferMap_.end()) {
+    bufferMap_.erase(it);
+    return SUCCESS;
+  }
+  return ERROR;
 }
 } // namespace MediaMonitor
 } // namespace Media

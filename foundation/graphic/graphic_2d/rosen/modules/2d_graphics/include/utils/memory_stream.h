@@ -16,8 +16,8 @@
 #ifndef MEMORY_STREAM_H
 #define MEMORY_STREAM_H
 
-#include <memory>
 #include <cstdint>
+#include <memory>
 
 #include "impl_interface/memory_stream_impl.h"
 #include "utils/drawing_macros.h"

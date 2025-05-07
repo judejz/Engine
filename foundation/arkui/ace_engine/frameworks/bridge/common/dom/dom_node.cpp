@@ -32,8 +32,8 @@
 #include "core/components/video/texture_component.h"
 #include "core/components/web/web_component.h"
 #include "core/components/xcomponent/xcomponent_component.h"
-#include "frameworks/bridge/common/dom/dom_document.h"
 #include "frameworks/bridge/common/dom/dom_div.h"
+#include "frameworks/bridge/common/dom/dom_document.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
@@ -58,28 +58,11 @@ const std::unordered_set<std::string> UNFOCUSABLED_NODE = {
     DOM_NODE_TAG_SPAN,
 };
 
-static const std::unordered_set<std::string> TRANSITION_PROPERTIES = {
-    DOM_WIDTH,
-    DOM_HEIGHT,
-    DOM_PADDING_TOP,
-    DOM_PADDING_RIGHT,
-    DOM_PADDING_BOTTOM,
-    DOM_PADDING_LEFT,
-    DOM_MARGIN_TOP,
-    DOM_MARGIN_RIGHT,
-    DOM_MARGIN_BOTTOM,
-    DOM_MARGIN_LEFT,
-    DOM_BACKGROUND_COLOR,
-    DOM_OPACITY,
-    DOM_BORDER_LEFT_WIDTH,
-    DOM_BORDER_TOP_WIDTH,
-    DOM_BORDER_RIGHT_WIDTH,
-    DOM_BORDER_BOTTOM_WIDTH,
-    DOM_BORDER_LEFT_COLOR,
-    DOM_BORDER_TOP_COLOR,
-    DOM_BORDER_RIGHT_COLOR,
-    DOM_BORDER_BOTTOM_COLOR
-};
+static const std::unordered_set<std::string> TRANSITION_PROPERTIES = { DOM_WIDTH, DOM_HEIGHT, DOM_PADDING_TOP,
+    DOM_PADDING_RIGHT, DOM_PADDING_BOTTOM, DOM_PADDING_LEFT, DOM_MARGIN_TOP, DOM_MARGIN_RIGHT, DOM_MARGIN_BOTTOM,
+    DOM_MARGIN_LEFT, DOM_BACKGROUND_COLOR, DOM_OPACITY, DOM_BORDER_LEFT_WIDTH, DOM_BORDER_TOP_WIDTH,
+    DOM_BORDER_RIGHT_WIDTH, DOM_BORDER_BOTTOM_WIDTH, DOM_BORDER_LEFT_COLOR, DOM_BORDER_TOP_COLOR,
+    DOM_BORDER_RIGHT_COLOR, DOM_BORDER_BOTTOM_COLOR };
 
 // default flex value
 constexpr double DEFAULT_FLEX_GROW = 0.0;
@@ -181,7 +164,7 @@ void DOMNode::AddEvent(int32_t pageId, const std::vector<std::string>& events)
             tempEvents.emplace_back(event);
         }
         if (event == "dragstart") {
-            auto onDragStartId = [](const RefPtr<DragEvent>& info, const std::string &extraParams) -> DragItemInfo {
+            auto onDragStartId = [](const RefPtr<DragEvent>& info, const std::string& extraParams) -> DragItemInfo {
                 DragItemInfo itemInfo;
                 itemInfo.pixelMap = DOMDocument::pixelMap_;
                 return itemInfo;
@@ -319,22 +302,25 @@ void DOMNode::CreatePropertyAnimation(const std::string& property)
     propertyHeightAnimation_ = AceType::MakeRefPtr<KeyframeAnimation<float>>();
     propertyColorAnimation_ = AceType::MakeRefPtr<KeyframeAnimation<Color>>();
     static const std::unordered_map<std::string, void (*)(DOMNode&)> propertyAnimationMap = {
-        { DOM_WIDTH, [](DOMNode& node) {
-            float widthBegin = 0.0f;
-            float widthEnd = node.GetWidth().Value();
-            node.propertyWidthAnimation_ = node.SetPropertyFloatAnimationKeyframe(widthBegin, widthEnd);
-        } },
-        { DOM_HEIGHT, [](DOMNode& node) {
-            float heightBegin = 0.0f;
-            float heightEnd = node.GetHeight().Value();
-            node.propertyHeightAnimation_ = node.SetPropertyFloatAnimationKeyframe(heightBegin, heightEnd);
-        } },
-        { DOM_TRANSITION_BACKGROUND_COLOR, [](DOMNode& node) {
-            Color backgroundColorBegin = Color::TRANSPARENT;
-            Color backgroundColorEnd = node.GetBackGroundColor();
-            node.propertyColorAnimation_ =
+        { DOM_WIDTH,
+            [](DOMNode& node) {
+                float widthBegin = 0.0f;
+                float widthEnd = node.GetWidth().Value();
+                node.propertyWidthAnimation_ = node.SetPropertyFloatAnimationKeyframe(widthBegin, widthEnd);
+            } },
+        { DOM_HEIGHT,
+            [](DOMNode& node) {
+                float heightBegin = 0.0f;
+                float heightEnd = node.GetHeight().Value();
+                node.propertyHeightAnimation_ = node.SetPropertyFloatAnimationKeyframe(heightBegin, heightEnd);
+            } },
+        { DOM_TRANSITION_BACKGROUND_COLOR,
+            [](DOMNode& node) {
+                Color backgroundColorBegin = Color::TRANSPARENT;
+                Color backgroundColorEnd = node.GetBackGroundColor();
+                node.propertyColorAnimation_ =
                     node.SetPropertyColorAnimationKeyframe(backgroundColorBegin, backgroundColorEnd);
-        } },
+            } },
     };
 
     auto animationIter = propertyAnimationMap.find(property);
@@ -378,8 +364,7 @@ void DOMNode::TransitionOptionSetKeyframes(TweenOption& transitionOption)
         transitionOption.SetPropertyAnimationFloat(PropertyAnimatableType::PROPERTY_WIDTH, propertyWidthAnimation_);
     }
     if (propertyHeightAnimation_ && !propertyHeightAnimation_->GetKeyframes().empty()) {
-        transitionOption.SetPropertyAnimationFloat(PropertyAnimatableType::PROPERTY_HEIGHT,
-            propertyHeightAnimation_);
+        transitionOption.SetPropertyAnimationFloat(PropertyAnimatableType::PROPERTY_HEIGHT, propertyHeightAnimation_);
     }
     if (propertyColorAnimation_ && !propertyColorAnimation_->GetKeyframes().empty()) {
         transitionOption.SetColorAnimation(propertyColorAnimation_);
@@ -422,17 +407,13 @@ bool DOMNode::SetCurrentStyle(const std::pair<std::string, std::string>& style)
         // Set width and height
         { DOM_TRANSFORM, &DOMNode::SetTransform },
         { DOM_TRANSITION_PROPERTY,
-            [](const std::string& val, DOMNode& node) {
-                node.ParseTransitionPropertyStyle(val);
-            } },
+            [](const std::string& val, DOMNode& node) { node.ParseTransitionPropertyStyle(val); } },
         { DOM_TRANSITION_PROPERTY_DURATION,
             [](const std::string& val, DOMNode& node) {
                 node.transitionDuration_ = StringUtils::StringToInt(val) * MS_TO_S;
             } },
         { DOM_TRANSITION_PROPERTY_TIMING_FUNCTION,
-            [](const std::string& val, DOMNode& node) {
-                node.transitionTimeFunction_ = val;
-            } },
+            [](const std::string& val, DOMNode& node) { node.transitionTimeFunction_ = val; } },
         { DOM_TRANSITION_PROPERTY_DELAY,
             [](const std::string& val, DOMNode& node) {
                 node.transitionDelay_ = StringUtils::StringToInt(val) * MS_TO_S;
@@ -1277,11 +1258,10 @@ void DOMNode::CompositeComponents()
     auto mainComponent = GetSpecializedComponent();
     if (!components.empty() &&
         (AceType::InstanceOf<TextureComponent>(mainComponent) ||
-        AceType::InstanceOf<TextFieldComponent>(mainComponent) ||
-        AceType::InstanceOf<ListComponent>(mainComponent) ||
-        AceType::InstanceOf<ListItemComponent>(mainComponent) ||
-        AceType::InstanceOf<WebComponent>(mainComponent) ||
-        AceType::InstanceOf<XComponentComponent>(mainComponent))) {
+            AceType::InstanceOf<TextFieldComponent>(mainComponent) ||
+            AceType::InstanceOf<ListComponent>(mainComponent) ||
+            AceType::InstanceOf<ListItemComponent>(mainComponent) || AceType::InstanceOf<WebComponent>(mainComponent) ||
+            AceType::InstanceOf<XComponentComponent>(mainComponent))) {
         Component::MergeRSNode(components);
         Component::MergeRSNode(mainComponent);
     } else {
@@ -1410,10 +1390,10 @@ void DOMNode::UpdateFlexItemComponent()
         // Stretch flag means that if the child's main size is determined, it can not be stretched.
         if (((parent->GetFlexDirection() == FlexDirection::ROW ||
                  parent->GetFlexDirection() == FlexDirection::ROW_REVERSE) &&
-                 (GreatOrEqual(GetHeight().Value(), 0.0) || GetHeight().Unit() == DimensionUnit::CALC)) ||
+                (GreatOrEqual(GetHeight().Value(), 0.0) || GetHeight().Unit() == DimensionUnit::CALC)) ||
             ((parent->GetFlexDirection() == FlexDirection::COLUMN ||
                  parent->GetFlexDirection() == FlexDirection::COLUMN_REVERSE) &&
-                 (GreatOrEqual(GetWidth().Value(), 0.0) || GetWidth().Unit() == DimensionUnit::CALC))) {
+                (GreatOrEqual(GetWidth().Value(), 0.0) || GetWidth().Unit() == DimensionUnit::CALC))) {
             flexItemComponent_->SetStretchFlag(false);
         } else {
             flexItemComponent_->SetStretchFlag(true);
@@ -1644,8 +1624,8 @@ void DOMNode::UpdateTweenComponent()
 {
     if (transitionStyleUpdated_) {
         if (!propTransitionComponent_) {
-            propTransitionComponent_ = AceType::MakeRefPtr<TransitionComponent>(TRANSITION_COMPONENT_PREFIX
-                + std::to_string(nodeId_), tag_);
+            propTransitionComponent_ =
+                AceType::MakeRefPtr<TransitionComponent>(TRANSITION_COMPONENT_PREFIX + std::to_string(nodeId_), tag_);
         }
         propTransitionComponent_->SetTransitionOption(propTransitionOption_);
         transitionStyleUpdated_ = false;

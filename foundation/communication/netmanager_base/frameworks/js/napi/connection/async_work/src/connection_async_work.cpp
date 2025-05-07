@@ -15,17 +15,17 @@
 
 #include "connection_async_work.h"
 
-#include "connection_exec.h"
 #include "base_async_work.h"
+#include "connection_exec.h"
+#include "deletecustomdnsrule_context.h"
+#include "deletecustomdnsrules_context.h"
 #include "getappnet_context.h"
 #include "gethttpproxy_context.h"
 #include "none_params_context.h"
 #include "parse_nethandle_context.h"
 #include "setappnet_context.h"
-#include "setglobalhttpproxy_context.h"
 #include "setcustomdnsrule_context.h"
-#include "deletecustomdnsrule_context.h"
-#include "deletecustomdnsrules_context.h"
+#include "setglobalhttpproxy_context.h"
 
 namespace OHOS::NetManagerStandard {
 void ConnectionAsyncWork::ExecGetAddressesByName(napi_env env, void *data)
@@ -218,8 +218,8 @@ void ConnectionAsyncWork::ExecDeleteCustomDNSRule(napi_env env, void *data)
 
 void ConnectionAsyncWork::DeleteCustomDNSRuleCallback(napi_env env, napi_status status, void *data)
 {
-    BaseAsyncWork::AsyncWorkCallback<DeleteCustomDNSRuleContext, ConnectionExec::DeleteCustomDNSRuleCallback>(env,
-        status, data);
+    BaseAsyncWork::AsyncWorkCallback<DeleteCustomDNSRuleContext, ConnectionExec::DeleteCustomDNSRuleCallback>(
+        env, status, data);
 }
 
 void ConnectionAsyncWork::ExecDeleteCustomDNSRules(napi_env env, void *data)
@@ -229,8 +229,8 @@ void ConnectionAsyncWork::ExecDeleteCustomDNSRules(napi_env env, void *data)
 
 void ConnectionAsyncWork::DeleteCustomDNSRulesCallback(napi_env env, napi_status status, void *data)
 {
-    BaseAsyncWork::AsyncWorkCallback<DeleteCustomDNSRulesContext, ConnectionExec::DeleteCustomDNSRulesCallback>(env,
-        status, data);
+    BaseAsyncWork::AsyncWorkCallback<DeleteCustomDNSRulesContext, ConnectionExec::DeleteCustomDNSRulesCallback>(
+        env, status, data);
 }
 
 void ConnectionAsyncWork::ExecFactoryResetNetwork(napi_env env, void *data)
@@ -240,8 +240,8 @@ void ConnectionAsyncWork::ExecFactoryResetNetwork(napi_env env, void *data)
 
 void ConnectionAsyncWork::FactoryResetNetworkCallback(napi_env env, napi_status status, void *data)
 {
-    BaseAsyncWork::AsyncWorkCallback<FactoryResetNetworkContext, ConnectionExec::FactoryResetNetworkCallback>(env,
-        status, data);
+    BaseAsyncWork::AsyncWorkCallback<FactoryResetNetworkContext, ConnectionExec::FactoryResetNetworkCallback>(
+        env, status, data);
 }
 
 void ConnectionAsyncWork::NetHandleAsyncWork::ExecGetAddressesByName(napi_env env, void *data)

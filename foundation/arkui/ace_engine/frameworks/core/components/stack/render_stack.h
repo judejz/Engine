@@ -85,6 +85,7 @@ protected:
 
     virtual void DetermineStackSize(bool hasNonPositioned);
     virtual void SetChildrenStatus() {}
+
 private:
     Alignment align_;
     StackFit fit_ = StackFit::KEEP;

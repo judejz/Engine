@@ -14,22 +14,23 @@
  */
 #ifndef RAW_STREAM_H
 #define RAW_STREAM_H
+#include "input_data_stream.h"
 #include "src/piex.h"
 #include "src/piex_types.h"
-#include "input_data_stream.h"
 namespace OHOS {
 namespace ImagePlugin {
 class RawStream : public piex::StreamInterface {
 public:
-    explicit RawStream(InputDataStream &sourceStream);
-    ~RawStream();
+  explicit RawStream(InputDataStream &sourceStream);
+  ~RawStream();
 
 public:
-    // api for piex::StreamInterface
-    piex::Error GetData(const size_t offset, const size_t length, uint8_t* data) override;
+  // api for piex::StreamInterface
+  piex::Error GetData(const size_t offset, const size_t length,
+                      uint8_t *data) override;
 
 private:
-    InputDataStream *inputStream_ {nullptr};
+  InputDataStream *inputStream_{nullptr};
 };
 } // namespace ImagePlugin
 } // namespace OHOS

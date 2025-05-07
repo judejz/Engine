@@ -27,68 +27,78 @@
 namespace DistributedDB {
 class SQLiteLocalKvDB final : public LocalKvDB {
 public:
-    SQLiteLocalKvDB();
-    ~SQLiteLocalKvDB() override;
+  SQLiteLocalKvDB();
+  ~SQLiteLocalKvDB() override;
 
-    // Delete the copy and assign constructors
-    DISABLE_COPY_ASSIGN_MOVE(SQLiteLocalKvDB);
+  // Delete the copy and assign constructors
+  DISABLE_COPY_ASSIGN_MOVE(SQLiteLocalKvDB);
 
-    // Save the option and uri for sqlite
-    int Open(const KvDBProperties &kvDBProp) override;
+  // Save the option and uri for sqlite
+  int Open(const KvDBProperties &kvDBProp) override;
 
-    // Create a connection object.
-    GenericKvDBConnection *NewConnection(int &errCode) override;
+  // Create a connection object.
+  GenericKvDBConnection *NewConnection(int &errCode) override;
 
-    // Invoked automatically when connection count is zero
-    void Close() override;
+  // Invoked automatically when connection count is zero
+  void Close() override;
 
-    int Rekey(const CipherPassword &passwd) override;
+  int Rekey(const CipherPassword &passwd) override;
 
-    int Export(const std::string &filePath, const CipherPassword &passwd) override;
+  int Export(const std::string &filePath,
+             const CipherPassword &passwd) override;
 
-    int Import(const std::string &filePath, const CipherPassword &passwd) override;
+  int Import(const std::string &filePath,
+             const CipherPassword &passwd) override;
 
-    int RunExportLogic(CipherType type, const CipherPassword &passwd, const std::string &newDbName);
+  int RunExportLogic(CipherType type, const CipherPassword &passwd,
+                     const std::string &newDbName);
 
-    int RunRekeyLogic(CipherType type, const CipherPassword &passwd);
+  int RunRekeyLogic(CipherType type, const CipherPassword &passwd);
 
-    SQLiteLocalStorageExecutor *GetHandle(bool isWrite, int &errCode,
-        OperatePerm perm = OperatePerm::NORMAL_PERM) const;
+  SQLiteLocalStorageExecutor *
+  GetHandle(bool isWrite, int &errCode,
+            OperatePerm perm = OperatePerm::NORMAL_PERM) const;
 
-    void ReleaseHandle(SQLiteLocalStorageExecutor *&handle) const;
+  void ReleaseHandle(SQLiteLocalStorageExecutor *&handle) const;
 
-    int GetVersion(const KvDBProperties &kvDBProp, int &version, bool &isDbExisted) const;
+  int GetVersion(const KvDBProperties &kvDBProp, int &version,
+                 bool &isDbExisted) const;
 
-    int SetVersion(const KvDBProperties &kvDBProp, int version);
+  int SetVersion(const KvDBProperties &kvDBProp, int version);
 
-    const KvDBProperties &GetDbProperties() const;
+  const KvDBProperties &GetDbProperties() const;
 
-    KvDBProperties &GetDbPropertyForUpdate();
+  KvDBProperties &GetDbPropertyForUpdate();
 
-    static int BackupCurrentDatabase(const KvDBProperties &properties, const std::string &dir);
+  static int BackupCurrentDatabase(const KvDBProperties &properties,
+                                   const std::string &dir);
 
-    static int ImportDatabase(const KvDBProperties &properties, const std::string &dir, const CipherPassword &passwd);
+  static int ImportDatabase(const KvDBProperties &properties,
+                            const std::string &dir,
+                            const CipherPassword &passwd);
 
-    int RemoveKvDB(const KvDBProperties &properties) override;
+  int RemoveKvDB(const KvDBProperties &properties) override;
 
-    int GetKvDBSize(const KvDBProperties &properties, uint64_t &size) const override;
+  int GetKvDBSize(const KvDBProperties &properties,
+                  uint64_t &size) const override;
 
-    int InitDatabaseContext(const KvDBProperties &kvDBProp);
+  int InitDatabaseContext(const KvDBProperties &kvDBProp);
 
-    void EnableAutonomicUpgrade() override;
+  void EnableAutonomicUpgrade() override;
 
 private:
-    int InitStorageEngine(const KvDBProperties &kvDBProp);
+  int InitStorageEngine(const KvDBProperties &kvDBProp);
 
-    void InitDataBaseOption(const KvDBProperties &kvDBProp, OpenDbProperties &option) const;
+  void InitDataBaseOption(const KvDBProperties &kvDBProp,
+                          OpenDbProperties &option) const;
 
-    int CheckVersionAndUpgradeIfNeed(const OpenDbProperties &openProp);
+  int CheckVersionAndUpgradeIfNeed(const OpenDbProperties &openProp);
 
-    DECLARE_OBJECT_TAG(SQLiteLocalKvDB);
+  DECLARE_OBJECT_TAG(SQLiteLocalKvDB);
 
-    bool isAutonomicUpgradeEnable_ = false;
-    SQLiteStorageEngine *storageEngine_;
+  bool isAutonomicUpgradeEnable_ = false;
+  SQLiteStorageEngine *storageEngine_;
 };
 } // namespace DistributedDB
 #endif // OMIT_MULTI_VER
-#endif  // SQLITE_LOCAL_KV_DB_H
+#endif // SQLITE_LOCAL_KV_DB_H

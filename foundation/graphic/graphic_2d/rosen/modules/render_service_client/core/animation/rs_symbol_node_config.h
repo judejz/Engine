@@ -25,7 +25,7 @@ struct AnimationNodeConfig {
     TextEngine::SymbolNode symbolNode;
     int animationIndex = -1;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

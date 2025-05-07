@@ -20,6 +20,7 @@
 
 #include "common/rs_macros.h"
 #include "drawing/engine_adapter/impl_interface/mask_filter_impl.h"
+
 #include "utils/drawing_macros.h"
 #include "utils/scalar.h"
 
@@ -67,6 +68,7 @@ public:
 
     std::shared_ptr<Data> Serialize() const;
     bool Deserialize(std::shared_ptr<Data> data);
+
 protected:
     MaskFilter() noexcept;
 

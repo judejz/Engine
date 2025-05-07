@@ -23,7 +23,7 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsCjsExports : public base::BuiltinsBase {
 public:
-    static JSTaggedValue CjsExportsConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue CjsExportsConstructor(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_CJS_EXPORTS_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_CJS_EXPORTS_H

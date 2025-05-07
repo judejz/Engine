@@ -27,7 +27,7 @@ class JsiRuntimeCallInfo;
 namespace ecmascript {
 struct JsFrameInfo;
 }
-}
+} // namespace panda
 
 class NativeEngine;
 class NativeReference;
@@ -40,11 +40,13 @@ typedef void (*NativeAsyncCompleteCallback)(NativeEngine* engine, int status, vo
 typedef void* (*DetachCallback)(NativeEngine* engine, void* value, void* hint);
 
 using ErrorPos = std::pair<uint32_t, uint32_t>;
-using NativeThreadSafeFunctionCallJs =
-    void (*)(NativeEngine* env, napi_value js_callback, void* context, void* data);
+using NativeThreadSafeFunctionCallJs = void (*)(NativeEngine* env, napi_value js_callback, void* context, void* data);
 
 struct NativeObjectInfo {
-    static NativeObjectInfo* CreateNewInstance() { return new(std::nothrow) NativeObjectInfo(); }
+    static NativeObjectInfo* CreateNewInstance()
+    {
+        return new (std::nothrow) NativeObjectInfo();
+    }
     NativeEngine* engine = nullptr;
     void* nativeObject = nullptr;
     NativeFinalize callback = nullptr;
@@ -52,7 +54,10 @@ struct NativeObjectInfo {
 };
 
 struct NapiFunctionInfo {
-    static NapiFunctionInfo* CreateNewInstance() { return new(std::nothrow) NapiFunctionInfo(); }
+    static NapiFunctionInfo* CreateNewInstance()
+    {
+        return new (std::nothrow) NapiFunctionInfo();
+    }
     NapiNativeCallback callback = nullptr;
     void* data = nullptr;
 #ifdef ENABLE_CONTAINER_SCOPE
@@ -99,11 +104,13 @@ struct JSValueWrapper {
     {
         *(T*)this = value;
     }
-    template<typename T> operator T()
+    template<typename T>
+    operator T()
     {
         return *(T*)this;
     }
-    template<typename T> JSValueWrapper& operator=(T value)
+    template<typename T>
+    JSValueWrapper& operator=(T value)
     {
         *(T*)this = value;
         return *this;

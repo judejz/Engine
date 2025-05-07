@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-#include <fstream>
 #include "parcel.h"
+#include <fstream>
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 namespace OHOS {
@@ -23,8 +23,8 @@ namespace Multimedia {
 static const size_t SIZE_TEST = 0;
 class MockParcelTest : public testing::Test {
 public:
-    MockParcelTest() {}
-    ~MockParcelTest() {}
+  MockParcelTest() {}
+  ~MockParcelTest() {}
 };
 
 /**
@@ -32,13 +32,12 @@ public:
  * @tc.desc: test GetDataCapacity
  * @tc.type: FUNC
  */
-HWTEST_F(MockParcelTest, GetDataCapacity001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "MockParcelTest: GetDataCapacity001 start";
-    Parcel parcel;
-    size_t gd = parcel.GetDataCapacity();
-    ASSERT_EQ(gd, 0);
-    GTEST_LOG_(INFO) << "MockParcelTest: GetDataCapacity001 end";
+HWTEST_F(MockParcelTest, GetDataCapacity001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "MockParcelTest: GetDataCapacity001 start";
+  Parcel parcel;
+  size_t gd = parcel.GetDataCapacity();
+  ASSERT_EQ(gd, 0);
+  GTEST_LOG_(INFO) << "MockParcelTest: GetDataCapacity001 end";
 }
 
 /**
@@ -46,14 +45,13 @@ HWTEST_F(MockParcelTest, GetDataCapacity001, TestSize.Level3)
  * @tc.desc: test SetDataCapacity
  * @tc.type: FUNC
  */
-HWTEST_F(MockParcelTest, SetDataCapacity001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "MockParcelTest: SetDataCapacity001 start";
-    Parcel parcel;
-    size_t newCapacity = 3;
-    bool setdc = parcel.SetDataCapacity(newCapacity);
-    ASSERT_EQ(setdc, false);
-    GTEST_LOG_(INFO) << "MockParcelTest: SetDataCapacity001 end";
+HWTEST_F(MockParcelTest, SetDataCapacity001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "MockParcelTest: SetDataCapacity001 start";
+  Parcel parcel;
+  size_t newCapacity = 3;
+  bool setdc = parcel.SetDataCapacity(newCapacity);
+  ASSERT_EQ(setdc, false);
+  GTEST_LOG_(INFO) << "MockParcelTest: SetDataCapacity001 end";
 }
 
 /**
@@ -61,15 +59,14 @@ HWTEST_F(MockParcelTest, SetDataCapacity001, TestSize.Level3)
  * @tc.desc: test WriteUnpadBuffer
  * @tc.type: FUNC
  */
-HWTEST_F(MockParcelTest, WriteUnpadBuffer001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "MockParcelTest: WriteUnpadBuffer001 start";
-    Parcel parcel;
-    void *data = nullptr;
-    size_t size = 7;
-    bool wub = parcel.WriteUnpadBuffer(data, size);
-    ASSERT_EQ(wub, false);
-    GTEST_LOG_(INFO) << "MockParcelTest: WriteUnpadBuffer001 end";
+HWTEST_F(MockParcelTest, WriteUnpadBuffer001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "MockParcelTest: WriteUnpadBuffer001 start";
+  Parcel parcel;
+  void *data = nullptr;
+  size_t size = 7;
+  bool wub = parcel.WriteUnpadBuffer(data, size);
+  ASSERT_EQ(wub, false);
+  GTEST_LOG_(INFO) << "MockParcelTest: WriteUnpadBuffer001 end";
 }
 
 /**
@@ -77,14 +74,13 @@ HWTEST_F(MockParcelTest, WriteUnpadBuffer001, TestSize.Level3)
  * @tc.desc: test WriteInt32
  * @tc.type: FUNC
  */
-HWTEST_F(MockParcelTest, WriteInt32001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "MockParcelTest: WriteInt32001 start";
-    Parcel parcel;
-    int32_t value = 0;
-    bool writein = parcel.WriteInt32(value);
-    ASSERT_EQ(writein, false);
-    GTEST_LOG_(INFO) << "MockParcelTest: WriteInt32001 end";
+HWTEST_F(MockParcelTest, WriteInt32001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "MockParcelTest: WriteInt32001 start";
+  Parcel parcel;
+  int32_t value = 0;
+  bool writein = parcel.WriteInt32(value);
+  ASSERT_EQ(writein, false);
+  GTEST_LOG_(INFO) << "MockParcelTest: WriteInt32001 end";
 }
 
 /**
@@ -92,14 +88,13 @@ HWTEST_F(MockParcelTest, WriteInt32001, TestSize.Level3)
  * @tc.desc: test ReadBuffer
  * @tc.type: FUNC
  */
-HWTEST_F(MockParcelTest, ReadBuffer001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "MockParcelTest: ReadBuffer001 start";
-    Parcel parcel;
-    size_t length = 6;
-    const uint8_t *rbuffer = parcel.ReadBuffer(length);
-    ASSERT_EQ(rbuffer, nullptr);
-    GTEST_LOG_(INFO) << "MockParcelTest: ReadBuffer001 end";
+HWTEST_F(MockParcelTest, ReadBuffer001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "MockParcelTest: ReadBuffer001 start";
+  Parcel parcel;
+  size_t length = 6;
+  const uint8_t *rbuffer = parcel.ReadBuffer(length);
+  ASSERT_EQ(rbuffer, nullptr);
+  GTEST_LOG_(INFO) << "MockParcelTest: ReadBuffer001 end";
 }
 } // namespace Multimedia
 } // namespace OHOS

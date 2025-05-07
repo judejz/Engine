@@ -30,20 +30,21 @@ class WebSocketServer;
 
 class ConnectServer {
 public:
-    ConnectServer(int socketfd, std::function<void(std::string&&)> onMessage);
-    ConnectServer(const std::string& bundleName, std::function<void(std::string&&)> onMessage);
-    ~ConnectServer();
-    void RunServer();
-    void StopServer();
-    void SendMessage(const std::string& message) const;
+  ConnectServer(int socketfd, std::function<void(std::string &&)> onMessage);
+  ConnectServer(const std::string &bundleName,
+                std::function<void(std::string &&)> onMessage);
+  ~ConnectServer();
+  void RunServer();
+  void StopServer();
+  void SendMessage(const std::string &message) const;
 
 private:
-    std::atomic<bool> terminateExecution_ = false;
-    [[maybe_unused]] int socketfd_ {-2};
-    [[maybe_unused]] std::string bundleName_;
-    pthread_t tid_ {0};
-    std::function<void(std::string&&)> wsOnMessage_ {};
-    std::unique_ptr<WebSocketServer> webSocket_ { nullptr };
+  std::atomic<bool> terminateExecution_ = false;
+  [[maybe_unused]] int socketfd_{-2};
+  [[maybe_unused]] std::string bundleName_;
+  pthread_t tid_{0};
+  std::function<void(std::string &&)> wsOnMessage_{};
+  std::unique_ptr<WebSocketServer> webSocket_{nullptr};
 };
 } // namespace OHOS::ArkCompiler::Toolchain
 

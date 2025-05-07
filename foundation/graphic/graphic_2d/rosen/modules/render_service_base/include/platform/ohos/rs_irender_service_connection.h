@@ -20,12 +20,18 @@
 #include <string>
 #include <surface.h>
 
+#include "ivsync_connection.h"
+#include "vsync_iconnection_token.h"
+
 #include "command/rs_command.h"
 #include "command/rs_node_showing_command.h"
 #include "ipc_callbacks/buffer_available_callback.h"
 #include "ipc_callbacks/buffer_clear_callback.h"
 #include "ipc_callbacks/iapplication_agent.h"
+#include "ipc_callbacks/rs_ihgm_config_change_callback.h"
+#include "ipc_callbacks/rs_iocclusion_change_callback.h"
 #include "ipc_callbacks/rs_isurface_occlusion_change_callback.h"
+#include "ipc_callbacks/rs_iuiextension_callback.h"
 #include "ipc_callbacks/rs_surface_buffer_callback.h"
 #include "ipc_callbacks/screen_change_callback.h"
 #include "ipc_callbacks/surface_capture_callback.h"
@@ -34,15 +40,10 @@
 #include "screen_manager/rs_screen_data.h"
 #include "screen_manager/rs_screen_hdr_capability.h"
 #include "screen_manager/rs_screen_mode_info.h"
-#include "screen_manager/screen_types.h"
 #include "screen_manager/rs_virtual_screen_resolution.h"
-#include "transaction/rs_transaction_data.h"
+#include "screen_manager/screen_types.h"
 #include "transaction/rs_render_service_client.h"
-#include "ivsync_connection.h"
-#include "ipc_callbacks/rs_ihgm_config_change_callback.h"
-#include "ipc_callbacks/rs_iocclusion_change_callback.h"
-#include "ipc_callbacks/rs_iuiextension_callback.h"
-#include "vsync_iconnection_token.h"
+#include "transaction/rs_transaction_data.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -63,16 +64,12 @@ public:
     virtual sptr<Surface> CreateNodeAndSurface(const RSSurfaceRenderNodeConfig& config) = 0;
 
     virtual sptr<IVSyncConnection> CreateVSyncConnection(const std::string& name,
-                                                         const sptr<VSyncIConnectionToken>& token = nullptr,
-                                                         uint64_t id = 0,
-                                                         NodeId windowNodeId = 0) = 0;
+        const sptr<VSyncIConnectionToken>& token = nullptr, uint64_t id = 0, NodeId windowNodeId = 0) = 0;
 
-    virtual std::shared_ptr<Media::PixelMap> CreatePixelMapFromSurface(sptr<Surface> surface,
-        const Rect &srcRect) = 0;
+    virtual std::shared_ptr<Media::PixelMap> CreatePixelMapFromSurface(sptr<Surface> surface, const Rect& srcRect) = 0;
 
-    virtual int32_t SetFocusAppInfo(
-        int32_t pid, int32_t uid, const std::string &bundleName, const std::string &abilityName,
-        uint64_t focusNodeId) = 0;
+    virtual int32_t SetFocusAppInfo(int32_t pid, int32_t uid, const std::string& bundleName,
+        const std::string& abilityName, uint64_t focusNodeId) = 0;
 
     virtual ScreenId GetDefaultScreenId() = 0;
 
@@ -81,14 +78,8 @@ public:
     virtual std::vector<ScreenId> GetAllScreenIds() = 0;
 
     // mirrorId: decide which screen id to mirror, INVALID_SCREEN_ID means do not mirror any screen.
-    virtual ScreenId CreateVirtualScreen(
-        const std::string &name,
-        uint32_t width,
-        uint32_t height,
-        sptr<Surface> surface,
-        ScreenId mirrorId = 0,
-        int32_t flags = 0,
-        std::vector<NodeId> whiteList = {}) = 0;
+    virtual ScreenId CreateVirtualScreen(const std::string& name, uint32_t width, uint32_t height,
+        sptr<Surface> surface, ScreenId mirrorId = 0, int32_t flags = 0, std::vector<NodeId> whiteList = {}) = 0;
 
     virtual int32_t SetVirtualScreenBlackList(ScreenId id, std::vector<NodeId>& blackListVector) = 0;
 
@@ -96,7 +87,7 @@ public:
         ScreenId id, const std::vector<NodeId>& securityExemptionList) = 0;
 
     virtual int32_t SetCastScreenEnableSkipWindow(ScreenId id, bool enable) = 0;
-    
+
     virtual int32_t SetVirtualScreenSurface(ScreenId id, sptr<Surface> surface) = 0;
 
     virtual void RemoveVirtualScreen(ScreenId id) = 0;
@@ -109,8 +100,8 @@ public:
 
     virtual void SetRefreshRateMode(int32_t refreshRateMode) = 0;
 
-    virtual void SyncFrameRateRange(FrameRateLinkerId id, const FrameRateRange& range,
-        int32_t animatorExpectedFrameRate) = 0;
+    virtual void SyncFrameRateRange(
+        FrameRateLinkerId id, const FrameRateRange& range, int32_t animatorExpectedFrameRate) = 0;
 
     virtual uint32_t GetScreenCurrentRefreshRate(ScreenId id) = 0;
 
@@ -163,8 +154,7 @@ public:
     virtual void RegisterBufferAvailableListener(
         NodeId id, sptr<RSIBufferAvailableCallback> callback, bool isFromRenderThread) = 0;
 
-    virtual void RegisterBufferClearListener(
-        NodeId id, sptr<RSIBufferClearCallback> callback) = 0;
+    virtual void RegisterBufferClearListener(NodeId id, sptr<RSIBufferClearCallback> callback) = 0;
 
     virtual int32_t GetScreenSupportedColorGamuts(ScreenId id, std::vector<ScreenColorGamut>& mode) = 0;
 
@@ -207,8 +197,8 @@ public:
     virtual int32_t GetScreenType(ScreenId id, RSScreenType& screenType) = 0;
 
     virtual bool GetBitmap(NodeId id, Drawing::Bitmap& bitmap) = 0;
-    virtual bool GetPixelmap(NodeId id, std::shared_ptr<Media::PixelMap> pixelmap,
-        const Drawing::Rect* rect, std::shared_ptr<Drawing::DrawCmdList> drawCmdList) = 0;
+    virtual bool GetPixelmap(NodeId id, std::shared_ptr<Media::PixelMap> pixelmap, const Drawing::Rect* rect,
+        std::shared_ptr<Drawing::DrawCmdList> drawCmdList) = 0;
     virtual bool RegisterTypeface(uint64_t globalUniqueId, std::shared_ptr<Drawing::Typeface>& typeface) = 0;
     virtual bool UnRegisterTypeface(uint64_t globalUniqueId) = 0;
 
@@ -231,7 +221,7 @@ public:
 
     virtual bool SetSystemAnimatedScenes(SystemAnimatedScenes systemAnimatedScenes) = 0;
 
-    virtual void ShowWatermark(const std::shared_ptr<Media::PixelMap> &watermarkImg, bool isShow) = 0;
+    virtual void ShowWatermark(const std::shared_ptr<Media::PixelMap>& watermarkImg, bool isShow) = 0;
 
     virtual int32_t ResizeVirtualScreen(ScreenId id, uint32_t width, uint32_t height) = 0;
 
@@ -285,8 +275,7 @@ public:
     virtual void SetTpFeatureConfig(int32_t feature, const char* config) = 0;
 #endif
 
-    virtual void RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid,
-        sptr<RSISurfaceBufferCallback> callback) = 0;
+    virtual void RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid, sptr<RSISurfaceBufferCallback> callback) = 0;
 
     virtual void UnregisterSurfaceBufferCallback(pid_t pid, uint64_t uid) = 0;
 };

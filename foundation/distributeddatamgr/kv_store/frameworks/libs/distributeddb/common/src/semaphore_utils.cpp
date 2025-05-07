@@ -18,45 +18,36 @@
 #include <functional>
 
 namespace DistributedDB {
-using std::unique_lock;
+using std::condition_variable;
 using std::lock_guard;
 using std::mutex;
-using std::condition_variable;
+using std::unique_lock;
 
-SemaphoreUtils::SemaphoreUtils(int count)
-    : count_(count)
-{}
+SemaphoreUtils::SemaphoreUtils(int count) : count_(count) {}
 
-SemaphoreUtils::~SemaphoreUtils()
-{}
+SemaphoreUtils::~SemaphoreUtils() {}
 
-bool SemaphoreUtils::WaitSemaphore(int waitSecond)
-{
-    unique_lock<mutex> lock(lockMutex_);
-    bool result = cv_.wait_for(lock, std::chrono::seconds(waitSecond),
-        [this] { return CompareCount(); });
-    if (result == true) {
-        --count_;
-    }
-    return result;
-}
-
-void SemaphoreUtils::WaitSemaphore()
-{
-    unique_lock<mutex> lock(lockMutex_);
-    cv_.wait(lock, [this] { return CompareCount(); });
+bool SemaphoreUtils::WaitSemaphore(int waitSecond) {
+  unique_lock<mutex> lock(lockMutex_);
+  bool result = cv_.wait_for(lock, std::chrono::seconds(waitSecond),
+                             [this] { return CompareCount(); });
+  if (result == true) {
     --count_;
+  }
+  return result;
 }
 
-void SemaphoreUtils::SendSemaphore()
-{
-    lock_guard<std::mutex> lock(lockMutex_);
-    count_++;
-    cv_.notify_one();
+void SemaphoreUtils::WaitSemaphore() {
+  unique_lock<mutex> lock(lockMutex_);
+  cv_.wait(lock, [this] { return CompareCount(); });
+  --count_;
 }
 
-bool SemaphoreUtils::CompareCount() const
-{
-    return count_ > 0;
+void SemaphoreUtils::SendSemaphore() {
+  lock_guard<std::mutex> lock(lockMutex_);
+  count_++;
+  cv_.notify_one();
 }
+
+bool SemaphoreUtils::CompareCount() const { return count_ > 0; }
 } // namespace DistributedDB

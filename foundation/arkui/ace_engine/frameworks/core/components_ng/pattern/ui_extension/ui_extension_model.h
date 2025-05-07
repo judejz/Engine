@@ -42,7 +42,7 @@ struct UIExtensionConfig {
     bool densityDpi = false;
     NG::SessionType sessionType = NG::SessionType::UI_EXTENSION_ABILITY;
 };
-}
+} // namespace NG
 
 class ACE_EXPORT UIExtensionModel {
 public:
@@ -50,8 +50,8 @@ public:
     virtual ~UIExtensionModel() = default;
 
     virtual void Create(const RefPtr<OHOS::Ace::WantWrap>& wantWrap,
-        const RefPtr<NG::FrameNode>& placeholderNode = nullptr,
-        bool transferringCaller = false, bool densityDpi = false);
+        const RefPtr<NG::FrameNode>& placeholderNode = nullptr, bool transferringCaller = false,
+        bool densityDpi = false);
     // for Embedded Component
     virtual void Create(const RefPtr<OHOS::Ace::WantWrap>& wantWrap, NG::SessionType sessionType);
     // for DynamicComponent
@@ -59,8 +59,8 @@ public:
     virtual void Create(const NG::UIExtensionConfig& config) {}
     virtual void InitializeDynamicComponent(const RefPtr<NG::FrameNode>& frameNode, const std::string& hapPath,
         const std::string& abcPath, const std::string& entryPoint, void* runtime);
-    virtual void InitializeIsolatedComponent(const RefPtr<NG::FrameNode>& frameNode,
-        const RefPtr<OHOS::Ace::WantWrap>& wantWrap, void* runtime);
+    virtual void InitializeIsolatedComponent(
+        const RefPtr<NG::FrameNode>& frameNode, const RefPtr<OHOS::Ace::WantWrap>& wantWrap, void* runtime);
     virtual void SetAdaptiveWidth(bool state);
     virtual void SetAdaptiveHeight(bool state);
 
@@ -68,11 +68,14 @@ public:
     virtual void SetOnRelease(std::function<void(int32_t)>&& onRelease);
     virtual void SetOnResult(std::function<void(int32_t, const AAFwk::Want&)>&& onResult);
     virtual void SetOnTerminated(std::function<void(int32_t, const RefPtr<WantWrap>&)>&& onTerminated,
-        NG::SessionType sessionType = NG::SessionType::UI_EXTENSION_ABILITY) {}
+        NG::SessionType sessionType = NG::SessionType::UI_EXTENSION_ABILITY)
+    {}
     virtual void SetOnReceive(std::function<void(const AAFwk::WantParams&)>&& onReceive,
-        NG::SessionType sessionType = NG::SessionType::UI_EXTENSION_ABILITY) {}
+        NG::SessionType sessionType = NG::SessionType::UI_EXTENSION_ABILITY)
+    {}
     virtual void SetSecurityOnRemoteReady(
-        std::function<void(const RefPtr<NG::SecurityUIExtensionProxy>&)>&& onRemoteReady) {}
+        std::function<void(const RefPtr<NG::SecurityUIExtensionProxy>&)>&& onRemoteReady)
+    {}
     virtual void SetOnError(
         std::function<void(int32_t code, const std::string& name, const std::string& message)>&& onError,
         NG::SessionType sessionType = NG::SessionType::UI_EXTENSION_ABILITY);

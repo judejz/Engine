@@ -15,8 +15,8 @@
 #ifndef MEDIA_PIPELINE_FILE_SOURCE_PLUGIN_UNIT_TEST_H
 #define MEDIA_PIPELINE_FILE_SOURCE_PLUGIN_UNIT_TEST_H
 
-#include "gtest/gtest.h"
 #include "file_source_plugin.h"
+#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace Media {
@@ -24,17 +24,17 @@ namespace Plugins {
 namespace FileSource {
 class FileSourceUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 
 protected:
-    std::shared_ptr<FileSourcePlugin> fileSourcePlugin_{nullptr};
+  std::shared_ptr<FileSourcePlugin> fileSourcePlugin_{nullptr};
 };
 } // namespace FileSource
 } // namespace Plugins

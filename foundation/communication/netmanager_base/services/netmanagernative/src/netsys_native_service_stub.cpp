@@ -18,6 +18,8 @@
 #include <netdb.h>
 #include <unistd.h>
 
+#include "i_net_dns_health_callback.h"
+#include "i_net_dns_result_callback.h"
 #include "ipc_skeleton.h"
 #include "net_manager_constants.h"
 #include "netmanager_base_common_utils.h"
@@ -25,8 +27,6 @@
 #include "netnative_log_wrapper.h"
 #include "netsys_native_service_stub.h"
 #include "securec.h"
-#include "i_net_dns_result_callback.h"
-#include "i_net_dns_health_callback.h"
 
 using namespace OHOS::NetManagerStandard::CommonUtils;
 namespace OHOS {
@@ -53,8 +53,8 @@ NetsysNativeServiceStub::NetsysNativeServiceStub()
     InitNetDnsDiagOpToInterfaceMap();
     InitStaticArpToInterfaceMap();
     InitNetVnicInterfaceMap();
-    uids_ = {UID_ROOT, UID_SHELL, UID_NET_MANAGER, UID_WIFI, UID_RADIO, UID_HIDUMPER_SERVICE,
-        UID_SAMGR, UID_PARAM_WATCHER, UID_EDM, UID_SECURITY_COLLECTOR};
+    uids_ = {UID_ROOT,          UID_SHELL, UID_NET_MANAGER,       UID_WIFI, UID_RADIO, UID_HIDUMPER_SERVICE, UID_SAMGR,
+             UID_PARAM_WATCHER, UID_EDM,   UID_SECURITY_COLLECTOR};
 }
 
 void NetsysNativeServiceStub::InitNetInfoOpToInterfaceMap()
@@ -1357,7 +1357,7 @@ int32_t NetsysNativeServiceStub::CmdDeleteStatsInfo(MessageParcel &data, Message
 int32_t NetsysNativeServiceStub::CmdSetIptablesCommandForRes(MessageParcel &data, MessageParcel &reply)
 {
     if (!NetManagerStandard::NetManagerPermission::CheckNetSysInternalPermission(
-        NetManagerStandard::Permission::NETSYS_INTERNAL)) {
+            NetManagerStandard::Permission::NETSYS_INTERNAL)) {
         NETNATIVE_LOGE("CmdSetIptablesCommandForRes CheckNetSysInternalPermission failed");
         return NETMANAGER_ERR_PERMISSION_DENIED;
     }
@@ -1409,7 +1409,7 @@ int32_t NetsysNativeServiceStub::CmdNetDiagGetRouteTable(MessageParcel &data, Me
     }
     if (result == NetManagerStandard::NETMANAGER_SUCCESS) {
         if (!reply.WriteUint32(
-            static_cast<uint32_t>(std::min(MAX_ROUTE_TABLE_SIZE, static_cast<uint32_t>(routeTables.size()))))) {
+                static_cast<uint32_t>(std::min(MAX_ROUTE_TABLE_SIZE, static_cast<uint32_t>(routeTables.size()))))) {
             NETNATIVE_LOGE("Write uint32 failed");
             return ERR_FLATTEN_OBJECT;
         }
@@ -1465,7 +1465,7 @@ int32_t NetsysNativeServiceStub::CmdNetDiagGetInterfaceConfig(MessageParcel &dat
     }
     if (result == NetManagerStandard::NETMANAGER_SUCCESS) {
         if (!reply.WriteUint32(
-            static_cast<uint32_t>(std::min(MAX_CONFIG_LIST_SIZE, static_cast<uint32_t>(configList.size()))))) {
+                static_cast<uint32_t>(std::min(MAX_CONFIG_LIST_SIZE, static_cast<uint32_t>(configList.size()))))) {
             NETNATIVE_LOGE("Write uint32 failed");
             return ERR_FLATTEN_OBJECT;
         }
@@ -1728,8 +1728,8 @@ int32_t NetsysNativeServiceStub::CmdGetNetworkSharingType(MessageParcel &data, M
         return ERR_FLATTEN_OBJECT;
     }
     if (!reply.WriteUint32(sharingTypeIsOn.size())) {
-            NETNATIVE_LOGE("Write parcel failed");
-            return ERR_FLATTEN_OBJECT;
+        NETNATIVE_LOGE("Write parcel failed");
+        return ERR_FLATTEN_OBJECT;
     }
     for (auto mem : sharingTypeIsOn) {
         if (!reply.WriteUint32(mem)) {
@@ -1737,7 +1737,7 @@ int32_t NetsysNativeServiceStub::CmdGetNetworkSharingType(MessageParcel &data, M
             return ERR_FLATTEN_OBJECT;
         }
     }
-    
+
     return ret;
 }
 
@@ -1990,7 +1990,7 @@ int32_t NetsysNativeServiceStub::CmdNotifyNetBearerTypeChange(MessageParcel &dat
 int32_t NetsysNativeServiceStub::CmdStartClat(MessageParcel &data, MessageParcel &reply)
 {
     if (!NetManagerStandard::NetManagerPermission::CheckNetSysInternalPermission(
-        NetManagerStandard::Permission::NETSYS_INTERNAL)) {
+            NetManagerStandard::Permission::NETSYS_INTERNAL)) {
         NETNATIVE_LOGE("CmdStartClat CheckNetSysInternalPermission failed");
         return NETMANAGER_ERR_PERMISSION_DENIED;
     }
@@ -2024,7 +2024,7 @@ int32_t NetsysNativeServiceStub::CmdStartClat(MessageParcel &data, MessageParcel
 int32_t NetsysNativeServiceStub::CmdStopClat(MessageParcel &data, MessageParcel &reply)
 {
     if (!NetManagerStandard::NetManagerPermission::CheckNetSysInternalPermission(
-        NetManagerStandard::Permission::NETSYS_INTERNAL)) {
+            NetManagerStandard::Permission::NETSYS_INTERNAL)) {
         NETNATIVE_LOGE("CmdStopClat CheckNetSysInternalPermission failed");
         return NETMANAGER_ERR_PERMISSION_DENIED;
     }
@@ -2054,7 +2054,7 @@ int32_t NetsysNativeServiceStub::CmdClearFirewallAllRules(MessageParcel &data, M
 int32_t NetsysNativeServiceStub::CmdSetNicTrafficAllowed(MessageParcel &data, MessageParcel &reply)
 {
     if (!NetManagerStandard::NetManagerPermission::CheckNetSysInternalPermission(
-        NetManagerStandard::Permission::NETSYS_INTERNAL)) {
+            NetManagerStandard::Permission::NETSYS_INTERNAL)) {
         NETNATIVE_LOGE("CmdSetNicTrafficAllowed CheckNetSysInternalPermission failed");
         return NETMANAGER_ERR_PERMISSION_DENIED;
     }

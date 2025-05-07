@@ -15,26 +15,34 @@
 #ifndef MEDIA_ERRORS_H
 #define MEDIA_ERRORS_H
 
-#include <map>
-#include <string>
 #include "errors.h"
 #include "media_core.h"
+#include <map>
+#include <string>
 
 namespace OHOS {
 namespace Media {
 
-__attribute__((visibility("default"))) std::string MSErrorToString(MediaServiceErrCode code);
-__attribute__((visibility("default"))) std::string MSExtErrorToString(MediaServiceExtErrCode code);
-__attribute__((visibility("default"))) std::string MSErrorToExtErrorString(MediaServiceErrCode code);
-__attribute__((visibility("default"))) MediaServiceExtErrCode MSErrorToExtError(MediaServiceErrCode code);
+__attribute__((visibility("default"))) std::string
+MSErrorToString(MediaServiceErrCode code);
+__attribute__((visibility("default"))) std::string
+MSExtErrorToString(MediaServiceExtErrCode code);
+__attribute__((visibility("default"))) std::string
+MSErrorToExtErrorString(MediaServiceErrCode code);
+__attribute__((visibility("default"))) MediaServiceExtErrCode
+MSErrorToExtError(MediaServiceErrCode code);
 
-__attribute__((visibility("default"))) std::string MSExtErrorAPI9ToString(MediaServiceExtErrCodeAPI9 code,
-    const std::string& param1, const std::string& param2);
-__attribute__((visibility("default"))) std::string MSErrorToExtErrorAPI9String(MediaServiceErrCode code,
-    const std::string& param1, const std::string& param2);
-__attribute__((visibility("default"))) MediaServiceExtErrCodeAPI9 MSErrorToExtErrorAPI9(MediaServiceErrCode code);
+__attribute__((visibility("default"))) std::string
+MSExtErrorAPI9ToString(MediaServiceExtErrCodeAPI9 code,
+                       const std::string &param1, const std::string &param2);
+__attribute__((visibility("default"))) std::string
+MSErrorToExtErrorAPI9String(MediaServiceErrCode code, const std::string &param1,
+                            const std::string &param2);
+__attribute__((visibility("default"))) MediaServiceExtErrCodeAPI9
+MSErrorToExtErrorAPI9(MediaServiceErrCode code);
 
-__attribute__((visibility("default"))) std::string MSExtAVErrorToString(MediaServiceExtErrCodeAPI9 code);
+__attribute__((visibility("default"))) std::string
+MSExtAVErrorToString(MediaServiceExtErrCodeAPI9 code);
 } // namespace Media
 } // namespace OHOS
 #endif // MEDIA_ERRORS_H

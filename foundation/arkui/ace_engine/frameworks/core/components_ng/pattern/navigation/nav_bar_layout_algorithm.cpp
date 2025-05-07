@@ -61,14 +61,12 @@ float MeasureTitleBar(LayoutWrapper* layoutWrapper, const RefPtr<NavBarNode>& ho
     // MINI mode
     if (navBarLayoutProperty->GetTitleModeValue(NavigationTitleMode::FREE) == NavigationTitleMode::MINI) {
         if (titleBarNode->GetSubtitle()) {
-            constraint.selfIdealSize =
-                OptionalSizeF(navigationSize.Width(), doubleLineTitleBarHeight);
+            constraint.selfIdealSize = OptionalSizeF(navigationSize.Width(), doubleLineTitleBarHeight);
             titleBarWrapper->Measure(constraint);
             return doubleLineTitleBarHeight;
         }
 
-        constraint.selfIdealSize =
-            OptionalSizeF(navigationSize.Width(), singleLineTitleHeight);
+        constraint.selfIdealSize = OptionalSizeF(navigationSize.Width(), singleLineTitleHeight);
         titleBarWrapper->Measure(constraint);
         return singleLineTitleHeight;
     }
@@ -105,13 +103,13 @@ MarginPropertyF GetNavigationMargin(const RefPtr<NavBarNode>& hostNode)
     auto parent = AceType::DynamicCast<NavigationGroupNode>(hostNode->GetParent());
     CHECK_NULL_RETURN(parent, MarginPropertyF());
     auto layoutProperty = parent->GetLayoutProperty();
-    CHECK_NULL_RETURN(layoutProperty,  MarginPropertyF());
+    CHECK_NULL_RETURN(layoutProperty, MarginPropertyF());
     const auto& margin = layoutProperty->CreateMargin();
     return margin;
 }
 
-bool CheckTopEdgeOverlap(const RefPtr<NavBarLayoutProperty>& navBarLayoutProperty,
-    const RefPtr<NavBarNode>& hostNode, SafeAreaExpandOpts opts)
+bool CheckTopEdgeOverlap(const RefPtr<NavBarLayoutProperty>& navBarLayoutProperty, const RefPtr<NavBarNode>& hostNode,
+    SafeAreaExpandOpts opts)
 {
     if (!navBarLayoutProperty || !hostNode) {
         return false;
@@ -134,7 +132,7 @@ bool CheckTopEdgeOverlap(const RefPtr<NavBarLayoutProperty>& navBarLayoutPropert
     auto frame = NavBarGeometryNode->GetFrameRect() + parentGlobalOffset;
 
     if ((opts.edges & SAFE_AREA_EDGE_TOP) && (opts.type & SAFE_AREA_TYPE_SYSTEM)) {
-        SafeAreaExpandOpts opts = {.type = SAFE_AREA_TYPE_SYSTEM, .edges = SAFE_AREA_EDGE_TOP};
+        SafeAreaExpandOpts opts = { .type = SAFE_AREA_TYPE_SYSTEM, .edges = SAFE_AREA_EDGE_TOP };
         auto safeAreaPos = safeAreaManager->GetCombinedSafeArea(opts);
 
         auto titleBarNode = AceType::DynamicCast<TitleBarNode>(hostNode->GetTitleBarNode());
@@ -175,10 +173,10 @@ bool CheckBottomEdgeOverlap(const RefPtr<NavBarLayoutProperty>& navBarLayoutProp
     auto frame = NavBarGeometryNode->GetFrameRect() + parentGlobalOffset;
 
     if ((opts.edges & SAFE_AREA_EDGE_BOTTOM) && (opts.type & SAFE_AREA_TYPE_SYSTEM)) {
-        SafeAreaExpandOpts opts = {.type = SAFE_AREA_TYPE_SYSTEM, .edges = SAFE_AREA_EDGE_BOTTOM};
+        SafeAreaExpandOpts opts = { .type = SAFE_AREA_TYPE_SYSTEM, .edges = SAFE_AREA_EDGE_BOTTOM };
         auto safeAreaPos = safeAreaManager->GetCombinedSafeArea(opts);
-        if (safeAreaPos.bottom_.IsOverlapped(frame.Bottom())
-            && navBarLayoutProperty->GetHideToolBar().value_or(false)) {
+        if (safeAreaPos.bottom_.IsOverlapped(frame.Bottom()) &&
+            navBarLayoutProperty->GetHideToolBar().value_or(false)) {
             return true;
         }
     }
@@ -194,14 +192,14 @@ NavSafeArea CheckIgnoreLayoutSafeArea(LayoutWrapper* layoutWrapper, const RefPtr
     auto inset = pipeline->GetSafeArea();
     auto safeAreaManager = pipeline->GetSafeAreaManager();
 
-    auto opts = navBarLayoutProperty->GetIgnoreLayoutSafeAreaValue({.type = SAFE_AREA_TYPE_NONE,
-        .edges = SAFE_AREA_TYPE_NONE});
+    auto opts = navBarLayoutProperty->GetIgnoreLayoutSafeAreaValue(
+        { .type = SAFE_AREA_TYPE_NONE, .edges = SAFE_AREA_TYPE_NONE });
     bool edgeTopOverLayCondition = CheckTopEdgeOverlap(navBarLayoutProperty, hostNode, opts);
     bool edgeBottomOverLayCondition = CheckBottomEdgeOverlap(navBarLayoutProperty, hostNode, opts);
 
     if (edgeTopOverLayCondition) {
         auto navBarContentNode = AceType::DynamicCast<FrameNode>(hostNode->GetNavBarContentNode());
-        SafeAreaExpandOpts topParam = {.type = SAFE_AREA_TYPE_SYSTEM, .edges = SAFE_AREA_EDGE_NONE};
+        SafeAreaExpandOpts topParam = { .type = SAFE_AREA_TYPE_SYSTEM, .edges = SAFE_AREA_EDGE_NONE };
         navBarContentNode->GetLayoutProperty()->UpdateSafeAreaExpandOpts(topParam);
 
         if (navBarLayoutProperty->GetHideToolBar().value_or(false)) {
@@ -369,8 +367,8 @@ void LayoutContent(LayoutWrapper* layoutWrapper, const RefPtr<NavBarNode>& hostN
     }
     auto safeArea = CheckIgnoreLayoutSafeArea(layoutWrapper, hostNode, navBarLayoutProperty);
     auto offsetY = contentOffset.GetY();
-    auto opts = navBarLayoutProperty->GetIgnoreLayoutSafeAreaValue({.type = SAFE_AREA_TYPE_NONE,
-        .edges = SAFE_AREA_TYPE_NONE});
+    auto opts = navBarLayoutProperty->GetIgnoreLayoutSafeAreaValue(
+        { .type = SAFE_AREA_TYPE_NONE, .edges = SAFE_AREA_TYPE_NONE });
     if ((opts.edges & SAFE_AREA_EDGE_TOP) && NearEqual(offsetY, 0.0f)) {
         offsetY -= safeArea.top;
         contentOffset.SetY(offsetY);
@@ -507,8 +505,8 @@ void NavBarLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     auto navBarLayoutProperty = AceType::DynamicCast<NavBarLayoutProperty>(layoutWrapper->GetLayoutProperty());
     CHECK_NULL_VOID(navBarLayoutProperty);
 
-    auto opts = navBarLayoutProperty->GetIgnoreLayoutSafeAreaValue({.type = SAFE_AREA_TYPE_NONE,
-        .edges = SAFE_AREA_TYPE_NONE});
+    auto opts = navBarLayoutProperty->GetIgnoreLayoutSafeAreaValue(
+        { .type = SAFE_AREA_TYPE_NONE, .edges = SAFE_AREA_TYPE_NONE });
     bool edgeTopOverLayCondition = CheckTopEdgeOverlap(navBarLayoutProperty, hostNode, opts);
     bool edgeBottomOverLayCondition = CheckBottomEdgeOverlap(navBarLayoutProperty, hostNode, opts);
     if (edgeTopOverLayCondition || edgeBottomOverLayCondition) {

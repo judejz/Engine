@@ -24,7 +24,8 @@ namespace Rosen {
 RSUniRenderListener::~RSUniRenderListener() {}
 
 RSUniRenderListener::RSUniRenderListener(std::weak_ptr<RSSurfaceHandler> surfaceHandler)
-    : surfaceHandler_(surfaceHandler) {}
+    : surfaceHandler_(surfaceHandler)
+{}
 
 void RSUniRenderListener::OnBufferAvailable()
 {
@@ -37,5 +38,5 @@ void RSUniRenderListener::OnBufferAvailable()
     surfaceHandler->IncreaseAvailableBuffer();
     RSMainThread::Instance()->NotifyUniRenderFinish();
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

@@ -23,25 +23,25 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 class DirentNExporter final : public NExporter {
 public:
-    inline static const std::string className_ = "Dirent";
+  inline static const std::string className_ = "Dirent";
 
-    bool Export() override;
-    std::string GetClassName() override;
+  bool Export() override;
+  std::string GetClassName() override;
 
-    static napi_value Constructor(napi_env env, napi_callback_info cbinfo);
+  static napi_value Constructor(napi_env env, napi_callback_info cbinfo);
 
-    static napi_value isBlockDevice(napi_env env, napi_callback_info cbinfo);
-    static napi_value isCharacterDevice(napi_env env, napi_callback_info cbinfo);
-    static napi_value isDirectory(napi_env env, napi_callback_info cbinfo);
-    static napi_value isFIFO(napi_env env, napi_callback_info cbinfo);
-    static napi_value isFile(napi_env env, napi_callback_info cbinfo);
-    static napi_value isSocket(napi_env env, napi_callback_info cbinfo);
-    static napi_value isSymbolicLink(napi_env env, napi_callback_info cbinfo);
+  static napi_value isBlockDevice(napi_env env, napi_callback_info cbinfo);
+  static napi_value isCharacterDevice(napi_env env, napi_callback_info cbinfo);
+  static napi_value isDirectory(napi_env env, napi_callback_info cbinfo);
+  static napi_value isFIFO(napi_env env, napi_callback_info cbinfo);
+  static napi_value isFile(napi_env env, napi_callback_info cbinfo);
+  static napi_value isSocket(napi_env env, napi_callback_info cbinfo);
+  static napi_value isSymbolicLink(napi_env env, napi_callback_info cbinfo);
 
-    static napi_value GetName(napi_env env, napi_callback_info cbinfo);
+  static napi_value GetName(napi_env env, napi_callback_info cbinfo);
 
-    DirentNExporter(napi_env env, napi_value exports);
-    ~DirentNExporter() override;
+  DirentNExporter(napi_env env, napi_value exports);
+  ~DirentNExporter() override;
 };
 } // namespace ModuleFileIO
 } // namespace DistributedFS

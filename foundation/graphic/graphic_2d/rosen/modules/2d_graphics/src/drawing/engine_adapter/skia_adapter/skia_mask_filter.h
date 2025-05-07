@@ -42,6 +42,7 @@ public:
 
     std::shared_ptr<Data> Serialize() const override;
     bool Deserialize(std::shared_ptr<Data> data) override;
+
 private:
     sk_sp<SkMaskFilter> filter_;
 };

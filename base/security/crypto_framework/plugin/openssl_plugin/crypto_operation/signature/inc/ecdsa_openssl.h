@@ -16,16 +16,18 @@
 #ifndef HCF_ECDSA_OPENSSL_H
 #define HCF_ECDSA_OPENSSL_H
 
-#include "signature_spi.h"
 #include "params_parser.h"
 #include "result.h"
+#include "signature_spi.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-HcfResult HcfSignSpiEcdsaCreate(HcfSignatureParams *params, HcfSignSpi **returnObj);
-HcfResult HcfVerifySpiEcdsaCreate(HcfSignatureParams *params, HcfVerifySpi **returnObj);
+HcfResult HcfSignSpiEcdsaCreate(HcfSignatureParams *params,
+                                HcfSignSpi **returnObj);
+HcfResult HcfVerifySpiEcdsaCreate(HcfSignatureParams *params,
+                                  HcfVerifySpi **returnObj);
 
 #ifdef __cplusplus
 }

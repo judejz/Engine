@@ -140,8 +140,8 @@ void MutableSpanString::ApplyReplaceStringToSpans(
 }
 
 std::list<RefPtr<NG::SpanItem>>::iterator MutableSpanString::HandleSpanOperation(
-    std::list<RefPtr<NG::SpanItem>>::iterator it, int32_t start, int32_t length,
-    const std::string& other, SpanStringOperation op, const std::pair<int32_t, int32_t>& intersection)
+    std::list<RefPtr<NG::SpanItem>>::iterator it, int32_t start, int32_t length, const std::string& other,
+    SpanStringOperation op, const std::pair<int32_t, int32_t>& intersection)
 {
     auto end = start + length;
     auto spanItemStart = (*it)->interval.first;
@@ -210,8 +210,8 @@ void MutableSpanString::ApplyReplaceStringToSpanBase(
     }
 }
 
-void MutableSpanString::ProcessSpanBaseList(std::list<RefPtr<SpanBase>>& spans, int32_t start,
-    int32_t end, const std::string& other, SpanStringOperation op, SpanType spanType)
+void MutableSpanString::ProcessSpanBaseList(std::list<RefPtr<SpanBase>>& spans, int32_t start, int32_t end,
+    const std::string& other, SpanStringOperation op, SpanType spanType)
 {
     for (auto it = spans.begin(); it != spans.end();) {
         auto spanStart = (*it)->GetStartIndex();
@@ -239,8 +239,7 @@ void MutableSpanString::ProcessSpanBaseList(std::list<RefPtr<SpanBase>>& spans, 
             it = spans.erase(it);
             continue;
         }
-        if (spanStart < intersection->first && intersection->second < spanEnd &&
-            op == SpanStringOperation::REMOVE) {
+        if (spanStart < intersection->first && intersection->second < spanEnd && op == SpanStringOperation::REMOVE) {
             auto newSpan = (*it)->GetSubSpan(end, spanEnd);
             (*it)->UpdateEndIndex(start);
             ++it;

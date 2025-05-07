@@ -16,10 +16,11 @@
 #ifndef WEBGL2_RENDERING_CONTEXT_BASE_H
 #define WEBGL2_RENDERING_CONTEXT_BASE_H
 
-#include <map>
 #include <GLES3/gl3.h>
-#include "securec.h"
+#include <map>
+
 #include "napi/n_exporter.h"
+#include "securec.h"
 
 #ifdef __cplusplus
 extern "C" {

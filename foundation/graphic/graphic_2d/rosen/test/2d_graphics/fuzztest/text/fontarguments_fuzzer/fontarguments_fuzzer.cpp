@@ -20,6 +20,7 @@
 #include <securec.h>
 
 #include "get_object.h"
+
 #include "text/font_arguments.h"
 
 namespace OHOS {

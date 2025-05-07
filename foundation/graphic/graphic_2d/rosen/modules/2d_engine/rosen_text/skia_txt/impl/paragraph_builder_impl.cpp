@@ -19,6 +19,7 @@
 #include "modules/skparagraph/include/TextStyle.h"
 #include "paragraph_impl.h"
 #include "txt/paragraph_style.h"
+
 #include "utils/txt_log.h"
 
 namespace skt = skia::textlayout;
@@ -247,8 +248,7 @@ skt::TextStyle ParagraphBuilderImpl::ConvertTextStyleToSkStyle(const TextStyle& 
     skStyle.setLocale(SkString(txt.locale.empty() ? DefaultLocale() : txt.locale.c_str()));
     skStyle.setStyleId(txt.styleId);
     skStyle.setBackgroundRect({ txt.backgroundRect.color, txt.backgroundRect.leftTopRadius,
-        txt.backgroundRect.rightTopRadius, txt.backgroundRect.rightBottomRadius,
-        txt.backgroundRect.leftBottomRadius });
+        txt.backgroundRect.rightTopRadius, txt.backgroundRect.rightBottomRadius, txt.backgroundRect.leftBottomRadius });
 
     skStyle.resetFontFeatures();
     for (const auto& ff : txt.fontFeatures.GetFontFeatures()) {
@@ -297,8 +297,7 @@ void ParagraphBuilderImpl::RecordDifferentPthreadCall(const char* caller) const
 {
     pthread_t currenetThreadId = pthread_self();
     if (threadId_ != currenetThreadId) {
-        TXT_LOGD("New pthread access paragraph builder, old %{public}lu, caller %{public}s",
-            threadId_, caller);
+        TXT_LOGD("New pthread access paragraph builder, old %{public}lu, caller %{public}s", threadId_, caller);
         threadId_ = currenetThreadId;
     }
 }

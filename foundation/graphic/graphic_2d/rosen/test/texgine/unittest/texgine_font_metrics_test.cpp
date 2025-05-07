@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "texgine_font_metrics.h"
 
@@ -24,8 +24,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexgineFontMetricsTest : public testing::Test {
-};
+class TexgineFontMetricsTest : public testing::Test {};
 
 /**
  * @tc.name:SetFontMetrics

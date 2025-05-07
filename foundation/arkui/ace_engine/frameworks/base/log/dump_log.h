@@ -68,6 +68,7 @@ public:
         {
             rdbuf(&buf_);
         }
+
     protected:
         DumpFileBuf buf_;
     };

@@ -15,8 +15,8 @@
 
 #include "intl_addon.h"
 
-#include <vector>
 #include <set>
+#include <vector>
 
 #include "icu_data.h"
 #include "log.h"
@@ -30,20 +30,18 @@
 namespace OHOS {
 namespace Global {
 namespace I18n {
-static thread_local napi_ref *g_constructor = nullptr;
+static thread_local napi_ref* g_constructor = nullptr;
 
 IntlAddon::IntlAddon() : env_(nullptr) {}
 
-IntlAddon::~IntlAddon()
-{
-}
+IntlAddon::~IntlAddon() {}
 
-void IntlAddon::Destructor(napi_env env, void *nativeObject, void *hint)
+void IntlAddon::Destructor(napi_env env, void* nativeObject, void* hint)
 {
     if (!nativeObject) {
         return;
     }
-    reinterpret_cast<IntlAddon *>(nativeObject)->~IntlAddon();
+    reinterpret_cast<IntlAddon*>(nativeObject)->~IntlAddon();
 }
 
 napi_value IntlAddon::SetProperty(napi_env env, napi_callback_info info)
@@ -102,11 +100,9 @@ napi_value IntlAddon::InitLocale(napi_env env, napi_value exports)
 napi_value IntlAddon::InitDateTimeFormat(napi_env env, napi_value exports)
 {
     napi_status status = napi_ok;
-    napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("format", FormatDateTime),
+    napi_property_descriptor properties[] = { DECLARE_NAPI_FUNCTION("format", FormatDateTime),
         DECLARE_NAPI_FUNCTION("formatRange", FormatDateTimeRange),
-        DECLARE_NAPI_FUNCTION("resolvedOptions", GetDateTimeResolvedOptions)
-    };
+        DECLARE_NAPI_FUNCTION("resolvedOptions", GetDateTimeResolvedOptions) };
 
     napi_value constructor = nullptr;
     status = napi_define_class(env, "DateTimeFormat", NAPI_AUTO_LENGTH, DateTimeFormatConstructor, nullptr,
@@ -127,11 +123,9 @@ napi_value IntlAddon::InitDateTimeFormat(napi_env env, napi_value exports)
 napi_value IntlAddon::InitRelativeTimeFormat(napi_env env, napi_value exports)
 {
     napi_status status = napi_ok;
-    napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("format", FormatRelativeTime),
+    napi_property_descriptor properties[] = { DECLARE_NAPI_FUNCTION("format", FormatRelativeTime),
         DECLARE_NAPI_FUNCTION("formatToParts", FormatToParts),
-        DECLARE_NAPI_FUNCTION("resolvedOptions", GetRelativeTimeResolvedOptions)
-    };
+        DECLARE_NAPI_FUNCTION("resolvedOptions", GetRelativeTimeResolvedOptions) };
 
     napi_value constructor = nullptr;
     status = napi_define_class(env, "RelativeTimeFormat", NAPI_AUTO_LENGTH, RelativeTimeFormatConstructor, nullptr,
@@ -152,10 +146,8 @@ napi_value IntlAddon::InitRelativeTimeFormat(napi_env env, napi_value exports)
 napi_value IntlAddon::InitNumberFormat(napi_env env, napi_value exports)
 {
     napi_status status = napi_ok;
-    napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("format", FormatNumber),
-        DECLARE_NAPI_FUNCTION("resolvedOptions", GetNumberResolvedOptions)
-    };
+    napi_property_descriptor properties[] = { DECLARE_NAPI_FUNCTION("format", FormatNumber),
+        DECLARE_NAPI_FUNCTION("resolvedOptions", GetNumberResolvedOptions) };
 
     napi_value constructor = nullptr;
     status = napi_define_class(env, "NumberFormat", NAPI_AUTO_LENGTH, NumberFormatConstructor, nullptr,
@@ -173,8 +165,8 @@ napi_value IntlAddon::InitNumberFormat(napi_env env, napi_value exports)
     return exports;
 }
 
-void GetOptionValue(napi_env env, napi_value options, const std::string &optionName,
-    std::map<std::string, std::string> &map)
+void GetOptionValue(
+    napi_env env, napi_value options, const std::string& optionName, std::map<std::string, std::string>& map)
 {
     napi_value optionValue = nullptr;
     napi_valuetype type = napi_undefined;
@@ -200,8 +192,8 @@ void GetOptionValue(napi_env env, napi_value options, const std::string &optionN
     }
 }
 
-void GetIntegerOptionValue(napi_env env, napi_value options, const std::string &optionName,
-    std::map<std::string, std::string> &map)
+void GetIntegerOptionValue(
+    napi_env env, napi_value options, const std::string& optionName, std::map<std::string, std::string>& map)
 {
     napi_value optionValue = nullptr;
     napi_valuetype type = napi_undefined;
@@ -224,8 +216,8 @@ void GetIntegerOptionValue(napi_env env, napi_value options, const std::string &
     }
 }
 
-void GetBoolOptionValue(napi_env env, napi_value options, const std::string &optionName,
-    std::map<std::string, std::string> &map)
+void GetBoolOptionValue(
+    napi_env env, napi_value options, const std::string& optionName, std::map<std::string, std::string>& map)
 {
     napi_value optionValue = nullptr;
     napi_valuetype type = napi_undefined;
@@ -247,7 +239,7 @@ void GetBoolOptionValue(napi_env env, napi_value options, const std::string &opt
     }
 }
 
-void GetDateOptionValues(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetDateOptionValues(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     GetOptionValue(env, options, "calendar", map);
     GetOptionValue(env, options, "dateStyle", map);
@@ -270,7 +262,7 @@ void GetDateOptionValues(napi_env env, napi_value options, std::map<std::string,
     GetOptionValue(env, options, "dayPeriod", map);
 }
 
-void GetRelativeTimeOptionValues(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetRelativeTimeOptionValues(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     GetOptionValue(env, options, "localeMatcher", map);
     GetOptionValue(env, options, "numeric", map);
@@ -311,7 +303,7 @@ napi_value IntlAddon::LocaleConstructor(napi_env env, napi_callback_info info)
     size_t argc = 2;
     napi_value argv[2] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -329,8 +321,7 @@ napi_value IntlAddon::LocaleConstructor(napi_env env, napi_callback_info info)
     }
     std::unique_ptr<IntlAddon> obj = nullptr;
     obj = std::make_unique<IntlAddon>();
-    status =
-        napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()), IntlAddon::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), IntlAddon::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         LOGE("Wrap IntlAddon failed");
         return nullptr;
@@ -342,8 +333,8 @@ napi_value IntlAddon::LocaleConstructor(napi_env env, napi_callback_info info)
     return thisVar;
 }
 
-bool IntlAddon::InitLocaleContext(napi_env env, napi_callback_info info, const std::string localeTag,
-    std::map<std::string, std::string> &map)
+bool IntlAddon::InitLocaleContext(
+    napi_env env, napi_callback_info info, const std::string localeTag, std::map<std::string, std::string>& map)
 {
     napi_value global = nullptr;
     napi_status status = napi_get_global(env, &global);
@@ -357,7 +348,7 @@ bool IntlAddon::InitLocaleContext(napi_env env, napi_callback_info info, const s
     return locale_ != nullptr;
 }
 
-void GetLocaleTags(napi_env env, napi_value rawLocaleTag, std::vector<std::string> &localeTags)
+void GetLocaleTags(napi_env env, napi_value rawLocaleTag, std::vector<std::string>& localeTags)
 {
     size_t len = 0;
     napi_status status = napi_get_value_string_utf8(env, rawLocaleTag, nullptr, 0, &len);
@@ -379,7 +370,7 @@ napi_value IntlAddon::DateTimeFormatConstructor(napi_env env, napi_callback_info
     size_t argc = 2;
     napi_value argv[2] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -408,8 +399,7 @@ napi_value IntlAddon::DateTimeFormatConstructor(napi_env env, napi_callback_info
     }
     std::unique_ptr<IntlAddon> obj = nullptr;
     obj = std::make_unique<IntlAddon>();
-    status =
-        napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()), IntlAddon::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), IntlAddon::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         LOGE("Wrap IntlAddon failed");
         return nullptr;
@@ -422,8 +412,8 @@ napi_value IntlAddon::DateTimeFormatConstructor(napi_env env, napi_callback_info
     return thisVar;
 }
 
-bool IntlAddon::InitDateTimeFormatContext(napi_env env, napi_callback_info info, std::vector<std::string> localeTags,
-    std::map<std::string, std::string> &map)
+bool IntlAddon::InitDateTimeFormatContext(
+    napi_env env, napi_callback_info info, std::vector<std::string> localeTags, std::map<std::string, std::string>& map)
 {
     napi_value global = nullptr;
     napi_status status = napi_get_global(env, &global);
@@ -442,7 +432,7 @@ napi_value IntlAddon::RelativeTimeFormatConstructor(napi_env env, napi_callback_
     size_t argc = 2;
     napi_value argv[2] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -471,8 +461,7 @@ napi_value IntlAddon::RelativeTimeFormatConstructor(napi_env env, napi_callback_
     }
     std::unique_ptr<IntlAddon> obj = nullptr;
     obj = std::make_unique<IntlAddon>();
-    status =
-        napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()), IntlAddon::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), IntlAddon::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         LOGE("Wrap IntlAddon failed");
         return nullptr;
@@ -485,8 +474,8 @@ napi_value IntlAddon::RelativeTimeFormatConstructor(napi_env env, napi_callback_
     return thisVar;
 }
 
-bool IntlAddon::InitRelativeTimeFormatContext(napi_env env, napi_callback_info info,
-    std::vector<std::string> localeTags, std::map<std::string, std::string> &map)
+bool IntlAddon::InitRelativeTimeFormatContext(
+    napi_env env, napi_callback_info info, std::vector<std::string> localeTags, std::map<std::string, std::string>& map)
 {
     env_ = env;
     relativetimefmt_ = std::make_unique<RelativeTimeFormat>(localeTags, map);
@@ -499,15 +488,15 @@ napi_value IntlAddon::FormatDateTime(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    
+
     int64_t milliseconds = GetMilliseconds(env, argv, 0);
     if (milliseconds == -1) {
         return nullptr;
     }
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->datefmt_) {
         LOGE("Get DateTimeFormat object failed");
         return nullptr;
@@ -527,7 +516,7 @@ napi_value IntlAddon::FormatDateTimeRange(napi_env env, napi_callback_info info)
     size_t argc = 2;
     napi_value argv[2] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (argc < 2) {
         LOGE("Parameter wrong");
@@ -538,8 +527,8 @@ napi_value IntlAddon::FormatDateTimeRange(napi_env env, napi_callback_info info)
     if (firstMilliseconds == -1 || secondMilliseconds == -1) {
         return nullptr;
     }
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->datefmt_) {
         LOGE("Get DateTimeFormat object failed");
         return nullptr;
@@ -554,7 +543,7 @@ napi_value IntlAddon::FormatDateTimeRange(napi_env env, napi_callback_info info)
     return result;
 }
 
-void GetNumberOptionValues(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetNumberOptionValues(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     GetOptionValue(env, options, "currency", map);
     GetOptionValue(env, options, "currencySign", map);
@@ -581,7 +570,7 @@ napi_value IntlAddon::NumberFormatConstructor(napi_env env, napi_callback_info i
     size_t argc = 2;
     napi_value argv[2] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -611,8 +600,7 @@ napi_value IntlAddon::NumberFormatConstructor(napi_env env, napi_callback_info i
     }
     std::unique_ptr<IntlAddon> obj = nullptr;
     obj = std::make_unique<IntlAddon>();
-    status =
-        napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()), IntlAddon::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), IntlAddon::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         LOGE("Wrap IntlAddon failed");
         return nullptr;
@@ -625,8 +613,8 @@ napi_value IntlAddon::NumberFormatConstructor(napi_env env, napi_callback_info i
     return thisVar;
 }
 
-bool IntlAddon::InitNumberFormatContext(napi_env env, napi_callback_info info, std::vector<std::string> localeTags,
-    std::map<std::string, std::string> &map)
+bool IntlAddon::InitNumberFormatContext(
+    napi_env env, napi_callback_info info, std::vector<std::string> localeTags, std::map<std::string, std::string>& map)
 {
     napi_value global = nullptr;
     napi_status status = napi_get_global(env, &global);
@@ -640,7 +628,7 @@ bool IntlAddon::InitNumberFormatContext(napi_env env, napi_callback_info info, s
     return numberfmt_ != nullptr;
 }
 
-int64_t IntlAddon::GetMilliseconds(napi_env env, napi_value *argv, int index)
+int64_t IntlAddon::GetMilliseconds(napi_env env, napi_value* argv, int index)
 {
     napi_value funcGetDateInfo = nullptr;
     napi_status status = napi_get_named_property(env, argv[index], "getTime", &funcGetDateInfo);
@@ -668,11 +656,11 @@ napi_value IntlAddon::GetLanguage(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->locale_) {
         LOGE("Get Locale object failed");
         return nullptr;
@@ -693,11 +681,11 @@ napi_value IntlAddon::GetScript(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->locale_) {
         LOGE("Get Locale object failed");
         return nullptr;
@@ -718,11 +706,11 @@ napi_value IntlAddon::GetRegion(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->locale_) {
         LOGE("Get Locale object failed");
         return nullptr;
@@ -743,11 +731,11 @@ napi_value IntlAddon::GetBaseName(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->locale_) {
         LOGE("Get Locale object failed");
         return nullptr;
@@ -768,11 +756,11 @@ napi_value IntlAddon::GetCalendar(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->locale_) {
         LOGE("Get Locale object failed");
         return nullptr;
@@ -793,11 +781,11 @@ napi_value IntlAddon::GetCollation(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->locale_) {
         LOGE("Get Locale object failed");
         return nullptr;
@@ -818,11 +806,11 @@ napi_value IntlAddon::GetHourCycle(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->locale_) {
         LOGE("Get Locale object failed");
         return nullptr;
@@ -843,11 +831,11 @@ napi_value IntlAddon::GetNumberingSystem(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->locale_) {
         LOGE("Get Locale object failed");
         return nullptr;
@@ -868,11 +856,11 @@ napi_value IntlAddon::GetNumeric(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->locale_) {
         LOGE("Get Locale object failed");
         return nullptr;
@@ -893,11 +881,11 @@ napi_value IntlAddon::GetCaseFirst(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->locale_) {
         LOGE("Get Locale object failed");
         return nullptr;
@@ -917,11 +905,11 @@ napi_value IntlAddon::ToString(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->locale_) {
         LOGE("Get Locale object failed");
         return nullptr;
@@ -942,11 +930,11 @@ napi_value IntlAddon::Maximize(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->locale_) {
         LOGE("Get Locale object failed");
         return nullptr;
@@ -979,11 +967,11 @@ napi_value IntlAddon::Minimize(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->locale_) {
         LOGE("Get Locale object failed");
         return nullptr;
@@ -1011,8 +999,8 @@ napi_value IntlAddon::Minimize(napi_env env, napi_callback_info info)
     return result;
 }
 
-void SetOptionProperties(napi_env env, napi_value &result, std::map<std::string, std::string> &options,
-    const std::string &option)
+void SetOptionProperties(
+    napi_env env, napi_value& result, std::map<std::string, std::string>& options, const std::string& option)
 {
     if (options.count(option) > 0) {
         std::string optionValue = options[option];
@@ -1026,8 +1014,8 @@ void SetOptionProperties(napi_env env, napi_value &result, std::map<std::string,
     }
 }
 
-void SetIntegerOptionProperties(napi_env env, napi_value &result, std::map<std::string, std::string> &options,
-    const std::string &option)
+void SetIntegerOptionProperties(
+    napi_env env, napi_value& result, std::map<std::string, std::string>& options, const std::string& option)
 {
     if (options.count(option) > 0) {
         std::string optionValue = options[option];
@@ -1042,8 +1030,8 @@ void SetIntegerOptionProperties(napi_env env, napi_value &result, std::map<std::
     }
 }
 
-void SetBooleanOptionProperties(napi_env env, napi_value &result, std::map<std::string, std::string> &options,
-    const std::string &option)
+void SetBooleanOptionProperties(
+    napi_env env, napi_value& result, std::map<std::string, std::string>& options, const std::string& option)
 {
     if (options.count(option) > 0) {
         std::string optionValue = options[option];
@@ -1063,11 +1051,11 @@ napi_value IntlAddon::GetRelativeTimeResolvedOptions(napi_env env, napi_callback
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->relativetimefmt_) {
         LOGE("Get RelativeTimeFormat object failed");
         return nullptr;
@@ -1088,11 +1076,11 @@ napi_value IntlAddon::GetDateTimeResolvedOptions(napi_env env, napi_callback_inf
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->datefmt_) {
         LOGE("Get DateTimeFormat object failed");
         return nullptr;
@@ -1129,11 +1117,11 @@ napi_value IntlAddon::GetNumberResolvedOptions(napi_env env, napi_callback_info 
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->numberfmt_) {
         LOGE("Get NumberFormat object failed");
         return nullptr;
@@ -1169,12 +1157,12 @@ napi_value IntlAddon::FormatNumber(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     double number = 0;
     napi_get_value_double(env, argv[0], &number);
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->numberfmt_) {
         LOGE("Get NumberFormat object failed");
         return nullptr;
@@ -1189,7 +1177,7 @@ napi_value IntlAddon::FormatNumber(napi_env env, napi_callback_info info)
     return result;
 }
 
-void GetCollatorLocaleMatcher(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetCollatorLocaleMatcher(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     GetOptionValue(env, options, "localeMatcher", map);
     auto it = map.find("localeMatcher");
@@ -1204,7 +1192,7 @@ void GetCollatorLocaleMatcher(napi_env env, napi_value options, std::map<std::st
     }
 }
 
-void GetCollatorUsage(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetCollatorUsage(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     GetOptionValue(env, options, "usage", map);
     auto it = map.find("usage");
@@ -1219,7 +1207,7 @@ void GetCollatorUsage(napi_env env, napi_value options, std::map<std::string, st
     }
 }
 
-void GetCollatorSensitivity(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetCollatorSensitivity(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     GetOptionValue(env, options, "sensitivity", map);
     auto it = map.find("sensitivity");
@@ -1234,7 +1222,7 @@ void GetCollatorSensitivity(napi_env env, napi_value options, std::map<std::stri
     }
 }
 
-void GetCollatorIgnorePunctuation(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetCollatorIgnorePunctuation(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     GetBoolOptionValue(env, options, "ignorePunctuation", map);
     auto it = map.find("ignorePunctuation");
@@ -1249,7 +1237,7 @@ void GetCollatorIgnorePunctuation(napi_env env, napi_value options, std::map<std
     }
 }
 
-void GetCollatorNumeric(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetCollatorNumeric(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     GetBoolOptionValue(env, options, "numeric", map);
     auto it = map.find("numeric");
@@ -1262,7 +1250,7 @@ void GetCollatorNumeric(napi_env env, napi_value options, std::map<std::string, 
     }
 }
 
-void GetCollatorCaseFirst(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetCollatorCaseFirst(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     GetOptionValue(env, options, "caseFirst", map);
     auto it = map.find("caseFirst");
@@ -1275,7 +1263,7 @@ void GetCollatorCaseFirst(napi_env env, napi_value options, std::map<std::string
     }
 }
 
-void GetCollatorCollation(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetCollatorCollation(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     GetOptionValue(env, options, "collation", map);
     auto it = map.find("collation");
@@ -1304,7 +1292,7 @@ void GetCollatorCollation(napi_env env, napi_value options, std::map<std::string
     }
 }
 
-void GetCollatorOptionValue(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetCollatorOptionValue(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     GetCollatorLocaleMatcher(env, options, map);
     GetCollatorUsage(env, options, map);
@@ -1318,10 +1306,8 @@ void GetCollatorOptionValue(napi_env env, napi_value options, std::map<std::stri
 napi_value IntlAddon::InitCollator(napi_env env, napi_value exports)
 {
     napi_status status = napi_ok;
-    napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("compare", CompareString),
-        DECLARE_NAPI_FUNCTION("resolvedOptions", GetCollatorResolvedOptions)
-    };
+    napi_property_descriptor properties[] = { DECLARE_NAPI_FUNCTION("compare", CompareString),
+        DECLARE_NAPI_FUNCTION("resolvedOptions", GetCollatorResolvedOptions) };
 
     napi_value constructor;
     status = napi_define_class(env, "Collator", NAPI_AUTO_LENGTH, CollatorConstructor, nullptr,
@@ -1344,7 +1330,7 @@ napi_value IntlAddon::CollatorConstructor(napi_env env, napi_callback_info info)
     size_t argc = 2;
     napi_value argv[2] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -1373,8 +1359,7 @@ napi_value IntlAddon::CollatorConstructor(napi_env env, napi_callback_info info)
     }
     std::unique_ptr<IntlAddon> obj = nullptr;
     obj = std::make_unique<IntlAddon>();
-    status =
-        napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()), IntlAddon::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), IntlAddon::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         LOGE("Wrap IntlAddon failed");
         return nullptr;
@@ -1387,8 +1372,8 @@ napi_value IntlAddon::CollatorConstructor(napi_env env, napi_callback_info info)
     return thisVar;
 }
 
-bool IntlAddon::InitCollatorContext(napi_env env, napi_callback_info info, std::vector<std::string> localeTags,
-    std::map<std::string, std::string> &map)
+bool IntlAddon::InitCollatorContext(
+    napi_env env, napi_callback_info info, std::vector<std::string> localeTags, std::map<std::string, std::string>& map)
 {
     napi_value global = nullptr;
     napi_status status = napi_get_global(env, &global);
@@ -1402,7 +1387,7 @@ bool IntlAddon::InitCollatorContext(napi_env env, napi_callback_info info, std::
     return collator_ != nullptr;
 }
 
-bool GetStringParameter(napi_env env, napi_value value, std::vector<char> &buf)
+bool GetStringParameter(napi_env env, napi_value value, std::vector<char>& buf)
 {
     napi_valuetype valueType = napi_valuetype::napi_undefined;
     napi_typeof(env, value, &valueType);
@@ -1431,7 +1416,7 @@ napi_value IntlAddon::FormatRelativeTime(napi_env env, napi_callback_info info)
     size_t argc = 2;
     napi_value argv[2] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_status status;
     double number;
@@ -1444,8 +1429,8 @@ napi_value IntlAddon::FormatRelativeTime(napi_env env, napi_callback_info info)
     if (!GetStringParameter(env, argv[1], unit)) {
         return nullptr;
     }
-    IntlAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->relativetimefmt_) {
         LOGE("Get RelativeTimeFormat object failed");
         return nullptr;
@@ -1460,8 +1445,8 @@ napi_value IntlAddon::FormatRelativeTime(napi_env env, napi_callback_info info)
     return result;
 }
 
-void IntlAddon::FillInArrayElement(napi_env env, napi_value &result, napi_status &status,
-    const std::vector<std::vector<std::string>> &timeVector)
+void IntlAddon::FillInArrayElement(
+    napi_env env, napi_value& result, napi_status& status, const std::vector<std::vector<std::string>>& timeVector)
 {
     for (size_t i = 0; i < timeVector.size(); i++) {
         napi_value value = nullptr;
@@ -1509,7 +1494,7 @@ napi_value IntlAddon::FormatToParts(napi_env env, napi_callback_info info)
     size_t argc = 2;
     napi_value argv[2] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     double number = 0;
     napi_get_value_double(env, argv[0], &number);
@@ -1517,8 +1502,8 @@ napi_value IntlAddon::FormatToParts(napi_env env, napi_callback_info info)
     if (!GetStringParameter(env, argv[1], unit)) {
         return nullptr;
     }
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->relativetimefmt_) {
         LOGE("Get RelativeTimeFormat object failed");
         return nullptr;
@@ -1540,7 +1525,7 @@ napi_value IntlAddon::CompareString(napi_env env, napi_callback_info info)
     size_t argc = 2;
     napi_value argv[2] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
     std::vector<char> first;
@@ -1553,8 +1538,8 @@ napi_value IntlAddon::CompareString(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->collator_) {
         LOGE("Get Collator object failed");
         return nullptr;
@@ -1576,11 +1561,11 @@ napi_value IntlAddon::GetCollatorResolvedOptions(napi_env env, napi_callback_inf
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    IntlAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->collator_) {
         LOGE("Get Collator object failed");
         return nullptr;
@@ -1600,7 +1585,7 @@ napi_value IntlAddon::GetCollatorResolvedOptions(napi_env env, napi_callback_inf
     return result;
 }
 
-void GetPluralRulesType(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetPluralRulesType(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     GetOptionValue(env, options, "type", map);
     auto it = map.find("type");
@@ -1615,14 +1600,14 @@ void GetPluralRulesType(napi_env env, napi_value options, std::map<std::string, 
     }
 }
 
-void GetPluralRulesInteger(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetPluralRulesInteger(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     GetIntegerOptionValue(env, options, "minimumIntegerDigits", map);
     auto it = map.find("minimumIntegerDigits");
     if (it != map.end()) {
         std::string minimumIntegerDigits = it->second;
         int n = std::stoi(minimumIntegerDigits);
-        if (n < 1 || n > 21) {  // the valid range of minimumIntegerDigits is [1, 21]
+        if (n < 1 || n > 21) { // the valid range of minimumIntegerDigits is [1, 21]
             LOGE("invalid minimumIntegerDigits");
             return;
         }
@@ -1631,14 +1616,14 @@ void GetPluralRulesInteger(napi_env env, napi_value options, std::map<std::strin
     }
 }
 
-void GetPluralRulesFractions(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetPluralRulesFractions(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     GetIntegerOptionValue(env, options, "minimumFractionDigits", map);
     auto it = map.find("minimumFractionDigits");
     if (it != map.end()) {
         std::string minimumFractionDigits = it->second;
         int n = std::stoi(minimumFractionDigits);
-        if (n < 0 || n > 20) {  // the valid range of minimumFractionDigits is [0, 20]
+        if (n < 0 || n > 20) { // the valid range of minimumFractionDigits is [0, 20]
             LOGE("invalid minimumFractionDigits");
             return;
         }
@@ -1649,14 +1634,14 @@ void GetPluralRulesFractions(napi_env env, napi_value options, std::map<std::str
     if (it != map.end()) {
         std::string maximumFractionDigits = it->second;
         int n = std::stoi(maximumFractionDigits);
-        if (n < 0 || n > 20) {  // the valid range of maximumFractionDigits is [0, 20]
+        if (n < 0 || n > 20) { // the valid range of maximumFractionDigits is [0, 20]
             LOGE("invalid maximumFractionDigits");
             return;
         }
     }
 }
 
-void GetPluralRulesSignificant(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetPluralRulesSignificant(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     int minSignificant = -1;
     GetIntegerOptionValue(env, options, "minimumSignificantDigits", map);
@@ -1687,7 +1672,7 @@ void GetPluralRulesSignificant(napi_env env, napi_value options, std::map<std::s
     }
 }
 
-void GetPluralRulesOptionValues(napi_env env, napi_value options, std::map<std::string, std::string> &map)
+void GetPluralRulesOptionValues(napi_env env, napi_value options, std::map<std::string, std::string>& map)
 {
     GetCollatorLocaleMatcher(env, options, map);
     GetPluralRulesType(env, options, map);
@@ -1699,9 +1684,7 @@ void GetPluralRulesOptionValues(napi_env env, napi_value options, std::map<std::
 napi_value IntlAddon::InitPluralRules(napi_env env, napi_value exports)
 {
     napi_status status = napi_ok;
-    napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("select", Select)
-    };
+    napi_property_descriptor properties[] = { DECLARE_NAPI_FUNCTION("select", Select) };
 
     napi_value constructor = nullptr;
     status = napi_define_class(env, "PluralRules", NAPI_AUTO_LENGTH, PluralRulesConstructor, nullptr,
@@ -1724,7 +1707,7 @@ napi_value IntlAddon::PluralRulesConstructor(napi_env env, napi_callback_info in
     size_t argc = 2;
     napi_value argv[2] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -1753,8 +1736,7 @@ napi_value IntlAddon::PluralRulesConstructor(napi_env env, napi_callback_info in
     }
     std::unique_ptr<IntlAddon> obj = nullptr;
     obj = std::make_unique<IntlAddon>();
-    status =
-        napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()), IntlAddon::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), IntlAddon::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         LOGE("Wrap IntlAddon failed");
         return nullptr;
@@ -1767,8 +1749,8 @@ napi_value IntlAddon::PluralRulesConstructor(napi_env env, napi_callback_info in
     return thisVar;
 }
 
-bool IntlAddon::InitPluralRulesContext(napi_env env, napi_callback_info info, std::vector<std::string> localeTags,
-    std::map<std::string, std::string> &map)
+bool IntlAddon::InitPluralRulesContext(
+    napi_env env, napi_callback_info info, std::vector<std::string> localeTags, std::map<std::string, std::string>& map)
 {
     napi_value global = nullptr;
     napi_status status = napi_get_global(env, &global);
@@ -1787,7 +1769,7 @@ napi_value IntlAddon::Select(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_valuetype valueType = napi_valuetype::napi_undefined;
     napi_typeof(env, argv[0], &valueType);
@@ -1803,8 +1785,8 @@ napi_value IntlAddon::Select(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    IntlAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    IntlAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->pluralrules_) {
         LOGE("Get PluralRules object failed");
         return nullptr;
@@ -1830,15 +1812,13 @@ napi_value Init(napi_env env, napi_value exports)
     return IntlAddon::InitPluralRules(env, val);
 }
 
-static napi_module g_intlModule = {
-    .nm_version = 1,
+static napi_module g_intlModule = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = Init,
     .nm_modname = "intl",
     .nm_priv = nullptr,
-    .reserved = { 0 }
-};
+    .reserved = { 0 } };
 
 #ifdef ANDROID_PLATFORM
 static void INTLPluginJniRegister()

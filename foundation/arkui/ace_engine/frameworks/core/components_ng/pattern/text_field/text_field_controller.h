@@ -48,6 +48,7 @@ public:
     void StopEditing() override;
 
     void SetPasswordState(bool flag) override;
+
 private:
     WeakPtr<Pattern> pattern_;
 };

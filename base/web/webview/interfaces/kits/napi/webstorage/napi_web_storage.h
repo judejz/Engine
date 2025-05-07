@@ -66,21 +66,21 @@ private:
     static napi_value JsDeleteAllData(napi_env env, napi_callback_info info);
     static napi_value JsDeleteOrigin(napi_env env, napi_callback_info info);
     static napi_value GetErrorCodeValue(napi_env env, int errCode);
-    static void ExecuteGetOrigins(napi_env env, void *data);
-    static void GetNapiWebStorageOriginForResult(napi_env env,
-        const std::vector<NapiWebStorageOrigin> &info, napi_value result);
-    static void GetOriginComplete(napi_env env, napi_status status, void *data);
-    static void GetOriginsPromiseComplete(napi_env env, napi_status status, void *data);
-    static napi_value GetOriginsAsync(napi_env env, napi_value *argv);
+    static void ExecuteGetOrigins(napi_env env, void* data);
+    static void GetNapiWebStorageOriginForResult(
+        napi_env env, const std::vector<NapiWebStorageOrigin>& info, napi_value result);
+    static void GetOriginComplete(napi_env env, napi_status status, void* data);
+    static void GetOriginsPromiseComplete(napi_env env, napi_status status, void* data);
+    static napi_value GetOriginsAsync(napi_env env, napi_value* argv);
     static napi_value GetOriginsPromise(napi_env env);
     static napi_value JsGetOrigins(napi_env env, napi_callback_info info);
-    static void ExecuteGetOriginUsageOrQuota(napi_env env, void *data);
-    static void GetOriginUsageOrQuotaComplete(napi_env env, napi_status status, void *data);
-    static void GetOriginUsageOrQuotaPromiseComplete(napi_env env, napi_status status, void *data);
-    static napi_value GetOriginUsageOrQuotaAsync(napi_env env,
-        napi_value *argv, const std::string& origin, bool isQuato);
-    static napi_value GetOriginUsageOrQuotaPromise(napi_env env,
-        napi_value *argv, const std::string& origin, bool isQuato);
+    static void ExecuteGetOriginUsageOrQuota(napi_env env, void* data);
+    static void GetOriginUsageOrQuotaComplete(napi_env env, napi_status status, void* data);
+    static void GetOriginUsageOrQuotaPromiseComplete(napi_env env, napi_status status, void* data);
+    static napi_value GetOriginUsageOrQuotaAsync(
+        napi_env env, napi_value* argv, const std::string& origin, bool isQuato);
+    static napi_value GetOriginUsageOrQuotaPromise(
+        napi_env env, napi_value* argv, const std::string& origin, bool isQuato);
     static napi_value JsGetOriginUsageOrQuota(napi_env env, napi_callback_info info, bool isQuato);
     static napi_value JsGetOriginQuota(napi_env env, napi_callback_info info);
     static napi_value JsGetOriginUsage(napi_env env, napi_callback_info info);

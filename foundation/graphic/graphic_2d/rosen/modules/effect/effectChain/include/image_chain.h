@@ -17,6 +17,7 @@
 #define IMAGE_CHAIN_H
 
 #include <memory>
+
 #include "algo_filter.h"
 #include "input.h"
 

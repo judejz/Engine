@@ -587,13 +587,13 @@ public:
     void KeyboardReDispatch(std::shared_ptr<OHOS::NWeb::NWebKeyEvent> event, bool isUsed) override;
 
     void OnInterceptKeyboardAttach(const std::shared_ptr<OHOS::NWeb::NWebCustomKeyboardHandler> keyboardHandler,
-        const std::map<std::string, std::string> &attributes, bool &useSystemKeyboard, int32_t &enterKeyType) override;
+        const std::map<std::string, std::string>& attributes, bool& useSystemKeyboard, int32_t& enterKeyType) override;
 
     void OnCustomKeyboardAttach() override;
 
     void OnCustomKeyboardClose() override;
 
-    void OnAdsBlocked(const std::string &url, const std::vector<std::string> &adsBlocked) override;
+    void OnAdsBlocked(const std::string& url, const std::vector<std::string>& adsBlocked) override;
 
     void OnCursorUpdate(double x, double y, double width, double height) override;
 

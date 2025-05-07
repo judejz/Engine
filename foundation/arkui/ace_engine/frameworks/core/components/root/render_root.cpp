@@ -16,6 +16,7 @@
 #include "core/components/root/render_root.h"
 
 #include "root_component.h"
+
 #include "base/log/log.h"
 #include "core/animation/curve.h"
 #include "core/animation/curve_animation.h"

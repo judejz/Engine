@@ -45,22 +45,14 @@ void ShowPrevious(ArkUINodeHandle controller)
 namespace NodeModifier {
 const ArkUISwiperControllerModifier* GetSwiperControllerModifier()
 {
-    static const ArkUISwiperControllerModifier modifier = {
-        GetSwiperController,
-        ShowNext,
-        ShowPrevious
-    };
+    static const ArkUISwiperControllerModifier modifier = { GetSwiperController, ShowNext, ShowPrevious };
     return &modifier;
 }
 
 const CJUISwiperControllerModifier* GetCJUISwiperControllerModifier()
 {
-    static const CJUISwiperControllerModifier modifier = {
-        GetSwiperController,
-        ShowNext,
-        ShowPrevious
-    };
+    static const CJUISwiperControllerModifier modifier = { GetSwiperController, ShowNext, ShowPrevious };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

@@ -38,8 +38,7 @@ public:
     void PerformLayout() override;
 
 protected:
-    double GetMaxWidthBasedOnGridType(
-        const RefPtr<GridColumnInfo>& info, GridSizeType type) const;
+    double GetMaxWidthBasedOnGridType(const RefPtr<GridColumnInfo>& info, GridSizeType type) const;
 
 private:
     void LayoutChildren();

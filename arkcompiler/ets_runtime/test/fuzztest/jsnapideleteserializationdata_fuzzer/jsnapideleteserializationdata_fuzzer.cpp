@@ -22,35 +22,34 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void JSNApiDeleteSerializationDataFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        double input = 0;
-        const uint32_t doubleTypeSize = 8; // 8 : size of double type
-        if (size > doubleTypeSize) {
-            size = doubleTypeSize;
-        }
-        if (memcpy_s(&input, doubleTypeSize, data, size) != 0) {
-            std::cout << "memcpy_s failed";
-            UNREACHABLE();
-        }
-        Local<JSValueRef> value(NumberRef::New(vm, input));
-        Local<JSValueRef> transfer(JSValueRef::Undefined(vm));
-        void* serializationData = JSNApi::SerializeValue(vm, value, transfer, JSValueRef::Undefined(vm));
-        JSNApi::DeleteSerializationData(serializationData);
-        JSNApi::DestroyJSVM(vm);
-    }
+void JSNApiDeleteSerializationDataFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  double input = 0;
+  const uint32_t doubleTypeSize = 8; // 8 : size of double type
+  if (size > doubleTypeSize) {
+    size = doubleTypeSize;
+  }
+  if (memcpy_s(&input, doubleTypeSize, data, size) != 0) {
+    std::cout << "memcpy_s failed";
+    UNREACHABLE();
+  }
+  Local<JSValueRef> value(NumberRef::New(vm, input));
+  Local<JSValueRef> transfer(JSValueRef::Undefined(vm));
+  void *serializationData =
+      JSNApi::SerializeValue(vm, value, transfer, JSValueRef::Undefined(vm));
+  JSNApi::DeleteSerializationData(serializationData);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSNApiDeleteSerializationDataFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSNApiDeleteSerializationDataFuzzTest(data, size);
+  return 0;
 }

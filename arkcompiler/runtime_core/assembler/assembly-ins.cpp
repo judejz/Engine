@@ -83,8 +83,7 @@ std::string panda::pandasm::Ins::OperandsToString(bool print_args, size_t first_
     return ss.str();
 }
 
-std::string panda::pandasm::Ins::RegToString(size_t idx, bool is_first, bool print_args,
-                                             size_t first_arg_idx) const
+std::string panda::pandasm::Ins::RegToString(size_t idx, bool is_first, bool print_args, size_t first_arg_idx) const
 {
     if (idx >= regs.size()) {
         return std::string("");

@@ -18,18 +18,18 @@
 
 #include <memory>
 
-#include "plugin/common/plugin_types.h"
-#include "plugin/common/plugin_tags.h"
 #include "plugin/common/plugin_buffer.h"
+#include "plugin/common/plugin_tags.h"
+#include "plugin/common/plugin_types.h"
 #include "plugin/core/base.h"
 
 namespace OHOS {
 namespace Media {
 namespace Plugin {
 struct DataCallbackHelper {
-    virtual ~DataCallbackHelper() = default;
-    virtual void OnInputBufferDone(const std::shared_ptr<Buffer> &input) = 0;
-    virtual void OnOutputBufferDone(const std::shared_ptr<Buffer> &output) = 0;
+  virtual ~DataCallbackHelper() = default;
+  virtual void OnInputBufferDone(const std::shared_ptr<Buffer> &input) = 0;
+  virtual void OnOutputBufferDone(const std::shared_ptr<Buffer> &output) = 0;
 };
 
 struct CodecPlugin;
@@ -38,29 +38,31 @@ struct DataCallback;
 
 class Codec : public Base {
 public:
-    Codec(const Codec &) = delete;
+  Codec(const Codec &) = delete;
 
-    Codec operator=(const Codec &) = delete;
+  Codec operator=(const Codec &) = delete;
 
-    ~Codec() override = default;
+  ~Codec() override = default;
 
-    Status QueueInputBuffer(const std::shared_ptr<Buffer>& inputBuffer, int32_t timeoutMs);
+  Status QueueInputBuffer(const std::shared_ptr<Buffer> &inputBuffer,
+                          int32_t timeoutMs);
 
-    Status QueueOutputBuffer(const std::shared_ptr<Buffer>& outputBuffers, int32_t timeoutMs);
+  Status QueueOutputBuffer(const std::shared_ptr<Buffer> &outputBuffers,
+                           int32_t timeoutMs);
 
-    Status Flush();
+  Status Flush();
 
-    Status SetDataCallback(DataCallbackHelper* dataCallback);
-
-private:
-    friend class PluginManager;
-
-    Codec(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<CodecPlugin> plugin);
+  Status SetDataCallback(DataCallbackHelper *dataCallback);
 
 private:
-    std::shared_ptr<CodecPlugin> codec_;
+  friend class PluginManager;
 
-    std::shared_ptr<DataCallback> dataCallback_;
+  Codec(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<CodecPlugin> plugin);
+
+private:
+  std::shared_ptr<CodecPlugin> codec_;
+
+  std::shared_ptr<DataCallback> dataCallback_;
 };
 } // namespace Plugin
 } // namespace Media

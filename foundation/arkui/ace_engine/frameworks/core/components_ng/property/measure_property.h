@@ -286,12 +286,16 @@ struct MeasureProperty {
 #if !defined(PREVIEW)
             /* no fixed attr below */
             if (!filter.IsFastFilter()) {
-                std::string width = selfIdealSize.has_value() ?
-                    (selfIdealSize.value().Width().has_value() ?
-                    selfIdealSize.value().Width().value().ToString() : "-") : "-";
-                std::string height = selfIdealSize.has_value() ?
-                    (selfIdealSize.value().Height().has_value() ?
-                    selfIdealSize.value().Height().value().ToString() : "-") : "-";
+                std::string width =
+                    selfIdealSize.has_value()
+                        ? (selfIdealSize.value().Width().has_value() ? selfIdealSize.value().Width().value().ToString()
+                                                                     : "-")
+                        : "-";
+                std::string height = selfIdealSize.has_value()
+                                         ? (selfIdealSize.value().Height().has_value()
+                                                   ? selfIdealSize.value().Height().value().ToString()
+                                                   : "-")
+                                         : "-";
                 json->PutExtAttr("width", width.c_str(), filter);
                 json->PutExtAttr("height", height.c_str(), filter);
 
@@ -428,10 +432,10 @@ struct PaddingPropertyT {
             return "0.0";
         }
         auto jsonValue = JsonUtil::Create(true);
-        jsonValue->Put("top", top.has_value() ? top->ToString().c_str() : T{}.ToString().c_str());
-        jsonValue->Put("right", right.has_value() ? right->ToString().c_str() : T{}.ToString().c_str());
-        jsonValue->Put("bottom", bottom.has_value() ? bottom->ToString().c_str() : T{}.ToString().c_str());
-        jsonValue->Put("left", left.has_value() ? left->ToString().c_str() : T{}.ToString().c_str());
+        jsonValue->Put("top", top.has_value() ? top->ToString().c_str() : T {}.ToString().c_str());
+        jsonValue->Put("right", right.has_value() ? right->ToString().c_str() : T {}.ToString().c_str());
+        jsonValue->Put("bottom", bottom.has_value() ? bottom->ToString().c_str() : T {}.ToString().c_str());
+        jsonValue->Put("left", left.has_value() ? left->ToString().c_str() : T {}.ToString().c_str());
         return jsonValue->ToString();
     }
 
@@ -542,7 +546,7 @@ struct PaddingPropertyT<float> {
     bool HasValue() const
     {
         return (left && !NearZero(left.value())) || (right && !NearZero(right.value())) ||
-            (top && !NearZero(top.value())) || (bottom && !NearZero(bottom.value()));
+               (top && !NearZero(top.value())) || (bottom && !NearZero(bottom.value()));
     }
 
     void Reset()

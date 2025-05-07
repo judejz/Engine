@@ -37,7 +37,6 @@ CJ_EXPORT void FFICJVectorNativeLinearGradientSetElement(
     VectorNativeLinearGradientHandle vec, int64_t index, NativeLinearGradient linearGradient);
 CJ_EXPORT void FFICJVectorNativeLinearGradientDelete(VectorNativeLinearGradientHandle vec);
 
-
 struct NativeDataPanelShadow {
     double radius;
     double offsetX;

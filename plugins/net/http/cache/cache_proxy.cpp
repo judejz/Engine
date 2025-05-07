@@ -39,11 +39,11 @@ std::condition_variable g_cacheThreadCondition;
 std::condition_variable g_cacheNeedRunCondition;
 static std::shared_ptr<LRUCacheDiskHandler> DISK_LRU_CACHE = nullptr;
 
-CacheProxy::CacheProxy(HttpRequestOptions &requestOptions) : strategy_(requestOptions)
+CacheProxy::CacheProxy(HttpRequestOptions& requestOptions) : strategy_(requestOptions)
 {
     std::string str = requestOptions.GetUrl() + HttpConstant::HTTP_LINE_SEPARATOR +
-                    CommonUtils::ToLower(requestOptions.GetMethod()) + HttpConstant::HTTP_LINE_SEPARATOR;
-    for (const auto &p : requestOptions.GetHeader()) {
+                      CommonUtils::ToLower(requestOptions.GetMethod()) + HttpConstant::HTTP_LINE_SEPARATOR;
+    for (const auto& p : requestOptions.GetHeader()) {
         str += p.first + HttpConstant::HTTP_HEADER_SEPARATOR + p.second + HttpConstant::HTTP_LINE_SEPARATOR;
     }
     str += std::to_string(requestOptions.GetHttpVersion());
@@ -93,7 +93,7 @@ bool CacheProxy::ReadResponseFromCache(RequestContext* context)
     return false;
 }
 
-void CacheProxy::WriteResponseToCache(const HttpResponse &response)
+void CacheProxy::WriteResponseToCache(const HttpResponse& response)
 {
     if (!g_cacheIsRunning.load()) {
         return;

@@ -21,28 +21,26 @@
 #include "filemgmt_libhilog.h"
 
 namespace OHOS::FileManagement {
-template<typename T, typename... Args>
-std::shared_ptr<T> CreateSharedPtr(Args&&... args)
-{
-    std::shared_ptr<T> sPtr = nullptr;
-    try {
-        sPtr = std::make_shared<T>(std::forward<Args>(args)...);
-    } catch (const std::bad_alloc&) {
-        return nullptr;
-    }
-    return sPtr;
+template <typename T, typename... Args>
+std::shared_ptr<T> CreateSharedPtr(Args &&...args) {
+  std::shared_ptr<T> sPtr = nullptr;
+  try {
+    sPtr = std::make_shared<T>(std::forward<Args>(args)...);
+  } catch (const std::bad_alloc &) {
+    return nullptr;
+  }
+  return sPtr;
 };
 
-template<typename T, typename... Args>
-std::unique_ptr<T> CreateUniquePtr(Args&&... args)
-{
-    std::unique_ptr<T> uPtr = nullptr;
-    try {
-        uPtr = std::make_unique<T>(std::forward<Args>(args)...);
-    } catch (const std::bad_alloc&) {
-        return nullptr;
-    }
-    return uPtr;
+template <typename T, typename... Args>
+std::unique_ptr<T> CreateUniquePtr(Args &&...args) {
+  std::unique_ptr<T> uPtr = nullptr;
+  try {
+    uPtr = std::make_unique<T>(std::forward<Args>(args)...);
+  } catch (const std::bad_alloc &) {
+    return nullptr;
+  }
+  return uPtr;
 }
 
 } // namespace OHOS::FileManagement

@@ -60,48 +60,48 @@ static const uint32_t MNC_UNDEFINED = 0;
 
 // the type of qualifiers
 typedef enum KeyType {
-    LANGUAGES       = 0,
-    REGION          = 1,
-    SCREEN_DENSITY  = 2,
-    DIRECTION       = 3,
-    DEVICETYPE      = 4,
-    SCRIPT          = 5,
-    COLORMODE       = 6, // DARK = 0, LIGHT = 1
-    MCC             = 7,
-    MNC             = 8,
-    // RESERVER 9
-    INPUTDEVICE     = 10,
-    KEY_TYPE_MAX,
+  LANGUAGES = 0,
+  REGION = 1,
+  SCREEN_DENSITY = 2,
+  DIRECTION = 3,
+  DEVICETYPE = 4,
+  SCRIPT = 5,
+  COLORMODE = 6, // DARK = 0, LIGHT = 1
+  MCC = 7,
+  MNC = 8,
+  // RESERVER 9
+  INPUTDEVICE = 10,
+  KEY_TYPE_MAX,
 } KeyType;
 
 // the type of resources
 typedef enum ResType {
-    VALUES    = 0,
-    ANIMATION = 1,
-    DRAWABLE  = 2,
-    LAYOUT    = 3,
-    MENU      = 4,
-    MIPMAP    = 5,
-    RAW       = 6,
-    XML       = 7,
+  VALUES = 0,
+  ANIMATION = 1,
+  DRAWABLE = 2,
+  LAYOUT = 3,
+  MENU = 4,
+  MIPMAP = 5,
+  RAW = 6,
+  XML = 7,
 
-    INTEGER          = 8,
-    STRING           = 9,
-    STRINGARRAY      = 10,
-    INTARRAY         = 11,
-    BOOLEAN          = 12,
-    DIMEN            = 13,
-    COLOR            = 14,
-    ID               = 15,
-    THEME            = 16,
-    PLURALS          = 17,
-    FLOAT            = 18,
-    MEDIA            = 19,
-    PROF             = 20,
-    SVG              = 21,
-    PATTERN          = 22,
-    SYMBOL           = 23,
-    MAX_RES_TYPE     = 24,
+  INTEGER = 8,
+  STRING = 9,
+  STRINGARRAY = 10,
+  INTARRAY = 11,
+  BOOLEAN = 12,
+  DIMEN = 13,
+  COLOR = 14,
+  ID = 15,
+  THEME = 16,
+  PLURALS = 17,
+  FLOAT = 18,
+  MEDIA = 19,
+  PROF = 20,
+  SVG = 21,
+  PATTERN = 22,
+  SYMBOL = 23,
+  MAX_RES_TYPE = 24,
 } ResType;
 
 static const uint32_t SELECT_INTEGER = 0x0001;
@@ -120,47 +120,47 @@ static const uint32_t SELECT_SYMBOL = 0x1000;
 static const uint32_t SELECT_ALL = 0xFFFFFFFF;
 
 enum DeviceType {
-    DEVICE_NOT_SET  = -1,
-    DEVICE_PHONE    = 0,
-    DEVICE_TABLET   = 1,
-    DEVICE_CAR      = 2,
-    DEVICE_PAD      = 3,
-    DEVICE_TV       = 4,
-    DEVICE_WEARABLE = 6,
-    DEVICE_TWOINONE = 7,
+  DEVICE_NOT_SET = -1,
+  DEVICE_PHONE = 0,
+  DEVICE_TABLET = 1,
+  DEVICE_CAR = 2,
+  DEVICE_PAD = 3,
+  DEVICE_TV = 4,
+  DEVICE_WEARABLE = 6,
+  DEVICE_TWOINONE = 7,
 };
 
 enum TimeFormat {
-    HOUR_NOT_SET = -1,
-    HOUR_12      = 0,
-    HOUR_24      = 1,
+  HOUR_NOT_SET = -1,
+  HOUR_12 = 0,
+  HOUR_24 = 1,
 };
 
 enum ColorMode {
-    COLOR_MODE_NOT_SET = -1,
-    DARK               = 0,
-    LIGHT              = 1,
+  COLOR_MODE_NOT_SET = -1,
+  DARK = 0,
+  LIGHT = 1,
 };
 
 enum InputDevice {
-    INPUTDEVICE_NOT_SET = -1,
-    INPUTDEVICE_POINTINGDEVICE = 0,
+  INPUTDEVICE_NOT_SET = -1,
+  INPUTDEVICE_POINTINGDEVICE = 0,
 };
 
 enum ScreenDensity {
-    SCREEN_DENSITY_NOT_SET  = 0,
-    SCREEN_DENSITY_SDPI     = 120,
-    SCREEN_DENSITY_MDPI     = 160,
-    SCREEN_DENSITY_LDPI     = 240,
-    SCREEN_DENSITY_XLDPI    = 320,
-    SCREEN_DENSITY_XXLDPI   = 480,
-    SCREEN_DENSITY_XXXLDPI  = 640,
+  SCREEN_DENSITY_NOT_SET = 0,
+  SCREEN_DENSITY_SDPI = 120,
+  SCREEN_DENSITY_MDPI = 160,
+  SCREEN_DENSITY_LDPI = 240,
+  SCREEN_DENSITY_XLDPI = 320,
+  SCREEN_DENSITY_XXLDPI = 480,
+  SCREEN_DENSITY_XXXLDPI = 640,
 };
 
 enum Direction {
-    DIRECTION_NOT_SET = -1,
-    DIRECTION_VERTICAL = 0,
-    DIRECTION_HORIZONTAL = 1
+  DIRECTION_NOT_SET = -1,
+  DIRECTION_VERTICAL = 0,
+  DIRECTION_HORIZONTAL = 1
 };
 } // namespace Resource
 } // namespace Global

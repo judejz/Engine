@@ -14,9 +14,9 @@
  */
 
 #include "ecmascript/containers/containers_private.h"
-#include "ecmascript/js_api/js_api_deque_iterator.h"
-#include "ecmascript/js_api/js_api_deque.h"
 #include "ecmascript/global_env.h"
+#include "ecmascript/js_api/js_api_deque.h"
+#include "ecmascript/js_api/js_api_deque_iterator.h"
 #include "ecmascript/tests/ecma_test_common.h"
 
 using namespace panda;
@@ -25,156 +25,169 @@ using namespace panda::ecmascript;
 namespace panda::test {
 class JSAPIDequeIteratorTest : public BaseTestWithScope<false> {
 protected:
-    JSAPIDeque *CreateJSApiDeque()
-    {
-        return EcmaContainerCommon::CreateJSApiDeque(thread);
-    }
+  JSAPIDeque *CreateJSApiDeque() {
+    return EcmaContainerCommon::CreateJSApiDeque(thread);
+  }
 };
 
 /**
  * @tc.name: Next
- * @tc.desc: Create an iterator of JSAPIDeque,and then loop through the elements of the iterator to check whether
- *           the elements are consistent through Next function.
+ * @tc.desc: Create an iterator of JSAPIDeque,and then loop through the elements
+ * of the iterator to check whether the elements are consistent through Next
+ * function.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPIDequeIteratorTest, Next)
-{
-    constexpr uint32_t DEFAULT_LENGTH = 8;
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSAPIDeque> jsDeque(thread, CreateJSApiDeque());
-    EXPECT_TRUE(*jsDeque != nullptr);
-    JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
-    JSHandle<JSTaggedValue> valueStr = thread->GlobalConstants()->GetHandledValueString();
-    // insert value
-    std::string dequeValue("keyvalue");
-    for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
-        std::string ivalue = dequeValue + std::to_string(i);
-        value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
-        JSAPIDeque::InsertFront(thread, jsDeque, value);
-    }
-    JSHandle<JSAPIDequeIterator> dequeIterator = factory->NewJSAPIDequeIterator(jsDeque);
-    for (uint32_t i = 0; i <= DEFAULT_LENGTH; i++) {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(dequeIterator.GetTaggedValue());
+HWTEST_F_L0(JSAPIDequeIteratorTest, Next) {
+  constexpr uint32_t DEFAULT_LENGTH = 8;
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSAPIDeque> jsDeque(thread, CreateJSApiDeque());
+  EXPECT_TRUE(*jsDeque != nullptr);
+  JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
+  JSHandle<JSTaggedValue> valueStr =
+      thread->GlobalConstants()->GetHandledValueString();
+  // insert value
+  std::string dequeValue("keyvalue");
+  for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
+    std::string ivalue = dequeValue + std::to_string(i);
+    value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
+    JSAPIDeque::InsertFront(thread, jsDeque, value);
+  }
+  JSHandle<JSAPIDequeIterator> dequeIterator =
+      factory->NewJSAPIDequeIterator(jsDeque);
+  for (uint32_t i = 0; i <= DEFAULT_LENGTH; i++) {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(dequeIterator.GetTaggedValue());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPIDequeIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result = JSAPIDequeIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
 
-        JSHandle<JSObject> resultObj(thread, result);
-        if (i <= DEFAULT_LENGTH - 1U) {
-            EXPECT_EQ(dequeIterator->GetNextIndex(), i);
-            EXPECT_TRUE(JSObject::GetProperty(thread, resultObj, valueStr).GetValue()->IsString());
-        }
-        else {
-            EXPECT_TRUE(dequeIterator->GetIteratedDeque().IsUndefined());
-            EXPECT_TRUE(JSObject::GetProperty(thread, resultObj, valueStr).GetValue()->IsUndefined());
-        }
+    JSHandle<JSObject> resultObj(thread, result);
+    if (i <= DEFAULT_LENGTH - 1U) {
+      EXPECT_EQ(dequeIterator->GetNextIndex(), i);
+      EXPECT_TRUE(JSObject::GetProperty(thread, resultObj, valueStr)
+                      .GetValue()
+                      ->IsString());
+    } else {
+      EXPECT_TRUE(dequeIterator->GetIteratedDeque().IsUndefined());
+      EXPECT_TRUE(JSObject::GetProperty(thread, resultObj, valueStr)
+                      .GetValue()
+                      ->IsUndefined());
     }
+  }
 }
 
 /**
  * @tc.name: Next
- * @tc.desc: test special return of Next, including throw exception and return undefined
+ * @tc.desc: test special return of Next, including throw exception and return
+ * undefined
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPIDequeIteratorTest, SpecialReturnOfNext)
-{
-    JSHandle<JSAPIDeque> jsDeque(thread, CreateJSApiDeque());
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSAPIDequeIterator> dequeIterator = factory->NewJSAPIDequeIterator(jsDeque);
-    dequeIterator->SetIteratedDeque(thread, JSTaggedValue::Undefined());
+HWTEST_F_L0(JSAPIDequeIteratorTest, SpecialReturnOfNext) {
+  JSHandle<JSAPIDeque> jsDeque(thread, CreateJSApiDeque());
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSAPIDequeIterator> dequeIterator =
+      factory->NewJSAPIDequeIterator(jsDeque);
+  dequeIterator->SetIteratedDeque(thread, JSTaggedValue::Undefined());
 
-    // test Next exception
-    {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
+  // test Next exception
+  {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPIDequeIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(result, JSTaggedValue::Exception());
-        EXPECT_EXCEPTION();
-    }
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result = JSAPIDequeIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(result, JSTaggedValue::Exception());
+    EXPECT_EXCEPTION();
+  }
 
-    // test Next return undefined
-    {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(dequeIterator.GetTaggedValue());
+  // test Next return undefined
+  {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(dequeIterator.GetTaggedValue());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPIDequeIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(result, thread->GlobalConstants()->GetUndefinedIterResult());
-    }
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result = JSAPIDequeIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(result, thread->GlobalConstants()->GetUndefinedIterResult());
+  }
 }
 
 /**
  * @tc.name: SetIteratedDeque
- * @tc.desc: Call the "SetIteratedDeque" function, check whether the result returned through "GetIteratedDeque"
- *           function from the JSAPIDequeIterator is within expectations.
+ * @tc.desc: Call the "SetIteratedDeque" function, check whether the result
+ * returned through "GetIteratedDeque" function from the JSAPIDequeIterator is
+ * within expectations.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPIDequeIteratorTest, SetIteratedDeque)
-{
-    constexpr uint32_t DEFAULT_LENGTH = 8;
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSAPIDeque> jsDeque1(thread, CreateJSApiDeque());
-    JSHandle<JSAPIDeque> jsDeque2(thread, CreateJSApiDeque());
-    EXPECT_TRUE(*jsDeque1 != nullptr);
-    EXPECT_TRUE(*jsDeque2 != nullptr);
-    JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
-    // insert value
-    std::string dequeValue("keyvalue");
-    for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
-        std::string ivalue = dequeValue + std::to_string(i);
-        value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
-        JSAPIDeque::InsertFront(thread, jsDeque1, value);
-    }
+HWTEST_F_L0(JSAPIDequeIteratorTest, SetIteratedDeque) {
+  constexpr uint32_t DEFAULT_LENGTH = 8;
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSAPIDeque> jsDeque1(thread, CreateJSApiDeque());
+  JSHandle<JSAPIDeque> jsDeque2(thread, CreateJSApiDeque());
+  EXPECT_TRUE(*jsDeque1 != nullptr);
+  EXPECT_TRUE(*jsDeque2 != nullptr);
+  JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
+  // insert value
+  std::string dequeValue("keyvalue");
+  for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
+    std::string ivalue = dequeValue + std::to_string(i);
+    value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
+    JSAPIDeque::InsertFront(thread, jsDeque1, value);
+  }
 
-    for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
-        std::string ivalue = dequeValue + std::to_string(i + 1U);
-        value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
-        JSAPIDeque::InsertFront(thread, jsDeque2, value);
-    }
-    JSHandle<JSAPIDequeIterator> dequeIterator = factory->NewJSAPIDequeIterator(jsDeque1);
-    EXPECT_EQ(dequeIterator->GetIteratedDeque(), jsDeque1.GetTaggedValue());
+  for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
+    std::string ivalue = dequeValue + std::to_string(i + 1U);
+    value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
+    JSAPIDeque::InsertFront(thread, jsDeque2, value);
+  }
+  JSHandle<JSAPIDequeIterator> dequeIterator =
+      factory->NewJSAPIDequeIterator(jsDeque1);
+  EXPECT_EQ(dequeIterator->GetIteratedDeque(), jsDeque1.GetTaggedValue());
 
-    dequeIterator->SetIteratedDeque(thread, jsDeque2.GetTaggedValue());
-    EXPECT_EQ(dequeIterator->GetIteratedDeque(), jsDeque2.GetTaggedValue());
+  dequeIterator->SetIteratedDeque(thread, jsDeque2.GetTaggedValue());
+  EXPECT_EQ(dequeIterator->GetIteratedDeque(), jsDeque2.GetTaggedValue());
 }
 
 /**
  * @tc.name: SetNextIndex
- * @tc.desc: Call the "SetNextIndex" function, check whether the result returned through "GetNextIndex"
- *           function from the JSAPIDequeIterator is within expectations.
+ * @tc.desc: Call the "SetNextIndex" function, check whether the result returned
+ * through "GetNextIndex" function from the JSAPIDequeIterator is within
+ * expectations.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPIDequeIteratorTest, SetNextIndex)
-{
-    constexpr uint32_t DEFAULT_LENGTH = 8;
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSAPIDeque> jsDeque(thread, CreateJSApiDeque());
-    EXPECT_TRUE(*jsDeque != nullptr);
-    JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
-    // insert value
-    std::string dequeValue("keyvalue");
-    for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
-        std::string ivalue = dequeValue + std::to_string(i);
-        value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
-        JSAPIDeque::InsertFront(thread, jsDeque, value);
-    }
-    JSHandle<JSAPIDequeIterator> dequeIterator = factory->NewJSAPIDequeIterator(jsDeque);
-    for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
-        dequeIterator->SetNextIndex(i);
-        EXPECT_EQ(dequeIterator->GetNextIndex(), i);
-    }
+HWTEST_F_L0(JSAPIDequeIteratorTest, SetNextIndex) {
+  constexpr uint32_t DEFAULT_LENGTH = 8;
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSAPIDeque> jsDeque(thread, CreateJSApiDeque());
+  EXPECT_TRUE(*jsDeque != nullptr);
+  JSMutableHandle<JSTaggedValue> value(thread, JSTaggedValue::Undefined());
+  // insert value
+  std::string dequeValue("keyvalue");
+  for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
+    std::string ivalue = dequeValue + std::to_string(i);
+    value.Update(factory->NewFromStdString(ivalue).GetTaggedValue());
+    JSAPIDeque::InsertFront(thread, jsDeque, value);
+  }
+  JSHandle<JSAPIDequeIterator> dequeIterator =
+      factory->NewJSAPIDequeIterator(jsDeque);
+  for (uint32_t i = 0; i < DEFAULT_LENGTH; i++) {
+    dequeIterator->SetNextIndex(i);
+    EXPECT_EQ(dequeIterator->GetNextIndex(), i);
+  }
 }
-}  // namespace panda::test
+} // namespace panda::test

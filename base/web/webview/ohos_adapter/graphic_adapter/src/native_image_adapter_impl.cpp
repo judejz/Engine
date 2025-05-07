@@ -113,4 +113,4 @@ void NativeImageAdapterImpl::DestroyNativeImage()
     OH_NativeImage_Destroy(&ohNativeImage_);
     ohNativeImage_ = nullptr;
 }
-}
+} // namespace OHOS::NWeb

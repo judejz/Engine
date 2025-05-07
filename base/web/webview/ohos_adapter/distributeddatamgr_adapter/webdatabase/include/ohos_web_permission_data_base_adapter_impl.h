@@ -16,10 +16,9 @@
 #ifndef OHOS_WEB_PERMISSION_DATA_BASE_ADAPTER_IMPL_H
 #define OHOS_WEB_PERMISSION_DATA_BASE_ADAPTER_IMPL_H
 
-#include "ohos_web_data_base_adapter.h"
-
 #include <string>
 
+#include "ohos_web_data_base_adapter.h"
 #include "rdb_errno.h"
 #include "rdb_helper.h"
 #include "rdb_open_callback.h"
@@ -43,8 +42,7 @@ public:
 
     bool ExistPermissionByOrigin(const std::string& origin, const WebPermissionType& key) override;
 
-    bool GetPermissionResultByOrigin(const std::string& origin, const WebPermissionType& key,
-        bool &result) override;
+    bool GetPermissionResultByOrigin(const std::string& origin, const WebPermissionType& key, bool& result) override;
 
     void SetPermissionByOrigin(const std::string& origin, const WebPermissionType& key, bool result) override;
 
@@ -61,12 +59,12 @@ private:
 
     OhosWebPermissionDataBaseAdapterImpl& operator=(const OhosWebPermissionDataBaseAdapterImpl&) = delete;
 
-    std::shared_ptr<OHOS::NativeRdb::RdbStore> CreateDataBase(const std::string& dataBeseName,
-        OHOS::NativeRdb::RdbOpenCallback& callBack);
+    std::shared_ptr<OHOS::NativeRdb::RdbStore> CreateDataBase(
+        const std::string& dataBeseName, OHOS::NativeRdb::RdbOpenCallback& callBack);
 
     std::string KeyToTableName(const WebPermissionType& key) const;
 
     std::shared_ptr<OHOS::NativeRdb::RdbStore> rdbStore_;
 };
-} // namespace
+} // namespace OHOS::NWeb
 #endif // OHOS_WEB_PERMISSION_DATA_BASE_ADAPTER_IMPL_H

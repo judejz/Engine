@@ -17,20 +17,16 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_LIST_RENDER_LIST_ITEM_H
 
 #include "base/geometry/dimension.h"
-#include "core/components_v2/list/list_item_component.h"
-#include "core/gestures/long_press_recognizer.h"
-#include "core/gestures/drag_recognizer.h"
-#include "core/pipeline/base/render_node.h"
 #include "core/animation/spring_motion.h"
 #include "core/components/list/list_item_theme.h"
+#include "core/components_v2/list/list_item_component.h"
+#include "core/gestures/drag_recognizer.h"
+#include "core/gestures/long_press_recognizer.h"
+#include "core/pipeline/base/render_node.h"
 
 namespace OHOS::Ace::V2 {
 
-enum class ListItemChildType {
-    ITEM_CHILD,
-    SWIPER_START,
-    SWIPER_END
-};
+enum class ListItemChildType { ITEM_CHILD, SWIPER_START, SWIPER_END };
 
 enum class ListItemSwipeIndex {
     SWIPER_END = -1,

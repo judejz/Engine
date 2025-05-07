@@ -22,30 +22,33 @@
 namespace panda::ecmascript {
 class JSSharedMapIterator : public JSObject {
 public:
-    static JSSharedMapIterator *Cast(TaggedObject *obj)
-    {
-        ASSERT(JSTaggedValue(obj).IsJSSharedMapIterator());
-        return static_cast<JSSharedMapIterator *>(obj);
-    }
-    static JSHandle<JSTaggedValue> CreateMapIterator(JSThread *thread, const JSHandle<JSTaggedValue> &obj,
-                                                     IterationKind kind);
+  static JSSharedMapIterator *Cast(TaggedObject *obj) {
+    ASSERT(JSTaggedValue(obj).IsJSSharedMapIterator());
+    return static_cast<JSSharedMapIterator *>(obj);
+  }
+  static JSHandle<JSTaggedValue>
+  CreateMapIterator(JSThread *thread, const JSHandle<JSTaggedValue> &obj,
+                    IterationKind kind);
 
-    static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue NextInternal(JSThread *thread, JSHandle<JSTaggedValue> thisObj);
+  static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue NextInternal(JSThread *thread,
+                                    JSHandle<JSTaggedValue> thisObj);
 
-    static constexpr size_t ITERATED_MAP_OFFSET = JSObject::SIZE;
-    ACCESSORS(IteratedMap, ITERATED_MAP_OFFSET, NEXT_INDEX_OFFSET);
-    ACCESSORS_PRIMITIVE_FIELD(NextIndex, uint32_t, NEXT_INDEX_OFFSET, BIT_FIELD_OFFSET)
-    ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t ITERATED_MAP_OFFSET = JSObject::SIZE;
+  ACCESSORS(IteratedMap, ITERATED_MAP_OFFSET, NEXT_INDEX_OFFSET);
+  ACCESSORS_PRIMITIVE_FIELD(NextIndex, uint32_t, NEXT_INDEX_OFFSET,
+                            BIT_FIELD_OFFSET)
+  ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    // define BitField
-    static constexpr size_t ITERATION_KIND_BITS = 2;
-    FIRST_BIT_FIELD(BitField, IterationKind, IterationKind, ITERATION_KIND_BITS)
+  // define BitField
+  static constexpr size_t ITERATION_KIND_BITS = 2;
+  FIRST_BIT_FIELD(BitField, IterationKind, IterationKind, ITERATION_KIND_BITS)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_MAP_OFFSET, NEXT_INDEX_OFFSET)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_MAP_OFFSET,
+                                  NEXT_INDEX_OFFSET)
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JS_SHARED_MAP_ITERATOR_H
+#endif // ECMASCRIPT_JS_SHARED_MAP_ITERATOR_H

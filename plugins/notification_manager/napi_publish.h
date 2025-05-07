@@ -34,6 +34,6 @@ struct ParametersInfoPublish {
 };
 
 napi_value NapiPublish(napi_env env, napi_callback_info info);
-}  // namespace NotificationNapi
-}  // namespace OHOS
-#endif  // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_FRAMEWORKS_JS_NAPI_PUBLISH_H
+} // namespace NotificationNapi
+} // namespace OHOS
+#endif // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_FRAMEWORKS_JS_NAPI_PUBLISH_H

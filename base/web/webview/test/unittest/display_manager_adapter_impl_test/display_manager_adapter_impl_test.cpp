@@ -30,16 +30,16 @@ using namespace OHOS::NWeb;
 
 namespace OHOS {
 namespace {
-    DMError g_unregister = DMError::DM_ERROR_NULLPTR;
-    constexpr uint64_t DISPLAY_ID_INVALID = -1ULL;
-}
+DMError g_unregister = DMError::DM_ERROR_NULLPTR;
+constexpr uint64_t DISPLAY_ID_INVALID = -1ULL;
+} // namespace
 
 namespace Rosen {
 DMError DisplayManager::UnregisterDisplayListener(sptr<IDisplayListener> listener)
 {
     return g_unregister;
 }
-}
+} // namespace Rosen
 
 std::string g_deviceType = "";
 namespace system {
@@ -47,7 +47,7 @@ std::string GetDeviceType()
 {
     return g_deviceType;
 }
-}
+} // namespace system
 
 namespace NWeb {
 class DisplayListenerAdapterTest : public DisplayListenerAdapter {
@@ -69,17 +69,13 @@ public:
     void TearDown();
 };
 
-void DisplayManagerAdapterImplTest::SetUpTestCase(void)
-{}
+void DisplayManagerAdapterImplTest::SetUpTestCase(void) {}
 
-void DisplayManagerAdapterImplTest::TearDownTestCase(void)
-{}
+void DisplayManagerAdapterImplTest::TearDownTestCase(void) {}
 
-void DisplayManagerAdapterImplTest::SetUp(void)
-{}
+void DisplayManagerAdapterImplTest::SetUp(void) {}
 
-void DisplayManagerAdapterImplTest::TearDown(void)
-{}
+void DisplayManagerAdapterImplTest::TearDown(void) {}
 
 /**
  * @tc.name: DisplayManagerAdapterImplTest_001.
@@ -301,5 +297,5 @@ HWTEST_F(DisplayManagerAdapterImplTest, DisplayManagerAdapterImplTest_008, TestS
     retType = displayAdapterImpl->ConvertDisplayOrientationType(type);
     EXPECT_EQ(retType, OHOS::NWeb::DisplayOrientation::LANDSCAPE_INVERTED);
 }
-}
-}
+} // namespace NWeb
+} // namespace OHOS

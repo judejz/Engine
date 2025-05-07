@@ -12,21 +12,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include "icu_data.h"
 
-#include "ucmndata.h"
-#include "unicode/utypes.h"
-#include "unicode/udata.h"
-
 #include <mutex>
+
+#include "ucmndata.h"
+#include "unicode/udata.h"
+#include "unicode/utypes.h"
 
 extern "C" const DataHeader U_DATA_API U_ICUDATA_ENTRY_POINT;
 
 namespace {
 static int status = 0;
 std::mutex dataMutex;
-}
+} // namespace
 
 /**
  * set icu data files to hwDirectory

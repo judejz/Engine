@@ -28,48 +28,49 @@
 
 namespace panda::es2panda::compiler {
 
-CompilerImpl::~CompilerImpl()
-{
-    if (queue_ != nullptr) {
-        delete queue_;
-        queue_ = nullptr;
-    }
+CompilerImpl::~CompilerImpl() {
+  if (queue_ != nullptr) {
+    delete queue_;
+    queue_ = nullptr;
+  }
 }
 
-panda::pandasm::Program *CompilerImpl::Compile(parser::Program *program, const es2panda::CompilerOptions &options,
-    const std::string &debugInfoSourceFile, const std::string &pkgName)
-{
-    CompilerContext context(program->Binder(), options.isDebug, options.isDebuggerEvaluateExpressionMode,
-                            options.mergeAbc, false, options.recordDebugSource,
-                            debugInfoSourceFile, pkgName, program->RecordName(), patchFixHelper_);
+panda::pandasm::Program *CompilerImpl::Compile(
+    parser::Program *program, const es2panda::CompilerOptions &options,
+    const std::string &debugInfoSourceFile, const std::string &pkgName) {
+  CompilerContext context(program->Binder(), options.isDebug,
+                          options.isDebuggerEvaluateExpressionMode,
+                          options.mergeAbc, false, options.recordDebugSource,
+                          debugInfoSourceFile, pkgName, program->RecordName(),
+                          patchFixHelper_);
 
-    ArenaAllocator localAllocator(SpaceType::SPACE_TYPE_COMPILER, nullptr, true);
+  ArenaAllocator localAllocator(SpaceType::SPACE_TYPE_COMPILER, nullptr, true);
 
-    queue_ = new CompileFuncQueue(threadCount_, &context);
-    queue_->Schedule();
+  queue_ = new CompileFuncQueue(threadCount_, &context);
+  queue_->Schedule();
 
-    /* Main thread can also be used instead of idling */
-    queue_->Consume();
-    queue_->Wait();
+  /* Main thread can also be used instead of idling */
+  queue_->Consume();
+  queue_->Wait();
 
-    if (context.IsMergeAbc()) {
-        context.GetEmitter()->GenRecordNameInfo();
-    }
+  if (context.IsMergeAbc()) {
+    context.GetEmitter()->GenRecordNameInfo();
+  }
 
-    // For global optimization
-    // Constant local export module variable slot info is recorded in the emitter for now,
-    // emit it to the bytecode analysis result here.
-    if (options.requireGlobalOptimization) {
-        util::Helpers::SetConstantLocalExportSlots(std::string(program->RecordName()),
-            context.GetEmitter()->GetConstantLocalExportSlots());
-    }
+  // For global optimization
+  // Constant local export module variable slot info is recorded in the emitter
+  // for now, emit it to the bytecode analysis result here.
+  if (options.requireGlobalOptimization) {
+    util::Helpers::SetConstantLocalExportSlots(
+        std::string(program->RecordName()),
+        context.GetEmitter()->GetConstantLocalExportSlots());
+  }
 
-    return context.GetEmitter()->Finalize(options.dumpDebugInfo, patchFixHelper_);
+  return context.GetEmitter()->Finalize(options.dumpDebugInfo, patchFixHelper_);
 }
 
-void CompilerImpl::DumpAsm(const panda::pandasm::Program *prog)
-{
-    Emitter::DumpAsm(prog);
+void CompilerImpl::DumpAsm(const panda::pandasm::Program *prog) {
+  Emitter::DumpAsm(prog);
 }
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler

@@ -17,12 +17,12 @@
 
 #include "skia_adapter/skia_bitmap.h"
 #include "skia_adapter/skia_blender.h"
-#include "skia_adapter/skia_pixmap.h"
 #include "skia_adapter/skia_camera.h"
 #include "skia_adapter/skia_canvas.h"
 #include "skia_adapter/skia_color_filter.h"
 #include "skia_adapter/skia_color_space.h"
 #include "skia_adapter/skia_data.h"
+#include "skia_adapter/skia_pixmap.h"
 #ifdef ACE_ENABLE_GPU
 #include "skia_adapter/skia_gpu_context.h"
 #endif
@@ -34,20 +34,20 @@
 #include "skia_adapter/skia_mask_filter.h"
 #include "skia_adapter/skia_matrix.h"
 #include "skia_adapter/skia_matrix44.h"
+#include "skia_adapter/skia_memory_stream.h"
+#include "skia_adapter/skia_oplist_handle.h"
 #include "skia_adapter/skia_path.h"
 #include "skia_adapter/skia_path_effect.h"
 #include "skia_adapter/skia_picture.h"
 #include "skia_adapter/skia_region.h"
 #include "skia_adapter/skia_resourece_holder.h"
-#include "skia_adapter/skia_shader_effect.h"
 #include "skia_adapter/skia_runtime_blender_builder.h"
 #include "skia_adapter/skia_runtime_effect.h"
 #include "skia_adapter/skia_runtime_shader_builder.h"
+#include "skia_adapter/skia_shader_effect.h"
 #include "skia_adapter/skia_surface.h"
 #include "skia_adapter/skia_text_blob_builder.h"
 #include "skia_adapter/skia_trace_memory_dump.h"
-#include "skia_adapter/skia_memory_stream.h"
-#include "skia_adapter/skia_oplist_handle.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -213,8 +213,8 @@ std::unique_ptr<FontImpl> SkiaImplFactory::CreateFont()
     return std::make_unique<SkiaFont>();
 }
 
-std::unique_ptr<FontImpl> SkiaImplFactory::CreateFont(std::shared_ptr<Typeface> typeface,
-    scalar size, scalar scaleX, scalar skewX)
+std::unique_ptr<FontImpl> SkiaImplFactory::CreateFont(
+    std::shared_ptr<Typeface> typeface, scalar size, scalar scaleX, scalar skewX)
 {
     return std::make_unique<SkiaFont>(typeface, size, scaleX, skewX);
 }

@@ -14,6 +14,7 @@
  */
 
 #include "pipeline/rs_surface_handler.h"
+
 #include "rs_trace.h"
 
 namespace OHOS {
@@ -58,8 +59,7 @@ void RSSurfaceHandler::ReleaseBuffer(SurfaceBufferEntry& buffer)
     if (consumer != nullptr && buffer.buffer != nullptr) {
         auto ret = consumer->ReleaseBuffer(buffer.buffer, SyncFence::INVALID_FENCE);
         if (ret != OHOS::SURFACE_ERROR_OK) {
-            RS_LOGE("SurfaceHandler(id: %{public}" PRIu64 ") ReleaseBuffer failed(ret: %{public}d)!",
-                GetNodeId(), ret);
+            RS_LOGE("SurfaceHandler(id: %{public}" PRIu64 ") ReleaseBuffer failed(ret: %{public}d)!", GetNodeId(), ret);
         } else {
             RS_LOGD("RsDebug surfaceHandler(id: %{public}" PRIu64 ") ReleaseBuffer success(ret: %{public}d)!",
                 GetNodeId(), ret);
@@ -76,8 +76,9 @@ void RSSurfaceHandler::ConsumeAndUpdateBuffer(SurfaceBufferEntry buffer)
     SetBuffer(buffer.buffer, buffer.acquireFence, buffer.damageRect, buffer.timestamp);
     SetBufferSizeChanged(buffer.buffer);
     SetCurrentFrameBufferConsumed();
-    RS_LOGD("RsDebug surfaceHandler(id: %{public}" PRIu64 ") buffer update, "\
-        "buffer timestamp = %{public}" PRId64 " .", GetNodeId(), buffer.timestamp);
+    RS_LOGD("RsDebug surfaceHandler(id: %{public}" PRIu64 ") buffer update, "
+            "buffer timestamp = %{public}" PRId64 " .",
+        GetNodeId(), buffer.timestamp);
 }
 
 void RSSurfaceHandler::CacheBuffer(SurfaceBufferEntry buffer)
@@ -110,15 +111,16 @@ RSSurfaceHandler::SurfaceBufferEntry RSSurfaceHandler::GetBufferFromCache(uint64
         } else {
             // 100000000 means 100 milliseconds
             if (iter->first - vsyncTimestamp > 100000000) {
-                RS_LOGE("RSSurfaceHandler::GetBufferFromCache: bufferTime(%{public}" PRId64 ") >= vsyncTime(%{public}"
-                    PRId64 "), nodeId=%{public}" PRId64, iter->first, vsyncTimestamp, GetNodeId());
+                RS_LOGE("RSSurfaceHandler::GetBufferFromCache: bufferTime(%{public}" PRId64
+                        ") >= vsyncTime(%{public}" PRId64 "), nodeId=%{public}" PRId64,
+                    iter->first, vsyncTimestamp, GetNodeId());
             }
             break;
         }
     }
     if (buffer.buffer != nullptr) {
         RS_TRACE_NAME_FMT("RSSurfaceHandler: get buffer from cache success, "
-            "id = %" PRIu64 ", timestamp = %" PRId64 ",cacheCount = %zu .",
+                          "id = %" PRIu64 ", timestamp = %" PRId64 ",cacheCount = %zu .",
             GetNodeId(), buffer.timestamp, bufferCache_.size());
         RS_TRACE_INT("RSSurfaceHandler buffer cache", static_cast<int>(bufferCache_.size()));
     }
@@ -134,5 +136,5 @@ void RSSurfaceHandler::ClearBufferCache()
     }
 }
 #endif
-}
-}
+} // namespace Rosen
+} // namespace OHOS

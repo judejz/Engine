@@ -19,34 +19,34 @@
 
 namespace panda::es2panda::checker {
 
-void ConstructorType::ToString(std::stringstream &ss) const
-{
-    if (desc_->constructSignatures.size() > 1) {
-        ss << "{ ";
-    }
+void ConstructorType::ToString(std::stringstream &ss) const {
+  if (desc_->constructSignatures.size() > 1) {
+    ss << "{ ";
+  }
 
-    for (auto it = desc_->constructSignatures.begin(); it != desc_->constructSignatures.end(); it++) {
-        (*it)->ToString(ss, variable_);
-        if (std::next(it) != desc_->constructSignatures.end()) {
-            ss << ", ";
-        }
+  for (auto it = desc_->constructSignatures.begin();
+       it != desc_->constructSignatures.end(); it++) {
+    (*it)->ToString(ss, variable_);
+    if (std::next(it) != desc_->constructSignatures.end()) {
+      ss << ", ";
     }
+  }
 
-    if (desc_->constructSignatures.size() > 1) {
-        ss << " }";
-    }
+  if (desc_->constructSignatures.size() > 1) {
+    ss << " }";
+  }
 }
 
-TypeFacts ConstructorType::GetTypeFacts() const
-{
-    return TypeFacts::FUNCTION_FACTS;
+TypeFacts ConstructorType::GetTypeFacts() const {
+  return TypeFacts::FUNCTION_FACTS;
 }
 
-Type *ConstructorType::Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes)
-{
-    ObjectDescriptor *copiedDesc = allocator->New<ObjectDescriptor>(allocator);
-    desc_->Copy(allocator, copiedDesc, relation, globalTypes);
-    return allocator->New<ConstructorType>(copiedDesc);
+Type *ConstructorType::Instantiate(ArenaAllocator *allocator,
+                                   TypeRelation *relation,
+                                   GlobalTypesHolder *globalTypes) {
+  ObjectDescriptor *copiedDesc = allocator->New<ObjectDescriptor>(allocator);
+  desc_->Copy(allocator, copiedDesc, relation, globalTypes);
+  return allocator->New<ConstructorType>(copiedDesc);
 }
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

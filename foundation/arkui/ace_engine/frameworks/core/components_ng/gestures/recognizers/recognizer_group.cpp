@@ -19,8 +19,8 @@
 #include "base/memory/referenced.h"
 #include "base/utils/utils.h"
 #include "core/components_ng/base/frame_node.h"
-#include "core/components_ng/gestures/recognizers/gesture_recognizer.h"
 #include "core/components_ng/gestures/gesture_group.h"
+#include "core/components_ng/gestures/recognizers/gesture_recognizer.h"
 
 namespace OHOS::Ace::NG {
 
@@ -241,9 +241,8 @@ void RecognizerGroup::CleanRecognizerState()
             child->CleanRecognizerState();
         }
     }
-    if ((refereeState_ == RefereeState::SUCCEED ||
-        refereeState_ == RefereeState::FAIL ||
-        refereeState_ == RefereeState::DETECTING) &&
+    if ((refereeState_ == RefereeState::SUCCEED || refereeState_ == RefereeState::FAIL ||
+            refereeState_ == RefereeState::DETECTING) &&
         currentFingers_ == 0) {
         refereeState_ = RefereeState::READY;
         disposal_ = GestureDisposal::NONE;

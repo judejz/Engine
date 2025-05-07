@@ -25,8 +25,8 @@ namespace OHOS {
 namespace MediaAVCodec {
 class IStandardAVCodecListener : public IRemoteBroker {
 public:
-    virtual ~IStandardAVCodecListener() = default;
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVCodecListenerInterface");
+  virtual ~IStandardAVCodecListener() = default;
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVCodecListenerInterface");
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

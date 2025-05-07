@@ -17,19 +17,20 @@
 
 #include <functional>
 #include <memory>
+
+#include "constant.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 #include "napi/native_node_api.h"
-#include "constant.h"
 
 namespace OHOS::Plugin::Request {
 class AsyncCall final {
 public:
     class Context {
     public:
-        using InputAction = std::function<napi_status(napi_env, size_t, napi_value *, napi_value)>;
-        using OutputAction = std::function<napi_status(napi_env, napi_value *)>;
-        using ExecAction = std::function<void(Context *)>;
+        using InputAction = std::function<napi_status(napi_env, size_t, napi_value*, napi_value)>;
+        using OutputAction = std::function<napi_status(napi_env, napi_value*)>;
+        using ExecAction = std::function<void(Context*)>;
         virtual ~Context() {}
         void SetAction(InputAction input, OutputAction output = nullptr)
         {
@@ -42,7 +43,7 @@ public:
             SetAction(nullptr, output);
         }
 
-        virtual napi_status operator()(napi_env env, size_t argc, napi_value *argv, napi_value self)
+        virtual napi_status operator()(napi_env env, size_t argc, napi_value* argv, napi_value self)
         {
             if (input_ == nullptr) {
                 return napi_ok;
@@ -50,7 +51,7 @@ public:
             return input_(env, argc, argv, self);
         }
 
-        virtual napi_status operator()(napi_env env, napi_value *result)
+        virtual napi_status operator()(napi_env env, napi_value* result)
         {
             if (output_ == nullptr) {
                 *result = nullptr;
@@ -76,16 +77,16 @@ public:
     };
 
     static constexpr size_t ASYNC_DEFAULT_POS = -1;
-    AsyncCall(napi_env env, napi_callback_info info, std::shared_ptr<Context> context,
-        const std::string &type = "", size_t pos = ASYNC_DEFAULT_POS);
+    AsyncCall(napi_env env, napi_callback_info info, std::shared_ptr<Context> context, const std::string& type = "",
+        size_t pos = ASYNC_DEFAULT_POS);
     ~AsyncCall();
     napi_value Call(napi_env env, Context::ExecAction exec = nullptr);
     napi_value SyncCall(napi_env env, Context::ExecAction exec = nullptr);
 
 private:
     enum { ARG_ERROR, ARG_DATA, ARG_BUTT };
-    static void OnExecute(napi_env env, void *data);
-    static void OnComplete(napi_env env, napi_status status, void *data);
+    static void OnExecute(napi_env env, void* data);
+    static void OnComplete(napi_env env, napi_status status, void* data);
     struct AsyncContext {
         std::shared_ptr<Context> ctx = nullptr;
         napi_ref callback = nullptr;
@@ -94,9 +95,9 @@ private:
         napi_async_work work = nullptr;
         std::string type;
     };
-    static void DeleteContext(napi_env env, AsyncContext *context);
-    static void GetOffCallbackParameter(napi_env env, const std::string &type, napi_value (&result)[ARG_BUTT]);
-    AsyncContext *context_ = nullptr;
+    static void DeleteContext(napi_env env, AsyncContext* context);
+    static void GetOffCallbackParameter(napi_env env, const std::string& type, napi_value (&result)[ARG_BUTT]);
+    AsyncContext* context_ = nullptr;
     napi_env env_ = nullptr;
 };
 } // namespace OHOS::Plugin::Request

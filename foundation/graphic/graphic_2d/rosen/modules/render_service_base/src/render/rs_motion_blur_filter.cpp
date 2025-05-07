@@ -15,17 +15,18 @@
 
 #include "render/rs_motion_blur_filter.h"
 
+#include "src/core/SkOpts.h"
+
 #include "common/rs_optional_trace.h"
 #include "draw/surface.h"
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
-#include "src/core/SkOpts.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace {
 constexpr static float FLOAT_SCALE_THRESHOLD = 1.1f; // 1.1f scale threshold
-constexpr static float FLOAT_IMAGE_SCALE = 0.5f;    // 0.5f image scale
+constexpr static float FLOAT_IMAGE_SCALE = 0.5f;     // 0.5f image scale
 } // namespace
 
 std::shared_ptr<Drawing::RuntimeEffect> RSMotionBlurFilter::motionBlurShaderEffect_ = nullptr;
@@ -100,14 +101,14 @@ void RSMotionBlurFilter::DrawMotionBlur(Drawing::Canvas& canvas, const std::shar
         std::ceil(image->GetHeight() * FLOAT_IMAGE_SCALE), originImageInfo.GetColorType(),
         originImageInfo.GetAlphaType(), originImageInfo.GetColorSpace());
     Drawing::SamplingOptions linear(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::NONE);
-    std::shared_ptr<Drawing::Image> tmpBlur(builder->MakeImage(
-        canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
+    std::shared_ptr<Drawing::Image> tmpBlur(
+        builder->MakeImage(canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
 
     float invBlurScale = 1.0f / FLOAT_IMAGE_SCALE;
     Drawing::Matrix invBlurMatrix;
     invBlurMatrix.PostScale(invBlurScale, invBlurScale);
-    auto shader = Drawing::ShaderEffect::CreateImageShader(*tmpBlur, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, linear, invBlurMatrix);
+    auto shader = Drawing::ShaderEffect::CreateImageShader(
+        *tmpBlur, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, linear, invBlurMatrix);
 
     Drawing::Brush brush;
     brush.SetShaderEffect(shader);
@@ -171,9 +172,9 @@ std::shared_ptr<Drawing::RuntimeShaderBuilder> RSMotionBlurFilter::MakeMotionBlu
 void RSMotionBlurFilter::CaculateRect(Vector2f& rectOffset, Vector2f& scaleSize, Vector2f& scaleAnchorCoord) const
 {
     rectOffset[0] = curRect_.GetLeft() - lastRect_.GetLeft() +
-        (curRect_.GetWidth() - lastRect_.GetWidth()) * motionBlurPara_->scaleAnchor[0];
+                    (curRect_.GetWidth() - lastRect_.GetWidth()) * motionBlurPara_->scaleAnchor[0];
     rectOffset[1] = curRect_.GetTop() - lastRect_.GetTop() +
-        (curRect_.GetHeight() - lastRect_.GetHeight()) * motionBlurPara_->scaleAnchor[1];
+                    (curRect_.GetHeight() - lastRect_.GetHeight()) * motionBlurPara_->scaleAnchor[1];
     scaleSize[0] = curRect_.GetWidth() / lastRect_.GetWidth();
     scaleSize[1] = curRect_.GetHeight() / lastRect_.GetHeight();
 
@@ -193,8 +194,8 @@ void RSMotionBlurFilter::CaculateRect(Vector2f& rectOffset, Vector2f& scaleSize,
     rectOffset[0] = rectOffset[0] * FLOAT_IMAGE_SCALE;
     rectOffset[1] = rectOffset[1] * FLOAT_IMAGE_SCALE;
 
-    scaleAnchorCoord = {motionBlurPara_->scaleAnchor[0] * curRect_.GetWidth() * FLOAT_IMAGE_SCALE,
-        motionBlurPara_->scaleAnchor[1] * curRect_.GetHeight() * FLOAT_IMAGE_SCALE};
+    scaleAnchorCoord = { motionBlurPara_->scaleAnchor[0] * curRect_.GetWidth() * FLOAT_IMAGE_SCALE,
+        motionBlurPara_->scaleAnchor[1] * curRect_.GetHeight() * FLOAT_IMAGE_SCALE };
 
     lastRect_ = Drawing::Rect(curRect_.GetLeft(), curRect_.GetTop(), curRect_.GetRight(), curRect_.GetBottom());
 }
@@ -227,8 +228,8 @@ void RSMotionBlurFilter::OutputOriginalImage(Drawing::Canvas& canvas, const std:
     matrix.Translate(dst.GetLeft(), dst.GetTop());
     inputMatrix.PostConcat(matrix);
     Drawing::SamplingOptions linear(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::NONE);
-    const auto inputShader = Drawing::ShaderEffect::CreateImageShader(*image, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, linear, inputMatrix);
+    const auto inputShader = Drawing::ShaderEffect::CreateImageShader(
+        *image, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, linear, inputMatrix);
 
     Drawing::Brush brush;
     brush.SetShaderEffect(inputShader);

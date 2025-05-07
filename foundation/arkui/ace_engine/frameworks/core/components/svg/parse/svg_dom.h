@@ -16,8 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SVG_PARSE_SVG_DOM_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SVG_PARSE_SVG_DOM_H
 
-#include <unordered_map>
 #include <stack>
+#include <unordered_map>
+
 #include "src/xml/SkDOM.h"
 #include "src/xml/SkXMLParser.h"
 #include "src/xml/SkXMLWriter.h"
@@ -66,8 +67,8 @@ class SvgDom : public AceType {
 public:
     explicit SvgDom(const WeakPtr<PipelineContext>& context);
     ~SvgDom() override;
-    static RefPtr<SvgDom> CreateSvgDom(SkStream& svgStream, const WeakPtr<PipelineContext>& context,
-        const std::optional<Color>& svgThemeColor);
+    static RefPtr<SvgDom> CreateSvgDom(
+        SkStream& svgStream, const WeakPtr<PipelineContext>& context, const std::optional<Color>& svgThemeColor);
     bool ParseSvg(SkStream& svgStream);
     void CreateRenderNode(ImageFit imageFit, const SvgRadius& svgRadius, bool useBox = true);
     void UpdateLayout(ImageFit imageFit, const SvgRadius& svgRadius, bool useBox = true);

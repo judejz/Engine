@@ -18,6 +18,7 @@
 
 #include <memory>
 #include <mutex>
+
 #include "base/utils/macros.h"
 
 namespace OHOS::Ace {

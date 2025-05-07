@@ -23,14 +23,14 @@
 typedef struct HcfCrl HcfCrl;
 
 struct HcfCrl {
-    /** HcfCrl inherit CfObjectBase. */
-    struct CfObjectBase base;
+  /** HcfCrl inherit CfObjectBase. */
+  struct CfObjectBase base;
 
-    /** Check if the given certificate is on this CRL. */
-    bool (*isRevoked)(HcfCrl *self, const HcfCertificate *cert);
+  /** Check if the given certificate is on this CRL. */
+  bool (*isRevoked)(HcfCrl *self, const HcfCertificate *cert);
 
-    /** Returns the type of this CRL. */
-    const char *(*getType)(HcfCrl *self);
+  /** Returns the type of this CRL. */
+  const char *(*getType)(HcfCrl *self);
 };
 
 #endif // CF_CRL_H

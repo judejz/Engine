@@ -53,8 +53,8 @@ void PickerDateTimeComponent::OnSelectedSaving()
     selectedDate_ = currentDate_;
 }
 
-std::string PickerDateTimeComponent::GetSelectedObject(bool isColumnChange,
-    const std::string& changeColumnTag, int32_t status) const
+std::string PickerDateTimeComponent::GetSelectedObject(
+    bool isColumnChange, const std::string& changeColumnTag, int32_t status) const
 {
     if (isColumnChange) {
         LOGE("datetime picker not support column change event.");
@@ -95,7 +95,7 @@ void PickerDateTimeComponent::InitDatePicker()
     datePicker_->SetTextDirection(GetTextDirection());
     datePicker_->SetTheme(GetTheme());
     datePicker_->SetColumnHeight(GetColumnHeight());
-    datePicker_->SetOnDateChange([weak = WeakClaim(this)] (const PickerDate& date) {
+    datePicker_->SetOnDateChange([weak = WeakClaim(this)](const PickerDate& date) {
         auto refPtr = weak.Upgrade();
         if (!refPtr) {
             return;
@@ -188,7 +188,7 @@ std::string PickerDateTimeComponent::GetMonthDayFormatString(bool lunar, uint32_
     date.day = outDate.GetDay();
     auto lunarDate = Localization::GetInstance()->GetLunarDate(date);
     return Localization::GetInstance()->GetLunarMonth(lunarDate.month, lunarDate.isLeapMonth) +
-        Localization::GetInstance()->GetLunarDay(lunarDate.day);
+           Localization::GetInstance()->GetLunarDay(lunarDate.day);
 }
 
 void PickerDateTimeComponent::FillSolarLunarDays(bool lunar, const PickerDate& currentDate)
@@ -201,7 +201,7 @@ void PickerDateTimeComponent::FillSolarLunarDays(bool lunar, const PickerDate& c
     monthDay->SetCurrentIndex(3); // total option is fixed 7. center index is 3 which is current.
     uint32_t centerDays = currentDate.ToDays();
     uint32_t startDays = centerDays - 3; // start day 3 days before center day.
-    uint32_t endDays = centerDays + 3; // end day 3 days after center day.
+    uint32_t endDays = centerDays + 3;   // end day 3 days after center day.
     for (uint32_t days = startDays; days <= endDays; ++days) {
         monthDay->AppendOption(GetMonthDayFormatString(lunar, days));
     }
@@ -209,8 +209,8 @@ void PickerDateTimeComponent::FillSolarLunarDays(bool lunar, const PickerDate& c
     currentDate_ = currentDate;
 }
 
-void PickerDateTimeComponent::OnDataLinking(const std::string& tag, bool isAdd, uint32_t index,
-    std::vector<std::string>& resultTags)
+void PickerDateTimeComponent::OnDataLinking(
+    const std::string& tag, bool isAdd, uint32_t index, std::vector<std::string>& resultTags)
 {
     PickerTimeComponent::OnDataLinking(tag, isAdd, index, resultTags);
     if (tag == PICKER_MONTHDAY_COLUMN) {

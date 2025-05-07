@@ -21,7 +21,5 @@ void ILongFrame::ReportStartEvent()
     reporter = nullptr;
 }
 
-void ILongFrame::ReportEndEvent()
-{
-}
+void ILongFrame::ReportEndEvent() {}
 } // namespace OHOS::Ace

@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "ohos_adapter/bridge/ark_net_capabilities_adapter_impl.h"
 #include "ohos_adapter/bridge/ark_net_conn_callback_wrapper.h"
+
+#include "ohos_adapter/bridge/ark_net_capabilities_adapter_impl.h"
 #include "ohos_adapter/bridge/ark_net_connection_properties_adapter_impl.h"
 
 #include "base/bridge/ark_web_bridge_macros.h"

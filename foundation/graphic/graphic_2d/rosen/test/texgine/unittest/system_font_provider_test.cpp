@@ -17,10 +17,10 @@
 #include <gtest/gtest.h>
 
 #include "param_test_macros.h"
+#include "texgine/system_font_provider.h"
 #include "texgine_data.h"
 #include "texgine_font_manager.h"
 #include "texgine_stream.h"
-#include "texgine/system_font_provider.h"
 #include "texgine_typeface.h"
 #include "variant_font_style_set.h"
 
@@ -39,8 +39,6 @@ void InitSfpMockVars(MockVars vars)
 {
     g_sfpMockvars = std::move(vars);
 }
-
-
 
 class SystemFontProviderTest : public testing::Test {
 public:
@@ -66,7 +64,7 @@ HWTEST_F(SystemFontProviderTest, GetInstance, TestSize.Level1)
  */
 HWTEST_F(SystemFontProviderTest, MatchFamily1, TestSize.Level1)
 {
-    InitSfpMockVars({.fontMgr = nullptr});
+    InitSfpMockVars({ .fontMgr = nullptr });
     auto fss = systemFontProvider->MatchFamily("");
     EXPECT_NE(fss, nullptr);
 }

@@ -34,8 +34,7 @@ struct ParentClassInfo {
 
 class Class final {
 public:
-    Class(std::string_view class_name, std::string_view record_name,
-          const AbcFile *abc_file, Function *def_func)
+    Class(std::string_view class_name, std::string_view record_name, const AbcFile *abc_file, Function *def_func)
         : class_name_(class_name), record_name_(record_name), abc_file_(abc_file), def_func_(def_func)
     {
     }

@@ -104,8 +104,7 @@ void RenderWrap::PerformLayout()
 
         for (auto& item : GetChildren()) {
             auto flexItem = AceType::DynamicCast<RenderFlexItem>(item);
-            if (flexItem &&
-                (flexItem->GetDisplayType() == DisplayType::BLOCK)) {
+            if (flexItem && (flexItem->GetDisplayType() == DisplayType::BLOCK)) {
                 CalculateMargin(item, beforeIsBlock, beforeMarginBottom);
                 item->Layout(layoutParam);
                 AddBlock(count, item, itemsList, currentMainLength, currentCrossLength, baselineDistance);
@@ -210,7 +209,7 @@ void RenderWrap::CalculateMargin(const RefPtr<RenderNode>& item, bool& beforeIsB
             break;
         }
         itemNode = itemNode->GetChildren().front();
-        auto itemTemp = AceType::DynamicCast < RenderBoxBase >(itemNode);
+        auto itemTemp = AceType::DynamicCast<RenderBoxBase>(itemNode);
         if (!itemTemp) {
             continue;
         }
@@ -222,7 +221,7 @@ void RenderWrap::CalculateMargin(const RefPtr<RenderNode>& item, bool& beforeIsB
             auto setterTop = DimensionHelper(&Edge::SetTop, &Edge::Top);
             auto setterBottom = DimensionHelper(&Edge::SetBottom, &Edge::Bottom);
             double currentItemMarginTop = itemTemp->GetMargin(setterTop).Value();
-            currentItemMarginBottom =  itemTemp->GetMargin(setterBottom).Value();
+            currentItemMarginBottom = itemTemp->GetMargin(setterBottom).Value();
             if (GreatOrEqual(beforeMarginBottom, 0.0) && GreatOrEqual(currentItemMarginTop, 0.0)) {
                 double minMargin = std::min(beforeMarginBottom, currentItemMarginTop);
                 AnimatableDimension distance = AnimatableDimension(currentItemMarginTop - minMargin);
@@ -245,40 +244,40 @@ void RenderWrap::SetDefault(const RefPtr<RenderNode>& item)
             break;
         }
         itemNode = itemNode->GetChildren().front();
-        auto itemTemp = AceType::DynamicCast <RenderBoxBase>(itemNode);
+        auto itemTemp = AceType::DynamicCast<RenderBoxBase>(itemNode);
         if (itemTemp) {
             boxItem = itemTemp;
         }
 
-        auto sliderItem = AceType::DynamicCast <RenderSlider>(itemNode);
+        auto sliderItem = AceType::DynamicCast<RenderSlider>(itemNode);
         if (sliderItem && boxItem) {
             boxItem->SetWidth(Dimension(400.0f, DimensionUnit::VP));
             break;
         }
 
-        auto progressItem = AceType::DynamicCast <RenderProgress>(itemNode);
+        auto progressItem = AceType::DynamicCast<RenderProgress>(itemNode);
         if (progressItem && boxItem) {
             boxItem->SetWidth(Dimension(200.0f, DimensionUnit::VP));
             break;
         }
 
-        auto imageItem = AceType::DynamicCast <RenderImage>(itemNode);
+        auto imageItem = AceType::DynamicCast<RenderImage>(itemNode);
         if (imageItem && boxItem) {
             boxItem->SetWidth(Dimension(200.0f, DimensionUnit::VP));
             boxItem->SetHeight(Dimension(200.0f, DimensionUnit::VP));
             break;
         }
-        auto marqueeItem = AceType::DynamicCast <RenderMarquee>(itemNode);
+        auto marqueeItem = AceType::DynamicCast<RenderMarquee>(itemNode);
         if (marqueeItem && boxItem) {
             boxItem->SetWidth(Dimension(400.0f, DimensionUnit::VP));
             break;
         }
-        auto searchItem = AceType::DynamicCast <RenderSearch>(itemNode);
+        auto searchItem = AceType::DynamicCast<RenderSearch>(itemNode);
         if (searchItem && boxItem) {
             boxItem->SetWidth(Dimension(400.0f, DimensionUnit::VP));
             break;
         }
-        auto textFieldItem = AceType::DynamicCast <RenderTextField>(itemNode);
+        auto textFieldItem = AceType::DynamicCast<RenderTextField>(itemNode);
         if (textFieldItem && boxItem) {
             boxItem->SetWidth(Dimension(400.0f, DimensionUnit::VP));
             break;

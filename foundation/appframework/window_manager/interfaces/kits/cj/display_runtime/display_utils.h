@@ -24,44 +24,44 @@
 
 extern "C" {
 typedef struct {
-    int32_t code;
-    int64_t len;
-    void* data;
+  int32_t code;
+  int64_t len;
+  void *data;
 } RetStruct;
 
 typedef struct {
-    int32_t left;
-    int32_t top;
-    uint32_t width;
-    uint32_t height;
+  int32_t left;
+  int32_t top;
+  uint32_t width;
+  uint32_t height;
 } CRect;
 
 typedef struct {
-    CRect left;
-    CRect top;
-    CRect right;
-    CRect bottom;
+  CRect left;
+  CRect top;
+  CRect right;
+  CRect bottom;
 } CWaterfallDisplayAreaRects;
 
 typedef struct {
-    CRect* boundingRects;
-    int64_t number;
-    CWaterfallDisplayAreaRects waterfallDisplayAreaRects;
+  CRect *boundingRects;
+  int64_t number;
+  CWaterfallDisplayAreaRects waterfallDisplayAreaRects;
 } CCutoutInfo;
 
 typedef struct {
-    uint32_t displayId;
-    int64_t number;
-    CRect* creaseRects;
+  uint32_t displayId;
+  int64_t number;
+  CRect *creaseRects;
 } CFoldCreaseRegion;
 }
 
 namespace OHOS {
 namespace Rosen {
 enum class DisplayRetCode : int32_t {
-    RET_OK = 0,
-    RET_ERR = -1,
-    RET_FIND_EXISTS = 0xf0000000,
+  RET_OK = 0,
+  RET_ERR = -1,
+  RET_FIND_EXISTS = 0xf0000000,
 };
 } // namespace Rosen
 } // namespace OHOS

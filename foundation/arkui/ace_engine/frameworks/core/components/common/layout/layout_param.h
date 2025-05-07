@@ -122,9 +122,7 @@ public:
 
     std::string ToString() const
     {
-        return std::string(minSize_.ToString())
-            .append(" - ")
-            .append(maxSize_.ToString());
+        return std::string(minSize_.ToString()).append(" - ").append(maxSize_.ToString());
     }
 
     void SetMinWidth(double value)
@@ -144,9 +142,9 @@ private:
 };
 
 enum class MeasureType {
-    PARENT,       // return the max layout params from parent
-    CONTENT,      // return the current component size
-    DEFAULT       // user hasn't set the component size
+    PARENT,  // return the max layout params from parent
+    CONTENT, // return the current component size
+    DEFAULT  // user hasn't set the component size
 };
 
 } // namespace OHOS::Ace

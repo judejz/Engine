@@ -28,7 +28,7 @@
 namespace panda::os::native_stack {
 
 #if defined(PANDA_TARGET_UNIX)
-const auto g_PandaThreadSigmask = pthread_sigmask;  // NOLINT(readability-identifier-naming)
+const auto g_PandaThreadSigmask = pthread_sigmask;                      // NOLINT(readability-identifier-naming)
 const auto ReadOsFile = panda::os::unix::native_stack::ReadOsFile;      // NOLINT(readability-identifier-naming)
 const auto WriterOsFile = panda::os::unix::native_stack::WriterOsFile;  // NOLINT(readability-identifier-naming)
 #else

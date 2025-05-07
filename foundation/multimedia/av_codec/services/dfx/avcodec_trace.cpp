@@ -13,34 +13,27 @@
  * limitations under the License.
  */
 
-#include <avcodec_trace.h>
 #include "hitrace_meter.h"
+#include <avcodec_trace.h>
 
 namespace OHOS {
 namespace MediaAVCodec {
-AVCodecTrace::AVCodecTrace(const std::string& funcName)
-{
-    StartTrace(HITRACE_TAG_ZMEDIA, funcName);
+AVCodecTrace::AVCodecTrace(const std::string &funcName) {
+  StartTrace(HITRACE_TAG_ZMEDIA, funcName);
 }
 
-void AVCodecTrace::TraceBegin(const std::string& funcName, int32_t taskId)
-{
-    StartAsyncTrace(HITRACE_TAG_ZMEDIA, funcName, taskId);
+void AVCodecTrace::TraceBegin(const std::string &funcName, int32_t taskId) {
+  StartAsyncTrace(HITRACE_TAG_ZMEDIA, funcName, taskId);
 }
 
-void AVCodecTrace::TraceEnd(const std::string& funcName, int32_t taskId)
-{
-    FinishAsyncTrace(HITRACE_TAG_ZMEDIA, funcName, taskId);
+void AVCodecTrace::TraceEnd(const std::string &funcName, int32_t taskId) {
+  FinishAsyncTrace(HITRACE_TAG_ZMEDIA, funcName, taskId);
 }
 
-void AVCodecTrace::CounterTrace(const std::string& varName, int32_t val)
-{
-    CountTrace(HITRACE_TAG_ZMEDIA, varName, val);
+void AVCodecTrace::CounterTrace(const std::string &varName, int32_t val) {
+  CountTrace(HITRACE_TAG_ZMEDIA, varName, val);
 }
 
-AVCodecTrace::~AVCodecTrace()
-{
-    FinishTrace(HITRACE_TAG_ZMEDIA);
-}
+AVCodecTrace::~AVCodecTrace() { FinishTrace(HITRACE_TAG_ZMEDIA); }
 } // namespace MediaAVCodec
 } // namespace OHOS

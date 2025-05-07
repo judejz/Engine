@@ -20,9 +20,9 @@
 
 #define DEFINE_MOP(op, ...) op,
 enum AArch64MopT : maple::uint32 {
-#include "abstract_mmir.def"
 #include "aarch64_md.def"
-    kMopLast
+#include "abstract_mmir.def"
+  kMopLast
 };
 #undef DEFINE_MOP
 
@@ -39,20 +39,23 @@ constexpr uint32 kAarch64FpregBytelen = 8;  /* only lower 64 bits are used */
 constexpr int kAarch64SizeOfFplr = 16;
 
 enum StpLdpImmBound : int {
-    kStpLdpImm64LowerBound = -512,
-    kStpLdpImm64UpperBound = 504,
-    kStpLdpImm32LowerBound = -256,
-    kStpLdpImm32UpperBound = 252
+  kStpLdpImm64LowerBound = -512,
+  kStpLdpImm64UpperBound = 504,
+  kStpLdpImm32LowerBound = -256,
+  kStpLdpImm32UpperBound = 252
 };
 
-enum StrLdrPerPostBound : int64 { kStrLdrPerPostLowerBound = -256, kStrLdrPerPostUpperBound = 255 };
+enum StrLdrPerPostBound : int64 {
+  kStrLdrPerPostLowerBound = -256,
+  kStrLdrPerPostUpperBound = 255
+};
 
 constexpr int64 kStrAllLdrAllImmLowerBound = 0;
 enum StrLdrImmUpperBound : int64 {
-    kStrLdrImm32UpperBound = 16380, /* must be a multiple of 4 */
-    kStrLdrImm64UpperBound = 32760, /* must be a multiple of 8 */
-    kStrbLdrbImmUpperBound = 4095,
-    kStrhLdrhImmUpperBound = 8190
+  kStrLdrImm32UpperBound = 16380, /* must be a multiple of 4 */
+  kStrLdrImm64UpperBound = 32760, /* must be a multiple of 8 */
+  kStrbLdrbImmUpperBound = 4095,
+  kStrhLdrhImmUpperBound = 8190
 };
 
 /*
@@ -75,34 +78,41 @@ enum StrLdrImmUpperBound : int64 {
  * written (e.g., when setting the status register for testing).
  */
 enum AArch64reg : uint32 {
-    kRinvalid = kInvalidRegNO,
+  kRinvalid = kInvalidRegNO,
 /* integer registers */
-#define INT_REG(ID, PREF32, PREF64, canBeAssigned, isCalleeSave, isParam, isSpill, isExtraSpill) R##ID,
+#define INT_REG(ID, PREF32, PREF64, canBeAssigned, isCalleeSave, isParam,      \
+                isSpill, isExtraSpill)                                         \
+  R##ID,
 #define INT_REG_ALIAS(ALIAS, ID, PREF32, PREF64)
 #include "aarch64_int_regs.def"
 #undef INT_REG
 #undef INT_REG_ALIAS
 /* fp-simd registers */
-#define FP_SIMD_REG(ID, PV, P8, P16, P32, P64, P128, canBeAssigned, isCalleeSave, isParam, isSpill, isExtraSpill) V##ID,
+#define FP_SIMD_REG(ID, PV, P8, P16, P32, P64, P128, canBeAssigned,            \
+                    isCalleeSave, isParam, isSpill, isExtraSpill)              \
+  V##ID,
 #define FP_SIMD_REG_ALIAS(ID)
 #include "aarch64_fp_simd_regs.def"
 #undef FP_SIMD_REG
 #undef FP_SIMD_REG_ALIAS
-    kMaxRegNum,
-    kRFLAG,
-    kAllRegNum,
+  kMaxRegNum,
+  kRFLAG,
+  kAllRegNum,
 /* alias */
-#define INT_REG(ID, PREF32, PREF64, canBeAssigned, isCalleeSave, isParam, isSpill, isExtraSpill)
+#define INT_REG(ID, PREF32, PREF64, canBeAssigned, isCalleeSave, isParam,      \
+                isSpill, isExtraSpill)
 #define INT_REG_ALIAS(ALIAS, ID, PREF32, PREF64) R##ALIAS = R##ID,
 #include "aarch64_int_regs.def"
 #undef INT_REG
 #undef INT_REG_ALIAS
-#define FP_SIMD_REG(ID, PV, P8, P16, P32, P64, P128, canBeAssigned, isCalleeSave, isParam, isSpill, isExtraSpill)
+#define FP_SIMD_REG(ID, PV, P8, P16, P32, P64, P128, canBeAssigned,            \
+                    isCalleeSave, isParam, isSpill, isExtraSpill)
 #define FP_SIMD_REG_ALIAS(ID) S##ID = V##ID,
 #include "aarch64_fp_simd_regs.def"
 #undef FP_SIMD_REG
 #undef FP_SIMD_REG_ALIAS
-#define FP_SIMD_REG(ID, PV, P8, P16, P32, P64, P128, canBeAssigned, isCalleeSave, isParam, isSpill, isExtraSpill)
+#define FP_SIMD_REG(ID, PV, P8, P16, P32, P64, P128, canBeAssigned,            \
+                    isCalleeSave, isParam, isSpill, isExtraSpill)
 #define FP_SIMD_REG_ALIAS(ID) D##ID = V##ID,
 #include "aarch64_fp_simd_regs.def"
 #undef FP_SIMD_REG
@@ -112,53 +122,45 @@ enum AArch64reg : uint32 {
 class Insn;
 
 namespace AArch64isa {
-static inline bool IsGPRegister(AArch64reg r)
-{
-    return R0 <= r && r <= RZR;
+static inline bool IsGPRegister(AArch64reg r) { return R0 <= r && r <= RZR; }
+
+static inline bool IsFPSIMDRegister(AArch64reg r) {
+  return V0 <= r && r <= V31;
 }
 
-static inline bool IsFPSIMDRegister(AArch64reg r)
-{
-    return V0 <= r && r <= V31;
-}
+static inline bool IsPhysicalRegister(regno_t r) { return r < kMaxRegNum; }
 
-static inline bool IsPhysicalRegister(regno_t r)
-{
-    return r < kMaxRegNum;
-}
-
-static inline RegType GetRegType(AArch64reg r)
-{
-    if (IsGPRegister(r)) {
-        return kRegTyInt;
-    }
-    if (IsFPSIMDRegister(r)) {
-        return kRegTyFloat;
-    }
-    DEBUG_ASSERT(false, "No suitable register type to return?");
-    return kRegTyUndef;
+static inline RegType GetRegType(AArch64reg r) {
+  if (IsGPRegister(r)) {
+    return kRegTyInt;
+  }
+  if (IsFPSIMDRegister(r)) {
+    return kRegTyFloat;
+  }
+  DEBUG_ASSERT(false, "No suitable register type to return?");
+  return kRegTyUndef;
 }
 
 enum MemoryOrdering : uint32 {
-    kMoNone = 0,
-    kMoAcquire = 1ULL,            /* ARMv8 */
-    kMoAcquireRcpc = (1ULL << 1), /* ARMv8.3 */
-    kMoLoacquire = (1ULL << 2),   /* ARMv8.1 */
-    kMoRelease = (1ULL << 3),     /* ARMv8 */
-    kMoLorelease = (1ULL << 4)    /* ARMv8.1 */
+  kMoNone = 0,
+  kMoAcquire = 1ULL,            /* ARMv8 */
+  kMoAcquireRcpc = (1ULL << 1), /* ARMv8.3 */
+  kMoLoacquire = (1ULL << 2),   /* ARMv8.1 */
+  kMoRelease = (1ULL << 3),     /* ARMv8 */
+  kMoLorelease = (1ULL << 4)    /* ARMv8.1 */
 };
 
-static inline bool IsPseudoInstruction(MOperator mOp)
-{
-    return (mOp >= MOP_pseudo_param_def_x && mOp <= MOP_pseudo_eh_def_x);
+static inline bool IsPseudoInstruction(MOperator mOp) {
+  return (mOp >= MOP_pseudo_param_def_x && mOp <= MOP_pseudo_eh_def_x);
 }
 
 /*
  * Precondition: The given insn is a jump instruction.
  * Get the jump target label operand index from the given instruction.
- * Note: MOP_xbr is a jump instruction, but the target is unknown at compile time,
- * because a register instead of label. So we don't take it as a branching instruction.
- * However for special long range branch patch, the label is installed in this case.
+ * Note: MOP_xbr is a jump instruction, but the target is unknown at compile
+ * time, because a register instead of label. So we don't take it as a branching
+ * instruction. However for special long range branch patch, the label is
+ * installed in this case.
  */
 uint32 GetJumpTargetIdx(const Insn &insn);
 
@@ -168,17 +170,16 @@ MOperator GetMopSub2Subs(const Insn &insn);
 
 MOperator FlipConditionOp(MOperator flippedOp);
 
-// Function: for immediate verification, memopnd ofstvalue is returned from opnd input.
-// It's worth noting that 0 will be returned when kBOR memopnd is input.
+// Function: for immediate verification, memopnd ofstvalue is returned from opnd
+// input. It's worth noting that 0 will be returned when kBOR memopnd is input.
 int64 GetMemOpndOffsetValue(Operand *o);
 
 int32 GetTail0BitNum(int64 val);
 
 int32 GetHead0BitNum(int64 val);
 
-inline void GetNextOffsetCalleeSaved(int &offset)
-{
-    offset += (kAarch64IntregBytelen  << 1);
+inline void GetNextOffsetCalleeSaved(int &offset) {
+  offset += (kAarch64IntregBytelen << 1);
 }
 } /* namespace AArch64isa */
 

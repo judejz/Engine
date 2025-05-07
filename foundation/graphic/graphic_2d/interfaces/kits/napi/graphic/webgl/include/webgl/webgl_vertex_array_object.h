@@ -48,6 +48,7 @@ public:
     explicit WebGLVertexArrayObject() : vertexArrays_(0) {};
     WebGLVertexArrayObject(napi_env env, napi_value exports) : NExporter(env, exports), vertexArrays_(0) {};
     ~WebGLVertexArrayObject() {};
+
 private:
     uint32_t vertexArrays_;
 };

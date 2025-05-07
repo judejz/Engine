@@ -16,22 +16,26 @@
 #ifndef ECC_COMMON_PARAM_SPEC_H
 #define ECC_COMMON_PARAM_SPEC_H
 
-#include <stdint.h>
 #include "detailed_ecc_key_params.h"
 #include "key_pair.h"
 #include "result.h"
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-HcfResult ConstructEccKeyPairCommParamsSpec(const char *algoName, HcfEccCommParamsSpec **spec);
-HcfResult ConstructEccKeyPairParamsSpec(const char *algoName, HcfEccCommParamsSpec *eccCommSpec,
-    HcfAsyKeyParamsSpec **spec);
-HcfResult ConstructEccPubKeyParamsSpec(const char *algoName, HcfEccCommParamsSpec *eccCommSpec,
-    HcfAsyKeyParamsSpec **spec);
-HcfResult ConstructEccPriKeyParamsSpec(const char *algoName, HcfEccCommParamsSpec *eccCommSpec,
-    HcfAsyKeyParamsSpec **spec);
+HcfResult ConstructEccKeyPairCommParamsSpec(const char *algoName,
+                                            HcfEccCommParamsSpec **spec);
+HcfResult ConstructEccKeyPairParamsSpec(const char *algoName,
+                                        HcfEccCommParamsSpec *eccCommSpec,
+                                        HcfAsyKeyParamsSpec **spec);
+HcfResult ConstructEccPubKeyParamsSpec(const char *algoName,
+                                       HcfEccCommParamsSpec *eccCommSpec,
+                                       HcfAsyKeyParamsSpec **spec);
+HcfResult ConstructEccPriKeyParamsSpec(const char *algoName,
+                                       HcfEccCommParamsSpec *eccCommSpec,
+                                       HcfAsyKeyParamsSpec **spec);
 HcfResult GenerateBrainpoolP160r1KeyPair(HcfKeyPair **keyPair);
 
 #ifdef __cplusplus

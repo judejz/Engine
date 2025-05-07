@@ -409,7 +409,7 @@ public:
     {
         return ++embeddedSubMenuCount_;
     }
-    
+
     int DecreaseEmbeddedSubMenuCount()
     {
         return --embeddedSubMenuCount_;

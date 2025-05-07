@@ -52,33 +52,34 @@ extern "C" {
  * @since 10
  */
 typedef enum {
-    /**
-     * @error The call was successful.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_SUCCESS = 0,
+  /**
+   * @error The call was successful.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_SUCCESS = 0,
 
-    /**
-     * @error This means that the function was executed with an invalid input parameter.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_ERROR_INVALID_PARAM = 1,
+  /**
+   * @error This means that the function was executed with an invalid input
+   * parameter.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_ERROR_INVALID_PARAM = 1,
 
-    /**
-     * @error Execution status exception.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_ERROR_ILLEGAL_STATE = 2,
+  /**
+   * @error Execution status exception.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_ERROR_ILLEGAL_STATE = 2,
 
-    /**
-     * @error An system error has occurred.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_ERROR_SYSTEM = 3
+  /**
+   * @error An system error has occurred.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_ERROR_SYSTEM = 3
 } OH_AudioStream_Result;
 
 /**
@@ -87,19 +88,19 @@ typedef enum {
  * @since 10
  */
 typedef enum {
-    /**
-     * The type for audio stream is renderer.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_TYPE_RENDERER = 1,
+  /**
+   * The type for audio stream is renderer.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_TYPE_RENDERER = 1,
 
-    /**
-     * The type for audio stream is capturer.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_TYPE_CAPTURER = 2
+  /**
+   * The type for audio stream is capturer.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_TYPE_CAPTURER = 2
 } OH_AudioStream_Type;
 
 /**
@@ -108,30 +109,30 @@ typedef enum {
  * @since 10
  */
 typedef enum {
-    /**
-     * Unsigned 8 format.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_SAMPLE_U8 = 0,
-    /**
-     * Signed 16 bit integer, little endian.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_SAMPLE_S16LE = 1,
-    /**
-     * Signed 24 bit integer, little endian.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_SAMPLE_S24LE = 2,
-    /**
-     * Signed 32 bit integer, little endian.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_SAMPLE_S32LE = 3,
+  /**
+   * Unsigned 8 format.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_SAMPLE_U8 = 0,
+  /**
+   * Signed 16 bit integer, little endian.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_SAMPLE_S16LE = 1,
+  /**
+   * Signed 24 bit integer, little endian.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_SAMPLE_S24LE = 2,
+  /**
+   * Signed 32 bit integer, little endian.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_SAMPLE_S32LE = 3,
 } OH_AudioStream_SampleFormat;
 
 /**
@@ -140,18 +141,18 @@ typedef enum {
  * @since 10
  */
 typedef enum {
-    /**
-     * PCM encoding type.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_ENCODING_TYPE_RAW = 0,
-    /**
-     * AudioVivid encoding type.
-     *
-     * @since 12
-     */
-    AUDIOSTREAM_ENCODING_TYPE_AUDIOVIVID = 1,
+  /**
+   * PCM encoding type.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_ENCODING_TYPE_RAW = 0,
+  /**
+   * AudioVivid encoding type.
+   *
+   * @since 12
+   */
+  AUDIOSTREAM_ENCODING_TYPE_AUDIOVIVID = 1,
 } OH_AudioStream_EncodingType;
 
 /**
@@ -162,90 +163,90 @@ typedef enum {
  * @since 10
  */
 typedef enum {
-    /**
-     * Unknown usage.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_USAGE_UNKNOWN = 0,
-    /**
-     * Music usage.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_USAGE_MUSIC = 1,
-    /**
-     * Voice communication usage.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_USAGE_VOICE_COMMUNICATION = 2,
-    /**
-     * Voice assistant usage.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_USAGE_VOICE_ASSISTANT = 3,
-    /**
-     * Alarm usage.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_USAGE_ALARM = 4,
-    /**
-     * Voice message usage.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_USAGE_VOICE_MESSAGE = 5,
-    /**
-     * Ringtone usage.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_USAGE_RINGTONE = 6,
-    /**
-     * Notification usage.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_USAGE_NOTIFICATION = 7,
-    /**
-     * Accessibility usage, such as screen reader.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_USAGE_ACCESSIBILITY = 8,
-    /**
-     * Movie or video usage.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_USAGE_MOVIE = 10,
-    /**
-     * Game sound effect usage.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_USAGE_GAME = 11,
-    /**
-     * Audiobook usage.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_USAGE_AUDIOBOOK = 12,
-    /**
-     * Navigation usage.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_USAGE_NAVIGATION = 13,
-     /**
-     * Video call usage.
-     *
-     * @since 12
-     */
-    AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION = 17,
+  /**
+   * Unknown usage.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_USAGE_UNKNOWN = 0,
+  /**
+   * Music usage.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_USAGE_MUSIC = 1,
+  /**
+   * Voice communication usage.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_USAGE_VOICE_COMMUNICATION = 2,
+  /**
+   * Voice assistant usage.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_USAGE_VOICE_ASSISTANT = 3,
+  /**
+   * Alarm usage.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_USAGE_ALARM = 4,
+  /**
+   * Voice message usage.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_USAGE_VOICE_MESSAGE = 5,
+  /**
+   * Ringtone usage.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_USAGE_RINGTONE = 6,
+  /**
+   * Notification usage.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_USAGE_NOTIFICATION = 7,
+  /**
+   * Accessibility usage, such as screen reader.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_USAGE_ACCESSIBILITY = 8,
+  /**
+   * Movie or video usage.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_USAGE_MOVIE = 10,
+  /**
+   * Game sound effect usage.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_USAGE_GAME = 11,
+  /**
+   * Audiobook usage.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_USAGE_AUDIOBOOK = 12,
+  /**
+   * Navigation usage.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_USAGE_NAVIGATION = 13,
+  /**
+   * Video call usage.
+   *
+   * @since 12
+   */
+  AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION = 17,
 } OH_AudioStream_Usage;
 
 /**
@@ -254,18 +255,18 @@ typedef enum {
  * @since 10
  */
 typedef enum {
-    /**
-     * This is a normal audio scene.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_LATENCY_MODE_NORMAL = 0,
-    /**
-     * This is a low latency audio scene.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_LATENCY_MODE_FAST = 1
+  /**
+   * This is a normal audio scene.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_LATENCY_MODE_NORMAL = 0,
+  /**
+   * This is a low latency audio scene.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_LATENCY_MODE_FAST = 1
 } OH_AudioStream_LatencyMode;
 
 /**
@@ -274,12 +275,12 @@ typedef enum {
  * @since 10
  */
 typedef enum {
-    /**
-     * The routing of the audio has changed.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_EVENT_ROUTING_CHANGED = 0
+  /**
+   * The routing of the audio has changed.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_EVENT_ROUTING_CHANGED = 0
 } OH_AudioStream_Event;
 
 /**
@@ -288,48 +289,48 @@ typedef enum {
  * @since 10
  */
 typedef enum {
-    /**
-     * The invalid state.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_STATE_INVALID = -1,
-    /**
-     * Create new instance state.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_STATE_NEW = 0,
-    /**
-     * The prepared state.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_STATE_PREPARED = 1,
-    /**
-     * The stream is running.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_STATE_RUNNING = 2,
-    /**
-     * The stream is stopped.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_STATE_STOPPED = 3,
-    /**
-     * The stream is released.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_STATE_RELEASED = 4,
-    /**
-     * The stream is paused.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_STATE_PAUSED = 5,
+  /**
+   * The invalid state.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_STATE_INVALID = -1,
+  /**
+   * Create new instance state.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_STATE_NEW = 0,
+  /**
+   * The prepared state.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_STATE_PREPARED = 1,
+  /**
+   * The stream is running.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_STATE_RUNNING = 2,
+  /**
+   * The stream is stopped.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_STATE_STOPPED = 3,
+  /**
+   * The stream is released.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_STATE_RELEASED = 4,
+  /**
+   * The stream is paused.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_STATE_PAUSED = 5,
 } OH_AudioStream_State;
 
 /**
@@ -338,18 +339,18 @@ typedef enum {
  * @since 10
  */
 typedef enum {
-    /**
-     * Force type, system change audio state.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_INTERRUPT_FORCE = 0,
-    /**
-     * Share type, application change audio state.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_INTERRUPT_SHARE = 1
+  /**
+   * Force type, system change audio state.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_INTERRUPT_FORCE = 0,
+  /**
+   * Share type, application change audio state.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_INTERRUPT_SHARE = 1
 } OH_AudioInterrupt_ForceType;
 
 /**
@@ -358,42 +359,42 @@ typedef enum {
  * @since 10
  */
 typedef enum {
-    /**
-     * None.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_INTERRUPT_HINT_NONE = 0,
-    /**
-     * Resume the stream.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_INTERRUPT_HINT_RESUME = 1,
-    /**
-     * Pause the stream.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_INTERRUPT_HINT_PAUSE = 2,
-    /**
-     * Stop the stream.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_INTERRUPT_HINT_STOP = 3,
-    /**
-     * Ducked the stream.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_INTERRUPT_HINT_DUCK = 4,
-    /**
-     * Unducked the stream.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_INTERRUPT_HINT_UNDUCK = 5
+  /**
+   * None.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_INTERRUPT_HINT_NONE = 0,
+  /**
+   * Resume the stream.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_INTERRUPT_HINT_RESUME = 1,
+  /**
+   * Pause the stream.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_INTERRUPT_HINT_PAUSE = 2,
+  /**
+   * Stop the stream.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_INTERRUPT_HINT_STOP = 3,
+  /**
+   * Ducked the stream.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_INTERRUPT_HINT_DUCK = 4,
+  /**
+   * Unducked the stream.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_INTERRUPT_HINT_UNDUCK = 5
 } OH_AudioInterrupt_Hint;
 
 /**
@@ -402,52 +403,52 @@ typedef enum {
  * @since 10
  */
 typedef enum {
-    /**
-     * Invalid type.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_SOURCE_TYPE_INVALID = -1,
-    /**
-     * Mic source type.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_SOURCE_TYPE_MIC = 0,
-    /**
-     * Voice recognition source type.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_SOURCE_TYPE_VOICE_RECOGNITION = 1,
-    /**
-     * Playback capture source type.
-     *
-     * @deprecated since 12
-     * @useinstead OH_AVScreenCapture in native interface.
-     * @since 10
-     */
-    AUDIOSTREAM_SOURCE_TYPE_PLAYBACK_CAPTURE = 2,
-    /**
-     * Voice call source type.
-     *
-     * @permission ohos.permission.RECORD_VOICE_CALL
-     * @systemapi
-     * @since 11
-     */
-    AUDIOSTREAM_SOURCE_TYPE_VOICE_CALL = 4,
-    /**
-     * Voice communication source type.
-     *
-     * @since 10
-     */
-    AUDIOSTREAM_SOURCE_TYPE_VOICE_COMMUNICATION = 7,
-    /**
-     * Voice message source type.
-     *
-     * @since 12
-     */
-    AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE = 10
+  /**
+   * Invalid type.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_SOURCE_TYPE_INVALID = -1,
+  /**
+   * Mic source type.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_SOURCE_TYPE_MIC = 0,
+  /**
+   * Voice recognition source type.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_SOURCE_TYPE_VOICE_RECOGNITION = 1,
+  /**
+   * Playback capture source type.
+   *
+   * @deprecated since 12
+   * @useinstead OH_AVScreenCapture in native interface.
+   * @since 10
+   */
+  AUDIOSTREAM_SOURCE_TYPE_PLAYBACK_CAPTURE = 2,
+  /**
+   * Voice call source type.
+   *
+   * @permission ohos.permission.RECORD_VOICE_CALL
+   * @systemapi
+   * @since 11
+   */
+  AUDIOSTREAM_SOURCE_TYPE_VOICE_CALL = 4,
+  /**
+   * Voice communication source type.
+   *
+   * @since 10
+   */
+  AUDIOSTREAM_SOURCE_TYPE_VOICE_COMMUNICATION = 7,
+  /**
+   * Voice message source type.
+   *
+   * @since 12
+   */
+  AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE = 10
 } OH_AudioStream_SourceType;
 
 /**
@@ -456,14 +457,14 @@ typedef enum {
  * @since 12
  */
 typedef enum {
-    /**
-     * Share mode
-     */
-    AUDIOSTREAM_INTERRUPT_MODE_SHARE = 0,
-    /**
-     * Independent mode
-     */
-    AUDIOSTREAM_INTERRUPT_MODE_INDEPENDENT = 1
+  /**
+   * Share mode
+   */
+  AUDIOSTREAM_INTERRUPT_MODE_SHARE = 0,
+  /**
+   * Independent mode
+   */
+  AUDIOSTREAM_INTERRUPT_MODE_INDEPENDENT = 1
 } OH_AudioInterrupt_Mode;
 
 /**
@@ -472,18 +473,18 @@ typedef enum {
  * @since 12
  */
 typedef enum {
-    /**
-     * Audio Effect Mode effect none.
-     *
-     * @since 12
-     */
-    EFFECT_NONE = 0,
-    /**
-     * Audio Effect Mode effect default.
-     *
-     * @since 12
-     */
-    EFFECT_DEFAULT = 1,
+  /**
+   * Audio Effect Mode effect none.
+   *
+   * @since 12
+   */
+  EFFECT_NONE = 0,
+  /**
+   * Audio Effect Mode effect default.
+   *
+   * @since 12
+   */
+  EFFECT_DEFAULT = 1,
 } OH_AudioStream_AudioEffectMode;
 
 /**
@@ -516,51 +517,46 @@ typedef struct OH_AudioCapturerStruct OH_AudioCapturer;
  * @since 10
  */
 typedef struct OH_AudioRenderer_Callbacks_Struct {
-    /**
-     * This function pointer will point to the callback function that
-     * is used to write audio data
-     *
-     * @since 10
-     */
-    int32_t (*OH_AudioRenderer_OnWriteData)(
-            OH_AudioRenderer* renderer,
-            void* userData,
-            void* buffer,
-            int32_t length);
+  /**
+   * This function pointer will point to the callback function that
+   * is used to write audio data
+   *
+   * @since 10
+   */
+  int32_t (*OH_AudioRenderer_OnWriteData)(OH_AudioRenderer *renderer,
+                                          void *userData, void *buffer,
+                                          int32_t length);
 
-    /**
-     * This function pointer will point to the callback function that
-     * is used to handle audio renderer stream events.
-     *
-     * @since 10
-     */
-    int32_t (*OH_AudioRenderer_OnStreamEvent)(
-            OH_AudioRenderer* renderer,
-            void* userData,
-            OH_AudioStream_Event event);
+  /**
+   * This function pointer will point to the callback function that
+   * is used to handle audio renderer stream events.
+   *
+   * @since 10
+   */
+  int32_t (*OH_AudioRenderer_OnStreamEvent)(OH_AudioRenderer *renderer,
+                                            void *userData,
+                                            OH_AudioStream_Event event);
 
-    /**
-     * This function pointer will point to the callback function that
-     * is used to handle audio interrupt events.
-     *
-     * @since 10
-     */
-    int32_t (*OH_AudioRenderer_OnInterruptEvent)(
-            OH_AudioRenderer* renderer,
-            void* userData,
-            OH_AudioInterrupt_ForceType type,
-            OH_AudioInterrupt_Hint hint);
+  /**
+   * This function pointer will point to the callback function that
+   * is used to handle audio interrupt events.
+   *
+   * @since 10
+   */
+  int32_t (*OH_AudioRenderer_OnInterruptEvent)(OH_AudioRenderer *renderer,
+                                               void *userData,
+                                               OH_AudioInterrupt_ForceType type,
+                                               OH_AudioInterrupt_Hint hint);
 
-    /**
-     * This function pointer will point to the callback function that
-     * is used to handle audio error result.
-     *
-     * @since 10
-     */
-    int32_t (*OH_AudioRenderer_OnError)(
-            OH_AudioRenderer* renderer,
-            void* userData,
-            OH_AudioStream_Result error);
+  /**
+   * This function pointer will point to the callback function that
+   * is used to handle audio error result.
+   *
+   * @since 10
+   */
+  int32_t (*OH_AudioRenderer_OnError)(OH_AudioRenderer *renderer,
+                                      void *userData,
+                                      OH_AudioStream_Result error);
 } OH_AudioRenderer_Callbacks;
 
 /**
@@ -569,51 +565,46 @@ typedef struct OH_AudioRenderer_Callbacks_Struct {
  * @since 10
  */
 typedef struct OH_AudioCapturer_Callbacks_Struct {
-    /**
-     * This function pointer will point to the callback function that
-     * is used to read audio data.
-     *
-     * @since 10
-     */
-    int32_t (*OH_AudioCapturer_OnReadData)(
-            OH_AudioCapturer* capturer,
-            void* userData,
-            void* buffer,
-            int32_t length);
+  /**
+   * This function pointer will point to the callback function that
+   * is used to read audio data.
+   *
+   * @since 10
+   */
+  int32_t (*OH_AudioCapturer_OnReadData)(OH_AudioCapturer *capturer,
+                                         void *userData, void *buffer,
+                                         int32_t length);
 
-    /**
-     * This function pointer will point to the callback function that
-     * is used to handle audio capturer stream events.
-     *
-     * @since 10
-     */
-    int32_t (*OH_AudioCapturer_OnStreamEvent)(
-            OH_AudioCapturer* capturer,
-            void* userData,
-            OH_AudioStream_Event event);
+  /**
+   * This function pointer will point to the callback function that
+   * is used to handle audio capturer stream events.
+   *
+   * @since 10
+   */
+  int32_t (*OH_AudioCapturer_OnStreamEvent)(OH_AudioCapturer *capturer,
+                                            void *userData,
+                                            OH_AudioStream_Event event);
 
-    /**
-     * This function pointer will point to the callback function that
-     * is used to handle audio interrupt events.
-     *
-     * @since 10
-     */
-    int32_t (*OH_AudioCapturer_OnInterruptEvent)(
-            OH_AudioCapturer* capturer,
-            void* userData,
-            OH_AudioInterrupt_ForceType type,
-            OH_AudioInterrupt_Hint hint);
+  /**
+   * This function pointer will point to the callback function that
+   * is used to handle audio interrupt events.
+   *
+   * @since 10
+   */
+  int32_t (*OH_AudioCapturer_OnInterruptEvent)(OH_AudioCapturer *capturer,
+                                               void *userData,
+                                               OH_AudioInterrupt_ForceType type,
+                                               OH_AudioInterrupt_Hint hint);
 
-    /**
-     * This function pointer will point to the callback function that
-     * is used to handle audio error result.
-     *
-     * @since 10
-     */
-    int32_t (*OH_AudioCapturer_OnError)(
-            OH_AudioCapturer* capturer,
-            void* userData,
-            OH_AudioStream_Result error);
+  /**
+   * This function pointer will point to the callback function that
+   * is used to handle audio error result.
+   *
+   * @since 10
+   */
+  int32_t (*OH_AudioCapturer_OnError)(OH_AudioCapturer *capturer,
+                                      void *userData,
+                                      OH_AudioStream_Result error);
 } OH_AudioCapturer_Callbacks;
 
 /**
@@ -622,15 +613,15 @@ typedef struct OH_AudioCapturer_Callbacks_Struct {
  * @since 11
  */
 typedef enum {
-    /* Unknown. */
-    REASON_UNKNOWN = 0,
-    /* New Device available. */
-    REASON_NEW_DEVICE_AVAILABLE = 1,
-    /* Old Device unavailable. Applications should consider to pause the audio playback when this reason is
-    reported. */
-    REASON_OLD_DEVICE_UNAVAILABLE = 2,
-    /* Device is overrode by user or system. */
-    REASON_OVERRODE = 3,
+  /* Unknown. */
+  REASON_UNKNOWN = 0,
+  /* New Device available. */
+  REASON_NEW_DEVICE_AVAILABLE = 1,
+  /* Old Device unavailable. Applications should consider to pause the audio
+  playback when this reason is reported. */
+  REASON_OLD_DEVICE_UNAVAILABLE = 2,
+  /* Device is overrode by user or system. */
+  REASON_OVERRODE = 3,
 } OH_AudioStream_DeviceChangeReason;
 
 /**
@@ -641,7 +632,8 @@ typedef enum {
  * @param reason Indicates that why does the output device changes.
  * @since 11
  */
-typedef void (*OH_AudioRenderer_OutputDeviceChangeCallback)(OH_AudioRenderer* renderer, void* userData,
+typedef void (*OH_AudioRenderer_OutputDeviceChangeCallback)(
+    OH_AudioRenderer *renderer, void *userData,
     OH_AudioStream_DeviceChangeReason reason);
 
 /**
@@ -652,7 +644,8 @@ typedef void (*OH_AudioRenderer_OutputDeviceChangeCallback)(OH_AudioRenderer* re
  * @param userData User data which is passed by user.
  * @since 12
  */
-typedef void (*OH_AudioRenderer_OnMarkReachedCallback)(OH_AudioRenderer* renderer, uint32_t samplePos, void* userData);
+typedef void (*OH_AudioRenderer_OnMarkReachedCallback)(
+    OH_AudioRenderer *renderer, uint32_t samplePos, void *userData);
 
 /**
  * @brief This function pointer will point to the callback function that
@@ -661,14 +654,17 @@ typedef void (*OH_AudioRenderer_OnMarkReachedCallback)(OH_AudioRenderer* rendere
  * @param renderer AudioRenderer where this event occurs.
  * @param userData User data which is passed by user.
  * @param audioData Audio data which is written by user.
- * @param audioDataSize Audio data size which is the size of audio data written by user.
+ * @param audioDataSize Audio data size which is the size of audio data written
+ * by user.
  * @param metadata Metadata which is written by user.
- * @param metadataSize Metadata size which is the size of metadata written by user.
+ * @param metadataSize Metadata size which is the size of metadata written by
+ * user.
  * @return Error code of the callback function returned by user.
  * @since 12
  */
-typedef int32_t (*OH_AudioRenderer_WriteDataWithMetadataCallback)(OH_AudioRenderer* renderer,
-    void* userData, void* audioData, int32_t audioDataSize, void* metadata, int32_t metadataSize);
+typedef int32_t (*OH_AudioRenderer_WriteDataWithMetadataCallback)(
+    OH_AudioRenderer *renderer, void *userData, void *audioData,
+    int32_t audioDataSize, void *metadata, int32_t metadataSize);
 
 /**
  * @brief Defines Enumeration of audio stream privacy type for playback capture.
@@ -676,14 +672,14 @@ typedef int32_t (*OH_AudioRenderer_WriteDataWithMetadataCallback)(OH_AudioRender
  * @since 12
  */
 typedef enum {
-    /** Privacy type that stream can be captured by third party applications.
-     * @since 12
-     */
-    AUDIO_STREAM_PRIVACY_TYPE_PUBLIC = 0,
-    /** Privacy type that stream can not be captured.
-     * @since 12
-     */
-    AUDIO_STREAM_PRIVACY_TYPE_PRIVATE = 1,
+  /** Privacy type that stream can be captured by third party applications.
+   * @since 12
+   */
+  AUDIO_STREAM_PRIVACY_TYPE_PUBLIC = 0,
+  /** Privacy type that stream can not be captured.
+   * @since 12
+   */
+  AUDIO_STREAM_PRIVACY_TYPE_PRIVATE = 1,
 } OH_AudioStream_PrivacyType;
 
 /**
@@ -692,18 +688,20 @@ typedef enum {
  * @since 12
  */
 typedef enum {
-    /** Result of audio data callabck is invalid. */
-    AUDIO_DATA_CALLBACK_RESULT_INVALID = -1,
-    /** Result of audio data callabck is valid. */
-    AUDIO_DATA_CALLBACK_RESULT_VALID = 0,
+  /** Result of audio data callabck is invalid. */
+  AUDIO_DATA_CALLBACK_RESULT_INVALID = -1,
+  /** Result of audio data callabck is valid. */
+  AUDIO_DATA_CALLBACK_RESULT_VALID = 0,
 } OH_AudioData_Callback_Result;
 
 /**
  * @brief Callback function of  write data.
  *
- * This function is similar with OH_AudioRenderer_Callbacks_Struct.OH_AudioRenderer_OnWriteData instead of the return
- * value. The return result of this function indicates whether the data filled in the buffer is valid or invalid. If
- * result is invalid, the data filled by user will not be played.
+ * This function is similar with
+ * OH_AudioRenderer_Callbacks_Struct.OH_AudioRenderer_OnWriteData instead of the
+ * return value. The return result of this function indicates whether the data
+ * filled in the buffer is valid or invalid. If result is invalid, the data
+ * filled by user will not be played.
  *
  * @param renderer AudioRenderer where this callback occurs.
  * @param userData User data which is passed by user.
@@ -713,8 +711,9 @@ typedef enum {
  * @see OH_AudioRenderer_Callbacks_Struct.OH_AudioRenderer_OnWriteData
  * @since 12
  */
-typedef OH_AudioData_Callback_Result (*OH_AudioRenderer_OnWriteDataCallback)(OH_AudioRenderer* renderer, void* userData,
-    void* audioData, int32_t audioDataSize);
+typedef OH_AudioData_Callback_Result (*OH_AudioRenderer_OnWriteDataCallback)(
+    OH_AudioRenderer *renderer, void *userData, void *audioData,
+    int32_t audioDataSize);
 #ifdef __cplusplus
 }
 #endif

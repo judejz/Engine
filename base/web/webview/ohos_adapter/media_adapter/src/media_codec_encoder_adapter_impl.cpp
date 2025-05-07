@@ -14,14 +14,14 @@
  */
 
 #include "media_codec_encoder_adapter_impl.h"
-#include "ohos_buffer_adapter_impl.h"
-#include "buffer_info_adapter_impl.h"
-#include "capability_data_adapter_impl.h"
-#include "codec_format_adapter_impl.h"
 
 #include <unordered_map>
 
+#include "buffer_info_adapter_impl.h"
+#include "capability_data_adapter_impl.h"
+#include "codec_format_adapter_impl.h"
 #include "nweb_log.h"
+#include "ohos_buffer_adapter_impl.h"
 
 namespace OHOS::NWeb {
 namespace {

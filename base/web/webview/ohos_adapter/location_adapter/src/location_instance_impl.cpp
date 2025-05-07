@@ -14,6 +14,7 @@
  */
 
 #include "location_instance_impl.h"
+
 #include "location_proxy_adapter_impl.h"
 
 namespace OHOS::NWeb {
@@ -33,4 +34,4 @@ std::shared_ptr<LocationRequestConfig> LocationInstanceImpl::CreateLocationReque
     return std::make_shared<LocationRequestConfigImpl>();
 }
 
-}
+} // namespace OHOS::NWeb

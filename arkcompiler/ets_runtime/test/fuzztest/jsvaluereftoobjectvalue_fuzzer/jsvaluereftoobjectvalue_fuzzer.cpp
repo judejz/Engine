@@ -22,25 +22,24 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void JSValueRefToObjectValueFuzzTest([[maybe_unused]] const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "Parameter out of range..";
-        return;
-    }
-    Local<ObjectRef> object = ObjectRef::New(vm);
-    object->ToObject(vm);
-    JSNApi::DestroyJSVM(vm);
+void JSValueRefToObjectValueFuzzTest([[maybe_unused]] const uint8_t *data,
+                                     size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "Parameter out of range..";
+    return;
+  }
+  Local<ObjectRef> object = ObjectRef::New(vm);
+  object->ToObject(vm);
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSValueRefToObjectValueFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSValueRefToObjectValueFuzzTest(data, size);
+  return 0;
 }

@@ -21,8 +21,8 @@
 typedef struct HcfBigInteger HcfBigInteger;
 
 struct HcfBigInteger {
-    unsigned char *data;
-    uint32_t len;
+  unsigned char *data;
+  uint32_t len;
 };
 
 #endif

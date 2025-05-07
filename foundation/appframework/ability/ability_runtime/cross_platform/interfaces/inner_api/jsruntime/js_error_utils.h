@@ -29,6 +29,6 @@ void ThrowErrorByNativeErr(napi_env env, int32_t err);
 napi_value CreateJsError(napi_env env, const AbilityErrorCode& err);
 napi_value CreateNoPermissionError(napi_env env, const std::string& permission);
 napi_value CreateJsErrorByNativeErr(napi_env env, int32_t err, const std::string& permission = "");
-}  // namespace AbilityRuntime
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_RUNTIME_JS_ERROR_UTILS_H
+} // namespace AbilityRuntime
+} // namespace OHOS
+#endif // OHOS_ABILITY_RUNTIME_JS_ERROR_UTILS_H

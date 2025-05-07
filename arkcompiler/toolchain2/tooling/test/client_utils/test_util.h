@@ -18,19 +18,20 @@
 
 #include "tooling/test/client_utils/test_actions.h"
 
+#include "ecmascript/debugger/js_debugger.h"
+#include "ecmascript/jspandafile/js_pandafile_manager.h"
+#include "os/mutex.h"
 #include "tooling/client/domain/debugger_client.h"
 #include "tooling/client/domain/runtime_client.h"
 #include "tooling/client/manager/domain_manager.h"
-#include "ecmascript/jspandafile/js_pandafile_manager.h"
-#include "ecmascript/debugger/js_debugger.h"
-#include "os/mutex.h"
 
 namespace OHOS::ArkCompiler::Toolchain {
 class WebSocketClient;
 } // namespace OHOS::ArkCompiler::Toolchain
 
 namespace panda::ecmascript::tooling::test {
-template<class Key, class T, class Hash = std::hash<Key>, class KeyEqual = std::equal_to<Key>>
+template <class Key, class T, class Hash = std::hash<Key>,
+          class KeyEqual = std::equal_to<Key>>
 using CUnorderedMap = panda::ecmascript::CUnorderedMap<Key, T, Hash, KeyEqual>;
 using TestMap = CUnorderedMap<std::string, std::unique_ptr<TestActions>>;
 using namespace OHOS::ArkCompiler::Toolchain;
@@ -43,38 +44,35 @@ using namespace OHOS::ArkCompiler::Toolchain;
 
 class TestUtil {
 public:
-    static void RegisterTest(const std::string &testName, std::unique_ptr<TestActions> test)
-    {
-        testMap_.insert({testName, std::move(test)});
-    }
+  static void RegisterTest(const std::string &testName,
+                           std::unique_ptr<TestActions> test) {
+    testMap_.insert({testName, std::move(test)});
+  }
 
-    static TestActions *GetTest(const std::string &name)
-    {
-        auto iter = std::find_if(testMap_.begin(), testMap_.end(), [&name](auto &it) {
-            return it.first == name;
-        });
-        if (iter != testMap_.end()) {
-            return iter->second.get();
-        }
-        LOG_DEBUGGER(FATAL) << "Test " << name << " not found";
-        return nullptr;
+  static TestActions *GetTest(const std::string &name) {
+    auto iter = std::find_if(testMap_.begin(), testMap_.end(),
+                             [&name](auto &it) { return it.first == name; });
+    if (iter != testMap_.end()) {
+      return iter->second.get();
     }
+    LOG_DEBUGGER(FATAL) << "Test " << name << " not found";
+    return nullptr;
+  }
 
-    static TestMap &GetTests()
-    {
-        return testMap_;
-    }
+  static TestMap &GetTests() { return testMap_; }
 
-    static void ForkSocketClient(int port, const std::string &name);
-    static void HandleAcceptanceMessages(ActionInfo action, WebSocketClient &client, std::string &recv, bool &success);
-    static void SendMessage(ActionInfo action, std::string recv);
+  static void ForkSocketClient(int port, const std::string &name);
+  static void HandleAcceptanceMessages(ActionInfo action,
+                                       WebSocketClient &client,
+                                       std::string &recv, bool &success);
+  static void SendMessage(ActionInfo action, std::string recv);
 
 private:
-    static void NotifyFail();
-    static void NotifySuccess();
+  static void NotifyFail();
+  static void NotifySuccess();
 
-    static TestMap testMap_;
+  static TestMap testMap_;
 };
-}  // namespace panda::ecmascript::tooling::test
+} // namespace panda::ecmascript::tooling::test
 
-#endif  // ECMASCRIPT_TOOLING_TEST_UTILS_TEST_UTIL_H
+#endif // ECMASCRIPT_TOOLING_TEST_UTILS_TEST_UTIL_H

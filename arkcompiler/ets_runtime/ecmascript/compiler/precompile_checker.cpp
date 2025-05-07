@@ -12,42 +12,38 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include "ecmascript/compiler/pass.h"
 #include "ecmascript/compiler/precompile_checker.h"
+#include "ecmascript/compiler/pass.h"
 
 namespace panda::ecmascript::kungfu {
 
-bool PreCompileChecker::Run()
-{
-    if (!HasReturnCheck()) {
-        PrintAbortInfo("HasReturnCheck");
-        return false;
-    }
-    if (HasDebuggerStmt()) {
-        PrintAbortInfo("HasDebuggerStmt");
-        return false;
-    }
-    return true;
+bool PreCompileChecker::Run() {
+  if (!HasReturnCheck()) {
+    PrintAbortInfo("HasReturnCheck");
+    return false;
+  }
+  if (HasDebuggerStmt()) {
+    PrintAbortInfo("HasDebuggerStmt");
+    return false;
+  }
+  return true;
 }
 
-bool PreCompileChecker::HasReturnCheck() const
-{
-    std::vector<GateRef> returnList;
-    acc_.GetReturnOuts(returnList);
-    return returnList.size() != 0;
+bool PreCompileChecker::HasReturnCheck() const {
+  std::vector<GateRef> returnList;
+  acc_.GetReturnOuts(returnList);
+  return returnList.size() != 0;
 }
 
-bool PreCompileChecker::HasDebuggerStmt() const
-{
-    return data_->GetMethodLiteral()->HasDebuggerStmt();
+bool PreCompileChecker::HasDebuggerStmt() const {
+  return data_->GetMethodLiteral()->HasDebuggerStmt();
 }
 
-void PreCompileChecker::PrintAbortInfo(const std::string& checkName) const
-{
-    if (enableLog_) {
-        LOG_COMPILER(INFO) << checkName << " check failed! Abort compiling method "
-                           << methodName_;
-    }
+void PreCompileChecker::PrintAbortInfo(const std::string &checkName) const {
+  if (enableLog_) {
+    LOG_COMPILER(INFO) << checkName << " check failed! Abort compiling method "
+                       << methodName_;
+  }
 }
 
 } // namespace panda::ecmascript::kungfu

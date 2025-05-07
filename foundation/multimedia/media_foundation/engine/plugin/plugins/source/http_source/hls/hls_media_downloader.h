@@ -12,64 +12,66 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef HISTREAMER_HLS_MEDIA_DOWNLOADER_H
 #define HISTREAMER_HLS_MEDIA_DOWNLOADER_H
 
-#include "playlist_downloader.h"
 #include "foundation/utils/ring_buffer.h"
+#include "playlist_downloader.h"
 #include "plugin/plugins/source/http_source/media_downloader.h"
 
 namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace HttpPlugin {
-class HlsMediaDownloader : public MediaDownloader, public PlayListChangeCallback {
+class HlsMediaDownloader : public MediaDownloader,
+                           public PlayListChangeCallback {
 public:
-    HlsMediaDownloader() noexcept;
-    ~HlsMediaDownloader() override = default;
-    bool Open(const std::string& url) override;
-    void Close(bool isAsync) override;
-    void Pause() override;
-    void Resume() override;
-    bool Read(unsigned char* buff, unsigned int wantReadLength, unsigned int& realReadLength, bool& isEos) override;
-    bool SeekToTime(int64_t offset) override;
+  HlsMediaDownloader() noexcept;
+  ~HlsMediaDownloader() override = default;
+  bool Open(const std::string &url) override;
+  void Close(bool isAsync) override;
+  void Pause() override;
+  void Resume() override;
+  bool Read(unsigned char *buff, unsigned int wantReadLength,
+            unsigned int &realReadLength, bool &isEos) override;
+  bool SeekToTime(int64_t offset) override;
 
-    size_t GetContentLength() const override;
-    int64_t GetDuration() const override;
-    Seekable GetSeekable() const override;
-    void SetCallback(Callback* cb) override;
-    void OnPlayListChanged(const std::vector<PlayInfo>& playList) override;
-    void SetStatusCallback(StatusCallbackFunc cb) override;
-    bool GetStartedStatus() override;
-    std::vector<uint32_t> GetBitRates() override;
-    bool SelectBitRate(uint32_t bitRate) override;
-    void FindSeekRequest(int64_t offset);
-    void PutRequestIntoDownloader(const PlayInfo& palyInfo);
-
-private:
-    bool SaveData(uint8_t* data, uint32_t len);
-    void FragmentDownloadLoop();
+  size_t GetContentLength() const override;
+  int64_t GetDuration() const override;
+  Seekable GetSeekable() const override;
+  void SetCallback(Callback *cb) override;
+  void OnPlayListChanged(const std::vector<PlayInfo> &playList) override;
+  void SetStatusCallback(StatusCallbackFunc cb) override;
+  bool GetStartedStatus() override;
+  std::vector<uint32_t> GetBitRates() override;
+  bool SelectBitRate(uint32_t bitRate) override;
+  void FindSeekRequest(int64_t offset);
+  void PutRequestIntoDownloader(const PlayInfo &palyInfo);
 
 private:
-    std::shared_ptr<RingBuffer> buffer_;
-    std::shared_ptr<Downloader> downloader_;
-    std::shared_ptr<DownloadRequest> downloadRequest_;
+  bool SaveData(uint8_t *data, uint32_t len);
+  void FragmentDownloadLoop();
 
-    Callback* callback_ {nullptr};
-    DataSaveFunc dataSave_;
-    StatusCallbackFunc statusCallback_;
-    bool startedPlayStatus_ {false};
+private:
+  std::shared_ptr<RingBuffer> buffer_;
+  std::shared_ptr<Downloader> downloader_;
+  std::shared_ptr<DownloadRequest> downloadRequest_;
 
-    std::shared_ptr<PlayListDownloader> playListDownloader_;
+  Callback *callback_{nullptr};
+  DataSaveFunc dataSave_;
+  StatusCallbackFunc statusCallback_;
+  bool startedPlayStatus_{false};
 
-    std::shared_ptr<OSAL::Task> downloadTask_;
-    std::shared_ptr<BlockingQueue<PlayInfo>> playList_;
-    std::map<std::string, bool> fragmentDownloadStart;
-    std::deque<std::shared_ptr<DownloadRequest>> backPlayList_;
+  std::shared_ptr<PlayListDownloader> playListDownloader_;
+
+  std::shared_ptr<OSAL::Task> downloadTask_;
+  std::shared_ptr<BlockingQueue<PlayInfo>> playList_;
+  std::map<std::string, bool> fragmentDownloadStart;
+  std::deque<std::shared_ptr<DownloadRequest>> backPlayList_;
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif

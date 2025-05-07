@@ -26,75 +26,75 @@
 namespace OHOS {
 namespace HiviewDFX {
 struct HilogData {
-    uint16_t len; /* tag length plus fmt length include '\0' */
-    uint16_t version : 3;
-    uint16_t type : 3;  /* APP,CORE,INIT,SEC etc */
-    uint16_t level : 4;
-    uint16_t tagLen : 6; /* include '\0' */
-    uint32_t tv_sec;
-    uint32_t tv_nsec;
-    uint32_t mono_sec;
-    uint32_t pid;
-    uint32_t tid;
-    uint32_t domain;
-    char* tag;
-    char* content;
+  uint16_t len; /* tag length plus fmt length include '\0' */
+  uint16_t version : 3;
+  uint16_t type : 3; /* APP,CORE,INIT,SEC etc */
+  uint16_t level : 4;
+  uint16_t tagLen : 6; /* include '\0' */
+  uint32_t tv_sec;
+  uint32_t tv_nsec;
+  uint32_t mono_sec;
+  uint32_t pid;
+  uint32_t tid;
+  uint32_t domain;
+  char *tag;
+  char *content;
 
-    void Init(const char *mtag, uint16_t mtagLen, const char *mfmt, size_t mfmtLen)
-    {
-        if (unlikely(mtagLen > MAX_TAG_LEN || mtagLen == 0 || mfmtLen > MAX_LOG_LEN || mfmtLen <= 0)) {
-            return;
-        }
-
-        len = mtagLen + mfmtLen;
-        char* tmp = new (std::nothrow) char[len];
-        if (unlikely(tmp == nullptr)) {
-            return;
-        }
-        tag = tmp;
-        content = tmp + mtagLen;
-        if (strncpy_s(tag, mtagLen + 1, mtag, mtagLen - 1)) {
-            return;
-        }
-        if (strncpy_s(content, mfmtLen + 1, mfmt, mfmtLen - 1)) {
-            return;
-        }
+  void Init(const char *mtag, uint16_t mtagLen, const char *mfmt,
+            size_t mfmtLen) {
+    if (unlikely(mtagLen > MAX_TAG_LEN || mtagLen == 0 ||
+                 mfmtLen > MAX_LOG_LEN || mfmtLen <= 0)) {
+      return;
     }
 
-    HilogData() : len(0), tag(nullptr), content(nullptr) {}
-    explicit HilogData(const HilogMsg& msg)
-        : len(0), version(msg.version), type(msg.type), level(msg.level), tagLen(msg.tagLen),
-        tv_sec(msg.tv_sec), tv_nsec(msg.tv_nsec), mono_sec(msg.mono_sec), pid(msg.pid), tid(msg.tid),
-        domain(msg.domain), tag(nullptr), content(nullptr)
-    {
-        Init(msg.tag, msg.tagLen, CONTENT_PTR((&msg)), CONTENT_LEN((&msg)));
+    len = mtagLen + mfmtLen;
+    char *tmp = new (std::nothrow) char[len];
+    if (unlikely(tmp == nullptr)) {
+      return;
     }
-
-    HilogData(const HilogData& copy)
-    {
-        if (unlikely(memcpy_s(this, sizeof(HilogData), &copy, sizeof(HilogData)) != 0)) {
-            std::cerr << "HilogData copy error." << std::endl;
-        }
-        tag = new (std::nothrow) char[len];
-        if (unlikely(tag == nullptr)) {
-            return;
-        }
-        if (unlikely(memcpy_s(tag, len, copy.tag, len) != 0)) {
-            return;
-        }
-        content = tag + tagLen;
+    tag = tmp;
+    content = tmp + mtagLen;
+    if (strncpy_s(tag, mtagLen + 1, mtag, mtagLen - 1)) {
+      return;
     }
-
-    HilogData& operator=(const HilogData&) = delete;
-
-    HilogData(HilogData&&) = delete;
-
-    ~HilogData()
-    {
-        delete []tag;
-        tag = nullptr;
-        content = nullptr;
+    if (strncpy_s(content, mfmtLen + 1, mfmt, mfmtLen - 1)) {
+      return;
     }
+  }
+
+  HilogData() : len(0), tag(nullptr), content(nullptr) {}
+  explicit HilogData(const HilogMsg &msg)
+      : len(0), version(msg.version), type(msg.type), level(msg.level),
+        tagLen(msg.tagLen), tv_sec(msg.tv_sec), tv_nsec(msg.tv_nsec),
+        mono_sec(msg.mono_sec), pid(msg.pid), tid(msg.tid), domain(msg.domain),
+        tag(nullptr), content(nullptr) {
+    Init(msg.tag, msg.tagLen, CONTENT_PTR((&msg)), CONTENT_LEN((&msg)));
+  }
+
+  HilogData(const HilogData &copy) {
+    if (unlikely(memcpy_s(this, sizeof(HilogData), &copy, sizeof(HilogData)) !=
+                 0)) {
+      std::cerr << "HilogData copy error." << std::endl;
+    }
+    tag = new (std::nothrow) char[len];
+    if (unlikely(tag == nullptr)) {
+      return;
+    }
+    if (unlikely(memcpy_s(tag, len, copy.tag, len) != 0)) {
+      return;
+    }
+    content = tag + tagLen;
+  }
+
+  HilogData &operator=(const HilogData &) = delete;
+
+  HilogData(HilogData &&) = delete;
+
+  ~HilogData() {
+    delete[] tag;
+    tag = nullptr;
+    content = nullptr;
+  }
 };
 } // namespace HiviewDFX
 } // namespace OHOS

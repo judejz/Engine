@@ -31,8 +31,8 @@ constexpr int32_t ACTIVE_EVENT = 2;
 
 class NapProcessTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 /**
@@ -41,12 +41,11 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(NapProcessTest, NapProcessTest_Init_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    NapProcess napProcess;
-    napProcess.Init(udsServer);
-    ASSERT_EQ(&udsServer, napProcess.udsServer_);
+HWTEST_F(NapProcessTest, NapProcessTest_Init_001, TestSize.Level1) {
+  UDSServer udsServer;
+  NapProcess napProcess;
+  napProcess.Init(udsServer);
+  ASSERT_EQ(&udsServer, napProcess.udsServer_);
 }
 
 /**
@@ -55,19 +54,18 @@ HWTEST_F(NapProcessTest, NapProcessTest_Init_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(NapProcessTest, NapProcessTest_NotifyBundleName_001, TestSize.Level1)
-{
-    NapProcess napProcess;
-    NapProcess::NapStatusData data;
-    data.pid = -1;
-    data.uid = 1000;
-    data.bundleName = "com.example.app";
-    int32_t syncState = 1;
-    int32_t result = napProcess.NotifyBundleName(data, syncState);
-    ASSERT_EQ(result, RET_ERR);
-    data.pid = 1234;
-    result = napProcess.NotifyBundleName(data, syncState);
-    ASSERT_EQ(result, RET_ERR);
+HWTEST_F(NapProcessTest, NapProcessTest_NotifyBundleName_001, TestSize.Level1) {
+  NapProcess napProcess;
+  NapProcess::NapStatusData data;
+  data.pid = -1;
+  data.uid = 1000;
+  data.bundleName = "com.example.app";
+  int32_t syncState = 1;
+  int32_t result = napProcess.NotifyBundleName(data, syncState);
+  ASSERT_EQ(result, RET_ERR);
+  data.pid = 1234;
+  result = napProcess.NotifyBundleName(data, syncState);
+  ASSERT_EQ(result, RET_ERR);
 }
 
 /**
@@ -76,21 +74,20 @@ HWTEST_F(NapProcessTest, NapProcessTest_NotifyBundleName_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(NapProcessTest, NapProcessTest_IsNeedNotify_001, TestSize.Level1)
-{
-    NapProcess napProcess;
-    NapProcess::NapStatusData data;
-    data.pid = 1;
-    data.uid = 1;
-    data.bundleName = "bundleName";
-    napProcess.napMap_[data] = SUBSCRIBED;
-    ASSERT_TRUE(napProcess.IsNeedNotify(data));
-    napProcess.napMap_[data] = NAP_EVENT;
-    ASSERT_TRUE(napProcess.IsNeedNotify(data));
-    napProcess.napMap_[data] = REMOVE_OBSERVER;
-    ASSERT_FALSE(napProcess.IsNeedNotify(data));
-    napProcess.napMap_[data] = ACTIVE_EVENT;
-    ASSERT_FALSE(napProcess.IsNeedNotify(data));
+HWTEST_F(NapProcessTest, NapProcessTest_IsNeedNotify_001, TestSize.Level1) {
+  NapProcess napProcess;
+  NapProcess::NapStatusData data;
+  data.pid = 1;
+  data.uid = 1;
+  data.bundleName = "bundleName";
+  napProcess.napMap_[data] = SUBSCRIBED;
+  ASSERT_TRUE(napProcess.IsNeedNotify(data));
+  napProcess.napMap_[data] = NAP_EVENT;
+  ASSERT_TRUE(napProcess.IsNeedNotify(data));
+  napProcess.napMap_[data] = REMOVE_OBSERVER;
+  ASSERT_FALSE(napProcess.IsNeedNotify(data));
+  napProcess.napMap_[data] = ACTIVE_EVENT;
+  ASSERT_FALSE(napProcess.IsNeedNotify(data));
 }
 
 /**
@@ -99,18 +96,17 @@ HWTEST_F(NapProcessTest, NapProcessTest_IsNeedNotify_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(NapProcessTest, NapProcessTest_SetNapStatus_001, TestSize.Level1)
-{
-    NapProcess napProcess;
-    int32_t pid = 1234;
-    int32_t uid = 4321;
-    std ::string bundleName = "testBundle";
-    int32_t napStatus = ACTIVE_EVENT;
-    ASSERT_EQ(napProcess.SetNapStatus(pid, uid, bundleName, napStatus), RET_OK);
-    napStatus = NAP_EVENT;
-    ASSERT_EQ(napProcess.SetNapStatus(pid, uid, bundleName, napStatus), RET_OK);
-    napStatus = 3;
-    ASSERT_EQ(napProcess.SetNapStatus(pid, uid, bundleName, napStatus), RET_OK);
+HWTEST_F(NapProcessTest, NapProcessTest_SetNapStatus_001, TestSize.Level1) {
+  NapProcess napProcess;
+  int32_t pid = 1234;
+  int32_t uid = 4321;
+  std ::string bundleName = "testBundle";
+  int32_t napStatus = ACTIVE_EVENT;
+  ASSERT_EQ(napProcess.SetNapStatus(pid, uid, bundleName, napStatus), RET_OK);
+  napStatus = NAP_EVENT;
+  ASSERT_EQ(napProcess.SetNapStatus(pid, uid, bundleName, napStatus), RET_OK);
+  napStatus = 3;
+  ASSERT_EQ(napProcess.SetNapStatus(pid, uid, bundleName, napStatus), RET_OK);
 }
 
 /**
@@ -119,19 +115,19 @@ HWTEST_F(NapProcessTest, NapProcessTest_SetNapStatus_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(NapProcessTest, NapProcessTest_AddMmiSubscribedEventData_001, TestSize.Level1)
-{
-    NapProcess process;
-    NapProcess::NapStatusData data;
-    int32_t syncState = 2;
-    int32_t result = process.AddMmiSubscribedEventData(data, syncState);
-    ASSERT_EQ(result, RET_OK);
-    ASSERT_EQ(process.napMap_[data], syncState);
-    int32_t newsyncState = 2;
-    process.AddMmiSubscribedEventData(data, syncState);
-    result = process.AddMmiSubscribedEventData(data, newsyncState);
-    ASSERT_EQ(result, RET_OK);
-    ASSERT_EQ(process.napMap_[data], syncState);
+HWTEST_F(NapProcessTest, NapProcessTest_AddMmiSubscribedEventData_001,
+         TestSize.Level1) {
+  NapProcess process;
+  NapProcess::NapStatusData data;
+  int32_t syncState = 2;
+  int32_t result = process.AddMmiSubscribedEventData(data, syncState);
+  ASSERT_EQ(result, RET_OK);
+  ASSERT_EQ(process.napMap_[data], syncState);
+  int32_t newsyncState = 2;
+  process.AddMmiSubscribedEventData(data, syncState);
+  result = process.AddMmiSubscribedEventData(data, newsyncState);
+  ASSERT_EQ(result, RET_OK);
+  ASSERT_EQ(process.napMap_[data], syncState);
 }
 
 /**
@@ -140,16 +136,16 @@ HWTEST_F(NapProcessTest, NapProcessTest_AddMmiSubscribedEventData_001, TestSize.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(NapProcessTest, NapProcessTest_RemoveMmiSubscribedEventData_001, TestSize.Level1)
-{
-    NapProcess process;
-    NapProcess::NapStatusData napData;
-    int32_t syncState = 1;
-    int32_t ret = process.RemoveMmiSubscribedEventData(napData);
-    ASSERT_EQ(ret, RET_OK);
-    process.AddMmiSubscribedEventData(napData, syncState);
-    ret = process.RemoveMmiSubscribedEventData(napData);
-    ASSERT_EQ(ret, RET_OK);
+HWTEST_F(NapProcessTest, NapProcessTest_RemoveMmiSubscribedEventData_001,
+         TestSize.Level1) {
+  NapProcess process;
+  NapProcess::NapStatusData napData;
+  int32_t syncState = 1;
+  int32_t ret = process.RemoveMmiSubscribedEventData(napData);
+  ASSERT_EQ(ret, RET_OK);
+  process.AddMmiSubscribedEventData(napData, syncState);
+  ret = process.RemoveMmiSubscribedEventData(napData);
+  ASSERT_EQ(ret, RET_OK);
 }
 
 /**
@@ -158,13 +154,12 @@ HWTEST_F(NapProcessTest, NapProcessTest_RemoveMmiSubscribedEventData_001, TestSi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(NapProcessTest, NapProcessTest_GetNapClientPid_001, TestSize.Level1)
-{
-    NapProcess napProcess;
-    int32_t expectedPid = 1234;
-    napProcess.napClientPid_ = expectedPid;
-    int32_t actualPid = napProcess.GetNapClientPid();
-    ASSERT_EQ(expectedPid, actualPid);
+HWTEST_F(NapProcessTest, NapProcessTest_GetNapClientPid_001, TestSize.Level1) {
+  NapProcess napProcess;
+  int32_t expectedPid = 1234;
+  napProcess.napClientPid_ = expectedPid;
+  int32_t actualPid = napProcess.GetNapClientPid();
+  ASSERT_EQ(expectedPid, actualPid);
 }
 
 /**
@@ -173,11 +168,10 @@ HWTEST_F(NapProcessTest, NapProcessTest_GetNapClientPid_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(NapProcessTest, NapProcessTest_NotifyNapOnline_001, TestSize.Level1)
-{
-    NapProcess napProcess;
-    int32_t result = napProcess.NotifyNapOnline();
-    ASSERT_NE(napProcess.GetNapClientPid(), result);
+HWTEST_F(NapProcessTest, NapProcessTest_NotifyNapOnline_001, TestSize.Level1) {
+  NapProcess napProcess;
+  int32_t result = napProcess.NotifyNapOnline();
+  ASSERT_NE(napProcess.GetNapClientPid(), result);
 }
 
 /**
@@ -186,13 +180,13 @@ HWTEST_F(NapProcessTest, NapProcessTest_NotifyNapOnline_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(NapProcessTest, NapProcessTest_RemoveInputEventObserver_001, TestSize.Level1)
-{
-    NapProcess napProcess;
-    int32_t ret = napProcess.RemoveInputEventObserver();
-    ASSERT_EQ(ret, RET_OK);
-    ASSERT_TRUE(napProcess.napMap_.empty());
-    ASSERT_EQ(napProcess.napClientPid_, REMOVE_OBSERVER);
+HWTEST_F(NapProcessTest, NapProcessTest_RemoveInputEventObserver_001,
+         TestSize.Level1) {
+  NapProcess napProcess;
+  int32_t ret = napProcess.RemoveInputEventObserver();
+  ASSERT_EQ(ret, RET_OK);
+  ASSERT_TRUE(napProcess.napMap_.empty());
+  ASSERT_EQ(napProcess.napClientPid_, REMOVE_OBSERVER);
 }
 
 /**
@@ -201,12 +195,12 @@ HWTEST_F(NapProcessTest, NapProcessTest_RemoveInputEventObserver_001, TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(NapProcessTest, NapProcessTest_GetAllMmiSubscribedEvents_001, TestSize.Level1)
-{
-    NapProcess napProcess;
-    std::map<std::tuple<int32_t, int32_t, std::string>, int32_t> datas;
-    ASSERT_EQ(napProcess.GetAllMmiSubscribedEvents(datas), RET_OK);
-    ASSERT_TRUE(datas.empty());
+HWTEST_F(NapProcessTest, NapProcessTest_GetAllMmiSubscribedEvents_001,
+         TestSize.Level1) {
+  NapProcess napProcess;
+  std::map<std::tuple<int32_t, int32_t, std::string>, int32_t> datas;
+  ASSERT_EQ(napProcess.GetAllMmiSubscribedEvents(datas), RET_OK);
+  ASSERT_TRUE(datas.empty());
 }
 } // namespace MMI
 } // namespace OHOS

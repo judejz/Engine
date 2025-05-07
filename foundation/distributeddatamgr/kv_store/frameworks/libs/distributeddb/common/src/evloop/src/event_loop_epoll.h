@@ -19,39 +19,39 @@
 #include "event_loop_impl.h"
 
 #ifdef EVENT_LOOP_USE_EPOLL
-#include <vector>
 #include <sys/epoll.h>
+#include <vector>
 
 namespace DistributedDB {
 class EventLoopEpoll : public EventLoopImpl {
 public:
-    EventLoopEpoll();
-    ~EventLoopEpoll() override;
+  EventLoopEpoll();
+  ~EventLoopEpoll() override;
 
-    int Initialize() override;
+  int Initialize() override;
 
 private:
-    int Prepare(const std::set<EventImpl *> &polling) override;
-    int Poll(EventTime sleepTime) override;
-    int WakeUp() override;
-    int Exit(const std::set<EventImpl *> &polling) override;
-    int AddEvent(EventImpl *event) override;
-    int RemoveEvent(EventImpl *event) override;
-    int ModifyEvent(EventImpl *event, bool isAdd, EventsMask events) override;
+  int Prepare(const std::set<EventImpl *> &polling) override;
+  int Poll(EventTime sleepTime) override;
+  int WakeUp() override;
+  int Exit(const std::set<EventImpl *> &polling) override;
+  int AddEvent(EventImpl *event) override;
+  int RemoveEvent(EventImpl *event) override;
+  int ModifyEvent(EventImpl *event, bool isAdd, EventsMask events) override;
 
-    void EpollWokenUp();
-    uint32_t CalEpollEvents(EventsMask events) const;
-    EventsMask CalEventsMask(uint32_t epollEvents);
-    int EpollCtl(int operation, EventImpl *event, EventsMask events);
+  void EpollWokenUp();
+  uint32_t CalEpollEvents(EventsMask events) const;
+  EventsMask CalEventsMask(uint32_t epollEvents);
+  int EpollCtl(int operation, EventImpl *event, EventsMask events);
 
-    DECLARE_OBJECT_TAG(EventLoopEpoll);
+  DECLARE_OBJECT_TAG(EventLoopEpoll);
 
-    static constexpr int EPOLL_INIT_REVENTS = 32;
-    EventFd wakeUpFd_;
-    EventFd epollFd_;
-    int pollFdCount_;
-    std::vector<epoll_event> revents_;
+  static constexpr int EPOLL_INIT_REVENTS = 32;
+  EventFd wakeUpFd_;
+  EventFd epollFd_;
+  int pollFdCount_;
+  std::vector<epoll_event> revents_;
 };
-}
+} // namespace DistributedDB
 #endif // EVENT_LOOP_USE_EPOLL
 #endif // EVENT_LOOP_EPOLL_H

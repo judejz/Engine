@@ -22,21 +22,20 @@
 namespace panda::es2panda::ir {
 void TaggedLiteral::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
 
-void TaggedLiteral::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TaggedLiteral"}, {"value", str_}});
+void TaggedLiteral::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TaggedLiteral"}, {"value", str_}});
 }
 
-void TaggedLiteral::Compile([[maybe_unused]] compiler::PandaGen *pg) const
-{
-    UNREACHABLE();
+void TaggedLiteral::Compile([[maybe_unused]] compiler::PandaGen *pg) const {
+  UNREACHABLE();
 }
 
-checker::Type *TaggedLiteral::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    UNREACHABLE();
+checker::Type *
+TaggedLiteral::Check([[maybe_unused]] checker::Checker *checker) const {
+  UNREACHABLE();
 }
 
-void TaggedLiteral::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+void TaggedLiteral::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                               [[maybe_unused]] binder::Binder *binder) {}
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

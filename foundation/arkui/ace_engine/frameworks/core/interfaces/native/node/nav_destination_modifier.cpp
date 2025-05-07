@@ -61,7 +61,7 @@ void SetIgnoreLayoutSafeArea(ArkUINodeHandle node, const char* typeStr, const ch
     std::string safeAreaTypeStr = std::string(typeStr);
     std::string safeAreaEdgeStr = std::string(edgesStr);
     if (safeAreaTypeStr == "" || safeAreaEdgeStr == "") {
-        NG::SafeAreaExpandOpts opts { .type = NG::SAFE_AREA_TYPE_NONE, .edges = NG::SAFE_AREA_EDGE_NONE};
+        NG::SafeAreaExpandOpts opts { .type = NG::SAFE_AREA_TYPE_NONE, .edges = NG::SAFE_AREA_EDGE_NONE };
         NavDestinationModelNG::SetIgnoreLayoutSafeArea(frameNode, opts);
         return;
     }
@@ -99,30 +99,18 @@ void ResetIgnoreLayoutSafeArea(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUINavDestinationModifier* GetNavDestinationModifier()
 {
-    static const ArkUINavDestinationModifier modifier = {
-        SetHideTitleBar,
-        ResetHideTitleBar,
-        SetNavDestinationMode,
-        ResetNavDestinationMode,
-        SetIgnoreLayoutSafeArea,
-        ResetIgnoreLayoutSafeArea
-    };
+    static const ArkUINavDestinationModifier modifier = { SetHideTitleBar, ResetHideTitleBar, SetNavDestinationMode,
+        ResetNavDestinationMode, SetIgnoreLayoutSafeArea, ResetIgnoreLayoutSafeArea };
 
     return &modifier;
 }
 
 const CJUINavDestinationModifier* GetCJUINavDestinationModifier()
 {
-    static const CJUINavDestinationModifier modifier = {
-        SetHideTitleBar,
-        ResetHideTitleBar,
-        SetNavDestinationMode,
-        ResetNavDestinationMode,
-        SetIgnoreLayoutSafeArea,
-        ResetIgnoreLayoutSafeArea
-    };
+    static const CJUINavDestinationModifier modifier = { SetHideTitleBar, ResetHideTitleBar, SetNavDestinationMode,
+        ResetNavDestinationMode, SetIgnoreLayoutSafeArea, ResetIgnoreLayoutSafeArea };
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

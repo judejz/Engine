@@ -20,7 +20,6 @@
 #include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/pipeline/base/composed_element.h"
 
-
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT RefreshComposedElement : public InspectorComposedElement {
@@ -48,6 +47,6 @@ public:
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_REFRESH_COMPOSED_ELEMENT_H

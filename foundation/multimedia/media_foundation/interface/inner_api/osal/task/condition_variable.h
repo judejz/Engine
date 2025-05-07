@@ -16,40 +16,40 @@
 #ifndef HISTREAMER_FOUNDATION_OSAL_CONDITION_VARIABLE_H
 #define HISTREAMER_FOUNDATION_OSAL_CONDITION_VARIABLE_H
 
-#include <functional>
 #include "osal/task/autolock.h"
+#include <functional>
 
 namespace OHOS {
 namespace Media {
 class ConditionVariable {
 public:
-    ConditionVariable() noexcept;
+  ConditionVariable() noexcept;
 
-    virtual ~ConditionVariable() noexcept;
+  virtual ~ConditionVariable() noexcept;
 
-    ConditionVariable(const ConditionVariable& other) = delete;
+  ConditionVariable(const ConditionVariable &other) = delete;
 
-    ConditionVariable operator=(const ConditionVariable& other) = delete;
+  ConditionVariable operator=(const ConditionVariable &other) = delete;
 
-    void __attribute__((no_sanitize("cfi"))) NotifyOne() noexcept;
+  void __attribute__((no_sanitize("cfi"))) NotifyOne() noexcept;
 
-    void NotifyAll() noexcept;
+  void NotifyAll() noexcept;
 
-    void Wait(AutoLock& lock) noexcept;
+  void Wait(AutoLock &lock) noexcept;
 
-    void Wait(AutoLock& lock, std::function<bool()> pred) noexcept;
+  void Wait(AutoLock &lock, std::function<bool()> pred) noexcept;
 
-    bool WaitFor(AutoLock& lock, int timeoutMs);
+  bool WaitFor(AutoLock &lock, int timeoutMs);
 
-    bool WaitFor(AutoLock& lock, int timeoutMs, std::function<bool()> pred);
+  bool WaitFor(AutoLock &lock, int timeoutMs, std::function<bool()> pred);
 
 private:
 #ifdef MEDIA_FOUNDATION_FFRT
-    ffrt::condition_variable cond_;
+  ffrt::condition_variable cond_;
 #else
-    pthread_cond_t cond_;
+  pthread_cond_t cond_;
 #endif
-    bool condInited_;
+  bool condInited_;
 };
 } // namespace Media
 } // namespace OHOS

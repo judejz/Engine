@@ -17,10 +17,12 @@
 
 #include <memory>
 
-#include "common/rs_optional_trace.h"
-#include "draw/blend_mode.h"
 #include "ge_render.h"
 #include "ge_visual_effect.h"
+#include "src/core/SkOpts.h"
+
+#include "common/rs_optional_trace.h"
+#include "draw/blend_mode.h"
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 #include "property/rs_properties_painter.h"
@@ -29,7 +31,6 @@
 #include "render/rs_kawase_blur_shader_filter.h"
 #include "render/rs_linear_gradient_blur_shader_filter.h"
 #include "render/rs_maskcolor_shader_filter.h"
-#include "src/core/SkOpts.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -45,7 +46,7 @@ const std::map<int, std::string> FILTER_TYPE_MAP {
     { RSFilter::MAGNIFIER, "RSMagnifierFilter" },
     { RSFilter::FLY_OUT, "FlyOut" },
 };
-}
+} // namespace
 RSDrawingFilter::RSDrawingFilter(std::shared_ptr<Drawing::ImageFilter> imageFilter, uint32_t hash)
     : RSFilter(), imageFilter_(imageFilter)
 {
@@ -61,8 +62,9 @@ RSDrawingFilter::RSDrawingFilter(std::shared_ptr<RSShaderFilter> shaderFilter)
     imageFilterHash_ = static_cast<uint32_t>(0);
 }
 
-RSDrawingFilter::RSDrawingFilter(std::shared_ptr<Drawing::ImageFilter> imageFilter,
-    std::shared_ptr<RSShaderFilter> shaderFilter, uint32_t hash) : RSFilter(), imageFilter_(imageFilter)
+RSDrawingFilter::RSDrawingFilter(
+    std::shared_ptr<Drawing::ImageFilter> imageFilter, std::shared_ptr<RSShaderFilter> shaderFilter, uint32_t hash)
+    : RSFilter(), imageFilter_(imageFilter)
 {
     hash_ = shaderFilter->Hash();
     imageFilterHash_ = hash;
@@ -313,16 +315,16 @@ void RSDrawingFilter::DrawImageRect(Drawing::Canvas& canvas, const std::shared_p
             ApplyColorFilter(canvas, outImage, src, dst);
             return;
         }
-        Drawing::HpsBlurParameter hpsParam = Drawing::HpsBlurParameter(src, dst, radius,
-            saturationForHPS_, brightnessForHPS_);
+        Drawing::HpsBlurParameter hpsParam =
+            Drawing::HpsBlurParameter(src, dst, radius, saturationForHPS_, brightnessForHPS_);
         if (RSSystemProperties::GetHpsBlurEnabled() && GetFilterType() == RSFilter::MATERIAL &&
             HpsBlurFilter::GetHpsBlurFilter().ApplyHpsBlur(canvas, outImage, hpsParam, brush.GetColor().GetAlphaF())) {
             RS_OPTIONAL_TRACE_NAME("ApplyHPSBlur " + std::to_string(radius));
         } else {
             auto effectContainer = std::make_shared<Drawing::GEVisualEffectContainer>();
             tmpFilter->GenerateGEVisualEffect(effectContainer);
-            auto blurImage = geRender->ApplyImageEffect(
-                canvas, *effectContainer, outImage, src, src, Drawing::SamplingOptions());
+            auto blurImage =
+                geRender->ApplyImageEffect(canvas, *effectContainer, outImage, src, src, Drawing::SamplingOptions());
             if (blurImage == nullptr) {
                 ROSEN_LOGE("RSDrawingFilter::DrawImageRect blurImage is null");
                 return;
@@ -342,16 +344,12 @@ void RSDrawingFilter::DrawImageRect(Drawing::Canvas& canvas, const std::shared_p
 
 void RSDrawingFilter::PreProcess(std::shared_ptr<Drawing::Image>& image)
 {
-    std::for_each(shaderFilters_.begin(), shaderFilters_.end(), [&](auto& filter) {
-        filter->PreProcess(image);
-    });
+    std::for_each(shaderFilters_.begin(), shaderFilters_.end(), [&](auto& filter) { filter->PreProcess(image); });
 }
 
 void RSDrawingFilter::PostProcess(Drawing::Canvas& canvas)
 {
-    std::for_each(shaderFilters_.begin(), shaderFilters_.end(), [&](auto& filter) {
-        filter->PostProcess(canvas);
-    });
+    std::for_each(shaderFilters_.begin(), shaderFilters_.end(), [&](auto& filter) { filter->PostProcess(canvas); });
 }
 } // namespace Rosen
 } // namespace OHOS

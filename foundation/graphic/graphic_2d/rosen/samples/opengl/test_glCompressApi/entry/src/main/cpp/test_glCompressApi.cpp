@@ -13,15 +13,16 @@
  * limitations under the License.
  */
 
-#include "napi/native_api.h"
-#include <iostream>
-#include <vector>
-#include <fstream>
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
-#include <GLES3/gl3.h>
 #include <GLES2/gl2ext.h>
+#include <GLES3/gl3.h>
+#include <fstream>
 #include <hilog/log.h>
+#include <iostream>
+#include <vector>
+
+#include "napi/native_api.h"
 
 static EGLDisplay g_display = nullptr;
 static EGLContext g_context = nullptr;
@@ -85,11 +86,7 @@ static int TestGlCompressedTexImage2D()
         return FAILED;
     }
     glBindTexture(GL_TEXTURE_2D, textureID);
-    GLfloat vertices[] = {
-        -0.5f, -0.5f, 0.0f, 0.0f,
-        0.5f, -0.5f, 1.0f, 0.0f,
-        0.0f,  0.5f, 0.5f, 1.0f
-    };
+    GLfloat vertices[] = { -0.5f, -0.5f, 0.0f, 0.0f, 0.5f, -0.5f, 1.0f, 0.0f, 0.0f, 0.5f, 0.5f, 1.0f };
     glVertexAttribPointer(0, INDEX_NUM, GL_FLOAT, GL_FALSE, STRIDE * sizeof(GLfloat), vertices);
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(1, INDEX_NUM, GL_FLOAT, GL_FALSE, STRIDE * sizeof(GLfloat), vertices + INDEX_NUM);
@@ -120,11 +117,7 @@ static int TestGlCompressedTexSubImage2D()
         return FAILED;
     }
     glBindTexture(GL_TEXTURE_2D, textureID);
-    GLfloat vertices[] = {
-        -0.5f, -0.5f, 0.0f, 0.0f,
-        0.5f, -0.5f, 1.0f, 0.0f,
-        0.0f,  0.5f, 0.5f, 1.0f
-    };
+    GLfloat vertices[] = { -0.5f, -0.5f, 0.0f, 0.0f, 0.5f, -0.5f, 1.0f, 0.0f, 0.0f, 0.5f, 0.5f, 1.0f };
     glVertexAttribPointer(0, INDEX_NUM, GL_FLOAT, GL_FALSE, STRIDE * sizeof(GLfloat), vertices);
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(1, INDEX_NUM, GL_FLOAT, GL_FALSE, STRIDE * sizeof(GLfloat), vertices + INDEX_NUM);
@@ -152,11 +145,7 @@ static int TestGlCompressedTexImage3D()
         return FAILED;
     }
     glBindTexture(GL_TEXTURE_2D, textureID);
-    GLfloat vertices[] = {
-        -0.5f, -0.5f, 0.0f, 0.0f,
-        0.5f, -0.5f, 1.0f, 0.0f,
-        0.0f,  0.5f, 0.5f, 1.0f
-    };
+    GLfloat vertices[] = { -0.5f, -0.5f, 0.0f, 0.0f, 0.5f, -0.5f, 1.0f, 0.0f, 0.0f, 0.5f, 0.5f, 1.0f };
     glVertexAttribPointer(0, INDEX_NUM, GL_FLOAT, GL_FALSE, STRIDE * sizeof(GLfloat), vertices);
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(1, INDEX_NUM, GL_FLOAT, GL_FALSE, STRIDE * sizeof(GLfloat), vertices + INDEX_NUM);
@@ -186,11 +175,7 @@ static int TestGlCompressedTexSubImage3D()
         return FAILED;
     }
     glBindTexture(GL_TEXTURE_2D, textureID);
-    GLfloat vertices[] = {
-        -0.5f, -0.5f, 0.0f, 0.0f,
-        0.5f, -0.5f, 1.0f, 0.0f,
-        0.0f,  0.5f, 0.5f, 1.0f
-    };
+    GLfloat vertices[] = { -0.5f, -0.5f, 0.0f, 0.0f, 0.5f, -0.5f, 1.0f, 0.0f, 0.0f, 0.5f, 0.5f, 1.0f };
     glVertexAttribPointer(0, INDEX_NUM, GL_FLOAT, GL_FALSE, STRIDE * sizeof(GLfloat), vertices);
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(1, INDEX_NUM, GL_FLOAT, GL_FALSE, STRIDE * sizeof(GLfloat), vertices + INDEX_NUM);
@@ -204,14 +189,13 @@ static void InitGLES()
     g_display = eglGetDisplay(EGL_DEFAULT_DISPLAY);
     eglInitialize(g_display, nullptr, nullptr);
     EGLint numConfigs = INT_INIT_VAL;
-    const EGLint configAttribs[] = {EGL_RED_SIZE, RGB_SIZE, EGL_GREEN_SIZE, RGB_SIZE,
-                                    EGL_BLUE_SIZE, RGB_SIZE, EGL_RENDERABLE_TYPE, EGL_OPENGL_ES3_BIT,
-                                    EGL_NONE};
+    const EGLint configAttribs[] = { EGL_RED_SIZE, RGB_SIZE, EGL_GREEN_SIZE, RGB_SIZE, EGL_BLUE_SIZE, RGB_SIZE,
+        EGL_RENDERABLE_TYPE, EGL_OPENGL_ES3_BIT, EGL_NONE };
     EGLConfig config = nullptr;
     eglChooseConfig(g_display, configAttribs, &config, CREAT_NUM_ONE, &numConfigs);
-    const EGLint surfaceAttribs[] = {EGL_WIDTH, INIT_WIDTH, EGL_HEIGHT, INIT_HEIGHT, EGL_NONE};
+    const EGLint surfaceAttribs[] = { EGL_WIDTH, INIT_WIDTH, EGL_HEIGHT, INIT_HEIGHT, EGL_NONE };
     g_surface = eglCreatePbufferSurface(g_display, config, surfaceAttribs);
-    const EGLint contextAttribs[] = {EGL_CONTEXT_CLIENT_VERSION, INIT_EGL_VERSION, EGL_NONE};
+    const EGLint contextAttribs[] = { EGL_CONTEXT_CLIENT_VERSION, INIT_EGL_VERSION, EGL_NONE };
     g_context = eglCreateContext(g_display, config, EGL_NO_CONTEXT, contextAttribs);
     eglMakeCurrent(g_display, g_surface, g_surface, g_context);
 }
@@ -259,17 +243,15 @@ static napi_value GLCompressApi(napi_env env, napi_callback_info info)
 EXTERN_C_START
 static napi_value Init(napi_env env, napi_value exports)
 {
-    napi_property_descriptor desc[] = {
-        { "testGlCompressApi", nullptr, GLCompressApi, nullptr, nullptr, nullptr,
-            napi_default, nullptr }
-    };
+    napi_property_descriptor desc[] = { { "testGlCompressApi", nullptr, GLCompressApi, nullptr, nullptr, nullptr,
+        napi_default, nullptr } };
     napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
     return exports;
 }
 EXTERN_C_END
 
 static napi_module demoModule = {
-    .nm_version =1,
+    .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = Init,

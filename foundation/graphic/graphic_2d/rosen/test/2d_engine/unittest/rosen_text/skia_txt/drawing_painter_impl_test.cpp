@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "drawing_painter_impl.h"
+#include "gtest/gtest.h"
 #include "recording_canvas.h"
 #include "text_blob_builder.h"
 
@@ -48,24 +48,21 @@ void RSCanvasParagraphPainterTest::SetUpTestCase()
     PaintRecord paintRecord(brush, pen);
     paintRecords_.push_back(paintRecord);
 
-    int32_t width = 200; // 200 just for test
+    int32_t width = 200;  // 200 just for test
     int32_t height = 100; // 100 just for test
     recordingCanvas_ = std::make_shared<RecordingCanvas>(width, height);
     if (!recordingCanvas_) {
-        std::cout << "RSCanvasParagraphPainterTest::SetUpTestCase error recordingCanvas_ is nullptr"
-            << std::endl;
+        std::cout << "RSCanvasParagraphPainterTest::SetUpTestCase error recordingCanvas_ is nullptr" << std::endl;
         return;
     }
     canvasParagraphPainter_ = std::make_shared<RSCanvasParagraphPainter>(recordingCanvas_.get(), paintRecords_);
     if (!canvasParagraphPainter_) {
         std::cout << "RSCanvasParagraphPainterTest::SetUpTestCase error canvasParagraphPainter_ is nullptr"
-            << std::endl;
+                  << std::endl;
     }
 }
 
-void RSCanvasParagraphPainterTest::TearDownTestCase()
-{
-}
+void RSCanvasParagraphPainterTest::TearDownTestCase() {}
 
 bool RSCanvasParagraphPainterTest::AnimationFunc(const std::shared_ptr<SymbolAnimationConfig>& symbolAnimationConfig)
 {
@@ -104,7 +101,7 @@ HWTEST_F(RSCanvasParagraphPainterTest, RSCanvasParagraphPainterTest002, TestSize
     Font font;
     std::shared_ptr<TextBlob> textBlob = TextBlob::MakeFromText(str.c_str(), str.length(), font);
     EXPECT_EQ(textBlob != nullptr, true);
-    SkColor color = 255; // 255 just fot test
+    SkColor color = 255;                                                     // 255 just fot test
     canvasParagraphPainter_->drawTextShadow(textBlob, 0.0, 0.0, color, 0.5); // 0.5 just fot test
 }
 

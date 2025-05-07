@@ -15,52 +15,57 @@
 
 #ifndef MAPLEIR_INCLUDE_MIRSYMBOLBUILDER_H
 #define MAPLEIR_INCLUDE_MIRSYMBOLBUILDER_H
+#include "global_tables.h"
+#include "intrinsic_op.h"
+#include "mir_const.h"
+#include "mir_function.h"
+#include "mir_module.h"
+#include "mir_nodes.h"
+#include "mir_preg.h"
+#include "mir_symbol.h"
+#include "mir_type.h"
+#include "opcode_info.h"
+#include "opcodes.h"
+#include "prim_types.h"
+#include "printing.h"
+#include <map>
 #include <string>
 #include <utility>
 #include <vector>
-#include <map>
-#include "opcodes.h"
-#include "prim_types.h"
-#include "mir_type.h"
-#include "mir_const.h"
-#include "mir_symbol.h"
-#include "mir_nodes.h"
-#include "mir_module.h"
-#include "mir_preg.h"
-#include "mir_function.h"
-#include "printing.h"
-#include "intrinsic_op.h"
-#include "opcode_info.h"
-#include "global_tables.h"
 
 namespace maple {
 class MIRSymbolBuilder {
 public:
-    static MIRSymbolBuilder &Instance()
-    {
-        static MIRSymbolBuilder builder;
-        return builder;
-    }
+  static MIRSymbolBuilder &Instance() {
+    static MIRSymbolBuilder builder;
+    return builder;
+  }
 
-    MIRSymbol *GetLocalDecl(const MIRSymbolTable &symbolTable, const GStrIdx &strIdx) const;
-    MIRSymbol *CreateLocalDecl(MIRSymbolTable &symbolTable, GStrIdx strIdx, const MIRType &type) const;
-    MIRSymbol *GetGlobalDecl(GStrIdx strIdx) const;
-    MIRSymbol *CreateGlobalDecl(GStrIdx strIdx, const MIRType &type, MIRStorageClass sc) const;
-    MIRSymbol *GetSymbol(TyIdx tyIdx, GStrIdx strIdx, MIRSymKind mClass, MIRStorageClass sClass,
-                         bool sameType = false) const;
-    MIRSymbol *CreateSymbol(TyIdx tyIdx, GStrIdx strIdx, MIRSymKind mClass, MIRStorageClass sClass, MIRFunction *func,
-                            uint8 scpID) const;
-    MIRSymbol *CreatePregFormalSymbol(TyIdx tyIdx, PregIdx pRegIdx, MIRFunction &func) const;
-    size_t GetSymbolTableSize(const MIRFunction *func = nullptr) const;
-    const MIRSymbol *GetSymbolFromStIdx(uint32 idx, const MIRFunction *func = nullptr) const;
+  MIRSymbol *GetLocalDecl(const MIRSymbolTable &symbolTable,
+                          const GStrIdx &strIdx) const;
+  MIRSymbol *CreateLocalDecl(MIRSymbolTable &symbolTable, GStrIdx strIdx,
+                             const MIRType &type) const;
+  MIRSymbol *GetGlobalDecl(GStrIdx strIdx) const;
+  MIRSymbol *CreateGlobalDecl(GStrIdx strIdx, const MIRType &type,
+                              MIRStorageClass sc) const;
+  MIRSymbol *GetSymbol(TyIdx tyIdx, GStrIdx strIdx, MIRSymKind mClass,
+                       MIRStorageClass sClass, bool sameType = false) const;
+  MIRSymbol *CreateSymbol(TyIdx tyIdx, GStrIdx strIdx, MIRSymKind mClass,
+                          MIRStorageClass sClass, MIRFunction *func,
+                          uint8 scpID) const;
+  MIRSymbol *CreatePregFormalSymbol(TyIdx tyIdx, PregIdx pRegIdx,
+                                    MIRFunction &func) const;
+  size_t GetSymbolTableSize(const MIRFunction *func = nullptr) const;
+  const MIRSymbol *GetSymbolFromStIdx(uint32 idx,
+                                      const MIRFunction *func = nullptr) const;
 
 private:
-    MIRSymbolBuilder() = default;
-    ~MIRSymbolBuilder() = default;
-    MIRSymbolBuilder(const MIRSymbolBuilder &) = delete;
-    MIRSymbolBuilder(const MIRSymbolBuilder &&) = delete;
-    MIRSymbolBuilder &operator=(const MIRSymbolBuilder &) = delete;
-    MIRSymbolBuilder &operator=(const MIRSymbolBuilder &&) = delete;
+  MIRSymbolBuilder() = default;
+  ~MIRSymbolBuilder() = default;
+  MIRSymbolBuilder(const MIRSymbolBuilder &) = delete;
+  MIRSymbolBuilder(const MIRSymbolBuilder &&) = delete;
+  MIRSymbolBuilder &operator=(const MIRSymbolBuilder &) = delete;
+  MIRSymbolBuilder &operator=(const MIRSymbolBuilder &&) = delete;
 };
-}  // namespace maple
-#endif  // MAPLEIR_INCLUDE_MIRSYMBOLBUILDER_H
+} // namespace maple
+#endif // MAPLEIR_INCLUDE_MIRSYMBOLBUILDER_H

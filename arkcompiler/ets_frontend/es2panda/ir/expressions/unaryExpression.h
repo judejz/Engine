@@ -21,48 +21,42 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class UnaryExpression : public Expression {
 public:
-    explicit UnaryExpression(Expression *argument, lexer::TokenType unaryOperator)
-        : Expression(AstNodeType::UNARY_EXPRESSION), argument_(argument), operator_(unaryOperator)
-    {
-    }
+  explicit UnaryExpression(Expression *argument, lexer::TokenType unaryOperator)
+      : Expression(AstNodeType::UNARY_EXPRESSION), argument_(argument),
+        operator_(unaryOperator) {}
 
-    lexer::TokenType OperatorType() const
-    {
-        return operator_;
-    }
+  lexer::TokenType OperatorType() const { return operator_; }
 
-    const Expression *Argument() const
-    {
-        return argument_;
-    }
+  const Expression *Argument() const { return argument_; }
 
-    bool IsNegativeNumber() const
-    {
-        return operator_ == lexer::TokenType::PUNCTUATOR_MINUS && argument_->IsNumberLiteral();
-    }
+  bool IsNegativeNumber() const {
+    return operator_ == lexer::TokenType::PUNCTUATOR_MINUS &&
+           argument_->IsNumberLiteral();
+  }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Expression *argument_;
-    lexer::TokenType operator_;
+  Expression *argument_;
+  lexer::TokenType operator_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

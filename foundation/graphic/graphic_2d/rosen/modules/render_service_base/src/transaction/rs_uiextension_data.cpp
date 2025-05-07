@@ -14,6 +14,7 @@
  */
 
 #include "transaction/rs_uiextension_data.h"
+
 #include "platform/common/rs_log.h"
 
 namespace OHOS {
@@ -43,13 +44,12 @@ void RSUIExtensionData::UnmarshallingRectInfo(SecRectInfo& rectInfo, Parcel& par
     rectInfo.anchor[1] = parcel.ReadFloat();
 }
 
-
 bool RSUIExtensionData::Marshalling(Parcel& parcel) const
 {
     bool marshallingSuccess = true;
     marshallingSuccess &= parcel.WriteUint32(secData_.size());
     for (const auto& data : secData_) {
-        marshallingSuccess &= parcel.WriteUint64(data.first);     // hostNodeId
+        marshallingSuccess &= parcel.WriteUint64(data.first); // hostNodeId
         marshallingSuccess &= parcel.WriteUint32(static_cast<uint32_t>(data.second.size()));
         for (const auto& secSurfaceInfo : data.second) {
             marshallingSuccess &= MarshallingRectInfo(secSurfaceInfo.uiExtensionRectInfo, parcel);

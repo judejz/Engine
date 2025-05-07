@@ -21,30 +21,29 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void JSNApiThrowExceptionFuzztest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    Local<StringRef> message = StringRef::NewFromUtf8(vm, (char *)data, (int)size);
-    Local<JSValueRef> error = Exception::Error(vm, message);
-    JSNApi::ThrowException(vm, error); // Throwing anomalies
-    JSNApi::PrintExceptionInfo(vm);    // Abnormal printing
-    JSNApi::GetUncaughtException(vm);  // Get uncaught exceptions
-    JSNApi::HasPendingException(vm);   // There are pending exceptions
-    TryCatch tryCatch(vm);             // Capture exceptions
-    JSNApi::DestroyJSVM(vm);
+void JSNApiThrowExceptionFuzztest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<StringRef> message =
+      StringRef::NewFromUtf8(vm, (char *)data, (int)size);
+  Local<JSValueRef> error = Exception::Error(vm, message);
+  JSNApi::ThrowException(vm, error); // Throwing anomalies
+  JSNApi::PrintExceptionInfo(vm);    // Abnormal printing
+  JSNApi::GetUncaughtException(vm);  // Get uncaught exceptions
+  JSNApi::HasPendingException(vm);   // There are pending exceptions
+  TryCatch tryCatch(vm);             // Capture exceptions
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSNApiThrowExceptionFuzztest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSNApiThrowExceptionFuzztest(data, size);
+  return 0;
 }

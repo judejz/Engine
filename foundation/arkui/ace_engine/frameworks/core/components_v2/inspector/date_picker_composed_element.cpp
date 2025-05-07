@@ -30,11 +30,10 @@ const std::unordered_map<std::string, std::function<std::string(const DatePicker
     { "lunar", [](const DatePickerComposedElement& inspector) { return inspector.GetLunar(); } },
 };
 
-const std::unordered_map<std::string,
-    std::function<std::unique_ptr<JsonValue>(const DatePickerComposedElement&)>> CREATE_JSON_VALUE_MAP {
-    { "constructor", [](const DatePickerComposedElement& inspector) { return inspector.GetConstructor(); } }
-};
-}
+const std::unordered_map<std::string, std::function<std::unique_ptr<JsonValue>(const DatePickerComposedElement&)>>
+    CREATE_JSON_VALUE_MAP { { "constructor",
+        [](const DatePickerComposedElement& inspector) { return inspector.GetConstructor(); } } };
+} // namespace
 
 void DatePickerComposedElement::Dump()
 {

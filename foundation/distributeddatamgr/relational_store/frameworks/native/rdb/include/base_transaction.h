@@ -20,38 +20,38 @@
 
 namespace OHOS::NativeRdb {
 enum TransType {
-    ROLLBACK_SELF = 1,
-    ROLLBACK_PARENT,
+  ROLLBACK_SELF = 1,
+  ROLLBACK_PARENT,
 };
 
 class BaseTransaction {
 public:
-    explicit BaseTransaction(int id);
-    ~BaseTransaction();
-    bool IsAllBeforeSuccessful() const;
-    void SetAllBeforeSuccessful(bool allBeforeSuccessful);
-    bool IsMarkedSuccessful() const;
-    void SetMarkedSuccessful(bool markedSuccessful);
-    int GetType() const;
-    bool IsChildFailure() const;
-    void SetChildFailure(bool failureFlag);
-    std::string GetTransactionStr();
-    std::string GetCommitStr();
-    std::string GetRollbackStr();
+  explicit BaseTransaction(int id);
+  ~BaseTransaction();
+  bool IsAllBeforeSuccessful() const;
+  void SetAllBeforeSuccessful(bool allBeforeSuccessful);
+  bool IsMarkedSuccessful() const;
+  void SetMarkedSuccessful(bool markedSuccessful);
+  int GetType() const;
+  bool IsChildFailure() const;
+  void SetChildFailure(bool failureFlag);
+  std::string GetTransactionStr();
+  std::string GetCommitStr();
+  std::string GetRollbackStr();
 
 private:
-    bool allBeforeSuccessful;
-    bool markedSuccessful;
-    bool childFailure;
-    int type;
-    int id;
+  bool allBeforeSuccessful;
+  bool markedSuccessful;
+  bool childFailure;
+  int type;
+  int id;
 
-    const std::string BEGIN_IMMEDIATE = "BEGIN EXCLUSIVE";
-    const std::string TRANS_STR = "TRANS_STR";
-    const std::string SAVE_POINT = "SAVEPOINT";
-    const std::string COMMIT = "COMMIT";
-    const std::string ROLLBACK = "ROLLBACK";
-    const std::string ROLLBACK_TO = "ROLLBACK TO";
+  const std::string BEGIN_IMMEDIATE = "BEGIN EXCLUSIVE";
+  const std::string TRANS_STR = "TRANS_STR";
+  const std::string SAVE_POINT = "SAVEPOINT";
+  const std::string COMMIT = "COMMIT";
+  const std::string ROLLBACK = "ROLLBACK";
+  const std::string ROLLBACK_TO = "ROLLBACK TO";
 };
 } // namespace OHOS::NativeRdb
 #endif

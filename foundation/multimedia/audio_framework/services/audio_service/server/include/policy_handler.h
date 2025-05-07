@@ -16,9 +16,9 @@
 #ifndef POLICY_HANDLER_H
 #define POLICY_HANDLER_H
 
-#include <sstream>
 #include <map>
 #include <mutex>
+#include <sstream>
 #include <vector>
 
 #include "audio_info.h"
@@ -28,51 +28,55 @@ namespace OHOS {
 namespace AudioStandard {
 class PolicyHandler {
 public:
-    static PolicyHandler& GetInstance();
+  static PolicyHandler &GetInstance();
 
-    ~PolicyHandler();
+  ~PolicyHandler();
 
-    void Dump(std::string &dumpString);
+  void Dump(std::string &dumpString);
 
-    // would be called only once
-    bool ConfigPolicyProvider(const sptr<IPolicyProviderIpc> policyProvider);
+  // would be called only once
+  bool ConfigPolicyProvider(const sptr<IPolicyProviderIpc> policyProvider);
 
-    bool GetProcessDeviceInfo(const AudioProcessConfig &config, DeviceInfo &deviceInfo);
+  bool GetProcessDeviceInfo(const AudioProcessConfig &config,
+                            DeviceInfo &deviceInfo);
 
-    bool InitVolumeMap();
+  bool InitVolumeMap();
 
-    // keep same with AudioPolicyServer
-    AudioVolumeType GetVolumeTypeFromStreamType(AudioStreamType streamType);
+  // keep same with AudioPolicyServer
+  AudioVolumeType GetVolumeTypeFromStreamType(AudioStreamType streamType);
 
-    bool GetSharedVolume(AudioVolumeType streamType, DeviceType deviceType, Volume &vol);
+  bool GetSharedVolume(AudioVolumeType streamType, DeviceType deviceType,
+                       Volume &vol);
 
-    void SetActiveOutputDevice(DeviceType deviceType);
+  void SetActiveOutputDevice(DeviceType deviceType);
 
-    uint32_t GenerateSessionId(int32_t uid);
+  uint32_t GenerateSessionId(int32_t uid);
 
-    DeviceType GetActiveOutPutDevice();
+  DeviceType GetActiveOutPutDevice();
 
-    int32_t SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig &config);
+  int32_t
+  SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig &config);
 
-    int32_t NotifyCapturerAdded(AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo, uint32_t sessionId);
+  int32_t NotifyCapturerAdded(AudioCapturerInfo capturerInfo,
+                              AudioStreamInfo streamInfo, uint32_t sessionId);
 
-    int32_t NotifyWakeUpCapturerRemoved();
+  int32_t NotifyWakeUpCapturerRemoved();
 
-    bool IsAbsVolumeSupported();
+  bool IsAbsVolumeSupported();
 
-    bool GetHighResolutionExist();
+  bool GetHighResolutionExist();
 
-    void SetHighResolutionExist(bool isHighResExist);
+  void SetHighResolutionExist(bool isHighResExist);
 
 private:
-    PolicyHandler();
-    sptr<IPolicyProviderIpc> iPolicyProvider_ = nullptr;
+  PolicyHandler();
+  sptr<IPolicyProviderIpc> iPolicyProvider_ = nullptr;
 
 private:
-    std::shared_ptr<AudioSharedMemory> policyVolumeMap_ = nullptr;
-    volatile Volume *volumeVector_ = nullptr;
-    DeviceType deviceType_ = DEVICE_TYPE_SPEAKER;
-    bool isHighResolutionExist_ = false;
+  std::shared_ptr<AudioSharedMemory> policyVolumeMap_ = nullptr;
+  volatile Volume *volumeVector_ = nullptr;
+  DeviceType deviceType_ = DEVICE_TYPE_SPEAKER;
+  bool isHighResolutionExist_ = false;
 };
 } // namespace AudioStandard
 } // namespace OHOS

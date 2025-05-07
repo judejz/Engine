@@ -13,32 +13,29 @@
  * limitations under the License.
  */
 
-#include "rdb_store_config.h"
-#include "rdb_errno.h"
-#include "rdb_store_impl.h"
 #include "rdbimpl_fuzzer.h"
+#include "rdb_errno.h"
+#include "rdb_store_config.h"
+#include "rdb_store_impl.h"
 using namespace OHOS;
 using namespace OHOS::NativeRdb;
 namespace OHOS {
-void RdbStoreImplFuzz(const uint8_t *data, size_t size)
-{
-    int errorCode = E_ERROR;
-    RdbStoreImpl rdbStoreImpl(RdbStoreConfig("name"), errorCode);
-    if (errorCode != E_OK) {
-        return;
-    }
-    std::string rawString(reinterpret_cast<const char *>(data), size);
-    std::vector<std::string> tables;
-    tables.push_back(rawString);
-    rdbStoreImpl.SetDistributedTables(tables, size & 0x1, { size & 0x1 });
+void RdbStoreImplFuzz(const uint8_t *data, size_t size) {
+  int errorCode = E_ERROR;
+  RdbStoreImpl rdbStoreImpl(RdbStoreConfig("name"), errorCode);
+  if (errorCode != E_OK) {
+    return;
+  }
+  std::string rawString(reinterpret_cast<const char *>(data), size);
+  std::vector<std::string> tables;
+  tables.push_back(rawString);
+  rdbStoreImpl.SetDistributedTables(tables, size & 0x1, {size & 0x1});
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::RdbStoreImplFuzz(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::RdbStoreImplFuzz(data, size);
+  return 0;
 }
-

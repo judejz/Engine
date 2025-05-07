@@ -20,20 +20,18 @@
 namespace panda::ecmascript {
 class BinaryBufferParser {
 public:
-    BinaryBufferParser(uint8_t *buffer, uint32_t length) : buffer_(buffer), length_(length) {}
-    ~BinaryBufferParser() = default;
-    void ParseBuffer(void *dst, uint32_t count);
-    void ParseBuffer(void *dst, uint32_t count, uint32_t offset);
-    void ParseBuffer(uint8_t *dst, uint32_t count, uint8_t *src);
-    uint8_t *GetAddr() const
-    {
-        return buffer_;
-    }
+  BinaryBufferParser(uint8_t *buffer, uint32_t length)
+      : buffer_(buffer), length_(length) {}
+  ~BinaryBufferParser() = default;
+  void ParseBuffer(void *dst, uint32_t count);
+  void ParseBuffer(void *dst, uint32_t count, uint32_t offset);
+  void ParseBuffer(uint8_t *dst, uint32_t count, uint8_t *src);
+  uint8_t *GetAddr() const { return buffer_; }
 
 private:
-    uint8_t *buffer_ {nullptr};
-    uint32_t length_ {0};
-    uint32_t offset_ {0};
+  uint8_t *buffer_{nullptr};
+  uint32_t length_{0};
+  uint32_t offset_{0};
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_COMPILER_AOT_FILE_BINARY_BUFFER_PARSER_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_COMPILER_AOT_FILE_BINARY_BUFFER_PARSER_H

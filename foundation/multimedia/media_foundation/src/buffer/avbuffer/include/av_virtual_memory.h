@@ -23,12 +23,12 @@ namespace OHOS {
 namespace Media {
 class AVVirtualMemory : public AVMemory {
 public:
-    AVVirtualMemory();
-    ~AVVirtualMemory() override;
-    MemoryType GetMemoryType() override;
+  AVVirtualMemory();
+  ~AVVirtualMemory() override;
+  MemoryType GetMemoryType() override;
 
 private:
-    Status Init() override;
+  Status Init() override;
 };
 } // namespace Media
 } // namespace OHOS

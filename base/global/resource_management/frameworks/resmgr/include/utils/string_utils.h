@@ -16,9 +16,9 @@
 #ifndef OHOS_RESOURCE_MANAGER_STRINGUTILS_H
 #define OHOS_RESOURCE_MANAGER_STRINGUTILS_H
 
-#include "utils/common.h"
-#include "resource_manager.h"
 #include "res_config_impl.h"
+#include "resource_manager.h"
+#include "utils/common.h"
 
 #include <string>
 #include <vector>
@@ -29,12 +29,16 @@ namespace Resource {
 std::string FormatString(const char *fmt, ...);
 
 std::string FormatString(const char *fmt, va_list args);
-    
-bool parseArgs(const std::string &inputOutputValue, va_list args,
-    std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> &jsParams);
 
-bool ReplacePlaceholderWithParams(std::string &inputOutputValue, const ResConfigImpl &resConfig,
-    const std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> &jsParams);
+bool parseArgs(
+    const std::string &inputOutputValue, va_list args,
+    std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>
+        &jsParams);
+
+bool ReplacePlaceholderWithParams(
+    std::string &inputOutputValue, const ResConfigImpl &resConfig,
+    const std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>
+        &jsParams);
 } // namespace Resource
 } // namespace Global
 } // namespace OHOS

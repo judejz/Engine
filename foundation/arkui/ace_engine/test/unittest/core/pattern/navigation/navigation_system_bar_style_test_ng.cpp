@@ -20,13 +20,14 @@
 
 #define protected public
 #define private public
+#include "test/mock/base/mock_system_bar_style.h"
 #include "test/mock/base/mock_task_executor.h"
+#include "test/mock/core/common/mock_container.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
-#include "test/mock/base/mock_system_bar_style.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
-#include "test/mock/core/common/mock_container.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -208,13 +209,11 @@ HWTEST_F(NavigationSystemBarStyleTestNg, SetSystemBarStyle001, TestSize.Level1)
     auto windowManager = pipeline->GetWindowManager();
     ASSERT_NE(windowManager, nullptr);
     std::optional<RefPtr<SystemBarStyle>> styleForSet;
-    windowManager->SetSetSystemBarStyleCallBack([&styleForSet](const RefPtr<SystemBarStyle>& style) {
-        styleForSet = style;
-    });
+    windowManager->SetSetSystemBarStyleCallBack(
+        [&styleForSet](const RefPtr<SystemBarStyle>& style) { styleForSet = style; });
     std::optional<RefPtr<SystemBarStyle>> styleForGet = AceType::MakeRefPtr<MockSystemBarStyle>();
-    windowManager->SetGetSystemBarStyleCallBack([&styleForGet]() -> RefPtr<SystemBarStyle> {
-        return styleForGet.value();
-    });
+    windowManager->SetGetSystemBarStyleCallBack(
+        [&styleForGet]() -> RefPtr<SystemBarStyle> { return styleForGet.value(); });
 
     /**
      * @tc.steps: step3. create newStyle1, call NavigationPattern.SetSystemBarStyle.

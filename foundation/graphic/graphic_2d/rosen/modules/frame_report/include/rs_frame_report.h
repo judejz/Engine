@@ -22,14 +22,14 @@ namespace OHOS {
 namespace Rosen {
 using FrameGetEnableFunc = int (*)();
 using InitFunc = void (*)();
-using ProcessCommandsStartFunc = void(*)();
-using AnimateStartFunc = void(*)();
-using RenderStartFunc = void(*)(uint64_t);
-using ParallelRenderStartFunc = void(*)();
-using RenderEndFunc = void(*)();
-using SendCommandsStartFunc = void(*)();
-using ParallelRenderEndFunc = void(*)();
-using SetFrameParamFunc = void(*)(int, int, int, int);
+using ProcessCommandsStartFunc = void (*)();
+using AnimateStartFunc = void (*)();
+using RenderStartFunc = void (*)(uint64_t);
+using ParallelRenderStartFunc = void (*)();
+using RenderEndFunc = void (*)();
+using SendCommandsStartFunc = void (*)();
+using ParallelRenderEndFunc = void (*)();
+using SetFrameParamFunc = void (*)(int, int, int, int);
 class RsFrameReport final {
 public:
     static RsFrameReport& GetInstance();
@@ -50,8 +50,8 @@ private:
     ~RsFrameReport();
     bool LoadLibrary();
     void CloseLibrary();
-    void *LoadSymbol(const char *symName);
-    void *frameSchedHandle_ = nullptr;
+    void* LoadSymbol(const char* symName);
+    void* frameSchedHandle_ = nullptr;
     bool frameSchedSoLoaded_ = false;
 
     FrameGetEnableFunc frameGetEnableFunc_ = nullptr;

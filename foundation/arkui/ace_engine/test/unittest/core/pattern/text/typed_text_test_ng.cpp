@@ -14,6 +14,7 @@
  */
 
 #include "text_base.h"
+
 #include "core/components_ng/pattern/text/typed_text.h"
 
 namespace OHOS::Ace::NG {
@@ -154,4 +155,4 @@ HWTEST_F(TypedTextTestNg, GetUTF8Next, TestSize.Level1)
     TypedText::GetUTF8Next(text, i, j);
     EXPECT_EQ(j, 4);
 }
-}
+} // namespace OHOS::Ace::NG

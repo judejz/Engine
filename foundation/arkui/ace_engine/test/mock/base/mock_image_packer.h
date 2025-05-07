@@ -16,6 +16,7 @@
 #ifndef FOUNDATION_ACE_TEST_MOCK_BASE_MOCK_IMAGE_PACKER_H
 #define FOUNDATION_ACE_TEST_MOCK_BASE_MOCK_IMAGE_PACKER_H
 #include "gmock/gmock.h"
+
 #include "base/image/image_packer.h"
 #include "base/image/pixel_map.h"
 namespace OHOS::Ace {

@@ -105,6 +105,7 @@ public:
             RS_TRACE_END();
         }
     }
+
 private:
     bool debugTraceEnable_ = false;
     bool forceEnable_ = false;
@@ -121,5 +122,5 @@ private:
     do {                                                  \
         (void)TRACE_LEVEL_TWO;                            \
     } while (0)
-#endif //ROSEN_TRACE_DISABLE
+#endif // ROSEN_TRACE_DISABLE
 #endif // RENDER_SERVICE_BASE_COMMON_OPTIONAL_TRACE

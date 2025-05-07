@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 #include "gtest/gtest.h"
-
-#include "render/rs_fly_out_shader_filter.h"
-#include "draw/color.h"
-#include "image/image_info.h"
 #include "skia_image.h"
 #include "skia_image_info.h"
+
+#include "draw/color.h"
+#include "image/image_info.h"
+#include "render/rs_fly_out_shader_filter.h"
 
 using namespace testing;
 using namespace testing::ext;

@@ -179,8 +179,11 @@ public:
      * @return the cookie value for given URL.
      */
     virtual std::string ReturnCookieWithHttpOnly(
-        const std::string& url, bool& is_valid, bool incognito_mode, bool includeHttpOnly) { return ""; }
- 
+        const std::string& url, bool& is_valid, bool incognito_mode, bool includeHttpOnly)
+    {
+        return "";
+    }
+
     /**
      * @brief Sets a single cookie (key-value pair) for the given URL sync.
      *
@@ -192,7 +195,10 @@ public:
      * @return 0 if set cookie success else return error id.
      */
     virtual int SetCookieWithHttpOnly(
-        const std::string& url, const std::string& value, bool incognito_mode, bool includeHttpOnly) { return 0; }
+        const std::string& url, const std::string& value, bool incognito_mode, bool includeHttpOnly)
+    {
+        return 0;
+    }
 };
 
 } // namespace OHOS::NWeb

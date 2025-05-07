@@ -23,13 +23,9 @@ LayerComposeCollection& LayerComposeCollection::GetInstance()
     return instance;
 }
 
-LayerComposeCollection::LayerComposeCollection()
-{
-}
+LayerComposeCollection::LayerComposeCollection() {}
 
-LayerComposeCollection::~LayerComposeCollection() noexcept
-{
-}
+LayerComposeCollection::~LayerComposeCollection() noexcept {}
 
 void LayerComposeCollection::UpdateUniformOrOfflineComposeFrameNumberForDFX(size_t layerSize)
 {

@@ -16,15 +16,17 @@
 #ifndef MERGE_ABC_ASSEMBLY_LABEL_H
 #define MERGE_ABC_ASSEMBLY_LABEL_H
 
+#include "assembly-program.h"
 #include "assemblyFileLocationProto.h"
 #include "assemblyLabel.pb.h"
-#include "assembly-program.h"
 
 namespace panda::proto {
 class Label {
 public:
-    static void Serialize(const panda::pandasm::Label &label, protoPanda::Label &protoLabel);
-    static void Deserialize(const protoPanda::Label &protoLabel, panda::pandasm::Label &label);
+  static void Serialize(const panda::pandasm::Label &label,
+                        protoPanda::Label &protoLabel);
+  static void Deserialize(const protoPanda::Label &protoLabel,
+                          panda::pandasm::Label &label);
 };
-} // panda::proto
+} // namespace panda::proto
 #endif

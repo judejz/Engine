@@ -32,10 +32,10 @@ constexpr int32_t DEFAULT_PINCH_FINGER = 2;
 constexpr double DEFAULT_PINCH_DISTANCE = 1.0;
 constexpr int32_t BUBBLE_MODE_VERSION = 6;
 
-}
+} // namespace
 #if !defined(PREVIEW)
-void RenderGestureListener::SetDragCallBack(RefPtr<FreeDragRecognizer>& recognizer,
-    RefPtr<GestureListenerComponent> component)
+void RenderGestureListener::SetDragCallBack(
+    RefPtr<FreeDragRecognizer>& recognizer, RefPtr<GestureListenerComponent> component)
 {
     auto& onDragStartId = component->GetOnFreeDragStartId();
     auto& onDragUpdateId = component->GetOnFreeDragUpdateId();
@@ -44,8 +44,7 @@ void RenderGestureListener::SetDragCallBack(RefPtr<FreeDragRecognizer>& recogniz
     GestureItemInfo dragInfo;
     OnGestureFunc onDragStart = component->GetOnDragStartId();
 
-    if (!(onDragStartId.IsEmpty() && onDragUpdateId.IsEmpty() && onDragEndId.IsEmpty() &&
-        onDragCancelId.IsEmpty())) {
+    if (!(onDragStartId.IsEmpty() && onDragUpdateId.IsEmpty() && onDragEndId.IsEmpty() && onDragCancelId.IsEmpty())) {
         recognizer = AceType::MakeRefPtr<FreeDragRecognizer>();
         auto pipelineContext = context_.Upgrade();
         if (!pipelineContext) {
@@ -53,8 +52,8 @@ void RenderGestureListener::SetDragCallBack(RefPtr<FreeDragRecognizer>& recogniz
             return;
         }
         auto funcStart = AceAsyncEvent<void(const DragStartInfo&)>::Create(onDragStartId, context_);
-        auto funcDragStart = [pipelineContext, weak = AceType::WeakClaim<>(this), funcStart, onDragStart]
-            (const DragStartInfo& info)->void {
+        auto funcDragStart = [pipelineContext, weak = AceType::WeakClaim<>(this), funcStart, onDragStart](
+                                 const DragStartInfo& info) -> void {
             if (funcStart) {
                 funcStart(info);
             }
@@ -76,8 +75,8 @@ void RenderGestureListener::SetDragCallBack(RefPtr<FreeDragRecognizer>& recogniz
             }
         };
         auto funcUpdate = AceAsyncEvent<void(const DragUpdateInfo&)>::Create(onDragUpdateId, context_);
-        auto funcDragUpdate = [pipelineContext, weak = AceType::WeakClaim<>(this), funcUpdate, onDragStart]
-            (const DragUpdateInfo& info)->void {
+        auto funcDragUpdate = [pipelineContext, weak = AceType::WeakClaim<>(this), funcUpdate, onDragStart](
+                                  const DragUpdateInfo& info) -> void {
             if (funcUpdate) {
                 funcUpdate(info);
             }
@@ -98,17 +97,15 @@ void RenderGestureListener::SetDragCallBack(RefPtr<FreeDragRecognizer>& recogniz
                 } else {
                     int32_t x = static_cast<int32_t>(info.GetGlobalLocation().GetX());
                     int32_t y = static_cast<int32_t>(info.GetGlobalLocation().GetY());
-                    int32_t offsetX = x + dragInfo.pixelMap->GetWidth() / 2
-                        - dragInfo.offsetX;
-                    int32_t offsetY = y + dragInfo.pixelMap->GetHeight()
-                        - dragInfo.offsetY;
+                    int32_t offsetX = x + dragInfo.pixelMap->GetWidth() / 2 - dragInfo.offsetX;
+                    int32_t offsetY = y + dragInfo.pixelMap->GetHeight() - dragInfo.offsetY;
                     renderNode->dragWindow_->MoveTo(offsetX, offsetY);
                 }
             }
         };
         auto funcEnd = AceAsyncEvent<void(const DragEndInfo&)>::Create(onDragEndId, context_);
-        auto funcDragEnd = [pipelineContext, weak = AceType::WeakClaim<>(this), funcEnd, onDragStart]
-            (const DragEndInfo& info)->void {
+        auto funcDragEnd = [pipelineContext, weak = AceType::WeakClaim<>(this), funcEnd, onDragStart](
+                               const DragEndInfo& info) -> void {
             if (funcEnd) {
                 funcEnd(info);
             }

@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "rs_trace.h"
 #include "filter.h"
+
+#include "rs_trace.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -86,5 +87,5 @@ int Filter::GetMaxOutputNumber()
 {
     return nextPtrMax_;
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

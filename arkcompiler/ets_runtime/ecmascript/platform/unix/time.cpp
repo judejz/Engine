@@ -21,33 +21,29 @@ namespace panda::ecmascript {
 static constexpr uint16_t THOUSAND = 1000;
 static constexpr int SEC_PER_MINUTE = 60;
 
-int64_t GetLocalOffsetFromOS(int64_t timeMs, bool isLocal)
-{
-    if (!isLocal) {
-        return 0;
-    }
-    timeMs /= THOUSAND;
-    time_t tv = timeMs;
-    struct tm tm {
-    };
-    // localtime_r is only suitable for linux.
-    struct tm *t = localtime_r(&tv, &tm);
-    // tm_gmtoff includes any daylight savings offset.
-    if (t == nullptr) {
-        return 0;
-    }
+int64_t GetLocalOffsetFromOS(int64_t timeMs, bool isLocal) {
+  if (!isLocal) {
+    return 0;
+  }
+  timeMs /= THOUSAND;
+  time_t tv = timeMs;
+  struct tm tm {};
+  // localtime_r is only suitable for linux.
+  struct tm *t = localtime_r(&tv, &tm);
+  // tm_gmtoff includes any daylight savings offset.
+  if (t == nullptr) {
+    return 0;
+  }
 
-    return t->tm_gmtoff / SEC_PER_MINUTE;
+  return t->tm_gmtoff / SEC_PER_MINUTE;
 }
 
-bool IsDst(int64_t timeMs)
-{
-    timeMs /= THOUSAND;
-    time_t tv = timeMs;
-    struct tm tm {
-    };
-    struct tm *t = nullptr;
-    t = localtime_r(&tv, &tm);
-    return (t != nullptr) && t->tm_isdst;
+bool IsDst(int64_t timeMs) {
+  timeMs /= THOUSAND;
+  time_t tv = timeMs;
+  struct tm tm {};
+  struct tm *t = nullptr;
+  t = localtime_r(&tv, &tm);
+  return (t != nullptr) && t->tm_isdst;
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

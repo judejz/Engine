@@ -729,7 +729,7 @@ public:
 
     /*--ark web()--*/
     virtual void OnInterceptKeyboardAttach(ArkWebRefPtr<ArkWebCustomKeyboardHandler> keyboardHandler,
-        const ArkWebStringMap &attributes, bool &useSystemKeyboard, int32_t &enterKeyType) = 0;
+        const ArkWebStringMap& attributes, bool& useSystemKeyboard, int32_t& enterKeyType) = 0;
 
     /*--ark web()--*/
     virtual void OnCustomKeyboardAttach() = 0;
@@ -743,7 +743,7 @@ public:
      * @param adsBlocked the url of ads.
      */
     /*--ark web()--*/
-    virtual void OnAdsBlocked(const ArkWebString &url, const ArkWebStringVector &adsBlocked) = 0;
+    virtual void OnAdsBlocked(const ArkWebString& url, const ArkWebStringVector& adsBlocked) = 0;
 
     /**
      * @brief called when the cursor info is updated.

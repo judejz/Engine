@@ -23,7 +23,9 @@
 namespace OHOS::NetManagerStandard {
 
 GetNetworkAccessPolicyContext::GetNetworkAccessPolicyContext(napi_env env, EventManager *manager)
-    : BaseContext(env, manager) {}
+    : BaseContext(env, manager)
+{
+}
 
 void GetNetworkAccessPolicyContext::ParseParams(napi_value *params, size_t paramsCount)
 {

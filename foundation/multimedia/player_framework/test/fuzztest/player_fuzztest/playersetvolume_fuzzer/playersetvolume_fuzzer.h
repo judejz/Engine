@@ -23,12 +23,11 @@ namespace OHOS {
 namespace Media {
 class PlayerSetVolumeFuzzer : public TestPlayer {
 public:
-    PlayerSetVolumeFuzzer();
-    ~PlayerSetVolumeFuzzer();
-    bool FuzzSetVolume(uint8_t* data, size_t size);
+  PlayerSetVolumeFuzzer();
+  ~PlayerSetVolumeFuzzer();
+  bool FuzzSetVolume(uint8_t *data, size_t size);
 };
-}
-bool FuzzPlayerSetVolume(uint8_t* data, size_t size);
-}
+} // namespace Media
+bool FuzzPlayerSetVolume(uint8_t *data, size_t size);
+} // namespace OHOS
 #endif
-

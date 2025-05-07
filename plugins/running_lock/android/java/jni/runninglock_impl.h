@@ -20,14 +20,15 @@
 
 #include "inner_api/plugin_utils_napi.h"
 #include "plugin_utils.h"
+
 #include "plugins/running_lock/runninglock.h"
 
 namespace OHOS::Plugin {
 class RunningLockImpl final : public RunningLock {
 public:
-    RunningLockImpl(const std::string &name, RunningLockType type);
+    RunningLockImpl(const std::string& name, RunningLockType type);
     ~RunningLockImpl() override = default;
-    void Init(RunningLockAsyncCallbackInfo *ptr) override;
+    void Init(RunningLockAsyncCallbackInfo* ptr) override;
     bool IsUsed() override;
     void Lock(uint32_t timeOutMs = 0) override;
     void UnLock() override;
@@ -36,6 +37,6 @@ private:
     std::string name_;
     RunningLockType type_;
 };
-}  // namespace OHOS::Plugin
+} // namespace OHOS::Plugin
 
-#endif  // PLUGINS_RUNNINGLOCK_ANDROID_JAVA_JNI_RUNNINGLOCK_IMPL_H
+#endif // PLUGINS_RUNNINGLOCK_ANDROID_JAVA_JNI_RUNNINGLOCK_IMPL_H

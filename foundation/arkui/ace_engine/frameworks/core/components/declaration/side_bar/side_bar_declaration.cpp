@@ -23,4 +23,4 @@ void SideBarDeclaration::InitSpecialized()
     AddSpecializedAttribute(DeclarationConstants::DEFAULT_SIDE_BAR_ATTR);
     AddSpecializedEvent(DeclarationConstants::DEFAULT_REGION_EVENT);
 }
-}
+} // namespace OHOS::Ace

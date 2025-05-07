@@ -20,8 +20,8 @@
 #include <vector>
 
 #include "base/json/json_util.h"
-#include "base/utils/device_type.h"
 #include "base/utils/device_config.h"
+#include "base/utils/device_type.h"
 
 namespace OHOS::Ace {
 

@@ -16,24 +16,24 @@
 #ifndef UDMF_UNIFIED_KEY_H
 #define UDMF_UNIFIED_KEY_H
 
+#include "visibility.h"
 #include <bitset>
 #include <string>
-#include "visibility.h"
 namespace OHOS {
 namespace UDMF {
 constexpr int MAX_BIT_SIZE = 128;
 struct API_EXPORT UnifiedKey {
-    UnifiedKey() = default;
-    explicit UnifiedKey(std::string key);
-    UnifiedKey(std::string intention, std::string bundle, std::string groupId);
-    std::string key;
-    std::string intention;
-    std::string bundleName;
-    std::string groupId;
-    std::string GetUnifiedKey();
-    bool IsValid();
-    void PreliminaryWork();
-    bool CheckCharacter(std::string data, std::bitset<MAX_BIT_SIZE> rule);
+  UnifiedKey() = default;
+  explicit UnifiedKey(std::string key);
+  UnifiedKey(std::string intention, std::string bundle, std::string groupId);
+  std::string key;
+  std::string intention;
+  std::string bundleName;
+  std::string groupId;
+  std::string GetUnifiedKey();
+  bool IsValid();
+  void PreliminaryWork();
+  bool CheckCharacter(std::string data, std::bitset<MAX_BIT_SIZE> rule);
 };
 } // namespace UDMF
 } // namespace OHOS

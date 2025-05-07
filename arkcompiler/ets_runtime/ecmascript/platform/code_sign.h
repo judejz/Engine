@@ -19,6 +19,7 @@
 #include <string>
 
 namespace panda::ecmascript {
-void CodeSignatureForAOTFile(const std::string &filename, const std::string &appSignature);
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_PLATFORM_CODE_SIGN_H
+void CodeSignatureForAOTFile(const std::string &filename,
+                             const std::string &appSignature);
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_PLATFORM_CODE_SIGN_H

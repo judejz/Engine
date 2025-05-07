@@ -15,8 +15,8 @@
 
 #include "cj_menu_ffi.h"
 
-#include "bridge/declarative_frontend/jsview/models/menu_model_impl.h"
 #include "bridge/common/utils/utils.h"
+#include "bridge/declarative_frontend/jsview/models/menu_model_impl.h"
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
@@ -27,8 +27,7 @@ void FfiOHOSAceFrameworkMenuCreate()
     MenuModel::GetInstance()->Create();
 }
 
-void FfiOHOSAceFrameworkMenuFont(double size, int32_t unit, const char* weight,
-    const char* family, int32_t style)
+void FfiOHOSAceFrameworkMenuFont(double size, int32_t unit, const char* weight, const char* family, int32_t style)
 {
     MenuModel::GetInstance()->SetFontStyle(static_cast<FontStyle>(style));
 
@@ -63,14 +62,14 @@ void FfiOHOSAceFrameworkMenuSetRadiusByLength(double size, int32_t unit)
 
 void FfiOHOSAceFrameworkMenuSetRadiusByBorderRadiuses(CBorderRadiuses radius)
 {
-    std::optional<CalcDimension> radiusTopLeft = CalcDimension(radius.topLeftRadiuses,
-        DimensionUnit(radius.topLeftUnit));
-    std::optional<CalcDimension> radiusTopRight = CalcDimension(radius.topRightRadiuses,
-        DimensionUnit(radius.topRightUnit));
-    std::optional<CalcDimension> radiusBottomLeft = CalcDimension(radius.bottomLeftRadiuses,
-        DimensionUnit(radius.bottomLeftUnit));
-    std::optional<CalcDimension> radiusBottomRight = CalcDimension(radius.bottomRightRadiuses,
-        DimensionUnit(radius.bottomRightUnit));
+    std::optional<CalcDimension> radiusTopLeft =
+        CalcDimension(radius.topLeftRadiuses, DimensionUnit(radius.topLeftUnit));
+    std::optional<CalcDimension> radiusTopRight =
+        CalcDimension(radius.topRightRadiuses, DimensionUnit(radius.topRightUnit));
+    std::optional<CalcDimension> radiusBottomLeft =
+        CalcDimension(radius.bottomLeftRadiuses, DimensionUnit(radius.bottomLeftUnit));
+    std::optional<CalcDimension> radiusBottomRight =
+        CalcDimension(radius.bottomRightRadiuses, DimensionUnit(radius.bottomRightUnit));
     MenuModel::GetInstance()->SetBorderRadius(radiusTopLeft, radiusTopRight, radiusBottomLeft, radiusBottomRight);
 }
 }

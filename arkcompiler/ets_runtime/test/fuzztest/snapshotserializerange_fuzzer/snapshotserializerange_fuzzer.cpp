@@ -23,41 +23,40 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void SnapshotSerializeRangeFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        {
-            JsiFastNativeScope scope(vm);
-            if (size <= 0) {
-                return;
-            }
-            auto factory = vm->GetFactory();
-            CVector<TaggedType> objVector;
-            JSHandle<TaggedArray> array1 = factory->NewTaggedArray(*data);
-            JSHandle<TaggedArray> array2 = factory->NewTaggedArray(*data);
-            objVector.push_back(array1.GetTaggedType());
-            objVector.push_back(array2.GetTaggedType());
-
-            const CString fileName = "snapshot";
-            Snapshot snapshotSerialize(vm);
-            // serialize
-            snapshotSerialize.Serialize(reinterpret_cast<uintptr_t>(objVector.data()), objVector.size(), fileName);
-            // deserialize
-            Snapshot snapshotDeserialize(vm);
-            snapshotDeserialize.Deserialize(SnapshotType::VM_ROOT, fileName);
-            // remove snapshot file if exist
-            std::remove(fileName.c_str());
-        }
-        JSNApi::DestroyJSVM(vm);
+void SnapshotSerializeRangeFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (size <= 0) {
+      return;
     }
+    auto factory = vm->GetFactory();
+    CVector<TaggedType> objVector;
+    JSHandle<TaggedArray> array1 = factory->NewTaggedArray(*data);
+    JSHandle<TaggedArray> array2 = factory->NewTaggedArray(*data);
+    objVector.push_back(array1.GetTaggedType());
+    objVector.push_back(array2.GetTaggedType());
+
+    const CString fileName = "snapshot";
+    Snapshot snapshotSerialize(vm);
+    // serialize
+    snapshotSerialize.Serialize(reinterpret_cast<uintptr_t>(objVector.data()),
+                                objVector.size(), fileName);
+    // deserialize
+    Snapshot snapshotDeserialize(vm);
+    snapshotDeserialize.Deserialize(SnapshotType::VM_ROOT, fileName);
+    // remove snapshot file if exist
+    std::remove(fileName.c_str());
+  }
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::SnapshotSerializeRangeFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::SnapshotSerializeRangeFuzzTest(data, size);
+  return 0;
 }

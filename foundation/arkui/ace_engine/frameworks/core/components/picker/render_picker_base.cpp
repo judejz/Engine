@@ -14,11 +14,11 @@
  */
 
 #include "core/components/picker/render_picker_base.h"
-#include "core/components/picker/picker_date_component.h"
 
 #include <numeric>
 
 #include "base/log/event_report.h"
+#include "core/components/picker/picker_date_component.h"
 #include "core/components/picker/picker_time_component.h"
 #include "core/event/ace_event_helper.h"
 
@@ -115,8 +115,8 @@ void RenderPickerBase::Update(const RefPtr<Component>& component)
     data_->OnColumnsCreating();
     onCancelCallback_ = AceAsyncEvent<void()>::Create(data_->GetOnCancel(), context_);
     onJSChangeCallback_ = AceAsyncEvent<void(const std::string&)>::Create(data_->GetOnChange(), context_);
-    onChangeCallback_ = AceSyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::
-        Create(data_->GetOnChange(), context_);
+    onChangeCallback_ =
+        AceSyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(data_->GetOnChange(), context_);
     onColumnChangeCallback_ = AceAsyncEvent<void(const std::string&)>::Create(data_->GetOnColumnChange(), context_);
     onDialogAccept_ = AceAsyncEvent<void(const std::string&)>::Create(data_->GetDialogAcceptEvent(), context_);
     onDialogCancel_ = AceAsyncEvent<void()>::Create(data_->GetDialogCancelEvent(), context_);

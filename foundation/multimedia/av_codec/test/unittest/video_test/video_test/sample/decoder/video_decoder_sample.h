@@ -16,31 +16,32 @@
 #ifndef AVCODEC_SAMPLE_VIDEO_DECODER_SAMPLE_H
 #define AVCODEC_SAMPLE_VIDEO_DECODER_SAMPLE_H
 
-#include "video_sample_base.h"
 #include "iconsumer_surface.h"
+#include "video_sample_base.h"
 
 #include "../../window/window_manager/interfaces/innerkits/wm/window.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 namespace Sample {
-class VideoDecoderSample : public VideoSampleBase, public OHOS::IBufferConsumerListener {
+class VideoDecoderSample : public VideoSampleBase,
+                           public OHOS::IBufferConsumerListener {
 public:
-    VideoDecoderSample() {};
-    ~VideoDecoderSample() override;
+  VideoDecoderSample(){};
+  ~VideoDecoderSample() override;
 
 private:
-    int32_t Init() override;
-    int32_t StartThread() override;
-    void InputThread();
-    void OutputThread();
-    int32_t CreateWindow(std::shared_ptr<NativeWindow> &window);
-    void OnBufferAvailable() override;
+  int32_t Init() override;
+  int32_t StartThread() override;
+  void InputThread();
+  void OutputThread();
+  int32_t CreateWindow(std::shared_ptr<NativeWindow> &window);
+  void OnBufferAvailable() override;
 
-    OHOS::sptr<OHOS::Surface> surfaceConsumer_ = nullptr;
-    sptr<Rosen::Window> rosenWindow_;
+  OHOS::sptr<OHOS::Surface> surfaceConsumer_ = nullptr;
+  sptr<Rosen::Window> rosenWindow_;
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_VIDEO_DECODER_SAMPLE_H

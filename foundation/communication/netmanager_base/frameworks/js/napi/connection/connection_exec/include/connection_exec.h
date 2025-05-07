@@ -19,6 +19,9 @@
 #include <netdb.h>
 
 #include "bindsocket_context.h"
+#include "deletecustomdnsrule_context.h"
+#include "deletecustomdnsrules_context.h"
+#include "factoryresetnetwork_context.h"
 #include "getaddressbyname_context.h"
 #include "getappnet_context.h"
 #include "getdefaultnet_context.h"
@@ -27,13 +30,10 @@
 #include "none_params_context.h"
 #include "parse_nethandle_context.h"
 #include "register_context.h"
-#include "setappnet_context.h"
-#include "setglobalhttpproxy_context.h"
-#include "setcustomdnsrule_context.h"
-#include "deletecustomdnsrule_context.h"
-#include "deletecustomdnsrules_context.h"
-#include "factoryresetnetwork_context.h"
 #include "setapphttpproxy_context.h"
+#include "setappnet_context.h"
+#include "setcustomdnsrule_context.h"
+#include "setglobalhttpproxy_context.h"
 
 namespace OHOS::NetManagerStandard {
 static constexpr size_t MAX_ARRAY_LENGTH = 64;

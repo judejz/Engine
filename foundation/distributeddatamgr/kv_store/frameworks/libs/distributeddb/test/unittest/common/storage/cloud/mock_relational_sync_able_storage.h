@@ -15,22 +15,20 @@
 
 #ifndef MOCK_RELATIONAL_SYNC_ABLE_STORAGE_H
 #define MOCK_RELATIONAL_SYNC_ABLE_STORAGE_H
-#include <gmock/gmock.h>
 #include "relational_sync_able_storage.h"
+#include <gmock/gmock.h>
 
 namespace DistributedDB {
 class MockRelationalSyncAbleStorage : public RelationalSyncAbleStorage {
 public:
-    MockRelationalSyncAbleStorage() : RelationalSyncAbleStorage(nullptr)
-    {
-    }
+  MockRelationalSyncAbleStorage() : RelationalSyncAbleStorage(nullptr) {}
 
-    int CallFillReferenceData(CloudSyncData &syncData)
-    {
-        return RelationalSyncAbleStorage::FillReferenceData(syncData);
-    }
+  int CallFillReferenceData(CloudSyncData &syncData) {
+    return RelationalSyncAbleStorage::FillReferenceData(syncData);
+  }
 
-    MOCK_METHOD3(GetReferenceGid, int(const std::string &, const CloudSyncBatch &, std::map<int64_t, Entries> &));
+  MOCK_METHOD3(GetReferenceGid, int(const std::string &, const CloudSyncBatch &,
+                                    std::map<int64_t, Entries> &));
 };
-}
+} // namespace DistributedDB
 #endif // MOCK_RELATIONAL_SYNC_ABLE_STORAGE_H

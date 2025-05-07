@@ -22,38 +22,28 @@
 namespace maplebe {
 class GenProEpilog {
 public:
-    explicit GenProEpilog(CGFunc &func) : cgFunc(func) {}
+  explicit GenProEpilog(CGFunc &func) : cgFunc(func) {}
 
-    virtual ~GenProEpilog() = default;
+  virtual ~GenProEpilog() = default;
 
-    virtual void Run() {}
+  virtual void Run() {}
 
-    std::string PhaseName() const
-    {
-        return "generateproepilog";
-    }
+  std::string PhaseName() const { return "generateproepilog"; }
 
-    virtual bool NeedProEpilog()
-    {
-        return true;
-    }
+  virtual bool NeedProEpilog() { return true; }
 
-    /* CFI related routines */
-    int64 GetOffsetFromCFA() const
-    {
-        return offsetFromCfa;
-    }
+  /* CFI related routines */
+  int64 GetOffsetFromCFA() const { return offsetFromCfa; }
 
-    /* add increment (can be negative) and return the new value */
-    int64 AddtoOffsetFromCFA(int64 delta)
-    {
-        offsetFromCfa += delta;
-        return offsetFromCfa;
-    }
+  /* add increment (can be negative) and return the new value */
+  int64 AddtoOffsetFromCFA(int64 delta) {
+    offsetFromCfa += delta;
+    return offsetFromCfa;
+  }
 
 protected:
-    CGFunc &cgFunc;
-    int64 offsetFromCfa = 0; /* SP offset from Call Frame Address */
+  CGFunc &cgFunc;
+  int64 offsetFromCfa = 0; /* SP offset from Call Frame Address */
 };
 } /* namespace maplebe */
 

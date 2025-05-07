@@ -17,6 +17,7 @@
 #define SKIA_DATA_H
 
 #include "include/core/SkData.h"
+
 #include "impl_interface/data_impl.h"
 
 namespace OHOS {
@@ -59,11 +60,12 @@ public:
     void SetSkData(const sk_sp<SkData>& data);
 
     std::shared_ptr<Data> Serialize() const override;
+
 private:
     sk_sp<SkData> skData_;
 };
-} // Drawing
-} // Rosen
-} // OHOS
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

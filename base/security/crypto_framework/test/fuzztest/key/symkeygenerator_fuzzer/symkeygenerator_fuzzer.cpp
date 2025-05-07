@@ -15,42 +15,40 @@
 
 #include "symkeygenerator_fuzzer.h"
 
+#include "memory.h"
+#include "result.h"
+#include "securec.h"
+#include "sym_key_generator.h"
 #include <cstddef>
 #include <cstdint>
 #include <string>
-#include "securec.h"
-#include "result.h"
-#include "memory.h"
-#include "sym_key_generator.h"
 
 namespace OHOS {
-bool SymKeyGeneratorFuzzTest(const uint8_t* data, size_t size)
-{
-    int ret = 0;
-    HcfSymKeyGenerator *generator = nullptr;
-    HcfSymKey *key = nullptr;
-    std::string algoName(reinterpret_cast<const char *>(data), size);
-    ret = HcfSymKeyGeneratorCreate(algoName.c_str(), &generator);
-    if (ret != HCF_SUCCESS) {
-        return false;
-    }
+bool SymKeyGeneratorFuzzTest(const uint8_t *data, size_t size) {
+  int ret = 0;
+  HcfSymKeyGenerator *generator = nullptr;
+  HcfSymKey *key = nullptr;
+  std::string algoName(reinterpret_cast<const char *>(data), size);
+  ret = HcfSymKeyGeneratorCreate(algoName.c_str(), &generator);
+  if (ret != HCF_SUCCESS) {
+    return false;
+  }
 
-    ret = generator->generateSymKey(generator, &key);
-    if (ret != HCF_SUCCESS) {
-        HcfObjDestroy(generator);
-        return false;
-    }
-    key->clearMem(key);
+  ret = generator->generateSymKey(generator, &key);
+  if (ret != HCF_SUCCESS) {
     HcfObjDestroy(generator);
-    HcfObjDestroy(key);
-    return true;
+    return false;
+  }
+  key->clearMem(key);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(key);
+  return true;
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::SymKeyGeneratorFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::SymKeyGeneratorFuzzTest(data, size);
+  return 0;
 }

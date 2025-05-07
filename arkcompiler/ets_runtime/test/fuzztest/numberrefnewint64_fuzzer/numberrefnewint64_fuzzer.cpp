@@ -14,8 +14,8 @@
  */
 
 #include "numberrefnewint64_fuzzer.h"
-#include "ecmascript/napi/include/jsnapi.h"
 #include "ecmascript/ecma_string-inl.h"
+#include "ecmascript/napi/include/jsnapi.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
@@ -23,31 +23,29 @@ using namespace panda::ecmascript;
 #define INT64_BETY_SIZE sizeof(int64_t)
 
 namespace OHOS {
-    void NumberRefNewInt64FuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        auto vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        int64_t input = 0;
-        if (size > INT64_BETY_SIZE) {
-            size = INT64_BETY_SIZE;
-        }
-        if (memcpy_s(&input, INT64_BETY_SIZE, data, size) != 0) {
-            std::cout << "memcpy_s failed";
-            UNREACHABLE();
-        }
-        [[maybe_unused]] Local<NumberRef> number = NumberRef::New(vm, input);
-        JSNApi::DestroyJSVM(vm);
-    }
+void NumberRefNewInt64FuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  int64_t input = 0;
+  if (size > INT64_BETY_SIZE) {
+    size = INT64_BETY_SIZE;
+  }
+  if (memcpy_s(&input, INT64_BETY_SIZE, data, size) != 0) {
+    std::cout << "memcpy_s failed";
+    UNREACHABLE();
+  }
+  [[maybe_unused]] Local<NumberRef> number = NumberRef::New(vm, input);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::NumberRefNewInt64FuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::NumberRefNewInt64FuzzTest(data, size);
+  return 0;
 }

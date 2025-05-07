@@ -26,8 +26,8 @@
 #include "core/components/swiper/swiper_component.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
-#include "core/components_ng/pattern/swiper/swiper_pattern.h"
 #include "core/components_ng/pattern/swiper/swiper_node.h"
+#include "core/components_ng/pattern/swiper/swiper_pattern.h"
 #include "core/components_ng/pattern/swiper_indicator/indicator_common/swiper_indicator_pattern.h"
 #include "core/components_ng/pattern/swiper_indicator/indicator_common/swiper_indicator_utils.h"
 #include "core/components_v2/inspector/inspector_constants.h"
@@ -38,7 +38,6 @@ typedef enum {
     ARKUI_SWIPER_ARROW_SHOW,
     ARKUI_SWIPER_ARROW_SHOW_ON_HOVER,
 } SwiperArrow;
-
 
 RefPtr<SwiperController> SwiperModelNG::Create()
 {
@@ -228,7 +227,6 @@ void SwiperModelNG::SetOnAnimationEnd(AnimationEndEvent&& onAnimationEnd)
     pattern->UpdateAnimationEndEvent(
         [event = std::move(onAnimationEnd)](int32_t index, const AnimationCallbackInfo& info) { event(index, info); });
 }
-
 
 void SwiperModelNG::SetOnGestureSwipe(GestureSwipeEvent&& onGestureSwipe)
 {
@@ -642,7 +640,7 @@ void SwiperModelNG::SetOnAnimationStart(FrameNode* frameNode, AnimationStartEven
     auto pattern = frameNode->GetPattern<SwiperPattern>();
     CHECK_NULL_VOID(pattern);
     pattern->UpdateAnimationStartEvent([event = std::move(onAnimationStart)](int32_t index, int32_t targetIndex,
-        const AnimationCallbackInfo& info) { event(index, targetIndex, info); });
+                                           const AnimationCallbackInfo& info) { event(index, targetIndex, info); });
 }
 
 void SwiperModelNG::SetOnAnimationEnd(FrameNode* frameNode, AnimationEndEvent&& onAnimationEnd)
@@ -823,8 +821,7 @@ int32_t SwiperModelNG::GetIndicatorType(FrameNode* frameNode)
 {
     CHECK_NULL_RETURN(frameNode, 0);
     SwiperIndicatorType value = SwiperIndicatorType::DOT;
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(SwiperLayoutProperty, IndicatorType,
-        value, frameNode, value);
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(SwiperLayoutProperty, IndicatorType, value, frameNode, value);
     return static_cast<int32_t>(value);
 }
 

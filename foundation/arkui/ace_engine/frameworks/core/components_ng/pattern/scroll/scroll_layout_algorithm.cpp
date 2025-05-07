@@ -87,17 +87,17 @@ void ScrollLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
         scrollPattern->AddScrollMeasureInfo(constraint, childLayoutConstraint, selfSize, childSize);
     }
     layoutWrapper->GetGeometryNode()->SetFrameSize(selfSize);
-    //set initial offset
+    // set initial offset
     if (scrollPattern->NeedSetInitialOffset()) {
         auto initialOffset = scrollPattern->GetInitialOffset();
         if (axis == Axis::VERTICAL) {
             auto offset = initialOffset.GetY();
-            currentOffset_ = offset.Unit() == DimensionUnit::PERCENT ?
-                             -offset.Value() * selfSize.Height() : -offset.ConvertToPx();
+            currentOffset_ =
+                offset.Unit() == DimensionUnit::PERCENT ? -offset.Value() * selfSize.Height() : -offset.ConvertToPx();
         } else {
             auto offset = initialOffset.GetX();
-            currentOffset_ = offset.Unit() == DimensionUnit::PERCENT ?
-                             -offset.Value() * selfSize.Width() : -offset.ConvertToPx();
+            currentOffset_ =
+                offset.Unit() == DimensionUnit::PERCENT ? -offset.Value() * selfSize.Width() : -offset.ConvertToPx();
         }
     }
 }

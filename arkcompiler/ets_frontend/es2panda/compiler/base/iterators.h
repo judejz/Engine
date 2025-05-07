@@ -20,7 +20,7 @@
 
 namespace panda::es2panda::ir {
 class AstNode;
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 namespace panda::es2panda::compiler {
 
@@ -30,94 +30,77 @@ enum class IteratorType { SYNC, ASYNC };
 
 class Iterator {
 public:
-    Iterator(PandaGen *pg, const ir::AstNode *node, IteratorType type);
-    DEFAULT_COPY_SEMANTIC(Iterator);
-    DEFAULT_MOVE_SEMANTIC(Iterator);
-    ~Iterator() = default;
+  Iterator(PandaGen *pg, const ir::AstNode *node, IteratorType type);
+  DEFAULT_COPY_SEMANTIC(Iterator);
+  DEFAULT_MOVE_SEMANTIC(Iterator);
+  ~Iterator() = default;
 
-    IteratorType Type() const
-    {
-        return type_;
-    }
+  IteratorType Type() const { return type_; }
 
-    VReg Method() const
-    {
-        return method_;
-    }
+  VReg Method() const { return method_; }
 
-    VReg NextResult() const
-    {
-        return nextResult_;
-    }
+  VReg NextResult() const { return nextResult_; }
 
-    const ir::AstNode *Node() const
-    {
-        return node_;
-    }
+  const ir::AstNode *Node() const { return node_; }
 
-    void GetMethod(util::StringView name) const;
-    void CallMethod() const;
-    void CallMethodWithValue() const;
+  void GetMethod(util::StringView name) const;
+  void CallMethod() const;
+  void CallMethodWithValue() const;
 
-    void Next() const;
-    void Complete() const;
-    void Value() const;
-    void Close(bool abruptCompletion) const;
+  void Next() const;
+  void Complete() const;
+  void Value() const;
+  void Close(bool abruptCompletion) const;
 
 protected:
-    PandaGen *pg_;
-    const ir::AstNode *node_;
-    VReg closed_;
-    // These 3 regs must be allocated continuously
-    VReg method_;
-    VReg iterator_;
-    VReg nextResult_;
-    IteratorType type_;
+  PandaGen *pg_;
+  const ir::AstNode *node_;
+  VReg closed_;
+  // These 3 regs must be allocated continuously
+  VReg method_;
+  VReg iterator_;
+  VReg nextResult_;
+  IteratorType type_;
 };
 
 class DestructuringIterator : public Iterator {
 public:
-    explicit DestructuringIterator(PandaGen *pg, const ir::AstNode *node);
+  explicit DestructuringIterator(PandaGen *pg, const ir::AstNode *node);
 
-    DEFAULT_COPY_SEMANTIC(DestructuringIterator);
-    DEFAULT_MOVE_SEMANTIC(DestructuringIterator);
-    ~DestructuringIterator() = default;
+  DEFAULT_COPY_SEMANTIC(DestructuringIterator);
+  DEFAULT_MOVE_SEMANTIC(DestructuringIterator);
+  ~DestructuringIterator() = default;
 
-    VReg Done() const
-    {
-        return done_;
-    }
+  VReg Done() const { return done_; }
 
-    VReg Result() const
-    {
-        return result_;
-    }
+  VReg Result() const { return result_; }
 
-    void Step(Label *doneTarget = nullptr) const;
+  void Step(Label *doneTarget = nullptr) const;
 
-    virtual void OnIterDone([[maybe_unused]] Label *doneTarget) const;
+  virtual void OnIterDone([[maybe_unused]] Label *doneTarget) const;
 
-    friend class DestructuringRestIterator;
+  friend class DestructuringRestIterator;
 
 protected:
-    VReg done_;
-    VReg result_;
+  VReg done_;
+  VReg result_;
 
 private:
-    void JumpIfDone(Label *noClose) const;
+  void JumpIfDone(Label *noClose) const;
 };
 
 class DestructuringRestIterator : public DestructuringIterator {
 public:
-    explicit DestructuringRestIterator(const DestructuringIterator &iterator) : DestructuringIterator(iterator) {}
+  explicit DestructuringRestIterator(const DestructuringIterator &iterator)
+      : DestructuringIterator(iterator) {}
 
-    DEFAULT_COPY_SEMANTIC(DestructuringRestIterator);
-    DEFAULT_MOVE_SEMANTIC(DestructuringRestIterator);
-    ~DestructuringRestIterator() = default;
+  DEFAULT_COPY_SEMANTIC(DestructuringRestIterator);
+  DEFAULT_MOVE_SEMANTIC(DestructuringRestIterator);
+  ~DestructuringRestIterator() = default;
 
-    void OnIterDone([[maybe_unused]] Label *doneTarget) const override;
+  void OnIterDone([[maybe_unused]] Label *doneTarget) const override;
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

@@ -29,8 +29,8 @@ namespace AppExecFwk {
 namespace {
 class WaiterImp final : public InnerEvent::Waiter {
 public:
-    WaiterImp(){};
-    ~WaiterImp() override{};
+    WaiterImp() {};
+    ~WaiterImp() override {};
     DISALLOW_COPY_AND_MOVE(WaiterImp);
 
     void Wait() final
@@ -55,10 +55,10 @@ public:
 private:
     std::mutex mutex_;
     std::condition_variable condition_;
-    uint32_t waitingCount_ {0};
-    bool finished_ {false};
+    uint32_t waitingCount_ { 0 };
+    bool finished_ { false };
 };
-}  // unnamed namespace
+} // unnamed namespace
 
 // Implementation for event pool.
 class InnerEventPool : public DelayedRefSingleton<InnerEventPool> {
@@ -103,13 +103,13 @@ public:
     }
 
 private:
-    static void Drop(InnerEvent *event)
+    static void Drop(InnerEvent* event)
     {
         if (event == nullptr) {
             return;
         }
 
-        auto destructor = [](InnerEvent *event) {
+        auto destructor = [](InnerEvent* event) {
             if (event != nullptr) {
                 delete event;
             }
@@ -121,7 +121,7 @@ private:
         GetInstance().Put(InnerEvent::Pointer(event, destructor));
     }
 
-    void Put(InnerEvent::Pointer &&event)
+    void Put(InnerEvent::Pointer&& event)
     {
         // Check whether pool is full.
         std::lock_guard<std::mutex> lock(poolLock_);
@@ -137,8 +137,8 @@ private:
     std::vector<InnerEvent::Pointer> events_;
 
     // Used to statistical peak value of count of using inner events.
-    size_t usingCount_ {0};
-    size_t nextPeakUsingCount_ {MAX_BUFFER_POOL_SIZE};
+    size_t usingCount_ { 0 };
+    size_t nextPeakUsingCount_ { MAX_BUFFER_POOL_SIZE };
 };
 
 InnerEventPool::InnerEventPool() : poolLock_(), events_()
@@ -171,7 +171,7 @@ InnerEvent::Pointer InnerEvent::Get(uint32_t innerEventId, int64_t param)
     return event;
 }
 
-InnerEvent::Pointer InnerEvent::Get(const Callback &callback, const std::string &name)
+InnerEvent::Pointer InnerEvent::Get(const Callback& callback, const std::string& name)
 {
     // Returns nullptr while callback is invalid.
     if (!callback) {
@@ -222,7 +222,7 @@ void InnerEvent::WarnSmartPtrCastMismatch()
     HILOGE("Type of the shared_ptr, weak_ptr or unique_ptr mismatched");
 }
 
-const std::shared_ptr<InnerEvent::Waiter> &InnerEvent::CreateWaiter()
+const std::shared_ptr<InnerEvent::Waiter>& InnerEvent::CreateWaiter()
 {
     waiter_ = std::make_shared<WaiterImp>();
     return waiter_;
@@ -268,5 +268,5 @@ std::string InnerEvent::Dump()
 
     return content;
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS

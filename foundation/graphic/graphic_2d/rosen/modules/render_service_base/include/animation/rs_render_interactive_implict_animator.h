@@ -26,11 +26,11 @@ namespace OHOS {
 namespace Rosen {
 class RSContext;
 
-class RSB_EXPORT RSRenderInteractiveImplictAnimator :
-    public std::enable_shared_from_this<RSRenderInteractiveImplictAnimator> {
+class RSB_EXPORT RSRenderInteractiveImplictAnimator
+    : public std::enable_shared_from_this<RSRenderInteractiveImplictAnimator> {
 public:
-    explicit RSRenderInteractiveImplictAnimator
-        (InteractiveImplictAnimatorId id, const std::weak_ptr<RSContext>& context = {});
+    explicit RSRenderInteractiveImplictAnimator(
+        InteractiveImplictAnimatorId id, const std::weak_ptr<RSContext>& context = {});
     ~RSRenderInteractiveImplictAnimator() = default;
 
     void AddAnimations(std::vector<std::pair<NodeId, AnimationId>> animations);
@@ -44,6 +44,7 @@ public:
     {
         return id_;
     }
+
 private:
     RSRenderInteractiveImplictAnimator() = default;
     InteractiveImplictAnimatorId id_ = 0;

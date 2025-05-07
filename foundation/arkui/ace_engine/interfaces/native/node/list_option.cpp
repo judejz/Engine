@@ -66,8 +66,8 @@ void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionArea(ArkUI_ListItemSwipeAc
     item->onEnterActionArea = reinterpret_cast<void*>(callback);
 }
 
-void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionAreaWithUserData(ArkUI_ListItemSwipeActionItem* item,
-    void* userData, void (*callback)(void* userData))
+void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionAreaWithUserData(
+    ArkUI_ListItemSwipeActionItem* item, void* userData, void (*callback)(void* userData))
 {
     CHECK_NULL_VOID(item);
     item->onEnterActionArea = reinterpret_cast<void*>(callback);
@@ -80,8 +80,8 @@ void OH_ArkUI_ListItemSwipeActionItem_SetOnAction(ArkUI_ListItemSwipeActionItem*
     item->onAction = reinterpret_cast<void*>(callback);
 }
 
-void OH_ArkUI_ListItemSwipeActionItem_SetOnActionWithUserData(ArkUI_ListItemSwipeActionItem* item,
-    void* userData, void (*callback)(void* userData))
+void OH_ArkUI_ListItemSwipeActionItem_SetOnActionWithUserData(
+    ArkUI_ListItemSwipeActionItem* item, void* userData, void (*callback)(void* userData))
 {
     CHECK_NULL_VOID(item);
     item->onAction = reinterpret_cast<void*>(callback);
@@ -94,8 +94,8 @@ void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionArea(ArkUI_ListItemSwipeAct
     item->onExitActionArea = reinterpret_cast<void*>(callback);
 }
 
-void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionAreaWithUserData(ArkUI_ListItemSwipeActionItem* item,
-    void* userData, void (*callback)(void* userData))
+void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionAreaWithUserData(
+    ArkUI_ListItemSwipeActionItem* item, void* userData, void (*callback)(void* userData))
 {
     CHECK_NULL_VOID(item);
     item->onExitActionArea = reinterpret_cast<void*>(callback);
@@ -109,8 +109,8 @@ void OH_ArkUI_ListItemSwipeActionItem_SetOnStateChange(
     item->onStateChange = reinterpret_cast<void*>(callback);
 }
 
-void OH_ArkUI_ListItemSwipeActionItem_SetOnStateChangeWithUserData(ArkUI_ListItemSwipeActionItem* item,
-    void* userData, void (*callback)(ArkUI_ListItemSwipeActionState swipeActionState, void* userData))
+void OH_ArkUI_ListItemSwipeActionItem_SetOnStateChangeWithUserData(ArkUI_ListItemSwipeActionItem* item, void* userData,
+    void (*callback)(ArkUI_ListItemSwipeActionState swipeActionState, void* userData))
 {
     CHECK_NULL_VOID(item);
     item->onStateChange = reinterpret_cast<void*>(callback);
@@ -162,8 +162,8 @@ void OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChange(
     option->onOffsetChange = reinterpret_cast<void*>(callback);
 }
 
-void OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChangeWithUserData(ArkUI_ListItemSwipeActionOption* option,
-    void* userData, void (*callback)(float offset, void* userData))
+void OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChangeWithUserData(
+    ArkUI_ListItemSwipeActionOption* option, void* userData, void (*callback)(float offset, void* userData))
 {
     CHECK_NULL_VOID(option);
     option->onOffsetChange = reinterpret_cast<void*>(callback);

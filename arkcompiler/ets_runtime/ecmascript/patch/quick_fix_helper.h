@@ -21,8 +21,9 @@
 namespace panda::ecmascript {
 class QuickFixHelper {
 public:
-    static JSTaggedValue CreateMainFuncWithPatch(EcmaVM *vm, MethodLiteral *mainMethodLiteral,
-                                                 const JSPandaFile *jsPandaFile);
+  static JSTaggedValue CreateMainFuncWithPatch(EcmaVM *vm,
+                                               MethodLiteral *mainMethodLiteral,
+                                               const JSPandaFile *jsPandaFile);
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 #endif // ECMASCRIPT_PATCH_QUICK_FIX_HELPER_H

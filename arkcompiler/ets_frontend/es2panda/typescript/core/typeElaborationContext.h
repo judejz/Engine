@@ -16,72 +16,68 @@
 #ifndef ES2PANDA_TYPESCIRPT_CORE_TYPE_ELABORATION_CONTEXT_H
 #define ES2PANDA_TYPESCIRPT_CORE_TYPE_ELABORATION_CONTEXT_H
 
-#include <typescript/checker.h>
 #include <ir/expression.h>
+#include <typescript/checker.h>
 
 #include <macros.h>
 
 namespace panda::es2panda::ir {
 class Expression;
 class SpreadElement;
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 namespace panda::es2panda::checker {
 class Type;
 
 class ElaborationContext {
 public:
-    ElaborationContext(Checker *checker, Type *targetType, Type *sourceType, const ir::Expression *sourceNode,
-                       const lexer::SourcePosition &startPos)
-        : checker_(checker),
-          targetType_(targetType),
-          sourceType_(sourceType),
-          sourceNode_(sourceNode),
-          startPos_(startPos),
-          potentialTypes_(checker->Allocator()->Adapter())
-    {
-    }
+  ElaborationContext(Checker *checker, Type *targetType, Type *sourceType,
+                     const ir::Expression *sourceNode,
+                     const lexer::SourcePosition &startPos)
+      : checker_(checker), targetType_(targetType), sourceType_(sourceType),
+        sourceNode_(sourceNode), startPos_(startPos),
+        potentialTypes_(checker->Allocator()->Adapter()) {}
 
-    virtual void Start() = 0;
-    virtual void RemoveUnnecessaryTypes() = 0;
+  virtual void Start() = 0;
+  virtual void RemoveUnnecessaryTypes() = 0;
 
-    Type *GetBestMatchingType(Type *indexType, const ir::Expression *sourceNode);
+  Type *GetBestMatchingType(Type *indexType, const ir::Expression *sourceNode);
 
 protected:
-    Checker *checker_;
-    Type *targetType_;
-    Type *sourceType_;
-    const ir::Expression *sourceNode_;
-    const lexer::SourcePosition startPos_;
-    ArenaVector<Type *> potentialTypes_;
+  Checker *checker_;
+  Type *targetType_;
+  Type *sourceType_;
+  const ir::Expression *sourceNode_;
+  const lexer::SourcePosition startPos_;
+  ArenaVector<Type *> potentialTypes_;
 };
 
 class ArrayElaborationContext : public ElaborationContext {
 public:
-    ArrayElaborationContext(Checker *checker, Type *targetType, Type *sourceType, const ir::Expression *sourceNode,
-                            const lexer::SourcePosition &startPos)
-        : ElaborationContext(checker, targetType, sourceType, sourceNode, startPos)
-    {
-    }
+  ArrayElaborationContext(Checker *checker, Type *targetType, Type *sourceType,
+                          const ir::Expression *sourceNode,
+                          const lexer::SourcePosition &startPos)
+      : ElaborationContext(checker, targetType, sourceType, sourceNode,
+                           startPos) {}
 
-    void Start() override;
-    void RemoveUnnecessaryTypes() override;
+  void Start() override;
+  void RemoveUnnecessaryTypes() override;
 
 private:
-    uint32_t index_ {0};
+  uint32_t index_{0};
 };
 
 class ObjectElaborationContext : public ElaborationContext {
 public:
-    ObjectElaborationContext(Checker *checker, Type *targetType, Type *sourceType, const ir::Expression *sourceNode,
-                             const lexer::SourcePosition &startPos)
-        : ElaborationContext(checker, targetType, sourceType, sourceNode, startPos)
-    {
-    }
+  ObjectElaborationContext(Checker *checker, Type *targetType, Type *sourceType,
+                           const ir::Expression *sourceNode,
+                           const lexer::SourcePosition &startPos)
+      : ElaborationContext(checker, targetType, sourceType, sourceNode,
+                           startPos) {}
 
-    void Start() override;
-    void RemoveUnnecessaryTypes() override;
+  void Start() override;
+  void RemoveUnnecessaryTypes() override;
 };
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif

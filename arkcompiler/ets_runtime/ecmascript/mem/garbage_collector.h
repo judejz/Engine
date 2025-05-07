@@ -22,20 +22,20 @@ namespace panda {
 namespace ecmascript {
 class GarbageCollector {
 public:
-    GarbageCollector() = default;
-    virtual ~GarbageCollector() = default;
-    DEFAULT_COPY_SEMANTIC(GarbageCollector);
-    DEFAULT_MOVE_SEMANTIC(GarbageCollector);
+  GarbageCollector() = default;
+  virtual ~GarbageCollector() = default;
+  DEFAULT_COPY_SEMANTIC(GarbageCollector);
+  DEFAULT_MOVE_SEMANTIC(GarbageCollector);
 
-    virtual void RunPhases() = 0;
+  virtual void RunPhases() = 0;
 
 protected:
-    virtual void Initialize() = 0;
-    virtual void Mark() = 0;
-    virtual void Sweep() = 0;
-    virtual void Finish() = 0;
+  virtual void Initialize() = 0;
+  virtual void Mark() = 0;
+  virtual void Sweep() = 0;
+  virtual void Finish() = 0;
 };
-}  // namespace ecmascript
-}  // namespace panda
+} // namespace ecmascript
+} // namespace panda
 
-#endif  // ECMASCRIPT_MEM_GARBAGE_COLLECTOR_H
+#endif // ECMASCRIPT_MEM_GARBAGE_COLLECTOR_H

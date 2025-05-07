@@ -37,7 +37,7 @@ public:
     /*
      * @brief Returns a stream with a copy of the input data.
      */
-    static std::unique_ptr<TexgineMemoryStream> MakeCopy(const void *data, size_t length);
+    static std::unique_ptr<TexgineMemoryStream> MakeCopy(const void* data, size_t length);
 
 private:
     std::unique_ptr<RSMemoryStream> memoryStream_ = nullptr;

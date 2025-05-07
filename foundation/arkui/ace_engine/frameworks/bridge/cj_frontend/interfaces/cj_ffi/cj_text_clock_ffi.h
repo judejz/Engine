@@ -18,11 +18,12 @@
 
 #include <cinttypes>
 
+#include "ffi_remote_data.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "core/components_ng/pattern/text_clock/text_clock_model.h"
 #include "core/components_ng/pattern/text_clock/text_clock_model_ng.h"
-#include "ffi_remote_data.h"
 
 namespace OHOS::Ace::Framework {
 class ACE_EXPORT NativeTextClockController : public OHOS::FFI::FFIData {

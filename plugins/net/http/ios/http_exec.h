@@ -19,9 +19,9 @@
 #include <atomic>
 #include <condition_variable>
 #include <mutex>
+#include <set>
 #include <thread>
 #include <vector>
-#include <set>
 
 #include "curl/curl.h"
 #include "http_exec_interface.h"
@@ -54,7 +54,7 @@ public:
 
     static bool ExecRequest(RequestContext* context);
 
-    static napi_value BuildRequestCallback(RequestContext *context);
+    static napi_value BuildRequestCallback(RequestContext* context);
 
     static napi_value RequestCallback(RequestContext* context);
 
@@ -80,7 +80,7 @@ public:
         StaticContextVec() = default;
         ~StaticContextVec() = default;
         std::mutex mutexForContextVec;
-        std::set<RequestContext *> contextSet;
+        std::set<RequestContext*> contextSet;
     };
     static StaticContextVec staticContextSet_;
 
@@ -97,7 +97,7 @@ private:
 
     static struct curl_slist* MakeHeaders(const std::vector<std::string>& vec);
 
-    static napi_value MakeResponseHeader(napi_env env, void *ctx);
+    static napi_value MakeResponseHeader(napi_env env, void* ctx);
 
     static void OnHeaderReceive(RequestContext* context, napi_value header);
 
@@ -113,10 +113,10 @@ private:
 
     static void OnDataProgress(napi_env env, napi_status status, void* data);
 
-    static void OnDataUploadProgress(napi_env env, napi_status status, void *data);
+    static void OnDataUploadProgress(napi_env env, napi_status status, void* data);
 
-    static int ProgressCallback(void *userData, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal,
-                                curl_off_t ulnow);
+    static int ProgressCallback(
+        void* userData, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal, curl_off_t ulnow);
 
     static void SendRequest();
 
@@ -130,7 +130,8 @@ private:
     struct RequestInfo {
         RequestInfo() = delete;
         explicit RequestInfo(std::shared_ptr<HttpExecInterface> httpexe)
-            : httpExec(httpexe), requestStatus(RequestStatus::REQUEST_NOTSTART) {}
+            : httpExec(httpexe), requestStatus(RequestStatus::REQUEST_NOTSTART)
+        {}
 
         ~RequestInfo() = default;
 

@@ -15,81 +15,65 @@
 #ifndef ECMASCRIPT_COMPILER_AOT_SNAPSHOT_AOT_SNAPSHOT_H
 #define ECMASCRIPT_COMPILER_AOT_SNAPSHOT_AOT_SNAPSHOT_H
 
-#include "ecmascript/ecma_vm.h"
-#include "ecmascript/object_factory.h"
 #include "ecmascript/compiler/aot_snapshot/snapshot_global_data.h"
 #include "ecmascript/compiler/bytecode_info_collector.h"
+#include "ecmascript/ecma_vm.h"
+#include "ecmascript/object_factory.h"
 
 namespace panda::ecmascript::kungfu {
 class AOTSnapshot {
 public:
-    explicit AOTSnapshot(EcmaVM *vm)
-        : vm_(vm), factory_(vm->GetFactory()), thread_(vm_->GetJSThread()) {}
+  explicit AOTSnapshot(EcmaVM *vm)
+      : vm_(vm), factory_(vm->GetFactory()), thread_(vm_->GetJSThread()) {}
 
-    void Iterate(const RootVisitor &v)
-    {
-        snapshotData_.Iterate(v);
-    }
+  void Iterate(const RootVisitor &v) { snapshotData_.Iterate(v); }
 
-    JSTaggedValue GetSnapshotData() const
-    {
-        return snapshotData_.GetData();
-    }
+  JSTaggedValue GetSnapshotData() const { return snapshotData_.GetData(); }
 
-    void StoreSymbolInfo(JSHandle<TaggedArray> info)
-    {
-        snapshotData_.StoreSymbolInfo(info);
-    }
+  void StoreSymbolInfo(JSHandle<TaggedArray> info) {
+    snapshotData_.StoreSymbolInfo(info);
+  }
 
-    JSTaggedValue GetSymbolInfo() const
-    {
-        return snapshotData_.GetSymbolInfo();
-    }
+  JSTaggedValue GetSymbolInfo() const { return snapshotData_.GetSymbolInfo(); }
 
-    void StoreHClassInfo(JSHandle<TaggedArray> info)
-    {
-        snapshotData_.StoreHClassInfo(info);
-    }
+  void StoreHClassInfo(JSHandle<TaggedArray> info) {
+    snapshotData_.StoreHClassInfo(info);
+  }
 
-    void StoreArrayInfo(JSHandle<TaggedArray> info)
-    {
-        snapshotData_.StoreArrayInfo(info);
-    }
+  void StoreArrayInfo(JSHandle<TaggedArray> info) {
+    snapshotData_.StoreArrayInfo(info);
+  }
 
-    void StoreProtoTransTableInfo(JSHandle<JSTaggedValue> info)
-    {
-        snapshotData_.StoreProtoTransTableInfo(info);
-    }
+  void StoreProtoTransTableInfo(JSHandle<JSTaggedValue> info) {
+    snapshotData_.StoreProtoTransTableInfo(info);
+  }
 
-    JSTaggedValue GetArrayInfo()
-    {
-        return snapshotData_.GetArrayInfo();
-    }
+  JSTaggedValue GetArrayInfo() { return snapshotData_.GetArrayInfo(); }
 
-    void StoreConstantIndexInfo(JSHandle<TaggedArray> info)
-    {
-        snapshotData_.StoreConstantIndexInfo(info);
-    }
+  void StoreConstantIndexInfo(JSHandle<TaggedArray> info) {
+    snapshotData_.StoreConstantIndexInfo(info);
+  }
 
-    void InitSnapshot(uint32_t compileFilesCount);
+  void InitSnapshot(uint32_t compileFilesCount);
 
-    void PUBLIC_API StoreConstantPoolInfo(BytecodeInfoCollector *bcInfoCollector);
+  void PUBLIC_API StoreConstantPoolInfo(BytecodeInfoCollector *bcInfoCollector);
 
-    void ResolveSnapshotData(const CMap<std::pair<std::string, uint32_t>, uint32_t> &methodToEntryIndexMap)
-    {
-        snapshotData_.ResolveSnapshotData(thread_, methodToEntryIndexMap);
-    }
+  void ResolveSnapshotData(const CMap<std::pair<std::string, uint32_t>,
+                                      uint32_t> &methodToEntryIndexMap) {
+    snapshotData_.ResolveSnapshotData(thread_, methodToEntryIndexMap);
+  }
 
 private:
-    JSHandle<ConstantPool> NewSnapshotConstantPool(uint32_t cacheSize);
+  JSHandle<ConstantPool> NewSnapshotConstantPool(uint32_t cacheSize);
 
-    void GenerateSnapshotConstantPools(
-        const CMap<int32_t, JSTaggedValue> &allConstantPools, const CString &fileName, uint32_t fileIndex);
+  void GenerateSnapshotConstantPools(
+      const CMap<int32_t, JSTaggedValue> &allConstantPools,
+      const CString &fileName, uint32_t fileIndex);
 
-    EcmaVM *vm_ {nullptr};
-    ObjectFactory *factory_ {nullptr};
-    JSThread *thread_ {nullptr};
-    SnapshotGlobalData snapshotData_ {};
+  EcmaVM *vm_{nullptr};
+  ObjectFactory *factory_{nullptr};
+  JSThread *thread_{nullptr};
+  SnapshotGlobalData snapshotData_{};
 };
-}  // panda::ecmascript::kungfu
+} // namespace panda::ecmascript::kungfu
 #endif // ECMASCRIPT_COMPILER_AOT_SNAPSHOT_AOT_SNAPSHOT_H

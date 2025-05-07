@@ -34,25 +34,27 @@ namespace NetStack {
 namespace TlsSocket {
 
 class Monitor final {
-    DECLARE_DELAYED_SINGLETON(Monitor);
+  DECLARE_DELAYED_SINGLETON(Monitor);
 
 public:
-    napi_value On(napi_env env, napi_callback_info info);
-    napi_value Off(napi_env env, napi_callback_info info);
-    class MessageRecvParma {
-    public:
-        std::string data_;
-        Socket::SocketRemoteInfo remoteInfo_;
-    };
-    class ErrorRecvParma {
-    public:
-        int32_t errorNumber_ = 0;
-        std::string errorString_;
-    };
+  napi_value On(napi_env env, napi_callback_info info);
+  napi_value Off(napi_env env, napi_callback_info info);
+  class MessageRecvParma {
+  public:
+    std::string data_;
+    Socket::SocketRemoteInfo remoteInfo_;
+  };
+  class ErrorRecvParma {
+  public:
+    int32_t errorNumber_ = 0;
+    std::string errorString_;
+  };
 
 private:
-    void ParserEventForOn(const std::string event, TlsSocket::TLSSocket *tlsSocket, EventManager *manager);
-    void ParserEventForOff(const std::string event, TlsSocket::TLSSocket *tlsSocket);
+  void ParserEventForOn(const std::string event,
+                        TlsSocket::TLSSocket *tlsSocket, EventManager *manager);
+  void ParserEventForOff(const std::string event,
+                         TlsSocket::TLSSocket *tlsSocket);
 };
 } // namespace TlsSocket
 } // namespace NetStack

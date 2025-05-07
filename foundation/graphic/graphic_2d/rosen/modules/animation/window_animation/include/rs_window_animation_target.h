@@ -16,12 +16,11 @@
 #ifndef WINDOW_ANIMATION_RS_WINDOW_ANIMATION_TARGET_H
 #define WINDOW_ANIMATION_RS_WINDOW_ANIMATION_TARGET_H
 
-#include <memory>
-#include <string>
-
 #include <common/rs_rect.h>
 #include <iremote_broker.h>
+#include <memory>
 #include <parcel.h>
+#include <string>
 #include <ui/rs_node.h>
 
 namespace OHOS {

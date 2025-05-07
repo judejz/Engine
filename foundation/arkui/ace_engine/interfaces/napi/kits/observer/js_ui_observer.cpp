@@ -14,8 +14,6 @@
  */
 
 #include "js_ui_observer.h"
-#include "ui_observer.h"
-#include "ui_observer_listener.h"
 
 #include <map>
 #include <optional>
@@ -24,9 +22,11 @@
 #include "interfaces/napi/kits/utils/napi_utils.h"
 #include "js_native_api.h"
 #include "js_native_api_types.h"
+#include "ui_observer.h"
+#include "ui_observer_listener.h"
 
-#include "core/components_ng/base/observer_handler.h"
 #include "core/common/container_scope.h"
+#include "core/components_ng/base/observer_handler.h"
 
 namespace OHOS::Ace::Napi {
 namespace {
@@ -160,7 +160,7 @@ bool ParseNavDestSwitchRegisterParams(napi_env env, napi_callback_info info, Nav
         // js code: UIObserver.on('navDestinationSwitch', callback)
         params.callback = secondArg;
     } else if (argc == PARAM_SIZE_THREE && MatchValueType(env, secondArg, napi_object) &&
-        MatchValueType(env, thirdArg, napi_function)) {
+               MatchValueType(env, thirdArg, napi_function)) {
         if (IsNavDestSwitchOptions(env, secondArg, navigationId)) {
             // js code: UIObserver.on('navDestinationSwitch', { navigationId: navId }, callback)
             params.navigationId = navigationId;
@@ -174,8 +174,7 @@ bool ParseNavDestSwitchRegisterParams(napi_env env, napi_callback_info info, Nav
         }
         params.callback = thirdArg;
     } else if (argc == PARAM_SIZE_FOUR && MatchValueType(env, secondArg, napi_object) &&
-        IsNavDestSwitchOptions(env, thirdArg, navigationId) &&
-        MatchValueType(env, fourthArg, napi_function)) {
+               IsNavDestSwitchOptions(env, thirdArg, navigationId) && MatchValueType(env, fourthArg, napi_function)) {
         if (IsUIAbilityContext(env, secondArg)) {
             // js code: observer.on('navDestinationSwitch', AbilityUIContext, { navigationId: navId }, callback)
             params.isUIContext = false;
@@ -193,8 +192,7 @@ bool ParseNavDestSwitchRegisterParams(napi_env env, napi_callback_info info, Nav
     return true;
 }
 
-bool ParseNavDestSwitchUnRegisterParams(
-    napi_env env, napi_value secondArg, NavDestinationSwitchParams& params)
+bool ParseNavDestSwitchUnRegisterParams(napi_env env, napi_value secondArg, NavDestinationSwitchParams& params)
 {
     std::string navigationId;
     if (MatchValueType(env, secondArg, napi_function)) {
@@ -240,8 +238,7 @@ bool ParseNavDestSwitchUnRegisterParams(
         } else {
             return false;
         }
-    } else if (MatchValueType(env, secondArg, napi_object) &&
-        IsNavDestSwitchOptions(env, thirdArg, navigationId)) {
+    } else if (MatchValueType(env, secondArg, napi_object) && IsNavDestSwitchOptions(env, thirdArg, navigationId)) {
         if (IsUIAbilityContext(env, secondArg)) {
             // js code: observer.off('navDestinationSwitch', AbilityUIContext, { navigationId: navId })
             params.isUIContext = false;
@@ -259,15 +256,13 @@ bool ParseNavDestSwitchUnRegisterParams(
 }
 
 bool ParseNavDestSwitchUnRegisterParams(
-    napi_env env, napi_value secondArg, napi_value thirdArg,
-    napi_value fourthArg, NavDestinationSwitchParams& params)
+    napi_env env, napi_value secondArg, napi_value thirdArg, napi_value fourthArg, NavDestinationSwitchParams& params)
 {
     std::string navigationId;
     auto& context = secondArg;
     auto& options = thirdArg;
     auto& callback = fourthArg;
-    if (MatchValueType(env, context, napi_object) &&
-        IsNavDestSwitchOptions(env, options, navigationId) &&
+    if (MatchValueType(env, context, napi_object) && IsNavDestSwitchOptions(env, options, navigationId) &&
         MatchValueType(env, callback, napi_function)) {
         if (IsUIAbilityContext(env, context)) {
             // js code: observer.off('navDestinationSwitch', AbilityUIContext, { navigationId: navId }, callback)
@@ -285,8 +280,7 @@ bool ParseNavDestSwitchUnRegisterParams(
     return false;
 }
 
-bool ParseNavDestSwitchUnRegisterParams(
-    napi_env env, napi_callback_info info, NavDestinationSwitchParams& params)
+bool ParseNavDestSwitchUnRegisterParams(napi_env env, napi_callback_info info, NavDestinationSwitchParams& params)
 {
     GET_PARAMS(env, info, PARAM_SIZE_FOUR);
 
@@ -335,7 +329,7 @@ ObserverProcess::ObserverProcess()
         { ROUTERPAGE_UPDATE, &ObserverProcess::ProcessRouterPageUnRegister },
         { DENSITY_UPDATE, &ObserverProcess::ProcessDensityUnRegister },
         { LAYOUT_DONE, &ObserverProcess::ProcessLayoutDoneUnRegister },
-        { DRAW_COMMAND_SEND, &ObserverProcess::ProcessDrawCommandSendUnRegister},
+        { DRAW_COMMAND_SEND, &ObserverProcess::ProcessDrawCommandSendUnRegister },
         { NAVDESTINATION_SWITCH, &ObserverProcess::ProcessNavDestinationSwitchUnRegister },
         { WILLCLICK_UPDATE, &ObserverProcess::ProcessWillClickUnRegister },
         { DIDCLICK_UPDATE, &ObserverProcess::ProcessDidClickUnRegister },
@@ -441,8 +435,8 @@ napi_value ObserverProcess::ProcessScrollEventRegister(napi_env env, napi_callba
         UIObserver::RegisterScrollEventCallback(listener);
     }
 
-    if (argc == PARAM_SIZE_THREE && MatchValueType(env, argv[PARAM_SECOND], napi_object)
-        && MatchValueType(env, argv[PARAM_THIRD], napi_function)) {
+    if (argc == PARAM_SIZE_THREE && MatchValueType(env, argv[PARAM_SECOND], napi_object) &&
+        MatchValueType(env, argv[PARAM_THIRD], napi_function)) {
         std::string id;
         if (ParseScrollId(env, argv[PARAM_SECOND], id)) {
             auto listener = std::make_shared<UIObserverListener>(env, argv[PARAM_THIRD]);
@@ -473,8 +467,8 @@ napi_value ObserverProcess::ProcessScrollEventUnRegister(napi_env env, napi_call
         }
     }
 
-    if (argc == PARAM_SIZE_THREE && MatchValueType(env, argv[PARAM_SECOND], napi_object)
-        && MatchValueType(env, argv[PARAM_THIRD], napi_function)) {
+    if (argc == PARAM_SIZE_THREE && MatchValueType(env, argv[PARAM_SECOND], napi_object) &&
+        MatchValueType(env, argv[PARAM_THIRD], napi_function)) {
         std::string id;
         if (ParseScrollId(env, argv[PARAM_SECOND], id)) {
             UIObserver::UnRegisterScrollEventCallback(id, argv[PARAM_THIRD]);
@@ -620,7 +614,7 @@ napi_value ObserverProcess::ProcessDrawCommandSendRegister(napi_env env, napi_ca
         UIObserver::RegisterDrawCallback(instanceId, listener);
     }
     if (argc == 3 && MatchValueType(env, argv[1], napi_object) && // 3: Param Size Three
-        MatchValueType(env, argv[2], napi_function)) { // 2: Param Index Two
+        MatchValueType(env, argv[2], napi_function)) {            // 2: Param Index Two
         auto context = argv[1];
         if (context) {
             auto listener = std::make_shared<UIObserverListener>(env, argv[2]); // 2: Param Index Two
@@ -655,7 +649,7 @@ napi_value ObserverProcess::ProcessDrawCommandSendUnRegister(napi_env env, napi_
     }
 
     if (argc == 3 && MatchValueType(env, argv[1], napi_object) && // 3: Param Size Three
-        MatchValueType(env, argv[2], napi_function)) { // 2: Param Index Two
+        MatchValueType(env, argv[2], napi_function)) {            // 2: Param Index Two
         napi_value context = argv[1];
         if (context) {
             auto uiContextInstanceId = GetUIContextInstanceId(env, context);
@@ -677,7 +671,7 @@ napi_value ObserverProcess::ProcessLayoutDoneRegister(napi_env env, napi_callbac
         UIObserver::RegisterLayoutCallback(instanceId, listener);
     }
     if (argc == 3 && MatchValueType(env, argv[1], napi_object) && // 3: Param Size Three
-        MatchValueType(env, argv[2], napi_function)) { // 2: Param Index Two
+        MatchValueType(env, argv[2], napi_function)) {            // 2: Param Index Two
         auto context = argv[1];
         if (context) {
             auto listener = std::make_shared<UIObserverListener>(env, argv[2]); // 2: Param Index Two
@@ -712,7 +706,7 @@ napi_value ObserverProcess::ProcessLayoutDoneUnRegister(napi_env env, napi_callb
     }
 
     if (argc == 3 && MatchValueType(env, argv[1], napi_object) && // 3: Param Size Three
-        MatchValueType(env, argv[2], napi_function)) { // 2: Param Index Two
+        MatchValueType(env, argv[2], napi_function)) {            // 2: Param Index Two
         napi_value context = argv[1];
         if (context) {
             auto uiContextInstanceId = GetUIContextInstanceId(env, context);
@@ -902,8 +896,8 @@ napi_value ObserverProcess::ProcessTabContentStateRegister(napi_env env, napi_ca
         UIObserver::RegisterTabContentStateCallback(listener);
     }
 
-    if (argc == PARAM_SIZE_THREE && MatchValueType(env, argv[PARAM_INDEX_ONE], napi_object)
-        && MatchValueType(env, argv[PARAM_INDEX_TWO], napi_function)) {
+    if (argc == PARAM_SIZE_THREE && MatchValueType(env, argv[PARAM_INDEX_ONE], napi_object) &&
+        MatchValueType(env, argv[PARAM_INDEX_TWO], napi_function)) {
         std::string id;
         if (ParseScrollId(env, argv[PARAM_INDEX_ONE], id)) {
             auto listener = std::make_shared<UIObserverListener>(env, argv[PARAM_INDEX_TWO]);
@@ -934,8 +928,8 @@ napi_value ObserverProcess::ProcessTabContentStateUnRegister(napi_env env, napi_
         }
     }
 
-    if (argc == PARAM_SIZE_THREE && MatchValueType(env, argv[PARAM_INDEX_ONE], napi_object)
-        && MatchValueType(env, argv[PARAM_INDEX_TWO], napi_function)) {
+    if (argc == PARAM_SIZE_THREE && MatchValueType(env, argv[PARAM_INDEX_ONE], napi_object) &&
+        MatchValueType(env, argv[PARAM_INDEX_TWO], napi_function)) {
         std::string id;
         if (ParseScrollId(env, argv[PARAM_INDEX_ONE], id)) {
             UIObserver::UnRegisterTabContentStateCallback(id, argv[PARAM_INDEX_TWO]);

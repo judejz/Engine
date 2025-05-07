@@ -33,9 +33,9 @@ typedef struct HcfSymKey HcfSymKey;
  * @version 1.0
  */
 struct HcfSymKey {
-    HcfKey key;
+  HcfKey key;
 
-    void (*clearMem)(HcfSymKey *self);
+  void (*clearMem)(HcfSymKey *self);
 };
 
 #endif

@@ -14,6 +14,7 @@
  */
 
 #include "params/rs_render_params.h"
+
 #include <string>
 
 #include "params/rs_surface_render_params.h"

@@ -16,6 +16,7 @@
 #include "webview_controller_android.h"
 
 #include "log.h"
+
 #include "plugins/web/webview/android/java/jni/webview_controller_jni.h"
 
 using namespace OHOS::NWebError;
@@ -31,8 +32,7 @@ ErrCode WebviewControllerAndroid::LoadUrl(const std::string& url)
     return WebviewControllerJni::LoadUrl(webId_, url, std::map<std::string, std::string>());
 }
 
-ErrCode WebviewControllerAndroid::LoadUrl(
-    const std::string& url, const std::map<std::string, std::string>& httpHeaders)
+ErrCode WebviewControllerAndroid::LoadUrl(const std::string& url, const std::map<std::string, std::string>& httpHeaders)
 {
     return WebviewControllerJni::LoadUrl(webId_, url, httpHeaders);
 }
@@ -88,7 +88,8 @@ ErrCode WebviewControllerAndroid::ScrollBy(float deltaX, float deltaY)
 
 ErrCode WebviewControllerAndroid::Zoom(float factor)
 {
-    return WebviewControllerJni::Zoom(webId_, factor);;
+    return WebviewControllerJni::Zoom(webId_, factor);
+    ;
 }
 
 ErrCode WebviewControllerAndroid::Stop()
@@ -161,4 +162,4 @@ void WebviewControllerAndroid::PostWebMessage(
 {
     WebviewControllerJni::PostWebMessage(webId_, message, ports, targetUrl);
 }
-}
+} // namespace OHOS::Plugin

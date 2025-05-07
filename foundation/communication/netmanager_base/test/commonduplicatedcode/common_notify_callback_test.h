@@ -23,7 +23,7 @@ namespace NetsysNative {
 class NotifyCallbackTest : public NotifyCallbackStub {
 public:
     NotifyCallbackTest() = default;
-    ~NotifyCallbackTest() override {};
+    ~NotifyCallbackTest() override{};
     int32_t OnInterfaceAddressUpdated(const std::string &addr, const std::string &ifName, int flags, int scope) override
     {
         return 0;
@@ -54,8 +54,8 @@ public:
         return 0;
     }
 
-    int32_t OnRouteChanged(
-        bool updated, const std::string &route, const std::string &gateway, const std::string &ifName) override
+    int32_t OnRouteChanged(bool updated, const std::string &route, const std::string &gateway,
+                           const std::string &ifName) override
     {
         return 0;
     }

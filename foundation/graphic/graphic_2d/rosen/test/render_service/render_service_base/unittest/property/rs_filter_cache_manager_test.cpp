@@ -16,12 +16,13 @@
 #include <gtest/gtest.h>
 #include <parameters.h>
 
-#include "property/rs_filter_cache_manager.h"
-#include "render/rs_drawing_filter.h"
-#include "render/rs_filter.h"
 #include "skia_adapter/skia_surface.h"
 #include "skia_canvas.h"
 #include "skia_surface.h"
+
+#include "property/rs_filter_cache_manager.h"
+#include "render/rs_drawing_filter.h"
+#include "render/rs_filter.h"
 
 using namespace testing;
 using namespace testing::ext;

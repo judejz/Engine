@@ -50,23 +50,22 @@ public:
     }
 
     void NativeXComponentInit(
-        OH_NativeXComponent* nativeXComponent,
-        WeakPtr<NativeXComponentImpl> nativeXComponentImpl);
+        OH_NativeXComponent* nativeXComponent, WeakPtr<NativeXComponentImpl> nativeXComponentImpl);
     void NativeXComponentChange();
     void NativeXComponentDestroy();
     void NativeXComponentOffset(double x, double y);
 
-    void SetXComponentSizeInit(XComponentSizeInitEvent &&xcomponentSizeInitEvent)
+    void SetXComponentSizeInit(XComponentSizeInitEvent&& xcomponentSizeInitEvent)
     {
         xcomponentSizeInitEvent_ = std::move(xcomponentSizeInitEvent);
     }
 
-    void SetXComponentSizeChange(XComponentSizeChangeEvent &&xcomponentSizeChangeEvent)
+    void SetXComponentSizeChange(XComponentSizeChangeEvent&& xcomponentSizeChangeEvent)
     {
         xcomponentSizeChangeEvent_ = std::move(xcomponentSizeChangeEvent);
     }
 
-    void SetXComponentPositionChange(XComponentPositionChangeEvent &&xcomponentPositionChangeEvent)
+    void SetXComponentPositionChange(XComponentPositionChangeEvent&& xcomponentPositionChangeEvent)
     {
         xcomponentPositionChangeEvent_ = std::move(xcomponentPositionChangeEvent);
     }

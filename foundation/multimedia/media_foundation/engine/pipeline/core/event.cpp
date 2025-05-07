@@ -17,7 +17,7 @@
 
 namespace OHOS {
 namespace Media {
-static const std::map<EventType, const char*> g_EventTypeMap = {
+static const std::map<EventType, const char *> g_EventTypeMap = {
     {EventType::EVENT_READY, "EVENT_READY"},
     {EventType::EVENT_AUDIO_PROGRESS, "EVENT_AUDIO_PROGRESS"},
     {EventType::EVENT_VIDEO_PROGRESS, "EVENT_VIDEO_PROGRESS"},
@@ -33,13 +33,12 @@ static const std::map<EventType, const char*> g_EventTypeMap = {
     {EventType::EVENT_IS_LIVE_STREAM, "EVENT_IS_LIVE_STREAM"},
 };
 
-const char* GetEventName(EventType type)
-{
-    auto it = g_EventTypeMap.find(type);
-    if (it != g_EventTypeMap.end()) {
-        return it->second;
-    }
-    return "Unknow event";
+const char *GetEventName(EventType type) {
+  auto it = g_EventTypeMap.find(type);
+  if (it != g_EventTypeMap.end()) {
+    return it->second;
+  }
+  return "Unknow event";
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

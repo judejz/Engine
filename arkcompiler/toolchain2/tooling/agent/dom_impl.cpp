@@ -19,32 +19,31 @@
 #include "protocol_channel.h"
 
 namespace panda::ecmascript::tooling {
-void DomImpl::DispatcherImpl::Dispatch(const DispatchRequest &request)
-{
-    Method method = GetMethodEnum(request.GetMethod());
-    LOG_DEBUGGER(INFO) << "dispatch [" << request.GetMethod() << "] to DomImpl";
-    switch (method) {
-        case Method::DISABLE:
-            Disable(request);
-            break;
-        default:
-            SendResponse(request, DispatchResponse::Fail("Unknown method: " + request.GetMethod()));
-            break;
-    }
+void DomImpl::DispatcherImpl::Dispatch(const DispatchRequest &request) {
+  Method method = GetMethodEnum(request.GetMethod());
+  LOG_DEBUGGER(INFO) << "dispatch [" << request.GetMethod() << "] to DomImpl";
+  switch (method) {
+  case Method::DISABLE:
+    Disable(request);
+    break;
+  default:
+    SendResponse(request, DispatchResponse::Fail("Unknown method: " +
+                                                 request.GetMethod()));
+    break;
+  }
 }
 
-DomImpl::DispatcherImpl::Method DomImpl::DispatcherImpl::GetMethodEnum(const std::string& method)
-{
-    if (method == "disable") {
-        return Method::DISABLE;
-    } else {
-        return Method::UNKNOWN;
-    }
+DomImpl::DispatcherImpl::Method
+DomImpl::DispatcherImpl::GetMethodEnum(const std::string &method) {
+  if (method == "disable") {
+    return Method::DISABLE;
+  } else {
+    return Method::UNKNOWN;
+  }
 }
 
-void DomImpl::DispatcherImpl::Disable(const DispatchRequest &request)
-{
-    DispatchResponse response = DispatchResponse::Ok();
-    SendResponse(request, response);
+void DomImpl::DispatcherImpl::Disable(const DispatchRequest &request) {
+  DispatchResponse response = DispatchResponse::Ok();
+  SendResponse(request, response);
 }
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling

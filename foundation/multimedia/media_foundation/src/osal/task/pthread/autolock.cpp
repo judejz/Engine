@@ -14,43 +14,38 @@
  */
 
 #define HST_LOG_TAG "AutoLock"
-#include <memory>
 #include "osal/task/autolock.h"
+#include <memory>
 #include <utility>
 namespace OHOS {
 namespace Media {
-AutoLock::AutoLock(Mutex& mutex) : mutex_(&mutex)
-{
-    if (mutex_ != nullptr) {
-        mutex_->lock();
-    }
+AutoLock::AutoLock(Mutex &mutex) : mutex_(&mutex) {
+  if (mutex_ != nullptr) {
+    mutex_->lock();
+  }
 }
 
-AutoLock::~AutoLock()
-{
-    if (mutex_ != nullptr) {
-        mutex_->unlock();
-        mutex_ = nullptr;
-    }
-}
-
-AutoLock::AutoLock(AutoLock&& other) noexcept
-{
+AutoLock::~AutoLock() {
+  if (mutex_ != nullptr) {
+    mutex_->unlock();
     mutex_ = nullptr;
-    *this = std::move(other);
+  }
 }
 
+AutoLock::AutoLock(AutoLock &&other) noexcept {
+  mutex_ = nullptr;
+  *this = std::move(other);
+}
 
-AutoLock& AutoLock::operator=(AutoLock&& other) noexcept
-{
-    if (this != &other) {
-        if (mutex_) {
-            mutex_->unlock();
-        }
-        mutex_ = other.mutex_;
-        other.mutex_ = nullptr;
+AutoLock &AutoLock::operator=(AutoLock &&other) noexcept {
+  if (this != &other) {
+    if (mutex_) {
+      mutex_->unlock();
     }
-    return *this;
+    mutex_ = other.mutex_;
+    other.mutex_ = nullptr;
+  }
+  return *this;
 }
 } // namespace Media
 } // namespace OHOS

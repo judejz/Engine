@@ -28,41 +28,43 @@ using EventToState = std::map<uint8_t, uint8_t>;
 using StateMappingHandler = std::function<uint8_t(void)>;
 
 struct CloudStateSwitchTable {
-    uint32_t version = 0;
-    std::map<uint8_t, EventToState> switchTable;
+  uint32_t version = 0;
+  std::map<uint8_t, EventToState> switchTable;
 };
 
 class CloudSyncStateMachine {
 public:
-    CloudSyncStateMachine() = default;
+  CloudSyncStateMachine() = default;
 
-    ~CloudSyncStateMachine() = default;
+  ~CloudSyncStateMachine() = default;
 
-    // Init the CloudSyncStateMachine
-    static int Initialize();
+  // Init the CloudSyncStateMachine
+  static int Initialize();
 
-    void SwitchStateAndStep(uint8_t event);
+  void SwitchStateAndStep(uint8_t event);
 
-    void RegisterFunc(CloudSyncState state, const std::function<uint8_t(void)> &function);
+  void RegisterFunc(CloudSyncState state,
+                    const std::function<uint8_t(void)> &function);
 
 protected:
-    // Step the CloudSyncStateMachine
-    void SyncStep();
+  // Step the CloudSyncStateMachine
+  void SyncStep();
 
 private:
-    // Used to init sync state machine switchbables
-    static void InitCloudStateSwitchTables();
+  // Used to init sync state machine switchbables
+  static void InitCloudStateSwitchTables();
 
-    // To generate the statemachine switchtable with the given version
-    static void InitCloudStateSwitchTable(const std::vector<std::vector<uint8_t>> &switchTable);
+  // To generate the statemachine switchtable with the given version
+  static void InitCloudStateSwitchTable(
+      const std::vector<std::vector<uint8_t>> &switchTable);
 
-    int SwitchMachineState(uint8_t event);
+  int SwitchMachineState(uint8_t event);
 
-    static std::mutex stateSwitchTableLock_;
-    static bool isStateSwitchTableInited_;
-    static std::vector<CloudStateSwitchTable> stateSwitchTables_;
-    std::map<uint8_t, StateMappingHandler> stateMapping_;
-    CloudSyncState currentState_ = CloudSyncState::IDLE;
+  static std::mutex stateSwitchTableLock_;
+  static bool isStateSwitchTableInited_;
+  static std::vector<CloudStateSwitchTable> stateSwitchTables_;
+  std::map<uint8_t, StateMappingHandler> stateMapping_;
+  CloudSyncState currentState_ = CloudSyncState::IDLE;
 };
 } // namespace DistributedDB
 

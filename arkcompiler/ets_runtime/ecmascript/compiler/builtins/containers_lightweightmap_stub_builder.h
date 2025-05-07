@@ -21,31 +21,29 @@
 namespace panda::ecmascript::kungfu {
 class ContainersLightWeightMapStubBuilder : public StubBuilder {
 public:
-    explicit ContainersLightWeightMapStubBuilder(StubBuilder *parent)
-        : StubBuilder(parent) {}
-    ~ContainersLightWeightMapStubBuilder() override = default;
-    NO_MOVE_SEMANTIC(ContainersLightWeightMapStubBuilder);
-    NO_COPY_SEMANTIC(ContainersLightWeightMapStubBuilder);
-    void GenerateCircuit() override {}
+  explicit ContainersLightWeightMapStubBuilder(StubBuilder *parent)
+      : StubBuilder(parent) {}
+  ~ContainersLightWeightMapStubBuilder() override = default;
+  NO_MOVE_SEMANTIC(ContainersLightWeightMapStubBuilder);
+  NO_COPY_SEMANTIC(ContainersLightWeightMapStubBuilder);
+  void GenerateCircuit() override {}
 
-    GateRef GetSize(GateRef obj)
-    {
-        return Load(VariableType::INT32(), obj, IntPtr(JSAPILightWeightMap::LWP_LENGTH_OFFSET));
-    }
+  GateRef GetSize(GateRef obj) {
+    return Load(VariableType::INT32(), obj,
+                IntPtr(JSAPILightWeightMap::LWP_LENGTH_OFFSET));
+  }
 
-    GateRef GetKey(GateRef obj, GateRef index)
-    {
-        GateRef keysOffset = IntPtr(JSAPILightWeightMap::LWP_KEYS_OFFSET);
-        GateRef keys = Load(VariableType::JS_POINTER(), obj, keysOffset);
-        return GetValueFromTaggedArray(keys, index);
-    }
+  GateRef GetKey(GateRef obj, GateRef index) {
+    GateRef keysOffset = IntPtr(JSAPILightWeightMap::LWP_KEYS_OFFSET);
+    GateRef keys = Load(VariableType::JS_POINTER(), obj, keysOffset);
+    return GetValueFromTaggedArray(keys, index);
+  }
 
-    GateRef GetValue(GateRef obj, GateRef index)
-    {
-        GateRef valuesOffset = IntPtr(JSAPILightWeightMap::LWP_VALUES_OFFSET);
-        GateRef values = Load(VariableType::JS_POINTER(), obj, valuesOffset);
-        return GetValueFromTaggedArray(values, index);
-    }
+  GateRef GetValue(GateRef obj, GateRef index) {
+    GateRef valuesOffset = IntPtr(JSAPILightWeightMap::LWP_VALUES_OFFSET);
+    GateRef values = Load(VariableType::JS_POINTER(), obj, valuesOffset);
+    return GetValueFromTaggedArray(values, index);
+  }
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_LIGHTWEIGHTMAP_STUB_BUILDER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_LIGHTWEIGHTMAP_STUB_BUILDER_H

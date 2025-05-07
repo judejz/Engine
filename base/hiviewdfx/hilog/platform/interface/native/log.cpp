@@ -17,17 +17,16 @@
 #include "log.h"
 
 namespace OHOS::HiviewDFX::Hilog::Platform {
-void LogPrint(OHOS::Ace::LogLevel level, const char* fmt, ...)
-{
-    va_list args;
-    va_start(args, fmt);
-    LogPrint(level, fmt, args);
-    va_end(args);
+void LogPrint(OHOS::Ace::LogLevel level, const char *fmt, ...) {
+  va_list args;
+  va_start(args, fmt);
+  LogPrint(level, fmt, args);
+  va_end(args);
 }
 
-void LogPrint(OHOS::Ace::LogLevel level, const char* fmt, va_list args)
-{
-    OHOS::Ace::LogWrapper::PrintLog(OHOS::Ace::LogDomain::JS_APP, level,
-        OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, args);
+void LogPrint(OHOS::Ace::LogLevel level, const char *fmt, va_list args) {
+  OHOS::Ace::LogWrapper::PrintLog(OHOS::Ace::LogDomain::JS_APP, level,
+                                  OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt,
+                                  args);
 }
 } // namespace OHOS::HiviewDFX::Hilog::Platform

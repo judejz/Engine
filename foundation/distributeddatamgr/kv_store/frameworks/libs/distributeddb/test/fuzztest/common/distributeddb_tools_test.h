@@ -24,7 +24,6 @@
 #include <vector>
 
 #include "db_types.h"
-#include "store_types.h"
 #include "kv_store_changed_data.h"
 #include "kv_store_delegate_impl.h"
 #include "kv_store_delegate_manager.h"
@@ -33,6 +32,7 @@
 #include "log_print.h"
 #include "message.h"
 #include "query.h"
+#include "store_types.h"
 
 #include "sqlite_utils.h"
 
@@ -41,41 +41,48 @@ using namespace DistributedDB;
 
 class DistributedDBToolsTest final {
 public:
-    DistributedDBToolsTest() {}
-    ~DistributedDBToolsTest() {}
+  DistributedDBToolsTest() {}
+  ~DistributedDBToolsTest() {}
 
-    static void TestDirInit(std::string &dir);
-    // remove the test db files in the test directory of dir.
-    static int RemoveTestDbFiles(const std::string &dir);
-    static int GetCurrentDir(std::string& dir);
-    static void GetRandomKeyValue(std::vector<uint8_t> &value, uint32_t defaultSize = 0);
-    static DBStatus SyncTestWithQuery(KvStoreNbDelegate* delegate, const std::vector<std::string>& devices,
-        SyncMode mode, std::map<std::string, DBStatus>& statuses, const Query &query);
-    static DBStatus SyncTest(KvStoreNbDelegate* delegate, const std::vector<std::string>& devices, SyncMode mode,
-            std::map<std::string, DBStatus>& statuses);
+  static void TestDirInit(std::string &dir);
+  // remove the test db files in the test directory of dir.
+  static int RemoveTestDbFiles(const std::string &dir);
+  static int GetCurrentDir(std::string &dir);
+  static void GetRandomKeyValue(std::vector<uint8_t> &value,
+                                uint32_t defaultSize = 0);
+  static DBStatus SyncTestWithQuery(KvStoreNbDelegate *delegate,
+                                    const std::vector<std::string> &devices,
+                                    SyncMode mode,
+                                    std::map<std::string, DBStatus> &statuses,
+                                    const Query &query);
+  static DBStatus SyncTest(KvStoreNbDelegate *delegate,
+                           const std::vector<std::string> &devices,
+                           SyncMode mode,
+                           std::map<std::string, DBStatus> &statuses);
 };
 
 class KvStoreObserverTest : public DistributedDB::KvStoreObserver {
 public:
-    KvStoreObserverTest();
-    ~KvStoreObserverTest() {}
+  KvStoreObserverTest();
+  ~KvStoreObserverTest() {}
 
-    // callback function will be called when the db data is changed.
-    void OnChange(const DistributedDB::KvStoreChangedData&);
+  // callback function will be called when the db data is changed.
+  void OnChange(const DistributedDB::KvStoreChangedData &);
 
 private:
-    unsigned long callCount_;
-    bool isCleared_;
-    std::list<DistributedDB::Entry> inserted_;
-    std::list<DistributedDB::Entry> updated_;
-    std::list<DistributedDB::Entry> deleted_;
+  unsigned long callCount_;
+  bool isCleared_;
+  std::list<DistributedDB::Entry> inserted_;
+  std::list<DistributedDB::Entry> updated_;
+  std::list<DistributedDB::Entry> deleted_;
 };
 
 class RdbTestUtils {
 public:
-    static sqlite3 *CreateDataBase(const std::string &dbUri);
-    static int ExecSql(sqlite3 *db, const std::string &sql);
-    static int CreateDeviceTable(sqlite3 *db, const std::string &table, const std::string &device);
+  static sqlite3 *CreateDataBase(const std::string &dbUri);
+  static int ExecSql(sqlite3 *db, const std::string &sql);
+  static int CreateDeviceTable(sqlite3 *db, const std::string &table,
+                               const std::string &device);
 };
 } // namespace DistributedDBTest
 #endif // DISTRIBUTEDDB_TOOLS_TEST_H

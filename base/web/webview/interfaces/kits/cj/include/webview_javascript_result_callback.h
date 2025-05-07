@@ -18,12 +18,11 @@
 
 #include <string>
 
-#include "webview_ffi.h"
 #include "nweb.h"
 #include "nweb_javascript_result_callback.h"
 #include "nweb_web_message.h"
+#include "webview_ffi.h"
 #include "webview_log.h"
-
 
 namespace OHOS::Webview {
 
@@ -38,9 +37,8 @@ public:
     {
         return std::make_shared<JavaScriptOb>(cjFuncs);
     }
-    
-    explicit JavaScriptOb(std::vector<std::function<char*(const char*)>> cjFuncs) : cjFuncs_(cjFuncs), namesCount_(0)
-    {}
+
+    explicit JavaScriptOb(std::vector<std::function<char*(const char*)>> cjFuncs) : cjFuncs_(cjFuncs), namesCount_(0) {}
 
     bool IsNamed()
     {
@@ -104,7 +102,6 @@ public:
     }
 
 private:
-
     std::vector<std::function<char*(const char*)>> cjFuncs_;
 
     std::vector<std::string> methods_;
@@ -120,7 +117,7 @@ class WebviewJavaScriptResultCallBackImpl : public NWeb::NWebJavaScriptResultCal
 public:
     typedef std::unordered_map<std::string, JavaScriptOb::ObjectID> NamedObjectMap;
     typedef std::unordered_map<JavaScriptOb::ObjectID, std::shared_ptr<JavaScriptOb>> ObjectMap;
-    
+
     WebviewJavaScriptResultCallBackImpl() {}
 
     explicit WebviewJavaScriptResultCallBackImpl(int32_t nwebId);
@@ -139,14 +136,12 @@ public:
 
     std::shared_ptr<JavaScriptOb> FindObject(JavaScriptOb::ObjectID objectId);
 
-    bool FindObjectIdInJsTd(
-        const std::vector<std::function<char*(const char*)>>& cjFuncs,
+    bool FindObjectIdInJsTd(const std::vector<std::function<char*(const char*)>>& cjFuncs,
         const std::vector<std::string>& methodList, JavaScriptOb::ObjectID& objectId);
 
     JavaScriptOb::ObjectID AddObject(const std::vector<std::function<char*(const char*)>>& cjFuncs);
 
-    JavaScriptOb::ObjectID RegisterJavaScriptProxy(
-        const std::vector<std::function<char*(const char*)>>& cjFuncs,
+    JavaScriptOb::ObjectID RegisterJavaScriptProxy(const std::vector<std::function<char*(const char*)>>& cjFuncs,
         const std::string& objName, const std::vector<std::string>& methodList);
 
     void RemoveJavaScriptObjectHolder(int32_t holder, JavaScriptOb::ObjectID objectId) override;
@@ -167,8 +162,8 @@ private:
     std::shared_ptr<NWeb::NWebValue> GetJavaScriptResultSelf(std::vector<std::shared_ptr<NWeb::NWebValue>> args,
         const std::string& method, const std::string& objName, int32_t routingId, int32_t objectId);
 
-    bool ConstructArgv(void* ashmem, std::vector<std::shared_ptr<NWeb::NWebValue>> args,
-    	std::vector<std::string>& argv, std::shared_ptr<JavaScriptOb> jsObj, int32_t routingId);
+    bool ConstructArgv(void* ashmem, std::vector<std::shared_ptr<NWeb::NWebValue>> args, std::vector<std::string>& argv,
+        std::shared_ptr<JavaScriptOb> jsObj, int32_t routingId);
 
     char* FlowbufStrAtIndex(void* mem, int flowbufIndex, int* argIndex, int* strLen);
 

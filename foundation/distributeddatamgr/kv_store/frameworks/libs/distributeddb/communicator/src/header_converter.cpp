@@ -14,69 +14,70 @@
  */
 
 #include "header_converter.h"
-#include "endian_convert.h"
 #include "communicator_type_define.h"
+#include "endian_convert.h"
 
 namespace DistributedDB {
-void HeaderConverter::ConvertHostToNet(const CommPhyHeader &headerOriginal, CommPhyHeader &headerConverted)
-{
-    headerConverted.magic = HostToNet(headerOriginal.magic);
-    headerConverted.version = HostToNet(headerOriginal.version);
-    headerConverted.packetLen = HostToNet(headerOriginal.packetLen);
-    headerConverted.checkSum = HostToNet(headerOriginal.checkSum);
-    headerConverted.sourceId = HostToNet(headerOriginal.sourceId);
-    headerConverted.frameId = HostToNet(headerOriginal.frameId);
-    headerConverted.packetType = HostToNet(headerOriginal.packetType);
-    headerConverted.paddingLen = HostToNet(headerOriginal.paddingLen);
-    headerConverted.dbIntVer = HostToNet(headerOriginal.dbIntVer);
+void HeaderConverter::ConvertHostToNet(const CommPhyHeader &headerOriginal,
+                                       CommPhyHeader &headerConverted) {
+  headerConverted.magic = HostToNet(headerOriginal.magic);
+  headerConverted.version = HostToNet(headerOriginal.version);
+  headerConverted.packetLen = HostToNet(headerOriginal.packetLen);
+  headerConverted.checkSum = HostToNet(headerOriginal.checkSum);
+  headerConverted.sourceId = HostToNet(headerOriginal.sourceId);
+  headerConverted.frameId = HostToNet(headerOriginal.frameId);
+  headerConverted.packetType = HostToNet(headerOriginal.packetType);
+  headerConverted.paddingLen = HostToNet(headerOriginal.paddingLen);
+  headerConverted.dbIntVer = HostToNet(headerOriginal.dbIntVer);
 }
 
-void HeaderConverter::ConvertHostToNet(const CommPhyOptHeader &headerOriginal, CommPhyOptHeader &headerConverted)
-{
-    headerConverted.frameLen = HostToNet(headerOriginal.frameLen);
-    headerConverted.fragCount = HostToNet(headerOriginal.fragCount);
-    headerConverted.fragNo = HostToNet(headerOriginal.fragNo);
+void HeaderConverter::ConvertHostToNet(const CommPhyOptHeader &headerOriginal,
+                                       CommPhyOptHeader &headerConverted) {
+  headerConverted.frameLen = HostToNet(headerOriginal.frameLen);
+  headerConverted.fragCount = HostToNet(headerOriginal.fragCount);
+  headerConverted.fragNo = HostToNet(headerOriginal.fragNo);
 }
 
-void HeaderConverter::ConvertHostToNet(const CommDivergeHeader &headerOriginal, CommDivergeHeader &headerConverted)
-{
-    ConvertNetToHost(headerOriginal, headerConverted);
+void HeaderConverter::ConvertHostToNet(const CommDivergeHeader &headerOriginal,
+                                       CommDivergeHeader &headerConverted) {
+  ConvertNetToHost(headerOriginal, headerConverted);
 }
 
-void HeaderConverter::ConvertHostToNet(const MessageHeader &headerOriginal, MessageHeader &headerConverted)
-{
-    ConvertNetToHost(headerOriginal, headerConverted);
+void HeaderConverter::ConvertHostToNet(const MessageHeader &headerOriginal,
+                                       MessageHeader &headerConverted) {
+  ConvertNetToHost(headerOriginal, headerConverted);
 }
 
-void HeaderConverter::ConvertNetToHost(const CommPhyHeader &headerOriginal, CommPhyHeader &headerConverted)
-{
-    ConvertHostToNet(headerOriginal, headerConverted);
+void HeaderConverter::ConvertNetToHost(const CommPhyHeader &headerOriginal,
+                                       CommPhyHeader &headerConverted) {
+  ConvertHostToNet(headerOriginal, headerConverted);
 }
 
-void HeaderConverter::ConvertNetToHost(const CommPhyOptHeader &headerOriginal, CommPhyOptHeader &headerConverted)
-{
-    ConvertHostToNet(headerOriginal, headerConverted);
+void HeaderConverter::ConvertNetToHost(const CommPhyOptHeader &headerOriginal,
+                                       CommPhyOptHeader &headerConverted) {
+  ConvertHostToNet(headerOriginal, headerConverted);
 }
 
-void HeaderConverter::ConvertNetToHost(const CommDivergeHeader &headerOriginal, CommDivergeHeader &headerConverted)
-{
-    headerConverted.version = NetToHost(headerOriginal.version);
-    headerConverted.reserved = NetToHost(headerOriginal.reserved);
-    headerConverted.payLoadLen = NetToHost(headerOriginal.payLoadLen);
-    // commLabel now is array of uint8_t, so no need to do endian convert, but we need to copy it here
-    for (unsigned int i = 0; i < COMM_LABEL_LENGTH; i++) {
-        headerConverted.commLabel[i] = headerOriginal.commLabel[i];
-    }
+void HeaderConverter::ConvertNetToHost(const CommDivergeHeader &headerOriginal,
+                                       CommDivergeHeader &headerConverted) {
+  headerConverted.version = NetToHost(headerOriginal.version);
+  headerConverted.reserved = NetToHost(headerOriginal.reserved);
+  headerConverted.payLoadLen = NetToHost(headerOriginal.payLoadLen);
+  // commLabel now is array of uint8_t, so no need to do endian convert, but we
+  // need to copy it here
+  for (unsigned int i = 0; i < COMM_LABEL_LENGTH; i++) {
+    headerConverted.commLabel[i] = headerOriginal.commLabel[i];
+  }
 }
 
-void HeaderConverter::ConvertNetToHost(const MessageHeader &headerOriginal, MessageHeader &headerConverted)
-{
-    headerConverted.version = NetToHost(headerOriginal.version);
-    headerConverted.messageType = NetToHost(headerOriginal.messageType);
-    headerConverted.messageId = NetToHost(headerOriginal.messageId);
-    headerConverted.sessionId = NetToHost(headerOriginal.sessionId);
-    headerConverted.sequenceId = NetToHost(headerOriginal.sequenceId);
-    headerConverted.errorNo = NetToHost(headerOriginal.errorNo);
-    headerConverted.dataLen = NetToHost(headerOriginal.dataLen);
+void HeaderConverter::ConvertNetToHost(const MessageHeader &headerOriginal,
+                                       MessageHeader &headerConverted) {
+  headerConverted.version = NetToHost(headerOriginal.version);
+  headerConverted.messageType = NetToHost(headerOriginal.messageType);
+  headerConverted.messageId = NetToHost(headerOriginal.messageId);
+  headerConverted.sessionId = NetToHost(headerOriginal.sessionId);
+  headerConverted.sequenceId = NetToHost(headerOriginal.sequenceId);
+  headerConverted.errorNo = NetToHost(headerOriginal.errorNo);
+  headerConverted.dataLen = NetToHost(headerOriginal.dataLen);
 }
 } // namespace DistributedDB

@@ -29,5 +29,5 @@ public:
     static void NativeInit(JNIEnv* env, jobject jobj);
     static std::string GetCacheDirJni();
 };
-} // OHOS::NetStack::Http
+} // namespace OHOS::NetStack::Http
 #endif

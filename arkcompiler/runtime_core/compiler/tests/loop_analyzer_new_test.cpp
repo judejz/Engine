@@ -47,7 +47,7 @@ HWTEST_F(LoopAnalyzerTest, loop_analyzer_test_001, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -70,7 +70,7 @@ HWTEST_F(LoopAnalyzerTest, loop_analyzer_test_002, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -104,7 +104,7 @@ HWTEST_F(LoopAnalyzerTest, loop_analyzer_test_003, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -138,7 +138,7 @@ HWTEST_F(LoopAnalyzerTest, loop_analyzer_test_004, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -172,7 +172,7 @@ HWTEST_F(LoopAnalyzerTest, loop_analyzer_test_005, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -208,7 +208,7 @@ HWTEST_F(LoopAnalyzerTest, loop_analyzer_test_006, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }

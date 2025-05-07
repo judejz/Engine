@@ -18,4 +18,3 @@
 
 #define FUZZ_PROJECT_NAME "executejavascriptcode_fuzzer"
 #endif /* TEST_FUZZTEST_EXECUTEJAVASCRIPTCODE_FUZZER_H */
-

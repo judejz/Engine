@@ -38,8 +38,10 @@ const int32_t DRM_INVALID_PARAM = 401;
 const std::string DRM_INVALID_PARAM_INFO = "input parameter value error";
 const std::string DRM_SERVICE_FATAL_ERRO_INFO = "service error";
 const std::string DRM_UNKNOWN_ERROR_INFO = "unknow error";
-const std::string DRM_MAX_SYSTEM_NUM_REACHED_INFO = "mediaKeySystem number limited";
-const std::string DRM_MAX_SESSION_NUM_REACHED_INFO = "mediaKeySession number limited";
+const std::string DRM_MAX_SYSTEM_NUM_REACHED_INFO =
+    "mediaKeySystem number limited";
+const std::string DRM_MAX_SESSION_NUM_REACHED_INFO =
+    "mediaKeySession number limited";
 } // namespace DrmStandard
 } // namespace OHOS
 #endif // DRM_ERROR_CODE_H

@@ -22,46 +22,46 @@
 namespace DistributedDB {
 class KvDBWindowedResultSet : public IKvDBResultSet {
 public:
-    KvDBWindowedResultSet();
-    ~KvDBWindowedResultSet() override;
-    DISABLE_COPY_ASSIGN_MOVE(KvDBWindowedResultSet);
+  KvDBWindowedResultSet();
+  ~KvDBWindowedResultSet() override;
+  DISABLE_COPY_ASSIGN_MOVE(KvDBWindowedResultSet);
 
-    // Initialize logic
-    int Open(bool isMemDb) override;
+  // Initialize logic
+  int Open(bool isMemDb) override;
 
-    // Get total entries count.
-    // >= 0: count, < 0: errCode.
-    int GetCount() const override;
+  // Get total entries count.
+  // >= 0: count, < 0: errCode.
+  int GetCount() const override;
 
-    // Get current read position.
-    // >= 0: position, < 0: errCode
-    int GetPosition() const override;
+  // Get current read position.
+  // >= 0: position, < 0: errCode
+  int GetPosition() const override;
 
-    int Move(int offset) const override;
+  int Move(int offset) const override;
 
-    // Move the read position to an absolute position value.
-    int MoveTo(int position) const override;
+  // Move the read position to an absolute position value.
+  int MoveTo(int position) const override;
 
-    int MoveToFirst() override;
+  int MoveToFirst() override;
 
-    int MoveToLast() override;
+  int MoveToLast() override;
 
-    bool IsFirst() const override;
+  bool IsFirst() const override;
 
-    bool IsLast() const override;
+  bool IsLast() const override;
 
-    bool IsBeforeFirst() const override;
+  bool IsBeforeFirst() const override;
 
-    bool IsAfterLast() const override;
+  bool IsAfterLast() const override;
 
-    // Get the entry of current position.
-    int GetEntry(Entry &entry) const override;
+  // Get the entry of current position.
+  int GetEntry(Entry &entry) const override;
 
-    // Finalize logic
-    int Close() override;
+  // Finalize logic
+  int Close() override;
 
 private:
-    ResultEntriesWindow *window_;
+  ResultEntriesWindow *window_;
 };
 } // namespace DistributedDB
 

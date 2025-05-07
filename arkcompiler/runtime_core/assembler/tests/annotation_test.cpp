@@ -21,13 +21,12 @@
 using namespace testing::ext;
 
 namespace panda::pandasm {
-class AnnotationDataTest : public testing::Test {
-};
+class AnnotationDataTest : public testing::Test {};
 
 namespace {
 constexpr const std::string_view TSTYPE_ANNO_RECORD_NAME = "_TestAnnotation";
 constexpr const std::string_view TSTYPE_ANNO_ELEMENT_NAME = "_TestInstruction";
-}
+}  // namespace
 
 /**
  * @tc.name: annotation_test_001
@@ -533,4 +532,4 @@ HWTEST_F(AnnotationDataTest, annotation_test_005, TestSize.Level1)
     std::unique_ptr<Value> val1 = panda::pandasm::making_value(element1);
     EXPECT_NE(val1, nullptr);
 }
-}
+}  // namespace panda::pandasm

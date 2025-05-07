@@ -27,8 +27,8 @@ namespace OHOS {
 namespace Rosen {
 namespace {
 // param set debug.graphic.overdraw true/false
-constexpr const char *SWITCH_TEXT = "debug.graphic.overdraw";
-constexpr const char *SWITCH_ENABLE_TEXT = "true";
+constexpr const char* SWITCH_TEXT = "debug.graphic.overdraw";
+constexpr const char* SWITCH_ENABLE_TEXT = "true";
 /* param set debug.graphic.colors_overdraw [color...]
  * For Example:
  *   param set debug.graphic.colors_overdraw "0 0x220000ff 0x2200ff00 0x22ff0000 0x44ff0000"
@@ -39,16 +39,16 @@ constexpr const char *SWITCH_ENABLE_TEXT = "true";
  *   - Drawn 4 Times Region: 0x22ff0000 (alpha: 13% red)
  *   - Drawn >= 5 Times Region: 0x44ff0000 (alpha: 26% red)
  */
-constexpr const char *COLOR_TEXT = "debug.graphic.colors_overdraw";
+constexpr const char* COLOR_TEXT = "debug.graphic.colors_overdraw";
 } // namespace
 
-RSOverdrawController &RSOverdrawController::GetInstance()
+RSOverdrawController& RSOverdrawController::GetInstance()
 {
     static RSOverdrawController instance;
     return instance;
 }
 
-void RSOverdrawController::SetDelegate(const std::shared_ptr<RSDelegate> &delegate)
+void RSOverdrawController::SetDelegate(const std::shared_ptr<RSDelegate>& delegate)
 {
     delegate_ = delegate;
 }
@@ -61,7 +61,7 @@ bool RSOverdrawController::IsEnabled() const
 void RSOverdrawController::SetEnable(bool enable)
 {
     if (enabled_ == enable) {
-        return ;
+        return;
     }
     if (enable) {
         SwitchFunction(SWITCH_TEXT, SWITCH_ENABLE_TEXT, this);
@@ -91,9 +91,9 @@ RSOverdrawController::RSOverdrawController()
     WatchParameter(COLOR_TEXT, OnColorChange, this);
 }
 
-void RSOverdrawController::SwitchFunction(const char *key, const char *value, void *context)
+void RSOverdrawController::SwitchFunction(const char* key, const char* value, void* context)
 {
-    auto &that = *reinterpret_cast<RSOverdrawController *>(context);
+    auto& that = *reinterpret_cast<RSOverdrawController*>(context);
     auto oldEnable = that.enabled_;
     if (strncmp(value, SWITCH_ENABLE_TEXT, strlen(SWITCH_ENABLE_TEXT)) == 0) {
         that.enabled_ = true;
@@ -108,9 +108,9 @@ void RSOverdrawController::SwitchFunction(const char *key, const char *value, vo
     }
 }
 
-void RSOverdrawController::OnColorChange(const char *key, const char *value, void *context)
+void RSOverdrawController::OnColorChange(const char* key, const char* value, void* context)
 {
-    auto &that = *reinterpret_cast<RSOverdrawController *>(context);
+    auto& that = *reinterpret_cast<RSOverdrawController*>(context);
     std::stringstream ss(value);
     std::vector<uint32_t> colors;
     uint32_t color;

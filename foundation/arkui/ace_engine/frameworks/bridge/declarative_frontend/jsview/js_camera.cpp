@@ -33,8 +33,7 @@ void JSCamera::Create(const JSCallbackInfo& info)
 
         JSRef<JSVal> resolutionWidthValue = sizeObj->GetProperty("resolutionWidth");
         int32_t resolutionWidth = -1;
-        if (!resolutionWidthValue->IsNull() && !resolutionWidthValue->IsEmpty()
-            && resolutionWidthValue->IsNumber()) {
+        if (!resolutionWidthValue->IsNull() && !resolutionWidthValue->IsEmpty() && resolutionWidthValue->IsNumber()) {
             resolutionWidth = resolutionWidthValue->ToNumber<int32_t>();
         }
 

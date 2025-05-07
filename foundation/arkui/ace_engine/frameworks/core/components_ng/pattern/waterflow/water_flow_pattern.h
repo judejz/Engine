@@ -110,8 +110,7 @@ public:
     /**
      * @brief LayoutMode::SLIDING_WINDOW doesn't support animateTo
      */
-    void AnimateTo(
-        float position, float duration, const RefPtr<Curve>& curve, bool smooth, bool canOverScroll,
+    void AnimateTo(float position, float duration, const RefPtr<Curve>& curve, bool smooth, bool canOverScroll,
         bool useTotalOffset = true) override;
 
     void ScrollPage(bool reverse, AccessibilityScrollType scrollType = AccessibilityScrollType::SCROLL_FULL);
@@ -217,7 +216,7 @@ private:
     SizeF lastSize_;
     std::pair<int32_t, int32_t> itemRange_ = { -1, -1 };
     WeakPtr<UINode> footer_;
-    //for keepVisiableContentPosition mode temporarily.
+    // for keepVisiableContentPosition mode temporarily.
     bool keepContentPosition_ = true;
 
     // clip padding of WaterFlow

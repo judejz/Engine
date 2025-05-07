@@ -52,8 +52,7 @@ bool ParseFontVariantCaps(const std::string& fontVariant, FONT_FEATURES_LIST& fo
                 fontFeatures.emplace_back(std::make_pair("c2pc", 1));
                 fontFeatures.emplace_back(std::make_pair("pcap", 1));
             } },
-        { "unicase",
-            [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("unic", 1)); } },
+        { "unicase", [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("unic", 1)); } },
         { "titling-caps",
             [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("titl", 1)); } },
     };
@@ -72,8 +71,7 @@ bool ParseFontVariantNumeric(const std::string& fontVariant, FONT_FEATURES_LIST&
     }
 
     const std::unordered_map<std::string, void (*)(FONT_FEATURES_LIST&)> operators = {
-        { "ordinal",
-            [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("ordn", 1)); } },
+        { "ordinal", [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("ordn", 1)); } },
         { "slashed-zero",
             [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("zero", 1)); } },
         { "lining-nums",
@@ -123,43 +121,41 @@ bool ParseFontVariantAlternates(const std::string& fontVariant, FONT_FEATURES_LI
         value = StringUtils::StringToInt(
             fontVariant.substr(valueIndex + 1, fontVariant.size() - key.size() - FONT_FEATURE_PARENTHESES_LENGTH));
     }
-    const std::unordered_map<std::string,
-        void (*)(const std::string&, int32_t, FONT_FEATURES_LIST&)>
-        operators = {
-            { "historical-forms",
-                [](const std::string& key, int32_t value, FONT_FEATURES_LIST& fontFeatures) {
-                    fontFeatures.emplace_back(std::make_pair("hist", 1));
-                } },
-            { "stylistic",
-                [](const std::string& key, int32_t value, FONT_FEATURES_LIST& fontFeatures) {
-                    fontFeatures.emplace_back(std::make_pair("salt", value));
-                } },
-            { "styleset",
-                [](const std::string& key, int32_t value, FONT_FEATURES_LIST& fontFeatures) {
-                    // Convert value to ssxx, like 1 to ss01.
-                    std::string temp = "0" + std::to_string(value);
-                    fontFeatures.emplace_back(std::make_pair("ss" + temp.substr(temp.size() - 2, 2), 1));
-                } },
-            { "character-variant",
-                [](const std::string& key, int32_t value, FONT_FEATURES_LIST& fontFeatures) {
-                    // Convert value to cvxx, like 1 to cv01.
-                    std::string temp = "0" + std::to_string(value);
-                    fontFeatures.emplace_back(std::make_pair("cv" + temp.substr(temp.size() - 2, 2), 1));
-                } },
-            { "swash",
-                [](const std::string& key, int32_t value, FONT_FEATURES_LIST& fontFeatures) {
-                    fontFeatures.emplace_back(std::make_pair("swsh", value));
-                    fontFeatures.emplace_back(std::make_pair("cswh", value));
-                } },
-            { "ornaments",
-                [](const std::string& key, int32_t value, FONT_FEATURES_LIST& fontFeatures) {
-                    fontFeatures.emplace_back(std::make_pair("ornm", value));
-                } },
-            { "annotation",
-                [](const std::string& key, int32_t value, FONT_FEATURES_LIST& fontFeatures) {
-                    fontFeatures.emplace_back(std::make_pair("nalt", value));
-                } },
-        };
+    const std::unordered_map<std::string, void (*)(const std::string&, int32_t, FONT_FEATURES_LIST&)> operators = {
+        { "historical-forms",
+            [](const std::string& key, int32_t value, FONT_FEATURES_LIST& fontFeatures) {
+                fontFeatures.emplace_back(std::make_pair("hist", 1));
+            } },
+        { "stylistic",
+            [](const std::string& key, int32_t value, FONT_FEATURES_LIST& fontFeatures) {
+                fontFeatures.emplace_back(std::make_pair("salt", value));
+            } },
+        { "styleset",
+            [](const std::string& key, int32_t value, FONT_FEATURES_LIST& fontFeatures) {
+                // Convert value to ssxx, like 1 to ss01.
+                std::string temp = "0" + std::to_string(value);
+                fontFeatures.emplace_back(std::make_pair("ss" + temp.substr(temp.size() - 2, 2), 1));
+            } },
+        { "character-variant",
+            [](const std::string& key, int32_t value, FONT_FEATURES_LIST& fontFeatures) {
+                // Convert value to cvxx, like 1 to cv01.
+                std::string temp = "0" + std::to_string(value);
+                fontFeatures.emplace_back(std::make_pair("cv" + temp.substr(temp.size() - 2, 2), 1));
+            } },
+        { "swash",
+            [](const std::string& key, int32_t value, FONT_FEATURES_LIST& fontFeatures) {
+                fontFeatures.emplace_back(std::make_pair("swsh", value));
+                fontFeatures.emplace_back(std::make_pair("cswh", value));
+            } },
+        { "ornaments",
+            [](const std::string& key, int32_t value, FONT_FEATURES_LIST& fontFeatures) {
+                fontFeatures.emplace_back(std::make_pair("ornm", value));
+            } },
+        { "annotation",
+            [](const std::string& key, int32_t value, FONT_FEATURES_LIST& fontFeatures) {
+                fontFeatures.emplace_back(std::make_pair("nalt", value));
+            } },
+    };
     auto iter = operators.find(key);
     if (iter != operators.end()) {
         iter->second(key, value, fontFeatures);
@@ -222,14 +218,10 @@ bool ParseFontVariantEastAsian(const std::string& fontVariant, FONT_FEATURES_LIS
 
     const std::unordered_map<std::string, void (*)(FONT_FEATURES_LIST&)> operators = {
         { "ruby", [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("ruby", 1)); } },
-        { "jis78",
-            [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("jp78", 1)); } },
-        { "jis83",
-            [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("jp83", 1)); } },
-        { "jis90",
-            [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("jp90", 1)); } },
-        { "jis04",
-            [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("jp04", 1)); } },
+        { "jis78", [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("jp78", 1)); } },
+        { "jis83", [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("jp83", 1)); } },
+        { "jis90", [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("jp90", 1)); } },
+        { "jis04", [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("jp04", 1)); } },
         { "simplified",
             [](FONT_FEATURES_LIST& fontFeatures) { fontFeatures.emplace_back(std::make_pair("smpl", 1)); } },
         { "traditional",
@@ -300,8 +292,7 @@ FONT_FEATURES_LIST ParseFontVariants(const std::string& fontVariants)
     return fontFeatures;
 }
 
-void ParseFontFeatureSetting(
-    const std::string& fontFeatureSetting, FONT_FEATURES_LIST& fontFeatures)
+void ParseFontFeatureSetting(const std::string& fontFeatureSetting, FONT_FEATURES_LIST& fontFeatures)
 {
     if (fontFeatureSetting.empty()) {
         return;
@@ -354,7 +345,7 @@ ACE_FORCE_EXPORT FONT_FEATURES_LIST ParseFontFeatureSettings(const std::string& 
 std::string UnParseFontFeatureSetting(const FONT_FEATURES_LIST& fontFeatureSettings)
 {
     std::stringstream strTemp;
-    for (const auto& kv:fontFeatureSettings) {
+    for (const auto& kv : fontFeatureSettings) {
         strTemp << kv.first << " " << kv.second << ",";
     }
     std::string fontFeatures = strTemp.str();

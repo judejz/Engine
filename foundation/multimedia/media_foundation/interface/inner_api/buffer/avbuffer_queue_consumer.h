@@ -23,23 +23,25 @@ namespace Media {
 
 class AVBufferQueueConsumer : public RefBase {
 public:
-    ~AVBufferQueueConsumer() override = default;
-    AVBufferQueueConsumer(const AVBufferQueueConsumer&) = delete;
+  ~AVBufferQueueConsumer() override = default;
+  AVBufferQueueConsumer(const AVBufferQueueConsumer &) = delete;
 
-    virtual uint32_t GetQueueSize() = 0;
-    virtual Status SetQueueSize(uint32_t size) = 0;
-    virtual bool IsBufferInQueue(const std::shared_ptr<AVBuffer>& buffer) = 0;
+  virtual uint32_t GetQueueSize() = 0;
+  virtual Status SetQueueSize(uint32_t size) = 0;
+  virtual bool IsBufferInQueue(const std::shared_ptr<AVBuffer> &buffer) = 0;
 
-    virtual Status AcquireBuffer(std::shared_ptr<AVBuffer>& outBuffer) = 0;
-    virtual Status ReleaseBuffer(const std::shared_ptr<AVBuffer>& inBuffer) = 0;
+  virtual Status AcquireBuffer(std::shared_ptr<AVBuffer> &outBuffer) = 0;
+  virtual Status ReleaseBuffer(const std::shared_ptr<AVBuffer> &inBuffer) = 0;
 
-    virtual Status AttachBuffer(std::shared_ptr<AVBuffer>& inBuffer, bool isFilled) = 0;
-    virtual Status DetachBuffer(const std::shared_ptr<AVBuffer>& outBuffer) = 0;
+  virtual Status AttachBuffer(std::shared_ptr<AVBuffer> &inBuffer,
+                              bool isFilled) = 0;
+  virtual Status DetachBuffer(const std::shared_ptr<AVBuffer> &outBuffer) = 0;
 
-    virtual Status SetBufferAvailableListener(sptr<IConsumerListener>& listener) = 0;
+  virtual Status
+  SetBufferAvailableListener(sptr<IConsumerListener> &listener) = 0;
 
 protected:
-    AVBufferQueueConsumer() = default;
+  AVBufferQueueConsumer() = default;
 };
 
 } // namespace Media

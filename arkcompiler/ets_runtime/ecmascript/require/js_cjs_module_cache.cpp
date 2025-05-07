@@ -20,39 +20,36 @@
 #include "ecmascript/tagged_hash_table.h"
 
 namespace panda::ecmascript {
-JSHandle<CjsModuleCache> CjsModuleCache::PutIfAbsentAndReset(const JSThread *thread,
-                                                             const JSHandle<CjsModuleCache> &dictionary,
-                                                             const JSHandle<JSTaggedValue> &key,
-                                                             const JSHandle<JSTaggedValue> &value)
-{
-    int entry = dictionary->FindEntry(key.GetTaggedValue());
-    if (entry != -1) {
-        return ResetModule(thread, dictionary, key, value);
-    }
+JSHandle<CjsModuleCache> CjsModuleCache::PutIfAbsentAndReset(
+    const JSThread *thread, const JSHandle<CjsModuleCache> &dictionary,
+    const JSHandle<JSTaggedValue> &key, const JSHandle<JSTaggedValue> &value) {
+  int entry = dictionary->FindEntry(key.GetTaggedValue());
+  if (entry != -1) {
+    return ResetModule(thread, dictionary, key, value);
+  }
 
-    // Check whether the dictionary should be extended.
-    JSHandle<CjsModuleCache> newDictionary(HashTable::GrowHashTable(thread, dictionary));
+  // Check whether the dictionary should be extended.
+  JSHandle<CjsModuleCache> newDictionary(
+      HashTable::GrowHashTable(thread, dictionary));
 
-    // Compute the key object.
-    int hash = static_cast<int>(Hash(key.GetTaggedValue()));
-    entry = newDictionary->FindInsertIndex(hash);
-    newDictionary->SetEntry(thread, entry, key, value);
-    newDictionary->IncreaseEntries(thread);
+  // Compute the key object.
+  int hash = static_cast<int>(Hash(key.GetTaggedValue()));
+  entry = newDictionary->FindInsertIndex(hash);
+  newDictionary->SetEntry(thread, entry, key, value);
+  newDictionary->IncreaseEntries(thread);
 
-    return newDictionary;
+  return newDictionary;
 }
 
-JSHandle<CjsModuleCache> CjsModuleCache::ResetModule(const JSThread *thread,
-                                                     const JSHandle<CjsModuleCache> &dictionary,
-                                                     const JSHandle<JSTaggedValue> &key,
-                                                     const JSHandle<JSTaggedValue> &value)
-{
-    int entry = dictionary->FindEntry(key.GetTaggedValue());
-    ASSERT(entry != -1);
-    if (entry == -1) {
-        LOG_FULL(FATAL) << "CjsModuleCache::ResetModule Failed";
-    }
-    dictionary->SetEntry(thread, entry, key, value);
-    return dictionary;
+JSHandle<CjsModuleCache> CjsModuleCache::ResetModule(
+    const JSThread *thread, const JSHandle<CjsModuleCache> &dictionary,
+    const JSHandle<JSTaggedValue> &key, const JSHandle<JSTaggedValue> &value) {
+  int entry = dictionary->FindEntry(key.GetTaggedValue());
+  ASSERT(entry != -1);
+  if (entry == -1) {
+    LOG_FULL(FATAL) << "CjsModuleCache::ResetModule Failed";
+  }
+  dictionary->SetEntry(thread, entry, key, value);
+  return dictionary;
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

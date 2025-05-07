@@ -15,21 +15,22 @@
 
 #include "drawable/rs_canvas_drawing_render_node_drawable.h"
 
+#include "offscreen_render/rs_offscreen_render_thread.h"
+
 #include "common/rs_background_thread.h"
 #include "common/rs_common_def.h"
-#include "offscreen_render/rs_offscreen_render_thread.h"
 #include "params/rs_canvas_drawing_render_params.h"
+#include "pipeline/parallel_render/rs_sub_thread_manager.h"
 #include "pipeline/rs_main_thread.h"
 #include "pipeline/rs_task_dispatcher.h"
 #include "pipeline/rs_uni_render_thread.h"
 #include "pipeline/rs_uni_render_util.h"
 #include "pipeline/sk_resource_manager.h"
-#include "pipeline/parallel_render/rs_sub_thread_manager.h"
 #include "platform/common/rs_log.h"
 
 namespace OHOS::Rosen::DrawableV2 {
 namespace {
-    constexpr int EDGE_WIDTH_LIMIT = 1000;
+constexpr int EDGE_WIDTH_LIMIT = 1000;
 }
 RSCanvasDrawingRenderNodeDrawable::Registrar RSCanvasDrawingRenderNodeDrawable::instance_;
 
@@ -90,8 +91,9 @@ void RSCanvasDrawingRenderNodeDrawable::OnDraw(Drawing::Canvas& canvas)
         // The second param is null, 0 is an invalid value.
         RSUniRenderUtil::ClearNodeCacheSurface(std::move(surface), nullptr, idx, 0);
     };
-    auto threadId = paintFilterCanvas->GetIsParallelCanvas() ?
-        RSSubThreadManager::Instance()->GetReThreadIndexMap()[threadIdx] : RSUniRenderThread::Instance().GetTid();
+    auto threadId = paintFilterCanvas->GetIsParallelCanvas()
+                        ? RSSubThreadManager::Instance()->GetReThreadIndexMap()[threadIdx]
+                        : RSUniRenderThread::Instance().GetTid();
     SetSurfaceClearFunc({ threadIdx, clearFunc }, threadId);
 
     auto& bounds = params->GetBounds();
@@ -131,8 +133,8 @@ void RSCanvasDrawingRenderNodeDrawable::DrawRenderContent(Drawing::Canvas& canva
     }
     auto& frameRect = params->GetFrameRect();
     if (RSPropertiesPainter::GetGravityMatrix(params->GetFrameGravity(),
-        { frameRect.GetLeft(), frameRect.GetTop(), frameRect.GetWidth(), frameRect.GetHeight() },
-        params->GetBounds().GetWidth(), params->GetBounds().GetHeight(), mat)) {
+            { frameRect.GetLeft(), frameRect.GetTop(), frameRect.GetWidth(), frameRect.GetHeight() },
+            params->GetBounds().GetWidth(), params->GetBounds().GetHeight(), mat)) {
         canvas.ConcatMatrix(mat);
     }
     auto ctx = RSUniRenderThread::Instance().GetRSRenderThreadParams()->GetContext();
@@ -143,8 +145,7 @@ void RSCanvasDrawingRenderNodeDrawable::DrawRenderContent(Drawing::Canvas& canva
         return;
     }
 
-    auto samplingOptions = Drawing::SamplingOptions(Drawing::FilterMode::LINEAR,
-        Drawing::MipmapMode::LINEAR);
+    auto samplingOptions = Drawing::SamplingOptions(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::LINEAR);
     Drawing::Paint paint;
     paint.SetStyle(Drawing::Paint::PaintStyle::PAINT_FILL);
     canvas.AttachPaint(paint);
@@ -230,8 +231,8 @@ bool RSCanvasDrawingRenderNodeDrawable::InitSurfaceForVK(int width, int height, 
     return true;
 }
 
-void RSCanvasDrawingRenderNodeDrawable::FlushForGL(float width, float height, std::shared_ptr<RSContext> context,
-    NodeId nodeId, RSPaintFilterCanvas& rscanvas)
+void RSCanvasDrawingRenderNodeDrawable::FlushForGL(
+    float width, float height, std::shared_ptr<RSContext> context, NodeId nodeId, RSPaintFilterCanvas& rscanvas)
 {
     if (!recordingCanvas_) {
         if (rscanvas.GetParallelThreadIdx() != curThreadInfo_.first) {
@@ -244,7 +245,7 @@ void RSCanvasDrawingRenderNodeDrawable::FlushForGL(float width, float height, st
                 return;
             }
             Drawing::TextureOrigin origin = Drawing::TextureOrigin::BOTTOM_LEFT;
-            Drawing::BitmapFormat info = Drawing::BitmapFormat{ image_->GetColorType(), image_->GetAlphaType() };
+            Drawing::BitmapFormat info = Drawing::BitmapFormat { image_->GetColorType(), image_->GetAlphaType() };
             SharedTextureContext* sharedContext = new SharedTextureContext(image_); // last image
             image_ = std::make_shared<Drawing::Image>();
             ReleaseCaptureImage();
@@ -276,8 +277,8 @@ void RSCanvasDrawingRenderNodeDrawable::FlushForGL(float width, float height, st
     }
 }
 
-void RSCanvasDrawingRenderNodeDrawable::FlushForVK(float width, float height, std::shared_ptr<RSContext> context,
-    NodeId nodeId, RSPaintFilterCanvas& rscanvas)
+void RSCanvasDrawingRenderNodeDrawable::FlushForVK(
+    float width, float height, std::shared_ptr<RSContext> context, NodeId nodeId, RSPaintFilterCanvas& rscanvas)
 {
     if (!recordingCanvas_) {
         image_ = surface_->GetImageSnapshot();
@@ -291,8 +292,8 @@ void RSCanvasDrawingRenderNodeDrawable::FlushForVK(float width, float height, st
     }
 }
 
-void RSCanvasDrawingRenderNodeDrawable::Flush(float width, float height, std::shared_ptr<RSContext> context,
-    NodeId nodeId, RSPaintFilterCanvas& rscanvas)
+void RSCanvasDrawingRenderNodeDrawable::Flush(
+    float width, float height, std::shared_ptr<RSContext> context, NodeId nodeId, RSPaintFilterCanvas& rscanvas)
 {
 #if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
     if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
@@ -305,8 +306,8 @@ void RSCanvasDrawingRenderNodeDrawable::Flush(float width, float height, std::sh
 #endif
 }
 
-void RSCanvasDrawingRenderNodeDrawable::ProcessCPURenderInBackgroundThread(std::shared_ptr<Drawing::DrawCmdList> cmds,
-    std::shared_ptr<RSContext> ctx, NodeId nodeId)
+void RSCanvasDrawingRenderNodeDrawable::ProcessCPURenderInBackgroundThread(
+    std::shared_ptr<Drawing::DrawCmdList> cmds, std::shared_ptr<RSContext> ctx, NodeId nodeId)
 {
     auto surface = surface_;
     auto drawable = RSRenderNodeDrawableAdapter::GetDrawableById(nodeId);
@@ -380,7 +381,7 @@ Drawing::Bitmap RSCanvasDrawingRenderNodeDrawable::GetBitmap(Drawing::GPUContext
     }
 #if (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
     Drawing::TextureOrigin origin = Drawing::TextureOrigin::BOTTOM_LEFT;
-    Drawing::BitmapFormat info = Drawing::BitmapFormat{ image_->GetColorType(), image_->GetAlphaType() };
+    Drawing::BitmapFormat info = Drawing::BitmapFormat { image_->GetColorType(), image_->GetAlphaType() };
     auto image = std::make_shared<Drawing::Image>();
     bool ret = image->BuildFromTexture(*grContext, backendTexture_.GetTextureInfo(), origin, info, nullptr);
     if (!ret) {
@@ -401,8 +402,7 @@ static bool WriteSkImageToPixelmap(std::shared_ptr<Drawing::Image> image, Drawin
         return false;
     }
     return image->ReadPixels(
-        info, pixelmap->GetWritablePixels(), pixelmap->GetRowStride(),
-        rect->GetLeft(), rect->GetTop());
+        info, pixelmap->GetWritablePixels(), pixelmap->GetRowStride(), rect->GetLeft(), rect->GetTop());
 }
 
 // use in IPC thread
@@ -449,7 +449,7 @@ bool RSCanvasDrawingRenderNodeDrawable::GetPixelmap(const std::shared_ptr<Media:
         }
         return false;
     } else {
-        Drawing::ImageInfo newInfo = Drawing::ImageInfo{ image->GetWidth(), image->GetHeight(),
+        Drawing::ImageInfo newInfo = Drawing::ImageInfo { image->GetWidth(), image->GetHeight(),
             Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
         surface = Drawing::Surface::MakeRenderTarget(grContext.get(), false, newInfo);
         if (!surface) {
@@ -515,7 +515,7 @@ void RSCanvasDrawingRenderNodeDrawable::DrawCaptureImage(RSPaintFilterCanvas& ca
         return;
     }
     Drawing::TextureOrigin origin = Drawing::TextureOrigin::BOTTOM_LEFT;
-    Drawing::BitmapFormat info = Drawing::BitmapFormat{ image_->GetColorType(), image_->GetAlphaType() };
+    Drawing::BitmapFormat info = Drawing::BitmapFormat { image_->GetColorType(), image_->GetAlphaType() };
     SharedTextureContext* sharedContext = new SharedTextureContext(image_);
     captureImage_ = std::make_shared<Drawing::Image>();
     bool ret = captureImage_->BuildFromTexture(*canvas.GetGPUContext(), backendTexture_.GetTextureInfo(), origin, info,
@@ -563,7 +563,7 @@ bool RSCanvasDrawingRenderNodeDrawable::ResetSurfaceForVK(int width, int height,
         auto vkTextureInfo = backendTexture_.GetTextureInfo().GetVKTextureInfo();
         if (vulkanCleanupHelper_ == nullptr) {
             vulkanCleanupHelper_ = new NativeBufferUtils::VulkanCleanupHelper(
-            RsVulkanContext::GetSingleton(), vkTextureInfo->vkImage, vkTextureInfo->vkAlloc.memory);
+                RsVulkanContext::GetSingleton(), vkTextureInfo->vkImage, vkTextureInfo->vkAlloc.memory);
             isNewCreate = true;
         }
         surface_ = Drawing::Surface::MakeFromBackendTexture(gpuContext.get(), backendTexture_.GetTextureInfo(),
@@ -663,8 +663,8 @@ bool RSCanvasDrawingRenderNodeDrawable::ReuseBackendTexture(int width, int heigh
     return true;
 }
 
-bool RSCanvasDrawingRenderNodeDrawable::GetCurrentContextAndImage(std::shared_ptr<Drawing::GPUContext>& grContext,
-    std::shared_ptr<Drawing::Image>& image, const uint64_t tid)
+bool RSCanvasDrawingRenderNodeDrawable::GetCurrentContextAndImage(
+    std::shared_ptr<Drawing::GPUContext>& grContext, std::shared_ptr<Drawing::Image>& image, const uint64_t tid)
 {
     if (tid == preThreadInfo_.first) {
         grContext = canvas_->GetGPUContext();
@@ -685,7 +685,7 @@ bool RSCanvasDrawingRenderNodeDrawable::GetCurrentContextAndImage(std::shared_pt
             return false;
         }
         Drawing::TextureOrigin origin = Drawing::TextureOrigin::BOTTOM_LEFT;
-        Drawing::BitmapFormat info = Drawing::BitmapFormat{ image_->GetColorType(), image_->GetAlphaType() };
+        Drawing::BitmapFormat info = Drawing::BitmapFormat { image_->GetColorType(), image_->GetAlphaType() };
         image = std::make_shared<Drawing::Image>();
         bool ret = image->BuildFromTexture(*grContext, backendTexture_.GetTextureInfo(), origin, info, nullptr);
         if (!ret) {
@@ -700,7 +700,8 @@ bool RSCanvasDrawingRenderNodeDrawable::ResetSurfaceWithTexture(int width, int h
 {
     if (width > EDGE_WIDTH_LIMIT) {
         RS_LOGI("RSCanvasDrawingRenderNodeDrawable::ResetSurfaceWithTexture id:%{public}" PRIu64 " "
-            "width:%{public}d height:%{public}d ", nodeId_, width, height);
+                "width:%{public}d height:%{public}d ",
+            nodeId_, width, height);
     }
     auto preMatrix = canvas_->GetTotalMatrix();
     auto preDeviceClipBounds = canvas_->GetDeviceClipBounds();
@@ -725,8 +726,8 @@ bool RSCanvasDrawingRenderNodeDrawable::ResetSurfaceWithTexture(int width, int h
     Drawing::BitmapFormat bitmapFormat = { image_->GetColorType(), image_->GetAlphaType() };
     SharedTextureContext* sharedContext = new SharedTextureContext(image_); // will move image
     auto preImageInNewContext = std::make_shared<Drawing::Image>();
-    if (!preImageInNewContext->BuildFromTexture(*canvas.GetGPUContext(), backendTexture_.GetTextureInfo(),
-        origin, bitmapFormat, nullptr, SKResourceManager::DeleteSharedTextureContext, sharedContext)) {
+    if (!preImageInNewContext->BuildFromTexture(*canvas.GetGPUContext(), backendTexture_.GetTextureInfo(), origin,
+            bitmapFormat, nullptr, SKResourceManager::DeleteSharedTextureContext, sharedContext)) {
         RS_LOGE("RSCanvasDrawingRenderNodeDrawable::ResetSurfaceWithTexture preImageInNewContext is nullptr");
         ClearPreSurface(preSurface);
         return false;
@@ -734,7 +735,7 @@ bool RSCanvasDrawingRenderNodeDrawable::ResetSurfaceWithTexture(int width, int h
     if (RSSystemProperties::GetRecordingEnabled()) {
         if (preImageInNewContext->IsTextureBacked()) {
             RS_LOGI("RSCanvasDrawingRenderNodeDrawable::ResetSurfaceWithTexture preImageInNewContext "
-                "from texture to raster image");
+                    "from texture to raster image");
             preImageInNewContext = preImageInNewContext->MakeRasterImage();
         }
     }
@@ -756,6 +757,5 @@ bool RSCanvasDrawingRenderNodeDrawable::ResetSurfaceWithTexture(int width, int h
     return true;
 }
 #endif
-
 
 } // namespace OHOS::Rosen::DrawableV2

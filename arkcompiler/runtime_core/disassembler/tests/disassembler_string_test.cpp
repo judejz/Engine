@@ -31,8 +31,7 @@ public:
     void SetUp() {};
     void TearDown() {};
 
-    bool ValidateString(const std::vector<std::string> &strings,
-                        const std::vector<std::string> &expected_strings)
+    bool ValidateString(const std::vector<std::string> &strings, const std::vector<std::string> &expected_strings)
     {
         for (const auto &expected_string : expected_strings) {
             const auto string_iter = std::find(strings.begin(), strings.end(), expected_string);
@@ -46,11 +45,11 @@ public:
 };
 
 /**
-* @tc.name: disassembler_string_test_001
-* @tc.desc: get existed string.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_string_test_001
+ * @tc.desc: get existed string.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisassemblerStringTest, disassembler_string_test_001, TestSize.Level1)
 {
     std::vector<std::string> expected_strings = {"ClassA", "prototype", "str", "test"};
@@ -62,11 +61,11 @@ HWTEST_F(DisassemblerStringTest, disassembler_string_test_001, TestSize.Level1)
 }
 
 /**
-* @tc.name: disassembler_string_test_002
-* @tc.desc: get not existed string.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_string_test_002
+ * @tc.desc: get not existed string.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisassemblerStringTest, disassembler_string_test_002, TestSize.Level1)
 {
     std::vector<std::string> expected_strings = {"Student", "name", "prototype", "student_name"};
@@ -77,4 +76,4 @@ HWTEST_F(DisassemblerStringTest, disassembler_string_test_002, TestSize.Level1)
     EXPECT_TRUE(has_string);
 }
 
-};
+};  // namespace panda::disasm

@@ -27,7 +27,7 @@ extern "C" {
 
 #define RSA_ALG_NAME "RSA"
 
-HcfResult DuplicateRsa(RSA *rsa, bool needPrivate,  RSA **dupRsa);
+HcfResult DuplicateRsa(RSA *rsa, bool needPrivate, RSA **dupRsa);
 
 EVP_PKEY *NewEvpPkeyByRsa(RSA *rsa, bool withDuplicate);
 

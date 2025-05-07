@@ -25,17 +25,17 @@ namespace MediaAVCodec {
  * @version 3.1
  */
 enum AudioSampleFormat : int32_t {
-    SAMPLE_U8 = 0,
-    SAMPLE_S16LE = 1,
-    SAMPLE_S24LE = 2,
-    SAMPLE_S32LE = 3,
-    SAMPLE_F32LE = 4,
-    SAMPLE_U8P = 5,
-    SAMPLE_S16P = 6,
-    SAMPLE_S24P = 7,
-    SAMPLE_S32P = 8,
-    SAMPLE_F32P = 9,
-    INVALID_WIDTH = -1
+  SAMPLE_U8 = 0,
+  SAMPLE_S16LE = 1,
+  SAMPLE_S24LE = 2,
+  SAMPLE_S32LE = 3,
+  SAMPLE_F32LE = 4,
+  SAMPLE_U8P = 5,
+  SAMPLE_S16P = 6,
+  SAMPLE_S24P = 7,
+  SAMPLE_S32P = 8,
+  SAMPLE_F32P = 9,
+  INVALID_WIDTH = -1
 };
 
 /**
@@ -46,13 +46,13 @@ enum AudioSampleFormat : int32_t {
  * @version 3.1
  */
 enum AACProfile : int32_t {
-    AAC_PROFILE_LC = 0,
-    AAC_PROFILE_ELD = 1,
-    AAC_PROFILE_ERLC = 2,
-    AAC_PROFILE_HE = 3,
-    AAC_PROFILE_HE_V2 = 4,
-    AAC_PROFILE_LD = 5,
-    AAC_PROFILE_MAIN = 6,
+  AAC_PROFILE_LC = 0,
+  AAC_PROFILE_ELD = 1,
+  AAC_PROFILE_ERLC = 2,
+  AAC_PROFILE_HE = 3,
+  AAC_PROFILE_HE_V2 = 4,
+  AAC_PROFILE_LD = 5,
+  AAC_PROFILE_MAIN = 6,
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

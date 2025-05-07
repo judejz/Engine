@@ -23,36 +23,32 @@
 
 namespace panda::es2panda::ir {
 
-void ChainExpression::Iterate(const NodeTraverser &cb) const
-{
-    cb(expression_);
+void ChainExpression::Iterate(const NodeTraverser &cb) const {
+  cb(expression_);
 }
 
-void ChainExpression::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ChainExpression"}, {"expression", expression_}});
+void ChainExpression::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "ChainExpression"}, {"expression", expression_}});
 }
 
-void ChainExpression::Compile(compiler::PandaGen *pg) const
-{
-    compiler::OptionalChain chain(pg, this);
+void ChainExpression::Compile(compiler::PandaGen *pg) const {
+  compiler::OptionalChain chain(pg, this);
 
-    if (expression_->IsMemberExpression()) {
-        expression_->AsMemberExpression()->Compile(pg);
-    } else {
-        assert(expression_->IsCallExpression());
-        expression_->AsCallExpression()->Compile(pg);
-    }
+  if (expression_->IsMemberExpression()) {
+    expression_->AsMemberExpression()->Compile(pg);
+  } else {
+    assert(expression_->IsCallExpression());
+    expression_->AsCallExpression()->Compile(pg);
+  }
 }
 
-checker::Type *ChainExpression::Check(checker::Checker *checker) const
-{
-    return expression_->Check(checker);
+checker::Type *ChainExpression::Check(checker::Checker *checker) const {
+  return expression_->Check(checker);
 }
 
-void ChainExpression::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    expression_ = std::get<ir::AstNode *>(cb(expression_))->AsExpression();
+void ChainExpression::UpdateSelf(const NodeUpdater &cb,
+                                 [[maybe_unused]] binder::Binder *binder) {
+  expression_ = std::get<ir::AstNode *>(cb(expression_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

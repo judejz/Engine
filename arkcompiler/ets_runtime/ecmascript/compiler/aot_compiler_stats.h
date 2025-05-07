@@ -19,8 +19,8 @@
 #include "ecmascript/log.h"
 #include "ecmascript/log_wrapper.h"
 
-#include <ctime>
 #include <chrono>
+#include <ctime>
 #include <string>
 
 namespace panda::ecmascript {
@@ -29,105 +29,60 @@ using Duration = std::chrono::duration<uint64_t, std::nano>;
 
 class AotCompilerStats {
 public:
-    AotCompilerStats() {};
-    ~AotCompilerStats() = default;
+  AotCompilerStats(){};
+  ~AotCompilerStats() = default;
 
-    void SetBundleName(std::string bundleName)
-    {
-        bundleName_ = bundleName;
-    }
+  void SetBundleName(std::string bundleName) { bundleName_ = bundleName; }
 
-    std::string GetBundleName() const
-    {
-        return bundleName_;
-    }
+  std::string GetBundleName() const { return bundleName_; }
 
-    void SetPgoPath(std::string pgoFilePath)
-    {
-        pgoFilePath_ = pgoFilePath;
-    }
+  void SetPgoPath(std::string pgoFilePath) { pgoFilePath_ = pgoFilePath; }
 
-    std::string GetPgoPath() const
-    {
-        return pgoFilePath_;
-    }
+  std::string GetPgoPath() const { return pgoFilePath_; }
 
-    void SetAotFilePath(std::string aotFilePath)
-    {
-        aotFilePath_ = aotFilePath;
-    }
+  void SetAotFilePath(std::string aotFilePath) { aotFilePath_ = aotFilePath; }
 
-    std::string GetAotFilePath() const
-    {
-        return aotFilePath_;
-    }
+  std::string GetAotFilePath() const { return aotFilePath_; }
 
-    void StartCompiler()
-    {
-        start_ = Clock::now();
-    }
+  void StartCompiler() { start_ = Clock::now(); }
 
-    void EndCompiler()
-    {
-        end_ = Clock::now();
-    }
+  void EndCompiler() { end_ = Clock::now(); }
 
-    float GetTotalTime() const
-    {
-        auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end_ - start_);
-        return (float) duration.count() / SECOND_TIME;
-    }
+  float GetTotalTime() const {
+    auto duration =
+        std::chrono::duration_cast<std::chrono::microseconds>(end_ - start_);
+    return (float)duration.count() / SECOND_TIME;
+  }
 
-    void SetIsLiteCg(bool litecg)
-    {
-        isLiteCg_ = litecg;
-    }
+  void SetIsLiteCg(bool litecg) { isLiteCg_ = litecg; }
 
-    bool IsLiteCg() const
-    {
-        return isLiteCg_;
-    }
+  bool IsLiteCg() const { return isLiteCg_; }
 
-    void SetCompilerMethodCount(uint32_t count)
-    {
-        compilerMethodCount_ += count;
-    }
+  void SetCompilerMethodCount(uint32_t count) { compilerMethodCount_ += count; }
 
-    uint32_t GetCompilerMethodCount() const
-    {
-        return compilerMethodCount_;
-    }
+  uint32_t GetCompilerMethodCount() const { return compilerMethodCount_; }
 
-    void SetPgoFileLegal(bool legal)
-    {
-        pgoFileLegal_ = legal;
-    }
+  void SetPgoFileLegal(bool legal) { pgoFileLegal_ = legal; }
 
-    bool GetPgoFileLegal() const
-    {
-        return pgoFileLegal_;
-    }
+  bool GetPgoFileLegal() const { return pgoFileLegal_; }
 
-    void PrintCompilerStatsLog();
+  void PrintCompilerStatsLog();
 
 private:
-    void SendSysEvent() const;
-    bool IsLongTimeCompiler() const
-    {
-        return GetTotalTime() > longTime_;
-    }
+  void SendSysEvent() const;
+  bool IsLongTimeCompiler() const { return GetTotalTime() > longTime_; }
 
-    std::string bundleName_ = "";
-    std::string pgoFilePath_ = "";
-    std::string aotFilePath_ = "";
-    Clock::time_point start_;
-    Clock::time_point end_;
-    bool isLiteCg_ = false;
-    uint32_t compilerMethodCount_ = 0;
-    bool pgoFileLegal_ = true;
-    float longTime_ = 120;
-    static constexpr uint32_t SECOND_TIME = 1000000;
+  std::string bundleName_ = "";
+  std::string pgoFilePath_ = "";
+  std::string aotFilePath_ = "";
+  Clock::time_point start_;
+  Clock::time_point end_;
+  bool isLiteCg_ = false;
+  uint32_t compilerMethodCount_ = 0;
+  bool pgoFileLegal_ = true;
+  float longTime_ = 120;
+  static constexpr uint32_t SECOND_TIME = 1000000;
 };
-}
+} // namespace panda::ecmascript
 
 #endif // ECMASCRIPT_AOT_COMPILER_STATS_H

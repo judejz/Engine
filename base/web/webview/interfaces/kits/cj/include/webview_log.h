@@ -27,19 +27,19 @@
 #define LOG_DOMAIN 0xD001650
 #define LOG_TAG "Rdb"
 
-#define WEBVIEWLOGI(...)                                           \
-if (HiLogIsLoggable(LOG_DOMAIN, LOG_TAG, LOG_INFO)) {       \
-    HILOG_INFO(LOG_CORE, ##__VA_ARGS__);                    \
-}
+#define WEBVIEWLOGI(...)                                  \
+    if (HiLogIsLoggable(LOG_DOMAIN, LOG_TAG, LOG_INFO)) { \
+        HILOG_INFO(LOG_CORE, ##__VA_ARGS__);              \
+    }
 
-#define WEBVIEWLOGE(...)                                           \
-if (HiLogIsLoggable(LOG_DOMAIN, LOG_TAG, LOG_ERROR)) {      \
-    HILOG_ERROR(LOG_CORE, __VA_ARGS__);                     \
-}
+#define WEBVIEWLOGE(...)                                   \
+    if (HiLogIsLoggable(LOG_DOMAIN, LOG_TAG, LOG_ERROR)) { \
+        HILOG_ERROR(LOG_CORE, __VA_ARGS__);                \
+    }
 
-#define WEBVIEWLOGD(...)                                           \
-if (HiLogIsLoggable(LOG_DOMAIN, LOG_TAG, LOG_DEBUG)) {      \
-    HILOG_ERROR(LOG_CORE, __VA_ARGS__);                     \
-}
+#define WEBVIEWLOGD(...)                                   \
+    if (HiLogIsLoggable(LOG_DOMAIN, LOG_TAG, LOG_DEBUG)) { \
+        HILOG_ERROR(LOG_CORE, __VA_ARGS__);                \
+    }
 
 #endif // OHOS_WEBVIEW_NATIVE_LOG_H

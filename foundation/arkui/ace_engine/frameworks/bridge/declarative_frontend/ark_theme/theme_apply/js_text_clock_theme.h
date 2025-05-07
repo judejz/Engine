@@ -30,7 +30,7 @@ public:
         }
     }
 
-    static bool ObtainTextColor(Color &color)
+    static bool ObtainTextColor(Color& color)
     {
         if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
             color = themeColors->FontSecondary();

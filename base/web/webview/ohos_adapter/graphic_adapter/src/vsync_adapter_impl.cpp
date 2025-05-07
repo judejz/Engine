@@ -25,7 +25,7 @@ namespace OHOS::NWeb {
 namespace {
 const std::string THREAD_NAME = "VSync-webview";
 constexpr int32_t WEBVIEW_FRAME_RATE_TYPE = 4;
-}
+} // namespace
 
 void (*VSyncAdapterImpl::callback_)() = nullptr;
 void (*VSyncAdapterImpl::onVsyncEndCallback_)() = nullptr;
@@ -37,8 +37,8 @@ VSyncAdapterImpl::~VSyncAdapterImpl()
         auto runner = vsyncHandler_->GetEventRunner();
         if (runner) {
             runner->Stop();
-            ResSchedClientAdapter::ReportKeyThread(ResSchedStatusAdapter::THREAD_DESTROYED,
-                getprocpid(), runner->GetKernelThreadId(), ResSchedRoleAdapter::USER_INTERACT);
+            ResSchedClientAdapter::ReportKeyThread(ResSchedStatusAdapter::THREAD_DESTROYED, getprocpid(),
+                runner->GetKernelThreadId(), ResSchedRoleAdapter::USER_INTERACT);
         }
         vsyncHandler_ = nullptr;
     }
@@ -61,8 +61,8 @@ VSyncErrorCode VSyncAdapterImpl::Init()
         }
         auto& rsClient = OHOS::Rosen::RSInterfaces::GetInstance();
         frameRateLinker_ = OHOS::Rosen::RSFrameRateLinker::Create();
-        receiver_ = rsClient.CreateVSyncReceiver("NWeb_" + std::to_string(::getprocpid()),
-            frameRateLinker_->GetId(), vsyncHandler_);
+        receiver_ = rsClient.CreateVSyncReceiver(
+            "NWeb_" + std::to_string(::getprocpid()), frameRateLinker_->GetId(), vsyncHandler_);
         if (!receiver_) {
             WVLOG_E("CreateVSyncReceiver failed");
             return VSyncErrorCode::ERROR;
@@ -90,18 +90,18 @@ VSyncErrorCode VSyncAdapterImpl::RequestVsync(void* data, NWebVSyncCb cb)
         // so need to confirm it several times
         if (runner && runner->GetKernelThreadId() != 0) {
             if (!isGPUProcess_) {
-                ResSchedClientAdapter::ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED,
-                getprocpid(), runner->GetKernelThreadId(), ResSchedRoleAdapter::USER_INTERACT);
+                ResSchedClientAdapter::ReportKeyThread(ResSchedStatusAdapter::THREAD_CREATED, getprocpid(),
+                    runner->GetKernelThreadId(), ResSchedRoleAdapter::USER_INTERACT);
             } else {
                 AafwkBrowserClientAdapterImpl::GetInstance().ReportThread(ResSchedStatusAdapter::THREAD_CREATED,
-                getprocpid(), runner->GetKernelThreadId(), ResSchedRoleAdapter::USER_INTERACT);
+                    getprocpid(), runner->GetKernelThreadId(), ResSchedRoleAdapter::USER_INTERACT);
             }
             hasReportedKeyThread_ = true;
         }
     }
 
     std::lock_guard<std::mutex> lock(mtx_);
-    vsyncCallbacks_.insert({data, cb});
+    vsyncCallbacks_.insert({ data, cb });
 
     if (hasRequestedVsync_) {
         return VSyncErrorCode::SUCCESS;
@@ -172,7 +172,7 @@ void VSyncAdapterImpl::SetFrameRateLinkerEnable(bool enabled)
 
     if (frameRateLinker_) {
         if (!enabled) {
-            Rosen::FrameRateRange range = {0, RANGE_MAX_REFRESHRATE, 0, WEBVIEW_FRAME_RATE_TYPE};
+            Rosen::FrameRateRange range = { 0, RANGE_MAX_REFRESHRATE, 0, WEBVIEW_FRAME_RATE_TYPE };
             frameRateLinker_->UpdateFrameRateRangeImme(range);
         }
         frameRateLinker_->SetEnable(enabled);
@@ -182,7 +182,7 @@ void VSyncAdapterImpl::SetFrameRateLinkerEnable(bool enabled)
 
 void VSyncAdapterImpl::SetFramePreferredRate(int32_t preferredRate)
 {
-    Rosen::FrameRateRange range = {0, RANGE_MAX_REFRESHRATE, preferredRate, WEBVIEW_FRAME_RATE_TYPE};
+    Rosen::FrameRateRange range = { 0, RANGE_MAX_REFRESHRATE, preferredRate, WEBVIEW_FRAME_RATE_TYPE };
     if (frameRateLinker_ && frameRateLinker_->IsEnable()) {
         WVLOG_D("NWebWindowAdapter SetFramePreferredRate preferredRate=%{public}d", preferredRate);
         frameRateLinker_->UpdateFrameRateRangeImme(range);

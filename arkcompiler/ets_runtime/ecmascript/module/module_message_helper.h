@@ -22,13 +22,12 @@ namespace panda::ecmascript {
 
 class ModuleMessageHelper {
 public:
-    static inline CString VmModuleInfoMessage(JSThread *thread)
-    {
-        EcmaVM *vm = thread->GetEcmaVM();
-        return "bundleName:" + vm->GetBundleName() +
-               ", moduleName:" + vm->GetModuleName() +
-               ", assetPath:" + vm->GetAssetPath();
-    }
+  static inline CString VmModuleInfoMessage(JSThread *thread) {
+    EcmaVM *vm = thread->GetEcmaVM();
+    return "bundleName:" + vm->GetBundleName() +
+           ", moduleName:" + vm->GetModuleName() +
+           ", assetPath:" + vm->GetAssetPath();
+  }
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_MODULE_JS_SHARED_MODULE_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_MODULE_JS_SHARED_MODULE_H

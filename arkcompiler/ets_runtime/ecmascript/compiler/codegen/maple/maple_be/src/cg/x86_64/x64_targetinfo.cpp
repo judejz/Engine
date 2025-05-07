@@ -21,19 +21,16 @@
 #include <iostream>
 namespace maplebe {
 
-Target &getTheX64Target()
-{
-    static Target TheX64Target;
-    return TheX64Target;
+Target &getTheX64Target() {
+  static Target TheX64Target;
+  return TheX64Target;
 }
 
-extern "C" void MAPLEInitializeX64TargetInfo(MemPool *m)
-{
-    RegisterTarget X(getTheX64Target(), "x86");
-    RegisterCGFUnc<X64CG> Y(getTheX64Target());
-    RegisterDecoupledEmitter<X64Emitter> A(getTheX64Target(), m);
-    RegisterTargetMachine<X64TargetMachine> B(getTheX64Target(), m);
+extern "C" void MAPLEInitializeX64TargetInfo(MemPool *m) {
+  RegisterTarget X(getTheX64Target(), "x86");
+  RegisterCGFUnc<X64CG> Y(getTheX64Target());
+  RegisterDecoupledEmitter<X64Emitter> A(getTheX64Target(), m);
+  RegisterTargetMachine<X64TargetMachine> B(getTheX64Target(), m);
 }
 
-}
-
+} // namespace maplebe

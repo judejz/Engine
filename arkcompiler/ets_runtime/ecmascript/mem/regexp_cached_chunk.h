@@ -18,22 +18,21 @@
 
 #include "ecmascript/common.h"
 #include "ecmascript/log_wrapper.h"
-#include "ecmascript/mem/ecma_list.h"
 #include "ecmascript/mem/area.h"
 #include "ecmascript/mem/chunk.h"
+#include "ecmascript/mem/ecma_list.h"
 
 namespace panda::ecmascript {
 class NativeAreaAllocator;
 class RegExpCachedChunk : public Chunk {
 public:
+  explicit RegExpCachedChunk(JSThread *JSThread);
 
-    explicit RegExpCachedChunk(JSThread *JSThread);
-
-    NO_COPY_SEMANTIC(RegExpCachedChunk);
-    NO_MOVE_SEMANTIC(RegExpCachedChunk);
+  NO_COPY_SEMANTIC(RegExpCachedChunk);
+  NO_MOVE_SEMANTIC(RegExpCachedChunk);
 
 private:
-    JSThread *jsThread_ ;
+  JSThread *jsThread_;
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_MEM_REGEXP_CACHED_CHUNK_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_MEM_REGEXP_CACHED_CHUNK_H

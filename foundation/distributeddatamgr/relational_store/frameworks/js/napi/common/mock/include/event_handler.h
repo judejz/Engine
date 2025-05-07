@@ -15,23 +15,17 @@
 #ifndef DISTRIBUTEDDATAMGR_APPDATAMGR_EVENT_HANDLER_H
 #define DISTRIBUTEDDATAMGR_APPDATAMGR_EVENT_HANDLER_H
 
-#include <memory>
 #include <functional>
+#include <memory>
 namespace OHOS {
 namespace AppExecFwk {
 using Callback = std::function<void()>;
 class EventHandler {
 public:
-    static std::shared_ptr<EventHandler> Current()
-    {
-        return nullptr;
-    }
+  static std::shared_ptr<EventHandler> Current() { return nullptr; }
 
-    inline bool PostTask(const Callback &callback)
-    {
-        return false;
-    }
+  inline bool PostTask(const Callback &callback) { return false; }
 };
-}
-} // namespace OHOS::AppDataMgrJsKit
+} // namespace AppExecFwk
+} // namespace OHOS
 #endif // DISTRIBUTEDDATAMGR_APPDATAMGR_EVENT_HANDLER_H

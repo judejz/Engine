@@ -18,6 +18,7 @@
 
 #ifdef ROSEN_OHOS
 #include <GLES/gl.h>
+
 #include "EGL/egl.h"
 #include "EGL/eglext.h"
 #include "GLES2/gl2.h"
@@ -26,11 +27,12 @@
 
 #include "recording/draw_cmd.h"
 #include "recording/recording_canvas.h"
+
 #include "render/rs_image.h"
 
 #if defined(ROSEN_OHOS) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
-#include "surface_buffer.h"
 #include "external_window.h"
+#include "surface_buffer.h"
 #endif
 
 namespace OHOS {
@@ -65,21 +67,23 @@ public:
         const Drawing::AdaptiveImageInfo& imageInfo);
     RSExtendImageObject(const std::shared_ptr<Media::PixelMap>& pixelMap, const Drawing::AdaptiveImageInfo& imageInfo);
     ~RSExtendImageObject() override;
-    void Playback(Drawing::Canvas& canvas, const Drawing::Rect& rect,
-        const Drawing::SamplingOptions& sampling, bool isBackground = false) override;
-    bool Marshalling(Parcel &parcel) const;
-    static RSExtendImageObject *Unmarshalling(Parcel &parcel);
+    void Playback(Drawing::Canvas& canvas, const Drawing::Rect& rect, const Drawing::SamplingOptions& sampling,
+        bool isBackground = false) override;
+    bool Marshalling(Parcel& parcel) const;
+    static RSExtendImageObject* Unmarshalling(Parcel& parcel);
 #if defined(ROSEN_OHOS) && defined(RS_ENABLE_GL)
     bool GetDrawingImageFromSurfaceBuffer(Drawing::Canvas& canvas, SurfaceBuffer* surfaceBuffer);
 #endif
 #if defined(ROSEN_OHOS) && defined(RS_ENABLE_VK)
-    bool MakeFromTextureForVK(Drawing::Canvas& canvas, SurfaceBuffer *surfaceBuffer,
+    bool MakeFromTextureForVK(Drawing::Canvas& canvas, SurfaceBuffer* surfaceBuffer,
         const std::shared_ptr<Drawing::ColorSpace>& colorSpace = nullptr);
 #endif
     void SetNodeId(NodeId id) override;
     void SetPaint(Drawing::Paint paint) override;
+
 protected:
     std::shared_ptr<RSImage> rsImage_;
+
 private:
 #if defined(ROSEN_OHOS) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
     void PreProcessPixelMap(Drawing::Canvas& canvas, const std::shared_ptr<Media::PixelMap>& pixelMap,
@@ -102,14 +106,15 @@ private:
 class RSB_EXPORT RSExtendImageBaseObj : public Drawing::ExtendImageBaseObj {
 public:
     RSExtendImageBaseObj() = default;
-    RSExtendImageBaseObj(const std::shared_ptr<Media::PixelMap>& pixelMap, const Drawing::Rect& src,
-        const Drawing::Rect& dst);
+    RSExtendImageBaseObj(
+        const std::shared_ptr<Media::PixelMap>& pixelMap, const Drawing::Rect& src, const Drawing::Rect& dst);
     ~RSExtendImageBaseObj() override = default;
-    void Playback(Drawing::Canvas& canvas, const Drawing::Rect& rect,
-        const Drawing::SamplingOptions& sampling) override;
-    bool Marshalling(Parcel &parcel) const;
-    static RSExtendImageBaseObj *Unmarshalling(Parcel &parcel);
+    void Playback(
+        Drawing::Canvas& canvas, const Drawing::Rect& rect, const Drawing::SamplingOptions& sampling) override;
+    bool Marshalling(Parcel& parcel) const;
+    static RSExtendImageBaseObj* Unmarshalling(Parcel& parcel);
     void SetNodeId(NodeId id) override;
+
 protected:
     std::shared_ptr<RSImageBase> rsImage_;
 };
@@ -130,10 +135,11 @@ namespace Drawing {
 class DrawImageWithParmOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
-        ConstructorHandle(const OpDataHandle& objectHandle, const SamplingOptions& sampling,
-            const PaintHandle& paintHandle)
+        ConstructorHandle(
+            const OpDataHandle& objectHandle, const SamplingOptions& sampling, const PaintHandle& paintHandle)
             : OpItem(DrawOpItem::IMAGE_WITH_PARM_OPITEM), objectHandle(objectHandle), sampling(sampling),
-              paintHandle(paintHandle) {}
+              paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         OpDataHandle objectHandle;
         SamplingOptions sampling;
@@ -148,6 +154,7 @@ public:
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
     void SetNodeId(NodeId id) override;
+
 private:
     SamplingOptions sampling_;
     std::shared_ptr<ExtendImageObject> objectHandle_;
@@ -156,24 +163,26 @@ private:
 class DrawPixelMapWithParmOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
-        ConstructorHandle(const OpDataHandle& objectHandle, const SamplingOptions& sampling,
-            const PaintHandle& paintHandle)
+        ConstructorHandle(
+            const OpDataHandle& objectHandle, const SamplingOptions& sampling, const PaintHandle& paintHandle)
             : OpItem(DrawOpItem::PIXELMAP_WITH_PARM_OPITEM), objectHandle(objectHandle), sampling(sampling),
-              paintHandle(paintHandle) {}
+              paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         OpDataHandle objectHandle;
         SamplingOptions sampling;
         PaintHandle paintHandle;
     };
     DrawPixelMapWithParmOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
-    DrawPixelMapWithParmOpItem(const std::shared_ptr<Media::PixelMap>& pixelMap,
-        const AdaptiveImageInfo& rsImageInfo, const SamplingOptions& sampling, const Paint& paint);
+    DrawPixelMapWithParmOpItem(const std::shared_ptr<Media::PixelMap>& pixelMap, const AdaptiveImageInfo& rsImageInfo,
+        const SamplingOptions& sampling, const Paint& paint);
     ~DrawPixelMapWithParmOpItem() override = default;
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
     void SetNodeId(NodeId id) override;
+
 private:
     SamplingOptions sampling_;
     std::shared_ptr<ExtendImageObject> objectHandle_;
@@ -182,10 +191,11 @@ private:
 class DrawPixelMapRectOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
-        ConstructorHandle(const OpDataHandle& objectHandle, const SamplingOptions& sampling,
-            const PaintHandle& paintHandle)
+        ConstructorHandle(
+            const OpDataHandle& objectHandle, const SamplingOptions& sampling, const PaintHandle& paintHandle)
             : OpItem(DrawOpItem::PIXELMAP_RECT_OPITEM), objectHandle(objectHandle), sampling(sampling),
-              paintHandle(paintHandle) {}
+              paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         OpDataHandle objectHandle;
         SamplingOptions sampling;
@@ -200,6 +210,7 @@ public:
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
     void SetNodeId(NodeId id) override;
+
 private:
     SamplingOptions sampling_;
     std::shared_ptr<ExtendImageBaseObj> objectHandle_;
@@ -208,8 +219,7 @@ private:
 class DrawFuncOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
-        ConstructorHandle(uint32_t funcObjectId)
-            : OpItem(DrawOpItem::DRAW_FUNC_OPITEM), funcObjectId(funcObjectId) {}
+        ConstructorHandle(uint32_t funcObjectId) : OpItem(DrawOpItem::DRAW_FUNC_OPITEM), funcObjectId(funcObjectId) {}
         ~ConstructorHandle() override = default;
         uint32_t funcObjectId;
     };
@@ -220,6 +230,7 @@ public:
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
+
 private:
     std::shared_ptr<ExtendDrawFuncObj> objectHandle_;
 };
@@ -228,11 +239,11 @@ private:
 class DrawSurfaceBufferOpItem : public DrawWithPaintOpItem {
 public:
     struct ConstructorHandle : public OpItem {
-        ConstructorHandle(uint32_t surfaceBufferId, int offSetX, int offSetY, int width, int height,
-            pid_t pid, uint64_t uid, const PaintHandle& paintHandle)
+        ConstructorHandle(uint32_t surfaceBufferId, int offSetX, int offSetY, int width, int height, pid_t pid,
+            uint64_t uid, const PaintHandle& paintHandle)
             : OpItem(DrawOpItem::SURFACEBUFFER_OPITEM), surfaceBufferId(surfaceBufferId),
-            surfaceBufferInfo(nullptr, offSetX, offSetY, width, height, pid, uid),
-            paintHandle(paintHandle) {}
+              surfaceBufferInfo(nullptr, offSetX, offSetY, width, height, pid, uid), paintHandle(paintHandle)
+        {}
         ~ConstructorHandle() override = default;
         uint32_t surfaceBufferId;
         DrawingSurfaceBufferInfo surfaceBufferInfo;
@@ -241,13 +252,15 @@ public:
 
     DrawSurfaceBufferOpItem(const DrawCmdList& cmdList, ConstructorHandle* handle);
     DrawSurfaceBufferOpItem(const DrawingSurfaceBufferInfo& surfaceBufferInfo, const Paint& paint)
-        : DrawWithPaintOpItem(paint, SURFACEBUFFER_OPITEM), surfaceBufferInfo_(surfaceBufferInfo) {}
+        : DrawWithPaintOpItem(paint, SURFACEBUFFER_OPITEM), surfaceBufferInfo_(surfaceBufferInfo)
+    {}
     ~DrawSurfaceBufferOpItem();
 
     static std::shared_ptr<DrawOpItem> Unmarshalling(const DrawCmdList& cmdList, void* handle);
     void Marshalling(DrawCmdList& cmdList) override;
     void Playback(Canvas* canvas, const Rect* rect) override;
     RSB_EXPORT static void RegisterSurfaceBufferCallback(std::function<void(pid_t, uint64_t, uint32_t)> callback);
+
 private:
     void OnDestruct();
     void Clear();
@@ -267,7 +280,7 @@ private:
 #endif
 };
 #endif
-}
+} // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_DRAW_CMD_H

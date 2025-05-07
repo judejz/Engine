@@ -24,32 +24,34 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace StreamSource {
-class StreamSourcePlugin : public SourcePlugin, std::enable_shared_from_this<StreamSourcePlugin> {
+class StreamSourcePlugin : public SourcePlugin,
+                           std::enable_shared_from_this<StreamSourcePlugin> {
 public:
-    explicit StreamSourcePlugin(std::string name);
-    ~StreamSourcePlugin();
+  explicit StreamSourcePlugin(std::string name);
+  ~StreamSourcePlugin();
 
-    Status Init() override;
-    Status Deinit() override;
-    Status Prepare() override;
-    Status Reset() override;
-    Status Start() override;
-    Status Stop() override;
-    Status GetParameter(Tag tag, ValueType& value) override;
-    Status SetParameter(Tag tag, const ValueType& value) override;
-    Status SetCallback(Callback* cb) override;
-    Status SetSource(std::shared_ptr<MediaSource> source) override;
-    Status Read(std::shared_ptr<Buffer>& buffer, size_t expectedLen) override;
-    Status GetSize(uint64_t& size) override;
-    Seekable GetSeekable() override;
-    Status SeekToPos(int64_t offset) override;
-
-private:
-    std::shared_ptr<Buffer> WrapDataBuffer(const std::shared_ptr<DataBuffer>& dataBuffer);
+  Status Init() override;
+  Status Deinit() override;
+  Status Prepare() override;
+  Status Reset() override;
+  Status Start() override;
+  Status Stop() override;
+  Status GetParameter(Tag tag, ValueType &value) override;
+  Status SetParameter(Tag tag, const ValueType &value) override;
+  Status SetCallback(Callback *cb) override;
+  Status SetSource(std::shared_ptr<MediaSource> source) override;
+  Status Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen) override;
+  Status GetSize(uint64_t &size) override;
+  Seekable GetSeekable() override;
+  Status SeekToPos(int64_t offset) override;
 
 private:
-    Seekable seekable_ {Seekable::UNSEEKABLE};
-    std::shared_ptr<DataConsumer> stream_ {nullptr};
+  std::shared_ptr<Buffer>
+  WrapDataBuffer(const std::shared_ptr<DataBuffer> &dataBuffer);
+
+private:
+  Seekable seekable_{Seekable::UNSEEKABLE};
+  std::shared_ptr<DataConsumer> stream_{nullptr};
 };
 } // namespace StreamSource
 } // namespace Plugin

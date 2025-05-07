@@ -14,6 +14,7 @@
  */
 
 #include "draw/color.h"
+
 #include <algorithm>
 
 namespace OHOS {

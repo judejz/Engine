@@ -13,21 +13,21 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-#include <fstream>
+#include "directory_ex.h"
+#include "unistd.h"
 #include <dirent.h>
+#include <fstream>
+#include <gtest/gtest.h>
 #include <iostream>
 #include <sys/stat.h>
-#include "unistd.h"
-#include "directory_ex.h"
 
 using namespace testing::ext;
 namespace OHOS {
 namespace Multimedia {
 class MockDirectoryExTest : public testing::Test {
 public:
-    MockDirectoryExTest() {}
-    ~MockDirectoryExTest() {}
+  MockDirectoryExTest() {}
+  ~MockDirectoryExTest() {}
 };
 
 /**
@@ -35,13 +35,12 @@ public:
  * @tc.desc: test ExtractFilePath
  * @tc.type: FUNC
  */
-HWTEST_F(MockDirectoryExTest, ExtractFilePath001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "MockDirectoryExTest: ExtractFilePath001 start";
-    const string fileFullName = "a";
-    string expath = ExtractFilePath(fileFullName);
-    ASSERT_EQ(expath, "");
-    GTEST_LOG_(INFO) << "MockDirectoryExTest: ExtractFilePath001 end";
+HWTEST_F(MockDirectoryExTest, ExtractFilePath001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "MockDirectoryExTest: ExtractFilePath001 start";
+  const string fileFullName = "a";
+  string expath = ExtractFilePath(fileFullName);
+  ASSERT_EQ(expath, "");
+  GTEST_LOG_(INFO) << "MockDirectoryExTest: ExtractFilePath001 end";
 }
 
 /**
@@ -49,13 +48,12 @@ HWTEST_F(MockDirectoryExTest, ExtractFilePath001, TestSize.Level3)
  * @tc.desc: test ExtractFileName
  * @tc.type: FUNC
  */
-HWTEST_F(MockDirectoryExTest, ExtractFileName001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "MockDirectoryExTest: ExtractFileName001 start";
-    const std::string fileFullName = "a";
-    string exfile = ExtractFileName(fileFullName);
-    ASSERT_EQ(exfile, "a");
-    GTEST_LOG_(INFO) << "MockDirectoryExTest: ExtractFileName001 end";
+HWTEST_F(MockDirectoryExTest, ExtractFileName001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "MockDirectoryExTest: ExtractFileName001 start";
+  const std::string fileFullName = "a";
+  string exfile = ExtractFileName(fileFullName);
+  ASSERT_EQ(exfile, "a");
+  GTEST_LOG_(INFO) << "MockDirectoryExTest: ExtractFileName001 end";
 }
 
 /**
@@ -63,13 +61,12 @@ HWTEST_F(MockDirectoryExTest, ExtractFileName001, TestSize.Level3)
  * @tc.desc: test ExtractFileExt
  * @tc.type: FUNC
  */
-HWTEST_F(MockDirectoryExTest, ExtractFileExt001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "MockDirectoryExTest: ExtractFileExt001 start";
-    const string fileName = "a";
-    string exFile = ExtractFilePath(fileName);
-    ASSERT_EQ(exFile, "");
-    GTEST_LOG_(INFO) << "MockDirectoryExTest: ExtractFileExt001 end";
+HWTEST_F(MockDirectoryExTest, ExtractFileExt001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "MockDirectoryExTest: ExtractFileExt001 start";
+  const string fileName = "a";
+  string exFile = ExtractFilePath(fileName);
+  ASSERT_EQ(exFile, "");
+  GTEST_LOG_(INFO) << "MockDirectoryExTest: ExtractFileExt001 end";
 }
 
 /**
@@ -77,13 +74,15 @@ HWTEST_F(MockDirectoryExTest, ExtractFileExt001, TestSize.Level3)
  * @tc.desc: test IncludeTrailingPathDelimiter
  * @tc.type: FUNC
  */
-HWTEST_F(MockDirectoryExTest, IncludeTrailingPathDelimiter001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "MockDirectoryExTest: IncludeTrailingPathDelimiter001 start";
-    const std::string path = "";
-    string includetra = IncludeTrailingPathDelimiter(path);
-    ASSERT_EQ(includetra, "");
-    GTEST_LOG_(INFO) << "MockDirectoryExTest: IncludeTrailingPathDelimiter001 end";
+HWTEST_F(MockDirectoryExTest, IncludeTrailingPathDelimiter001,
+         TestSize.Level3) {
+  GTEST_LOG_(INFO)
+      << "MockDirectoryExTest: IncludeTrailingPathDelimiter001 start";
+  const std::string path = "";
+  string includetra = IncludeTrailingPathDelimiter(path);
+  ASSERT_EQ(includetra, "");
+  GTEST_LOG_(INFO)
+      << "MockDirectoryExTest: IncludeTrailingPathDelimiter001 end";
 }
 
 /**
@@ -91,14 +90,13 @@ HWTEST_F(MockDirectoryExTest, IncludeTrailingPathDelimiter001, TestSize.Level3)
  * @tc.desc: test GetDirFiles
  * @tc.type: FUNC
  */
-HWTEST_F(MockDirectoryExTest, GetDirFiles001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "MockDirectoryExTest: GetDirFiles001 start";
-    const string canonicalPath = "a";
-    vector<string> strFiles;
-    GetDirFiles(canonicalPath, strFiles);
-    ASSERT_EQ(strFiles.empty(), true);
-    GTEST_LOG_(INFO) << "MockDirectoryExTest: GetDirFiles001 end";
+HWTEST_F(MockDirectoryExTest, GetDirFiles001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "MockDirectoryExTest: GetDirFiles001 start";
+  const string canonicalPath = "a";
+  vector<string> strFiles;
+  GetDirFiles(canonicalPath, strFiles);
+  ASSERT_EQ(strFiles.empty(), true);
+  GTEST_LOG_(INFO) << "MockDirectoryExTest: GetDirFiles001 end";
 }
 
 /**
@@ -106,14 +104,13 @@ HWTEST_F(MockDirectoryExTest, GetDirFiles001, TestSize.Level3)
  * @tc.desc: test PathToRealPath
  * @tc.type: FUNC
  */
-HWTEST_F(MockDirectoryExTest, PathToRealPath001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "MockDirectoryExTest: PathToRealPath001 start";
-    const string path = "a";
-    string realPath = "";
-    bool ptr = PathToRealPath(path, realPath);
-    ASSERT_EQ(ptr, true);
-    GTEST_LOG_(INFO) << "MockDirectoryExTest: PathToRealPath001 end";
+HWTEST_F(MockDirectoryExTest, PathToRealPath001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "MockDirectoryExTest: PathToRealPath001 start";
+  const string path = "a";
+  string realPath = "";
+  bool ptr = PathToRealPath(path, realPath);
+  ASSERT_EQ(ptr, true);
+  GTEST_LOG_(INFO) << "MockDirectoryExTest: PathToRealPath001 end";
 }
 } // namespace Multimedia
 } // namespace OHOS

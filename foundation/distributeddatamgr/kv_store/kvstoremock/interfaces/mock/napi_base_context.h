@@ -25,14 +25,14 @@ namespace AppExecFwk {
 class Ability;
 }
 namespace AbilityRuntime {
-napi_value* GetFAModeContextClassObject();
+napi_value *GetFAModeContextClassObject();
 
-napi_status IsStageContext(napi_env env, napi_value object, bool& stageMode);
+napi_status IsStageContext(napi_env env, napi_value object, bool &stageMode);
 
 class Context;
 std::shared_ptr<Context> GetStageModeContext(napi_env env, napi_value object);
 
-AppExecFwk::Ability* GetCurrentAbility(napi_env env);
-}  // namespace AbilityRuntime
-}  // namespace OHOS
-#endif  // ABILITY_RUNTIME_NAPI_BASE_CONTEXT_H
+AppExecFwk::Ability *GetCurrentAbility(napi_env env);
+} // namespace AbilityRuntime
+} // namespace OHOS
+#endif // ABILITY_RUNTIME_NAPI_BASE_CONTEXT_H

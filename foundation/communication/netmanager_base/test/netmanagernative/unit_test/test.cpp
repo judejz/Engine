@@ -16,9 +16,9 @@
 #include <memory>
 
 #include "iservice_registry.h"
+#include "netnative_log_wrapper.h"
 #include "netsys_native_service_proxy.h"
 #include "system_ability_definition.h"
-#include "netnative_log_wrapper.h"
 #include "test.h"
 
 using namespace OHOS;
@@ -170,7 +170,7 @@ void ProcessInput(bool &loopFlag)
             break;
     }
 }
-}
+} // namespace
 int main(int argc, char const *argv[])
 {
     Init();

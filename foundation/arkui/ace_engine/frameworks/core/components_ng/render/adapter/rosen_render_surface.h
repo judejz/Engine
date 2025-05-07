@@ -20,8 +20,8 @@
 #include "ibuffer_consumer_listener.h"
 #include "iconsumer_surface.h"
 #include "surface.h"
-#include "surface_delegate.h"
 #include "surface/window.h"
+#include "surface_delegate.h"
 #include "transaction/rs_render_service_client.h"
 #endif
 

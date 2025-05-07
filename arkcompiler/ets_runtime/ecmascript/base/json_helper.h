@@ -24,39 +24,34 @@ namespace panda::ecmascript::base {
 
 class JsonHelper {
 public:
-    enum class TransformType : uint32_t {
-        SENDABLE = 1,
-        NORMAL = 2,
-        BIGINT = 3
-    };
+  enum class TransformType : uint32_t { SENDABLE = 1, NORMAL = 2, BIGINT = 3 };
 
-    enum class ParseOptions : uint8_t {
-        DEFAULT,
-        PARSEASBIGINT,
-        ALWAYSPARSEASBIGINT
-    };
+  enum class ParseOptions : uint8_t {
+    DEFAULT,
+    PARSEASBIGINT,
+    ALWAYSPARSEASBIGINT
+  };
 
-    static inline bool IsTypeSupportBigInt(TransformType type)
-    {
-        return type == TransformType::SENDABLE || type == TransformType::BIGINT;
-    }
+  static inline bool IsTypeSupportBigInt(TransformType type) {
+    return type == TransformType::SENDABLE || type == TransformType::BIGINT;
+  }
 
-    static CString ValueToQuotedString(CString str);
+  static CString ValueToQuotedString(CString str);
 
-    static bool IsFastValueToQuotedString(const char *value);
+  static bool IsFastValueToQuotedString(const char *value);
 
-    static inline bool CompareKey(const std::pair<JSHandle<JSTaggedValue>, PropertyAttributes> &a,
-                                  const std::pair<JSHandle<JSTaggedValue>, PropertyAttributes> &b)
-    {
-        return a.second.GetDictionaryOrder() < b.second.GetDictionaryOrder();
-    }
+  static inline bool
+  CompareKey(const std::pair<JSHandle<JSTaggedValue>, PropertyAttributes> &a,
+             const std::pair<JSHandle<JSTaggedValue>, PropertyAttributes> &b) {
+    return a.second.GetDictionaryOrder() < b.second.GetDictionaryOrder();
+  }
 
-    static inline bool CompareNumber(const JSHandle<JSTaggedValue> &a, const JSHandle<JSTaggedValue> &b)
-    {
-        return a->GetNumber() < b->GetNumber();
-    }
+  static inline bool CompareNumber(const JSHandle<JSTaggedValue> &a,
+                                   const JSHandle<JSTaggedValue> &b) {
+    return a->GetNumber() < b->GetNumber();
+  }
 };
 
-}  // namespace panda::ecmascript::base
+} // namespace panda::ecmascript::base
 
-#endif  // ECMASCRIPT_BASE_UTF_JSON_H
+#endif // ECMASCRIPT_BASE_UTF_JSON_H

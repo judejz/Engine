@@ -22,29 +22,27 @@
 namespace panda::ecmascript {
 class JSGlobalObject : public JSObject {
 public:
-    static JSGlobalObject *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsECMAObject());
-        return static_cast<JSGlobalObject *>(object);
-    }
+  static JSGlobalObject *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsECMAObject());
+    return static_cast<JSGlobalObject *>(object);
+  }
 
-    static constexpr size_t SIZE = JSObject::SIZE;
+  static constexpr size_t SIZE = JSObject::SIZE;
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, SIZE, SIZE)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, SIZE, SIZE)
 };
 
 class GlobalPatch : public JSObject {
 public:
-    static GlobalPatch *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsECMAObject());
-        return static_cast<GlobalPatch *>(object);
-    }
+  static GlobalPatch *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsECMAObject());
+    return static_cast<GlobalPatch *>(object);
+  }
 
-    static constexpr size_t SIZE = JSObject::SIZE;
+  static constexpr size_t SIZE = JSObject::SIZE;
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, SIZE, SIZE)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, SIZE, SIZE)
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JSGLOBALOBJECT_H
+#endif // ECMASCRIPT_JSGLOBALOBJECT_H

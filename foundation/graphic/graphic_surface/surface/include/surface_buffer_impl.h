@@ -16,102 +16,105 @@
 #ifndef FRAMEWORKS_SURFACE_INCLUDE_SURFACE_BUFFER_IMPL_H
 #define FRAMEWORKS_SURFACE_INCLUDE_SURFACE_BUFFER_IMPL_H
 
+#include "egl_data.h"
+#include "native_buffer.h"
+#include "stdint.h"
 #include <buffer_extra_data.h>
 #include <buffer_handle_parcel.h>
 #include <buffer_handle_utils.h>
 #include <surface_buffer.h>
-#include "egl_data.h"
-#include "native_buffer.h"
-#include "stdint.h"
 
 struct BufferWrapper {};
 
 namespace OHOS {
 class SurfaceBufferImpl : public SurfaceBuffer {
 public:
-    SurfaceBufferImpl();
-    SurfaceBufferImpl(uint32_t seqNum);
-    virtual ~SurfaceBufferImpl();
+  SurfaceBufferImpl();
+  SurfaceBufferImpl(uint32_t seqNum);
+  virtual ~SurfaceBufferImpl();
 
-    GSError Alloc(const BufferRequestConfig &config) override;
-    GSError Map() override;
-    GSError Unmap() override;
-    GSError FlushCache() override;
-    GSError InvalidateCache() override;
+  GSError Alloc(const BufferRequestConfig &config) override;
+  GSError Map() override;
+  GSError Unmap() override;
+  GSError FlushCache() override;
+  GSError InvalidateCache() override;
 
-    BufferHandle *GetBufferHandle() const override;
-    int32_t GetWidth() const override;
-    int32_t GetHeight() const override;
-    int32_t GetStride() const override;
-    int32_t GetFormat() const override;
-    uint64_t GetUsage() const override;
-    uint64_t GetPhyAddr() const override;
-    void* GetVirAddr() override;
-    int32_t GetFileDescriptor() const override;
-    uint32_t GetSize() const override;
+  BufferHandle *GetBufferHandle() const override;
+  int32_t GetWidth() const override;
+  int32_t GetHeight() const override;
+  int32_t GetStride() const override;
+  int32_t GetFormat() const override;
+  uint64_t GetUsage() const override;
+  uint64_t GetPhyAddr() const override;
+  void *GetVirAddr() override;
+  int32_t GetFileDescriptor() const override;
+  uint32_t GetSize() const override;
 
-    GraphicColorGamut GetSurfaceBufferColorGamut() const override;
-    GraphicTransformType GetSurfaceBufferTransform() const override;
-    void SetSurfaceBufferColorGamut(const GraphicColorGamut& colorGamut) override;
-    void SetSurfaceBufferTransform(const GraphicTransformType& transform) override;
+  GraphicColorGamut GetSurfaceBufferColorGamut() const override;
+  GraphicTransformType GetSurfaceBufferTransform() const override;
+  void SetSurfaceBufferColorGamut(const GraphicColorGamut &colorGamut) override;
+  void
+  SetSurfaceBufferTransform(const GraphicTransformType &transform) override;
 
-    int32_t GetSurfaceBufferWidth() const override;
-    int32_t GetSurfaceBufferHeight() const override;
-    void SetSurfaceBufferWidth(int32_t width) override;
-    void SetSurfaceBufferHeight(int32_t width) override;
+  int32_t GetSurfaceBufferWidth() const override;
+  int32_t GetSurfaceBufferHeight() const override;
+  void SetSurfaceBufferWidth(int32_t width) override;
+  void SetSurfaceBufferHeight(int32_t width) override;
 
-    uint32_t GetSeqNum() const override;
+  uint32_t GetSeqNum() const override;
 
-    sptr<EglData> GetEglData() const override;
-    void SetEglData(const sptr<EglData>& data) override;
+  sptr<EglData> GetEglData() const override;
+  void SetEglData(const sptr<EglData> &data) override;
 
-    void SetExtraData(sptr<BufferExtraData> bedata) override;
-    sptr<BufferExtraData> GetExtraData() const override;
+  void SetExtraData(sptr<BufferExtraData> bedata) override;
+  sptr<BufferExtraData> GetExtraData() const override;
 
-    void SetBufferHandle(BufferHandle *handle) override;
-    GSError WriteToMessageParcel(MessageParcel &parcel) override;
-    GSError ReadFromMessageParcel(MessageParcel &parcel) override;
+  void SetBufferHandle(BufferHandle *handle) override;
+  GSError WriteToMessageParcel(MessageParcel &parcel) override;
+  GSError ReadFromMessageParcel(MessageParcel &parcel) override;
 
-    OH_NativeBuffer* SurfaceBufferToNativeBuffer() override;
+  OH_NativeBuffer *SurfaceBufferToNativeBuffer() override;
 
-    static GSError CheckBufferConfig(int32_t width, int32_t height,
-                                     int32_t format, uint64_t usage);
+  static GSError CheckBufferConfig(int32_t width, int32_t height,
+                                   int32_t format, uint64_t usage);
 
-    BufferWrapper GetBufferWrapper() override;
-    void SetBufferWrapper(BufferWrapper wrapper) override;
+  BufferWrapper GetBufferWrapper() override;
+  void SetBufferWrapper(BufferWrapper wrapper) override;
 
-    // metadata
-    GSError SetMetadata(uint32_t key, const std::vector<uint8_t>& value) override;
-    GSError GetMetadata(uint32_t key, std::vector<uint8_t>& value) override;
-    GSError ListMetadataKeys(std::vector<uint32_t>& keys) override;
-    GSError EraseMetadataKey(uint32_t key) override;
+  // metadata
+  GSError SetMetadata(uint32_t key, const std::vector<uint8_t> &value) override;
+  GSError GetMetadata(uint32_t key, std::vector<uint8_t> &value) override;
+  GSError ListMetadataKeys(std::vector<uint32_t> &keys) override;
+  GSError EraseMetadataKey(uint32_t key) override;
 
-    GSError WriteBufferRequestConfig(MessageParcel &parcel) override;
-    GSError ReadBufferRequestConfig(MessageParcel &parcel) override;
-    BufferRequestConfig GetBufferRequestConfig() const override;
-    void SetBufferRequestConfig(const BufferRequestConfig &config) override;
-    void SetConsumerAttachBufferFlag(bool value) override;
-    bool GetConsumerAttachBufferFlag() override;
-    GSError GetPlanesInfo(void **planesInfo) override;
+  GSError WriteBufferRequestConfig(MessageParcel &parcel) override;
+  GSError ReadBufferRequestConfig(MessageParcel &parcel) override;
+  BufferRequestConfig GetBufferRequestConfig() const override;
+  void SetBufferRequestConfig(const BufferRequestConfig &config) override;
+  void SetConsumerAttachBufferFlag(bool value) override;
+  bool GetConsumerAttachBufferFlag() override;
+  GSError GetPlanesInfo(void **planesInfo) override;
 
 private:
-    void FreeBufferHandleLocked();
-    bool MetaDataCachedLocked(const uint32_t key, const std::vector<uint8_t>& value);
-    GSError GetImageLayout(void *layout);
+  void FreeBufferHandleLocked();
+  bool MetaDataCachedLocked(const uint32_t key,
+                            const std::vector<uint8_t> &value);
+  GSError GetImageLayout(void *layout);
 
-    BufferHandle *handle_ = nullptr;
-    uint32_t sequenceNumber_ = UINT32_MAX;
-    sptr<BufferExtraData> bedata_ = nullptr;
-    sptr<EglData> eglData_ = nullptr;
-    GraphicColorGamut surfaceBufferColorGamut_ = GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;
-    GraphicTransformType transform_ = GraphicTransformType::GRAPHIC_ROTATE_NONE;
-    int32_t surfaceBufferWidth_ = 0;
-    int32_t surfaceBufferHeight_ = 0;
-    mutable std::mutex mutex_;
-    OH_NativeBuffer_Planes planesInfo_ = {0, {}};
-    BufferRequestConfig bufferRequestConfig_ = {0, 0, 0, 0, 0, 0};
-    bool isConsumerAttachBufferFlag_ = false;
-    std::map<uint32_t, std::vector<uint8_t>> metaDataCache_;
+  BufferHandle *handle_ = nullptr;
+  uint32_t sequenceNumber_ = UINT32_MAX;
+  sptr<BufferExtraData> bedata_ = nullptr;
+  sptr<EglData> eglData_ = nullptr;
+  GraphicColorGamut surfaceBufferColorGamut_ =
+      GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;
+  GraphicTransformType transform_ = GraphicTransformType::GRAPHIC_ROTATE_NONE;
+  int32_t surfaceBufferWidth_ = 0;
+  int32_t surfaceBufferHeight_ = 0;
+  mutable std::mutex mutex_;
+  OH_NativeBuffer_Planes planesInfo_ = {0, {}};
+  BufferRequestConfig bufferRequestConfig_ = {0, 0, 0, 0, 0, 0};
+  bool isConsumerAttachBufferFlag_ = false;
+  std::map<uint32_t, std::vector<uint8_t>> metaDataCache_;
 };
 } // namespace OHOS
 

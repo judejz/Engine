@@ -23,9 +23,10 @@
 namespace OHOS::ArkCompiler {
 class PowerDisconnectedListener : public EventFwk::CommonEventSubscriber {
 public:
-    explicit PowerDisconnectedListener(const EventFwk::CommonEventSubscribeInfo &subscribeInfo);
-    virtual ~PowerDisconnectedListener() = default;
-    void OnReceiveEvent(const EventFwk::CommonEventData &data) override;
+  explicit PowerDisconnectedListener(
+      const EventFwk::CommonEventSubscribeInfo &subscribeInfo);
+  virtual ~PowerDisconnectedListener() = default;
+  void OnReceiveEvent(const EventFwk::CommonEventData &data) override;
 };
-}  // namespace OHOS::ArkCompiler
+} // namespace OHOS::ArkCompiler
 #endif // OHOS_ARKCOMPILER_POWER_DISCONNECTED_LISTENER_H

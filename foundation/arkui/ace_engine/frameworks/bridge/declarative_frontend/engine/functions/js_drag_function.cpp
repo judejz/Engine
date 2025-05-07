@@ -15,20 +15,19 @@
 
 #include "frameworks/bridge/declarative_frontend/engine/functions/js_drag_function.h"
 
-#include "base/log/log.h"
-#include "frameworks/bridge/declarative_frontend/jsview/js_utils.h"
-#include "frameworks/bridge/declarative_frontend/jsview/js_view_register.h"
-
 #include "js_native_api_types.h"
 #include "napi/native_api.h"
 #include "native_engine/native_engine.h"
 #include "native_engine/native_value.h"
 
+#include "base/log/log.h"
 #include "core/common/udmf/udmf_client.h"
 #include "frameworks/bridge/common/utils/engine_helper.h"
 #include "frameworks/bridge/declarative_frontend/engine/js_converter.h"
 #include "frameworks/bridge/declarative_frontend/engine/js_types.h"
 #include "frameworks/bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
+#include "frameworks/bridge/declarative_frontend/jsview/js_utils.h"
+#include "frameworks/bridge/declarative_frontend/jsview/js_view_register.h"
 #include "frameworks/bridge/js_frontend/engine/common/js_engine.h"
 
 namespace OHOS::Ace::Framework {
@@ -353,8 +352,8 @@ void JsDragEvent::GetVelocityY(const JSCallbackInfo& args)
 
 void JsDragEvent::GetVelocity(const JSCallbackInfo& args)
 {
-    auto jsValue = JSVal(
-        ToJSValue(PipelineBase::Px2VpWithCurrentDensity(dragEvent_->GetVelocity().GetVelocityValue())));
+    auto jsValue =
+        JSVal(ToJSValue(PipelineBase::Px2VpWithCurrentDensity(dragEvent_->GetVelocity().GetVelocityValue())));
     auto jsValueRef = JSRef<JSVal>::Make(jsValue);
     args.SetReturnValue(jsValueRef);
 }
@@ -362,8 +361,7 @@ void JsDragEvent::GetVelocity(const JSCallbackInfo& args)
 void JsDragEvent::GetModifierKeyState(const JSCallbackInfo& args)
 {
     bool ret = false;
-    auto keyState = NG::ArkTSUtils::GetModifierKeyState(args.GetJsiRuntimeCallInfo(),
-        dragEvent_->GetPressedKeyCodes());
+    auto keyState = NG::ArkTSUtils::GetModifierKeyState(args.GetJsiRuntimeCallInfo(), dragEvent_->GetPressedKeyCodes());
     if (keyState->IsTrue()) {
         ret = true;
     }

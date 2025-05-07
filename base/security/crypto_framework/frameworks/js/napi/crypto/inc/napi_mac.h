@@ -27,26 +27,26 @@ namespace OHOS {
 namespace CryptoFramework {
 class NapiMac {
 public:
-    explicit NapiMac(HcfMac *macObj);
-    ~NapiMac();
-    HcfMac *GetMac();
+  explicit NapiMac(HcfMac *macObj);
+  ~NapiMac();
+  HcfMac *GetMac();
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 
-    static void DefineMacJSClass(napi_env env, napi_value exports);
-    static napi_value CreateMac(napi_env env, napi_callback_info info);
-    static napi_value MacConstructor(napi_env env, napi_callback_info info);
+  static void DefineMacJSClass(napi_env env, napi_value exports);
+  static napi_value CreateMac(napi_env env, napi_callback_info info);
+  static napi_value MacConstructor(napi_env env, napi_callback_info info);
 
-    static napi_value JsMacInit(napi_env env, napi_callback_info info);
-    static napi_value JsMacInitSync(napi_env env, napi_callback_info info);
-    static napi_value JsMacUpdate(napi_env env, napi_callback_info info);
-    static napi_value JsMacUpdateSync(napi_env env, napi_callback_info info);
-    static napi_value JsMacDoFinal(napi_env env, napi_callback_info info);
-    static napi_value JsMacDoFinalSync(napi_env env, napi_callback_info info);
-    static napi_value JsGetMacLength(napi_env env, napi_callback_info info);
+  static napi_value JsMacInit(napi_env env, napi_callback_info info);
+  static napi_value JsMacInitSync(napi_env env, napi_callback_info info);
+  static napi_value JsMacUpdate(napi_env env, napi_callback_info info);
+  static napi_value JsMacUpdateSync(napi_env env, napi_callback_info info);
+  static napi_value JsMacDoFinal(napi_env env, napi_callback_info info);
+  static napi_value JsMacDoFinalSync(napi_env env, napi_callback_info info);
+  static napi_value JsGetMacLength(napi_env env, napi_callback_info info);
 
 private:
-    HcfMac *macObj_ = nullptr;
+  HcfMac *macObj_ = nullptr;
 };
 } // namespace CryptoFramework
 } // namespace OHOS

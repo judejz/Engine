@@ -26,53 +26,53 @@ namespace OHOS::NWeb {
 constexpr int64_t NANOSECONDS_PER_SECOND = 1000000000;
 
 const std::unordered_map<AudioAdapterSamplingRate, AudioSamplingRate> SAMPLING_RATE_MAP = {
-    {AudioAdapterSamplingRate::SAMPLE_RATE_8000, AudioSamplingRate::SAMPLE_RATE_8000},
-    {AudioAdapterSamplingRate::SAMPLE_RATE_11025, AudioSamplingRate::SAMPLE_RATE_11025},
-    {AudioAdapterSamplingRate::SAMPLE_RATE_12000, AudioSamplingRate::SAMPLE_RATE_12000},
-    {AudioAdapterSamplingRate::SAMPLE_RATE_16000, AudioSamplingRate::SAMPLE_RATE_16000},
-    {AudioAdapterSamplingRate::SAMPLE_RATE_22050, AudioSamplingRate::SAMPLE_RATE_22050},
-    {AudioAdapterSamplingRate::SAMPLE_RATE_24000, AudioSamplingRate::SAMPLE_RATE_24000},
-    {AudioAdapterSamplingRate::SAMPLE_RATE_32000, AudioSamplingRate::SAMPLE_RATE_32000},
-    {AudioAdapterSamplingRate::SAMPLE_RATE_44100, AudioSamplingRate::SAMPLE_RATE_44100},
-    {AudioAdapterSamplingRate::SAMPLE_RATE_48000, AudioSamplingRate::SAMPLE_RATE_48000},
-    {AudioAdapterSamplingRate::SAMPLE_RATE_64000, AudioSamplingRate::SAMPLE_RATE_64000},
-    {AudioAdapterSamplingRate::SAMPLE_RATE_96000, AudioSamplingRate::SAMPLE_RATE_96000},
+    { AudioAdapterSamplingRate::SAMPLE_RATE_8000, AudioSamplingRate::SAMPLE_RATE_8000 },
+    { AudioAdapterSamplingRate::SAMPLE_RATE_11025, AudioSamplingRate::SAMPLE_RATE_11025 },
+    { AudioAdapterSamplingRate::SAMPLE_RATE_12000, AudioSamplingRate::SAMPLE_RATE_12000 },
+    { AudioAdapterSamplingRate::SAMPLE_RATE_16000, AudioSamplingRate::SAMPLE_RATE_16000 },
+    { AudioAdapterSamplingRate::SAMPLE_RATE_22050, AudioSamplingRate::SAMPLE_RATE_22050 },
+    { AudioAdapterSamplingRate::SAMPLE_RATE_24000, AudioSamplingRate::SAMPLE_RATE_24000 },
+    { AudioAdapterSamplingRate::SAMPLE_RATE_32000, AudioSamplingRate::SAMPLE_RATE_32000 },
+    { AudioAdapterSamplingRate::SAMPLE_RATE_44100, AudioSamplingRate::SAMPLE_RATE_44100 },
+    { AudioAdapterSamplingRate::SAMPLE_RATE_48000, AudioSamplingRate::SAMPLE_RATE_48000 },
+    { AudioAdapterSamplingRate::SAMPLE_RATE_64000, AudioSamplingRate::SAMPLE_RATE_64000 },
+    { AudioAdapterSamplingRate::SAMPLE_RATE_96000, AudioSamplingRate::SAMPLE_RATE_96000 },
 };
 
 const std::unordered_map<AudioAdapterEncodingType, AudioEncodingType> ENCODING_TYPE_MAP = {
-    {AudioAdapterEncodingType::ENCODING_PCM, AudioEncodingType::ENCODING_PCM},
-    {AudioAdapterEncodingType::ENCODING_INVALID, AudioEncodingType::ENCODING_INVALID}
+    { AudioAdapterEncodingType::ENCODING_PCM, AudioEncodingType::ENCODING_PCM },
+    { AudioAdapterEncodingType::ENCODING_INVALID, AudioEncodingType::ENCODING_INVALID }
 };
 
 const std::unordered_map<AudioAdapterSampleFormat, AudioSampleFormat> SAMPLE_FORMAT_MAP = {
-    {AudioAdapterSampleFormat::SAMPLE_U8, AudioSampleFormat::SAMPLE_U8},
-    {AudioAdapterSampleFormat::SAMPLE_S16LE, AudioSampleFormat::SAMPLE_S16LE},
-    {AudioAdapterSampleFormat::SAMPLE_S24LE, AudioSampleFormat::SAMPLE_S24LE},
-    {AudioAdapterSampleFormat::SAMPLE_S32LE, AudioSampleFormat::SAMPLE_S32LE},
-    {AudioAdapterSampleFormat::SAMPLE_F32LE, AudioSampleFormat::SAMPLE_F32LE},
+    { AudioAdapterSampleFormat::SAMPLE_U8, AudioSampleFormat::SAMPLE_U8 },
+    { AudioAdapterSampleFormat::SAMPLE_S16LE, AudioSampleFormat::SAMPLE_S16LE },
+    { AudioAdapterSampleFormat::SAMPLE_S24LE, AudioSampleFormat::SAMPLE_S24LE },
+    { AudioAdapterSampleFormat::SAMPLE_S32LE, AudioSampleFormat::SAMPLE_S32LE },
+    { AudioAdapterSampleFormat::SAMPLE_F32LE, AudioSampleFormat::SAMPLE_F32LE },
 };
 
 const std::unordered_map<AudioAdapterChannel, AudioChannel> AUDIO_CHANNEL_MAP = {
-    {AudioAdapterChannel::MONO, AudioChannel::MONO},
-    {AudioAdapterChannel::STEREO, AudioChannel::STEREO},
-    {AudioAdapterChannel::CHANNEL_3, AudioChannel::CHANNEL_3},
-    {AudioAdapterChannel::CHANNEL_4, AudioChannel::CHANNEL_4},
-    {AudioAdapterChannel::CHANNEL_5, AudioChannel::CHANNEL_5},
-    {AudioAdapterChannel::CHANNEL_6, AudioChannel::CHANNEL_6},
-    {AudioAdapterChannel::CHANNEL_7, AudioChannel::CHANNEL_7},
-    {AudioAdapterChannel::CHANNEL_8, AudioChannel::CHANNEL_8},
+    { AudioAdapterChannel::MONO, AudioChannel::MONO },
+    { AudioAdapterChannel::STEREO, AudioChannel::STEREO },
+    { AudioAdapterChannel::CHANNEL_3, AudioChannel::CHANNEL_3 },
+    { AudioAdapterChannel::CHANNEL_4, AudioChannel::CHANNEL_4 },
+    { AudioAdapterChannel::CHANNEL_5, AudioChannel::CHANNEL_5 },
+    { AudioAdapterChannel::CHANNEL_6, AudioChannel::CHANNEL_6 },
+    { AudioAdapterChannel::CHANNEL_7, AudioChannel::CHANNEL_7 },
+    { AudioAdapterChannel::CHANNEL_8, AudioChannel::CHANNEL_8 },
 };
 
 const std::unordered_map<AudioAdapterSourceType, SourceType> SOURCE_TYPE_MAP = {
-    {AudioAdapterSourceType::SOURCE_TYPE_INVALID, SourceType::SOURCE_TYPE_INVALID},
-    {AudioAdapterSourceType::SOURCE_TYPE_MIC, SourceType::SOURCE_TYPE_MIC},
-    {AudioAdapterSourceType::SOURCE_TYPE_VOICE_RECOGNITION, SourceType::SOURCE_TYPE_VOICE_RECOGNITION},
-    {AudioAdapterSourceType::SOURCE_TYPE_VOICE_COMMUNICATION, SourceType::SOURCE_TYPE_VOICE_COMMUNICATION},
-    {AudioAdapterSourceType::SOURCE_TYPE_ULTRASONIC, SourceType::SOURCE_TYPE_ULTRASONIC},
+    { AudioAdapterSourceType::SOURCE_TYPE_INVALID, SourceType::SOURCE_TYPE_INVALID },
+    { AudioAdapterSourceType::SOURCE_TYPE_MIC, SourceType::SOURCE_TYPE_MIC },
+    { AudioAdapterSourceType::SOURCE_TYPE_VOICE_RECOGNITION, SourceType::SOURCE_TYPE_VOICE_RECOGNITION },
+    { AudioAdapterSourceType::SOURCE_TYPE_VOICE_COMMUNICATION, SourceType::SOURCE_TYPE_VOICE_COMMUNICATION },
+    { AudioAdapterSourceType::SOURCE_TYPE_ULTRASONIC, SourceType::SOURCE_TYPE_ULTRASONIC },
 };
 
-AudioCapturerReadCallbackImpl::AudioCapturerReadCallbackImpl(
-    std::shared_ptr<AudioCapturerReadCallbackAdapter> cb) : cb_(cb) {};
+AudioCapturerReadCallbackImpl::AudioCapturerReadCallbackImpl(std::shared_ptr<AudioCapturerReadCallbackAdapter> cb)
+    : cb_(cb) {};
 
 void AudioCapturerReadCallbackImpl::OnReadData(size_t length)
 {
@@ -84,8 +84,7 @@ void AudioCapturerReadCallbackImpl::OnReadData(size_t length)
 }
 
 int32_t AudioCapturerAdapterImpl::Create(
-    const std::shared_ptr<AudioCapturerOptionsAdapter> capturerOptions,
-    std::string cachePath)
+    const std::shared_ptr<AudioCapturerOptionsAdapter> capturerOptions, std::string cachePath)
 {
     std::string audioCachePath = cachePath;
     if (audioCachePath.empty()) {
@@ -151,8 +150,7 @@ bool AudioCapturerAdapterImpl::Release()
     return audio_capturer_->Release();
 }
 
-int32_t AudioCapturerAdapterImpl::SetCapturerReadCallback(
-    std::shared_ptr<AudioCapturerReadCallbackAdapter> callback)
+int32_t AudioCapturerAdapterImpl::SetCapturerReadCallback(std::shared_ptr<AudioCapturerReadCallbackAdapter> callback)
 {
     if (callback == nullptr) {
         WVLOG_E("audio capturer callback is nullptr");
@@ -197,7 +195,7 @@ int32_t AudioCapturerAdapterImpl::Enqueue(const std::shared_ptr<BufferDescAdapte
         WVLOG_E("audio capturer is nullptr");
         return AUDIO_NULL_ERROR;
     }
- 
+
     if (!bufferDesc) {
         WVLOG_E("bufferDesc is nullptr");
         return AUDIO_NULL_ERROR;
@@ -210,7 +208,7 @@ int32_t AudioCapturerAdapterImpl::Enqueue(const std::shared_ptr<BufferDescAdapte
     return audio_capturer_->Enqueue(bufDesc);
 }
 
-int32_t AudioCapturerAdapterImpl::GetFrameCount(uint32_t &frameCount)
+int32_t AudioCapturerAdapterImpl::GetFrameCount(uint32_t& frameCount)
 {
     if (audio_capturer_ == nullptr) {
         WVLOG_E("audio capturer is nullptr");
@@ -279,4 +277,4 @@ SourceType AudioCapturerAdapterImpl::GetAudioSourceType(AudioAdapterSourceType s
     }
     return item->second;
 }
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb

@@ -19,54 +19,54 @@ namespace panda::ecmascript::base {
  * Before: ./xxx/../xxx/xxx/
  * After:  xxx/xxx
  */
-CString PathHelper::NormalizePath(const CString &fileName)
-{
-    if (fileName.empty() || (fileName.find(DOUBLE_SLASH_TAG) == CString::npos &&
-        fileName.find(CURRENT_DIREATORY_TAG) == CString::npos &&
-        fileName[fileName.size() - 1] != SLASH_TAG)) {
-        return fileName;
+CString PathHelper::NormalizePath(const CString &fileName) {
+  if (fileName.empty() ||
+      (fileName.find(DOUBLE_SLASH_TAG) == CString::npos &&
+       fileName.find(CURRENT_DIREATORY_TAG) == CString::npos &&
+       fileName[fileName.size() - 1] != SLASH_TAG)) {
+    return fileName;
+  }
+  CString res = "";
+  size_t prev = 0;
+  size_t curr = fileName.find(SLASH_TAG);
+  CVector<CString> elems;
+  // eliminate parent directory path
+  while (curr != CString::npos) {
+    if (curr > prev) {
+      CString elem = fileName.substr(prev, curr - prev);
+      if (elem == DOUBLE_POINT_TAG && !elems.empty()) { // looking for xxx/../
+        elems.pop_back();
+      } else if (elem != POINT_STRING_TAG &&
+                 elem != DOUBLE_POINT_TAG) { // remove ./ ../
+        elems.push_back(elem);
+      }
     }
-    CString res = "";
-    size_t prev = 0;
-    size_t curr = fileName.find(SLASH_TAG);
-    CVector<CString> elems;
-    // eliminate parent directory path
-    while (curr != CString::npos) {
-        if (curr > prev) {
-            CString elem = fileName.substr(prev, curr - prev);
-            if (elem == DOUBLE_POINT_TAG && !elems.empty()) { // looking for xxx/../
-                elems.pop_back();
-            } else if (elem != POINT_STRING_TAG && elem != DOUBLE_POINT_TAG) { // remove ./ ../
-                elems.push_back(elem);
-            }
-        }
-        prev = curr + 1;
-        curr = fileName.find(SLASH_TAG, prev);
+    prev = curr + 1;
+    curr = fileName.find(SLASH_TAG, prev);
+  }
+  if (prev != fileName.size()) {
+    elems.push_back(fileName.substr(prev));
+  }
+  for (auto e : elems) {
+    if (res.size() == 0 && fileName.at(0) != SLASH_TAG) {
+      res.append(e);
+      continue;
     }
-    if (prev != fileName.size()) {
-        elems.push_back(fileName.substr(prev));
-    }
-    for (auto e : elems) {
-        if (res.size() == 0 && fileName.at(0) != SLASH_TAG) {
-            res.append(e);
-            continue;
-        }
-        res.append(1, SLASH_TAG).append(e);
-    }
-    return res;
+    res.append(1, SLASH_TAG).append(e);
+  }
+  return res;
 }
 
 /*
  * Before: xxx/xxx
  * After:  xxx/
  */
-CString PathHelper::ResolveDirPath(const CString &fileName)
-{
-    // find last '/', '\\'
-    int foundPos = static_cast<int>(fileName.find_last_of("/\\"));
-    if (foundPos == -1) {
-        return CString();
-    }
-    return fileName.substr(0, foundPos + 1);
+CString PathHelper::ResolveDirPath(const CString &fileName) {
+  // find last '/', '\\'
+  int foundPos = static_cast<int>(fileName.find_last_of("/\\"));
+  if (foundPos == -1) {
+    return CString();
+  }
+  return fileName.substr(0, foundPos + 1);
 }
-}  // namespace panda::ecmascript::base
+} // namespace panda::ecmascript::base

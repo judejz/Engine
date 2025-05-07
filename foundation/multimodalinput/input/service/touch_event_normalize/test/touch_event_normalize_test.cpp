@@ -18,8 +18,8 @@
 
 #include "define_multimodal.h"
 #include "joystick_transform_processor.h"
-#include "touch_transform_processor.h"
 #include "touch_event_normalize.h"
+#include "touch_transform_processor.h"
 
 namespace OHOS {
 namespace MMI {
@@ -30,39 +30,37 @@ constexpr int32_t LIBINPUT_BUTTON_NONE = -1;
 } // namespace
 class TouchEventNormalizeTest : public testing::Test {
 public:
-    void SetUp();
-    void TearDown();
+  void SetUp();
+  void TearDown();
 
 private:
-    bool prePinchSwitch_ { true };
-    bool preSwipeSwitch_ { true };
-    bool preRotateSwitch_ { true };
+  bool prePinchSwitch_{true};
+  bool preSwipeSwitch_{true};
+  bool preRotateSwitch_{true};
 };
 
 class JoystickTransformProcessorTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 class TouchTransformProcessorTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
-void TouchEventNormalizeTest::SetUp()
-{
-    TouchEventHdr->GetTouchpadPinchSwitch(prePinchSwitch_);
-    TouchEventHdr->GetTouchpadSwipeSwitch(preSwipeSwitch_);
-    TouchEventHdr->GetTouchpadRotateSwitch(preRotateSwitch_);
+void TouchEventNormalizeTest::SetUp() {
+  TouchEventHdr->GetTouchpadPinchSwitch(prePinchSwitch_);
+  TouchEventHdr->GetTouchpadSwipeSwitch(preSwipeSwitch_);
+  TouchEventHdr->GetTouchpadRotateSwitch(preRotateSwitch_);
 }
 
-void TouchEventNormalizeTest::TearDown()
-{
-    TouchEventHdr->SetTouchpadPinchSwitch(prePinchSwitch_);
-    TouchEventHdr->SetTouchpadSwipeSwitch(preSwipeSwitch_);
-    TouchEventHdr->SetTouchpadRotateSwitch(preRotateSwitch_);
+void TouchEventNormalizeTest::TearDown() {
+  TouchEventHdr->SetTouchpadPinchSwitch(prePinchSwitch_);
+  TouchEventHdr->SetTouchpadSwipeSwitch(preSwipeSwitch_);
+  TouchEventHdr->SetTouchpadRotateSwitch(preRotateSwitch_);
 }
 
 /**
@@ -71,15 +69,18 @@ void TouchEventNormalizeTest::TearDown()
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(JoystickTransformProcessorTest, JoystickTransformProcessorTest_LibinputButtonToPointer, TestSize.Level1)
-{
-    int32_t deviceId = 123;
-    JoystickTransformProcessor joystickTransformProcessor(deviceId);
-    uint32_t button = LIBINPUT_HOMEPAGE_BUTTON_CODE;
-    ASSERT_EQ(joystickTransformProcessor.LibinputButtonToPointer(button), PointerEvent::JOYSTICK_BUTTON_HOMEPAGE);
+HWTEST_F(JoystickTransformProcessorTest,
+         JoystickTransformProcessorTest_LibinputButtonToPointer,
+         TestSize.Level1) {
+  int32_t deviceId = 123;
+  JoystickTransformProcessor joystickTransformProcessor(deviceId);
+  uint32_t button = LIBINPUT_HOMEPAGE_BUTTON_CODE;
+  ASSERT_EQ(joystickTransformProcessor.LibinputButtonToPointer(button),
+            PointerEvent::JOYSTICK_BUTTON_HOMEPAGE);
 
-    button = LIBINPUT_BUTTON_NONE;
-    ASSERT_EQ(joystickTransformProcessor.LibinputButtonToPointer(button), PointerEvent::BUTTON_NONE);
+  button = LIBINPUT_BUTTON_NONE;
+  ASSERT_EQ(joystickTransformProcessor.LibinputButtonToPointer(button),
+            PointerEvent::BUTTON_NONE);
 }
 
 /**
@@ -88,19 +89,21 @@ HWTEST_F(JoystickTransformProcessorTest, JoystickTransformProcessorTest_Libinput
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TouchTransformProcessorTest, TouchTransformProcessorTest_UpdatePointerItemProperties, TestSize.Level1)
-{
-    int32_t deviceId = 6;
-    TouchTransformProcessor touchTransformProcessor(deviceId);
-    PointerEvent::PointerItem item;
-    EventTouch touchInfo;
-    touchInfo.point.x = 125;
-    touchInfo.point.y = 300;
-    touchInfo.toolRect.point.x = 300;
-    touchInfo.toolRect.point.y = 600;
-    touchInfo.toolRect.width = 720;
-    touchInfo.toolRect.height = 1000;
-    ASSERT_NO_FATAL_FAILURE(touchTransformProcessor.UpdatePointerItemProperties(item, touchInfo));
+HWTEST_F(TouchTransformProcessorTest,
+         TouchTransformProcessorTest_UpdatePointerItemProperties,
+         TestSize.Level1) {
+  int32_t deviceId = 6;
+  TouchTransformProcessor touchTransformProcessor(deviceId);
+  PointerEvent::PointerItem item;
+  EventTouch touchInfo;
+  touchInfo.point.x = 125;
+  touchInfo.point.y = 300;
+  touchInfo.toolRect.point.x = 300;
+  touchInfo.toolRect.point.y = 600;
+  touchInfo.toolRect.width = 720;
+  touchInfo.toolRect.height = 1000;
+  ASSERT_NO_FATAL_FAILURE(
+      touchTransformProcessor.UpdatePointerItemProperties(item, touchInfo));
 }
 
 /**
@@ -109,15 +112,27 @@ HWTEST_F(TouchTransformProcessorTest, TouchTransformProcessorTest_UpdatePointerI
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TouchEventNormalizeTest, TouchEventNormalizeTest_MakeTransformProcessor, TestSize.Level1)
-{
-    int32_t deviceId = 123456;
-    ASSERT_NE(TouchEventHdr->MakeTransformProcessor(deviceId, TouchEventNormalize::DeviceType::TOUCH), nullptr);
-    ASSERT_NE(TouchEventHdr->MakeTransformProcessor(deviceId, TouchEventNormalize::DeviceType::TABLET_TOOL), nullptr);
-    ASSERT_NE(TouchEventHdr->MakeTransformProcessor(deviceId, TouchEventNormalize::DeviceType::TOUCH_PAD), nullptr);
-    ASSERT_NE(TouchEventHdr->MakeTransformProcessor(deviceId, TouchEventNormalize::DeviceType::GESTURE), nullptr);
-    ASSERT_NE(TouchEventHdr->MakeTransformProcessor(deviceId, TouchEventNormalize::DeviceType::JOYSTICK), nullptr);
-    ASSERT_EQ(TouchEventHdr->MakeTransformProcessor(deviceId, TouchEventNormalize::DeviceType::KNUCKLE), nullptr);
+HWTEST_F(TouchEventNormalizeTest,
+         TouchEventNormalizeTest_MakeTransformProcessor, TestSize.Level1) {
+  int32_t deviceId = 123456;
+  ASSERT_NE(TouchEventHdr->MakeTransformProcessor(
+                deviceId, TouchEventNormalize::DeviceType::TOUCH),
+            nullptr);
+  ASSERT_NE(TouchEventHdr->MakeTransformProcessor(
+                deviceId, TouchEventNormalize::DeviceType::TABLET_TOOL),
+            nullptr);
+  ASSERT_NE(TouchEventHdr->MakeTransformProcessor(
+                deviceId, TouchEventNormalize::DeviceType::TOUCH_PAD),
+            nullptr);
+  ASSERT_NE(TouchEventHdr->MakeTransformProcessor(
+                deviceId, TouchEventNormalize::DeviceType::GESTURE),
+            nullptr);
+  ASSERT_NE(TouchEventHdr->MakeTransformProcessor(
+                deviceId, TouchEventNormalize::DeviceType::JOYSTICK),
+            nullptr);
+  ASSERT_EQ(TouchEventHdr->MakeTransformProcessor(
+                deviceId, TouchEventNormalize::DeviceType::KNUCKLE),
+            nullptr);
 }
 
 /**
@@ -126,10 +141,10 @@ HWTEST_F(TouchEventNormalizeTest, TouchEventNormalizeTest_MakeTransformProcessor
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TouchEventNormalizeTest, TouchEventNormalizeTest_SetTouchpadPinchSwitch_01, TestSize.Level1)
-{
-    bool flag = false;
-    ASSERT_TRUE(TouchEventHdr->SetTouchpadPinchSwitch(flag) == RET_OK);
+HWTEST_F(TouchEventNormalizeTest,
+         TouchEventNormalizeTest_SetTouchpadPinchSwitch_01, TestSize.Level1) {
+  bool flag = false;
+  ASSERT_TRUE(TouchEventHdr->SetTouchpadPinchSwitch(flag) == RET_OK);
 }
 
 /**
@@ -138,13 +153,13 @@ HWTEST_F(TouchEventNormalizeTest, TouchEventNormalizeTest_SetTouchpadPinchSwitch
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TouchEventNormalizeTest, TouchEventNormalizeTest_GetTouchpadPinchSwitch_02, TestSize.Level1)
-{
-    bool flag = true;
-    TouchEventHdr->SetTouchpadPinchSwitch(flag);
-    bool newFlag = true;
-    ASSERT_TRUE(TouchEventHdr->GetTouchpadPinchSwitch(flag) == RET_OK);
-    ASSERT_TRUE(flag == newFlag);
+HWTEST_F(TouchEventNormalizeTest,
+         TouchEventNormalizeTest_GetTouchpadPinchSwitch_02, TestSize.Level1) {
+  bool flag = true;
+  TouchEventHdr->SetTouchpadPinchSwitch(flag);
+  bool newFlag = true;
+  ASSERT_TRUE(TouchEventHdr->GetTouchpadPinchSwitch(flag) == RET_OK);
+  ASSERT_TRUE(flag == newFlag);
 }
 
 /**
@@ -153,10 +168,10 @@ HWTEST_F(TouchEventNormalizeTest, TouchEventNormalizeTest_GetTouchpadPinchSwitch
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TouchEventNormalizeTest, TouchEventNormalizeTest_SetTouchpadSwipeSwitch_03, TestSize.Level1)
-{
-    bool flag = false;
-    ASSERT_TRUE(TouchEventHdr->SetTouchpadSwipeSwitch(flag) == RET_OK);
+HWTEST_F(TouchEventNormalizeTest,
+         TouchEventNormalizeTest_SetTouchpadSwipeSwitch_03, TestSize.Level1) {
+  bool flag = false;
+  ASSERT_TRUE(TouchEventHdr->SetTouchpadSwipeSwitch(flag) == RET_OK);
 }
 
 /**
@@ -165,13 +180,13 @@ HWTEST_F(TouchEventNormalizeTest, TouchEventNormalizeTest_SetTouchpadSwipeSwitch
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TouchEventNormalizeTest, TouchEventNormalizeTest_GetTouchpadSwipeSwitch_04, TestSize.Level1)
-{
-    bool flag = true;
-    TouchEventHdr->SetTouchpadSwipeSwitch(flag);
-    bool newFlag = true;
-    ASSERT_TRUE(TouchEventHdr->GetTouchpadSwipeSwitch(flag) == RET_OK);
-    ASSERT_TRUE(flag == newFlag);
+HWTEST_F(TouchEventNormalizeTest,
+         TouchEventNormalizeTest_GetTouchpadSwipeSwitch_04, TestSize.Level1) {
+  bool flag = true;
+  TouchEventHdr->SetTouchpadSwipeSwitch(flag);
+  bool newFlag = true;
+  ASSERT_TRUE(TouchEventHdr->GetTouchpadSwipeSwitch(flag) == RET_OK);
+  ASSERT_TRUE(flag == newFlag);
 }
 
 /**
@@ -180,10 +195,10 @@ HWTEST_F(TouchEventNormalizeTest, TouchEventNormalizeTest_GetTouchpadSwipeSwitch
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TouchEventNormalizeTest, TouchEventNormalizeTest_SetTouchpadRotateSwitch_05, TestSize.Level1)
-{
-    bool rotateSwitch = false;
-    ASSERT_TRUE(TouchEventHdr->SetTouchpadRotateSwitch(rotateSwitch) == RET_OK);
+HWTEST_F(TouchEventNormalizeTest,
+         TouchEventNormalizeTest_SetTouchpadRotateSwitch_05, TestSize.Level1) {
+  bool rotateSwitch = false;
+  ASSERT_TRUE(TouchEventHdr->SetTouchpadRotateSwitch(rotateSwitch) == RET_OK);
 }
 
 /**
@@ -192,13 +207,13 @@ HWTEST_F(TouchEventNormalizeTest, TouchEventNormalizeTest_SetTouchpadRotateSwitc
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TouchEventNormalizeTest, TouchEventNormalizeTest_GetTouchpadRotateSwitch_06, TestSize.Level1)
-{
-    bool rotateSwitch = true;
-    TouchEventHdr->SetTouchpadRotateSwitch(rotateSwitch);
-    bool newRotateSwitch = true;
-    ASSERT_TRUE(TouchEventHdr->GetTouchpadRotateSwitch(rotateSwitch) == RET_OK);
-    ASSERT_TRUE(rotateSwitch == newRotateSwitch);
+HWTEST_F(TouchEventNormalizeTest,
+         TouchEventNormalizeTest_GetTouchpadRotateSwitch_06, TestSize.Level1) {
+  bool rotateSwitch = true;
+  TouchEventHdr->SetTouchpadRotateSwitch(rotateSwitch);
+  bool newRotateSwitch = true;
+  ASSERT_TRUE(TouchEventHdr->GetTouchpadRotateSwitch(rotateSwitch) == RET_OK);
+  ASSERT_TRUE(rotateSwitch == newRotateSwitch);
 }
 } // namespace MMI
 } // namespace OHOS

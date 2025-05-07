@@ -38,7 +38,7 @@ bool ImageSource::IsAstc(const uint8_t* data, size_t size)
 
 ImageSource::Size ImageSource::GetASTCInfo(const uint8_t* data, size_t size)
 {
-    return {0, 0};
+    return { 0, 0 };
 }
 
 } // namespace OHOS::Ace

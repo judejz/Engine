@@ -25,15 +25,17 @@ constexpr char kMapleRoot[] = "MAPLE_ROOT";
 
 class FileUtils {
 public:
-    static std::string SafeGetenv(const char *envVar);
-    static std::string GetRealPath(const std::string &filePath);
-    static std::string GetFileName(const std::string &filePath, bool isWithExtension);
-    static std::string GetFileExtension(const std::string &filePath);
-    static std::string GetFileFolder(const std::string &filePath);
-    static int Remove(const std::string &filePath);
-    static bool IsFileExists(const std::string &filePath);
-    static std::string AppendMapleRootIfNeeded(bool needRootPath, const std::string &path,
-                                               const std::string &defaultRoot = "." + kFileSeperatorStr);
+  static std::string SafeGetenv(const char *envVar);
+  static std::string GetRealPath(const std::string &filePath);
+  static std::string GetFileName(const std::string &filePath,
+                                 bool isWithExtension);
+  static std::string GetFileExtension(const std::string &filePath);
+  static std::string GetFileFolder(const std::string &filePath);
+  static int Remove(const std::string &filePath);
+  static bool IsFileExists(const std::string &filePath);
+  static std::string AppendMapleRootIfNeeded(
+      bool needRootPath, const std::string &path,
+      const std::string &defaultRoot = "." + kFileSeperatorStr);
 };
-}  // namespace maple
-#endif  // MAPLE_DRIVER_INCLUDE_FILE_UTILS_H
+} // namespace maple
+#endif // MAPLE_DRIVER_INCLUDE_FILE_UTILS_H

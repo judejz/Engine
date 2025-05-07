@@ -24,13 +24,13 @@
 
 namespace OHOS::ArkCompiler {
 enum Level {
-    VERBOSE,
-    DEBUG,
-    INFO,
-    WARN,
-    ERROR,
-    FATAL,
+  VERBOSE,
+  DEBUG,
+  INFO,
+  WARN,
+  ERROR,
+  FATAL,
 };
 std::ostringstream LOG_SA(const Level level);
 } // namespace OHOS::ArkCompiler
-#endif  // MOCK_ECMASCRIPT_LOG_WRAPPER_H
+#endif // MOCK_ECMASCRIPT_LOG_WRAPPER_H

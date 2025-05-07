@@ -26,17 +26,17 @@ namespace OHOS::Ace {
 class CoordinationListenerImpl : public OHOS::Msdp::ICoordinationListener {
 public:
     CoordinationListenerImpl() = default;
-    explicit CoordinationListenerImpl(DragOutCallback callback) : callback_(callback) { }
+    explicit CoordinationListenerImpl(DragOutCallback callback) : callback_(callback) {}
 
-    void OnCoordinationMessage(const std::string &networkId, Msdp::CoordinationMessage msg) override
+    void OnCoordinationMessage(const std::string& networkId, Msdp::CoordinationMessage msg) override
     {
         if (callback_) {
             callback_(msg);
         }
     }
+
 private:
     DragOutCallback callback_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_INTERACTION_COORDINATION_LISTENER_IMPL_H
-

@@ -22,23 +22,22 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::tooling;
 
 namespace OHOS {
-    void DispatchResponseCreateCodeFuzzTest([[maybe_unused]]const uint8_t* data, [[maybe_unused]]size_t size)
-    {
-        if (size <= 0) {
-            return;
-        }
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        ResponseCode code = ResponseCode::OK;
-        std::string message(data, data + size);
-        DispatchResponse response = DispatchResponse::Create(code, message);
-    }
+void DispatchResponseCreateCodeFuzzTest([[maybe_unused]] const uint8_t *data,
+                                        [[maybe_unused]] size_t size) {
+  if (size <= 0) {
+    return;
+  }
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  ResponseCode code = ResponseCode::OK;
+  std::string message(data, data + size);
+  DispatchResponse response = DispatchResponse::Create(code, message);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::DispatchResponseCreateCodeFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::DispatchResponseCreateCodeFuzzTest(data, size);
+  return 0;
 }

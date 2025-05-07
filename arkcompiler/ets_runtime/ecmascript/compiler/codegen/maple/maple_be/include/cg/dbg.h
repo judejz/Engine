@@ -16,10 +16,10 @@
 #ifndef MAPLEBE_INCLUDE_CG_DBG_H
 #define MAPLEBE_INCLUDE_CG_DBG_H
 
+#include "debug_info.h"
 #include "insn.h"
 #include "mempool_allocator.h"
 #include "mir_symbol.h"
-#include "debug_info.h"
 
 namespace mpldbg {
 using namespace maple;
@@ -33,130 +33,107 @@ enum DbgOpcode : uint8 {
 #include "dbg.def"
 #undef DBG_DEFINE
 #undef ARM_DIRECTIVES_DEFINE
-    kOpDbgLast
+  kOpDbgLast
 };
 
 class DbgInsn : public maplebe::Insn {
 public:
-    DbgInsn(MemPool &memPool, maplebe::MOperator op) : Insn(memPool, op) {}
+  DbgInsn(MemPool &memPool, maplebe::MOperator op) : Insn(memPool, op) {}
 
-    DbgInsn(const DbgInsn &other) : maplebe::Insn(other) {}
+  DbgInsn(const DbgInsn &other) : maplebe::Insn(other) {}
 
-    DbgInsn(MemPool &memPool, maplebe::MOperator op, maplebe::Operand &opnd0) : Insn(memPool, op, opnd0) {}
+  DbgInsn(MemPool &memPool, maplebe::MOperator op, maplebe::Operand &opnd0)
+      : Insn(memPool, op, opnd0) {}
 
-    DbgInsn(MemPool &memPool, maplebe::MOperator op, maplebe::Operand &opnd0, maplebe::Operand &opnd1)
-        : Insn(memPool, op, opnd0, opnd1)
-    {
-    }
+  DbgInsn(MemPool &memPool, maplebe::MOperator op, maplebe::Operand &opnd0,
+          maplebe::Operand &opnd1)
+      : Insn(memPool, op, opnd0, opnd1) {}
 
-    DbgInsn(MemPool &memPool, maplebe::MOperator op, maplebe::Operand &opnd0, maplebe::Operand &opnd1,
-            maplebe::Operand &opnd2)
-        : Insn(memPool, op, opnd0, opnd1, opnd2)
-    {
-    }
+  DbgInsn(MemPool &memPool, maplebe::MOperator op, maplebe::Operand &opnd0,
+          maplebe::Operand &opnd1, maplebe::Operand &opnd2)
+      : Insn(memPool, op, opnd0, opnd1, opnd2) {}
 
-    ~DbgInsn() = default;
+  ~DbgInsn() = default;
 
-    DbgInsn *CloneTree(MapleAllocator &allocator) const override
-    {
-        auto *insn = allocator.GetMemPool()->New<DbgInsn>(*this);
-        insn->DeepClone(*this, allocator);
-        return insn;
-    }
+  DbgInsn *CloneTree(MapleAllocator &allocator) const override {
+    auto *insn = allocator.GetMemPool()->New<DbgInsn>(*this);
+    insn->DeepClone(*this, allocator);
+    return insn;
+  }
 
-    bool IsMachineInstruction() const override
-    {
-        return false;
-    }
+  bool IsMachineInstruction() const override { return false; }
 
-    void Dump() const override;
+  void Dump() const override;
 
-    bool CheckMD() const override;
+  bool CheckMD() const override;
 
-    bool IsTargetInsn() const override
-    {
-        return false;
-    }
+  bool IsTargetInsn() const override { return false; }
 
-    bool IsDbgInsn() const override
-    {
-        return true;
-    }
+  bool IsDbgInsn() const override { return true; }
 
-    bool IsDbgLine() const override
-    {
-        return mOp == OP_DBG_loc;
-    }
+  bool IsDbgLine() const override { return mOp == OP_DBG_loc; }
 
-    bool IsRegDefined(maplebe::regno_t regNO) const override
-    {
-        CHECK_FATAL(false, "dbg insn do not def regs");
-        return false;
-    }
+  bool IsRegDefined(maplebe::regno_t regNO) const override {
+    CHECK_FATAL(false, "dbg insn do not def regs");
+    return false;
+  }
 
-    std::set<uint32> GetDefRegs() const override
-    {
-        CHECK_FATAL(false, "dbg insn do not def regs");
-        return std::set<uint32>();
-    }
+  std::set<uint32> GetDefRegs() const override {
+    CHECK_FATAL(false, "dbg insn do not def regs");
+    return std::set<uint32>();
+  }
 
-    uint32 GetBothDefUseOpnd() const override
-    {
-        return maplebe::kInsnMaxOpnd;
-    }
+  uint32 GetBothDefUseOpnd() const override { return maplebe::kInsnMaxOpnd; }
 
-    uint32 GetLoc() const;
+  uint32 GetLoc() const;
 
 private:
-    DbgInsn &operator=(const DbgInsn &);
+  DbgInsn &operator=(const DbgInsn &);
 };
 
 class ImmOperand : public maplebe::OperandVisitable<ImmOperand> {
 public:
-    explicit ImmOperand(int64 val) : OperandVisitable(kOpdImmediate, k32BitSize), val(val) {}
+  explicit ImmOperand(int64 val)
+      : OperandVisitable(kOpdImmediate, k32BitSize), val(val) {}
 
-    ~ImmOperand() = default;
-    using OperandVisitable<ImmOperand>::OperandVisitable;
+  ~ImmOperand() = default;
+  using OperandVisitable<ImmOperand>::OperandVisitable;
 
-    ImmOperand *CloneTree(MapleAllocator &allocator) const override
-    {
-        // const MIRSymbol is not changed in cg, so we can do shallow copy
-        return allocator.GetMemPool()->New<ImmOperand>(*this);
-    }
+  ImmOperand *CloneTree(MapleAllocator &allocator) const override {
+    // const MIRSymbol is not changed in cg, so we can do shallow copy
+    return allocator.GetMemPool()->New<ImmOperand>(*this);
+  }
 
-    Operand *Clone(MemPool &memPool) const override
-    {
-        Operand *opnd = memPool.Clone<ImmOperand>(*this);
-        return opnd;
-    }
+  Operand *Clone(MemPool &memPool) const override {
+    Operand *opnd = memPool.Clone<ImmOperand>(*this);
+    return opnd;
+  }
 
-    void Dump() const override;
+  void Dump() const override;
 
-    bool Less(const Operand &right) const override
-    {
-        (void)right;
-        return false;
-    }
+  bool Less(const Operand &right) const override {
+    (void)right;
+    return false;
+  }
 
-    int64 GetVal() const
-    {
-        return val;
-    }
+  int64 GetVal() const { return val; }
 
 private:
-    int64 val;
+  int64 val;
 };
 
-class DBGOpndEmitVisitor : public maplebe::OperandVisitorBase, public maplebe::OperandVisitor<ImmOperand> {
+class DBGOpndEmitVisitor : public maplebe::OperandVisitorBase,
+                           public maplebe::OperandVisitor<ImmOperand> {
 public:
-    explicit DBGOpndEmitVisitor(maplebe::Emitter &asmEmitter) : emitter(asmEmitter) {}
-    virtual ~DBGOpndEmitVisitor() = default;
+  explicit DBGOpndEmitVisitor(maplebe::Emitter &asmEmitter)
+      : emitter(asmEmitter) {}
+  virtual ~DBGOpndEmitVisitor() = default;
 
 protected:
-    maplebe::Emitter &emitter;
+  maplebe::Emitter &emitter;
 
 private:
-    void Visit(ImmOperand *v) final;
+  void Visit(ImmOperand *v) final;
 };
 
 } /* namespace mpldbg */

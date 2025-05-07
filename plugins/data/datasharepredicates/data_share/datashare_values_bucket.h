@@ -16,10 +16,10 @@
 #ifndef DATASHARE_VALUES_BUCKET_H
 #define DATASHARE_VALUES_BUCKET_H
 
-#include "datashare_value_object.h"
-
 #include <map>
 #include <set>
+
+#include "datashare_value_object.h"
 
 namespace OHOS {
 namespace DataShare {
@@ -36,7 +36,7 @@ public:
      * @param values is the value of the corresponding type.
      */
     explicit DataShareValuesBucket(std::map<std::string, DataShareValueObject::Type> values)
-        : valuesMap(std::move(values)){};
+        : valuesMap(std::move(values)) {};
     /**
      * @brief Destructor.
      */
@@ -47,7 +47,7 @@ public:
      * @param columnName is name of the corresponding column.
      * @param value Indicates the value of columnName data to put or update.
      */
-    void Put(const std::string &columnName, const DataShareValueObject &value = {})
+    void Put(const std::string& columnName, const DataShareValueObject& value = {})
     {
         valuesMap.insert(std::make_pair(columnName, value.value));
     }
@@ -71,7 +71,7 @@ public:
      * @param columnName is name of the corresponding column.
      * @param isValid The obtained value is valid.
      */
-    DataShareValueObject Get(const std::string &columnName, bool &isValid) const
+    DataShareValueObject Get(const std::string& columnName, bool& isValid) const
     {
         auto iter = valuesMap.find(columnName);
         if (iter == valuesMap.end()) {

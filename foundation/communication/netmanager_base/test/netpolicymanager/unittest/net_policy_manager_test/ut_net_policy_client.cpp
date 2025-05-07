@@ -525,8 +525,7 @@ HWTEST_F(UtNetPolicyClient, SetNetworkAccessPolicy001, TestSize.Level1)
     netAccessPolicy.cellularAllow = false;
     bool reconfirmFlag = true;
 
-    int32_t result1 = g_netPolicyClient->SetNetworkAccessPolicy(
-        TEST_UID, netAccessPolicy, reconfirmFlag);
+    int32_t result1 = g_netPolicyClient->SetNetworkAccessPolicy(TEST_UID, netAccessPolicy, reconfirmFlag);
     std::cout << "NetPolicyClient025 SetNetworkAccessPolicy ret:" << result1 << std::endl;
     ASSERT_EQ(result1, NETMANAGER_SUCCESS);
 }

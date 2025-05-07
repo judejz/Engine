@@ -61,8 +61,7 @@ bool NavigationTitleUtil::BuildMoreButton(bool isButtonEnabled, RefPtr<Navigatio
     SetAccessibility(menuItemNode, message);
 
     // set navdestination titleBar "more" button inspectorId
-    SetInnerChildId(menuItemNode, NG::DES_FIELD, menuNode->GetTag(),
-        "More", titleBarNode->GetInnerParentId());
+    SetInnerChildId(menuItemNode, NG::DES_FIELD, menuNode->GetTag(), "More", titleBarNode->GetInnerParentId());
 
     barItemNode->MountToParent(menuItemNode);
     barItemNode->MarkModifyDone();
@@ -105,8 +104,8 @@ RefPtr<FrameNode> NavigationTitleUtil::CreateMenuItems(const int32_t menuNodeId,
 
             // set navdestination titleBar menuitem inspectorId
             std::string menuItemId = menuItemNode->GetTag() + std::to_string(count);
-            NavigationTitleUtil::SetInnerChildId(menuItemNode, NG::DES_FIELD, menuNode->GetTag(),
-                menuItemId, titleBarNode->GetInnerParentId());
+            NavigationTitleUtil::SetInnerChildId(
+                menuItemNode, NG::DES_FIELD, menuNode->GetTag(), menuItemId, titleBarNode->GetInnerParentId());
 
             // read navdestination menu button
             SetAccessibility(menuItemNode, menuItem.text.value_or(""));

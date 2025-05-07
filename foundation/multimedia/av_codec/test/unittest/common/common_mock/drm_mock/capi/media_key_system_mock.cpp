@@ -23,49 +23,44 @@ namespace MediaAVCodec {
 #define WISEPLAY_NAME "com.wiseplay.drm"
 #define UKNOWN_NAME "unknown_name"
 
-static const char *GetDrmUuid()
-{
-    if (OH_MediaKeySystem_IsSupported(CLEARPLAY_NAME)) {
-        return CLEARPLAY_NAME;
-    } else if (OH_MediaKeySystem_IsSupported(WISEPLAY_NAME)) {
-        return WISEPLAY_NAME;
-    }
-    return UKNOWN_NAME;
+static const char *GetDrmUuid() {
+  if (OH_MediaKeySystem_IsSupported(CLEARPLAY_NAME)) {
+    return CLEARPLAY_NAME;
+  } else if (OH_MediaKeySystem_IsSupported(WISEPLAY_NAME)) {
+    return WISEPLAY_NAME;
+  }
+  return UKNOWN_NAME;
 }
 
-MediaKeySystemCapiMock::MediaKeySystemCapiMock()
-{}
+MediaKeySystemCapiMock::MediaKeySystemCapiMock() {}
 
-MediaKeySystemCapiMock::~MediaKeySystemCapiMock()
-{
-    (void)OH_MediaKeySession_Destroy(mediaKeySession_);
-    (void)OH_MediaKeySystem_Destroy(mediaKeySystem_);
+MediaKeySystemCapiMock::~MediaKeySystemCapiMock() {
+  (void)OH_MediaKeySession_Destroy(mediaKeySession_);
+  (void)OH_MediaKeySystem_Destroy(mediaKeySystem_);
 }
 
-int32_t MediaKeySystemCapiMock::CreateMediaKeySystem()
-{
-    return OH_MediaKeySystem_Create(GetDrmUuid(), &mediaKeySystem_);
+int32_t MediaKeySystemCapiMock::CreateMediaKeySystem() {
+  return OH_MediaKeySystem_Create(GetDrmUuid(), &mediaKeySystem_);
 }
 
-int32_t MediaKeySystemCapiMock::CreateMediaKeySession()
-{
-    int32_t ret = AV_ERR_UNKNOWN;
-    if (mediaKeySystem_ == nullptr) {
-        return ret;
-    }
-    DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
-    ret = OH_MediaKeySystem_CreateMediaKeySession(mediaKeySystem_, &contentProtectionLevel, &mediaKeySession_);
+int32_t MediaKeySystemCapiMock::CreateMediaKeySession() {
+  int32_t ret = AV_ERR_UNKNOWN;
+  if (mediaKeySystem_ == nullptr) {
     return ret;
+  }
+  DRM_ContentProtectionLevel contentProtectionLevel =
+      CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
+  ret = OH_MediaKeySystem_CreateMediaKeySession(
+      mediaKeySystem_, &contentProtectionLevel, &mediaKeySession_);
+  return ret;
 }
 
-MediaKeySystem *MediaKeySystemCapiMock::GetMediaKeySystem()
-{
-    return mediaKeySystem_;
+MediaKeySystem *MediaKeySystemCapiMock::GetMediaKeySystem() {
+  return mediaKeySystem_;
 }
 
-MediaKeySession *MediaKeySystemCapiMock::GetMediaKeySession()
-{
-    return mediaKeySession_;
+MediaKeySession *MediaKeySystemCapiMock::GetMediaKeySession() {
+  return mediaKeySession_;
 }
 
 } // namespace MediaAVCodec

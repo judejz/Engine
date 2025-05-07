@@ -16,9 +16,9 @@
 #ifndef RDB_UTILS_RESULT_H
 #define RDB_UTILS_RESULT_H
 
+#include <map>
 #include <string>
 #include <vector>
-#include <map>
 
 namespace OHOS {
 namespace Media {
@@ -32,12 +32,12 @@ public:
     ~RdbUtilsResult();
     std::string GetWhereClause() const;
     std::vector<std::string> GetWhereArgs() const;
-    bool EqualTo(const std::string &field, const ValueObject &value);
+    bool EqualTo(const std::string& field, const ValueObject& value);
     bool And();
-    bool OrderByAsc(const std::string &field);
-    bool OrderByDesc(const std::string &field);
+    bool OrderByAsc(const std::string& field);
+    bool OrderByDesc(const std::string& field);
     bool Limit(const int limit);
-    bool In(const std::string &field, const std::vector<std::string> &values);
+    bool In(const std::string& field, const std::vector<std::string>& values);
 
     int GetLimit() const;
     int GetOffset() const;
@@ -48,6 +48,7 @@ public:
     bool Offset(const int offset);
     bool IsNeedAnd() const;
     bool IsAscending() const;
+
 private:
     std::string whereClause;
     std::map<std::string, int> order;
@@ -60,11 +61,10 @@ private:
     std::string localIdentifier;
 
     void Initial();
-    bool CheckParameter(
-        const std::string &methodName, const std::string &field) const;
+    bool CheckParameter(const std::string& methodName, const std::string& field) const;
     void CheckIsNeedAnd();
-    void AppendWhereClauseWithInOrNotIn(const std::string &methodName, const std::string &field,
-        const std::vector<std::string> &replaceValues);
+    void AppendWhereClauseWithInOrNotIn(
+        const std::string& methodName, const std::string& field, const std::vector<std::string>& replaceValues);
 };
 } // namespace Media
 } // namespace OHOS

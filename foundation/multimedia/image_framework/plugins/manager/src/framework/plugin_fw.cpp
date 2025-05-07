@@ -15,10 +15,10 @@
 
 #include "plugin_fw.h"
 #include "image_log.h"
-#include "singleton.h"
 #include "impl_class_mgr.h"
 #include "plugin_info_lock.h"
 #include "plugin_mgr.h"
+#include "singleton.h"
 
 #undef LOG_DOMAIN
 #define LOG_DOMAIN LOG_TAG_DOMAIN_ID_PLUGIN
@@ -28,51 +28,62 @@
 
 namespace OHOS {
 namespace MultimediaPlugin {
-using std::map;
-using std::string;
-using std::vector;
 using OHOS::Utils::RWLock;
 using OHOS::Utils::UniqueReadGuard;
 using OHOS::Utils::UniqueWriteGuard;
+using std::map;
+using std::string;
+using std::vector;
 
-uint32_t PluginFw::Register(const vector<string> &canonicalPaths)
-{
-    IMAGE_LOGD("plugin register.");
-    // Use the read-write lock to mutually exclusive write plugin information and read plugin information operations,
-    // where Register() plays the write role.
-    UniqueWriteGuard<RWLock> lk(DelayedRefSingleton<PluginInfoLock>::GetInstance().rwLock_);
-    return pluginMgr_.Register(canonicalPaths);
+uint32_t PluginFw::Register(const vector<string> &canonicalPaths) {
+  IMAGE_LOGD("plugin register.");
+  // Use the read-write lock to mutually exclusive write plugin information and
+  // read plugin information operations, where Register() plays the write role.
+  UniqueWriteGuard<RWLock> lk(
+      DelayedRefSingleton<PluginInfoLock>::GetInstance().rwLock_);
+  return pluginMgr_.Register(canonicalPaths);
 }
 
-PluginClassBase *PluginFw::CreateObject(uint16_t interfaceID, const string &className, uint32_t &errorCode)
-{
-    // Use the read-write lock to mutually exclusive write plugin information and read plugin information operations,
-    // where CreateObject() plays the read role.
-    UniqueReadGuard<RWLock> lk(DelayedRefSingleton<PluginInfoLock>::GetInstance().rwLock_);
-    return implClassMgr_.CreateObject(interfaceID, className, errorCode);
+PluginClassBase *PluginFw::CreateObject(uint16_t interfaceID,
+                                        const string &className,
+                                        uint32_t &errorCode) {
+  // Use the read-write lock to mutually exclusive write plugin information and
+  // read plugin information operations, where CreateObject() plays the read
+  // role.
+  UniqueReadGuard<RWLock> lk(
+      DelayedRefSingleton<PluginInfoLock>::GetInstance().rwLock_);
+  return implClassMgr_.CreateObject(interfaceID, className, errorCode);
 }
 
-PluginClassBase *PluginFw::CreateObject(uint16_t interfaceID, uint16_t serviceType,
-                                        const map<string, AttrData> &capabilities,
-                                        const PriorityScheme &priorityScheme, uint32_t &errorCode)
-{
-    // Use the read-write lock to mutually exclusive write plugin information and read plugin information operations,
-    // where CreateObject() plays the read role.
-    UniqueReadGuard<RWLock> lk(DelayedRefSingleton<PluginInfoLock>::GetInstance().rwLock_);
-    return implClassMgr_.CreateObject(interfaceID, serviceType, capabilities, priorityScheme, errorCode);
+PluginClassBase *
+PluginFw::CreateObject(uint16_t interfaceID, uint16_t serviceType,
+                       const map<string, AttrData> &capabilities,
+                       const PriorityScheme &priorityScheme,
+                       uint32_t &errorCode) {
+  // Use the read-write lock to mutually exclusive write plugin information and
+  // read plugin information operations, where CreateObject() plays the read
+  // role.
+  UniqueReadGuard<RWLock> lk(
+      DelayedRefSingleton<PluginInfoLock>::GetInstance().rwLock_);
+  return implClassMgr_.CreateObject(interfaceID, serviceType, capabilities,
+                                    priorityScheme, errorCode);
 }
 
-uint32_t PluginFw::PluginFwGetClassInfo(uint16_t interfaceID, uint16_t serviceType,
-                                        const map<std::string, AttrData> &capabilities,
-                                        vector<ClassInfo> &classesInfo)
-{
-    // Use the read-write lock to mutually exclusive write plugin information and read plugin information operations,
-    // where GetClassInfo() plays the read role.
-    UniqueReadGuard<RWLock> lk(DelayedRefSingleton<PluginInfoLock>::GetInstance().rwLock_);
-    return implClassMgr_.ImplClassMgrGetClassInfo(interfaceID, serviceType, capabilities, classesInfo);
+uint32_t
+PluginFw::PluginFwGetClassInfo(uint16_t interfaceID, uint16_t serviceType,
+                               const map<std::string, AttrData> &capabilities,
+                               vector<ClassInfo> &classesInfo) {
+  // Use the read-write lock to mutually exclusive write plugin information and
+  // read plugin information operations, where GetClassInfo() plays the read
+  // role.
+  UniqueReadGuard<RWLock> lk(
+      DelayedRefSingleton<PluginInfoLock>::GetInstance().rwLock_);
+  return implClassMgr_.ImplClassMgrGetClassInfo(interfaceID, serviceType,
+                                                capabilities, classesInfo);
 }
 
-// ------------------------------- private method -------------------------------
+// ------------------------------- private method
+// -------------------------------
 PluginFw::PluginFw()
     : pluginMgr_(DelayedRefSingleton<PluginMgr>::GetInstance()),
       implClassMgr_(DelayedRefSingleton<ImplClassMgr>::GetInstance()) {}

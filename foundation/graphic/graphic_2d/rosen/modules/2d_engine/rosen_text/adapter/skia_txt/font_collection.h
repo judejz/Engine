@@ -20,7 +20,6 @@
 #include <unordered_map>
 
 #include "rosen_text/font_collection.h"
-
 #include "txt/font_collection.h"
 #ifdef USE_GRAPHIC_TEXT_GINE
 #include "txt/asset_font_manager.h"
@@ -40,13 +39,14 @@ public:
     void DisableFallback() override;
     void DisableSystemFont() override;
     std::shared_ptr<Drawing::Typeface> LoadFont(
-        const std::string &familyName, const uint8_t *data, size_t datalen) override;
+        const std::string& familyName, const uint8_t* data, size_t datalen) override;
     std::shared_ptr<Drawing::Typeface> LoadThemeFont(
-        const std::string &familyName, const uint8_t *data, size_t datalen) override;
+        const std::string& familyName, const uint8_t* data, size_t datalen) override;
     std::shared_ptr<Drawing::FontMgr> GetFontMgr() override;
     bool RegisterTypeface(std::shared_ptr<Drawing::Typeface> typeface) override;
 
     void ClearCaches() override;
+
 private:
     std::shared_ptr<txt::FontCollection> fontCollection_ = nullptr;
     std::shared_ptr<Drawing::FontMgr> dfmanager_ = nullptr;

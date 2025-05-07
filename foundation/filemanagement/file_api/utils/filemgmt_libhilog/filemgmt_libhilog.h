@@ -26,7 +26,8 @@ namespace FileManagement {
 #if defined __FILE_NAME__
 #define FILEMGMT_FILE_NAME __FILE_NAME__
 #else
-#define FILEMGMT_FILE_NAME (strrchr(__FILE__, '/') ? strrchr(__FILE__, '/') + 1 : __FILE__)
+#define FILEMGMT_FILE_NAME                                                     \
+  (strrchr(__FILE__, '/') ? strrchr(__FILE__, '/') + 1 : __FILE__)
 #endif
 
 #ifndef FILEMGMT_LOG_DOMAIN
@@ -35,7 +36,6 @@ namespace FileManagement {
 
 #undef FILEMGMT_LOG_TAG
 #define FILEMGMT_LOG_TAG "file_api"
-
 
 #ifdef HILOGD
 #undef HILOGD
@@ -57,21 +57,31 @@ namespace FileManagement {
 #undef HILOGI
 #endif
 
-#define HILOGF(fmt, ...)            \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_FATAL, FILEMGMT_LOG_DOMAIN, FILEMGMT_LOG_TAG, \
-    "[%{public}s:%{public}d->%{public}s] " fmt, FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__, ##__VA_ARGS__))
-#define HILOGE(fmt, ...)            \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_ERROR, FILEMGMT_LOG_DOMAIN, FILEMGMT_LOG_TAG, \
-    "[%{public}s:%{public}d->%{public}s] " fmt, FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__, ##__VA_ARGS__))
-#define HILOGW(fmt, ...)            \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_WARN, FILEMGMT_LOG_DOMAIN, FILEMGMT_LOG_TAG, \
-    "[%{public}s:%{public}d->%{public}s] " fmt, FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__, ##__VA_ARGS__))
-#define HILOGI(fmt, ...)            \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_INFO, FILEMGMT_LOG_DOMAIN, FILEMGMT_LOG_TAG, \
-    "[%{public}s:%{public}d->%{public}s] " fmt, FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__, ##__VA_ARGS__))
-#define HILOGD(fmt, ...)            \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_DEBUG, FILEMGMT_LOG_DOMAIN, FILEMGMT_LOG_TAG, \
-    "[%{public}s:%{public}d->%{public}s] " fmt, FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__, ##__VA_ARGS__))
+#define HILOGF(fmt, ...)                                                       \
+  ((void)HILOG_IMPL(                                                           \
+      LOG_CORE, LOG_FATAL, FILEMGMT_LOG_DOMAIN, FILEMGMT_LOG_TAG,              \
+      "[%{public}s:%{public}d->%{public}s] " fmt, FILEMGMT_FILE_NAME,          \
+      __LINE__, __FUNCTION__, ##__VA_ARGS__))
+#define HILOGE(fmt, ...)                                                       \
+  ((void)HILOG_IMPL(                                                           \
+      LOG_CORE, LOG_ERROR, FILEMGMT_LOG_DOMAIN, FILEMGMT_LOG_TAG,              \
+      "[%{public}s:%{public}d->%{public}s] " fmt, FILEMGMT_FILE_NAME,          \
+      __LINE__, __FUNCTION__, ##__VA_ARGS__))
+#define HILOGW(fmt, ...)                                                       \
+  ((void)HILOG_IMPL(LOG_CORE, LOG_WARN, FILEMGMT_LOG_DOMAIN, FILEMGMT_LOG_TAG, \
+                    "[%{public}s:%{public}d->%{public}s] " fmt,                \
+                    FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__,                \
+                    ##__VA_ARGS__))
+#define HILOGI(fmt, ...)                                                       \
+  ((void)HILOG_IMPL(LOG_CORE, LOG_INFO, FILEMGMT_LOG_DOMAIN, FILEMGMT_LOG_TAG, \
+                    "[%{public}s:%{public}d->%{public}s] " fmt,                \
+                    FILEMGMT_FILE_NAME, __LINE__, __FUNCTION__,                \
+                    ##__VA_ARGS__))
+#define HILOGD(fmt, ...)                                                       \
+  ((void)HILOG_IMPL(                                                           \
+      LOG_CORE, LOG_DEBUG, FILEMGMT_LOG_DOMAIN, FILEMGMT_LOG_TAG,              \
+      "[%{public}s:%{public}d->%{public}s] " fmt, FILEMGMT_FILE_NAME,          \
+      __LINE__, __FUNCTION__, ##__VA_ARGS__))
 } // namespace FileManagement
 } // namespace OHOS
 

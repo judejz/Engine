@@ -16,9 +16,9 @@
 #ifndef I_DASH_MPD_NODE_H
 #define I_DASH_MPD_NODE_H
 
+#include "xml_parser.h"
 #include <cstdint>
 #include <memory>
-#include "xml_parser.h"
 
 namespace OHOS {
 namespace Media {
@@ -26,21 +26,22 @@ namespace Plugins {
 namespace HttpPlugin {
 class IDashMpdNode {
 public:
-    IDashMpdNode() = default;
-    virtual ~IDashMpdNode() = default;
+  IDashMpdNode() = default;
+  virtual ~IDashMpdNode() = default;
 
-    static IDashMpdNode *CreateNode(const std::string &nodeName);
-    static void DestroyNode(IDashMpdNode *node);
+  static IDashMpdNode *CreateNode(const std::string &nodeName);
+  static void DestroyNode(IDashMpdNode *node);
 
-    virtual void ParseNode(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement) = 0;
-    virtual void GetAttr(const std::string &attrName, std::string &val) = 0;
-    virtual void GetAttr(const std::string &attrName, int32_t &val) = 0;
-    virtual void GetAttr(const std::string &attrName, uint32_t &val) = 0;
-    virtual void GetAttr(const std::string &attrName, uint64_t &val) = 0;
-    virtual void GetAttr(const std::string &attrName, double &val) = 0;
+  virtual void ParseNode(std::shared_ptr<XmlParser> xmlParser,
+                         std::shared_ptr<XmlElement> rootElement) = 0;
+  virtual void GetAttr(const std::string &attrName, std::string &val) = 0;
+  virtual void GetAttr(const std::string &attrName, int32_t &val) = 0;
+  virtual void GetAttr(const std::string &attrName, uint32_t &val) = 0;
+  virtual void GetAttr(const std::string &attrName, uint64_t &val) = 0;
+  virtual void GetAttr(const std::string &attrName, double &val) = 0;
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // I_DASH_MPD_NODE_H

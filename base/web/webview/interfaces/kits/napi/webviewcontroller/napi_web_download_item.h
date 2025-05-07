@@ -32,7 +32,7 @@ public:
     ~NapiWebDownloadItem() = default;
 
     static napi_value Init(napi_env env, napi_value exports);
-    static napi_status DefineProperties(napi_env, napi_value *object);
+    static napi_status DefineProperties(napi_env, napi_value* object);
     static void ExportWebDownloadItemClass(napi_env, napi_value* exportsPointer);
     static void ExportWebDownloadStateEnum(napi_env, napi_value* exportsPointer);
     static void ExportWebDownloadErrorCodeEnum(napi_env, napi_value* exportsPointer);

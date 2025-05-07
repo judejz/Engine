@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_XCOMPONENT_INNER_XCOMPONENT_CONTROLLER_H
 
 #include <functional>
-#include <string>
 #include <optional>
+#include <string>
 
 #include "interfaces/inner_api/xcomponent_controller/xcomponent_controller.h"
 

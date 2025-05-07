@@ -28,7 +28,7 @@ void TexginePath::SetPath(const std::shared_ptr<RSPath> path)
     path_ = path;
 }
 
-TexginePath &TexginePath::AddOval(const TexgineRect &oval, TexginePathDirection dir)
+TexginePath& TexginePath::AddOval(const TexgineRect& oval, TexginePathDirection dir)
 {
     if (path_ != nullptr && oval.GetRect() != nullptr) {
         path_->AddOval(*oval.GetRect(), static_cast<Drawing::PathDirection>(dir));
@@ -36,7 +36,7 @@ TexginePath &TexginePath::AddOval(const TexgineRect &oval, TexginePathDirection 
     return *this;
 }
 
-TexginePath &TexginePath::MoveTo(const TexginePoint &p)
+TexginePath& TexginePath::MoveTo(const TexginePoint& p)
 {
     if (path_ != nullptr) {
         path_->MoveTo(p.fX, p.fY);
@@ -44,7 +44,7 @@ TexginePath &TexginePath::MoveTo(const TexginePoint &p)
     return *this;
 }
 
-TexginePath &TexginePath::QuadTo(const TexginePoint &p1, const TexginePoint &p2)
+TexginePath& TexginePath::QuadTo(const TexginePoint& p1, const TexginePoint& p2)
 {
     RSPoint pointL(p1.fX, p1.fY);
     RSPoint pointR(p2.fX, p2.fY);
@@ -54,7 +54,7 @@ TexginePath &TexginePath::QuadTo(const TexginePoint &p1, const TexginePoint &p2)
     return *this;
 }
 
-TexginePath &TexginePath::LineTo(const TexginePoint &p)
+TexginePath& TexginePath::LineTo(const TexginePoint& p)
 {
     if (path_ != nullptr) {
         path_->LineTo(p.fX, p.fY);

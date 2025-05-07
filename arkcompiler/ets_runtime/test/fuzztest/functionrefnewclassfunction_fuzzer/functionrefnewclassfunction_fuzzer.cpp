@@ -21,31 +21,28 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    Local<JSValueRef> FuncRefNewCFCallbackForTest(JsiRuntimeCallInfo* info)
-    {
-        EscapeLocalScope scope(info->GetVM());
-        return scope.Escape(ArrayRef::New(info->GetVM(), info->GetArgsNumber()));
-    }
-
-    void FunctionRefNewClassFunctionFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        FunctionCallback nativeFunc = FuncRefNewCFCallbackForTest;
-        NativePointerCallback deleter = nullptr;
-        FunctionRef::NewClassFunction(vm, nativeFunc, deleter, (void *)(data + size));
-        JSNApi::DestroyJSVM(vm);
-    }
+Local<JSValueRef> FuncRefNewCFCallbackForTest(JsiRuntimeCallInfo *info) {
+  EscapeLocalScope scope(info->GetVM());
+  return scope.Escape(ArrayRef::New(info->GetVM(), info->GetArgsNumber()));
 }
 
+void FunctionRefNewClassFunctionFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  FunctionCallback nativeFunc = FuncRefNewCFCallbackForTest;
+  NativePointerCallback deleter = nullptr;
+  FunctionRef::NewClassFunction(vm, nativeFunc, deleter, (void *)(data + size));
+  JSNApi::DestroyJSVM(vm);
+}
+} // namespace OHOS
+
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::FunctionRefNewClassFunctionFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::FunctionRefNewClassFunctionFuzzTest(data, size);
+  return 0;
 }

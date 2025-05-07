@@ -20,9 +20,9 @@
 
 namespace panda::ecmascript {
 enum class TaskType : uint8_t {
-    PGO_SAVE_TASK,
-    PGO_RESET_OUT_PATH_TASK,
-    ALL,
+  PGO_SAVE_TASK,
+  PGO_RESET_OUT_PATH_TASK,
+  ALL,
 };
 
 static constexpr int32_t ALL_TASK_ID = -1;
@@ -31,36 +31,24 @@ static constexpr int32_t GLOBAL_TASK_ID = 0;
 
 class Task {
 public:
-    explicit Task(int32_t id) : id_(id) {};
-    virtual ~Task() = default;
-    virtual bool Run(uint32_t threadIndex) = 0;
+  explicit Task(int32_t id) : id_(id){};
+  virtual ~Task() = default;
+  virtual bool Run(uint32_t threadIndex) = 0;
 
-    NO_COPY_SEMANTIC(Task);
-    NO_MOVE_SEMANTIC(Task);
+  NO_COPY_SEMANTIC(Task);
+  NO_MOVE_SEMANTIC(Task);
 
-    virtual TaskType GetTaskType() const
-    {
-        return TaskType::ALL;
-    }
+  virtual TaskType GetTaskType() const { return TaskType::ALL; }
 
-    int32_t GetId() const
-    {
-        return id_;
-    }
+  int32_t GetId() const { return id_; }
 
-    void Terminated()
-    {
-        terminate_ = true;
-    }
+  void Terminated() { terminate_ = true; }
 
-    bool IsTerminate() const
-    {
-        return terminate_;
-    }
+  bool IsTerminate() const { return terminate_; }
 
 private:
-    int32_t id_ {0};
-    volatile bool terminate_ {false};
+  int32_t id_{0};
+  volatile bool terminate_{false};
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_TASKPOOL_TASK_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_TASKPOOL_TASK_H

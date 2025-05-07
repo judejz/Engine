@@ -25,8 +25,7 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS::NWeb {
-static void OnVsyncCallback()
-{}
+static void OnVsyncCallback() {}
 
 class GraphicAdapterTest : public testing::Test {
 public:
@@ -36,20 +35,15 @@ public:
     void TearDown();
 };
 
-void GraphicAdapterTest::SetUpTestCase(void)
-{}
+void GraphicAdapterTest::SetUpTestCase(void) {}
 
-void GraphicAdapterTest::TearDownTestCase(void)
-{}
+void GraphicAdapterTest::TearDownTestCase(void) {}
 
-void GraphicAdapterTest::SetUp(void)
-{}
+void GraphicAdapterTest::SetUp(void) {}
 
-void GraphicAdapterTest::TearDown(void)
-{}
+void GraphicAdapterTest::TearDown(void) {}
 
-void MockNWebVSyncCb(int64_t, void*)
-{}
+void MockNWebVSyncCb(int64_t, void*) {}
 
 /**
  * @tc.name: GraphicAdapterTest_RequestVsync_001
@@ -59,7 +53,7 @@ void MockNWebVSyncCb(int64_t, void*)
  */
 HWTEST_F(GraphicAdapterTest, GraphicAdapterTest_RequestVsync_001, TestSize.Level1)
 {
-    VSyncAdapterImpl &adapter = VSyncAdapterImpl::GetInstance();
+    VSyncAdapterImpl& adapter = VSyncAdapterImpl::GetInstance();
     adapter.Init();
     adapter.Init();
 
@@ -82,4 +76,4 @@ HWTEST_F(GraphicAdapterTest, GraphicAdapterTest_RequestVsync_001, TestSize.Level
     adapter.OnVsync(1, client);
     adapter.SetIsGPUProcess(false);
 }
-} // namespace NWeb
+} // namespace OHOS::NWeb

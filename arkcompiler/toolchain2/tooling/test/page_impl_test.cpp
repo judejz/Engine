@@ -23,61 +23,61 @@ using namespace panda::ecmascript::tooling;
 namespace panda::test {
 class PageImplTest : public testing::Test {
 public:
-    static void SetUpTestCase()
-    {
-        GTEST_LOG_(INFO) << "SetUpTestCase";
-    }
+  static void SetUpTestCase() { GTEST_LOG_(INFO) << "SetUpTestCase"; }
 
-    static void TearDownTestCase()
-    {
-        GTEST_LOG_(INFO) << "TearDownCase";
-    }
+  static void TearDownTestCase() { GTEST_LOG_(INFO) << "TearDownCase"; }
 
-    void SetUp() override
-    {
-        TestHelper::CreateEcmaVMWithScope(ecmaVm, thread, scope);
-    }
+  void SetUp() override {
+    TestHelper::CreateEcmaVMWithScope(ecmaVm, thread, scope);
+  }
 
-    void TearDown() override
-    {
-        TestHelper::DestroyEcmaVMWithScope(ecmaVm, scope);
-    }
+  void TearDown() override {
+    TestHelper::DestroyEcmaVMWithScope(ecmaVm, scope);
+  }
 
 protected:
-    EcmaVM *ecmaVm {nullptr};
-    EcmaHandleScope *scope {nullptr};
-    JSThread *thread {nullptr};
+  EcmaVM *ecmaVm{nullptr};
+  EcmaHandleScope *scope{nullptr};
+  JSThread *thread{nullptr};
 };
 
-HWTEST_F_L0(PageImplTest, DispatchTest_001)
-{
-    std::string outStrForCallbackCheck = "";
-    std::function<void(const void*, const std::string &)> callback =
-        [&outStrForCallbackCheck]([[maybe_unused]] const void *ptr, const std::string &inStrOfReply) {
-            outStrForCallbackCheck = inStrOfReply;};
-    ProtocolChannel *protocolChannel = new ProtocolHandler(callback, ecmaVm);
+HWTEST_F_L0(PageImplTest, DispatchTest_001) {
+  std::string outStrForCallbackCheck = "";
+  std::function<void(const void *, const std::string &)> callback =
+      [&outStrForCallbackCheck]([[maybe_unused]] const void *ptr,
+                                const std::string &inStrOfReply) {
+        outStrForCallbackCheck = inStrOfReply;
+      };
+  ProtocolChannel *protocolChannel = new ProtocolHandler(callback, ecmaVm);
 
-    auto pageImpl = std::make_unique<PageImpl>();
-    auto dispatcherImpl = std::make_unique<PageImpl::DispatcherImpl>(protocolChannel, std::move(pageImpl));
-    std::string msg = std::string() + R"({"id":0,"method":"Debugger.getNavigationHistory","params":{}})";
-    DispatchRequest request(msg);
-    dispatcherImpl->Dispatch(request);
-    EXPECT_STREQ(outStrForCallbackCheck.c_str(), R"({"id":0,"result":{"currentIndex":0,"entries":[{}]}})");
+  auto pageImpl = std::make_unique<PageImpl>();
+  auto dispatcherImpl = std::make_unique<PageImpl::DispatcherImpl>(
+      protocolChannel, std::move(pageImpl));
+  std::string msg =
+      std::string() +
+      R"({"id":0,"method":"Debugger.getNavigationHistory","params":{}})";
+  DispatchRequest request(msg);
+  dispatcherImpl->Dispatch(request);
+  EXPECT_STREQ(outStrForCallbackCheck.c_str(),
+               R"({"id":0,"result":{"currentIndex":0,"entries":[{}]}})");
 }
 
-HWTEST_F_L0(PageImplTest, DispatchTest_002)
-{
-    std::string outStrForCallbackCheck = "";
-    std::function<void(const void*, const std::string &)> callback =
-        [&outStrForCallbackCheck]([[maybe_unused]] const void *ptr, const std::string &inStrOfReply) {
-            outStrForCallbackCheck = inStrOfReply;};
-    ProtocolChannel *protocolChannel = new ProtocolHandler(callback, ecmaVm);
+HWTEST_F_L0(PageImplTest, DispatchTest_002) {
+  std::string outStrForCallbackCheck = "";
+  std::function<void(const void *, const std::string &)> callback =
+      [&outStrForCallbackCheck]([[maybe_unused]] const void *ptr,
+                                const std::string &inStrOfReply) {
+        outStrForCallbackCheck = inStrOfReply;
+      };
+  ProtocolChannel *protocolChannel = new ProtocolHandler(callback, ecmaVm);
 
-    auto pageImpl = std::make_unique<PageImpl>();
-    auto dispatcherImpl = std::make_unique<PageImpl::DispatcherImpl>(protocolChannel, std::move(pageImpl));
-    std::string msg = "PageImplTestCommand";
-    DispatchRequest request(msg);
-    dispatcherImpl->Dispatch(request);
-    EXPECT_STREQ(outStrForCallbackCheck.c_str(), R"({"id":-1,"result":{"code":1,"message":"Unknown method: "}})");
+  auto pageImpl = std::make_unique<PageImpl>();
+  auto dispatcherImpl = std::make_unique<PageImpl::DispatcherImpl>(
+      protocolChannel, std::move(pageImpl));
+  std::string msg = "PageImplTestCommand";
+  DispatchRequest request(msg);
+  dispatcherImpl->Dispatch(request);
+  EXPECT_STREQ(outStrForCallbackCheck.c_str(),
+               R"({"id":-1,"result":{"code":1,"message":"Unknown method: "}})");
 }
-}  // namespace panda::test
+} // namespace panda::test

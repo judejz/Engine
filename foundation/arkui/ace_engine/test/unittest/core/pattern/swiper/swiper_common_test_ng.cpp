@@ -21,14 +21,14 @@ namespace {} // namespace
 
 class SwiperCommonTestNg : public SwiperTestNg {
 public:
-    AssertionResult IsEqualNextFocusNode(FocusStep step,
-        const RefPtr<FrameNode>& currentNode, const RefPtr<FrameNode>& expectNextNode);
+    AssertionResult IsEqualNextFocusNode(
+        FocusStep step, const RefPtr<FrameNode>& currentNode, const RefPtr<FrameNode>& expectNextNode);
     void OnKeyEvent(KeyCode keyCode, KeyAction keyAction);
     void SetOnMainTree();
 };
 
-AssertionResult SwiperCommonTestNg::IsEqualNextFocusNode(FocusStep step,
-    const RefPtr<FrameNode>& currentNode, const RefPtr<FrameNode>& expectNextNode)
+AssertionResult SwiperCommonTestNg::IsEqualNextFocusNode(
+    FocusStep step, const RefPtr<FrameNode>& currentNode, const RefPtr<FrameNode>& expectNextNode)
 {
     RefPtr<FocusHub> currentFocusNode = currentNode->GetOrCreateFocusHub();
     currentFocusNode->RequestFocusImmediately();
@@ -181,7 +181,7 @@ HWTEST_F(SwiperCommonTestNg, HandleTouchEvent005, TestSize.Level1)
     pattern_->HandleTouchEvent(CreateTouchEventInfo(TouchType::DOWN, Offset(SWIPER_WIDTH / 2, SWIPER_HEIGHT)));
     EXPECT_TRUE(pattern_->isTouchDown_);
     EXPECT_TRUE(pattern_->springAnimationIsRunning_);
-    
+
     /**
      * @tc.steps: step2. Touch up
      * @tc.expected: Animation still running
@@ -241,9 +241,7 @@ HWTEST_F(SwiperCommonTestNg, AccessibilityProperty002, TestSize.Level1)
     /**
      * @tc.steps: step1. Set loop to false
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetLoop(false);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetLoop(false); });
 
     /**
      * @tc.steps: step2. Current is first page
@@ -265,9 +263,7 @@ HWTEST_F(SwiperCommonTestNg, AccessibilityProperty003, TestSize.Level1)
     /**
      * @tc.steps: step1. Set loop to false
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetLoop(false);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetLoop(false); });
 
     /**
      * @tc.steps: step2. Show next page, Current is second(middle) page
@@ -291,9 +287,7 @@ HWTEST_F(SwiperCommonTestNg, AccessibilityProperty004, TestSize.Level1)
     /**
      * @tc.steps: step1. Set loop to false
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetLoop(false);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetLoop(false); });
 
     /**
      * @tc.steps: step2. Show last page, Current is last page
@@ -462,7 +456,7 @@ HWTEST_F(SwiperCommonTestNg, FocusStep002, TestSize.Level1)
 {
     CreateWithItem([](SwiperModelNG model) {
         model.SetDirection(Axis::VERTICAL); // set VERTICAL
-        model.SetDisplayArrow(true); // show arrow
+        model.SetDisplayArrow(true);        // show arrow
         model.SetHoverShow(false);
         model.SetArrowStyle(ARROW_PARAMETERS);
     });
@@ -507,7 +501,7 @@ HWTEST_F(SwiperCommonTestNg, FocusStep002, TestSize.Level1)
 HWTEST_F(SwiperCommonTestNg, FocusStep003, TestSize.Level1)
 {
     CreateWithItem([](SwiperModelNG model) {
-        model.SetLoop(false); // set false loop
+        model.SetLoop(false);        // set false loop
         model.SetDisplayArrow(true); // show arrow
         model.SetHoverShow(false);
         model.SetArrowStyle(ARROW_PARAMETERS);
@@ -517,7 +511,7 @@ HWTEST_F(SwiperCommonTestNg, FocusStep003, TestSize.Level1)
     /**
      * @tc.cases: LoopIndex is first item(index:0)
      */
-    EXPECT_TRUE(IsEqualNextFocusNode(FocusStep::UP, indicatorNode_, nullptr)); // PreviousFocus
+    EXPECT_TRUE(IsEqualNextFocusNode(FocusStep::UP, indicatorNode_, nullptr));           // PreviousFocus
     EXPECT_TRUE(IsEqualNextFocusNode(FocusStep::DOWN, indicatorNode_, rightArrowNode_)); // NextFocus
 
     EXPECT_TRUE(IsEqualNextFocusNode(FocusStep::UP, leftArrowNode_, nullptr));
@@ -574,7 +568,7 @@ HWTEST_F(SwiperCommonTestNg, FocusStep004, TestSize.Level1)
     /**
      * @tc.cases: LoopIndex is last item(index:0)
      */
-    EXPECT_TRUE(IsEqualNextFocusNode(FocusStep::UP, leftArrowNode_, nullptr)); // PreviousFocus
+    EXPECT_TRUE(IsEqualNextFocusNode(FocusStep::UP, leftArrowNode_, nullptr));           // PreviousFocus
     EXPECT_TRUE(IsEqualNextFocusNode(FocusStep::DOWN, leftArrowNode_, rightArrowNode_)); // NextFocus
 
     EXPECT_TRUE(IsEqualNextFocusNode(FocusStep::UP, rightArrowNode_, nullptr));
@@ -613,7 +607,7 @@ HWTEST_F(SwiperCommonTestNg, FocusStep005, TestSize.Level1)
     /**
      * @tc.cases: GetNextFocusNode from indicatorNode_
      */
-    EXPECT_TRUE(IsEqualNextFocusNode(FocusStep::UP, indicatorNode_, nullptr)); // PreviousFocus
+    EXPECT_TRUE(IsEqualNextFocusNode(FocusStep::UP, indicatorNode_, nullptr));   // PreviousFocus
     EXPECT_TRUE(IsEqualNextFocusNode(FocusStep::DOWN, indicatorNode_, nullptr)); // NextFocus
 }
 
@@ -626,18 +620,18 @@ HWTEST_F(SwiperCommonTestNg, FocusStep006, TestSize.Level1)
 {
     CreateWithItem([](SwiperModelNG model) {
         model.SetShowIndicator(false); // without indicator
-        model.SetDisplayArrow(true); // show arrow
+        model.SetDisplayArrow(true);   // show arrow
         model.SetHoverShow(false);
         model.SetArrowStyle(ARROW_PARAMETERS);
     });
     SetOnMainTree();
-    
+
     /**
      * @tc.cases: GetNextFocusNode from leftArrowNode_
      */
-    EXPECT_TRUE(IsEqualNextFocusNode(FocusStep::UP, leftArrowNode_, nullptr)); // PreviousFocus
+    EXPECT_TRUE(IsEqualNextFocusNode(FocusStep::UP, leftArrowNode_, nullptr));           // PreviousFocus
     EXPECT_TRUE(IsEqualNextFocusNode(FocusStep::DOWN, leftArrowNode_, rightArrowNode_)); // NextFocus
-    
+
     /**
      * @tc.cases: GetNextFocusNode from rightArrowNode_
      */
@@ -657,9 +651,7 @@ HWTEST_F(SwiperCommonTestNg, Distributed001, TestSize.Level1)
      * @tc.expected: Function ProvideRestoreInfo is called.
      */
     const int32_t initIndex = 1;
-    CreateWithItem([=](SwiperModelNG model) {
-        model.SetIndex(initIndex);
-    });
+    CreateWithItem([=](SwiperModelNG model) { model.SetIndex(initIndex); });
     EXPECT_EQ(pattern_->ProvideRestoreInfo(), R"({"Index":1})");
 
     /**
@@ -705,9 +697,7 @@ HWTEST_F(SwiperCommonTestNg, OnKeyEvent001, TestSize.Level1)
  */
 HWTEST_F(SwiperCommonTestNg, OnKeyEvent002, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::VERTICAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::VERTICAL); });
 
     /**
      * @tc.steps: step1. Call OnKeyEvent KEY_DPAD_UP
@@ -734,9 +724,7 @@ HWTEST_F(SwiperCommonTestNg, OnKeyEvent003, TestSize.Level1)
     /**
      * @tc.steps: step1. DisplayCount>1, focus item(index:0)
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDisplayCount(2);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDisplayCount(2); });
     GetChildFocusHub(frameNode_, 0)->RequestFocusImmediately();
 
     /**
@@ -845,7 +833,7 @@ HWTEST_F(SwiperCommonTestNg, OnKeyEvent005, TestSize.Level1)
      */
     EXPECT_FALSE(pattern_->OnKeyEvent(KeyEvent(KeyCode::KEY_DPAD_RIGHT, KeyAction::LONG_PRESS)));
 
-     /**
+    /**
      * @tc.steps: step4. Call OnKeyEvent KEY_DPAD_UP
      * @tc.expected: false
      */
@@ -975,9 +963,7 @@ HWTEST_F(SwiperCommonTestNg, IsAtStartEnd001, TestSize.Level1)
      * @tc.steps: step1. Loop is true
      * @tc.expected: There are no start or end
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetLoop(true);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetLoop(true); });
     EXPECT_FALSE(pattern_->IsAtStart());
     EXPECT_FALSE(pattern_->IsAtEnd());
 
@@ -985,9 +971,7 @@ HWTEST_F(SwiperCommonTestNg, IsAtStartEnd001, TestSize.Level1)
      * @tc.steps: step2. Empty items
      * @tc.expected: There are no start or end
      */
-    Create([](SwiperModelNG model) {
-        model.SetLoop(false);
-    });
+    Create([](SwiperModelNG model) { model.SetLoop(false); });
     EXPECT_FALSE(pattern_->IsAtStart());
     EXPECT_FALSE(pattern_->IsAtEnd());
 }
@@ -1002,9 +986,7 @@ HWTEST_F(SwiperCommonTestNg, IsAtStartEnd002, TestSize.Level1)
     /**
      * @tc.steps: step1. At start
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetLoop(false);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetLoop(false); });
     EXPECT_TRUE(pattern_->IsAtStart());
     EXPECT_FALSE(pattern_->IsAtEnd());
 

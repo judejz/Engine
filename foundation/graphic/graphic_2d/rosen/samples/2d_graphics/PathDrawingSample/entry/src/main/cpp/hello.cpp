@@ -14,9 +14,11 @@
  */
 
 #include <hilog/log.h>
+
 #include "napi/native_api.h"
-#include "common/log_common.h"
 #include "plugin/plugin_manager.h"
+
+#include "common/log_common.h"
 
 EXTERN_C_START
 static napi_value Init(napi_env env, napi_value exports)
@@ -33,8 +35,8 @@ static napi_module demoModule = {
     .nm_filename = nullptr,
     .nm_register_func = Init,
     .nm_modname = "entry",
-    .nm_priv = ((void *)0),
-    .reserved = {0},
+    .nm_priv = ((void*)0),
+    .reserved = { 0 },
 };
 
 extern "C" __attribute__((constructor)) void RegisterEntryModule(void)

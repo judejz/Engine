@@ -21,10 +21,11 @@
 #include <mutex>
 #include <vector>
 
+#include "recording/recording_canvas.h"
+
 #include "common/rs_common_def.h"
 #include "common/rs_macros.h"
 #include "common/rs_rect.h"
-#include "recording/recording_canvas.h"
 #include "pipeline/rs_render_content.h"
 #include "utils/rect.h"
 
@@ -43,28 +44,24 @@ class Canvas;
 }
 
 struct DrawCmdIndex {
-    int8_t envForeGroundColorIndex_    = -1;
-    int8_t shadowIndex_                = -1;
-    int8_t renderGroupBeginIndex_      = -1;
+    int8_t envForeGroundColorIndex_ = -1;
+    int8_t shadowIndex_ = -1;
+    int8_t renderGroupBeginIndex_ = -1;
     int8_t foregroundFilterBeginIndex_ = -1;
-    int8_t backgroundColorIndex_       = -1;
-    int8_t backgroundImageIndex_       = -1;
-    int8_t backgroundFilterIndex_      = -1;
-    int8_t useEffectIndex_             = -1;
-    int8_t backgroundEndIndex_         = -1;
-    int8_t childrenIndex_              = -1;
-    int8_t contentIndex_               = -1;
-    int8_t foregroundBeginIndex_       = -1;
-    int8_t renderGroupEndIndex_        = -1;
-    int8_t foregroundFilterEndIndex_   = -1;
-    int8_t endIndex_                   = -1;
+    int8_t backgroundColorIndex_ = -1;
+    int8_t backgroundImageIndex_ = -1;
+    int8_t backgroundFilterIndex_ = -1;
+    int8_t useEffectIndex_ = -1;
+    int8_t backgroundEndIndex_ = -1;
+    int8_t childrenIndex_ = -1;
+    int8_t contentIndex_ = -1;
+    int8_t foregroundBeginIndex_ = -1;
+    int8_t renderGroupEndIndex_ = -1;
+    int8_t foregroundFilterEndIndex_ = -1;
+    int8_t endIndex_ = -1;
 };
 namespace DrawableV2 {
-enum class SkipType : uint8_t {
-    NONE = 0,
-    SKIP_SHADOW = 1,
-    SKIP_BACKGROUND_COLOR = 2
-};
+enum class SkipType : uint8_t { NONE = 0, SKIP_SHADOW = 1, SKIP_BACKGROUND_COLOR = 2 };
 
 class RSB_EXPORT RSRenderNodeDrawableAdapter : public std::enable_shared_from_this<RSRenderNodeDrawableAdapter> {
 public:
@@ -90,9 +87,9 @@ public:
 
     static void ClearResource();
     using DrawableVec = std::vector<std::shared_ptr<RSRenderNodeDrawableAdapter>>;
-    static void AddToClearDrawables(DrawableVec &vec);
+    static void AddToClearDrawables(DrawableVec& vec);
     using CmdListVec = std::vector<std::shared_ptr<Drawing::DrawCmdList>>;
-    static void AddToClearCmdList(CmdListVec &vec);
+    static void AddToClearCmdList(CmdListVec& vec);
     inline const std::unique_ptr<RSRenderParams>& GetRenderParams() const
     {
         return renderParams_;
@@ -130,8 +127,14 @@ public:
         return true;
     }
     virtual void SetDrawCmdListsVisited(bool flag) {}
-    void SetSkip(SkipType type) { skipType_ = type; }
-    SkipType GetSkipType() { return skipType_; }
+    void SetSkip(SkipType type)
+    {
+        skipType_ = type;
+    }
+    SkipType GetSkipType()
+    {
+        return skipType_;
+    }
 
     void SetSkipCacheLayer(bool hasSkipCacheLayer);
     size_t GetFilterNodeSize() const
@@ -171,6 +174,7 @@ public:
     {
         return lastDrawnFilterNodeId_;
     }
+
 protected:
     // Util functions
     bool QuickReject(Drawing::Canvas& canvas, const RectF& localDrawRect);
@@ -236,9 +240,10 @@ protected:
     // if the node needs to avoid drawing cache because of some layers, such as the security layer...
     bool hasSkipCacheLayer_ = false;
     ClearSurfaceTask clearSurfaceTask_ = nullptr;
+
 private:
-    static void InitRenderParams(const std::shared_ptr<const RSRenderNode>& node,
-                            std::shared_ptr<RSRenderNodeDrawableAdapter>& sharedPtr);
+    static void InitRenderParams(
+        const std::shared_ptr<const RSRenderNode>& node, std::shared_ptr<RSRenderNodeDrawableAdapter>& sharedPtr);
     static std::map<RSRenderNodeType, Generator> GeneratorMap;
     static std::map<NodeId, WeakPtr> RenderNodeDrawableCache_;
     static inline std::mutex cacheMapMutex_;

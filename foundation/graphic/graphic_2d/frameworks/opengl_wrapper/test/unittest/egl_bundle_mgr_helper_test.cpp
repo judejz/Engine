@@ -16,7 +16,6 @@
 #include <gtest/gtest.h>
 
 #include "EGL/egl_bundle_mgr_helper.h"
-
 #include "egl_defs.h"
 
 using namespace testing;
@@ -46,4 +45,4 @@ HWTEST_F(EglBundleMgrHelperTest, GetBundleInfoForSelf001, Level1)
     ASSERT_TRUE(result != ERR_OK);
 }
 
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

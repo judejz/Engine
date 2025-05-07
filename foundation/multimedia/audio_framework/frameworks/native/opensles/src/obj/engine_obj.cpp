@@ -15,11 +15,10 @@
 
 #include <common.h>
 
-SLresult EngineDestory(void* self)
-{
-    if (self != nullptr) {
-        free(self);
-        self = nullptr;
-    }
-    return SL_RESULT_SUCCESS;
+SLresult EngineDestory(void *self) {
+  if (self != nullptr) {
+    free(self);
+    self = nullptr;
+  }
+  return SL_RESULT_SUCCESS;
 }

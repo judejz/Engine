@@ -15,11 +15,11 @@
 
 #include "gtest/gtest.h"
 #include "limit_number.h"
+
 #include "pipeline/rs_render_service.h"
 
 using namespace testing;
 using namespace testing::ext;
-
 
 namespace OHOS::Rosen {
 class RSRenderServiceUnitTest : public testing::Test {

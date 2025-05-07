@@ -29,7 +29,7 @@
 
 namespace panda::es2panda::binder {
 class Binder;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::compiler {
 
@@ -38,103 +38,66 @@ class Emitter;
 
 class CompilerContext {
 public:
-    CompilerContext(binder::Binder *binder, bool isDebug, bool isDebuggerEvaluateExpressionMode,
-                    bool isMergeAbc, bool isJsonInputFile, bool isRecordDebugSource,
-                    const std::string &sourceFile, const std::string &pkgName, util::StringView recordName,
-                    util::PatchFix *patchFixHelper);
+  CompilerContext(binder::Binder *binder, bool isDebug,
+                  bool isDebuggerEvaluateExpressionMode, bool isMergeAbc,
+                  bool isJsonInputFile, bool isRecordDebugSource,
+                  const std::string &sourceFile, const std::string &pkgName,
+                  util::StringView recordName, util::PatchFix *patchFixHelper);
 
-    NO_COPY_SEMANTIC(CompilerContext);
-    NO_MOVE_SEMANTIC(CompilerContext);
-    ~CompilerContext() = default;
+  NO_COPY_SEMANTIC(CompilerContext);
+  NO_MOVE_SEMANTIC(CompilerContext);
+  ~CompilerContext() = default;
 
-    binder::Binder *Binder() const
-    {
-        return binder_;
-    }
+  binder::Binder *Binder() const { return binder_; }
 
-    Emitter *GetEmitter() const
-    {
-        return emitter_.get();
-    }
+  Emitter *GetEmitter() const { return emitter_.get(); }
 
-    int32_t LiteralCount() const
-    {
-        return literalBufferIdx_;
-    }
+  int32_t LiteralCount() const { return literalBufferIdx_; }
 
-    int32_t NewLiteralIndex()
-    {
-        std::lock_guard lock(m_);
-        return literalBufferIdx_++;
-    }
+  int32_t NewLiteralIndex() {
+    std::lock_guard lock(m_);
+    return literalBufferIdx_++;
+  }
 
-    std::mutex &Mutex()
-    {
-        return m_;
-    }
+  std::mutex &Mutex() { return m_; }
 
-    bool IsDebug() const
-    {
-        return isDebug_;
-    }
+  bool IsDebug() const { return isDebug_; }
 
-    bool isDebuggerEvaluateExpressionMode() const
-    {
-        return isDebuggerEvaluateExpressionMode_;
-    }
+  bool isDebuggerEvaluateExpressionMode() const {
+    return isDebuggerEvaluateExpressionMode_;
+  }
 
-    bool IsMergeAbc() const
-    {
-        return isMergeAbc_;
-    }
+  bool IsMergeAbc() const { return isMergeAbc_; }
 
-    std::string SourceFile() const
-    {
-        return sourceFile_;
-    }
+  std::string SourceFile() const { return sourceFile_; }
 
-    std::string PkgName() const
-    {
-        return pkgName_;
-    }
+  std::string PkgName() const { return pkgName_; }
 
-    util::PatchFix *PatchFixHelper() const
-    {
-        return patchFixHelper_;
-    }
+  util::PatchFix *PatchFixHelper() const { return patchFixHelper_; }
 
-    const util::StringView &RecordName() const
-    {
-        return recordName_;
-    }
+  const util::StringView &RecordName() const { return recordName_; }
 
-    bool IsJsonInputFile() const
-    {
-        return isJsonInputFile_;
-    }
+  bool IsJsonInputFile() const { return isJsonInputFile_; }
 
-    bool IsRecordDebugSource() const
-    {
-        return isRecordDebugSource_;
-    }
+  bool IsRecordDebugSource() const { return isRecordDebugSource_; }
 
 private:
-    binder::Binder *binder_;
-    int32_t literalBufferIdx_ {0};
-    std::mutex m_;
-    bool isDebug_;
-    bool isDebuggerEvaluateExpressionMode_;
-    bool isMergeAbc_;
-    // true when input file is json file
-    bool isJsonInputFile_;
-    bool isRecordDebugSource_;
-    std::string sourceFile_;
-    std::string pkgName_;
-    util::StringView recordName_;
-    util::PatchFix *patchFixHelper_ {nullptr};
-    std::unique_ptr<Emitter> emitter_;
+  binder::Binder *binder_;
+  int32_t literalBufferIdx_{0};
+  std::mutex m_;
+  bool isDebug_;
+  bool isDebuggerEvaluateExpressionMode_;
+  bool isMergeAbc_;
+  // true when input file is json file
+  bool isJsonInputFile_;
+  bool isRecordDebugSource_;
+  std::string sourceFile_;
+  std::string pkgName_;
+  util::StringView recordName_;
+  util::PatchFix *patchFixHelper_{nullptr};
+  std::unique_ptr<Emitter> emitter_;
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

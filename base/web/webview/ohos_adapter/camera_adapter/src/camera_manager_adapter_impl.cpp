@@ -922,8 +922,8 @@ bool CameraSurfaceListener::IsNeedCorrectRotation()
     return (deviceType == "phone" || deviceType == "tablet");
 }
 
-std::shared_ptr<CameraRotationInfoAdapter> CameraSurfaceListener::FillRotationInfo(int32_t rotation,
-    bool isFlipX, bool isFlipY)
+std::shared_ptr<CameraRotationInfoAdapter> CameraSurfaceListener::FillRotationInfo(
+    int32_t rotation, bool isFlipX, bool isFlipY)
 {
     std::shared_ptr<CameraRotationInfoAdapterImpl> rotationInfo = std::make_shared<CameraRotationInfoAdapterImpl>();
     if (!rotationInfo) {

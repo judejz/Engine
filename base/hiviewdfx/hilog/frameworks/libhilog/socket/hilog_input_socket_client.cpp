@@ -22,37 +22,40 @@
 namespace OHOS {
 namespace HiviewDFX {
 static HilogInputSocketClient g_hilogInputSocketClient;
-extern "C" int HilogWriteLogMessage(HilogMsg *header, const char *tag, uint16_t tagLen, const char *fmt,
-    uint16_t fmtLen)
-{
-    return g_hilogInputSocketClient.WriteLogMessage(header, tag, tagLen, fmt, fmtLen);
+extern "C" int HilogWriteLogMessage(HilogMsg *header, const char *tag,
+                                    uint16_t tagLen, const char *fmt,
+                                    uint16_t fmtLen) {
+  return g_hilogInputSocketClient.WriteLogMessage(header, tag, tagLen, fmt,
+                                                  fmtLen);
 }
 
-int HilogInputSocketClient::WriteLogMessage(HilogMsg *header, const char *tag, uint16_t tagLen, const char *fmt,
-    uint16_t fmtLen)
-{
-    int ret = CheckSocket();
-    if (ret < 0) {
-        return ret;
-    }
-
-    header->len = sizeof(HilogMsg) + tagLen + fmtLen;
-    header->tagLen = tagLen;
-
-    iovec vec[3];
-    vec[0].iov_base = header;                                              // 0 : index of hos log header
-    vec[0].iov_len = sizeof(HilogMsg);                                     // 0 : index of hos log header
-    vec[1].iov_base = reinterpret_cast<void*>(const_cast<char*>(tag));     // 1 : index of log tag
-    vec[1].iov_len = tagLen;                                               // 1 : index of log tag
-    vec[2].iov_base = reinterpret_cast<void*>(const_cast<char*>(fmt));     // 2 : index of log content
-    vec[2].iov_len = fmtLen;                                               // 2 : index of log content
-    ret = WriteV(vec, 3);                                                  // 3 : written size of vector
-    if (ret < 0) {
-        Connect();
-        ret = WriteV(vec, 3);                // 3 : written size of vector
-    }
-
+int HilogInputSocketClient::WriteLogMessage(HilogMsg *header, const char *tag,
+                                            uint16_t tagLen, const char *fmt,
+                                            uint16_t fmtLen) {
+  int ret = CheckSocket();
+  if (ret < 0) {
     return ret;
+  }
+
+  header->len = sizeof(HilogMsg) + tagLen + fmtLen;
+  header->tagLen = tagLen;
+
+  iovec vec[3];
+  vec[0].iov_base = header;          // 0 : index of hos log header
+  vec[0].iov_len = sizeof(HilogMsg); // 0 : index of hos log header
+  vec[1].iov_base =
+      reinterpret_cast<void *>(const_cast<char *>(tag)); // 1 : index of log tag
+  vec[1].iov_len = tagLen;                               // 1 : index of log tag
+  vec[2].iov_base = reinterpret_cast<void *>(
+      const_cast<char *>(fmt)); // 2 : index of log content
+  vec[2].iov_len = fmtLen;      // 2 : index of log content
+  ret = WriteV(vec, 3);         // 3 : written size of vector
+  if (ret < 0) {
+    Connect();
+    ret = WriteV(vec, 3); // 3 : written size of vector
+  }
+
+  return ret;
 }
 } // namespace HiviewDFX
 } // namespace OHOS

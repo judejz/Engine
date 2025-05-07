@@ -16,9 +16,9 @@
 #ifndef I_EVENT_BEAN_H
 #define I_EVENT_BEAN_H
 
-#include <map>
-#include "media_monitor_info.h"
 #include "iremote_proxy.h"
+#include "media_monitor_info.h"
+#include <map>
 
 namespace OHOS {
 namespace Media {
@@ -26,50 +26,49 @@ namespace MediaMonitor {
 
 class EventBean {
 public:
-    EventBean();
-    EventBean(const ModuleId &mId, const EventId &eId,
-        const EventType &type);
-    ~EventBean() = default;
+  EventBean();
+  EventBean(const ModuleId &mId, const EventId &eId, const EventType &type);
+  ~EventBean() = default;
 
-    void Add(const std::string &key, int32_t value);
-    void Add(const std::string &key, std::string value);
-    void Add(const std::string &key, uint64_t value);
-    void Add(const std::string &key, float value);
+  void Add(const std::string &key, int32_t value);
+  void Add(const std::string &key, std::string value);
+  void Add(const std::string &key, uint64_t value);
+  void Add(const std::string &key, float value);
 
-    std::map<std::string, int32_t> GetIntMap();
-    std::map<std::string, std::string> GetStringMap();
-    std::map<std::string, uint64_t> GetUint64Map();
-    std::map<std::string, float> GetFloatMap();
+  std::map<std::string, int32_t> GetIntMap();
+  std::map<std::string, std::string> GetStringMap();
+  std::map<std::string, uint64_t> GetUint64Map();
+  std::map<std::string, float> GetFloatMap();
 
-    void UpdateIntMap(const std::string &key, int32_t value);
-    void UpdateStringMap(const std::string &key, std::string value);
-    void UpdateUint64Map(const std::string &key, uint64_t value);
-    void UpdateFloatMap(const std::string &key, float value);
+  void UpdateIntMap(const std::string &key, int32_t value);
+  void UpdateStringMap(const std::string &key, std::string value);
+  void UpdateUint64Map(const std::string &key, uint64_t value);
+  void UpdateFloatMap(const std::string &key, float value);
 
-    int32_t GetIntValue(const std::string &key);
-    std::string GetStringValue(const std::string &key);
-    uint64_t GetUint64Value(const std::string &key);
-    float GetFloatValue(const std::string &key);
+  int32_t GetIntValue(const std::string &key);
+  std::string GetStringValue(const std::string &key);
+  uint64_t GetUint64Value(const std::string &key);
+  float GetFloatValue(const std::string &key);
 
-    ModuleId GetModuleId();
-    EventId GetEventId();
-    EventType GetEventType();
+  ModuleId GetModuleId();
+  EventId GetEventId();
+  EventType GetEventType();
 
-    void SetModuleId(const ModuleId &mId);
-    void SetEventId(const EventId &eId);
-    void SetEventType(const EventType &type);
+  void SetModuleId(const ModuleId &mId);
+  void SetEventId(const EventId &eId);
+  void SetEventType(const EventType &type);
 
-    bool WriteToParcel(MessageParcel &parcel);
-    void ReadFromParcel(MessageParcel &parcel);
+  bool WriteToParcel(MessageParcel &parcel);
+  void ReadFromParcel(MessageParcel &parcel);
 
 private:
-    ModuleId moduleId_ = UNKNOW_MODULEID;
-    EventId eventId_ = UNKNOW_EVENTID;
-    EventType eventType_ = UNKNOW_EVENTTYPE;
-    std::map<std::string, int32_t> intMap_;
-    std::map<std::string, std::string> stringMap_;
-    std::map<std::string, uint64_t> uint64Map_;
-    std::map<std::string, float> floatMap_;
+  ModuleId moduleId_ = UNKNOW_MODULEID;
+  EventId eventId_ = UNKNOW_EVENTID;
+  EventType eventType_ = UNKNOW_EVENTTYPE;
+  std::map<std::string, int32_t> intMap_;
+  std::map<std::string, std::string> stringMap_;
+  std::map<std::string, uint64_t> uint64Map_;
+  std::map<std::string, float> floatMap_;
 };
 } // namespace MediaMonitor
 } // namespace Media

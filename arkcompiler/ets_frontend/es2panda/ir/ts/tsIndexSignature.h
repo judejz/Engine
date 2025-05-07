@@ -20,72 +20,52 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class TSIndexSignature : public Expression {
 public:
-    enum class TSIndexSignatureKind { NUMBER, STRING };
+  enum class TSIndexSignatureKind { NUMBER, STRING };
 
-    explicit TSIndexSignature(Expression *param, Expression *typeAnnotation, bool readonly, bool isStatic = false)
-        : Expression(AstNodeType::TS_INDEX_SIGNATURE),
-          param_(param),
-          typeAnnotation_(typeAnnotation),
-          readonly_(readonly),
-          static_(isStatic)
-    {
-    }
+  explicit TSIndexSignature(Expression *param, Expression *typeAnnotation,
+                            bool readonly, bool isStatic = false)
+      : Expression(AstNodeType::TS_INDEX_SIGNATURE), param_(param),
+        typeAnnotation_(typeAnnotation), readonly_(readonly),
+        static_(isStatic) {}
 
-    const Expression *Param() const
-    {
-        return param_;
-    }
+  const Expression *Param() const { return param_; }
 
-    Expression *Param()
-    {
-        return param_;
-    }
+  Expression *Param() { return param_; }
 
-    const Expression *TypeAnnotation() const
-    {
-        return typeAnnotation_;
-    }
+  const Expression *TypeAnnotation() const { return typeAnnotation_; }
 
-    Expression *TypeAnnotation()
-    {
-        return typeAnnotation_;
-    }
+  Expression *TypeAnnotation() { return typeAnnotation_; }
 
-    bool Readonly() const
-    {
-        return readonly_;
-    }
+  bool Readonly() const { return readonly_; }
 
-    bool Static() const
-    {
-        return static_;
-    }
+  bool Static() const { return static_; }
 
-    TSIndexSignatureKind Kind() const;
+  TSIndexSignatureKind Kind() const;
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Expression *param_;
-    Expression *typeAnnotation_;
-    bool readonly_ = false;
-    bool static_ = false;
+  Expression *param_;
+  Expression *typeAnnotation_;
+  bool readonly_ = false;
+  bool static_ = false;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif /* TS_INDEX_SIGNATURE_H */

@@ -50,5 +50,5 @@ const CJUINodeContainerModifier* GetCJUINodeContainerModifier()
     static const CJUINodeContainerModifier modifier = { Rebuild, Clean };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

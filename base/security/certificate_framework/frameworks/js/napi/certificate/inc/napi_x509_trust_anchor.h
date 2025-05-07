@@ -25,9 +25,12 @@
 namespace OHOS {
 namespace CertFramework {
 
-napi_value BuildX509TrustAnchorJS(napi_env env, const HcfX509TrustAnchor *trustAnchor);
-bool BuildX509TrustAnchorObj(napi_env env, napi_value arg, HcfX509TrustAnchor *&trustAnchor);
-void FreeX509TrustAnchorObj(HcfX509TrustAnchor *&trustAnchor, bool freeCertFlag = false);
+napi_value BuildX509TrustAnchorJS(napi_env env,
+                                  const HcfX509TrustAnchor *trustAnchor);
+bool BuildX509TrustAnchorObj(napi_env env, napi_value arg,
+                             HcfX509TrustAnchor *&trustAnchor);
+void FreeX509TrustAnchorObj(HcfX509TrustAnchor *&trustAnchor,
+                            bool freeCertFlag = false);
 
 } // namespace CertFramework
 } // namespace OHOS

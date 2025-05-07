@@ -17,118 +17,101 @@
 #define MOCK_NATIVE_INCLUDE_SINGLETON_H
 
 #include "nocopyable.h"
-#include <mutex>
 #include <memory>
+#include <mutex>
 
 namespace OHOS {
-#define DECLARE_DELAYED_SINGLETON(MyClass) \
-do \
-{ \
-public: \
-    ~MyClass(); \
-private: \
-    friend DelayedSingleton<MyClass>; \
-    MyClass(); \
-} while (0)
+#define DECLARE_DELAYED_SINGLETON(MyClass)                                     \
+  do {                                                                         \
+  public:                                                                      \
+    ~MyClass();                                                                \
+                                                                               \
+  private:                                                                     \
+    friend DelayedSingleton<MyClass>;                                          \
+    MyClass();                                                                 \
+  } while (0)
 
-#define DECLARE_DELAYED_REF_SINGLETON(MyClass) \
-private: \
-    friend DelayedRefSingleton<MyClass>; \
-    ~MyClass(); \
-    MyClass()
+#define DECLARE_DELAYED_REF_SINGLETON(MyClass)                                 \
+private:                                                                       \
+  friend DelayedRefSingleton<MyClass>;                                         \
+  ~MyClass();                                                                  \
+  MyClass()
 
-#define DECLARE_SINGLETON(MyClass) \
-do \
-{ \
-private: \
-    friend Singleton<MyClass>; \
-    MyClass& operator=(const MyClass&) = delete; \
-    MyClass(const MyClass&) = delete; \
-    MyClass(); \
-    ~MyClass(); \
-} while (0)
+#define DECLARE_SINGLETON(MyClass)                                             \
+  do {                                                                         \
+  private:                                                                     \
+    friend Singleton<MyClass>;                                                 \
+    MyClass &operator=(const MyClass &) = delete;                              \
+    MyClass(const MyClass &) = delete;                                         \
+    MyClass();                                                                 \
+    ~MyClass();                                                                \
+  } while (0)
 
-template<typename T>
-class DelayedSingleton : public NoCopyable {
+template <typename T> class DelayedSingleton : public NoCopyable {
 public:
-    static std::shared_ptr<T> GetInstance();
-    static void DestroyInstance();
+  static std::shared_ptr<T> GetInstance();
+  static void DestroyInstance();
 
 private:
-    static std::shared_ptr<T> instance_;
-    static std::mutex mutex_;
+  static std::shared_ptr<T> instance_;
+  static std::mutex mutex_;
 };
 
-template<typename T>
+template <typename T>
 std::shared_ptr<T> DelayedSingleton<T>::instance_ = nullptr;
 
-template<typename T>
-std::mutex DelayedSingleton<T>::mutex_;
+template <typename T> std::mutex DelayedSingleton<T>::mutex_;
 
-template<typename T>
-std::shared_ptr<T> DelayedSingleton<T>::GetInstance()
-{
-    if (instance_ == nullptr) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (instance_ == nullptr) {
-            std::shared_ptr<T> temp(new T);
-            instance_ = temp;
-        }
-    }
-    return instance_;
-}
-
-template<typename T>
-void DelayedSingleton<T>::DestroyInstance()
-{
+template <typename T> std::shared_ptr<T> DelayedSingleton<T>::GetInstance() {
+  if (instance_ == nullptr) {
     std::lock_guard<std::mutex> lock(mutex_);
-    if (instance_ != nullptr) {
-        instance_.reset();
-        instance_ = nullptr;
-    }
-}
-
-template<typename T>
-class DelayedRefSingleton : public NoCopyable {
-public:
-    static T& GetInstance();
-
-private:
-    static T* instance_;
-    static std::mutex mutex_;
-};
-
-template<typename T>
-T* DelayedRefSingleton<T>::instance_ = nullptr;
-
-template<typename T>
-std::mutex DelayedRefSingleton<T>::mutex_;
-
-template<typename T>
-T& DelayedRefSingleton<T>::GetInstance()
-{
     if (instance_ == nullptr) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (instance_ == nullptr) {
-            instance_ = new T();
-        }
+      std::shared_ptr<T> temp(new T);
+      instance_ = temp;
     }
-    return *instance_;
+  }
+  return instance_;
 }
 
-template<typename T>
-class Singleton : public NoCopyable {
+template <typename T> void DelayedSingleton<T>::DestroyInstance() {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (instance_ != nullptr) {
+    instance_.reset();
+    instance_ = nullptr;
+  }
+}
+
+template <typename T> class DelayedRefSingleton : public NoCopyable {
 public:
-    static T& GetInstance()
-    {
-        return instance_;
-    }
+  static T &GetInstance();
 
 private:
-    static T instance_;
+  static T *instance_;
+  static std::mutex mutex_;
 };
 
-template<typename T>
-T Singleton<T>::instance_;
+template <typename T> T *DelayedRefSingleton<T>::instance_ = nullptr;
+
+template <typename T> std::mutex DelayedRefSingleton<T>::mutex_;
+
+template <typename T> T &DelayedRefSingleton<T>::GetInstance() {
+  if (instance_ == nullptr) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (instance_ == nullptr) {
+      instance_ = new T();
+    }
+  }
+  return *instance_;
+}
+
+template <typename T> class Singleton : public NoCopyable {
+public:
+  static T &GetInstance() { return instance_; }
+
+private:
+  static T instance_;
+};
+
+template <typename T> T Singleton<T>::instance_;
 } // namespace OHOS
 #endif // MOCK_NATIVE_INCLUDE_SINGLETON_H

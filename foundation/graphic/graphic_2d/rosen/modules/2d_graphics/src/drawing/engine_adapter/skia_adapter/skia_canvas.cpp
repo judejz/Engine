@@ -20,25 +20,25 @@
 #ifdef ACE_ENABLE_GPU
 #include "skia_gpu_context.h"
 #endif
-#include "skia_convert_utils.h"
-#include "skia_image_filter.h"
-#include "skia_path.h"
-#include "skia_image_info.h"
-#include "skia_data.h"
-#include "skia_text_blob.h"
-#include "skia_surface.h"
+#include "SkOverdrawCanvas.h"
 #include "include/effects/SkRuntimeEffect.h"
+#include "include/utils/SkNoDrawCanvas.h"
 #include "skia_canvas_autocache.h"
+#include "skia_convert_utils.h"
+#include "skia_data.h"
+#include "skia_image_filter.h"
+#include "skia_image_info.h"
 #include "skia_oplist_handle.h"
+#include "skia_path.h"
+#include "skia_surface.h"
+#include "skia_text_blob.h"
 
-#include "draw/core_canvas.h"
 #include "draw/canvas.h"
+#include "draw/core_canvas.h"
 #include "image/bitmap.h"
 #include "image/image.h"
 #include "utils/log.h"
 #include "utils/performanceCaculate.h"
-#include "SkOverdrawCanvas.h"
-#include "include/utils/SkNoDrawCanvas.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -53,8 +53,7 @@ SkiaCanvas::SkiaCanvas(const std::shared_ptr<SkCanvas>& skCanvas) : skiaCanvas_(
     skCanvas_ = skiaCanvas_.get();
 }
 
-SkiaCanvas::SkiaCanvas(int32_t width, int32_t height)
-    : skiaCanvas_(std::make_shared<SkCanvas>(width, height))
+SkiaCanvas::SkiaCanvas(int32_t width, int32_t height) : skiaCanvas_(std::make_shared<SkCanvas>(width, height))
 {
     skCanvas_ = skiaCanvas_.get();
 }
@@ -154,8 +153,7 @@ ImageInfo SkiaCanvas::GetImageInfo()
     return SkiaImageInfo::ConvertToRSImageInfo(skCanvas_->imageInfo());
 }
 
-bool SkiaCanvas::ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes,
-    int srcX, int srcY)
+bool SkiaCanvas::ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes, int srcX, int srcY)
 {
     if (!skCanvas_) {
         LOGD("skCanvas_ is null, return on line %{public}d", __LINE__);
@@ -164,9 +162,9 @@ bool SkiaCanvas::ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t ds
     auto colorSpace = dstInfo.GetColorSpace();
     auto colorSpaceImpl = colorSpace ? colorSpace->GetImpl<SkiaColorSpace>() : nullptr;
     SkImageInfo info = SkImageInfo::Make(dstInfo.GetWidth(), dstInfo.GetHeight(),
-                                         SkiaImageInfo::ConvertToSkColorType(dstInfo.GetColorType()),
-                                         SkiaImageInfo::ConvertToSkAlphaType(dstInfo.GetAlphaType()),
-                                         colorSpaceImpl ? colorSpaceImpl->GetColorSpace() : nullptr);
+        SkiaImageInfo::ConvertToSkColorType(dstInfo.GetColorType()),
+        SkiaImageInfo::ConvertToSkAlphaType(dstInfo.GetAlphaType()),
+        colorSpaceImpl ? colorSpaceImpl->GetColorSpace() : nullptr);
     return skCanvas_->readPixels(info, dstPixels, dstRowBytes, srcX, srcY);
 }
 
@@ -202,23 +200,23 @@ void SkiaCanvas::DrawSdf(const SDFShapeBase& shape)
         uint64_t num1 = para1.size();
         uint64_t num = para.size();
         for (uint64_t i = 1; i <= num; i++) {
-            char buf[10] = {0}; // maximum length of string needed is 10.
+            char buf[10] = { 0 }; // maximum length of string needed is 10.
             (void)sprintf_s(buf, sizeof(buf), "para%lu", i);
-            builder.uniform(buf) = para[i-1];
+            builder.uniform(buf) = para[i - 1];
         }
         for (uint64_t i = 1; i <= num1; i++) {
-            char buf[15] = {0}; // maximum length of string needed is 15.
+            char buf[15] = { 0 }; // maximum length of string needed is 15.
             (void)sprintf_s(buf, sizeof(buf), "transpara%lu", i);
-            builder.uniform(buf) = para1[i-1];
+            builder.uniform(buf) = para1[i - 1];
         }
         std::vector<float> color = shape.GetColorPara();
         builder.uniform("fillcolpara1") = color[0];
-        builder.uniform("fillcolpara2") = color[1]; // color_[1] is fillcolor green channel.
-        builder.uniform("fillcolpara3") = color[2]; // color_[2] is fillcolor blue channel.
+        builder.uniform("fillcolpara2") = color[1];   // color_[1] is fillcolor green channel.
+        builder.uniform("fillcolpara3") = color[2];   // color_[2] is fillcolor blue channel.
         builder.uniform("strokecolpara1") = color[3]; // color_[3] is strokecolor red channel.
         builder.uniform("strokecolpara2") = color[4]; // color_[4] is strokecolor green channel.
         builder.uniform("strokecolpara3") = color[5]; // color_[5] is strokecolor blue channel.
-        builder.uniform("sdfalpha") = color[6]; // color_[6] is color alpha channel.
+        builder.uniform("sdfalpha") = color[6];       // color_[6] is color alpha channel.
         builder.uniform("sdfsize") = shape.GetSize();
         builder.uniform("filltype") = shape.GetFillType();
         builder.uniform("translatex") = shape.GetTranslateX();
@@ -449,8 +447,8 @@ void SkiaCanvas::DrawRegion(const Region& region, const Paint& paint)
     skCanvas_->drawRegion(*region.GetImpl<SkiaRegion>()->GetSkRegion(), skPaint_);
 }
 
-void SkiaCanvas::DrawPatch(const Point cubics[12], const ColorQuad colors[4],
-    const Point texCoords[4], BlendMode mode, const Paint& paint)
+void SkiaCanvas::DrawPatch(
+    const Point cubics[12], const ColorQuad colors[4], const Point texCoords[4], BlendMode mode, const Paint& paint)
 {
     if (!skCanvas_) {
         LOGD("skCanvas_ is null, return on line %{public}d", __LINE__);
@@ -488,10 +486,8 @@ void SkiaCanvas::DrawPatch(const Point cubics[12], const ColorQuad colors[4],
 
     skPaint_ = defaultPaint_;
     SkiaPaint::PaintToSkPaint(paint, skPaint_);
-    skCanvas_->drawPatch(
-        skiaCubics.empty() ? nullptr : skiaCubics.data(),
-        skiaColors.empty() ? nullptr : skiaColors.data(),
-        skiaTexCoords.empty() ? nullptr : skiaTexCoords.data(),
+    skCanvas_->drawPatch(skiaCubics.empty() ? nullptr : skiaCubics.data(),
+        skiaColors.empty() ? nullptr : skiaColors.data(), skiaTexCoords.empty() ? nullptr : skiaTexCoords.data(),
         static_cast<SkBlendMode>(mode), skPaint_);
 }
 
@@ -513,8 +509,8 @@ void SkiaCanvas::DrawVertices(const Vertices& vertices, BlendMode mode, const Pa
     skCanvas_->drawVertices(verts, static_cast<SkBlendMode>(mode), skPaint_);
 }
 
-void SkiaCanvas::DrawImageNine(const Image* image, const RectI& center, const Rect& dst,
-    FilterMode filter, const Brush* brush)
+void SkiaCanvas::DrawImageNine(
+    const Image* image, const RectI& center, const Rect& dst, FilterMode filter, const Brush* brush)
 {
     if (!skCanvas_) {
         LOGD("skCanvas_ is null, return on line %{public}d", __LINE__);
@@ -549,8 +545,8 @@ void SkiaCanvas::DrawImageNine(const Image* image, const RectI& center, const Re
     skCanvas_->drawImageNine(img.get(), *skCenter, *skDst, skFilterMode, paint.get());
 }
 
-void SkiaCanvas::DrawImageLattice(const Image* image, const Lattice& lattice, const Rect& dst,
-    FilterMode filter, const Paint& paint)
+void SkiaCanvas::DrawImageLattice(
+    const Image* image, const Lattice& lattice, const Rect& dst, FilterMode filter, const Paint& paint)
 {
     if (!skCanvas_) {
         LOGD("skCanvas_ is null, return on line %{public}d", __LINE__);
@@ -587,12 +583,11 @@ void SkiaCanvas::DrawImageLattice(const Image* image, const Lattice& lattice, co
             skColors[i] = static_cast<SkColor>(lattice.fColors[i].CastToColorQuad());
         }
     }
-    SkCanvas::Lattice skLattice = {lattice.fXDivs.empty() ? nullptr : lattice.fXDivs.data(),
-        lattice.fYDivs.empty() ? nullptr : lattice.fYDivs.data(),
-        skRectTypes.empty() ? nullptr : skRectTypes.data(),
+    SkCanvas::Lattice skLattice = { lattice.fXDivs.empty() ? nullptr : lattice.fXDivs.data(),
+        lattice.fYDivs.empty() ? nullptr : lattice.fYDivs.data(), skRectTypes.empty() ? nullptr : skRectTypes.data(),
         lattice.fXCount, lattice.fYCount,
         lattice.fBounds.empty() ? nullptr : reinterpret_cast<const SkIRect*>(lattice.fBounds.data()),
-        skColors.empty() ? nullptr : skColors.data()};
+        skColors.empty() ? nullptr : skColors.data() };
 
     const SkRect* skDst = reinterpret_cast<const SkRect*>(&dst);
     SkFilterMode skFilterMode = static_cast<SkFilterMode>(filter);
@@ -650,10 +645,10 @@ std::shared_ptr<Drawing::OpListHandle> SkiaCanvas::OpCalculateAfter(const Rect& 
         }
         Drawing::Rect unionRect(skUnionRect.left(), skUnionRect.top(), skUnionRect.right(), skUnionRect.bottom());
         std::vector<Drawing::Rect> rects;
-        for (auto &item : skOpListDrawArea) {
+        for (auto& item : skOpListDrawArea) {
             rects.emplace_back(Drawing::Rect(item.left(), item.top(), item.right(), item.bottom()));
         }
-        Drawing::OpListHandle::OpInfo opinfo{ true, opNum, percent, std::move(unionRect), std::move(rects) };
+        Drawing::OpListHandle::OpInfo opinfo { true, opNum, percent, std::move(unionRect), std::move(rects) };
         handle = std::make_shared<Drawing::OpListHandle>(std::move(opinfo));
     } while (false);
 
@@ -727,8 +722,8 @@ void SkiaCanvas::DrawBitmap(const Bitmap& bitmap, const scalar px, const scalar 
     skCanvas_->drawImage(bmp.asImage(), px, py, SkSamplingOptions(), &skPaint_);
 }
 
-void SkiaCanvas::DrawImage(const Image& image, const scalar px, const scalar py,
-    const SamplingOptions& sampling, const Paint& paint)
+void SkiaCanvas::DrawImage(
+    const Image& image, const scalar px, const scalar py, const SamplingOptions& sampling, const Paint& paint)
 {
     if (!skCanvas_) {
         LOGD("skCanvas_ is null, return on line %{public}d", __LINE__);
@@ -751,8 +746,8 @@ void SkiaCanvas::DrawImage(const Image& image, const scalar px, const scalar py,
     skCanvas_->drawImage(img, px, py, *samplingOptions, &skPaint_);
 }
 
-void SkiaCanvas::DrawImageRect(const Image& image, const Rect& src, const Rect& dst,
-    const SamplingOptions& sampling, SrcRectConstraint constraint, const Paint& paint)
+void SkiaCanvas::DrawImageRect(const Image& image, const Rect& src, const Rect& dst, const SamplingOptions& sampling,
+    SrcRectConstraint constraint, const Paint& paint)
 {
     if (!skCanvas_) {
         LOGD("skCanvas_ is null, return on line %{public}d", __LINE__);
@@ -774,12 +769,11 @@ void SkiaCanvas::DrawImageRect(const Image& image, const Rect& src, const Rect& 
 
     skPaint_ = defaultPaint_;
     SkiaPaint::PaintToSkPaint(paint, skPaint_);
-    skCanvas_->drawImageRect(img, *srcRect, *dstRect, *samplingOptions, &skPaint_,
-        static_cast<SkCanvas::SrcRectConstraint>(constraint));
+    skCanvas_->drawImageRect(
+        img, *srcRect, *dstRect, *samplingOptions, &skPaint_, static_cast<SkCanvas::SrcRectConstraint>(constraint));
 }
 
-void SkiaCanvas::DrawImageRect(const Image& image, const Rect& dst,
-    const SamplingOptions& sampling, const Paint& paint)
+void SkiaCanvas::DrawImageRect(const Image& image, const Rect& dst, const SamplingOptions& sampling, const Paint& paint)
 {
     if (!skCanvas_) {
         LOGD("skCanvas_ is null, return on line %{public}d", __LINE__);
@@ -918,7 +912,7 @@ void SkiaCanvas::ClipRoundRect(const Rect& rect, std::vector<Point>& pts, bool d
     }
     SkRRect rRect;
     rRect.setRectRadii(SkRect::MakeLTRB(rect.GetLeft(), rect.GetTop(), rect.GetRight(), rect.GetBottom()),
-        reinterpret_cast<const SkVector *>(pts.data()));
+        reinterpret_cast<const SkVector*>(pts.data()));
     skCanvas_->clipRRect(rRect, doAntiAlias);
 }
 
@@ -1092,7 +1086,7 @@ void SkiaCanvas::SaveLayer(const SaveLayerOps& saveLayerOps)
     }
 
     SkCanvas::SaveLayerRec slr(skBounds.get(), paint.get(), nullptr,
-        static_cast<SkCanvas::SaveLayerFlags>(saveLayerOps.GetSaveLayerFlags() << 1));  // Offset 1 bit
+        static_cast<SkCanvas::SaveLayerFlags>(saveLayerOps.GetSaveLayerFlags() << 1)); // Offset 1 bit
     skCanvas_->saveLayer(slr);
 }
 
@@ -1204,10 +1198,10 @@ bool SkiaCanvas::DrawBlurImage(const Image& image, const Drawing::HpsBlurParamet
         return false;
     }
 
-    SkRect srcRect = SkRect::MakeLTRB(blurParams.src.GetLeft(), blurParams.src.GetTop(),
-        blurParams.src.GetRight(), blurParams.src.GetBottom());
-    SkRect dstRect = SkRect::MakeLTRB(blurParams.dst.GetLeft(), blurParams.dst.GetTop(),
-        blurParams.dst.GetRight(), blurParams.dst.GetBottom());
+    SkRect srcRect = SkRect::MakeLTRB(
+        blurParams.src.GetLeft(), blurParams.src.GetTop(), blurParams.src.GetRight(), blurParams.src.GetBottom());
+    SkRect dstRect = SkRect::MakeLTRB(
+        blurParams.dst.GetLeft(), blurParams.dst.GetTop(), blurParams.dst.GetRight(), blurParams.dst.GetBottom());
 
     SkBlurArg blurArg(srcRect, dstRect, blurParams.sigma, blurParams.saturation, blurParams.brightness);
     return skCanvas_->drawBlurImage(img.get(), blurArg);
@@ -1217,13 +1211,13 @@ std::array<int, 2> SkiaCanvas::CalcHpsBluredImageDimension(const Drawing::HpsBlu
 {
     if (!skCanvas_) {
         LOGD("SkiaCanvas::CalcHpsBluredImageDimension, skCanvas_ is nullptr");
-        return {0, 0};
+        return { 0, 0 };
     }
 
-    SkRect srcRect = SkRect::MakeLTRB(blurParams.src.GetLeft(), blurParams.src.GetTop(),
-        blurParams.src.GetRight(), blurParams.src.GetBottom());
-    SkRect dstRect = SkRect::MakeLTRB(blurParams.dst.GetLeft(), blurParams.dst.GetTop(),
-        blurParams.dst.GetRight(), blurParams.dst.GetBottom());
+    SkRect srcRect = SkRect::MakeLTRB(
+        blurParams.src.GetLeft(), blurParams.src.GetTop(), blurParams.src.GetRight(), blurParams.src.GetBottom());
+    SkRect dstRect = SkRect::MakeLTRB(
+        blurParams.dst.GetLeft(), blurParams.dst.GetTop(), blurParams.dst.GetRight(), blurParams.dst.GetBottom());
 
     SkBlurArg blurArg(srcRect, dstRect, blurParams.sigma, blurParams.saturation, blurParams.brightness);
     return skCanvas_->CalcHpsBluredImageDimension(blurArg);

@@ -23,18 +23,18 @@ static constexpr const uint32_t DEFAULT_CONNECT_TIMEOUT = 5000; // 5 Seconds
 namespace OHOS::NetStack::Socket {
 class TcpConnectOptions final {
 public:
-    TcpConnectOptions();
+  TcpConnectOptions();
 
-    ~TcpConnectOptions() = default;
+  ~TcpConnectOptions() = default;
 
-    void SetTimeout(uint32_t timeout);
+  void SetTimeout(uint32_t timeout);
 
-    [[nodiscard]] uint32_t GetTimeout() const;
+  [[nodiscard]] uint32_t GetTimeout() const;
 
-    NetAddress address;
+  NetAddress address;
 
 private:
-    uint32_t timeout_;
+  uint32_t timeout_;
 };
 } // namespace OHOS::NetStack::Socket
 

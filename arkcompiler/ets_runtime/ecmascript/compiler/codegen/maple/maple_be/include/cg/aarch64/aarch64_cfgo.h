@@ -16,39 +16,38 @@
 #ifndef MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_CFGO_H
 #define MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_CFGO_H
 
-#include "cfgo.h"
 #include "aarch64_isa.h"
+#include "cfgo.h"
 
 namespace maplebe {
 class AArch64CFGOptimizer : public CFGOptimizer {
 public:
-    AArch64CFGOptimizer(CGFunc &func, MemPool &memPool, LoopAnalysis &loop) : CFGOptimizer(func, memPool, loop) {}
-    ~AArch64CFGOptimizer() override = default;
-    void InitOptimizePatterns() override;
+  AArch64CFGOptimizer(CGFunc &func, MemPool &memPool, LoopAnalysis &loop)
+      : CFGOptimizer(func, memPool, loop) {}
+  ~AArch64CFGOptimizer() override = default;
+  void InitOptimizePatterns() override;
 };
 
 class AArch64FlipBRPattern : public FlipBRPattern {
 public:
-    explicit AArch64FlipBRPattern(CGFunc &func, LoopAnalysis &loop) : FlipBRPattern(func, loop) {}
-    ~AArch64FlipBRPattern() override = default;
+  explicit AArch64FlipBRPattern(CGFunc &func, LoopAnalysis &loop)
+      : FlipBRPattern(func, loop) {}
+  ~AArch64FlipBRPattern() override = default;
 
 private:
-    uint32 GetJumpTargetIdx(const Insn &insn) override;
-    MOperator FlipConditionOp(MOperator flippedOp) override;
+  uint32 GetJumpTargetIdx(const Insn &insn) override;
+  MOperator FlipConditionOp(MOperator flippedOp) override;
 };
 
 class AArch64CrossJumpBBPattern : public CrossJumpBBPattern {
 public:
-    explicit AArch64CrossJumpBBPattern(CGFunc &func) : CrossJumpBBPattern(func) {}
-    ~AArch64CrossJumpBBPattern() override = default;
+  explicit AArch64CrossJumpBBPattern(CGFunc &func) : CrossJumpBBPattern(func) {}
+  ~AArch64CrossJumpBBPattern() override = default;
 
 private:
-    uint32 GetJumpTargetIdx(const Insn &insn) const override;
-    MOperator FlipConditionOp(MOperator flippedOp) const override;
-    MOperator GetUnCondBranchMOP() const override
-    {
-        return MOP_xuncond;
-    }
+  uint32 GetJumpTargetIdx(const Insn &insn) const override;
+  MOperator FlipConditionOp(MOperator flippedOp) const override;
+  MOperator GetUnCondBranchMOP() const override { return MOP_xuncond; }
 };
 } /* namespace maplebe */
 

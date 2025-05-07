@@ -21,53 +21,32 @@
 namespace OHOS::NetStack::Socket {
 SocketRemoteInfo::SocketRemoteInfo() : port_(0), size_(0) {}
 
-void SocketRemoteInfo::SetAddress(const std::string &address)
-{
-    address_ = address;
+void SocketRemoteInfo::SetAddress(const std::string &address) {
+  address_ = address;
 }
 
-void SocketRemoteInfo::SetFamily(sa_family_t family)
-{
-    if (family == AF_INET) {
-        family_ = "IPv4";
-    } else if (family == AF_INET6) {
-        family_ = "IPv6";
-    } else {
-        family_ = "Others";
-    }
+void SocketRemoteInfo::SetFamily(sa_family_t family) {
+  if (family == AF_INET) {
+    family_ = "IPv4";
+  } else if (family == AF_INET6) {
+    family_ = "IPv6";
+  } else {
+    family_ = "Others";
+  }
 }
 
-void SocketRemoteInfo::SetPort(uint16_t port)
-{
-    port_ = port;
-}
+void SocketRemoteInfo::SetPort(uint16_t port) { port_ = port; }
 
-void SocketRemoteInfo::SetSize(uint32_t size)
-{
-    size_ = size;
-}
+void SocketRemoteInfo::SetSize(uint32_t size) { size_ = size; }
 
-const std::string &SocketRemoteInfo::GetAddress() const
-{
-    return address_;
-}
+const std::string &SocketRemoteInfo::GetAddress() const { return address_; }
 
-const std::string &SocketRemoteInfo::GetFamily() const
-{
-    return family_;
-}
+const std::string &SocketRemoteInfo::GetFamily() const { return family_; }
 
-void SocketRemoteInfo::SetFamilyByStr(const std::string family)
-{
-    family_ = family;
+void SocketRemoteInfo::SetFamilyByStr(const std::string family) {
+  family_ = family;
 }
-uint16_t SocketRemoteInfo::GetPort() const
-{
-    return port_;
-}
+uint16_t SocketRemoteInfo::GetPort() const { return port_; }
 
-uint32_t SocketRemoteInfo::GetSize() const
-{
-    return size_;
-}
+uint32_t SocketRemoteInfo::GetSize() const { return size_; }
 } // namespace OHOS::NetStack::Socket
